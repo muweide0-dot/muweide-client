@@ -1,0 +1,19 @@
+{
+  "name": "muweide-client",
+  "version": "0.1.0",
+  "description": "Muweide Client - PvP Client Launcher",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder --win"
+  },
+  "devDependencies": {
+    "electron": "^33.0.0",
+    "electron-builder": "^25.0.0"
+  },
+  "build": {
+    "appId": "de.muweide.client",
+    "productName": "Muweide Client",
+    "win": { "target": "nsis" }
+  }
+}

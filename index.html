@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Muweide Client</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; height: 100vh; display: flex; font-family: Segoe UI, sans-serif; background: #0f1115; color: #e8eaed; }
+  .hero { flex: 1; display: flex; flex-direction: column; justify-content: center; padding: 60px;
+    background: linear-gradient(135deg, #1b1f2a, #0f1115); }
+  .hero h1 { font-size: 44px; margin: 0 0 8px; color: #ff4d5e; letter-spacing: 1px; }
+  .hero p { color: #9aa0ab; font-size: 16px; margin: 0; }
+  .panel { width: 380px; padding: 48px 36px; background: #161a22; display: flex; flex-direction: column; justify-content: center; }
+  h2 { margin: 0 0 20px; }
+  input { width: 100%; padding: 12px; margin-bottom: 12px; border-radius: 6px; border: 1px solid #2a3040; background: #0f1115; color: inherit; font-size: 14px; }
+  button { width: 100%; padding: 12px; border: 0; border-radius: 6px; background: #ff4d5e; color: #fff; font-size: 15px; font-weight: 600; cursor: pointer; }
+  button:hover { background: #ff6574; }
+  .link { background: none; color: #9aa0ab; font-weight: 400; margin-top: 8px; font-size: 13px; }
+  .link:hover { background: none; color: #fff; }
+  .error { color: #ff7b86; min-height: 20px; font-size: 13px; margin-bottom: 8px; }
+  .hidden { display: none; }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 24px 0; }
+  .stat { background: #0f1115; border-radius: 8px; padding: 14px; text-align: center; }
+  .stat b { display: block; font-size: 22px; color: #ff4d5e; }
+  .stat span { font-size: 12px; color: #9aa0ab; }
+</style>
+</head>
+<body>
+  <div class="hero">
+    <h1>MUWEIDE CLIENT</h1>
+    <p>Dein PvP Client. Schnell, sauber, gebaut für Kämpfe.</p>
+  </div>
+
+  <div class="panel">
+    <form id="auth">
+      <h2 id="title">Anmelden</h2>
+      <input id="name" placeholder="Benutzername" autocomplete="username" required>
+      <input id="pw" type="password" placeholder="Passwort" autocomplete="current-password" required>
+      <div class="error" id="err"></div>
+      <button id="submit">Anmelden</button>
+      <button type="button" class="link" id="toggle">Noch kein Konto? Registrieren</button>
+    </form>
+
+    <div id="home" class="hidden">
+      <h2>Willkommen, <span id="who"></span></h2>
+      <div class="stats">
+        <div class="stat"><b>0</b><span>Kills</span></div>
+        <div class="stat"><b>0</b><span>Tode</span></div>
+        <div class="stat"><b>0</b><span>Siege</span></div>
+      </div>
+      <button id="play">Spielen</button>
+      <button type="button" class="link" id="logout">Abmelden</button>
+    </div>
+  </div>
+
+<script>
+  let registering = false;
+  const $ = (id) => document.getElementById(id);
+
+  $('toggle').onclick = () => {
+    registering = !registering;
+    $('title').textContent = $('submit').textContent = registering ? 'Registrieren' : 'Anmelden';
+    $('toggle').textContent = registering ? 'Schon ein Konto? Anmelden' : 'Noch kein Konto? Registrieren';
+    $('err').textContent = '';
+  };
+
+  $('auth').onsubmit = async (e) => {
+    e.preventDefault();
+    const res = await (registering ? api.register : api.login)($('name').value, $('pw').value);
+    if (!res.ok) { $('err').textContent = res.error; return; }
+    $('who').textContent = res.name;
+    $('auth').classList.add('hidden');
+    $('home').classList.remove('hidden');
+  };
+
+  $('logout').onclick = () => {
+    $('pw').value = '';
+    $('home').classList.add('hidden');
+    $('auth').classList.remove('hidden');
+  };
+
+  // TODO: Minecraft starten (braucht Microsoft-Login + Launcher-Bibliothek)
+  $('play').onclick = () => alert('Minecraft-Start kommt als Nächstes.');
+</script>
+</body>
+</html>
