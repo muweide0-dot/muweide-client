@@ -2,15 +2,16 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self'; img-src 'self' https://textures.minecraft.net data:">
 <title>MUWEIDE CLIENT</title>
 <link rel="stylesheet" href="theme.css">
 </head>
 <body>
   <aside class="sidebar">
     <div class="logo">MUWEIDE<span>CLIENT</span></div>
-    <nav>
+    <nav id="nav">
       <button class="nav active" data-page="home" data-i18n="nav_home"></button>
+      <button class="nav" data-page="accounts" data-i18n="nav_accounts"></button>
       <button class="nav" data-page="versions" data-i18n="nav_versions"></button>
       <button class="nav" data-page="settings" data-i18n="nav_settings"></button>
     </nav>
@@ -21,18 +22,44 @@
     <section class="page" id="page-home">
       <h1 data-i18n="home_title"></h1>
       <div class="card glow">
-        <div class="label" data-i18n="selected_version"></div>
-        <div class="big" id="homeVersion">–</div>
-        <button class="primary" data-go="versions" data-i18n="change_version"></button>
+        <div class="row between">
+          <div class="who"><canvas id="homeHead" width="8" height="8" class="head"></canvas><div><div class="big small" id="homeName">–</div><div class="label" id="homeAccountHint"></div></div></div>
+          <div class="right"><div class="label" data-i18n="selected_version"></div><div class="big small" id="homeVersion">–</div></div>
+        </div>
+        <button class="primary play" id="play" data-i18n="play"></button>
+        <div class="bar hidden" id="bar"><div id="barFill"></div></div>
+        <div class="label" id="stage"></div>
       </div>
-      <div class="card">
-        <div class="label" data-i18n="game_dir"></div>
-        <div id="homeDir" class="mono"></div>
+      <div class="card wide">
+        <div class="label" data-i18n="console"></div>
+        <pre id="console" class="console"></pre>
+        <div id="crashBox" class="error hidden"></div>
+      </div>
+    </section>
+
+    <section class="page hidden" id="page-accounts">
+      <h1 data-i18n="nav_accounts"></h1>
+      <div id="accountList" class="list"></div>
+      <div id="accountMsg" class="msg"></div>
+      <button class="primary" id="addAccount" data-i18n="add_account"></button>
+      <div class="card" style="margin-top:22px">
+        <div class="label" data-i18n="client_id"></div>
+        <input id="setClientId" type="text" placeholder="xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx" spellcheck="false">
+        <p class="hint" data-i18n="client_id_help"></p>
+        <div id="clientIdMsg" class="msg"></div>
+        <button class="ghost" id="saveClientId" data-i18n="save"></button>
       </div>
     </section>
 
     <section class="page hidden" id="page-versions">
       <h1 data-i18n="nav_versions"></h1>
+      <div class="card">
+        <label data-i18n="loader"></label>
+        <select id="setLoader">
+          <option value="vanilla">Vanilla</option><option value="fabric">Fabric</option>
+          <option value="forge">Forge</option><option value="neoforge">NeoForge</option>
+        </select>
+      </div>
       <div id="versionsError" class="error hidden"></div>
       <div id="versionList" class="list"></div>
       <button class="ghost" id="reloadVersions" data-i18n="reload"></button>
@@ -40,26 +67,30 @@
 
     <section class="page hidden" id="page-settings">
       <h1 data-i18n="nav_settings"></h1>
-      <div class="card">
-        <label data-i18n="language"></label>
-        <select id="setLanguage"><option value="de">Deutsch</option><option value="en">English</option></select>
-
-        <label data-i18n="ram"></label>
-        <input id="setRam" type="number" min="1024" max="32768" step="256">
-
-        <label data-i18n="game_dir"></label>
-        <div class="row">
-          <input id="setDir" type="text" readonly>
-          <button class="ghost" id="pickDir" data-i18n="choose"></button>
+      <div class="card wide">
+        <div class="grid2">
+          <div><label data-i18n="language"></label>
+            <select id="setLanguage"><option value="de">Deutsch</option><option value="en">English</option></select></div>
+          <div><label data-i18n="theme"></label>
+            <select id="setTheme"><option value="purple">Purple</option><option value="blue">Blue</option><option value="red">Red</option></select></div>
+          <div><label data-i18n="ram"></label><input id="setRam" type="number" min="1024" max="32768" step="256"></div>
+          <div><label data-i18n="fps_limit"></label><input id="setFps" type="number" min="10" max="260"></div>
+          <div><label data-i18n="width"></label><input id="setWidth" type="number" min="320" max="7680"></div>
+          <div><label data-i18n="height"></label><input id="setHeight" type="number" min="320" max="4320"></div>
         </div>
-
+        <label data-i18n="java_path"></label>
+        <input id="setJava" type="text" placeholder="java">
+        <label data-i18n="jvm_args"></label>
+        <input id="setJvm" type="text" placeholder="-XX:+UseG1GC">
+        <label data-i18n="game_dir"></label>
+        <div class="row"><input id="setDir" type="text" readonly><button class="ghost" id="pickDir" data-i18n="choose"></button></div>
         <label class="check"><input id="setAnim" type="checkbox"> <span data-i18n="animations"></span></label>
-
         <div id="settingsMsg" class="msg"></div>
         <button class="primary" id="saveSettings" data-i18n="save"></button>
       </div>
     </section>
   </main>
+  <script src="core.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
