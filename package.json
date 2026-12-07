@@ -15,7 +15,29 @@
   "build": {
     "appId": "de.muweide.client",
     "productName": "MUWEIDE CLIENT",
-    "files": ["src/**/*", "package.json"],
-    "win": { "target": "nsis" }
-  }
+    "artifactName": "MUWEIDE-CLIENT-Setup-${version}.${ext}",
+    "files": [
+      "src/**/*",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "resources",
+        "to": ".",
+        "filter": [
+          "*.jar"
+        ]
+      }
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "build/icon.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "perMachine": false
+    }
+  },
+  "author": "muweide0-dot"
 }

@@ -131,7 +131,7 @@ $('saveSettings').onclick = async () => {
   const r = await App.saveSettings({
     language: $('setLanguage').value, theme: $('setTheme').value, ramMb: Number($('setRam').value), fpsLimit: Number($('setFps').value),
     width: Number($('setWidth').value), height: Number($('setHeight').value), javaPath: $('setJava').value.trim(),
-    jvmArgs: $('setJvm').value.trim(), curseforgeKey: $('setCfKey').value.trim(), gameDir: dir === App.state.info.defaultGameDir ? '' : dir, animations: $('setAnim').checked,
+    jvmArgs: $('setJvm').value.trim(), curseforgeKey: $('setCfKey').value.trim(), gameDir: dir === App.state.info.defaultGameDir ? '' : dir, animations: $('setAnim').checked, autoUpdate: $('setAutoUpdate').checked,
   });
   App.say($('settingsMsg'), r.ok ? t('saved') : r.error, !r.ok);
 };
@@ -140,7 +140,7 @@ App.onRender.push(() => {
   const s = App.state.settings, info = App.state.info;
   $('setLanguage').value = s.language; $('setTheme').value = s.theme; $('setRam').value = s.ramMb; $('setFps').value = s.fpsLimit;
   $('setWidth').value = s.width; $('setHeight').value = s.height; $('setJava').value = s.javaPath; $('setJvm').value = s.jvmArgs;
-  $('setDir').value = s.gameDir || info.defaultGameDir; $('setAnim').checked = s.animations;
+  $('setDir').value = s.gameDir || info.defaultGameDir; $('setAnim').checked = s.animations; $('setAutoUpdate').checked = s.autoUpdate;
   $('setCfKey').value = s.curseforgeKey; $('setClientId').value = s.msClientId; $('setLoader').value = s.loader;
   renderHome();
 });
@@ -154,4 +154,5 @@ document.querySelectorAll('.nav').forEach((n) => (n.onclick = () => App.show(n.d
   [App.state.settings, App.state.info] = await Promise.all([api.getSettings(), api.appInfo()]);
   App.render();
   loadAccounts();
+  App.afterStart?.();
 })();

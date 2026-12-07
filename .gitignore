@@ -2,3 +2,4 @@ node_modules/
 dist/
 client-mod/.gradle/
 client-mod/build/
+update-private.pem

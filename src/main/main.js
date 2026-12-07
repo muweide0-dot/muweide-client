@@ -5,6 +5,9 @@ const { fetchVersions } = require('./versions');
 const { createAuth } = require('./msauth');
 const { createAccounts } = require('./accounts');
 const { play, instanceDir } = require('./launcher');
+const { spawn } = require('child_process');
+const updater = require('./updater');
+const { PUBLIC_KEY, MANIFEST_URL } = require('./updatekey');
 const { createModuleStore, MODULES, CATEGORIES, NOT_IMPLEMENTED } = require('./modules');
 const { listMods, toggleMod, removeMod } = require('./mods');
 const { modrinth, curseforge } = require('./modsources');
@@ -63,6 +66,24 @@ handle('game:play', async () => {
 ipcMain.handle('modules:get', () => ({ values: moduleStore.get(), defs: MODULES, categories: CATEGORIES, notImplemented: NOT_IMPLEMENTED }));
 ipcMain.handle('modules:update', (_e, patch) => moduleStore.update(patch));
 ipcMain.handle('modules:reset', (_e, id) => moduleStore.reset(id));
+const updatesDir = () => path.join(app.getPath('userData'), 'updates');
+let startupUpdate = { result: 'none' }, pendingUpdate = null;
+ipcMain.handle('update:startup', () => startupUpdate);
+handle('update:check', async () => {
+  if (!app.isPackaged && !process.env.MUWEIDE_UPDATE_TEST) return { available: false, dev: true };
+  const r = await updater.checkForUpdate({ manifestUrl: MANIFEST_URL, publicKey: PUBLIC_KEY, currentVersion: app.getVersion() });
+  pendingUpdate = r.available ? r.manifest : null;
+  return r.available ? { available: true, version: r.manifest.version } : { available: false };
+});
+handle('update:install', async () => {
+  if (!pendingUpdate) throw new Error('Kein Update ausgewählt. Bitte zuerst nach Updates suchen.');
+  if (busy) throw new Error('Bitte erst Minecraft beenden.');
+  const file = await updater.downloadUpdate({ manifest: pendingUpdate, dir: updatesDir() }); // wirft bei falscher Prüfsumme, nichts wird installiert
+  updater.markInstalling(updatesDir(), app.getVersion(), pendingUpdate.version);
+  spawn(file, [], { detached: true, stdio: 'ignore' }).unref();
+  setTimeout(() => app.quit(), 500);
+  return {};
+});
 ipcMain.handle('game:stop', () => { if (game) game.kill(); });
 
 // ---- Mods und Texture Packs (pro Version/Loader-Instanz) ----
@@ -93,6 +114,7 @@ handle('packs:import', async (_a, e) => {
 
 app.whenReady().then(() => {
   store = createStore(path.join(app.getPath('userData'), 'settings.json'));
+  startupUpdate = updater.reconcile(updatesDir(), app.getVersion());
   moduleStore = createModuleStore(path.join(app.getPath('userData'), 'modules.json'));
   accounts = createAccounts(path.join(app.getPath('userData'), 'accounts.json'), cipher);
   win = new BrowserWindow({

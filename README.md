@@ -21,25 +21,32 @@ npm test
 
 ## Windows-Installer bauen
 
-```
-npm run build
-```
-
-Die `.exe` liegt danach in `dist/`.
+Auf Windows: `npm install` und `npm run build`, der Installer liegt dann in `dist/`.
+Ohne Windows-Rechner: den Workflow "Build" unter GitHub > Actions starten, der Installer steht dort als Artifact bereit.
+Zum Starten ohne Bauen: `start.bat` doppelklicken.
 
 ## Fortschritt
 
-Phase 1: Projektstruktur, Design und Launcher-Grundlage
-
-- [x] Design (Farben, Glow, Animationen)
-- [x] Einstellungen: Sprache, RAM, Spielverzeichnis, Animationen (gespeichert, geprüft, getestet)
-- [x] Versionsliste aus dem offiziellen Mojang-Manifest (1.8.9, 1.12.2, 1.16.5, 1.20.1, 1.21.x), Auswahl wird gespeichert
-- [x] Phase 2: Microsoft-Login (OAuth + PKCE, Xbox/XSTS/Minecraft, Besitzprüfung), Account Manager, Tokens verschlüsselt (Windows DPAPI via Electron safeStorage). Braucht eine eigene Azure-Client-ID, siehe unten
+- [x] Phase 1: Design, Einstellungen, Versionsliste
+- [x] Phase 2: Microsoft-Login (OAuth + PKCE, Xbox/XSTS/Minecraft, Besitzprüfung), Account Manager, Tokens verschlüsselt (Windows DPAPI)
 - [x] Phase 3: Vanilla, Fabric, Forge und NeoForge installieren und starten, RAM/JVM/Auflösung/FPS-Limit, Konsole, Absturzerkennung
-- [ ] Phase 4: Mod Manager und Texture Packs
-- [ ] Phase 5: PvP-Module und In-Game-GUI
-- [ ] Phase 6: Updates und Performance
-- [ ] Phase 7: Windows-Build und Abschlusstests
+- [x] Phase 4: Mod Manager (Modrinth, CurseForge, Konfliktprüfung), Texture Packs, MUWEIDE PvP Default Pack
+- [x] Phase 5: Modulsystem im Launcher (17 Module, Einstellungen, Speicherung). Spiel-Mod (Fabric 1.21.x) siehe `client-mod/`, **noch nicht kompiliert**
+- [x] Phase 6: Signierte Updates (Ed25519, SHA-256, Rollback-Erkennung). Brauchen einen eigenen Schlüssel, siehe unten
+- [~] Phase 7: Windows-Build läuft über GitHub Actions (`.github/workflows/build.yml`), wurde noch nicht ausgeführt
+
+## Nicht umgesetzt
+
+Hit-Farbe, Motion Blur, Nametags, FPS-Optimierungen (brauchen Eingriffe in den Spielcode oder Shader). Für mehr FPS: Sodium und Lithium über die Mod-Seite installieren. Die Spiel-Module laufen nur mit Fabric auf Minecraft 1.21.x. Die Seiten General/Minecraft/Launcher/Graphics/Performance/Modules/Accounts/Updates sind in eine Einstellungsseite plus Accounts- und Modulseite zusammengefasst. Es gibt keine eigene Updates-Seite, nur ein Hinweisbanner und einen Knopf in den Einstellungen.
+
+## Updates einrichten
+
+1. `node tools/keygen.js` erzeugt `update-private.pem` (geheim halten, steht in `.gitignore`) und `update-public.pem`
+2. Inhalt von `update-public.pem` in `src/main/updatekey.js` bei `PUBLIC_KEY` eintragen
+3. Nach `npm run build`: `node tools/sign-update.js dist/MUWEIDE-CLIENT-Setup-X.Y.Z.exe X.Y.Z <Download-URL>`
+4. Installer, `update.json` und `update.json.sig` in einem GitHub-Release hochladen
+
+Ohne Schlüssel sind Updates ausgeschaltet. Das Repository muss für Updates öffentlich sein (oder `MANIFEST_URL` zeigt auf einen anderen Host aus der Erlaubnisliste in `src/main/updater.js`).
 
 ## Microsoft-Client-ID
 
