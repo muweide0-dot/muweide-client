@@ -25,6 +25,7 @@
       document.body.dataset.theme = s.theme;
       document.body.classList.toggle('no-anim', !s.animations);
       document.querySelectorAll('[data-i18n]').forEach((el) => (el.textContent = App.t(el.dataset.i18n)));
+      document.querySelectorAll('[data-i18n-ph]').forEach((el) => (el.placeholder = App.t(el.dataset.i18nPh)));
       App.$('clientVersion').textContent = 'v' + App.state.info.version;
       App.onRender.forEach((fn) => fn());
     },

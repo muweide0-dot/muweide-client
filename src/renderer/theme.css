@@ -71,3 +71,30 @@ button:disabled { opacity: .5; cursor: default; }
 .console { height: 180px; overflow-y: auto; margin: 6px 0 0; padding: 12px; background: var(--bg); border-radius: 10px; font: 12px/1.5 Consolas, monospace; color: #c9c9d6; white-space: pre-wrap; }
 .item .row { gap: 8px; }
 .item .row button { padding: 8px 14px; }
+
+/* Mods und Packs */
+.list.wide { max-width: 760px; }
+.item.bad { border-color: #ff7b86; }
+.item.off { opacity: .6; }
+.problem { color: #ffb86b; font-size: 12px; margin-top: 4px; }
+.packicon { width: 48px; height: 48px; border-radius: 8px; background: var(--bg); image-rendering: pixelated; }
+.item small { display: inline-block; }
+
+/* Module */
+.tabs { display: flex; gap: 8px; margin-bottom: 14px; }
+.tab { background: var(--bg2); color: var(--muted); border: 1px solid #1c1c2b; border-radius: 10px; padding: 9px 18px; cursor: pointer; }
+.tab.active { color: #fff; border-color: var(--primary); box-shadow: 0 0 14px var(--glow); }
+.item.mod { flex-direction: column; align-items: stretch; gap: 12px; }
+.modhead { display: flex; align-items: center; gap: 14px; }
+.modhead b { flex: 1; }
+.modsettings { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 10px 18px; }
+.setting { margin: 0; text-transform: none; letter-spacing: 0; font-size: 12px; }
+.setting input[type=number], .setting select { margin-top: 4px; padding: 7px 9px; }
+.setting input[type=color] { display: block; margin-top: 4px; width: 100%; height: 32px; background: none; border: 1px solid #25253a; border-radius: 8px; }
+.setting input[type=checkbox] { display: block; margin-top: 8px; }
+.switch { position: relative; width: 44px; height: 24px; margin: 0; }
+.switch input { opacity: 0; width: 0; height: 0; }
+.slider { position: absolute; inset: 0; background: #25253a; border-radius: 24px; cursor: pointer; transition: background .2s; }
+.slider::before { content: ""; position: absolute; width: 18px; height: 18px; left: 3px; top: 3px; background: #fff; border-radius: 50%; transition: transform .2s; }
+.switch input:checked + .slider { background: var(--primary); box-shadow: 0 0 12px var(--glow); }
+.switch input:checked + .slider::before { transform: translateX(20px); }

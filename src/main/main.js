@@ -4,9 +4,13 @@ const { createStore } = require('./settings');
 const { fetchVersions } = require('./versions');
 const { createAuth } = require('./msauth');
 const { createAccounts } = require('./accounts');
-const { play } = require('./launcher');
+const { play, instanceDir } = require('./launcher');
+const { createModuleStore, MODULES, CATEGORIES, NOT_IMPLEMENTED } = require('./modules');
+const { listMods, toggleMod, removeMod } = require('./mods');
+const { modrinth, curseforge } = require('./modsources');
+const { listPacks, importPack, togglePack, removePack, ensureDefaultPack } = require('./packs');
 
-let win, store, accounts, busy = false, game = null;
+let win, store, accounts, moduleStore, busy = false, game = null;
 
 const gameDir = () => store.get().gameDir || path.join(app.getPath('appData'), '.muweide');
 const send = (channel, data) => { if (win && !win.isDestroyed()) win.webContents.send(channel, data); };
@@ -47,7 +51,8 @@ handle('game:play', async () => {
   try {
     const session = await accounts.getSession(id, makeAuth());
     game = await play({
-      settings: store.get(), session, gameDir: gameDir(),
+      settings: store.get(), session, gameDir: gameDir(), modules: moduleStore,
+      ingameJar: path.join(process.resourcesPath || '', 'muweide-ingame.jar'),
       onProgress: (p) => send('game:progress', p),
       onLog: (line) => send('game:log', line),
       onExit: (r) => { busy = false; game = null; send('game:exit', r); },
@@ -55,10 +60,40 @@ handle('game:play', async () => {
   } catch (e) { busy = false; throw e; }
   return {};
 });
+ipcMain.handle('modules:get', () => ({ values: moduleStore.get(), defs: MODULES, categories: CATEGORIES, notImplemented: NOT_IMPLEMENTED }));
+ipcMain.handle('modules:update', (_e, patch) => moduleStore.update(patch));
+ipcMain.handle('modules:reset', (_e, id) => moduleStore.reset(id));
 ipcMain.handle('game:stop', () => { if (game) game.kill(); });
+
+// ---- Mods und Texture Packs (pro Version/Loader-Instanz) ----
+const inst = () => { const s = store.get(); return { s, dir: instanceDir(gameDir(), s.selectedVersion, s.loader) }; };
+const ctx = () => { const { s, dir } = inst(); return { s, dir, mods: path.join(dir, 'mods'), packs: path.join(dir, 'resourcepacks'), opts: { mc: s.selectedVersion, loader: s.loader } }; };
+const needLoader = (s) => { if (s.loader === 'vanilla') throw new Error('Mods brauchen Fabric, Forge oder NeoForge. Bitte unter Versionen einen Loader wählen.'); };
+
+handle('mods:list', () => { const c = ctx(); return { mods: listMods(c.mods, c.opts), vanilla: c.s.loader === 'vanilla' }; });
+handle('mods:toggle', (file) => { toggleMod(ctx().mods, file); return {}; });
+handle('mods:remove', (file) => { removeMod(ctx().mods, file); return {}; });
+handle('mods:search', async (source, query) => {
+  const c = ctx(); needLoader(c.s);
+  return { hits: source === 'curseforge' ? await curseforge.search(query, { ...c.opts, key: c.s.curseforgeKey }) : await modrinth.search(query, c.opts) };
+});
+handle('mods:install', async (source, id) => {
+  const c = ctx(); needLoader(c.s);
+  const files = source === 'curseforge' ? await curseforge.install(id, c.mods, { ...c.opts, key: c.s.curseforgeKey }) : await modrinth.install(id, c.mods, c.opts);
+  return { files };
+});
+handle('packs:list', () => { const c = ctx(); ensureDefaultPack(c.packs, c.opts.mc); return { packs: listPacks(c.packs, c.dir, c.opts.mc) }; });
+handle('packs:toggle', (file, on) => { const c = ctx(); togglePack(c.dir, file, c.opts.mc, !!on); return {}; });
+handle('packs:remove', (file) => { const c = ctx(); removePack(c.packs, c.dir, file, c.opts.mc); return {}; });
+handle('packs:import', async (_a, e) => {
+  const res = await dialog.showOpenDialog(BrowserWindow.fromWebContents(e.sender), { filters: [{ name: 'Resource Pack', extensions: ['zip'] }], properties: ['openFile'] });
+  if (res.canceled) return { canceled: true };
+  return { file: importPack(res.filePaths[0], ctx().packs) };
+});
 
 app.whenReady().then(() => {
   store = createStore(path.join(app.getPath('userData'), 'settings.json'));
+  moduleStore = createModuleStore(path.join(app.getPath('userData'), 'modules.json'));
   accounts = createAccounts(path.join(app.getPath('userData'), 'accounts.json'), cipher);
   win = new BrowserWindow({
     width: 1100, height: 700, minWidth: 940, minHeight: 600, autoHideMenuBar: true,

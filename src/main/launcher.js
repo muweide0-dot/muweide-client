@@ -1,4 +1,5 @@
 // Ablauf "Spielen": installieren -> Loader -> Java prüfen -> starten
+const fs = require('fs');
 const path = require('path');
 const { installVersion, loadVersion, resolveLibraries, extractNatives } = require('./install');
 const { ensureLoader } = require('./loaders');
@@ -8,7 +9,7 @@ const { buildLaunch, checkJava, applyOptions, run } = require('./launch');
 const instanceDir = (gameDir, mc, loader) => path.join(gameDir, 'instances', `${mc}-${loader}`);
 
 // settings: gespeicherte Einstellungen, session: { token, uuid, name }, gameDir: aufgelöstes Spielverzeichnis
-async function play({ settings, session, gameDir, fetch, onProgress, onLog, onExit }) {
+async function play({ settings, session, gameDir, fetch, onProgress, onLog, onExit, modules, ingameJar }) {
   const mc = settings.selectedVersion;
   const java0 = checkJava(settings.javaPath, 8);
   if (!java0.ok) throw new Error(java0.error);
@@ -26,6 +27,12 @@ async function play({ settings, session, gameDir, fetch, onProgress, onLog, onEx
   const libs = resolveLibraries(version);
   if (libs.some((l) => l.native)) extractNatives(gameDir, version, libs);
   applyOptions(inst, { maxFps: settings.fpsLimit });
+  if (modules) modules.exportTo(inst);
+  // Spiel-Mod nur mit Fabric auf 1.21.x und nur, wenn sie mitgeliefert wurde
+  if (ingameJar && settings.loader === 'fabric' && /^1\.21(\.|$)/.test(mc) && fs.existsSync(ingameJar)) {
+    fs.mkdirSync(path.join(inst, 'mods'), { recursive: true });
+    fs.copyFileSync(ingameJar, path.join(inst, 'mods', 'muweide-ingame.jar'));
+  }
 
   const cmd = buildLaunch({ version, gameDir, instanceDir: inst, session, javaPath: java.bin,
     ramMb: settings.ramMb, jvmArgs: settings.jvmArgs, width: settings.width, height: settings.height });

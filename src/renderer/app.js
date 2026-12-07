@@ -131,7 +131,7 @@ $('saveSettings').onclick = async () => {
   const r = await App.saveSettings({
     language: $('setLanguage').value, theme: $('setTheme').value, ramMb: Number($('setRam').value), fpsLimit: Number($('setFps').value),
     width: Number($('setWidth').value), height: Number($('setHeight').value), javaPath: $('setJava').value.trim(),
-    jvmArgs: $('setJvm').value.trim(), gameDir: dir === App.state.info.defaultGameDir ? '' : dir, animations: $('setAnim').checked,
+    jvmArgs: $('setJvm').value.trim(), curseforgeKey: $('setCfKey').value.trim(), gameDir: dir === App.state.info.defaultGameDir ? '' : dir, animations: $('setAnim').checked,
   });
   App.say($('settingsMsg'), r.ok ? t('saved') : r.error, !r.ok);
 };
@@ -141,7 +141,7 @@ App.onRender.push(() => {
   $('setLanguage').value = s.language; $('setTheme').value = s.theme; $('setRam').value = s.ramMb; $('setFps').value = s.fpsLimit;
   $('setWidth').value = s.width; $('setHeight').value = s.height; $('setJava').value = s.javaPath; $('setJvm').value = s.jvmArgs;
   $('setDir').value = s.gameDir || info.defaultGameDir; $('setAnim').checked = s.animations;
-  $('setClientId').value = s.msClientId; $('setLoader').value = s.loader;
+  $('setCfKey').value = s.curseforgeKey; $('setClientId').value = s.msClientId; $('setLoader').value = s.loader;
   renderHome();
 });
 
