@@ -1,4 +1,4 @@
-# Shell items: account menu entries, bell, bug button, maximized frame. VELO_GATE_SCRIPT=$PWD/scripts/shell.txt ./run.sh "01-home"
+# Shell items: account menu entries, bell, bug button, maximized frame. QRX_GATE_SCRIPT=$PWD/scripts/shell.txt ./run.sh "01-home"
 sh0-settle wait:3000
 sh1-account class:nav-account;wait:800
 sh2-account-skins text:Skins;wait:2500

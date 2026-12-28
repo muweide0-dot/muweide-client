@@ -48,10 +48,10 @@ Signed in with a full library, memory and start time will be higher. Phase 0 mea
 
 ## Architecture
 
-- `velo-core`: sign-in, downloads, versions, launching, instances, mods, Doctor, updater. No UI. Fully testable offline.
-- `velo-ui`: design tokens (generated from `launcher.css`), a small widget set of our own, one module per screen.
-- `velo-3d`: skin, cloak, wings and pet previews.
-- `velo-arcade`: the Home game, including co-op.
+- `qrx-core`: sign-in, downloads, versions, launching, instances, mods, Doctor, updater. No UI. Fully testable offline.
+- `qrx-ui`: design tokens (generated from `launcher.css`), a small widget set of our own, one module per screen.
+- `qrx-3d`: skin, cloak, wings and pet previews.
+- `qrx-arcade`: the Home game, including co-op.
 - Same data folder and file formats as today, so users switch (and switch back) without losing anything. Server API unchanged.
 
 ## How "100% the same" is enforced
@@ -68,7 +68,7 @@ Signed in with a full library, memory and start time will be higher. Phase 0 mea
 |---|---|---|
 | 0 | Capture tool, reference set, inventory, signed-in measurements | Every screen and state is listed and captured |
 | 1 | **Spike:** Home only (glass, side nav, 3D player, Play) | Passes the visual gate on Linux and Windows and hits the start/memory targets. **Go / no-go** |
-| 2 | `velo-core` | Same results as Java on recorded cases (saved crash reports replayed through Doctor, launch command compared) |
+| 2 | `qrx-core` | Same results as Java on recorded cases (saved crash reports replayed through Doctor, launch command compared) |
 | 3 | Screens, one by one: Profiles, Library, Mods, Locker, Store, Settings, dialogs | Each passes the gate |
 | 4 | Arcade and easter eggs | Play-tested against the original |
 | 5 | Installers, signing, auto-update **from the Java launcher** | An old install updates itself on all three systems |

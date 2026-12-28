@@ -1,10 +1,10 @@
-package net.veloclient.velo.client.voice;
+package net.qrxclient.qrx.client.voice;
 
 import io.github.jaredmdobson.concentus.OpusApplication;
 import io.github.jaredmdobson.concentus.OpusEncoder;
 import io.github.jaredmdobson.concentus.OpusSignal;
-import net.veloclient.velo.client.voice.dsp.EchoCanceller;
-import net.veloclient.velo.client.voice.dsp.Fft;
+import net.qrxclient.qrx.client.voice.dsp.EchoCanceller;
+import net.qrxclient.qrx.client.voice.dsp.Fft;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -431,7 +431,7 @@ public final class VoiceBench {
 		System.out.printf("%-28s rms %6.1f  strongest narrow peak: %s%n", "input", rmsDb(pcm, 2 * FS, n), peaks(pcm, 2 * FS, n));
 		// NS only
 		float[] w = in.clone();
-		new net.veloclient.velo.client.voice.dsp.NoiseSuppressor().process(w, 0, n / FR * FR);
+		new net.qrxclient.qrx.client.voice.dsp.NoiseSuppressor().process(w, 0, n / FR * FR);
 		short[] ns = toPcm(w);
 		System.out.printf("%-28s rms %6.1f  strongest narrow peak: %s%n", "noise suppressor only", rmsDb(ns, 2 * FS, n), peaks(ns, 2 * FS, n));
 		// AEC only, silent far end

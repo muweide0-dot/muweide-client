@@ -2,7 +2,7 @@
 
 The small backend that lets QRX_ Client users see *each other*: the "which
 client is this player using" badge (previously only ever shown next to your
-own name - see `VeloBadge`'s doc) and each other's equipped cosmetic cape now
+own name - see `QrxBadge`'s doc) and each other's equipped cosmetic cape now
 work for other QRX_ Client users too, as long as everyone involved is
 pointed at the same server.
 
@@ -51,9 +51,9 @@ pointed at the same server.
   read them, signed-in players can vote (one vote per account, changeable until the poll ends).
   Bug and crash reports from the game and the launcher go to `reports/` (one gzip'd JSON each,
   with the player's message, versions, system, mods, log tail and crash report) - signing in is
-  optional, limited to 4 per 10 minutes / 20 per day per player or IP. Owners (`VELO_OWNERS`)
+  optional, limited to 4 per 10 minutes / 20 per day per player or IP. Owners (`QRX_OWNERS`)
   write posts/polls and read reports in the launcher's News tab; scripts can use the
-  `X-QRX_-Admin-Token: $VELO_ADMIN_TOKEN` header on the `/v1/admin/news/*` and
+  `X-QRX_-Admin-Token: $QRX_ADMIN_TOKEN` header on the `/v1/admin/news/*` and
   `/v1/admin/reports*` endpoints instead.
 
 ## Running it
@@ -62,14 +62,14 @@ Requires a JDK 21+ to run (nothing else - Gson is bundled into the jar).
 
 ```bash
 ./gradlew :server:shadowJar
-java -jar server/build/libs/velo-server.jar
+java -jar server/build/libs/qrx-server.jar
 ```
 
 By default it listens on port `8787` on all interfaces. Override with the
-`VELO_SERVER_PORT` environment variable:
+`QRX_SERVER_PORT` environment variable:
 
 ```bash
-VELO_SERVER_PORT=9000 java -jar server/build/libs/velo-server.jar
+QRX_SERVER_PORT=9000 java -jar server/build/libs/qrx-server.jar
 ```
 
 **No other file is needed alongside the jar.** Configuration is three
@@ -78,9 +78,9 @@ file to create:
 
 | Variable | Default | What it does |
 |---|---|---|
-| `VELO_SERVER_PORT` | `8787` | Port to listen on |
-| `VELO_DATA_DIR` | `./data` (relative to the working directory) | Where uploaded custom capes (`capes/`, `capes.json`, `banned-capes.json`) and friends/messages (`social.json`) are stored |
-| `VELO_ADMIN_TOKEN` | unset (admin endpoint disabled) | Secret for removing a player's custom cape (see "Moderation") |
+| `QRX_SERVER_PORT` | `8787` | Port to listen on |
+| `QRX_DATA_DIR` | `./data` (relative to the working directory) | Where uploaded custom capes (`capes/`, `capes.json`, `banned-capes.json`) and friends/messages (`social.json`) are stored |
+| `QRX_ADMIN_TOKEN` | unset (admin endpoint disabled) | Secret for removing a player's custom cape (see "Moderation") |
 
 Online sessions still live only in memory; custom capes and friends/messages
 are written to the data directory (back it up).
@@ -89,13 +89,13 @@ are written to the data directory (back it up).
 
 ```bash
 ./gradlew :server:shadowJar          # on your dev machine
-# copy server/build/libs/velo-server.jar to /opt/velo-server/ (e.g. Termius SFTP), then:
-sudo systemctl restart velo-server
+# copy server/build/libs/qrx-server.jar to /opt/qrx-server/ (e.g. Termius SFTP), then:
+sudo systemctl restart qrx-server
 curl https://your.domain/v1/health   # {"status":"ok",...}
 ```
 
 A `502 Bad Gateway` from the reverse proxy means this process isn't running
-or isn't on the port the proxy forwards to - see `journalctl -u velo-server`. (A reverse
+or isn't on the port the proxy forwards to - see `journalctl -u qrx-server`. (A reverse
 proxy like Caddy, below, keeps its own config, but that's a separate process
 running next to this one, not something this jar reads.)
 
@@ -109,19 +109,19 @@ curl http://localhost:8787/v1/health
 ### Running it in the background (systemd)
 
 ```ini
-# /etc/systemd/system/velo-server.service
+# /etc/systemd/system/qrx-server.service
 [Unit]
 Description=QRX_ Client server
 After=network.target
 
 [Service]
-ExecStart=/usr/bin/java -jar /opt/velo-server/velo-server.jar
-WorkingDirectory=/opt/velo-server
+ExecStart=/usr/bin/java -jar /opt/qrx-server/qrx-server.jar
+WorkingDirectory=/opt/qrx-server
 Restart=on-failure
-Environment=VELO_SERVER_PORT=8787
-Environment=VELO_DATA_DIR=/opt/velo-server/data
-Environment=VELO_ADMIN_TOKEN=change-me-to-a-long-random-string
-User=velo-server
+Environment=QRX_SERVER_PORT=8787
+Environment=QRX_DATA_DIR=/opt/qrx-server/data
+Environment=QRX_ADMIN_TOKEN=change-me-to-a-long-random-string
+User=qrx-server
 NoNewPrivileges=true
 
 [Install]
@@ -129,13 +129,13 @@ WantedBy=multi-user.target
 ```
 
 ```bash
-sudo mkdir -p /opt/velo-server/data
-sudo cp server/build/libs/velo-server.jar /opt/velo-server/
-sudo useradd --system --no-create-home velo-server || true
-sudo chown -R velo-server:velo-server /opt/velo-server/data
+sudo mkdir -p /opt/qrx-server/data
+sudo cp server/build/libs/qrx-server.jar /opt/qrx-server/
+sudo useradd --system --no-create-home qrx-server || true
+sudo chown -R qrx-server:qrx-server /opt/qrx-server/data
 sudo systemctl daemon-reload
-sudo systemctl enable --now velo-server
-sudo journalctl -u velo-server -f   # logs
+sudo systemctl enable --now qrx-server
+sudo journalctl -u qrx-server -f   # logs
 ```
 
 ### Firewall / networking
@@ -185,7 +185,7 @@ adding one more site to the proxy you already have instead of running a
 second one.
 
 **Before any of this**, the domain needs to actually resolve to this
-machine: create an `A` record (or `AAAA` for IPv6) for `velo.yourdomain.com`
+machine: create an `A` record (or `AAAA` for IPv6) for `qrx.yourdomain.com`
 pointing at this server's public IP, with whoever hosts your domain's DNS.
 Caddy's automatic HTTPS won't work until that resolves - it proves ownership
 by having Let's Encrypt reach the domain, so a DNS record that doesn't point
@@ -215,7 +215,7 @@ contents with:
 
 ```
 # /etc/caddy/Caddyfile
-velo.yourdomain.com {
+qrx.yourdomain.com {
 	reverse_proxy localhost:8787
 }
 ```
@@ -231,20 +231,20 @@ starts Caddy in the foreground of your current terminal and stops the
 moment you close it or press Ctrl+C, which is fine for a quick local test
 but not for something meant to stay up. The systemd service the apt package
 already set up in step 1 is the persistent equivalent (same idea as the
-`velo-server.service` above) - `reload` just tells that already-running
+`qrx-server.service` above) - `reload` just tells that already-running
 instance to re-read the Caddyfile, no restart/downtime needed.
 
 Check it worked:
 
 ```bash
-curl -I https://velo.yourdomain.com/v1/health
+curl -I https://qrx.yourdomain.com/v1/health
 # HTTP/2 200 with a valid certificate - if this hangs or errors, check
 # `sudo journalctl -u caddy -f` and confirm the DNS record above has
-# actually propagated (`dig velo.yourdomain.com` should show this
+# actually propagated (`dig qrx.yourdomain.com` should show this
 # server's IP).
 ```
 
-Then point the mod at `https://velo.yourdomain.com` instead of the bare
+Then point the mod at `https://qrx.yourdomain.com` instead of the bare
 `http://host:8787` address (see the client-side setup below).
 
 ### qrx.invalid (the official setup): one script
@@ -257,8 +257,8 @@ sudo CERTBOT_EMAIL=you@example.com tools/server/setup-domains.sh            # ad
 ```
 
 It installs `tools/server/nginx/*.conf`, gets the certificates, creates `/var/www/qrx.invalid` and sets
-`VELO_PUBLIC_URL=https://api.qrx.invalid` on `velo-server.service`. The website is then uploaded from your PC
-with `velo-site/deploy.sh user@server`. The manual steps below are the same thing by hand.
+`QRX_PUBLIC_URL=https://api.qrx.invalid` on `qrx-server.service`. The website is then uploaded from your PC
+with `qrx-site/deploy.sh user@server`. The manual steps below are the same thing by hand.
 
 ### Already running nginx? Use that instead
 
@@ -360,7 +360,7 @@ server de-duplicates by transaction id, so views can't be faked from the client.
 always comes from `store.json`, never from the callback.
 
 1. Sign up as a publisher at <https://www.ayetstudios.com> (*Publishers -> Sign up*).
-2. *Placements -> Add placement*: type **Website**, URL = your `VELO_PUBLIC_URL`
+2. *Placements -> Add placement*: type **Website**, URL = your `QRX_PUBLIC_URL`
    (the ad page is `https://YOUR-SERVER/rewards/ad`). Note the numeric **placement id**.
 3. In that placement, add an **AdSlot** of type **Rewarded Video**. Note its **name** (that's `AYET_ADSLOT`).
 4. *Callback URL* of the placement/adslot:
@@ -375,7 +375,7 @@ lower; that's fine to start with.
 
 ### 3. Owners
 
-`VELO_OWNERS` lists who gets the owner tools (launcher: *QRX_ Coins -> Owner tools*; in game:
+`QRX_OWNERS` lists who gets the owner tools (launcher: *QRX_ Coins -> Owner tools*; in game:
 *QRX_ Coins* screen): give/take coins, give/remove cosmetics, look up a player's balance and
 ledger. Comma-separated Minecraft UUIDs (recommended - names can change) or usernames.
 
@@ -383,8 +383,8 @@ ledger. Comma-separated Minecraft UUIDs (recommended - names can change) or user
 
 | Variable | What it does |
 |---|---|
-| `VELO_PUBLIC_URL` | Public https address of this server, e.g. `https://client.example.net` (needed for checkout return pages and the ad page) |
-| `VELO_OWNERS` | Owner accounts, e.g. `069a79f444e94726a5befca90e38aaf5,Velo2k` |
+| `QRX_PUBLIC_URL` | Public https address of this server, e.g. `https://client.example.net` (needed for checkout return pages and the ad page) |
+| `QRX_OWNERS` | Owner accounts, e.g. `069a79f444e94726a5befca90e38aaf5,Qrx2k` |
 | `TEBEX_PUBLIC_TOKEN` | The Tebex webstore's public token, Headless API (enables buying coins and QRX_+; package ids in StoreConfig / store.json `tebexPackages`) |
 | `TEBEX_WEBHOOK_SECRET` | Verifies Tebex webhooks (required for coins to be credited) |
 | `AYET_PLACEMENT_ID` / `AYET_ADSLOT` / `AYET_API_KEY` | Rewarded ads (ayeT-Studios placement id, rewarded-video adslot name, publisher API key) |
@@ -393,8 +393,8 @@ With systemd, put them in the unit (or an `EnvironmentFile=` only root can read)
 
 ```ini
 [Service]
-Environment=VELO_PUBLIC_URL=https://client.example.net
-Environment=VELO_OWNERS=YOUR-UUID
+Environment=QRX_PUBLIC_URL=https://client.example.net
+Environment=QRX_OWNERS=YOUR-UUID
 Environment=TEBEX_PUBLIC_TOKEN=...
 Environment=TEBEX_WEBHOOK_SECRET=...
 Environment=AYET_PLACEMENT_ID=...
@@ -444,7 +444,7 @@ Adding a new pair of wings:
 ```bash
 python3 tools/cosmetics/import_wings.py <meshy.glb> <id> "<Name>" --collection <id> --accent "#rrggbb" --price 2500
 # -> server/cosmetics-seed/ (status "testing"); then put it on the running server:
-python3 tools/cosmetics/publish_wings.py <id>   # needs VELO_SERVER_URL + VELO_ADMIN_TOKEN (env or .env)
+python3 tools/cosmetics/publish_wings.py <id>   # needs QRX_SERVER_URL + QRX_ADMIN_TOKEN (env or .env)
 ```
 
 `server/cosmetics-seed/seed.json` is also bundled into the jar: anything in it that the catalog
@@ -459,28 +459,28 @@ Environment variables (all optional):
 
 | Variable | What |
 |---|---|
-| `VELO_DISCORD_INVITE` | your Discord invite link, shown next to the link code in QRX_ Client |
-| `VELO_DISCORD_DONATIONS_WEBHOOK` | channel webhook: every paid Tebex coin pack is announced with the buyer's skin (mc-heads.net), what they wear (needs them in game), their collection, and their wings' picture (needs `VELO_PUBLIC_URL`) |
-| `VELO_DISCORD_REPORTS_WEBHOOK` | channel webhook: every bug / crash report |
-| `VELO_DISCORD_PLAYER_REPORTS_WEBHOOK` | channel webhook (staff only): every player report from friends / party chat, with the attached messages if the reporter agreed |
+| `QRX_DISCORD_INVITE` | your Discord invite link, shown next to the link code in QRX_ Client |
+| `QRX_DISCORD_DONATIONS_WEBHOOK` | channel webhook: every paid Tebex coin pack is announced with the buyer's skin (mc-heads.net), what they wear (needs them in game), their collection, and their wings' picture (needs `QRX_PUBLIC_URL`) |
+| `QRX_DISCORD_REPORTS_WEBHOOK` | channel webhook: every bug / crash report |
+| `QRX_DISCORD_PLAYER_REPORTS_WEBHOOK` | channel webhook (staff only): every player report from friends / party chat, with the attached messages if the reporter agreed |
 
 Linking: a signed-in player asks `POST /v1/discord/code` (QRX_ Client does) and pastes the copied code in the
 Discord channel configured with `/setup link-channel`. The bot deletes the code message before redeeming it
 at `POST /v1/admin/discord/link`, which records the link in `discord-links.json` and gives **QRX_ Neon**
-(`cape_velo_neon`, `unlock: "discord"` - such an item is never sold, whatever its status). The bot and server
-must use the same `VELO_ADMIN_TOKEN`; a 403 from the link endpoint means those values do not match. See `bot/README.md`.
+(`cape_qrx_neon`, `unlock: "discord"` - such an item is never sold, whatever its status). The bot and server
+must use the same `QRX_ADMIN_TOKEN`; a 403 from the link endpoint means those values do not match. See `bot/README.md`.
 
 ## Staff, service bans and player reports
 
 Staff come from Discord roles: the bot posts the list to `POST /v1/admin/staff/sync` (admin token) every 5 minutes;
-it's kept in `staff.json`. Staff get `cape_velo_staff` and count as QRX_+ while they're staff. Levels:
+it's kept in `staff.json`. Staff get `cape_qrx_staff` and count as QRX_+ while they're staff. Levels:
 
-- **mod** - `/velostaff <player>` in game: `POST /v1/staff/lookup`, `POST /v1/staff/censor-cape` (removes and bans a custom cape).
+- **mod** - `/qrxstaff <player>` in game: `POST /v1/staff/lookup`, `POST /v1/staff/censor-cape` (removes and bans a custom cape).
 - **admin** (and owners) - also `POST /v1/staff/ban` / `unban` (online-service bans: friends, custom capes, parties; with
   a duration and reason) and the reports queue: `GET /v1/staff/reports?status=`, `POST /v1/staff/reports/resolve`.
 
 Players report friend / party chat with `POST /v1/social/report` (6 per hour); the last 25 messages are attached only
-when they tick the box. Each report goes to `VELO_DISCORD_PLAYER_REPORTS_WEBHOOK`. Chats aren't monitored.
+when they tick the box. Each report goes to `QRX_DISCORD_PLAYER_REPORTS_WEBHOOK`. Chats aren't monitored.
 
 The bot also uses `POST /v1/admin/discord/booster` (14 days QRX_+ and `cape_booster`, once per boost),
 `POST /v1/admin/discord/grant` (giveaway prizes: coins, QRX_+ days or an item) and the public
@@ -497,9 +497,9 @@ hourly-checked, once per 30 days of membership. Members' badge flag rides on `/v
 
 | Variable | What |
 |---|---|
-| `VELO_PLUS_SIGNING_KEY` | Ed25519 private key (PKCS#8, base64): signs the proof (`GET /v1/plus/token`, valid up to a week) the game checks offline. The matching public key is built into the mod (`assets/velo-client/plus/public.key`) |
-| `VELO_SITE_URL` | where share links point (default `https://qrx.invalid`) |
-| `VELO_RELAY_PORT` / `VELO_RELAY_HOST` | World Hosting relay: TCP port (default `25600`, must be open in the firewall - it is **not** HTTP and doesn't go through Caddy/nginx) and the host name clients connect to (default `api.qrx.invalid`) |
+| `QRX_PLUS_SIGNING_KEY` | Ed25519 private key (PKCS#8, base64): signs the proof (`GET /v1/plus/token`, valid up to a week) the game checks offline. The matching public key is built into the mod (`assets/qrx-client/plus/public.key`) |
+| `QRX_SITE_URL` | where share links point (default `https://qrx.invalid`) |
+| `QRX_RELAY_PORT` / `QRX_RELAY_HOST` | World Hosting relay: TCP port (default `25600`, must be open in the firewall - it is **not** HTTP and doesn't go through Caddy/nginx) and the host name clients connect to (default `api.qrx.invalid`) |
 
 **QRX_+ features on the server** (all `PlusFeatureRoutes`):
 
@@ -510,7 +510,7 @@ hourly-checked, once per 30 days of membership. Members' badge flag rides on `/v
 - **Clips Pro share links** - `ClipShareService`, `<data>/clips/`: MP4 uploads streamed to disk (120 MB per clip, 1 GB and
   100 clips per member; the game re-encodes them small first), served at `qrx.invalid/c/<id>` (page with Discord/OG
   embed tags, `/c/<id>.mp4` with HTTP ranges). nginx needs `location ^~ /c/` on the site and a 128 MB body limit on
-  `/v1/clips/upload` (see `tools/server/nginx/velo.conf`). Deleted 30 days after a membership ends.
+  `/v1/clips/upload` (see `tools/server/nginx/qrx.conf`). Deleted 30 days after a membership ends.
 - **Animated custom capes** - GIF custom capes are accepted from members and only shown while they're members.
 - **World Hosting** - `WorldHostService`: a member's world registry plus the TCP relay. Guests need no QRX_+. Access is
   checked before a ticket is handed out (invited / friend / party / let in after a knock / public). Public worlds are
@@ -533,14 +533,14 @@ default - **no setup needed** for that case, nothing to create by hand.
 Only touch this if you're running your own server instead (e.g. testing
 locally, or a different community's deployment):
 
-1. Launch the game once with the mod installed so `~/.velo-client/config/`
-   exists (`%APPDATA%\VeloClient\config\` on Windows).
+1. Launch the game once with the mod installed so `~/.qrx-client/config/`
+   exists (`%APPDATA%\QrxClient\config\` on Windows).
 2. Create (or edit) `network.json` in that folder - the only field is
    `serverUrl`:
 
    ```json
    {
-     "serverUrl": "https://velo.yourdomain.com"
+     "serverUrl": "https://qrx.yourdomain.com"
    }
    ```
 
@@ -554,7 +554,7 @@ locally, or a different community's deployment):
 
 ## API (for reference)
 
-All requests/responses are JSON. See `VeloServerApp.java` for the exact
+All requests/responses are JSON. See `QrxServerApp.java` for the exact
 handler code.
 
 | Method | Path                 | Body                              | Notes |
@@ -568,7 +568,7 @@ handler code.
 | POST   | `/v1/cape/upload`       | raw PNG bytes, `Authorization: Bearer <sessionToken>` (GIFs are refused: animated capes are Store-only) | Returns `{capeId: "custom:<sha256>"}` |
 | POST   | `/v1/cape/remove`       | `Authorization: Bearer <sessionToken>` | Removes your own custom cape |
 | GET    | `/v1/cape/<sha256>`     | -                                  | The cape image; immutable, cacheable forever |
-| POST   | `/v1/admin/cape/remove` | `{uuid}`, `Authorization: Bearer $VELO_ADMIN_TOKEN` | Removes a player's custom cape and bans that exact image |
+| POST   | `/v1/admin/cape/remove` | `{uuid}`, `Authorization: Bearer $QRX_ADMIN_TOKEN` | Removes a player's custom cape and bans that exact image |
 
 The heartbeat response also echoes the `capeId` the server accepted
 (`null` if it refused it, e.g. a `custom:` id that isn't that player's own
@@ -577,12 +577,12 @@ upload).
 ## Moderation
 
 Anyone signed in can upload a custom cape, so on a public server set
-`VELO_ADMIN_TOKEN`. To remove someone's cape (it disappears for everyone
+`QRX_ADMIN_TOKEN`. To remove someone's cape (it disappears for everyone
 within ~20 s, and the same image can't be re-uploaded):
 
 ```bash
-curl -X POST https://velo.yourdomain.com/v1/admin/cape/remove \
-  -H "Authorization: Bearer $VELO_ADMIN_TOKEN" \
+curl -X POST https://qrx.yourdomain.com/v1/admin/cape/remove \
+  -H "Authorization: Bearer $QRX_ADMIN_TOKEN" \
   -d '{"uuid":"<player uuid, dashed or not>"}'
 ```
 
@@ -608,11 +608,11 @@ git clone <this repo> && cd <repo>
 tools/server/migrate.sh pull root@old-server      # packs there, copies here, restores and starts the services
 tools/server/migrate.sh check https://your.domain # after pointing DNS at the new machine
 # then stop the old services so nothing runs twice (the bot especially):
-#   sudo systemctl disable --now velo-server velo-bot
+#   sudo systemctl disable --now qrx-server qrx-bot
 ```
 
 `pack` / `restore` / `push` do the single steps (see the header of the script). Paths default to this README's layout
-(`/opt/velo-server`, service `velo-server`; the bot in `/opt/velo-bot`, service `velo-bot`) - override with `SERVER_DIR`,
+(`/opt/qrx-server`, service `qrx-server`; the bot in `/opt/qrx-bot`, service `qrx-bot`) - override with `SERVER_DIR`,
 `BOT_DIR`, `SERVER_UNIT`, `BOT_UNIT`. The archive holds your secrets (admin token, Tebex keys, Discord token), so it is
 mode 600 and deleted after use. Nothing is removed on the old server. If the domain stays the same, launchers and games need no
-update; otherwise change `serverUrl` in `~/.velo-client/config/network.json` (and the launcher's default) to the new address.
+update; otherwise change `serverUrl` in `~/.qrx-client/config/network.json` (and the launcher's default) to the new address.

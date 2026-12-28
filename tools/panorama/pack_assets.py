@@ -1,7 +1,7 @@
 """
 Packs the Blender renders into the title-screen textures (see TitleScreenTheme#drawPanorama).
 
-  python3 pack_assets.py <render dir> <assets/velo-client/textures/gui/title>
+  python3 pack_assets.py <render dir> <assets/qrx-client/textures/gui/title>
 
 <render dir> holds base.png + accent.png (full panorama) and frames/base_N.png + frames/glow_N.png
 (the duel crop, N = 0..23). Glow layers are stored at half resolution and get alpha 1 wherever

@@ -1,0 +1,143 @@
+package net.qrxclient.qrx.client.mixin;
+
+//? if >=1.21.5 {
+import com.mojang.blaze3d.pipeline.RenderPipeline;
+//?}
+import net.qrxclient.qrx.client.gui.QrxFonts;
+import net.qrxclient.qrx.client.gui.widget.QrxStyle;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.injection.At;
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
+
+/**
+ * Inside QRX_ menus, input fields get the QRX_ look (recessed rounded box, accent ring when
+ * focused) instead of vanilla's gray beveled sprite - every QRX_ screen benefits without each one
+ * drawing its own field background. Outside QRX_ menus vanilla's sprite is drawn untouched.
+ *
+ * <p>Also: a borderless field (screens that draw their own box around it) puts its text at the
+ * very top of the widget in vanilla; inside QRX_ menus it's shifted to the vertical center.
+ */
+//? if <1.21.5 {
+/*// 1.21.1: this feature hooks a render system that came later - left out on 1.21.1.
+@Mixin(net.minecraft.client.MinecraftClient.class)
+public abstract class MenuInputFieldMixin {
+}
+*///?} else if <26.1 {
+@Mixin(net.minecraft.client.gui.widget.TextFieldWidget.class)
+public abstract class MenuInputFieldMixin {
+
+	@WrapOperation(method = "renderWidget", at = @At(value = "INVOKE",
+			target = "Lnet/minecraft/client/gui/DrawContext;drawGuiTexture(Lcom/mojang/blaze3d/pipeline/RenderPipeline;Lnet/minecraft/util/Identifier;IIII)V"))
+	private void qrx$menuField(net.minecraft.client.gui.DrawContext context, RenderPipeline pipeline,
+			net.minecraft.util.Identifier sprite, int x, int y, int width, int height, Operation<Void> original) {
+		var self = (net.minecraft.client.gui.widget.ClickableWidget) (Object) this;
+		if (QrxFonts.menuScope()) {
+			QrxStyle.drawInputField(context, x, y, width, height, self.isFocused(), self.isHovered());
+		} else {
+			original.call(context, pipeline, sprite, x, y, width, height);
+		}
+	}
+
+	@org.spongepowered.asm.mixin.injection.Inject(method = "renderWidget", at = @At("HEAD"))
+	private void qrx$centerStart(net.minecraft.client.gui.DrawContext context, int mouseX, int mouseY, float delta,
+			org.spongepowered.asm.mixin.injection.callback.CallbackInfo ci) {
+		var self = (net.minecraft.client.gui.widget.TextFieldWidget) (Object) this;
+		qrx$centered = QrxFonts.menuScope() && !self.drawsBackground() && self.getHeight() > 9;
+		if (qrx$centered) {
+			context.getMatrices().pushMatrix();
+			context.getMatrices().translate(0f, (self.getHeight() - 8) / 2f);
+		}
+	}
+
+	@org.spongepowered.asm.mixin.injection.Inject(method = "renderWidget", at = @At("RETURN"))
+	private void qrx$centerEnd(net.minecraft.client.gui.DrawContext context, int mouseX, int mouseY, float delta,
+			org.spongepowered.asm.mixin.injection.callback.CallbackInfo ci) {
+		if (qrx$centered) {
+			context.getMatrices().popMatrix();
+			qrx$centered = false;
+		}
+	}
+
+	@org.spongepowered.asm.mixin.Unique
+	private boolean qrx$centered;
+}
+//?} else if >=26.3 {
+/*@Mixin(net.minecraft.client.gui.components.EditBox.class)
+public abstract class MenuInputFieldMixin {
+
+	@WrapOperation(method = "extractWidgetRenderState", at = @At(value = "INVOKE",
+			target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;blitSprite(Lcom/mojang/renderpearl/api/pipeline/RenderPipeline;Lnet/minecraft/resources/Identifier;IIII)V"))
+	private void qrx$menuField(net.minecraft.client.gui.GuiGraphicsExtractor context, RenderPipeline pipeline,
+			net.minecraft.resources.Identifier sprite, int x, int y, int width, int height, Operation<Void> original) {
+		var self = (net.minecraft.client.gui.components.AbstractWidget) (Object) this;
+		if (QrxFonts.menuScope()) {
+			QrxStyle.drawInputField(context, x, y, width, height, self.isFocused(), self.isHovered());
+		} else {
+			original.call(context, pipeline, sprite, x, y, width, height);
+		}
+	}
+
+	@org.spongepowered.asm.mixin.injection.Inject(method = "extractWidgetRenderState", at = @At("HEAD"))
+	private void qrx$centerStart(net.minecraft.client.gui.GuiGraphicsExtractor context, int mouseX, int mouseY, float delta,
+			org.spongepowered.asm.mixin.injection.callback.CallbackInfo ci) {
+		var self = (net.minecraft.client.gui.components.EditBox) (Object) this;
+		qrx$centered = QrxFonts.menuScope() && !self.isBordered() && self.getHeight() > 9;
+		if (qrx$centered) {
+			context.pose().pushMatrix();
+			context.pose().translate(0f, (self.getHeight() - 8) / 2f);
+		}
+	}
+
+	@org.spongepowered.asm.mixin.injection.Inject(method = "extractWidgetRenderState", at = @At("RETURN"))
+	private void qrx$centerEnd(net.minecraft.client.gui.GuiGraphicsExtractor context, int mouseX, int mouseY, float delta,
+			org.spongepowered.asm.mixin.injection.callback.CallbackInfo ci) {
+		if (qrx$centered) {
+			context.pose().popMatrix();
+			qrx$centered = false;
+		}
+	}
+
+	@org.spongepowered.asm.mixin.Unique
+	private boolean qrx$centered;
+}
+*///?} else {
+/*@Mixin(net.minecraft.client.gui.components.EditBox.class)
+public abstract class MenuInputFieldMixin {
+
+	@WrapOperation(method = "extractWidgetRenderState", at = @At(value = "INVOKE",
+			target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;blitSprite(Lcom/mojang/blaze3d/pipeline/RenderPipeline;Lnet/minecraft/resources/Identifier;IIII)V"))
+	private void qrx$menuField(net.minecraft.client.gui.GuiGraphicsExtractor context, RenderPipeline pipeline,
+			net.minecraft.resources.Identifier sprite, int x, int y, int width, int height, Operation<Void> original) {
+		var self = (net.minecraft.client.gui.components.AbstractWidget) (Object) this;
+		if (QrxFonts.menuScope()) {
+			QrxStyle.drawInputField(context, x, y, width, height, self.isFocused(), self.isHovered());
+		} else {
+			original.call(context, pipeline, sprite, x, y, width, height);
+		}
+	}
+
+	@org.spongepowered.asm.mixin.injection.Inject(method = "extractWidgetRenderState", at = @At("HEAD"))
+	private void qrx$centerStart(net.minecraft.client.gui.GuiGraphicsExtractor context, int mouseX, int mouseY, float delta,
+			org.spongepowered.asm.mixin.injection.callback.CallbackInfo ci) {
+		var self = (net.minecraft.client.gui.components.EditBox) (Object) this;
+		qrx$centered = QrxFonts.menuScope() && !self.isBordered() && self.getHeight() > 9;
+		if (qrx$centered) {
+			context.pose().pushMatrix();
+			context.pose().translate(0f, (self.getHeight() - 8) / 2f);
+		}
+	}
+
+	@org.spongepowered.asm.mixin.injection.Inject(method = "extractWidgetRenderState", at = @At("RETURN"))
+	private void qrx$centerEnd(net.minecraft.client.gui.GuiGraphicsExtractor context, int mouseX, int mouseY, float delta,
+			org.spongepowered.asm.mixin.injection.callback.CallbackInfo ci) {
+		if (qrx$centered) {
+			context.pose().popMatrix();
+			qrx$centered = false;
+		}
+	}
+
+	@org.spongepowered.asm.mixin.Unique
+	private boolean qrx$centered;
+}
+*///?}

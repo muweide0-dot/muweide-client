@@ -5,7 +5,7 @@ import difflib, re, sys
 RULES = [
     (re.compile(r'[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}'), '<uuid>'),
     (re.compile(r'(?<![0-9a-f])[0-9a-f]{32}(?![0-9a-f])'), '<hex32>'),
-    (re.compile(r'-[0-9a-f]{8}\.velocape'), '-<id8>.velocape'),
+    (re.compile(r'-[0-9a-f]{8}\.qrxcape'), '-<id8>.qrxcape'),
     (re.compile(r'(?<![0-9])1[78][0-9]{11}(?![0-9])'), '<ms>'),
     (re.compile(r'20[0-9]{2}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z'), '<instant>'),
     (re.compile(r'\.import-[0-9a-z]+'), '.import-<tmp>'),

@@ -91,7 +91,7 @@ S.title={bg:'bg_cherry',blur:0,dim:'linear-gradient(90deg,rgba(6,8,14,.55),rgba(
    <div class="m" data-go="mods">${ic('grid')}Modules<span class="go">${ic('arrow')}</span></div>
    <div class="row"><div class="btn" style="width:138px" data-go="options">${ic('gear')}Options</div><div class="btn" style="width:138px" data-go="locker">${ic('hanger')}Locker</div><div class="btn" style="width:94px" data-go="store">${ic('bag')}</div></div>
   </div>
-  ${player({x:1150,y:460,u:19,cape:'cl_velo_neon'})}
+  ${player({x:1150,y:460,u:19,cape:'cl_qrx_neon'})}
   <div style="position:absolute;right:32px;top:32px;display:flex;gap:10px" class="in">
    <div class="chip">${face('skin')}<span>TestPlayer</span></div><div class="btn sq" data-go="friends">${ic('users')}</div><div class="btn sq" data-go="setup">${ic('star')}</div><div class="btn sq" data-go="loading">${ic('door')}</div></div>
   <div class="glass in3" style="right:32px;bottom:154px;width:470px;padding:14px;display:flex;gap:14px;align-items:center">
@@ -189,14 +189,14 @@ S.coins={bg:'bg_trial',blur:16,dim:'rgba(6,9,16,.4)',html:()=>frame('store','Coi
 S.locker={bg:'bg_cherry',blur:12,dim:'rgba(6,9,16,.3)',html:()=>frame('locker','Locker',`${seg(['Outfit 1','Outfit 2','Outfit 3'])}<div class="btn" data-go="store">${ic('bag')}Store</div>`,`
   <div class="glass in" style="left:132px;top:120px;width:560px;height:928px">
    <div style="position:absolute;left:20px;right:20px;bottom:20px;display:flex;gap:10px"><div class="btn" style="flex:1">${ic('refresh')}Turn around</div><div class="btn" style="flex:1">${ic('pen')}Change skin</div></div></div>
-  <div id="lock">${player({x:380,y:480,u:18,yaw:155,cape:'cl_velo_neon'})}</div>
+  <div id="lock">${player({x:380,y:480,u:18,yaw:155,cape:'cl_qrx_neon'})}</div>
   <div id="pet" style="position:absolute;left:512px;top:700px;width:150px;height:150px;border-radius:50%;overflow:hidden;box-shadow:0 0 0 2px rgba(255,255,255,.25),0 14px 30px rgba(0,0,0,.4);transition:transform .26s var(--ease),opacity .26s"><img src="${IMG.pet_capybara}" style="width:100%"></div>
   <div class="glass in2" style="left:708px;top:120px;width:250px;padding:10px;display:flex;flex-direction:column;gap:4px">
    ${[['Capes',26,1],['Wings',9],['Pets',6],['Auras',29],['Kill-Effects',15],['Emotes',8],['Skins',5],['Hats',4]].map(c=>`<div class="btn" style="justify-content:space-between;${c[2]?'background:#fff;color:#0d0f14':'background:transparent;box-shadow:none'}"><span>${c[0]}</span><span style="opacity:.55">${c[1]}</span></div>`).join('')}</div>
   <div class="glass in3" style="left:974px;top:120px;width:914px;height:928px;padding:20px">
    <div style="display:flex;justify-content:space-between;align-items:center"><h2>Capes</h2><div class="field" style="width:260px">${ic('search')}Search</div></div>
    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:18px">
-   ${[['QRX_ Neon','cl_velo_neon'],['Koi Pond','cl_koi_pond'],['Eclipse','cl_eclipse'],['Glacier','cl_glacier'],['Supernova','cl_supernova'],['Wildfire','cl_wildfire'],['Kintsugi','cl_kintsugi'],['Heaven','cl_heaven']].map((c,i)=>`<div class="tile hov card ${i?'':'sel'}" data-cape="${c[1]}" style="height:290px">${pic(c[1],232)}<div style="padding:16px 14px;display:flex;justify-content:space-between"><b>${c[0]}</b>${i?'':ic('check')}</div></div>`).join('')}</div>
+   ${[['QRX_ Neon','cl_qrx_neon'],['Koi Pond','cl_koi_pond'],['Eclipse','cl_eclipse'],['Glacier','cl_glacier'],['Supernova','cl_supernova'],['Wildfire','cl_wildfire'],['Kintsugi','cl_kintsugi'],['Heaven','cl_heaven']].map((c,i)=>`<div class="tile hov card ${i?'':'sel'}" data-cape="${c[1]}" style="height:290px">${pic(c[1],232)}<div style="padding:16px 14px;display:flex;justify-content:space-between"><b>${c[0]}</b>${i?'':ic('check')}</div></div>`).join('')}</div>
    <h3 style="margin-top:22px">Add a pet</h3><div style="display:flex;gap:14px;margin-top:10px">${['capybara','bee','bunny','bone'].map((p,i)=>`<div class="tile hov ${i?'':'sel'}" data-pet="pet_${p}" style="width:110px;height:110px;overflow:hidden"><img src="${IMG['pet_'+p]}" style="width:100%"></div>`).join('')}</div></div>`)};
 
 S.friends={bg:'bg_reef',blur:14,dim:'rgba(6,9,16,.36)',html:()=>frame('friends','Friends',`<div class="btn w">${ic('plus')}Add friend</div>`,`
@@ -264,7 +264,7 @@ S.loading={bg:'bg_end',blur:0,dim:'linear-gradient(180deg,rgba(6,8,14,.15),rgba(
   <div class="glass in3" style="right:32px;top:32px;padding:14px 18px" ><span class="kbd">R-Shift</span>&nbsp; opens the QRX_ menu in game</div>`};
 
 S.setup={bg:'bg_snow',blur:5,dim:'linear-gradient(270deg,rgba(6,8,14,.45),rgba(6,8,14,.05) 60%)',html:()=>`
-  ${player({x:460,y:440,u:22,yaw:6,cape:'cl_velo_neon',id:'guide'})}
+  ${player({x:460,y:440,u:22,yaw:6,cape:'cl_qrx_neon',id:'guide'})}
   <div class="glass in" style="left:900px;top:90px;width:940px;height:900px;padding:36px">
    <div style="display:flex;gap:8px">${[1,1,0,0].map((d,i)=>`<i style="height:5px;flex:1;border-radius:3px;background:${d?'#fff':'rgba(255,255,255,.18)'}"></i>`).join('')}</div>
    <div class="mute" style="margin-top:26px">Step 2 of 4</div><h1 style="font-size:44px">Which menus do you want?</h1>

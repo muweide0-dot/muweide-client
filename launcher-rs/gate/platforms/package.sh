@@ -2,7 +2,7 @@
 # Packaging gate for Windows and macOS, run on this Linux PC: the very assembly CI runs (packaging/package-native.sh) with
 # stand-in executables (real Mach-O / PE files from Zig's linker, so the magic and CPU checks run for real), then:
 #   1. packaging/check_package.py on every stage and install folder (bundle rules of Apple's TN2206, manifest = tree,
-#      and the launcher's own lookups through velo-system's `layout_probe` example)
+#      and the launcher's own lookups through qrx-system's `layout_probe` example)
 #   2. negative cases: a bundle with a stray file in Contents/MacOS, a missing plist key, a symlink out of the bundle,
 #      data beside the binary (the old layout) ... must each be refused
 #   3. the macOS app zip through the real updater (`native_zip_check` pretending to be a Mac): it is accepted, the unpacked
@@ -10,18 +10,18 @@
 #   4. the Windows installer script (gate/platforms/check_iss.py)
 #   gate/platforms/package.sh            all
 #   gate/platforms/package.sh clean      deletes the scratch folder
-# Scratch: ~/.cache/velo-rs-gate/platforms2/package (needs ~0.5 GB for four jlink runtimes). No Gradle, no git, no window.
+# Scratch: ~/.cache/qrx-rs-gate/platforms2/package (needs ~0.5 GB for four jlink runtimes). No Gradle, no git, no window.
 set -euo pipefail
 here=$(cd "$(dirname "$0")" && pwd)
 rs=$(cd "$here/../.." && pwd)
 repo=$(cd "$rs/.." && pwd)
-P=${VELO_PLATFORMS_CACHE:-$HOME/.cache/velo-rs-gate/platforms2}
+P=${QRX_PLATFORMS_CACHE:-$HOME/.cache/qrx-rs-gate/platforms2}
 W=$P/package
 export PATH=$HOME/.cargo/bin:$PATH CARGO_BUILD_JOBS=4 CARGO_INCREMENTAL=0
 if [ "${1:-}" = clean ]; then rm -rf "$W"; echo "removed $W"; exit 0; fi
 
 jdk=${JAVA_HOME_25:-/usr/lib/jvm/java-25-amazon-corretto}
-gamejars=${GAMEJARS:-$HOME/.cache/velo-rs-gate/system/ref-1.6.2.2/gamejars}
+gamejars=${GAMEJARS:-$HOME/.cache/qrx-rs-gate/system/ref-1.6.2.2/gamejars}
 [ -d "$gamejars" ] || { echo "no game jars at $gamejars (set GAMEJARS)" >&2; exit 2; }
 rm -rf "$W"; mkdir -p "$W/standins"
 fails=0
@@ -49,15 +49,15 @@ if [ -z "$rcodesign" ]; then
 		&& echo "$rc_sha  $rc_tar" | sha256sum -c --quiet - && tar xzf "$rc_tar" -C x) || echo "(rcodesign not available: the bundles stay unsigned in this run)"
 	rcodesign=$(ls "$P"/rcodesign-dl/x/*/rcodesign 2>/dev/null | head -1 || true)
 fi
-sealed=(); if [ -n "$rcodesign" ]; then sealed=(--sealed); export VELO_RCODESIGN=$rcodesign; fi
+sealed=(); if [ -n "$rcodesign" ]; then sealed=(--sealed); export QRX_RCODESIGN=$rcodesign; fi
 
-(cd "$rs" && cargo build -q -p velo-system --examples)
+(cd "$rs" && cargo build -q -p qrx-system --examples)
 probe=$rs/target/debug/examples/layout_probe
 zipcheck=$rs/target/debug/examples/native_zip_check
 
 pack() { # <platform> <version> [extra args...]; env passes through
 	local p=$1 v=$2; shift 2
-	VELO_LAYOUT_PROBE=$probe GAMEJARS=$gamejars "$rs/packaging/package-native.sh" "$v" --platform "$p" --binary "$W/standins/$p" \
+	QRX_LAYOUT_PROBE=$probe GAMEJARS=$gamejars "$rs/packaging/package-native.sh" "$v" --platform "$p" --binary "$W/standins/$p" \
 		--out "$W/out" --java-home "$jdk" "$@" >> "$W/pack.log" 2>&1
 }
 
@@ -65,7 +65,7 @@ echo "== packaging with stand-ins"
 for p in macos-arm64 macos-x64; do
 	if pack $p 1.7.0 ; then ok "package $p (stage + first install, runtime in the bundle)"; else bad "package $p (see $W/pack.log)"; tail -15 "$W/pack.log"; fi
 done
-if VELO_LAUNCHER_DEV=true pack macos-arm64 1.7.0.3 --no-runtime; then ok "package macos-arm64 tester flavour"; else bad "tester flavour"; tail -8 "$W/pack.log"; fi
+if QRX_LAUNCHER_DEV=true pack macos-arm64 1.7.0.3 --no-runtime; then ok "package macos-arm64 tester flavour"; else bad "tester flavour"; tail -8 "$W/pack.log"; fi
 if pack windows-x64 1.7.0; then ok "package windows-x64"; else bad "package windows-x64"; tail -8 "$W/pack.log"; fi
 if pack linux-x64 1.7.0; then ok "package linux-x64 (unchanged layout)"; else bad "package linux-x64"; tail -8 "$W/pack.log"; fi
 
@@ -80,14 +80,14 @@ neg() { # <name> <how to break, a shell snippet run in the copy's Contents dir>
 	local name=$1 how=$2 copy=$W/neg/$1
 	rm -rf "$copy"; cp -R "$good" "$copy"
 	(cd "$copy/QRX_ Client Launcher.app/Contents" && eval "$how")
-	if python3 "$rs/packaging/check_package.py" "$copy" --platform macos-x64 --binary-rel "QRX_ Client Launcher.app/Contents/MacOS/velo-launcher" \
+	if python3 "$rs/packaging/check_package.py" "$copy" --platform macos-x64 --binary-rel "QRX_ Client Launcher.app/Contents/MacOS/qrx-launcher" \
 		--stand-in --runtime --probe "$probe" ${sealed[@]+"${sealed[@]}"} >/dev/null 2>"$copy.err"; then
 		bad "negative '$name' was accepted"
 	else
 		ok "negative '$name' refused: $(sed -n '2p' "$copy.err" | sed 's/^ *- //')"
 	fi
 }
-neg stray-data-in-MacOS 'echo x > MacOS/velo-launcher-app.json'
+neg stray-data-in-MacOS 'echo x > MacOS/qrx-launcher-app.json'
 neg old-layout-runtime-in-MacOS 'mv Resources/runtime MacOS/runtime'
 neg old-layout-resources-in-MacOS 'mv Resources/resources MacOS/resources'
 neg missing-icon 'rm Resources/Logo.icns'
@@ -98,7 +98,7 @@ import plistlib; p=plistlib.load(open(\"Info.plist\",\"rb\")); p[\"CFBundleVersi
 neg symlink-out-of-bundle 'ln -s /etc/hosts Resources/resources/hosts'
 neg stray-file-in-bundle-root 'echo x > ../README'
 neg extra-contents-folder 'mkdir runtime'
-neg executable-not-macho 'printf "#!/bin/sh\n" > MacOS/velo-launcher'
+neg executable-not-macho 'printf "#!/bin/sh\n" > MacOS/qrx-launcher'
 neg ds-store 'touch Resources/.DS_Store'
 if [ -n "$rcodesign" ]; then
 	neg sealed-file-changed-after-signing 'echo tampered >> Resources/resources/gamejars/build.properties'
@@ -108,15 +108,15 @@ fi
 echo "== the macOS app zip through the real updater (pretending to be a Mac)"
 for p in macos-arm64 macos-x64; do
 	home=$W/home-$p; rm -rf "$home"; mkdir -p "$home"
-	zipfile=$(ls "$W/out/velo-client-launcher-1.7.0-native-$p.zip")
+	zipfile=$(ls "$W/out/qrx-client-launcher-1.7.0-native-$p.zip")
 	out=$(HOME="$home" "$zipcheck" "$zipfile" 1.7.0 "$jdk" "$p" 2>&1) && accepted=1 || accepted=0
 	if [ $accepted = 1 ] && echo "$out" | grep -q "accepted; staged: true"; then ok "$p app zip accepted and staged"; else bad "$p app zip: $out"; continue; fi
-	hop=$home/.velo-client/launcher-native/1.7.0
-	if python3 "$rs/packaging/check_package.py" "$hop" --platform "$p" --binary-rel "QRX_ Client Launcher.app/Contents/MacOS/velo-launcher" --stand-in --probe "$probe" ${sealed[@]+"${sealed[@]}"}; then
+	hop=$home/.qrx-client/launcher-native/1.7.0
+	if python3 "$rs/packaging/check_package.py" "$hop" --platform "$p" --binary-rel "QRX_ Client Launcher.app/Contents/MacOS/qrx-launcher" --stand-in --probe "$probe" ${sealed[@]+"${sealed[@]}"}; then
 		ok "$p unpacked hop bundle passes check_package (layout and modes survive the zip)"
 	else bad "$p unpacked hop bundle"; fi
 	# the hop runs inside a .app, its Java is the installed bundle's
-	json=$("$probe" "$p" "$hop/QRX_ Client Launcher.app/Contents/MacOS/velo-launcher" "/Applications/QRX_ Client Launcher.app/Contents/MacOS/velo-launcher")
+	json=$("$probe" "$p" "$hop/QRX_ Client Launcher.app/Contents/MacOS/qrx-launcher" "/Applications/QRX_ Client Launcher.app/Contents/MacOS/qrx-launcher")
 	if echo "$json" | python3 -c "
 import json,sys; j=json.load(sys.stdin)
 assert j['resources'].endswith('QRX_ Client Launcher.app/Contents/Resources/resources'), j

@@ -1,16 +1,16 @@
 # 1.21.11: shaderpack/java + shaderpack/java261 renamed for Yarn (whole tokens, longest first). See build.gradle.kts.
 # 26.2-only render API -> 26.1's stand-ins (same as renames-26.1.txt)
-com.mojang.blaze3d.GpuFormat net.veloclient.velo.shaderpack.runtime.compat.GpuFormat
-com.mojang.blaze3d.PrimitiveTopology net.veloclient.velo.shaderpack.runtime.compat.PrimitiveTopology
-com.mojang.blaze3d.pipeline.BindGroupLayout net.veloclient.velo.shaderpack.runtime.compat.BindGroupLayout
-com.mojang.blaze3d.pipeline.ColorTargetState net.veloclient.velo.shaderpack.runtime.compat.ColorTargetState
-com.mojang.blaze3d.pipeline.RenderPipeline net.veloclient.velo.shaderpack.runtime.compat.RenderPipeline
-com.mojang.blaze3d.buffers.GpuBufferSlice net.veloclient.velo.shaderpack.runtime.compat.GpuBufferSlice
-com.mojang.blaze3d.systems.GpuDevice net.veloclient.velo.shaderpack.runtime.compat.GpuDevice
-com.mojang.blaze3d.systems.RenderSystem net.veloclient.velo.shaderpack.runtime.compat.RenderSystem
-com.mojang.blaze3d.systems.CommandEncoder net.veloclient.velo.shaderpack.runtime.compat.CommandEncoder
-com.mojang.blaze3d.systems.RenderPass net.veloclient.velo.shaderpack.runtime.compat.RenderPass
-net.minecraft.client.renderer.MappableRingBuffer net.veloclient.velo.shaderpack.runtime.compat.MappableRingBuffer
+com.mojang.blaze3d.GpuFormat net.qrxclient.qrx.shaderpack.runtime.compat.GpuFormat
+com.mojang.blaze3d.PrimitiveTopology net.qrxclient.qrx.shaderpack.runtime.compat.PrimitiveTopology
+com.mojang.blaze3d.pipeline.BindGroupLayout net.qrxclient.qrx.shaderpack.runtime.compat.BindGroupLayout
+com.mojang.blaze3d.pipeline.ColorTargetState net.qrxclient.qrx.shaderpack.runtime.compat.ColorTargetState
+com.mojang.blaze3d.pipeline.RenderPipeline net.qrxclient.qrx.shaderpack.runtime.compat.RenderPipeline
+com.mojang.blaze3d.buffers.GpuBufferSlice net.qrxclient.qrx.shaderpack.runtime.compat.GpuBufferSlice
+com.mojang.blaze3d.systems.GpuDevice net.qrxclient.qrx.shaderpack.runtime.compat.GpuDevice
+com.mojang.blaze3d.systems.RenderSystem net.qrxclient.qrx.shaderpack.runtime.compat.RenderSystem
+com.mojang.blaze3d.systems.CommandEncoder net.qrxclient.qrx.shaderpack.runtime.compat.CommandEncoder
+com.mojang.blaze3d.systems.RenderPass net.qrxclient.qrx.shaderpack.runtime.compat.RenderPass
+net.minecraft.client.renderer.MappableRingBuffer net.qrxclient.qrx.shaderpack.runtime.compat.MappableRingBuffer
 mc.gui.hud.isHidden() mc.options.hudHidden
 # Mojang -> Yarn
 net.minecraft.client.Minecraft net.minecraft.client.MinecraftClient
@@ -35,9 +35,9 @@ net.minecraft.client.renderer.ShaderDefines net.minecraft.client.gl.Defines
 ShaderDefines Defines
 com.mojang.blaze3d.shaders.UniformType net.minecraft.client.gl.UniformType
 com.mojang.blaze3d.platform.NativeImage net.minecraft.client.texture.NativeImage
-net.minecraft.client.renderer.Projection net.veloclient.velo.shaderpack.runtime.compat.Projection
-Minecraft.getInstance().gameRenderer.gameRenderState() net.veloclient.velo.shaderpack.runtime.compat.GameRenderState.get()
-mc.gameRenderer.gameRenderState() net.veloclient.velo.shaderpack.runtime.compat.GameRenderState.get()
+net.minecraft.client.renderer.Projection net.qrxclient.qrx.shaderpack.runtime.compat.Projection
+Minecraft.getInstance().gameRenderer.gameRenderState() net.qrxclient.qrx.shaderpack.runtime.compat.GameRenderState.get()
+mc.gameRenderer.gameRenderState() net.qrxclient.qrx.shaderpack.runtime.compat.GameRenderState.get()
 net.minecraft.client.renderer.texture.TextureAtlas.LOCATION_BLOCKS net.minecraft.client.texture.SpriteAtlasTexture.BLOCK_ATLAS_TEXTURE
 .getTextureView() .getGlTextureView()
 atlas.getTexture() atlas.getGlTexture()

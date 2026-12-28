@@ -1,15 +1,15 @@
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 import javafx.stage.Stage;
-import net.veloclient.launcher.data.ServerProfiles;
-import net.veloclient.launcher.doctor.Diagnosis;
-import net.veloclient.launcher.instance.Instance;
-import net.veloclient.launcher.launch.SystemHealth;
-import net.veloclient.launcher.ui.*;
+import net.qrxclient.launcher.data.ServerProfiles;
+import net.qrxclient.launcher.doctor.Diagnosis;
+import net.qrxclient.launcher.instance.Instance;
+import net.qrxclient.launcher.launch.SystemHealth;
+import net.qrxclient.launcher.ui.*;
 import java.nio.file.Path;
 import java.util.List;
 
-/** Dialogs the tour never opens, with made-up content (the gate script action `dlg:<name>`); gate_dialogs.rs in velo-app opens the same. */
+/** Dialogs the tour never opens, with made-up content (the gate script action `dlg:<name>`); gate_dialogs.rs in qrx-app opens the same. */
 public final class ExtraDialogs {
 	static void open(String name, Stage stage) {
 		Instance demo = new Instance("tour-demo", "AsteriaSMP", "26.2", null, 0);

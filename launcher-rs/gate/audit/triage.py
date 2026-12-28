@@ -4,7 +4,7 @@ Usage: triage.py [strings|methods|keys] [--min N] [file filter]"""
 import json, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import deadcode
-A = os.path.expanduser('~/.cache/velo-rs-gate/audit/')
+A = os.path.expanduser('~/.cache/qrx-rs-gate/audit/')
 dead, dc = deadcode.analyse()
 kind = sys.argv[1] if len(sys.argv) > 1 else 'strings'
 filt = sys.argv[2] if len(sys.argv) > 2 else ''

@@ -14,17 +14,17 @@
 #   tools/release/go.sh policy     show what the server tells launchers now (minimum / message / engine / testerEngine); the flip itself
 #                                  is the staff panel (Updates > Launcher engine) - docs/rust-launcher-release-checklist.md
 #   tools/release/go.sh addons     publish the QRX_+ add-ons (private repo) and sync the server
-#   tools/release/go.sh site       bump velo-site/site.config.json, deploy the website, commit + push the bump
+#   tools/release/go.sh site       bump qrx-site/site.config.json, deploy the website, commit + push the bump
 #
 # Owner posts: news/posts/<v>/ (import in the launcher's News editor) and news/posts/<v>/discord.md.
-# NEVER attach velo-addons jars to the public release. No Co-Authored-By in commits (see memory).
+# NEVER attach qrx-addons jars to the public release. No Co-Authored-By in commits (see memory).
 set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")/../.."
 V=$(grep -E '^mod\.version' stonecutter.properties.toml | sed -E 's/.*"([^"]+)".*/\1/')
 REPO=muweide0-dot/muweide-client
 TAG="v$V"
 NOTES="news/posts/$V/github-release.md"
-LEGACY=$(ls "$HOME"/.cache/velo-dl/v*/velo-client-1.2.0+mc1.8.9.jar 2>/dev/null | tail -1)
+LEGACY=$(ls "$HOME"/.cache/qrx-dl/v*/qrx-client-1.2.0+mc1.8.9.jar 2>/dev/null | tail -1)
 SERVER_JAR=$(ls server/build/libs/*.jar 2>/dev/null | grep -v -- "-plain" | head -1 || true)
 VERSIONS=(1.21.1 1.21.4 1.21.10 1.21.11 26.1 26.2 26.3 26.4)
 
@@ -34,7 +34,7 @@ engine_of() { python3 -c 'import json,sys;print(json.load(open(sys.argv[1]))[sys
 MODE=$(engine_of release)
 ASSETS="python3 tools/release/release_assets.py"
 
-jars() { for v in "${VERSIONS[@]}"; do echo "versions/$v/build/libs/velo-client-$V+$v.jar"; done; }
+jars() { for v in "${VERSIONS[@]}"; do echo "versions/$v/build/libs/qrx-client-$V+$v.jar"; done; }
 
 check() {
 	local bad=0
@@ -83,7 +83,7 @@ ci() {
 
 mirror() {
 	tools/release/mirror_release.sh "$V"
-	for f in $($ASSETS expected --version "$V" --mode "$MODE" | grep -v AppImage) "velo-client-$V+26.2.jar"; do
+	for f in $($ASSETS expected --version "$V" --mode "$MODE" | grep -v AppImage) "qrx-client-$V+26.2.jar"; do
 		code=$(curl -s -o /dev/null -w "%{http_code}" -I "https://qrx.invalid/dl/$TAG/$(printf %s "$f" | sed 's/+/%2B/g')")
 		echo "$code $f"
 	done
@@ -94,10 +94,10 @@ mirror() {
 # native ones (testers / opt-ins). From the workflow artifacts of the tag's run. Never part of the GitHub release, never mirrored by
 # mirror_release.sh (it only prunes v*/ folders), so a rollback installer is always at https://qrx.invalid/dl/java/v<v>/.
 park() {
-	local id name dir pat target=${PARK_TARGET:-velo-brand}
+	local id name dir pat target=${PARK_TARGET:-qrx-brand}
 	[[ "$MODE" == java ]] && { echo "mode java: nothing to park"; return 0; }
 	id=$(gh run list --repo "$REPO" --workflow "Package Launcher" --limit 1 --json databaseId -q '.[0].databaseId')
-	if [[ "$MODE" == native ]]; then name=java; pat='velo-client-launcher-*'; else name=native; pat='velo-client-native-final-*'; fi
+	if [[ "$MODE" == native ]]; then name=java; pat='qrx-client-launcher-*'; else name=native; pat='qrx-client-native-final-*'; fi
 	dir=$(mktemp -d); trap 'rm -rf "$dir"' RETURN
 	gh run download "$id" --repo "$REPO" --pattern "$pat" --dir "$dir"
 	# the Java artifacts hold the whole jpackage-dist (zips are on the release already): installers only
@@ -129,32 +129,32 @@ site() {
 	python3 - "$V" "$MODE" <<'PY'
 import json, sys, datetime
 v, mode = sys.argv[1], sys.argv[2]
-p = "velo-site/site.config.json"
+p = "qrx-site/site.config.json"
 d = json.load(open(p))
 r = d["release"]
 today = datetime.date.today()
 r["version"] = v
 if mode == "native":
     # the native launcher's installers carry the Java build's names, except that the WiX .exe does not exist any more: the Windows
-    # button is the Inno Setup one (release_assets.py native_installers); the tarball unpacks to velo-client-launcher/velo-launcher
+    # button is the Inno Setup one (release_assets.py native_installers); the tarball unpacks to qrx-client-launcher/qrx-launcher
     r["launcherExe"] = f"QRX_-Client-Setup-{v}.exe"
-    r["launcherTarRun"] = "./velo-client-launcher/velo-launcher"
+    r["launcherTarRun"] = "./qrx-client-launcher/qrx-launcher"
 else:
     r["launcherExe"] = f"QRX_.Client.Launcher-{v}.exe"
     r["launcherTarRun"] = './"QRX_ Client Launcher/bin/QRX_ Client Launcher"'
 r["installerExe"] = f"QRX_-Client-Setup-{v}.exe"   # the website's big Windows button
-r["launcherDeb"] = f"velo-client-launcher_{v}_amd64.deb"
-r["launcherTar"] = f"velo-client-launcher-{v}-linux-x64.tar.gz"
-r["launcherDmgArm"] = f"velo-client-launcher-{v}-macos-arm64.dmg"
-r["launcherDmgX64"] = f"velo-client-launcher-{v}-macos-x64.dmg"
+r["launcherDeb"] = f"qrx-client-launcher_{v}_amd64.deb"
+r["launcherTar"] = f"qrx-client-launcher-{v}-linux-x64.tar.gz"
+r["launcherDmgArm"] = f"qrx-client-launcher-{v}-macos-arm64.dmg"
+r["launcherDmgX64"] = f"qrx-client-launcher-{v}-macos-x64.dmg"
 r["date"] = today.isoformat()
 r["datePretty"] = today.strftime("%b %-d, %Y")
 json.dump(d, open(p, "w"), indent=2, ensure_ascii=False)
 open(p, "a").write("\n")
 print("site.config.json ->", v)
 PY
-	velo-site/deploy.sh velo-brand
-	git add velo-site/site.config.json
+	qrx-site/deploy.sh qrx-brand
+	git add qrx-site/site.config.json
 	git commit -q -m "Website: QRX_ Client $V download links"
 	git push origin main
 }

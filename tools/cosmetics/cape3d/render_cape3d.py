@@ -69,7 +69,7 @@ TEXT_W, TEXT_H = 2048, 256
 
 def text_sdf(text="QRX_ CLIENT", spacing=0.32):
 	"""Signed distance to a spaced-out wordmark in Sora Bold, in units of the texture's width (centred, fits 90%)."""
-	font = ImageFont.truetype(str(ROOT / "src/client/resources/assets/velo-client/font/sora_bold.ttf"), 150)
+	font = ImageFont.truetype(str(ROOT / "src/client/resources/assets/qrx-client/font/sora_bold.ttf"), 150)
 	widths = [font.getlength(ch) for ch in text]
 	gap = 150 * spacing
 	total = sum(widths) + gap * (len(text) - 1)

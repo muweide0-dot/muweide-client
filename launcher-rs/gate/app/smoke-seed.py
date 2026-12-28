@@ -6,8 +6,8 @@ import datetime, json, struct, sys, zlib
 from pathlib import Path
 
 home = Path(sys.argv[1])
-assert ".cache/velo-rs-gate/app" in str(home), "only inside the gate folder"
-root = home / '.velo-client-dev'
+assert ".cache/qrx-rs-gate/app" in str(home), "only inside the gate folder"
+root = home / '.qrx-client-dev'
 
 
 def png(path, width, height, pixel):

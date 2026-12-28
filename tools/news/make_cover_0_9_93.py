@@ -11,7 +11,7 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 REPO = Path(sys.argv[1])
 SHOT = Path(sys.argv[2])
 OUT = Path(sys.argv[3])
-FONTS = REPO / "launcher/src/main/resources/net/veloclient/launcher/fonts"
+FONTS = REPO / "launcher/src/main/resources/net/qrxclient/launcher/fonts"
 W, H = 1600, 976
 RED = (224, 38, 46)
 AMBER = (224, 160, 48)
@@ -183,7 +183,7 @@ def main():
     dark.putalpha(shade.filter(ImageFilter.GaussianBlur(110)))
     img.alpha_composite(dark)
     d = ImageDraw.Draw(img, "RGBA")
-    logo = Image.open(REPO / "velo-site/assets/logo.png").convert("RGBA").resize((64, 64), Image.LANCZOS)
+    logo = Image.open(REPO / "qrx-site/assets/logo.png").convert("RGBA").resize((64, 64), Image.LANCZOS)
     img.alpha_composite(logo, (84, 82))
     d.text((164, 114), "QRX_ CLIENT", font=font("Sora-Bold.ttf", 30), fill=TEXT, anchor="lm")
     gradient_text(img, (74, 170), "0.9.93", font("Sora-Bold.ttf", 176), (255, 255, 255), (240, 53, 61), halo=RED)

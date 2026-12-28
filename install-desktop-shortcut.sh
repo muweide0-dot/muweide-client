@@ -24,13 +24,13 @@ Terminal=false
 Categories=Game;"
 
 mkdir -p "$HOME/.local/share/applications"
-printf '%s\n' "$DESKTOP_ENTRY" > "$HOME/.local/share/applications/velo-client-launcher.desktop"
-chmod +x "$HOME/.local/share/applications/velo-client-launcher.desktop"
-echo "Installed application-menu entry: $HOME/.local/share/applications/velo-client-launcher.desktop"
+printf '%s\n' "$DESKTOP_ENTRY" > "$HOME/.local/share/applications/qrx-client-launcher.desktop"
+chmod +x "$HOME/.local/share/applications/qrx-client-launcher.desktop"
+echo "Installed application-menu entry: $HOME/.local/share/applications/qrx-client-launcher.desktop"
 
 DESKTOP_DIR="$(command -v xdg-user-dir >/dev/null 2>&1 && xdg-user-dir DESKTOP || echo "$HOME/Desktop")"
 if [ -d "$DESKTOP_DIR" ]; then
-	DEST="$DESKTOP_DIR/velo-client-launcher.desktop"
+	DEST="$DESKTOP_DIR/qrx-client-launcher.desktop"
 	printf '%s\n' "$DESKTOP_ENTRY" > "$DEST"
 	chmod +x "$DEST"
 	command -v gio >/dev/null 2>&1 && gio set "$DEST" metadata::trusted true 2>/dev/null || true

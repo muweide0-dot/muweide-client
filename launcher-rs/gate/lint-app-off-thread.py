@@ -8,12 +8,12 @@ A work closure of `widgets::background`, a `thread::spawn` / `Builder::spawn` bo
 Checks, per such closure (anything inside `run_later(...)` is the UI thread and is skipped):
   - a direct `app()` / `crate::app::app()` call
   - a call to a free function defined exactly once in the crate that itself (transitively, up to 4 levels) calls `app()`
-Usage: gate/lint-app-off-thread.py [dir ...]   (default: velo-app/src)   exit 1 when something is found.
+Usage: gate/lint-app-off-thread.py [dir ...]   (default: qrx-app/src)   exit 1 when something is found.
 """
 import os, re, sys
 
 here = os.path.dirname(os.path.abspath(__file__))
-roots = sys.argv[1:] or [os.path.join(here, "..", "velo-app", "src")]
+roots = sys.argv[1:] or [os.path.join(here, "..", "qrx-app", "src")]
 
 files = {}
 for root in roots:

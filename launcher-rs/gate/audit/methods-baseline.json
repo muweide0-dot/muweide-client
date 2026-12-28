@@ -264,13 +264,13 @@
   ],
   [
    3406,
-   "fillVeloLiveStats",
+   "fillQrxLiveStats",
    "private",
    40
   ],
   [
    3433,
-   "showVeloLive",
+   "showQrxLive",
    "private static",
    40
   ],
@@ -1001,7 +1001,7 @@
    1
   ]
  ],
- "data/VeloPaths.java": [
+ "data/QrxPaths.java": [
   [
    21,
    "resolveRoot",
@@ -3315,7 +3315,7 @@
    2
   ]
  ],
- "ui/VeloColorPicker.java": [
+ "ui/QrxColorPicker.java": [
   [
    173,
    "pickSv",

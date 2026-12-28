@@ -13,8 +13,8 @@
 <style>
 body{margin:0;background:#0C0A0A}
 a{color:#FF6B6F}a:hover{color:#ff8a8d}
-.velo-side:hover{background:#1A1617;color:#F2ECEB}
-.velo-row:hover{background:#1A1617}
+.qrx-side:hover{background:#1A1617;color:#F2ECEB}
+.qrx-row:hover{background:#1A1617}
 </style>
 </helmet>
 <div style="width:1280px;height:720px;position:relative;overflow:hidden;font-family:Inter,system-ui,sans-serif;color:#F2ECEB">
@@ -24,18 +24,18 @@ a{color:#FF6B6F}a:hover{color:#ff8a8d}
 <nav aria-label="Menu" style="width:216px;flex:none;background:#0D0B0B;border-right:1px solid rgba(255,255,255,.05);display:flex;flex-direction:column;padding:16px 12px;box-sizing:border-box">
 <button style="display:flex;align-items:center;gap:10px;padding:8px;border:1px solid rgba(255,255,255,.06);border-radius:10px;background:#151112;color:#F2ECEB;font:inherit;cursor:pointer;text-align:left">
 <div aria-hidden="true" style="width:30px;height:30px;border-radius:7px;background:linear-gradient(#3B2A22 0 38%,#C89A78 38% 100%)"></div>
-<div style="flex:1;min-width:0"><div style="font-size:13px;font-weight:600">Velo2k</div><div style="font-size:11px;color:#A39A9B">PvP profile</div></div>
+<div style="flex:1;min-width:0"><div style="font-size:13px;font-weight:600">Qrx2k</div><div style="font-size:11px;color:#A39A9B">PvP profile</div></div>
 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#8E8586" stroke-width="2" aria-hidden="true"><path d="M8 9l4-4 4 4M8 15l4 4 4-4"></path></svg>
 </button>
 
 <div style="font-family:'Geist Mono',monospace;font-size:10px;letter-spacing:1.2px;color:#6F6768;margin:18px 8px 6px">MODULES</div>
 <sc-for list="{{cats}}" as="c" hint-placeholder-count="7">
-<button class="velo-side" onClick="{{c.pick}}" style="{{c.style}}"><span style="flex:1;text-align:left">{{c.label}}</span><span style="font-family:'Geist Mono',monospace;font-size:11px;color:#6F6768">{{c.count}}</span></button>
+<button class="qrx-side" onClick="{{c.pick}}" style="{{c.style}}"><span style="flex:1;text-align:left">{{c.label}}</span><span style="font-family:'Geist Mono',monospace;font-size:11px;color:#6F6768">{{c.count}}</span></button>
 </sc-for>
 
 <div style="font-family:'Geist Mono',monospace;font-size:10px;letter-spacing:1.2px;color:#6F6768;margin:16px 8px 6px">MORE</div>
 <sc-for list="{{more}}" as="o" hint-placeholder-count="5">
-<button class="velo-side" style="height:32px;display:flex;align-items:center;gap:10px;padding:0 8px;border:0;border-radius:8px;background:transparent;color:#A39A9B;font:inherit;font-size:13px;cursor:pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{o.icon}}"></path></svg>{{o.label}}</button>
+<button class="qrx-side" style="height:32px;display:flex;align-items:center;gap:10px;padding:0 8px;border:0;border-radius:8px;background:transparent;color:#A39A9B;font:inherit;font-size:13px;cursor:pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{o.icon}}"></path></svg>{{o.label}}</button>
 </sc-for>
 </nav>
 
@@ -52,7 +52,7 @@ a{color:#FF6B6F}a:hover{color:#ff8a8d}
 
 <div style="flex:1;min-height:0;overflow:hidden;padding:8px 12px">
 <sc-for list="{{rows}}" as="m" hint-placeholder-count="9">
-<div class="velo-row" style="height:52px;display:flex;align-items:center;gap:12px;padding:0 10px;border-radius:10px;cursor:pointer">
+<div class="qrx-row" style="height:52px;display:flex;align-items:center;gap:12px;padding:0 10px;border-radius:10px;cursor:pointer">
 <div style="width:32px;height:32px;flex:none;border-radius:8px;background:{{m.iconBg}};color:{{m.iconFg}};display:flex;align-items:center;justify-content:center"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{m.icon}}"></path></svg></div>
 <div style="flex:1;min-width:0;display:flex;align-items:baseline;gap:10px">
 <span style="font-size:14px;font-weight:500;white-space:nowrap">{{m.name}}</span>

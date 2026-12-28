@@ -1,5 +1,5 @@
 import javafx.animation.Interpolator;
-import net.veloclient.launcher.ui.UiMotion;
+import net.qrxclient.launcher.ui.UiMotion;
 
 /** Samples every interpolator the launcher uses (pure math, no toolkit). */
 public class DumpInterpolators {

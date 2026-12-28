@@ -1,0 +1,20 @@
+package net.qrxclient.qrx.client.mixin;
+
+import org.spongepowered.asm.mixin.Mixin;
+//? if >=26.2 {
+/*import org.spongepowered.asm.mixin.gen.Accessor;
+*///?}
+
+/** The level's own submit storage (QRX_ static displays add their instances to that frame). 26.2+. */
+//? if >=26.2 {
+/*@Mixin(net.minecraft.client.renderer.LevelRenderer.class)
+public interface TurboLevelStorageAccessor {
+	@Accessor("submitNodeStorage")
+	net.minecraft.client.renderer.SubmitNodeStorage qrx$submitNodeStorage();
+}
+*///?} else {
+@Mixin(targets = "net.minecraft.client.MinecraftClient")
+public interface TurboLevelStorageAccessor {
+	// 26.2+ only (QrxMixinPlugin skips it elsewhere).
+}
+//?}

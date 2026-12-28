@@ -30,11 +30,11 @@ def main():
     suffix = "" if colour == "0" else f"_c{colour}"
     OUT.mkdir(exist_ok=True)
     with tempfile.TemporaryDirectory() as work:
-        mod = ROOT / "src/client/java/net/veloclient/velo/client/cosmetics"
+        mod = ROOT / "src/client/java/net/qrxclient/qrx/client/cosmetics"
         subprocess.run([JAVA / "javac", "-nowarn", "-d", f"{work}/classes", mod / "aura/AuraEffects.java", mod / "killfx/KillFxEffects.java",
-                        ROOT / "legacy/src/main/java/net/veloclient/legacy/cosmetics/AuraMesh.java", HERE / "KillShot.java"], check=True)
-        subprocess.run([JAVA / "java", "-Djava.awt.headless=true", "-cp", f"{work}/classes", "net.veloclient.legacy.cosmetics.KillShot",
-                        ROOT / "src/client/resources/assets/velo-client/textures/cosmetics/aura/atlas.png", f"{work}/frames", ",".join(f[0] for f in FX), colour],
+                        ROOT / "legacy/src/main/java/net/qrxclient/legacy/cosmetics/AuraMesh.java", HERE / "KillShot.java"], check=True)
+        subprocess.run([JAVA / "java", "-Djava.awt.headless=true", "-cp", f"{work}/classes", "net.qrxclient.legacy.cosmetics.KillShot",
+                        ROOT / "src/client/resources/assets/qrx-client/textures/cosmetics/aura/atlas.png", f"{work}/frames", ",".join(f[0] for f in FX), colour],
                        check=True)
         try:
             font = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 15)

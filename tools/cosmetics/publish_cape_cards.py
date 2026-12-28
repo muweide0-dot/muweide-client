@@ -12,7 +12,7 @@ card shows) - about 1.3 MB. Clients use `card` for grids and keep the full `gif`
 
 Only the `card` file changes (the server merges files); price, status, name and the `gif` stay as they are.
 publish_cape_art.py calls make_card() too, so new art always gets a matching card.
-Needs VELO_SERVER_URL and VELO_ADMIN_TOKEN (environment or the repository's .env). Run with the system python3
+Needs QRX_SERVER_URL and QRX_ADMIN_TOKEN (environment or the repository's .env). Run with the system python3
 (its Pillow has libimagequant).
 """
 import io
@@ -50,7 +50,7 @@ def make_card(gif_bytes, width=CARD_WIDTH):
 
 
 def main():
-    base, token = env("VELO_SERVER_URL"), env("VELO_ADMIN_TOKEN")
+    base, token = env("QRX_SERVER_URL"), env("QRX_ADMIN_TOKEN")
     force = "--force" in sys.argv
     wanted = {a for a in sys.argv[1:] if not a.startswith("--")}
     request = urllib.request.Request(base.rstrip("/") + "/v1/admin/cosmetics", headers={"X-QRX_-Admin-Token": token})

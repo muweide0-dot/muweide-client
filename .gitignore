@@ -29,5 +29,5 @@ __pycache__/
 tools/cosmetics/work/
 
 # QRX_ Code session output (screenshots, videos, reports): never committed
-.velo/artifacts/
-.velo/uploads/
+.qrx/artifacts/
+.qrx/uploads/

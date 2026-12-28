@@ -1,16 +1,16 @@
 name: Package Native Launcher
 
 # The Rust launcher (launcher-rs/), built on each OS like package-launcher.yml builds the Java one. It only BUILDS and uploads
-# workflow artifacts (velo-client-native-final-<os>: every file under its final, collision-free name, see
+# workflow artifacts (qrx-client-native-final-<os>: every file under its final, collision-free name, see
 # tools/release/release_assets.py); it never touches a GitHub release itself. Who uses it:
 #   - by hand (workflow_dispatch) or a "native-v*" tag: a trial build, artifacts only
 #   - package-launcher.yml (tag v*) calls it when tools/release/launcher-engine.json says "both" / "native" and attaches what the mode allows
 #   - tester-build-native.yml (tag tester-*) calls it with tester=true and uploads to the tester server
 # The Java launcher stays what players get until the owner flips tools/release/launcher-engine.json (docs/rust-launcher-switch.md).
 # What it makes (launcher-rs/packaging/package-native.sh):
-#   velo-client-launcher-<v>-native-<platform>.zip    the installer-free update (launcher-rs/velo-system app_update.rs)
-#   velo-client-launcher-<v>-<platform>.tar.gz        first install on Linux / macOS (app + the game's Java runtime)
-#   Windows: QRX_-Client-Setup-<v>.exe (Inno Setup, packaging/windows/velo-setup.iss) from the same folder
+#   qrx-client-launcher-<v>-native-<platform>.zip    the installer-free update (launcher-rs/qrx-system app_update.rs)
+#   qrx-client-launcher-<v>-<platform>.tar.gz        first install on Linux / macOS (app + the game's Java runtime)
+#   Windows: QRX_-Client-Setup-<v>.exe (Inno Setup, packaging/windows/qrx-setup.iss) from the same folder
 #   macOS:   QRX_-Client-<v>-macos-<cpu>.dmg around the .app (package-native.sh builds the bundle: data in Contents/Resources),
 #            ad hoc signed, or Developer ID signed + notarised when the APPLE_* secrets exist
 # Needs, before it can replace package-launcher.yml: see "Release pipeline" in docs/rust-launcher-parity.md.
@@ -21,7 +21,7 @@ on:
         description: "Launcher version for this build (e.g. 1.7.0-rc1)"
         required: true
       tester:
-        description: "Build the QRX_ Client Tester launcher (VELO_LAUNCHER_DEV=true, dev mod jars)"
+        description: "Build the QRX_ Client Tester launcher (QRX_LAUNCHER_DEV=true, dev mod jars)"
         required: false
         default: "false"
   workflow_call:
@@ -60,7 +60,7 @@ jobs:
         os: [ubuntu-latest, windows-latest, macos-latest, macos-15-intel]
     runs-on: ${{ matrix.os }}
     env:
-      VELO_LAUNCHER_DEV: ${{ inputs.tester == 'true' && 'true' || 'false' }}
+      QRX_LAUNCHER_DEV: ${{ inputs.tester == 'true' && 'true' || 'false' }}
     steps:
       - uses: actions/checkout@v4
 
@@ -81,8 +81,8 @@ jobs:
       - name: Build mod jars
         shell: bash
         run: |
-          dev=""; [ "$VELO_LAUNCHER_DEV" = true ] && dev="-PveloDev=true -PtesterVersion=$LAUNCHER_VERSION"
-          if [ "$VELO_LAUNCHER_DEV" = true ]; then
+          dev=""; [ "$QRX_LAUNCHER_DEV" = true ] && dev="-PqrxDev=true -PtesterVersion=$LAUNCHER_VERSION"
+          if [ "$QRX_LAUNCHER_DEV" = true ]; then
             ./gradlew :1.21.1:build :1.21.4:build :1.21.10:build :1.21.11:build :26.1:build :26.2:build :26.3:build :26.4:build $dev -x test --max-workers=2 -q || ./gradlew :1.21.1:build :1.21.4:build :1.21.10:build :1.21.11:build :26.1:build :26.2:build :26.3:build :26.4:build $dev -x test --max-workers=2 -q
           fi
           (cd legacy && ./gradlew build $dev -q)
@@ -93,7 +93,7 @@ jobs:
         with:
           workspaces: launcher-rs
 
-      # Party voice chat (velo-app/src/voice.rs): the opus crate builds libopus from source with CMake (opusic-sys,
+      # Party voice chat (qrx-app/src/voice.rs): the opus crate builds libopus from source with CMake (opusic-sys,
       # static). The hosted images ship CMake; this installs it on an image without it (Windows: choco, macOS: brew).
       - name: CMake (libopus for voice chat)
         shell: bash
@@ -129,7 +129,7 @@ jobs:
           APPLE_SIGNING_IDENTITY: ${{ secrets.APPLE_SIGNING_IDENTITY }}
         run: |
           if [ -n "$APPLE_CERT_P12_BASE64" ] && [ -n "$APPLE_SIGNING_IDENTITY" ]; then
-            keychain="$RUNNER_TEMP/velo-signing.keychain-db"; pass=$(uuidgen)
+            keychain="$RUNNER_TEMP/qrx-signing.keychain-db"; pass=$(uuidgen)
             echo "$APPLE_CERT_P12_BASE64" | base64 --decode > "$RUNNER_TEMP/cert.p12"
             security create-keychain -p "$pass" "$keychain"
             security set-keychain-settings -lut 21600 "$keychain"
@@ -138,8 +138,8 @@ jobs:
             security set-key-partition-list -S apple-tool:,apple: -k "$pass" "$keychain" >/dev/null
             security list-keychains -d user -s "$keychain" login.keychain
             rm -f "$RUNNER_TEMP/cert.p12"
-            echo "VELO_CODESIGN_IDENTITY=$APPLE_SIGNING_IDENTITY" >> "$GITHUB_ENV"
-            echo "VELO_ENTITLEMENTS=$PWD/launcher-rs/packaging/macos/entitlements.plist" >> "$GITHUB_ENV"
+            echo "QRX_CODESIGN_IDENTITY=$APPLE_SIGNING_IDENTITY" >> "$GITHUB_ENV"
+            echo "QRX_ENTITLEMENTS=$PWD/launcher-rs/packaging/macos/entitlements.plist" >> "$GITHUB_ENV"
             echo "Signing with the Developer ID certificate"
           else
             echo "No Developer ID secrets: the bundle is signed ad hoc and not notarised"
@@ -150,13 +150,13 @@ jobs:
       - name: LiveSwitch
         shell: bash
         env:
-          LIVESWITCH_URL: ${{ secrets.VELO_LIVESWITCH_URL }}
+          LIVESWITCH_URL: ${{ secrets.QRX_LIVESWITCH_URL }}
         run: |
           if [ -z "$LIVESWITCH_URL" ]; then echo "::warning::no LiveSwitch address - building without it"; exit 0; fi
           curl -fsS --retry 3 -o liveswitch.zip "$LIVESWITCH_URL"
           python3 -c 'import zipfile; z = zipfile.ZipFile("liveswitch.zip"); assert all(n.endswith(".jar") and "/" not in n for n in z.namelist()); z.extractall(".liveswitch")'
           rm liveswitch.zip
-          echo "VELO_LIVESWITCH_DIR=$PWD/.liveswitch" >> "$GITHUB_ENV"
+          echo "QRX_LIVESWITCH_DIR=$PWD/.liveswitch" >> "$GITHUB_ENV"
 
       # the bundle is assembled, signed (inside out) and checked by package-native.sh: on macOS it runs
       # `codesign --verify --deep --strict` and check_package.py, and a failure stops the job
@@ -180,14 +180,14 @@ jobs:
         run: |
           out="$PWD/launcher-rs/target/native-dist"
           # the same token substitution as launcher/build.gradle's buildInnoSetup, plus `#define Native` (removes the Java
-          # launcher's files on an upgrade); the exe is velo-launcher.exe
+          # launcher's files on an upgrade); the exe is qrx-launcher.exe
           tester=""; setup="QRX_-Client-Setup-$LAUNCHER_VERSION.exe"
-          if [ "$VELO_LAUNCHER_DEV" = true ]; then tester="--tester"; setup="velo-client-tester-$LAUNCHER_VERSION-native-windows-x64-setup.exe"; fi
+          if [ "$QRX_LAUNCHER_DEV" = true ]; then tester="--tester"; setup="qrx-client-tester-$LAUNCHER_VERSION-native-windows-x64-setup.exe"; fi
           python3 launcher-rs/packaging/make_iss.py "$PWD" "$out" "$LAUNCHER_VERSION" "$out/install-windows-x64" $tester
           # everything the script reads exists, entries equal the Java installer's, the cleanup deletes exact names only
           python3 launcher-rs/gate/platforms/check_iss.py --stage "$out/install-windows-x64" --work "$RUNNER_TEMP/iss-check"
           # MSYS_NO_PATHCONV: Git Bash otherwise turns the /Q switch into a path ("more than one script filename")
-          MSYS_NO_PATHCONV=1 "/c/Program Files (x86)/Inno Setup 6/ISCC.exe" /Q "$(cygpath -w "$out/velo-setup.generated.iss")"
+          MSYS_NO_PATHCONV=1 "/c/Program Files (x86)/Inno Setup 6/ISCC.exe" /Q "$(cygpath -w "$out/qrx-setup.generated.iss")"
           test -s "$out/$setup" || { echo "::error::the installer was not built"; exit 1; }
 
       # ---- macOS: the .app is already built, signed and verified by package-native.sh; here the dmg ----
@@ -204,12 +204,12 @@ jobs:
           app=$(ls -d "$out"/install-macos-$cpu/*.app | head -1); name=$(basename "$app" .app)
           # once more on the finished folder, exactly what Gatekeeper does: this job fails if the bundle would not verify
           codesign --verify --deep --strict --verbose=2 "$app"
-          python3 launcher-rs/packaging/check_package.py "$out/install-macos-$cpu" --platform "macos-$cpu" --binary-rel "$name.app/Contents/MacOS/velo-launcher" --runtime
+          python3 launcher-rs/packaging/check_package.py "$out/install-macos-$cpu" --platform "macos-$cpu" --binary-rel "$name.app/Contents/MacOS/qrx-launcher" --runtime
           rm -rf "$out/dmg"; mkdir -p "$out/dmg"; cp -R "$app" "$out/dmg/"; ln -s /Applications "$out/dmg/Applications"
           dmg="$out/QRX_-Client-$LAUNCHER_VERSION-macos-$cpu.dmg"
           hdiutil create -volname "$name" -srcfolder "$out/dmg" -ov -format UDZO "$dmg"
-          if [ -n "${VELO_CODESIGN_IDENTITY:-}" ]; then
-            codesign --force --sign "$VELO_CODESIGN_IDENTITY" --timestamp "$dmg"
+          if [ -n "${QRX_CODESIGN_IDENTITY:-}" ]; then
+            codesign --force --sign "$QRX_CODESIGN_IDENTITY" --timestamp "$dmg"
             if [ -n "$APPLE_ID" ] && [ -n "$APPLE_TEAM_ID" ] && [ -n "$APPLE_APP_PASSWORD" ]; then
               xcrun notarytool submit "$dmg" --apple-id "$APPLE_ID" --team-id "$APPLE_TEAM_ID" --password "$APPLE_APP_PASSWORD" --wait
               xcrun stapler staple "$dmg"
@@ -244,20 +244,20 @@ jobs:
       - name: Collect the files under their final names
         shell: bash
         run: |
-          tester=""; [ "$VELO_LAUNCHER_DEV" = true ] && tester="--tester"
+          tester=""; [ "$QRX_LAUNCHER_DEV" = true ] && tester="--tester"
           python3 tools/release/release_assets.py collect --version "$LAUNCHER_VERSION" $tester \
             --src launcher-rs/target/native-dist --dst launcher-rs/target/native-dist/final
 
       - uses: actions/upload-artifact@v4
         with:
-          name: velo-client-native-final-${{ matrix.os }}
+          name: qrx-client-native-final-${{ matrix.os }}
           path: launcher-rs/target/native-dist/final/*
           if-no-files-found: error
 
       # the tester twin uploads the dev mod jars too (players of another launcher): hand them over from the Linux runner
       - uses: actions/upload-artifact@v4
-        if: runner.os == 'Linux' && env.VELO_LAUNCHER_DEV == 'true'
+        if: runner.os == 'Linux' && env.QRX_LAUNCHER_DEV == 'true'
         with:
-          name: velo-client-tester-modjars
-          path: versions/*/build/libs/velo-client-*-dev+*.jar
+          name: qrx-client-tester-modjars
+          path: versions/*/build/libs/qrx-client-*-dev+*.jar
           if-no-files-found: error

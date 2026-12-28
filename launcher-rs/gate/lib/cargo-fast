@@ -2,8 +2,8 @@
 """`cargo build` / `cargo run` for the gates: the same command line as cargo, but cargo itself is only asked when
 something the artifact depends on changed.
 
-  gate/lib/cargo-fast build -q -p velo-app
-  gate/lib/cargo-fast run -q -p velo-ui --example pixels -- out.bin     (= build, then run the produced binary)
+  gate/lib/cargo-fast build -q -p qrx-app
+  gate/lib/cargo-fast run -q -p qrx-ui --example pixels -- out.bin     (= build, then run the produced binary)
 
 Why: every gate used to call cargo, and cargo's build lock makes everybody wait for whoever compiles right now,
 even when the gate's own binary is up to date. After a successful build this wrapper stores a stamp (the stat of
@@ -13,7 +13,7 @@ feature set, a new rustc) goes through the real cargo, so the result is always w
 
 Anything this wrapper does not understand (`--workspace`, `--all-targets`, several -p, other sub-commands, ...) is
 handed to cargo untouched. Env: GATE_NO_FAST=1 = always plain cargo. GATE_TIMING_LOG (default
-~/.cache/velo-rs-gate/speed/timing.log) gets one JSON line per call (lock wait, compile time, skipped or not).
+~/.cache/qrx-rs-gate/speed/timing.log) gets one JSON line per call (lock wait, compile time, skipped or not).
 CARGO_BUILD_JOBS defaults to 4 and CARGO_INCREMENTAL to 0 (AGENTS.md).
 """
 import fcntl, hashlib, json, os, re, subprocess, sys, time
@@ -22,10 +22,10 @@ from pathlib import Path
 RS = Path(__file__).resolve().parent.parent.parent
 HOME = Path.home()
 CARGO = str(HOME / '.cargo/bin/cargo')
-STAMPS = HOME / '.cache/velo-rs-gate/speed/stamps'
-TIMING = Path(os.environ.get('GATE_TIMING_LOG') or HOME / '.cache/velo-rs-gate/speed/timing.log')
+STAMPS = HOME / '.cache/qrx-rs-gate/speed/stamps'
+TIMING = Path(os.environ.get('GATE_TIMING_LOG') or HOME / '.cache/qrx-rs-gate/speed/timing.log')
 ENV_KEYS = ('RUSTFLAGS', 'CARGO_ENCODED_RUSTFLAGS', 'CARGO_BUILD_TARGET', 'CARGO_BUILD_RUSTFLAGS', 'RUSTC', 'RUSTC_WRAPPER', 'SKIA_BINARIES_URL',
-            'VELO_LAUNCHER_DEV', 'CARGO_PROFILE_DEV_DEBUG', 'CARGO_PROFILE_RELEASE_DEBUG')
+            'QRX_LAUNCHER_DEV', 'CARGO_PROFILE_DEV_DEBUG', 'CARGO_PROFILE_RELEASE_DEBUG')
 
 
 def plain(argv):
@@ -170,7 +170,7 @@ def signature(arts):
             if dep.startswith(str(HOME / '.cargo')) or dep.startswith(str(HOME / '.rustup')) or dep == str(a) or dep.endswith(':'):
                 continue
             paths.add(Path(dep))
-    for d in RS.glob('velo-*'):
+    for d in RS.glob('qrx-*'):
         for name in ('Cargo.toml', 'build.rs'):
             paths.add(d / name)
     for p in sorted(paths):

@@ -7,7 +7,7 @@ from pathlib import Path
 from PIL import Image, ImageDraw
 
 ROOT = Path(__file__).resolve().parents[2]
-OUT = ROOT / "src/client/resources/assets/velo-client/textures/font/badge_plus_glyph.png"
+OUT = ROOT / "src/client/resources/assets/qrx-client/textures/font/badge_plus_glyph.png"
 
 
 def compose(scale=1):
@@ -31,8 +31,8 @@ def main():
     out = compose()
     OUT.parent.mkdir(parents=True, exist_ok=True)
     out.save(OUT, optimize=True)
-    out.save(ROOT / "launcher/src/main/resources/net/veloclient/launcher/images/velo-plus-badge.png", optimize=True)
-    out.resize((48, 32), Image.LANCZOS).save(ROOT / "legacy/src/main/resources/assets/velo-client/textures/gui/badge_plus.png", optimize=True)
+    out.save(ROOT / "launcher/src/main/resources/net/qrxclient/launcher/images/qrx-plus-badge.png", optimize=True)
+    out.resize((48, 32), Image.LANCZOS).save(ROOT / "legacy/src/main/resources/assets/qrx-client/textures/gui/badge_plus.png", optimize=True)
     print("wrote", OUT.relative_to(ROOT), "and the launcher and 1.8.9 copies")
 
 

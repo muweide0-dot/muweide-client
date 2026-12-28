@@ -3032,6 +3032,166 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "d55d956fa96f5ec02be2e13af0e20391a5aa83d6a074e3ad368959d0fab299ea"
 
 [[package]]
+name = "qrx-app"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+ "chrono",
+ "cpal",
+ "flate2",
+ "image",
+ "opus",
+ "qrx-canvas",
+ "qrx-core",
+ "qrx-doctor",
+ "qrx-net",
+ "qrx-system",
+ "qrx-ui",
+ "qrx-world",
+ "regex",
+ "rodio",
+ "serde",
+ "serde_json",
+ "sha2 0.10.9",
+ "zip",
+]
+
+[[package]]
+name = "qrx-canvas"
+version = "0.1.0"
+dependencies = [
+ "skia-safe",
+]
+
+[[package]]
+name = "qrx-core"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+ "chrono",
+ "flate2",
+ "fs4",
+ "getrandom 0.3.4",
+ "gif",
+ "image",
+ "indexmap",
+ "modrinth-sandbox",
+ "regex",
+ "serde",
+ "serde_json",
+ "sevenz-rust2",
+ "sha1 0.10.7",
+ "sha2 0.10.9",
+ "sysinfo",
+ "tokio",
+ "ureq",
+ "uuid",
+ "zip",
+]
+
+[[package]]
+name = "qrx-doctor"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+ "fancy-regex",
+ "indexmap",
+ "qrx-core",
+ "regex",
+ "serde",
+ "serde_json",
+ "sha1 0.10.7",
+ "ureq",
+ "zip",
+]
+
+[[package]]
+name = "qrx-glass-spike"
+version = "0.1.0"
+dependencies = [
+ "glutin",
+ "glutin-winit",
+ "raw-window-handle",
+ "skia-safe",
+ "winit",
+]
+
+[[package]]
+name = "qrx-net"
+version = "0.1.0"
+dependencies = [
+ "base64 0.23.1",
+ "getrandom 0.3.4",
+ "qrx-core",
+ "qrx-system",
+ "qrx-world",
+ "ring",
+ "serde",
+ "serde_json",
+ "sha1 0.10.7",
+ "sha2 0.10.9",
+ "sysinfo",
+ "ureq",
+]
+
+[[package]]
+name = "qrx-system"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+ "chrono",
+ "flate2",
+ "fs4",
+ "getrandom 0.3.4",
+ "indexmap",
+ "libc",
+ "qrx-core",
+ "regex",
+ "serde",
+ "serde_json",
+ "sha2 0.10.9",
+ "sysinfo",
+ "ureq",
+ "uuid",
+ "zip",
+]
+
+[[package]]
+name = "qrx-ui"
+version = "0.1.0"
+dependencies = [
+ "arboard",
+ "flate2",
+ "glutin",
+ "glutin-winit",
+ "image",
+ "image-webp",
+ "libc",
+ "qrx-canvas",
+ "qrx-core",
+ "raw-window-handle",
+ "rfd",
+ "rodio",
+ "serde_json",
+ "skia-safe",
+ "softbuffer",
+ "winit",
+ "zip",
+]
+
+[[package]]
+name = "qrx-world"
+version = "0.1.0"
+dependencies = [
+ "base64 0.22.1",
+ "qrx-canvas",
+ "qrx-core",
+ "qrx-ui",
+ "rodio",
+ "ureq",
+]
+
+[[package]]
 name = "quick-error"
 version = "2.0.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -4225,166 +4385,6 @@ dependencies = [
  "js-sys",
  "serde_core",
  "wasm-bindgen",
-]
-
-[[package]]
-name = "velo-app"
-version = "0.1.0"
-dependencies = [
- "anyhow",
- "chrono",
- "cpal",
- "flate2",
- "image",
- "opus",
- "regex",
- "rodio",
- "serde",
- "serde_json",
- "sha2 0.10.9",
- "velo-canvas",
- "velo-core",
- "velo-doctor",
- "velo-net",
- "velo-system",
- "velo-ui",
- "velo-world",
- "zip",
-]
-
-[[package]]
-name = "velo-canvas"
-version = "0.1.0"
-dependencies = [
- "skia-safe",
-]
-
-[[package]]
-name = "velo-core"
-version = "0.1.0"
-dependencies = [
- "anyhow",
- "chrono",
- "flate2",
- "fs4",
- "getrandom 0.3.4",
- "gif",
- "image",
- "indexmap",
- "modrinth-sandbox",
- "regex",
- "serde",
- "serde_json",
- "sevenz-rust2",
- "sha1 0.10.7",
- "sha2 0.10.9",
- "sysinfo",
- "tokio",
- "ureq",
- "uuid",
- "zip",
-]
-
-[[package]]
-name = "velo-doctor"
-version = "0.1.0"
-dependencies = [
- "anyhow",
- "fancy-regex",
- "indexmap",
- "regex",
- "serde",
- "serde_json",
- "sha1 0.10.7",
- "ureq",
- "velo-core",
- "zip",
-]
-
-[[package]]
-name = "velo-glass-spike"
-version = "0.1.0"
-dependencies = [
- "glutin",
- "glutin-winit",
- "raw-window-handle",
- "skia-safe",
- "winit",
-]
-
-[[package]]
-name = "velo-net"
-version = "0.1.0"
-dependencies = [
- "base64 0.23.1",
- "getrandom 0.3.4",
- "ring",
- "serde",
- "serde_json",
- "sha1 0.10.7",
- "sha2 0.10.9",
- "sysinfo",
- "ureq",
- "velo-core",
- "velo-system",
- "velo-world",
-]
-
-[[package]]
-name = "velo-system"
-version = "0.1.0"
-dependencies = [
- "anyhow",
- "chrono",
- "flate2",
- "fs4",
- "getrandom 0.3.4",
- "indexmap",
- "libc",
- "regex",
- "serde",
- "serde_json",
- "sha2 0.10.9",
- "sysinfo",
- "ureq",
- "uuid",
- "velo-core",
- "zip",
-]
-
-[[package]]
-name = "velo-ui"
-version = "0.1.0"
-dependencies = [
- "arboard",
- "flate2",
- "glutin",
- "glutin-winit",
- "image",
- "image-webp",
- "libc",
- "raw-window-handle",
- "rfd",
- "rodio",
- "serde_json",
- "skia-safe",
- "softbuffer",
- "velo-canvas",
- "velo-core",
- "winit",
- "zip",
-]
-
-[[package]]
-name = "velo-world"
-version = "0.1.0"
-dependencies = [
- "base64 0.22.1",
- "rodio",
- "ureq",
- "velo-canvas",
- "velo-core",
- "velo-ui",
 ]
 
 [[package]]

@@ -49,6 +49,6 @@ What a Vulkan window has to deal with (everything else below is only reached thr
 - `dev/tr7zw/trender/gui/client/Scissors`: refreshScissors[GL11.glScissor]
 
 ## QRX_ (1.21.11): 3 classes
-- `net/veloclient/velo/client/modules/performance/LowLatencyModule`: waitForGpu[GL.getCapabilities, GL32C.glFenceSync, GL32C.glClientWaitSync, GL32C.glDeleteSync]
-- `net/veloclient/velo/client/modules/rendering/SkyboxModule`: glClipControl[GL.getCapabilities]
-- `net/veloclient/velo/client/util/Keys`: setSwapInterval[GLFW.glfwGetCurrentContext, GLFW.glfwSwapInterval]
+- `net/qrxclient/qrx/client/modules/performance/LowLatencyModule`: waitForGpu[GL.getCapabilities, GL32C.glFenceSync, GL32C.glClientWaitSync, GL32C.glDeleteSync]
+- `net/qrxclient/qrx/client/modules/rendering/SkyboxModule`: glClipControl[GL.getCapabilities]
+- `net/qrxclient/qrx/client/util/Keys`: setSwapInterval[GLFW.glfwGetCurrentContext, GLFW.glfwSwapInterval]

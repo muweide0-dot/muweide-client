@@ -23,7 +23,7 @@ public class DumpChristmas {
 	}
 
 	static void run(String file) throws Exception {
-		Class<?> c = Class.forName("net.veloclient.launcher.ui.ChristmasScene");
+		Class<?> c = Class.forName("net.qrxclient.launcher.ui.ChristmasScene");
 		Constructor<?> ctor = c.getDeclaredConstructor(double.class, double.class);
 		ctor.setAccessible(true);
 		Field frame = c.getDeclaredField("frame");

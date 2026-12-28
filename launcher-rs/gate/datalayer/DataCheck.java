@@ -1,4 +1,4 @@
-package net.veloclient.launcher.data;
+package net.qrxclient.launcher.data;
 
 import com.google.gson.Gson;
 import com.google.gson.JsonArray;
@@ -33,35 +33,35 @@ import java.util.stream.Collectors;
 import java.util.stream.Stream;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipFile;
-import net.veloclient.launcher.instance.BuiltinIcons;
-import net.veloclient.launcher.instance.Instance;
-import net.veloclient.launcher.instance.InstanceIcon;
-import net.veloclient.launcher.instance.InstancePaths;
-import net.veloclient.launcher.instance.InstanceStore;
-import net.veloclient.launcher.instance.ProfileArchive;
-import net.veloclient.launcher.modpack.ModpackInstaller;
-import net.veloclient.launcher.modrinth.ModrinthClient;
-import net.veloclient.launcher.schematic.PhantomMarketClient;
-import net.veloclient.launcher.schematic.SchematicMatch;
-import net.veloclient.launcher.schematic.SchematicMatchCache;
-import net.veloclient.launcher.social.LauncherSocial;
-import net.veloclient.launcher.theme.LauncherCustomThemeStore;
-import net.veloclient.launcher.theme.LauncherTheme;
-import net.veloclient.launcher.theme.LauncherThemePresets;
-import net.veloclient.launcher.theme.ThemeStore;
-import net.veloclient.launcher.theme.ThemeTokens;
-import net.veloclient.launcher.world.NbtReader;
-import net.veloclient.launcher.world.WorldImporter;
-import net.veloclient.launcher.world.WorldInfo;
-import net.veloclient.launcher.world.WorldScanner;
-import net.veloclient.launcher.media.MjpegAvi;
-import net.veloclient.velo.client.clips.core.ClipTools;
-import net.veloclient.velo.client.cosmetics.aura.AuraEffects;
-import net.veloclient.velo.client.cosmetics.killfx.KillFxEffects;
-import net.veloclient.velo.client.cosmetics.wear.WearTint;
-import net.veloclient.velo.client.namestyle.NameStyle;
+import net.qrxclient.launcher.instance.BuiltinIcons;
+import net.qrxclient.launcher.instance.Instance;
+import net.qrxclient.launcher.instance.InstanceIcon;
+import net.qrxclient.launcher.instance.InstancePaths;
+import net.qrxclient.launcher.instance.InstanceStore;
+import net.qrxclient.launcher.instance.ProfileArchive;
+import net.qrxclient.launcher.modpack.ModpackInstaller;
+import net.qrxclient.launcher.modrinth.ModrinthClient;
+import net.qrxclient.launcher.schematic.PhantomMarketClient;
+import net.qrxclient.launcher.schematic.SchematicMatch;
+import net.qrxclient.launcher.schematic.SchematicMatchCache;
+import net.qrxclient.launcher.social.LauncherSocial;
+import net.qrxclient.launcher.theme.LauncherCustomThemeStore;
+import net.qrxclient.launcher.theme.LauncherTheme;
+import net.qrxclient.launcher.theme.LauncherThemePresets;
+import net.qrxclient.launcher.theme.ThemeStore;
+import net.qrxclient.launcher.theme.ThemeTokens;
+import net.qrxclient.launcher.world.NbtReader;
+import net.qrxclient.launcher.world.WorldImporter;
+import net.qrxclient.launcher.world.WorldInfo;
+import net.qrxclient.launcher.world.WorldScanner;
+import net.qrxclient.launcher.media.MjpegAvi;
+import net.qrxclient.qrx.client.clips.core.ClipTools;
+import net.qrxclient.qrx.client.cosmetics.aura.AuraEffects;
+import net.qrxclient.qrx.client.cosmetics.killfx.KillFxEffects;
+import net.qrxclient.qrx.client.cosmetics.wear.WearTint;
+import net.qrxclient.qrx.client.namestyle.NameStyle;
 
-/** The Java side of the data-layer gate: the same scenarios as velo-core/examples/datacheck.rs, on the real classes. */
+/** The Java side of the data-layer gate: the same scenarios as qrx-core/examples/datacheck.rs, on the real classes. */
 public class DataCheck {
 
 	static StringBuilder out = new StringBuilder();
@@ -134,7 +134,7 @@ public class DataCheck {
 			}
 			byte[] bytes = Files.readAllBytes(path);
 			String name = path.getFileName().toString();
-			if (name.endsWith(".zip") || name.endsWith(".velocape") || name.endsWith(".mrpack")) {
+			if (name.endsWith(".zip") || name.endsWith(".qrxcape") || name.endsWith(".mrpack")) {
 				try (ZipFile zip = new ZipFile(path.toFile())) {
 					Map<String, String> entries = new TreeMap<>();
 					var e = zip.entries();
@@ -212,20 +212,20 @@ public class DataCheck {
 	// ---------------------------------------------------------------------------------------------------------
 
 	static void paths() throws Exception {
-		VeloPaths.setAccount(null);
-		p("global", rel(VeloPaths.accountConfig("x.json")));
-		Files.writeString(VeloPaths.config().resolve("legacy.json"), "{}");
-		VeloPaths.setAccount("AB-CD-Ef");
-		p("a", rel(VeloPaths.accountConfig("legacy.json")));
-		p("a-exists", Files.exists(VeloPaths.accountConfig("legacy.json")));
-		VeloPaths.setAccount("0000-1");
-		p("b", rel(VeloPaths.accountConfig("legacy.json")));
-		p("b-exists", Files.exists(VeloPaths.accountConfig("legacy.json")));
-		VeloPaths.setAccount("  ");
-		p("blank", VeloPaths.account());
-		VeloPaths.setAccount(null);
+		QrxPaths.setAccount(null);
+		p("global", rel(QrxPaths.accountConfig("x.json")));
+		Files.writeString(QrxPaths.config().resolve("legacy.json"), "{}");
+		QrxPaths.setAccount("AB-CD-Ef");
+		p("a", rel(QrxPaths.accountConfig("legacy.json")));
+		p("a-exists", Files.exists(QrxPaths.accountConfig("legacy.json")));
+		QrxPaths.setAccount("0000-1");
+		p("b", rel(QrxPaths.accountConfig("legacy.json")));
+		p("b-exists", Files.exists(QrxPaths.accountConfig("legacy.json")));
+		QrxPaths.setAccount("  ");
+		p("blank", QrxPaths.account());
+		QrxPaths.setAccount(null);
 		p("base-url", LauncherSocial.baseUrl());
-		tree(VeloPaths.config());
+		tree(QrxPaths.config());
 	}
 
 	static String asset(InstalledAsset a) {
@@ -287,7 +287,7 @@ public class DataCheck {
 		p("plus2", PlusBadgeSetting.show());
 		String[][] features = {{"xaeros-minimap", null}, {null, "My Zoomify Mod"}, {"nothing", "nothing"}, {"FLASHBACK", null}, {null, null}};
 		for (String[] f : features) {
-			p("builtin", VeloBuiltins.featureFor(f[0], f[1]));
+			p("builtin", QrxBuiltins.featureFor(f[0], f[1]));
 		}
 		try {
 			p("bg", rel(HomeBackground.set(home.resolve("skin-same.png"))));
@@ -314,10 +314,10 @@ public class DataCheck {
 		var pt = PlayTimeStore.get();
 		p("play", PlayTimeStore.totalMillis() + " " + PlayTimeStore.totalSessions() + " " + pt.longestSessionMillis);
 		SavedServerStore.remove(new SavedServer("no-such", "x", "h", 1));
-		String c = Files.readString(VeloPaths.config().resolve("playtime.json"));
+		String c = Files.readString(QrxPaths.config().resolve("playtime.json"));
 		c = c.replace(String.valueOf(pt.firstRecordedEpochMillis), "T");
 		p("playtime.json", c.replace("\n", "\\n"));
-		tree(VeloPaths.config());
+		tree(QrxPaths.config());
 	}
 
 	static String css(int argb) {
@@ -362,7 +362,7 @@ public class DataCheck {
 			p("lum", d(LauncherTheme.luminance(rgb)));
 		}
 		String css = "/* c */ .a { -fx-background-radius: 10; -fx-border-radius: 6 3 0 0; color: red; } @media x { .z {-fx-background-radius: 5;} } .b,.c{-fx-background-radius:50px;-fx-border-radius:1.5px 100px}\n.d { -fx-background-radius : 12 ; }";
-		Class<?> radii = Class.forName("net.veloclient.launcher.theme.ThemeRadii");
+		Class<?> radii = Class.forName("net.qrxclient.launcher.theme.ThemeRadii");
 		Field rules = radii.getDeclaredField("rules");
 		rules.setAccessible(true);
 		rules.set(null, css.replaceAll("(?s)/\\*.*?\\*/", ""));
@@ -372,7 +372,7 @@ public class DataCheck {
 			p("radii", r + ": " + ((String) scaled.invoke(null, r / 10.0)).replace("\n", "\\n").replace("\t", "\\t"));
 		}
 		String real;
-		try (var in = DataCheck.class.getResourceAsStream("/net/veloclient/launcher/launcher.css")) {
+		try (var in = DataCheck.class.getResourceAsStream("/net/qrxclient/launcher/launcher.css")) {
 			real = new String(in.readAllBytes(), StandardCharsets.UTF_8).replaceAll("(?s)/\\*.*?\\*/", "");
 		}
 		rules.set(null, real);
@@ -384,7 +384,7 @@ public class DataCheck {
 			sweep.append(ThemeTokens.glass(1, 2, 3, i / 2000.0));
 		}
 		p("glass-sweep", sha(sweep.toString()));
-		tree(VeloPaths.config());
+		tree(QrxPaths.config());
 	}
 
 	static String styleLine(NameStyle s) {
@@ -407,14 +407,14 @@ public class DataCheck {
 		for (var e : NameStyle.Effect.values()) {
 			p("effect", e.id + " " + e.label + " " + e.blurb + " " + e.animated() + " " + e.usesColors() + " " + e.usesSpread());
 		}
-		VeloPaths.setAccount("1111-2222");
+		QrxPaths.setAccount("1111-2222");
 		p("default", styleLine(NameStyleSetting.style()) + " " + NameStyleSetting.enabled());
 		NameStyleSetting.save(NameStyle.decode("1|aurora|7|gi|ff0000,00ff00|3|cn"), true);
 		p("saved", styleLine(NameStyleSetting.style()) + " " + NameStyleSetting.enabled());
-		Files.writeString(VeloPaths.accountConfig("name-style.json"), "{broken");
+		Files.writeString(QrxPaths.accountConfig("name-style.json"), "{broken");
 		p("broken", styleLine(NameStyleSetting.style()) + " " + NameStyleSetting.enabled());
-		VeloPaths.setAccount(null);
-		tree(VeloPaths.config());
+		QrxPaths.setAccount(null);
+		tree(QrxPaths.config());
 	}
 
 	static String json(JsonElement e) {
@@ -469,7 +469,7 @@ public class DataCheck {
 		p("open-file", sha(WingsCatalog.openFile(sha("card")).readAllBytes()));
 		Method parse = EmoteCatalog.class.getDeclaredMethod("parse", String.class, JsonObject.class);
 		parse.setAccessible(true);
-		var anim = (EmoteCatalog.Animation) parse.invoke(null, "wave", JsonParser.parseString(Files.readString(VeloPaths.root().resolve("cache/cosmetics/files").resolve(sha("anim")))).getAsJsonObject());
+		var anim = (EmoteCatalog.Animation) parse.invoke(null, "wave", JsonParser.parseString(Files.readString(QrxPaths.root().resolve("cache/cosmetics/files").resolve(sha("anim")))).getAsJsonObject());
 		p("anim", anim.fps() + " " + anim.loop() + " " + anim.frameCount() + " " + anim.frames().length + " " + d(anim.duration()) + " " + anim.events().size());
 		for (var e : anim.events()) {
 			p("event", d(e.t()) + " " + e.particle() + " " + e.at() + " " + e.count() + " " + d(e.spread()) + " " + d(e.up()) + " " + e.color() + " " + e.text());
@@ -528,7 +528,7 @@ public class DataCheck {
 	}
 
 	static void cosmetics() throws Exception {
-		VeloPaths.setAccount(null);
+		QrxPaths.setAccount(null);
 		p("wings-before", WingsCatalog.equipped());
 		WingsCatalog.equip("foo");
 		WingsCatalog.setSettings("foo", new WingsCatalog.Settings(1.3f, -0.5f, 0.1f, 7.5f, 0.7f, 1.1f, 42));
@@ -583,13 +583,13 @@ public class DataCheck {
 		p("wear-eq", WearCatalog.equipped("head") + " " + WearCatalog.color("cap") + " " + WearCatalog.offset("a2") + " " + WearCatalog.depth("a2"));
 		WearCatalog.equip("head", null);
 		p("wear-flags", WearCatalog.adjustable("back") + " " + WearCatalog.depthAdjustable("back") + " " + WearCatalog.depthAdjustable("mask"));
-		tree(VeloPaths.config());
-		VeloPaths.setAccount("deadbeef-0000");
+		tree(QrxPaths.config());
+		QrxPaths.setAccount("deadbeef-0000");
 		WingsCatalog.equip("other");
 		WearCatalog.setColor("cap", 5);
 		p("acct-wings", WingsCatalog.equipped());
-		VeloPaths.setAccount(null);
-		tree(VeloPaths.config().resolve("accounts"));
+		QrxPaths.setAccount(null);
+		tree(QrxPaths.config().resolve("accounts"));
 	}
 
 	static String capeLine(CapeEntry c) {
@@ -607,7 +607,7 @@ public class DataCheck {
 	}
 
 	static void setStore(Set<String> owned, boolean loaded) throws Exception {
-		Class<?> c = Class.forName("net.veloclient.launcher.social.StoreApi");
+		Class<?> c = Class.forName("net.qrxclient.launcher.social.StoreApi");
 		Field o = c.getDeclaredField("owned");
 		o.setAccessible(true);
 		o.set(null, owned);
@@ -646,8 +646,8 @@ public class DataCheck {
 		p("gif-bytes", sha(CapeLibrary.gifBytes(g)));
 		CapeLibrary.replaceGif(s, new ByteArrayInputStream("GIF89a-replaced".getBytes()));
 		p("replaced", sha("GIF89a-replaced").equals(CapeLibrary.gifSha(s)) + " " + sha("GIF89a-replaced").equals(sha(CapeLibrary.gifBytes(s))));
-		p("export-anim", err(() -> CapeLibrary.exportBundle(g, home.resolve("out.velocape"))));
-		CapeLibrary.exportBundle(a, home.resolve("out.velocape"));
+		p("export-anim", err(() -> CapeLibrary.exportBundle(g, home.resolve("out.qrxcape"))));
+		CapeLibrary.exportBundle(a, home.resolve("out.qrxcape"));
 		CapeLibrary.delete(s2);
 		p("equipped-after-delete", CapeLibrary.equippedCapeId().orElse(null));
 		setStore(Set.of("cape_new", "cape_black_pattern"), true);
@@ -668,8 +668,8 @@ public class DataCheck {
 		}
 		p("art-after-restore", art);
 		setStore(Set.of(), false);
-		tree(VeloPaths.capes());
-		tree(VeloPaths.config().resolve("cosmetics-cape.json"));
+		tree(QrxPaths.capes());
+		tree(QrxPaths.config().resolve("cosmetics-cape.json"));
 	}
 
 	static void skins() throws Exception {
@@ -710,7 +710,7 @@ public class DataCheck {
 	}
 
 	static String guide(String id) throws IOException {
-		return Files.readString(InstancePaths.gameDir(id).resolve("velo/active-profile.json"));
+		return Files.readString(InstancePaths.gameDir(id).resolve("qrx/active-profile.json"));
 	}
 
 	static void instances() throws Exception {
@@ -723,13 +723,13 @@ public class DataCheck {
 		var c = InstanceStore.createNew("Taken", "26.2", InstanceIcon.builtin("diamond"));
 		p("marker", guide(a.id()));
 		p("marker-b", guide(b.id()));
-		Files.createDirectories(VeloPaths.root().resolve("saved-profiles"));
-		Files.writeString(VeloPaths.root().resolve("saved-profiles").resolve("taken.json"), "{}");
+		Files.createDirectories(QrxPaths.root().resolve("saved-profiles"));
+		Files.writeString(QrxPaths.root().resolve("saved-profiles").resolve("taken.json"), "{}");
 		var dd = InstanceStore.createNew("Taken", "26.2", InstanceIcon.builtin("diamond"));
 		p("marker-d", guide(dd.id()));
 		InstanceStore.skipGuide(c.id());
-		p("guide", Files.exists(InstancePaths.gameDir(a.id()).resolve("velo/guide-pending")) + " " + Files.exists(InstancePaths.gameDir(c.id()).resolve("velo/guide-pending")));
-		String g = Files.readString(InstancePaths.gameDir(a.id()).resolve("velo/guide-pending"));
+		p("guide", Files.exists(InstancePaths.gameDir(a.id()).resolve("qrx/guide-pending")) + " " + Files.exists(InstancePaths.gameDir(c.id()).resolve("qrx/guide-pending")));
+		String g = Files.readString(InstancePaths.gameDir(a.id()).resolve("qrx/guide-pending"));
 		p("guide-text-shape", g.length() >= 20 && g.endsWith("Z"));
 		Instance src = InstanceStore.loadAll().stream().filter(i -> i.id().equals("inst-one")).findFirst().orElseThrow();
 		var dup = InstanceStore.duplicate(src, "Copy of One");
@@ -789,7 +789,7 @@ public class DataCheck {
 		ServerProfiles.hide("other");
 		p("hidden2", ServerProfiles.hidden("hy"));
 		ServerProfiles.hide("hy");
-		tree(VeloPaths.config().resolve("server-warnings-hidden.json"));
+		tree(QrxPaths.config().resolve("server-warnings-hidden.json"));
 		Method parse = ServerProfiles.class.getDeclaredMethod("parse", String.class);
 		parse.setAccessible(true);
 		boolean threw = false;
@@ -874,7 +874,7 @@ public class DataCheck {
 	static void modpack() throws Exception {
 		Method read = ModpackInstaller.class.getDeclaredMethod("readIndex", Path.class);
 		read.setAccessible(true);
-		var idx = (net.veloclient.launcher.modpack.MrpackIndex) read.invoke(null, home.resolve("pack.mrpack"));
+		var idx = (net.qrxclient.launcher.modpack.MrpackIndex) read.invoke(null, home.resolve("pack.mrpack"));
 		p("index", idx.name() + " " + idx.game() + " " + idx.versionId() + " " + idx.summary() + " " + idx.files().size() + " " + idx.minecraftVersion());
 		for (var fl : idx.files()) {
 			p("file", fl.path() + " " + fl.clientSupported() + " " + (fl.downloads() == null ? 0 : fl.downloads().size()) + " " + fl.fileSize());
@@ -898,7 +898,7 @@ public class DataCheck {
 		for (String rp : new String[] {"mods/real.jar", "config/nested/real.txt", "config/over.txt", "options.txt", "mods/serveronly.jar", "mods/nodownload.jar"}) {
 			p("pack-file", rp + " " + (Files.exists(dir.resolve(rp)) ? Files.readString(dir.resolve(rp)) : "null"));
 		}
-		p("escape", Files.exists(home.resolve(".velo-client-dev/escape.jar")) || Files.exists(dir.getParent().resolve("escape.jar")) || Files.exists(dir.resolve("../evil.txt")));
+		p("escape", Files.exists(home.resolve(".qrx-client-dev/escape.jar")) || Files.exists(dir.getParent().resolve("escape.jar")) || Files.exists(dir.resolve("../evil.txt")));
 		var empty = new ModrinthClient.ProjectVersion(null, null, null, null, null, null, List.of(), null, null, null, null);
 		p("no-file", err(() -> ModpackInstaller.apply(inst.id(), empty, f -> { })));
 		InstanceStore.delete(inst);
@@ -934,7 +934,7 @@ public class DataCheck {
 		p("loaded", "false " + again.size());
 		again.put("late.schem", SchematicMatch.none());
 		SchematicMatchCache.save(dir, again);
-		Files.writeString(dir.resolve(".velo-schematic-matches.json"), "{broken");
+		Files.writeString(dir.resolve(".qrx-schematic-matches.json"), "{broken");
 		p("broken", SchematicMatchCache.load(dir).isEmpty());
 		SchematicMatchCache.save(dir, m);
 		tree(dir);
@@ -969,10 +969,10 @@ public class DataCheck {
 			p("share-id", u + " " + (ClipTools.shareId(u) == null ? "null" : ClipTools.shareId(u)));
 		}
 		JsonObject meta = JsonParser.parseString("{\"shareUrl\":\"https://qrx.invalid/c/x\",\"shareExpires\":99999999999999}").getAsJsonObject();
-		p("shared-url", net.veloclient.launcher.media.ClipSharing.sharedUrl(meta));
+		p("shared-url", net.qrxclient.launcher.media.ClipSharing.sharedUrl(meta));
 		var old = JsonParser.parseString("{\"shareUrl\":\"u\",\"shareExpires\":5}").getAsJsonObject();
 		var forever = JsonParser.parseString("{\"shareUrl\":\"u\"}").getAsJsonObject();
-		p("shared-url2", net.veloclient.launcher.media.ClipSharing.sharedUrl(old) + " " + net.veloclient.launcher.media.ClipSharing.sharedUrl(forever) + " " + net.veloclient.launcher.media.ClipSharing.sharedUrl(null));
+		p("shared-url2", net.qrxclient.launcher.media.ClipSharing.sharedUrl(old) + " " + net.qrxclient.launcher.media.ClipSharing.sharedUrl(forever) + " " + net.qrxclient.launcher.media.ClipSharing.sharedUrl(null));
 		for (String name : new String[] {"anim.gif", "big.gif"}) {
 			if (!Files.exists(home.resolve(name))) {
 				continue;
@@ -1107,7 +1107,7 @@ public class DataCheck {
 				continue;
 			}
 			String r = dir.relativize(x).toString();
-			if (r.startsWith("velo/")) {
+			if (r.startsWith("qrx/")) {
 				continue;
 			}
 			p("imported", r + " " + (r.endsWith(".txt") || r.endsWith(".before-import") ? Files.readString(x).replace("\n", "\\n") : ""));
@@ -1143,7 +1143,7 @@ public class DataCheck {
 		Path found = ClipTools.findFfmpeg(tools);
 		p("find", found == null ? "null" : rel(found));
 		p("find-none", ClipTools.findFfmpeg(home.resolve("nothing")) == null ? "null" : "found");
-		p("tools-dir", ".velo-client-dev/tools/ffmpeg");
+		p("tools-dir", ".qrx-client-dev/tools/ffmpeg");
 		Path ff = tools.resolve("ffmpeg");
 		Path old = tools.resolve("ffmpeg-old");
 		Path none = tools.resolve("ffmpeg-none");
@@ -1186,14 +1186,14 @@ public class DataCheck {
 
 	static void online() throws Exception {
 		String base = "http://127.0.0.1:" + port;
-		Files.writeString(VeloPaths.config().resolve("network.json"), "{\"serverUrl\": \"" + base + "/\"}");
+		Files.writeString(QrxPaths.config().resolve("network.json"), "{\"serverUrl\": \"" + base + "/\"}");
 		p("base", LauncherSocial.baseUrl().replace(base, "BASE"));
-		Files.deleteIfExists(VeloPaths.root().resolve("cache/cosmetics/launcher-catalog.json"));
+		Files.deleteIfExists(QrxPaths.root().resolve("cache/cosmetics/launcher-catalog.json"));
 		int before = WingsCatalog.all().size();
 		p("refresh-anon", WingsCatalog.refresh());
 		p("refresh-again", WingsCatalog.refresh());
 		p("wings", before + " " + WingsCatalog.all().size());
-		try (Stream<Path> s = Files.list(VeloPaths.root().resolve("cache/cosmetics/files"))) {
+		try (Stream<Path> s = Files.list(QrxPaths.root().resolve("cache/cosmetics/files"))) {
 			p("cached", list(s.map(x -> x.getFileName().toString()).sorted().toList()));
 		}
 		Path mismatch = WingsCatalog.file(sha("gifnew"));
@@ -1205,7 +1205,7 @@ public class DataCheck {
 		Thread.sleep(1500);
 		List<String> second = ServerProfiles.all().stream().map(ServerProfiles.Profile::id).toList();
 		p("profiles", list(first) + " -> " + list(second));
-		p("cache-file", Files.readString(VeloPaths.root().resolve("cache/server-profiles.json")).length());
+		p("cache-file", Files.readString(QrxPaths.root().resolve("cache/server-profiles.json")).length());
 		Field token = LauncherSocial.class.getDeclaredField("token");
 		token.setAccessible(true);
 		token.set(null, "tok");
@@ -1214,7 +1214,7 @@ public class DataCheck {
 		p("share", shared.code() + " " + shared.skipped());
 		shared = ProfileShare.share(inst, false);
 		p("share2", shared.code() + " " + shared.skipped());
-		for (String code : new String[] {"velo-abc234", "QRX_ ABC-234", "ABC234", "abc23", "QRX_-ZZZZZZ", "  QRX_-ABC234  "}) {
+		for (String code : new String[] {"qrx-abc234", "QRX_ ABC-234", "ABC234", "abc23", "QRX_-ZZZZZZ", "  QRX_-ABC234  "}) {
 			String r;
 			try {
 				r = ProfileShare.fetch(code).toString();
@@ -1229,7 +1229,7 @@ public class DataCheck {
 		p("install", list(progress));
 		Path dir = InstancePaths.dir(made.id());
 		p("installed", made.mcVersion() + " " + (Files.exists(dir.resolve("options.txt")) ? Files.readString(dir.resolve("options.txt")).replace("\n", "\\n") : "null"));
-		p("guide", Files.exists(dir.resolve("velo/guide-pending")));
+		p("guide", Files.exists(dir.resolve("qrx/guide-pending")));
 		InstanceStore.delete(made);
 		Path mp4 = home.resolve("up.mp4");
 		Files.writeString(mp4, "not really a video");

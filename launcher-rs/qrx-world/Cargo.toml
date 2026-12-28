@@ -1,0 +1,15 @@
+[package]
+name = "qrx-world"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+qrx-core = { path = "../qrx-core" }
+qrx-canvas = { path = "../qrx-canvas" }
+rodio = { version = "0.20", default-features = false }
+ureq = { version = "3", default-features = false, features = ["rustls", "gzip"] }
+base64 = "0.22"
+
+[dev-dependencies]
+# examples/home_host.rs: how Home hosts the arcade
+qrx-ui = { path = "../qrx-ui" }

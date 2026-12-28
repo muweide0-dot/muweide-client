@@ -13,14 +13,14 @@ import java.util.List;
 /**
  * The Java side of gate/flows: DumpLauncher's tour and click actions (text:, class:, item:, wait:, close) plus
  * type:field#n=text (clears the n-th text input and types the text one character at a time) and enter (Enter on the
- * focused node). The script is -Dvelo.flowScript; the launcher is the real one, only its window is driven.
+ * focused node). The script is -Dqrx.flowScript; the launcher is the real one, only its window is driven.
  */
 public class FlowDump {
 	public static void main(String[] args) throws Exception {
-		if (System.getProperty("velo.flowRealStore") != null) {
+		if (System.getProperty("qrx.flowRealStore") != null) {
 			realStore();
 		}
-		String script = System.getProperty("velo.flowScript");
+		String script = System.getProperty("qrx.flowScript");
 		Thread driver = new Thread(() -> drive(Path.of(script)));
 		driver.setDaemon(true);
 		driver.start();
@@ -28,12 +28,12 @@ public class FlowDump {
 	}
 
 	/**
-	 * -Dvelo.flowRealStore: -Dvelo.launcherTour makes StoreApi.DEMO true (canned store answers, no request for buying, referral
+	 * -Dqrx.flowRealStore: -Dqrx.launcherTour makes StoreApi.DEMO true (canned store answers, no request for buying, referral
 	 * and advent). The flag is a static final read at class initialisation: initialise the class, then clear it, before the
 	 * launcher calls anything (nothing is compiled by then). Every other tour behaviour stays as it is.
 	 */
 	static void realStore() throws Exception {
-		Class<?> store = Class.forName("net.veloclient.launcher.social.StoreApi");
+		Class<?> store = Class.forName("net.qrxclient.launcher.social.StoreApi");
 		java.lang.reflect.Field demo = store.getDeclaredField("DEMO");
 		java.lang.reflect.Field unsafeField = sun.misc.Unsafe.class.getDeclaredField("theUnsafe");
 		unsafeField.setAccessible(true);
@@ -43,7 +43,7 @@ public class FlowDump {
 
 	static void drive(Path script) {
 		try {
-			Thread.sleep(Long.getLong("velo.gateScriptDelay", 9000));
+			Thread.sleep(Long.getLong("qrx.gateScriptDelay", 9000));
 			for (String line : Files.readAllLines(script)) {
 				if (line.isBlank() || line.startsWith("#")) continue;
 				int space = line.indexOf(' ');
@@ -59,7 +59,7 @@ public class FlowDump {
 				}
 				Thread.sleep(2600);
 				// what the step left on screen: the boxes and texts of every window (gate/flows/run.py compares the dialogs' texts)
-				DumpLauncher.onFx(() -> DumpLauncher.dump(Path.of(System.getProperty("velo.launcherTour")).resolve(name + ".json")));
+				DumpLauncher.onFx(() -> DumpLauncher.dump(Path.of(System.getProperty("qrx.launcherTour")).resolve(name + ".json")));
 			}
 		} catch (Exception e) {
 			e.printStackTrace();
@@ -102,11 +102,11 @@ public class FlowDump {
 			return;
 		}
 		if (action.equals("advent-door")) {
-			net.veloclient.launcher.ui.AdventCalendar.tourOpenToday();
+			net.qrxclient.launcher.ui.AdventCalendar.tourOpenToday();
 			return;
 		}
 		if (action.equals("advent-gift")) {
-			net.veloclient.launcher.ui.AdventCalendar.tourClickGift();
+			net.qrxclient.launcher.ui.AdventCalendar.tourClickGift();
 			return;
 		}
 		DumpLauncher.act(action);

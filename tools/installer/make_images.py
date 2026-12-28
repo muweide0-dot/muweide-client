@@ -3,7 +3,7 @@
 Writes 24-bit BMPs at 100% and 200% into packaging/windows/ (Inno's [Code] picks the one for the screen's scaling).
 Run: python3 tools/installer/make_images.py
 
-Layout (logical pixels, keep in sync with velo-setup.iss): window 820 x 500, hero art left (0..470, fading into the panel),
+Layout (logical pixels, keep in sync with qrx-setup.iss): window 820 x 500, hero art left (0..470, fading into the panel),
 panel right (x 490..790): logo + wordmark at y 54, tagline y 104, page content y 150..380, button y 412 (310 x 48).
 """
 from pathlib import Path
@@ -12,14 +12,14 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "packaging" / "windows"
 LOGO = Image.open(ROOT / "Logo.png").convert("RGBA")
-HERO = Image.open(ROOT / "velo-site" / "assets" / "hero" / "hero-2560.webp").convert("RGB")
+HERO = Image.open(ROOT / "qrx-site" / "assets" / "hero" / "hero-2560.webp").convert("RGB")
 FONTS = ROOT / "library" / "src" / "main" / "resources" / "fonts"
 
 W, H = 820, 500
 PANEL_X = 490
-BG = (12, 10, 10)          # -velo-background
-SURFACE = (20, 16, 17)     # -velo-surface
-ACCENT = (215, 38, 45)     # -velo-accent
+BG = (12, 10, 10)          # -qrx-background
+SURFACE = (20, 16, 17)     # -qrx-surface
+ACCENT = (215, 38, 45)     # -qrx-accent
 ACCENT_HOVER = (228, 60, 67)
 TEXT = (244, 239, 238)
 TEXT_2 = (168, 158, 160)

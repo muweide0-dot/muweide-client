@@ -5,9 +5,9 @@
 Shortcodes come from GitHub's gemoji (MIT), the pictures from Twemoji (graphics CC-BY 4.0, see NOTICE.md). Only emoji
 that are a single code point (ignoring the U+FE0F variation selector) are included - Minecraft bitmap fonts map one
 code point to one glyph. Writes:
-  src/client/resources/assets/velo-client/font/emoji.json            bitmap providers, 16 x 16 grids
-  src/client/resources/assets/velo-client/textures/font/emoji_<n>.png the atlases (32 px cells)
-  src/client/resources/assets/velo-client/emoji/shortcodes.json      {"smile": "😄", ...} (+ "_order": popular first)
+  src/client/resources/assets/qrx-client/font/emoji.json            bitmap providers, 16 x 16 grids
+  src/client/resources/assets/qrx-client/textures/font/emoji_<n>.png the atlases (32 px cells)
+  src/client/resources/assets/qrx-client/emoji/shortcodes.json      {"smile": "😄", ...} (+ "_order": popular first)
 """
 import concurrent.futures
 import io
@@ -19,7 +19,7 @@ from pathlib import Path
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[2]
-RES = ROOT / "src/client/resources/assets/velo-client"
+RES = ROOT / "src/client/resources/assets/qrx-client"
 GEMOJI = "https://cdn.jsdelivr.net/gh/github/gemoji@v4.1.0/db/emoji.json"
 TWEMOJI = "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/{}.png"
 CELL = 32
@@ -75,7 +75,7 @@ def main():
         n = sheet // per
         (RES / "textures/font").mkdir(parents=True, exist_ok=True)
         atlas.save(RES / f"textures/font/emoji_{n}.png", optimize=True)
-        providers.append({"type": "bitmap", "file": f"velo-client:font/emoji_{n}.png", "height": 9, "ascent": 8, "chars": rows})
+        providers.append({"type": "bitmap", "file": f"qrx-client:font/emoji_{n}.png", "height": 9, "ascent": 8, "chars": rows})
     (RES / "font").mkdir(parents=True, exist_ok=True)
     (RES / "font/emoji.json").write_text(json.dumps({"providers": providers}, ensure_ascii=False, indent=1), encoding="utf-8")
 

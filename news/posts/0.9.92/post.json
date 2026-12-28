@@ -38,8 +38,8 @@
     {
       "type": "list",
       "items": [
-        "**Save as .litematic**: Ctrl+S in Redstone Mode now lets you choose .veloschem or .litematic, so friends on Litematica can load your builds.",
-        "**Convert**: every schematic in Schematics has a button that turns .veloschem into .litematic and back.",
+        "**Save as .litematic**: Ctrl+S in Redstone Mode now lets you choose .qrxschem or .litematic, so friends on Litematica can load your builds.",
+        "**Convert**: every schematic in Schematics has a button that turns .qrxschem into .litematic and back.",
         "**Search** when loading a schematic (Ctrl+L)."
       ]
     },

@@ -20,7 +20,7 @@ public final class GLFW {
 
 	/^* Called by the native code on Windows for a few keys (Backspace, Insert, keypad arrows...). ^/
 	public static int glfwGetKeyScancode(int key) {
-		return net.veloclient.velo.client.util.WindowFront.scanCodeForGlfw(key);
+		return net.qrxclient.qrx.client.util.WindowFront.scanCodeForGlfw(key);
 	}
 
 	private GLFW() {

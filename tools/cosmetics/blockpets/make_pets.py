@@ -2,7 +2,7 @@
 """Builds the block pets: designs.py -> models/<id>.bbmodel (+ <id>.pet.json) -> the game's pet files (bb2pet.py), and a
 contact sheet of all of them (three-quarter and side view) rendered from those files.
 
-    PYTHONPATH=$HOME/.cache/velo-cape3d-deps python3 tools/cosmetics/blockpets/make_pets.py [ids...] [--keep] [--sheet FILE] [--clips ID]
+    PYTHONPATH=$HOME/.cache/qrx-cape3d-deps python3 tools/cosmetics/blockpets/make_pets.py [ids...] [--keep] [--sheet FILE] [--clips ID]
 
 --keep     leave the .bbmodel files alone (they were edited in Blockbench) and only convert + render them
 --sheet    where the contact sheet goes (default tools/cosmetics/blockpets/preview/contact.png)

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Play on the same test profile with the Java launcher and with velo-core, and compare the game command.
+"""Play on the same test profile with the Java launcher and with qrx-core, and compare the game command.
 
 gate/launch.py <launcher-app dir> <java home> <throwaway home> [case ...]
 The throwaway home keeps the downloaded game files between runs. No display is passed on, so no window can open.
@@ -14,18 +14,18 @@ work = home / 'gate'
 work.mkdir(parents=True, exist_ok=True)
 
 # one folder per reference build: files of an older build (a stale `.vulkan` marker) made the two sides disagree
-resources = Path(os.environ['VELO_LAUNCH_RESOURCES']) if os.environ.get('VELO_LAUNCH_RESOURCES') else work / f'resources-{app.name}'
+resources = Path(os.environ['QRX_LAUNCH_RESOURCES']) if os.environ.get('QRX_LAUNCH_RESOURCES') else work / f'resources-{app.name}'
 with zipfile.ZipFile(app / 'launcher.jar') as jar:
     for name in jar.namelist():
         for folder in ('gamejars', 'modconfig'):
-            prefix = f'net/veloclient/launcher/{folder}/'
+            prefix = f'net/qrxclient/launcher/{folder}/'
             if name.startswith(prefix) and not name.endswith('/'):
                 target = resources / folder / name[len(prefix):]
                 target.parent.mkdir(parents=True, exist_ok=True)
                 target.write_bytes(jar.read(name))
-    version = dict(l.split('=', 1) for l in jar.read('net/veloclient/launcher/version.properties').decode().split())
+    version = dict(l.split('=', 1) for l in jar.read('net/qrxclient/launcher/version.properties').decode().split())
 dev = version.get('dev') == 'true'
-root = home / ('.velo-client-dev' if dev else '.velo-client')
+root = home / ('.qrx-client-dev' if dev else '.qrx-client')
 (root / 'config').mkdir(parents=True, exist_ok=True)
 settings = root / 'config' / 'launcher-settings.json'
 if not settings.exists():
@@ -37,17 +37,17 @@ javafx = ':'.join(str(p) for p in app.glob('javafx-*.jar'))
 classes = work / 'classes'
 # The reference jar can be built from an older tree than the one Rust is ported from: the launch package comes from the
 # source tree, and both sides get the marker of a QRX_ jar that brings its own Vulkan renderer (1.21.11).
-sources = sorted((here.parent.parent / 'launcher/src/main/java/net/veloclient/launcher/launch').glob('*.java'))
+sources = sorted((here.parent.parent / 'launcher/src/main/java/net/qrxclient/launcher/launch').glob('*.java'))
 subprocess.run([str(java_home / 'bin/javac'), '-nowarn', '-d', str(classes), '-cp', f'{classpath}:{javafx}', str(here / 'Launch.java'), *map(str, sources)],
                check=True)
-# VELO_LAUNCH_NO_VULKAN_MARKER=1: a build without it (1.21.11 through VulkanMod or OpenGL)
-for marker in (classes / 'net/veloclient/launcher/gamejars/1.21.11.vulkan', resources / 'gamejars/1.21.11.vulkan'):
-    if os.environ.get('VELO_LAUNCH_NO_VULKAN_MARKER'):
+# QRX_LAUNCH_NO_VULKAN_MARKER=1: a build without it (1.21.11 through VulkanMod or OpenGL)
+for marker in (classes / 'net/qrxclient/launcher/gamejars/1.21.11.vulkan', resources / 'gamejars/1.21.11.vulkan'):
+    if os.environ.get('QRX_LAUNCH_NO_VULKAN_MARKER'):
         marker.unlink(missing_ok=True)
         continue
     marker.parent.mkdir(parents=True, exist_ok=True)
     marker.write_text('1')
-subprocess.run([str(here / 'lib/cargo-fast'), 'build', '-q', '--release', '-p', 'velo-core', '--example', 'launch'],
+subprocess.run([str(here / 'lib/cargo-fast'), 'build', '-q', '--release', '-p', 'qrx-core', '--example', 'launch'],
                check=True, cwd=here.parent)
 rust = here.parent / 'target/release/examples/launch'
 env = {k: v for k, v in os.environ.items() if k not in ('DISPLAY', 'WAYLAND_DISPLAY', 'HOME', 'mesa_glthread')
@@ -64,9 +64,9 @@ CASES = {
 
 
 def wrapped(cmd):
-    """VELO_LAUNCH_MEMINFO=<file>: both sides read this /proc/meminfo, so the memory plan (ZGC only where the PC has room right
+    """QRX_LAUNCH_MEMINFO=<file>: both sides read this /proc/meminfo, so the memory plan (ZGC only where the PC has room right
     now) does not depend on what else runs while the gate does."""
-    fake = os.environ.get('VELO_LAUNCH_MEMINFO')
+    fake = os.environ.get('QRX_LAUNCH_MEMINFO')
     return ['bwrap', '--dev-bind', '/', '/', '--ro-bind', fake, '/proc/meminfo', *cmd] if fake else cmd
 
 
@@ -81,7 +81,7 @@ def java(case):
     return lines['[id]'], json.loads(lines['[command]'])
 
 
-def velo(case, instance):
+def qrx(case, instance):
     mc, *rest = CASES[case]
     cmd = [str(rust), str(resources), str(java_home), instance, '--version', version['version']]
     if dev:
@@ -100,7 +100,7 @@ for case in CASES:
         continue
     try:
         instance, _ = java(case)          # first Play: both then see an installed profile
-        ours = velo(case, instance)
+        ours = qrx(case, instance)
         _, theirs = java(case)
     except Exception as e:
         failed += 1

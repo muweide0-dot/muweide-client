@@ -1,7 +1,7 @@
 import gzip,struct,sys,json,os,math,random,re
 import numpy as np
 from PIL import Image
-C=os.path.expanduser('~/.cache/velo-concept/'); A=C+'jar/assets/minecraft/'
+C=os.path.expanduser('~/.cache/qrx-concept/'); A=C+'jar/assets/minecraft/'
 S=96
 def load(path):
     b=gzip.open(path).read(); p=0
@@ -275,7 +275,7 @@ def write(name,m):
         f.write(m['TX'].astype('<u2').tobytes())
         f.write(np.round(m['WP']*64).astype('<i2').reshape(-1,3).T.tobytes()); f.write((m['WC']*255).round().astype(np.uint8).tobytes()); f.write(m['H'].astype(np.uint8).tobytes())
 if __name__=='__main__' and len(sys.argv)>1:
-    W=os.path.expanduser('~/.cache/velo-titletest/all/')
+    W=os.path.expanduser('~/.cache/qrx-titletest/all/')
     for s in sys.argv[1:]: write(s,main(W+s+'.scene',s))
     g=math.ceil(math.sqrt(len(order))); at=Image.new('RGBA',(g*16,g*16))
     for i,(n,a) in enumerate(order): at.paste(Image.fromarray(a),((i%g)*16,(i//g)*16))

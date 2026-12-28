@@ -1,6 +1,6 @@
 # Rust launcher: gap audit (2026-12-01)
 
-What the Java launcher (`launcher/src/main/java/net/veloclient/launcher/`, 99,904 lines in 309 files) does or says that the Rust
+What the Java launcher (`launcher/src/main/java/net/qrxclient/launcher/`, 99,904 lines in 309 files) does or says that the Rust
 launcher (`launcher-rs/`) did not, and what was done about it. `GAPS.md` is generated: `gate/audit/gaps.py` writes this file from
 `GAPS-head.md` (this part, written by hand) and the tool output (the appendices).
 
@@ -27,22 +27,22 @@ library-tile code, `Toasts`, `Popover`, `ScrollKeeper`, `UiSounds`, `WindowChrom
 `TestingView`. The other classes were covered by the scripts and by the page compares already in the parity doc.
 
 Things that exist **nowhere** in the Java: system tray, desktop notifications, deep links / URL scheme registration. Command line: `--launch`, `--ai`, `--hidden`, `--visible`,
-`--ai-port`, `--after-update` (all ported, in `velo-system::startup` and `launch.rs`).
+`--ai-port`, `--after-update` (all ported, in `qrx-system::startup` and `launch.rs`).
 
 ## A. Gaps found and closed
 
 | # | Java | What was missing in Rust | Fixed in |
 |---|---|---|---|
-| 1 | `LauncherApp.showNotifications`, `downloadNotification`, `backgroundUpdate`, `showUpdateReady` | the bell had one row for every update state and ran the install itself. Java: a live **download row** (title, progress bar, "12 / 98 MB, 4 MB/s, about 20 s left", "Starting the download...") while the background update runs, a **"Launcher X is ready"** row that opens the update pop-up, and **"Update ready"** that opens the update dialog (not an install straight from the bell). The bell's dot also counts a running download and a ready release. | `velo-app/src/app.rs` (`background_update`, `set_background_progress`, state), `shell/menus.rs` (`download_notification`) |
-| 2 | `ScrollKeeper` (`setAll`, `samePage`, `captureAll`, `restoreAll`, `follow`) | scroll positions were kept as 0..1 fractions, only vertical, set once. Java keeps **pixels** (vertical and horizontal), matches the panes in order, **follows content that grows after the rebuild** (lazy loads) until the player scrolls, clicks or 2.5 s passed, and decides "same page" by root type plus first label (Rust used the page id) | new `velo-app/src/shell/scroll_keeper.rs`; used by `App::set_content`, `kit::keep_scroll_set`, `instance::keep_scroll` |
+| 1 | `LauncherApp.showNotifications`, `downloadNotification`, `backgroundUpdate`, `showUpdateReady` | the bell had one row for every update state and ran the install itself. Java: a live **download row** (title, progress bar, "12 / 98 MB, 4 MB/s, about 20 s left", "Starting the download...") while the background update runs, a **"Launcher X is ready"** row that opens the update pop-up, and **"Update ready"** that opens the update dialog (not an install straight from the bell). The bell's dot also counts a running download and a ready release. | `qrx-app/src/app.rs` (`background_update`, `set_background_progress`, state), `shell/menus.rs` (`download_notification`) |
+| 2 | `ScrollKeeper` (`setAll`, `samePage`, `captureAll`, `restoreAll`, `follow`) | scroll positions were kept as 0..1 fractions, only vertical, set once. Java keeps **pixels** (vertical and horizontal), matches the panes in order, **follows content that grows after the rebuild** (lazy loads) until the player scrolls, clicks or 2.5 s passed, and decides "same page" by root type plus first label (Rust used the page id) | new `qrx-app/src/shell/scroll_keeper.rs`; used by `App::set_content`, `kit::keep_scroll_set`, `instance::keep_scroll` |
 | 3 | `Toasts.show(...)` (13 call sites) | another icon / colour than Java's (and so another sound: error vs confirm vs soft): web code failure "info" blue (Java: green check), "Copied - works for 5 minutes", "Address copied", the Fabric Loader / Fabric API toasts (info / warning), "Friend's code: ...", the selection bar's "Enabled / Deleted ...", the world report result, the home background error, the owner bundle toggle | `settings.rs`, `discover.rs`, `instance/chips.rs`, `instance/selection.rs`, `app.rs`, `owner/view.rs`; `gate/audit/toasts.py` shows 0 differences now |
 | 4 | `Clipboards.copy` users: `LauncherApp` web code, `ProfileCodeDialog` | "Copied" was shown without checking. Java writes, reads back and says **"Type the code shown - works for 5 minutes"** / **"Copy failed"** / "Copy" when the clipboard did not take it | `settings.rs`, `profile_code.rs` (use `store::web_code::copy`) |
 | 5 | `InstanceDetailView.downloadAndRecord` / `askForAccess` | a mod / pack install into a folder QRX_ may not write just failed. Java asks **"Permission needed - QRX_ needs permission to install X"**, then runs `FolderAccess.grant` (UAC / pkexec) and retries | `instance/install.rs` (`ask_for_access`, `init`) |
 | 6 | `GameWindow.focus` (Home's Running card) | clicking a running game always opened its log page. Java brings the **game window to the front** (xdotool, wmctrl, AppActivate, System Events) and opens the log only when that fails | new `shell/game_window.rs`; `home/mod.rs::show_running_window` |
 | 7 | `LauncherApp.stop` | the arcade's save and `LauncherSocial.shutdown` (tells the QRX_ server at once that the launcher went away, so friends see it offline immediately) did not run at exit | `app.rs::stop`, `main.rs`, `home/arcade.rs::save` |
-| 8 | `TesterWindow` drop zone, `InstanceDetailView` Add panel drop zone | no highlight while files are dragged over (`tw-drop-hover`; `add-drop-hover` was added every frame and never removed): the engine had no `DragExited` (now fired when the files leave or are dropped) | `tester/report.rs`; engine `Ui::files_hover_cancelled`, `on_drag_exited` (`velo-ui/src/event.rs`, `app.rs`) |
+| 8 | `TesterWindow` drop zone, `InstanceDetailView` Add panel drop zone | no highlight while files are dragged over (`tw-drop-hover`; `add-drop-hover` was added every frame and never removed): the engine had no `DragExited` (now fired when the files leave or are dropped) | `tester/report.rs`; engine `Ui::files_hover_cancelled`, `on_drag_exited` (`qrx-ui/src/event.rs`, `app.rs`) |
 | 9 | `TesterLogging` (tester builds) | every click, shortcut, focus change and window that opens did not go to launcher.log (what the tester did before a report) | new `shell/tester_logging.rs`; engine `Ui::prompt_text`, `window_title` |
-| 10 | `-Dvelo.autoLaunch`, `-Dvelo.tourPopover` (dev) | not read | `app.rs::auto_launch`, `start` |
+| 10 | `-Dqrx.autoLaunch`, `-Dqrx.tourPopover` (dev) | not read | `app.rs::auto_launch`, `start` |
 | 11 | `BugReportDialog.yourReports` (gate only) | the tour answered "Sign in to see your earlier reports." where Java (real, offline call) says "Couldn't load your reports right now." | `bug_report.rs` |
 | 12 | `LoaderPicker`, `VersionDropdown` | "No loader builds found" (empty list) was shown as "Couldn't reach Fabric - try again"; the version dropdown had no "Couldn't reach Modrinth - try again" | `instance/chips.rs`, `instance/packs.rs` |
 | 13 | `downloadAndRecord` callers without a bar (dependencies, "Update all", a picked version, a profile's version change) | a failed install was swallowed; Java shows "Couldn't install X" | `instance/install.rs::download_and_record_alert` |
@@ -53,7 +53,7 @@ Closed by the method audit (`METHODS.md`): some of them were Java methods the na
 forget the wing previews; a manual update check in Settings sets the update and redraws the bell; Instant Play's toggle uses `parkLater`; a game's exit
 brings the launcher back before the Doctor runs, and tester builds count launches and sessions; a launch that panics ends in the error dialog; the Home
 arcade's drop asks for a memory trim; "Update all" remembers what it installed; read-only files are cleared before a delete on Windows; the Modrinth owner
-lookup is cached; `navigate` falls back to Home like Java; the party lobby / chat show with `-Dvelo.tourParty`; exact (case-sensitive) address matches where
+lookup is cached; `navigate` falls back to Home like Java; the party lobby / chat show with `-Dqrx.tourParty`; exact (case-sensitive) address matches where
 Java compares exactly; the Play bar's profile button creates a profile when there is none.
 
 Gate tooling made on the way: `compare.py` strips JavaFX's popup wrapper pane and moves popovers to their own origin (popovers were
@@ -62,7 +62,7 @@ button on the Java side, the same state on the Rust side) so the maximized frame
 
 ## B. Shell items (parity doc: "without a verified status")
 
-Java 1.6.2.2 (the 1.6.1.5 reference is gone from `~/.velo-client-dev/launcher-app/`; `AGENTS.md` and the gate scripts now default to 1.6.2.2) against the Rust debug build,
+Java 1.6.2.2 (the 1.6.1.5 reference is gone from `~/.qrx-client-dev/launcher-app/`; `AGENTS.md` and the gate scripts now default to 1.6.2.2) against the Rust debug build,
 throwaway home, no network, `scripts/shell.txt` / `scripts/toast.txt`.
 
 | Item | Result |
@@ -83,7 +83,7 @@ throwaway home, no network, `scripts/shell.txt` / `scripts/toast.txt`.
 * **Window maximize**: Java's `WindowChrome` animates the stage's bounds to the screen's usable area and restores the saved bounds; the
   Rust window asks the window manager. Wayland clients cannot set their own position or size, so the Java way does not exist there. No
   180 ms glide on maximize / restore.
-* **`NativeWindowDrag`** (Linux, reflection into JavaFX glass, `velo.nativeDrag`): winit's `drag_window` / `drag_resize_window` do it.
+* **`NativeWindowDrag`** (Linux, reflection into JavaFX glass, `qrx.nativeDrag`): winit's `drag_window` / `drag_resize_window` do it.
 * **`Clipboards`** AWT / `clip.exe` fallbacks, **`GifFrames`** (ImageIO metadata), **`VersionArt`** ray-traced fallback (the Blender
   pictures are bundled for every version), **`PlayerSkin3DView.supports3d`** (no JavaFX 3D = flat heads): not needed, the engine has its
   own clipboard, GIF decoder and 3D.
@@ -91,8 +91,8 @@ throwaway home, no network, `scripts/shell.txt` / `scripts/toast.txt`.
   JavaFX"**: JVM only. `ThemeRadii` (extra stylesheet for corner sizes): the engine reads the radius directly.
 * Java exceptions that cannot happen in Rust (`Couldn't open "profile"` after an exception in `InstanceDetailView.build`,
   `SignInDialog` "Unexpected error:", `After sign-in` log): no exception path.
-* **Log lines** (74 strings, listed in Appendix A): Rust writes the important ones (`velo_system::log`), not word for word.
-* **Dev / tour flags** with no Rust twin because Rust has its own gate (`velo.gateTour`, `velo.gateScript`, `velo.smoke`):
+* **Log lines** (74 strings, listed in Appendix A): Rust writes the important ones (`qrx_system::log`), not word for word.
+* **Dev / tour flags** with no Rust twin because Rust has its own gate (`qrx.gateTour`, `qrx.gateScript`, `qrx.smoke`):
   `runPageShot`, `runPageLog`, `pageFlicker`, `pageFlickerTimes`, `friendsFlicker`, `launcherDemoPage`, `navRounds`, `launcherFps`,
   `startupProbe`, `fxWatchdog`, `fontDebug`, `promo`, `promoOnly`, `tourHomeBg`, `tourLauncherTour`, `tourTesterPage`, `tourTesterShot`,
   `tourSidebarOpen`, `tourWings`, `tourWave`, `tourModSearch`, `launcherTourOnly`, `launcherTourStay`, `launcherTourDwell`,
@@ -114,7 +114,7 @@ throwaway home, no network, `scripts/shell.txt` / `scripts/toast.txt`.
 |---|---|
 | Coins page, owner panel: the cosmetic `ComboBox` is 168 px wide in Rust, 172 in Java (the next four buttons shift by 4 px) | the item list comes from `StoreCatalog.all()` (Java) vs `store_items::all` (Rust), so the widest id differs in the throwaway home. Owner-only row, needs the real catalog to compare |
 | Window maximize glide (C) | platform |
-| `gate/system/run.py` still names `APP_VERSION = "1.6.1.5"` for its made-up releases | `APP` now defaults to the 1.6.2.2 folder (`VELO_GATE_APP`); whether the scenarios assume the launcher's own version is the flows agent's to check |
+| `gate/system/run.py` still names `APP_VERSION = "1.6.1.5"` for its made-up releases | `APP` now defaults to the 1.6.2.2 folder (`QRX_GATE_APP`); whether the scenarios assume the launcher's own version is the flows agent's to check |
 | Sound output, Windows and macOS behaviour of the new code (`game_window`, `ask_for_access`, `tester_logging`) | untested here (Linux only); `game_window` needs `xdotool` or `wmctrl` installed, as in Java |
 
 Appendix C was worked through in `METHODS.md` (generated by `methods_table.py` from `method-verdicts.tsv`): 570 methods - 157 read side by side with

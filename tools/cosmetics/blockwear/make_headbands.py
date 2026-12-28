@@ -176,7 +176,7 @@ def plain(k, colour, line=None, top=0.16):
     return img
 
 
-def velo(f):
+def qrx(f):
     fr = Frame(4)
     U, V = grid(4)
     img = plain(4, rgb("#141418"), None)
@@ -556,7 +556,7 @@ def drift(f):
 
 
 BANDS = [
-    dict(id="headband_velo", name="QRX_ Headband", paint=velo, hd=True, price=1100, accent="#d8222f",
+    dict(id="headband_qrx", name="QRX_ Headband", paint=qrx, hd=True, price=1100, accent="#d8222f",
          description="A black band with the QRX_ logo on the front - every few seconds it glitches."),
     dict(id="headband_mood", name="Mood Headband", paint=mood, hd=True, price=1000, accent="#f4f4f6",
          description="A black band with a small face that switches moods with a glitch."),
@@ -613,7 +613,7 @@ def bbmodel(band, strip, k):
     w, h = 256 * k, 32 * k
     png = io.BytesIO()
     Image.fromarray(strip, "RGB").save(png, "PNG", optimize=True)
-    uid = lambda s: str(uuid.uuid5(uuid.NAMESPACE_URL, f"velo-headband/{band['id']}/{s}"))
+    uid = lambda s: str(uuid.uuid5(uuid.NAMESPACE_URL, f"qrx-headband/{band['id']}/{s}"))
     elements = []
     for name, lo, hi, origin, rot, faces in cubes(band):
         fc = {}

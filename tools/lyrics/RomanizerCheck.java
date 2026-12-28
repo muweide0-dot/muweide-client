@@ -1,4 +1,4 @@
-package net.veloclient.velo.client.lyrics;
+package net.qrxclient.qrx.client.lyrics;
 
 import java.util.List;
 

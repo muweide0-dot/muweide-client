@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Java launcher classes and velo-net make the same calls against a fake internet; the requests they send, what they
+"""Java launcher classes and qrx-net make the same calls against a fake internet; the requests they send, what they
 print and the files they write must be the same.
 
 gate/net/run.py [scenario ...]
@@ -12,14 +12,14 @@ from pathlib import Path
 
 here = Path(__file__).resolve().parent
 rs = here.parent.parent
-work = Path(os.environ.get('VELO_GATE_NET_WORK') or Path.home() / '.cache/velo-rs-gate/net')
-app = Path(os.environ.get('VELO_GATE_APP') or Path.home() / '.velo-client-dev/launcher-app/1.6.2.2')
+work = Path(os.environ.get('QRX_GATE_NET_WORK') or Path.home() / '.cache/qrx-rs-gate/net')
+app = Path(os.environ.get('QRX_GATE_APP') or Path.home() / '.qrx-client-dev/launcher-app/1.6.2.2')
 java_home = Path('/usr/lib/jvm/java-25-amazon-corretto')
 home = work / 'home'
 sys.path.insert(0, str(here))
 import scenarios as sc  # noqa: E402
 sys.path.insert(0, str(here.parent / 'lib'))
-import refcache  # noqa: E402   (the Java side of a scenario only runs when its input changed; VELO_GATE_NOCACHE=1 = always run)
+import refcache  # noqa: E402   (the Java side of a scenario only runs when its input changed; QRX_GATE_NOCACHE=1 = always run)
 
 SORTED_OUT = {'skins', 'social', 'store', 'clientimport'}
 TIMEOUT = {'social_errors': 120, 'auth': 120, 'auth_errors': 240, 'relaunch': 120}
@@ -48,7 +48,7 @@ def build():
         subprocess.run([str(java_home / 'bin/javac'), '-d', str(classes), '-cp', cp, str(here / 'stub/javafx/application/Platform.java'),
                         str(here / 'Net.java')], check=True)
         (classes / '.stamp').write_text(stamp)
-    subprocess.run([str(here.parent / 'lib/cargo-fast'), 'build', '-q', '-p', 'velo-net', '--features', 'gate-ca', '--example', 'net_gate'],
+    subprocess.run([str(here.parent / 'lib/cargo-fast'), 'build', '-q', '-p', 'qrx-net', '--features', 'gate-ca', '--example', 'net_gate'],
                    check=True, cwd=rs, env=dict(os.environ, CARGO_BUILD_JOBS='4'))
     subprocess.run([str(here / 'certs.sh'), str(work / 'certs'), str(java_home)], check=True)
     return classes, cp
@@ -57,7 +57,7 @@ def build():
 def seed(spec):
     shutil.rmtree(home, ignore_errors=True)
     home.mkdir(parents=True)
-    root = home / '.velo-client-dev'
+    root = home / '.qrx-client-dev'
     now = subprocess.run(['date', '+%s%3N'], capture_output=True, text=True).stdout.strip()
     for rel, content in spec.get('seed', {}).items():
         path = home / rel

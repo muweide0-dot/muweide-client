@@ -4,7 +4,7 @@ import java.lang.reflect.Method;
 import java.nio.file.Files;
 import java.util.List;
 import javafx.application.Platform;
-import net.veloclient.velo.client.cosmetics.wings.WingRigs;
+import net.qrxclient.qrx.client.cosmetics.wings.WingRigs;
 
 /**
  * WingRigs gate, Java side: every public function of the mod's WingRigs on fixed inputs, then the arms of every
@@ -151,7 +151,7 @@ public class DumpWingRigs {
 			}
 		}
 		// the arms of every real model
-		Method load = Class.forName("net.veloclient.launcher.ui.Wings3D").getDeclaredMethod("load", String.class);
+		Method load = Class.forName("net.qrxclient.launcher.ui.Wings3D").getDeclaredMethod("load", String.class);
 		load.setAccessible(true);
 		for (String id : Files.readAllLines(new File(ids).toPath())) {
 			Object model = load.invoke(null, id);

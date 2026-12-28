@@ -1,4 +1,4 @@
-<p align="center"><img src="velo-site/assets/logo.png" width="120" alt="QRX_ Client logo"></p>
+<p align="center"><img src="qrx-site/assets/logo.png" width="120" alt="QRX_ Client logo"></p>
 
 <h1 align="center">QRX_ Client</h1>
 
@@ -21,7 +21,7 @@ Redstone Mode and 3D wings, capes and auras every QRX_ player sees.</p>
   <img alt="Loader" src="https://img.shields.io/badge/loader-Fabric-3a3a44">
 </p>
 
-<p align="center"><img src="velo-site/assets/gui/launcher-home.webp" width="860" alt="The QRX_ Client launcher home screen"></p>
+<p align="center"><img src="qrx-site/assets/gui/launcher-home.webp" width="860" alt="The QRX_ Client launcher home screen"></p>
 
 ## What you get
 
@@ -38,18 +38,18 @@ Redstone Mode and 3D wings, capes and auras every QRX_ player sees.</p>
 The launcher, the client and all modules are free. QRX_+ (free 7-day trial) and Store cosmetics are optional.
 
 <p align="center">
-  <img src="velo-site/assets/gui/ingame-rshift.webp" width="420" alt="QRX_ Client mod menu in game">
-  <img src="velo-site/assets/gui/locker.webp" width="420" alt="QRX_ Client cosmetics locker">
+  <img src="qrx-site/assets/gui/ingame-rshift.webp" width="420" alt="QRX_ Client mod menu in game">
+  <img src="qrx-site/assets/gui/locker.webp" width="420" alt="QRX_ Client cosmetics locker">
 </p>
 
 ## Download
 
 Get the launcher for **Windows**, **Linux (.deb / .tar.gz)** or **macOS** from [qrx.invalid/download](https://qrx.invalid/download) or the
 [latest release](https://github.com/muweide0-dot/muweide-client/releases). In any other Fabric launcher, use the
-`velo-client-<version>+<minecraft>.jar` from the release together with Fabric API.
+`qrx-client-<version>+<minecraft>.jar` from the release together with Fabric API.
 
-On macOS pick the disk image for your Mac: `velo-client-launcher-<version>-macos-arm64.dmg` for Apple Silicon
-(M1 and newer), `velo-client-launcher-<version>-macos-x64.dmg` for Intel. The app isn't notarized by Apple yet, so the
+On macOS pick the disk image for your Mac: `qrx-client-launcher-<version>-macos-arm64.dmg` for Apple Silicon
+(M1 and newer), `qrx-client-launcher-<version>-macos-x64.dmg` for Intel. The app isn't notarized by Apple yet, so the
 first start needs **right-click → Open** (or **System Settings → Privacy & Security → Open Anyway**).
 
 QRX_ Client is an independent project and not an official Minecraft product; it is not approved by or associated with
@@ -64,7 +64,7 @@ Performance, Rendering, HUD, Server Tools, QoL, Utility, Debug, and
 Cosmetics, plus a companion JavaFX launcher shell. It has been smoke-tested
 in a real launched client (`./gradlew runClient`), not just compiled.
 
-The marketing site (source and copy under [`velo-site/`](velo-site/)) is
+The marketing site (source and copy under [`qrx-site/`](qrx-site/)) is
 live at **https://qrx.invalid** — including the Imprint and
 Privacy Policy required for a project with an identifiable operator.
 
@@ -73,20 +73,20 @@ Privacy Policy required for a project with an identifiable operator.
 - **Gradle + Fabric Loom project** targeting Minecraft 1.21.11 / Java 21,
   plus a `launcher` Gradle subproject (JavaFX).
 - **Module system**: `Module` / `AbstractModule` / `ModuleRegistry`
-  ([src/main/java/net/veloclient/velo/module/](src/main/java/net/veloclient/velo/module/)),
+  ([src/main/java/net/qrxclient/qrx/module/](src/main/java/net/qrxclient/qrx/module/)),
   with category + safety-tag metadata, an optional `Configurable` interface
   for modules with adjustable settings, and a `manifest.json` exporter that's
   the single source of truth for both the in-game panel and the launcher.
-- **A custom in-game widget toolkit** ([src/client/java/net/veloclient/velo/client/gui/widget/](src/client/java/net/veloclient/velo/client/gui/widget/))
+- **A custom in-game widget toolkit** ([src/client/java/net/qrxclient/qrx/client/gui/widget/](src/client/java/net/qrxclient/qrx/client/gui/widget/))
   instead of vanilla's beveled-gray buttons: an animated flat button, a
   pill-shaped toggle switch with a sliding knob, a filled-track slider, and a
-  scrollable row region. `VeloWindow` ([gui/window/](src/client/java/net/veloclient/velo/client/gui/window/))
+  scrollable row region. `QrxWindow` ([gui/window/](src/client/java/net/qrxclient/qrx/client/gui/window/))
   is the shared draggable-window base every panel is built on - grab the
   header to move it, click ✕ to close, with an animated open/close
   scale+fade. All panels (mod menu, per-module settings, theme editor, cape
   library, log viewer) are built on this, sized to fit their content instead
   of overflowing the screen.
-- **Config, profile, and theme systems** under `~/.velo-client/` (per-module
+- **Config, profile, and theme systems** under `~/.qrx-client/` (per-module
   JSON, per-server profile snapshots with address-pattern auto-matching, a
   Safe Mode master switch, and a theme.json shared by the mod and launcher).
 - **In-game panel** (Right Shift by default): draggable window, category
@@ -127,7 +127,7 @@ Privacy Policy required for a project with an identifiable operator.
   with filtering, word-wrapping, one-click copy, and session export.
 - **Debug**: resource/shader reload hotkeys, a keybind conflict checker, and
   an extended block/entity inspector.
-- **Cosmetics**: a cape library with `.velocape` bundle import/export, and a
+- **Cosmetics**: a cape library with `.qrxcape` bundle import/export, and a
   real verlet-integration cloth simulator driving the sway of a cape
   rendered through vanilla's own `PlayerCapeModel`/`submitModel` pipeline.
 - **QRX_ Network** (`server/`): a small self-hostable backend (see
@@ -143,11 +143,11 @@ Privacy Policy required for a project with an identifiable operator.
 - **Launcher** (`launcher/`): a JavaFX shell with Home (server ping widget
   using the real Server List Ping protocol), Mods (reads the mod's exported
   manifest), Cosmetics, Profiles, Settings, and a Theme Editor — all reading
-  and writing the exact same `~/.velo-client/` files the mod does.
+  and writing the exact same `~/.qrx-client/` files the mod does.
 
 ### Known gaps (not implemented, and why)
 
-- **Account sign-in is implemented** ([`launcher/auth/`](launcher/src/main/java/net/veloclient/launcher/auth/) —
+- **Account sign-in is implemented** ([`launcher/auth/`](launcher/src/main/java/net/qrxclient/launcher/auth/) —
   full device-code Microsoft → Xbox Live → XSTS → Minecraft Services chain)
   but **won't work until the app's client id is on Mojang's allow-list.**
   As of 2025, Mojang manually reviews and approves every third-party app
@@ -170,7 +170,7 @@ Privacy Policy required for a project with an identifiable operator.
   a release pipeline this environment doesn't have.
 - **Cosmetic-sync backend now exists** (see "QRX_ Network" above and
   [server/README.md](server/README.md)), but only syncs the built-in Store
-  capes - a custom `.velocape` you imported yourself still only renders on
+  capes - a custom `.qrxcape` you imported yourself still only renders on
   your own client, since there's no texture-upload endpoint yet. Remote
   players' capes also don't get the local player's real-time cloth physics
   (a fixed rest lean instead) - see `CapeFeatureRenderer`'s class doc for why.
@@ -181,7 +181,7 @@ Privacy Policy required for a project with an identifiable operator.
   per-vertex soft-body mesh — the `ClothSimulator` itself is a genuine
   multi-point verlet chain, but the renderer currently uses its first
   segment's angle to bend vanilla's cape model rather than building custom
-  per-segment geometry. See [`CapeFeatureRenderer`](src/client/java/net/veloclient/velo/client/cosmetics/render/CapeFeatureRenderer.java).
+  per-segment geometry. See [`CapeFeatureRenderer`](src/client/java/net/qrxclient/qrx/client/cosmetics/render/CapeFeatureRenderer.java).
 - **Deep chat modifications** (timestamps, background opacity, filters) and
   a **minimap** are not implemented — both need more extensive rendering
   hooks than this pass covered.
@@ -199,7 +199,7 @@ mappings, Fabric API, and JavaFX).
 ./gradlew :server:shadowJar  # QRX_ Network server - see server/README.md
 ```
 
-The mod jar is written to `build/libs/velo-client-<version>.jar`. Java 21 is
+The mod jar is written to `build/libs/qrx-client-<version>.jar`. Java 21 is
 required to compile and run; Loom's Gradle toolchain will use whatever JDK
 21+ it finds, or you can point it at one explicitly via
 `org.gradle.java.home` in `gradle.properties`.
@@ -228,18 +228,18 @@ exactly as before without it. Full setup (systemd, TLS, client config) is in
 
 ```bash
 ./gradlew :server:shadowJar
-java -jar server/build/libs/velo-server.jar
+java -jar server/build/libs/qrx-server.jar
 ```
 
 ### Project layout
 
 ```
-src/main/java/net/veloclient/velo/           common code (module system, config, profiles)
+src/main/java/net/qrxclient/qrx/           common code (module system, config, profiles)
 src/main/resources/fabric.mod.json           mod metadata / entrypoints
-src/client/java/net/veloclient/velo/client/   client-only code (rendering, keybinds, GUI, modules, mixins)
+src/client/java/net/qrxclient/qrx/client/   client-only code (rendering, keybinds, GUI, modules, mixins)
 src/client/resources/                         client-only assets (lang files, mixin config)
-launcher/src/main/java/net/veloclient/launcher/  standalone JavaFX launcher app
-server/src/main/java/net/veloclient/server/      QRX_ Network backend (badge/cape sync, see server/README.md)
+launcher/src/main/java/net/qrxclient/launcher/  standalone JavaFX launcher app
+server/src/main/java/net/qrxclient/server/      QRX_ Network backend (badge/cape sync, see server/README.md)
 ```
 
 `src/main` and `src/client` are split via Loom's
@@ -255,8 +255,8 @@ client classes.
    `client/modules/<category>/` package.
 2. For anything that draws to the screen, also implement `HudModule`.
 3. Register it in
-   [`VeloClientMod#registerModules()`](src/client/java/net/veloclient/velo/client/VeloClientMod.java).
-4. If it needs a keybind, reuse `VeloKeybinds.CATEGORY` — `KeyBinding.Category.create()`
+   [`QrxClientMod#registerModules()`](src/client/java/net/qrxclient/qrx/client/QrxClientMod.java).
+4. If it needs a keybind, reuse `QrxKeybinds.CATEGORY` — `KeyBinding.Category.create()`
    throws if the same id is registered twice, which will crash the game at
    startup if a second module creates its own category.
 5. Add a row to the table in [SAFETY.md](SAFETY.md) explaining what data it

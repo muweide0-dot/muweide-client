@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Turns the Meshy props (meshy_props.py -> work/props/<id>.glb) into game assets:
 
-    assets/velo-client/cosmetics/emote/props/<id>.vprop     the mesh
-    assets/velo-client/textures/cosmetics/emote/props/<id>.png   its texture (512 px)
+    assets/qrx-client/cosmetics/emote/props/<id>.vprop     the mesh
+    assets/qrx-client/textures/cosmetics/emote/props/<id>.png   its texture (512 px)
 
     python3 tools/cosmetics/emotes/import_props.py [--preview]
 
@@ -22,8 +22,8 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[3]
 WORK = Path(__file__).resolve().parent / "work/props"
-MESH_OUT = ROOT / "src/client/resources/assets/velo-client/cosmetics/emote/props"
-TEX_OUT = ROOT / "src/client/resources/assets/velo-client/textures/cosmetics/emote/props"
+MESH_OUT = ROOT / "src/client/resources/assets/qrx-client/cosmetics/emote/props"
+TEX_OUT = ROOT / "src/client/resources/assets/qrx-client/textures/cosmetics/emote/props"
 TEX_SIZE = 512
 # props Meshy stood on a ground plate anyway: triangles below this height (of the normalised prop) are cut off
 CROP = {"snowball": 0.16}

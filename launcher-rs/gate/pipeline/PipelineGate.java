@@ -1,4 +1,4 @@
-package net.veloclient.launcher.launch;
+package net.qrxclient.launcher.launch;
 
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
@@ -13,7 +13,7 @@ import java.util.stream.Stream;
  * Java side of gate/pipeline: the Java launcher's native-hop bridge (launch/NativeHop.java), run for real against the zips
  * package-native.sh made. In the package of NativeHop so it reaches what is package-private.
  *   PipelineGate install <zip> <version>     unpack like the Rust updater does; prints the resulting tree
- *   PipelineGate hop [args...]               NativeHop.hop with the system properties of the run (-Djpackage.app-path, -Dvelo.engine ...)
+ *   PipelineGate hop [args...]               NativeHop.hop with the system properties of the run (-Djpackage.app-path, -Dqrx.engine ...)
  *   PipelineGate engine                      the engine this run resolves to
  * Output: one line "@@{json}".
  */
@@ -37,8 +37,8 @@ public final class PipelineGate {
 				String[] rest = java.util.Arrays.copyOfRange(args, 1, args.length);
 				out.addProperty("hopped", NativeHop.hop(rest));
 				out.add("tree", tree(NativeHop.root()));
-				out.addProperty("engineFile", Files.exists(net.veloclient.launcher.data.VeloPaths.root().resolve("launcher-engine"))
-						? Files.readString(net.veloclient.launcher.data.VeloPaths.root().resolve("launcher-engine")) : "");
+				out.addProperty("engineFile", Files.exists(net.qrxclient.launcher.data.QrxPaths.root().resolve("launcher-engine"))
+						? Files.readString(net.qrxclient.launcher.data.QrxPaths.root().resolve("launcher-engine")) : "");
 				Thread.sleep(700); // the child writes its arguments
 			}
 			case "engine" -> out.addProperty("engine", NativeHop.engine().name());

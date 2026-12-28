@@ -1,10 +1,10 @@
 # Inbound filter for this machine (the INPUT path only). Docker's published ports are forwarded (FORWARD/NAT
 # chains, untouched here); they are also listed below so traffic that does reach the host for them still passes.
 # No global "flush ruleset": that would wipe Docker's rules. Only this table is replaced.
-table inet velo_host
-delete table inet velo_host
+table inet qrx_host
+delete table inet qrx_host
 
-table inet velo_host {
+table inet qrx_host {
 	chain input {
 		type filter hook input priority filter + 10; policy drop;
 

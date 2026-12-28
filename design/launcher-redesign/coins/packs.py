@@ -1,5 +1,5 @@
 """Coin packs for the store: pouch, crate, chest, vault. Coins are dropped with rigid body physics, to settle in the containers.
-blender -b -P packs.py -- <outdir> [samples] [names]   (CC0 textures and studio light from Poly Haven in ~/.cache/velo-coinpacks, see README.md)"""
+blender -b -P packs.py -- <outdir> [samples] [names]   (CC0 textures and studio light from Poly Haven in ~/.cache/qrx-coinpacks, see README.md)"""
 
 import math
 import os
@@ -16,7 +16,7 @@ A = sys.argv[sys.argv.index("--") + 1 :]
 OUT = A[0]
 SPP = int(A[1]) if len(A) > 1 else 48
 ONLY = A[2].split(",") if len(A) > 2 else None
-TEX = os.path.expanduser("~/.cache/velo-coinpacks/")
+TEX = os.path.expanduser("~/.cache/qrx-coinpacks/")
 M = {}
 V = [
     [(7.15, 58), (176.15, 58), (237.5, 164.26), (204.5, 221.42), (145.94, 120), (42.94, 120)],

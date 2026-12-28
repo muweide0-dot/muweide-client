@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """QRX_'s remote assets: big art that is no longer in the mod jar.
 
-The files live under server/cosmetics-seed/assets/<path> (path as under assets/velo-client/ in the jar, e.g.
+The files live under server/cosmetics-seed/assets/<path> (path as under assets/qrx-client/ in the jar, e.g.
 textures/gui/title/pano_duel.png). The server stores them in its content-addressed file store at start and serves them
 from /v1/assets/file/<sha256> (AssetRoutes: public art to anyone, cosmetic art by ownership / what online players wear).
 The game finds them through the small manifest bundled in the jar (RemoteAssets) and keeps them in the cache the launcher
-shares: <velo root>/cache/cosmetics/files/<sha256>.
+shares: <qrx root>/cache/cosmetics/files/<sha256>.
 
     tools/assets/remote_assets.py            rewrite both manifests from the files
     tools/assets/remote_assets.py --check    fail when a manifest is stale (go.sh check)
@@ -19,7 +19,7 @@ import hashlib, json, os, re, sys, urllib.request
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 ROOT = os.path.join(REPO, "server", "cosmetics-seed", "assets")
 SERVER_INDEX = os.path.join(ROOT, "index.json")
-CLIENT_MANIFEST = os.path.join(REPO, "src", "client", "resources", "assets", "velo-client", "remote-assets.json")
+CLIENT_MANIFEST = os.path.join(REPO, "src", "client", "resources", "assets", "qrx-client", "remote-assets.json")
 
 # path -> the store item whose owners (and whoever sees it worn) get the file; None = public art (title, skyboxes, previews)
 RULES = [

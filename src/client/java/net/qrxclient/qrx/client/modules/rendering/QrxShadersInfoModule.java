@@ -1,0 +1,46 @@
+package net.qrxclient.qrx.client.modules.rendering;
+
+import java.util.List;
+
+import net.qrxclient.qrx.client.social.NotificationOverlay;
+import net.qrxclient.qrx.module.AbstractModule;
+import net.qrxclient.qrx.module.ConfigField;
+import net.qrxclient.qrx.module.Configurable;
+import net.qrxclient.qrx.module.ModuleCategory;
+import net.qrxclient.qrx.module.SafetyTag;
+
+/**
+ * Stands in for QRX_ Shaders on game versions where it can't run (registered below 26.2, see QrxClientMod): the
+ * shaders and the shader pack loader are built on 26.2/26.3's Vulkan renderer (multiple colour targets per pass, float
+ * targets, Sodium 0.9's renderer). QRX_'s own Vulkan mode on 1.21.11/26.1 and VulkanMod emulate the older single-target
+ * render API, so neither can host them as they are (26.1 runs shader packs' screen passes on QRX_'s Vulkan device, which
+ * has float targets and several targets per pass of its own). The entry only explains that; it never turns on.
+ */
+public final class QrxShadersInfoModule extends AbstractModule implements Configurable {
+
+	// registered on versions older than 1.21.11 only (1.21.11 and newer have QrxShadersModule)
+	static final String NOTE = "QRX_ Shaders need Minecraft 1.21.11 or newer, shader packs QRX_'s Vulkan renderer on 1.21.11 or 26.1, "
+			+ "or Minecraft 26.2 or 26.3 (26.4 is next). This version doesn't have them - also not with VulkanMod.";
+
+	public QrxShadersInfoModule() {
+		super("qrx-shaders-info", "QRX_ Shaders", NOTE, ModuleCategory.RENDERING, SafetyTag.ALWAYS_SAFE, false);
+	}
+
+	// its own id and never restored: a saved "QRX_ Shaders on" from a 26.2 profile must not be switched off here
+	@Override
+	public boolean restoreEnabledStateOnLoad() {
+		return false;
+	}
+
+	@Override
+	public void onEnable() {
+		setEnabled(false);
+		NotificationOverlay.show(new NotificationOverlay.Toast(null, null, "QRX_ Shaders unavailable",
+				"QRX_ Shaders need Minecraft 26.2 or 26.3 (26.4 is coming).", 6000, null, null, null));
+	}
+
+	@Override
+	public List<ConfigField> configFields() {
+		return List.of(new ConfigField.HeaderField(NOTE));
+	}
+}

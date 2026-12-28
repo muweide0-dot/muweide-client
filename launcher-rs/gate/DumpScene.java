@@ -1,7 +1,7 @@
 import java.io.DataOutputStream;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import net.veloclient.launcher.ui.glass.PixelScenes;
+import net.qrxclient.launcher.ui.glass.PixelScenes;
 
 /** Writes a pixel scene's base picture (1280x800, big-endian ARGB ints) for the Rust side. */
 public class DumpScene {

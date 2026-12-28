@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Writes velo-core/src/settings.rs from LauncherSettings.java, so names, order and defaults can't drift."""
+"""Writes qrx-core/src/settings.rs from LauncherSettings.java, so names, order and defaults can't drift."""
 import re
 from pathlib import Path
 
 repo = Path(__file__).resolve().parents[2]
-java = (repo / 'launcher/src/main/java/net/veloclient/launcher/data/LauncherSettings.java').read_text()
+java = (repo / 'launcher/src/main/java/net/qrxclient/launcher/data/LauncherSettings.java').read_text()
 body = java[java.index('public static final class Data {'):java.index('private static Data cached;')]
 fields = re.findall(r'^\t\tpublic ([\w.<>]+) (\w+)(?: = (.*))?;$', body, re.M)
 types = {'MemoryMode': 'MemoryMode', 'GcMode': 'GcMode', 'int': 'i32', 'long': 'i64', 'boolean': 'bool',
@@ -42,5 +42,5 @@ out += ['    #[serde(flatten)]', '    pub unknown: Map<String, Value>,', '}', ''
         '    fn default() -> Self {', '        Self {']
 out += [f'            {snake(n)}: {default(t, v)},' for t, n, v in fields]
 out += ['            unknown: Map::new(),', '        }', '    }', '}', '']
-(repo / 'launcher-rs/velo-core/src/settings.rs').write_text('\n'.join(out))
+(repo / 'launcher-rs/qrx-core/src/settings.rs').write_text('\n'.join(out))
 print(len(fields), 'settings fields')

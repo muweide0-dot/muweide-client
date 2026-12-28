@@ -38,7 +38,7 @@ SWAP = {"east": "west", "west": "east"}
 
 
 def _uid(seed):
-    return str(uuid.uuid5(uuid.NAMESPACE_URL, "velo-blockwear/" + seed))
+    return str(uuid.uuid5(uuid.NAMESPACE_URL, "qrx-blockwear/" + seed))
 
 
 class WearModel(Model):

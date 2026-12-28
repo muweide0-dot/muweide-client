@@ -27,7 +27,7 @@ mod-rules:
     # - { match: modrinth, value: "simple-voice-chat", label: "Simple Voice Chat" }
   message: "Using these can get you banned here."
 
-# Chat lines for staff (permission velobridge.notify). Everything is quiet by default.
+# Chat lines for staff (permission qrxbridge.notify). Everything is quiet by default.
 notify:
   # a line for every player who joins with QRX_
   on-join: false
@@ -55,7 +55,7 @@ presence:
 precache-packs:
   # - { id: "7a5d6c1e-0000-0000-0000-000000000001", url: "https://example.com/pack.zip", sha1: "0123456789abcdef0123456789abcdef01234567" }
 
-# Servers players may be transferred to (/velobridge transfer, API). QRX_ also
+# Servers players may be transferred to (/qrxbridge transfer, API). QRX_ also
 # warms up the connection to these so the switch is faster.
 transfer-targets:
   # lobby: "lobby.example.com:25565"
@@ -73,8 +73,8 @@ notes:
   blocked-areas:
     # - { name: "Spawn", world: "world", x1: -100, z1: -100, x2: 100, z2: 100 }
   # Server-wide notes: every QRX_ player can pin notes everyone here sees (QRX_'s notes are otherwise only shared
-  # with friends). Stored in plugins/VeloBridge/server-notes.json - remove them in /velobridge panel or with
-  # /velobridge notes. Staff with velobridge.notes.manage can change and remove any of them in QRX_.
+  # with friends). Stored in plugins/QrxBridge/server-notes.json - remove them in /qrxbridge panel or with
+  # /qrxbridge notes. Staff with qrxbridge.notes.manage can change and remove any of them in QRX_.
   server-wide:
     enabled: false
     # Only in these areas (none = everywhere outside blocked-areas).
@@ -96,14 +96,14 @@ welcome-toast:
 stats: true
 
 # ─── Owner panel ────────────────────────────────────────────────────────────
-# /velobridge panel gives you a link to dev.qrx.invalid/panel: live numbers (QRX_ players, versions,
+# /qrxbridge panel gives you a link to dev.qrx.invalid/panel: live numbers (QRX_ players, versions,
 # modules, join times) and every setting of this file. Player names of joins are sent for the
 # dashboard; nothing else leaves your server. false: no panel, nothing is sent.
 panel:
   enabled: true
 
 # ─── Server menus ───────────────────────────────────────────────────────────
-# QRX_ players get a real QRX_ window, everyone else a chest menu. Open one with /velomenu <id>,
+# QRX_ players get a real QRX_ window, everyone else a chest menu. Open one with /qrxmenu <id>,
 # its own command, the action "menu:<id>" or the API.
 # Actions: command:/spawn | console:/give %player% diamond | menu:<id> | close | message:<text> |
 #          server:<bungee server> | transfer:<transfer target> | cutscene:<id> | sound:<id> | music:<id> | music-stop
@@ -185,10 +185,10 @@ world-music:
 
 # ─── NPC cosmetics ──────────────────────────────────────────────────────────
 # QRX_ cloaks, wings, auras and bodywear on your NPCs (FancyNpcs, Citizens - by NPC name - or any player
-# entity by UUID). QRX_ players see them. Easiest: design them in /velobridge panel → NPCs (like QRX_'s Locker).
+# entity by UUID). QRX_ players see them. Easiest: design them in /qrxbridge panel → NPCs (like QRX_'s Locker).
 npc-cosmetics:
   # shopkeeper:
-  #   cape: cape_velo_neon
+  #   cape: cape_qrx_neon
   #   wings: wings_angelic
   #   aura: "aura_stars"
   #   wear: "hat_tophat:1d1d1d,scarf_knit"

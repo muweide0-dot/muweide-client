@@ -1,5 +1,5 @@
 /*
- * QRX_ Bridge owner panel. Login: the one-time code in the URL hash (from /velobridge panel) becomes a 12 h session.
+ * QRX_ Bridge owner panel. Login: the one-time code in the URL hash (from /qrxbridge panel) becomes a 12 h session.
  * The page edits a copy of the server's config.yml (as JSON) and saves it; the plugin picks it up on its next sync
  * (every 5 s while the panel is open) and acknowledges - the save bar shows when it landed.
  */
@@ -71,14 +71,14 @@
 				token = r.token;
 				store.set("vb-token", token);
 			} catch (e) {
-				gate("Link used or expired", esc(e.message) + "<br><br>Run <code>/velobridge panel</code> on your server for a fresh link.");
+				gate("Link used or expired", esc(e.message) + "<br><br>Run <code>/qrxbridge panel</code> on your server for a fresh link.");
 				return;
 			}
 		} else {
 			token = store.get("vb-token");
 		}
 		if (!token) {
-			gate("Owner panel", "Open the link from <code>/velobridge panel</code> on your server. Each link works once, for 15 minutes.");
+			gate("Owner panel", "Open the link from <code>/qrxbridge panel</code> on your server. Each link works once, for 15 minutes.");
 			return;
 		}
 		try {
@@ -449,13 +449,13 @@
 	const pages = {
 		overview() {
 			const live = ov.live || {};
-			const share = live.online ? Math.round((live.velo / live.online) * 100) : 0;
+			const share = live.online ? Math.round((live.qrx / live.online) * 100) : 0;
 			const heat = heatmap(ov.week || []);
 			return `<div class="head"><div><span class="kicker">Live · ${esc(live.software || "")} ${esc(live.minecraft || "")}</span><h2>${esc(ov.name || "Your server")}</h2>
 				<p>${ov.online ? "Your server is connected." : "Your server hasn't synced for a few minutes - numbers below are from " + ago(ov.lastSync) + "."} QRX_ Bridge ${esc(live.plugin || "")}.</p></div></div>
 			<div class="grid">
 				<div class="card c3 stat"><div class="label">Online now</div><div class="value">${fmt(live.online)}</div><div class="sub">of ${fmt(live.max)} slots</div></div>
-				<div class="card c3 stat"><div class="label">On QRX_ now</div><div class="value">${fmt(live.velo)}</div><div class="sub">${share}% of online players</div></div>
+				<div class="card c3 stat"><div class="label">On QRX_ now</div><div class="value">${fmt(live.qrx)}</div><div class="sub">${share}% of online players</div></div>
 				<div class="card c3 stat"><div class="label">Joins tracked</div><div class="value">${fmt(ov.totalJoins)}</div><div class="sub">${fmt(live.seen)} different QRX_ players ever</div></div>
 				<div class="card c3 stat"><div class="label">Mod detections</div><div class="value">${fmt((live.detections || []).length)}</div><div class="sub">recent joins with forbidden mods</div></div>
 				<div class="card c8"><div class="card-h"><h3>Players online</h3><div class="seg" id="range"><button data-r="24h" class="${ui.range === "24h" ? "on" : ""}">24 h</button><button data-r="30d" class="${ui.range === "30d" ? "on" : ""}">30 days</button></div></div><div id="line"></div></div>
@@ -469,7 +469,7 @@
 		players() {
 			const live = ov.live || {};
 			const mods = Object.entries(live.mods || {}).map(([k, v]) => [k.split("|")[1] || k, v]);
-			return `<div class="head"><div><span class="kicker">QRX_ players</span><h2>Players &amp; mods</h2><p>QRX_ reports each player's mod list when they join (players can switch that off). Mod lists are also written to <code>plugins/VeloBridge/mod-logs/</code>.</p></div></div>
+			return `<div class="head"><div><span class="kicker">QRX_ players</span><h2>Players &amp; mods</h2><p>QRX_ reports each player's mod list when they join (players can switch that off). Mod lists are also written to <code>plugins/QrxBridge/mod-logs/</code>.</p></div></div>
 			<div class="grid">
 				<div class="card c6"><div class="card-h"><h3>On QRX_ right now</h3><span class="kicker">${(live.players || []).length}</span></div>${(live.players || []).length ? `<div class="scroll-x"><table class="tbl"><tr><th>Player</th><th>QRX_</th><th>Minecraft</th><th>Online for</th></tr>${live.players.map((p) => `<tr><td class="t">${esc(p.name)}</td><td>${esc(p.v)}</td><td>${esc(p.mc)}</td><td>${ago(p.since).replace(" ago", "")}</td></tr>`).join("")}</table></div>` : `<div class="empty">Nobody on QRX_ right now.</div>`}</div>
 				<div class="card c6"><div class="card-h"><h3>Mod detections</h3><span class="kicker">forbidden mods at join</span></div>${(live.detections || []).length ? `<div class="scroll-x"><table class="tbl"><tr><th>Player</th><th>Detected</th><th>When</th></tr>${live.detections.map((d) => `<tr><td class="t">${esc(d.player)}</td><td><span class="pill bad">${esc(d.mods)}</span></td><td>${ago(d.t)}</td></tr>`).join("")}</table></div>` : `<div class="empty">No forbidden mods seen since the server started.</div>`}
@@ -487,7 +487,7 @@
 				${text("server.name", "Server name", "Shown on everything your server sends to QRX_ players (\"From …\").")}
 				${color("server.color", "Accent colour", "Toasts, countdowns, progress bars and menus.")}
 			</div></div>
-			<div class="card c6"><div class="card-h"><h3>Staff messages</h3><span class="kicker">permission velobridge.notify</span></div><div class="form">
+			<div class="card c6"><div class="card-h"><h3>Staff messages</h3><span class="kicker">permission qrxbridge.notify</span></div><div class="form">
 				${toggle("notify.on-detection", "Mod detections", "A chat line when someone joins with a forbidden mod.")}
 				${toggle("notify.on-join", "Every QRX_ join", "A chat line for every player joining with QRX_.")}
 				${toggle("notify.on-disabled-modules", "Switched-off modules", "When someone joins with modules you turned off.")}
@@ -514,7 +514,7 @@
 			</div></div>
 			<div class="card c6"><div class="card-h"><h3>Transfers</h3></div><div class="form">
 				${kv("transfer-targets", "Name", "Address", "Target", "lobby", "lobby.example.com:25565")}
-				<p class="note">Used by <code>/velobridge transfer</code>, menu actions <code>transfer:name</code> and the API. QRX_ warms up these connections.</p>
+				<p class="note">Used by <code>/qrxbridge transfer</code>, menu actions <code>transfer:name</code> and the API. QRX_ warms up these connections.</p>
 			</div></div>
 			<div class="card"><div class="card-h"><h3>Resource packs</h3><span class="kicker">downloaded before players join</span></div>
 				${rows("precache-packs", [["id", "Pack UUID"], ["url", "URL"], ["sha1", "SHA-1"]], "Pack", { id: "", url: "", sha1: "" })}</div>
@@ -556,7 +556,7 @@
 
 	function joinsTable(joins) {
 		if (!joins.length) return `<div class="empty">No joins yet.</div>`;
-		return `<div class="scroll-x"><table class="tbl"><tr><th>Player</th><th>Client</th><th>Minecraft</th><th>When</th></tr>${joins.map((j) => `<tr><td class="t">${esc(j.name)} ${j.first ? '<span class="pill new">new</span>' : ""}</td><td>${j.version ? `<span class="pill velo">QRX_ ${esc(j.version)}</span>` : '<span class="mute">other</span>'}</td><td>${esc(j.minecraft || "")}</td><td>${ago(j.t)}</td></tr>`).join("")}</table></div>`;
+		return `<div class="scroll-x"><table class="tbl"><tr><th>Player</th><th>Client</th><th>Minecraft</th><th>When</th></tr>${joins.map((j) => `<tr><td class="t">${esc(j.name)} ${j.first ? '<span class="pill new">new</span>' : ""}</td><td>${j.version ? `<span class="pill qrx">QRX_ ${esc(j.version)}</span>` : '<span class="mute">other</span>'}</td><td>${esc(j.minecraft || "")}</td><td>${ago(j.t)}</td></tr>`).join("")}</table></div>`;
 	}
 
 	// ---------------------------------------------------------------- menus
@@ -568,7 +568,7 @@
 		const m = ui.menu ? list[ui.menu] : null;
 		const p = `menus.list.${ui.menu}`;
 		const types = "button|entry|text|divider|input|toggle|slider";
-		return `<div class="head"><div><span class="kicker">QRX_ windows · chest menus for everyone else</span><h2>Menus</h2><p>QRX_ players get a real QRX_ window; players without QRX_ get a normal chest menu. Open one with its command, <code>/velomenu id</code>, an action <code>menu:id</code> or the API.</p></div></div>
+		return `<div class="head"><div><span class="kicker">QRX_ windows · chest menus for everyone else</span><h2>Menus</h2><p>QRX_ players get a real QRX_ window; players without QRX_ get a normal chest menu. Open one with its command, <code>/qrxmenu id</code>, an action <code>menu:id</code> or the API.</p></div></div>
 		<div class="split3">
 			<div class="card"><div class="list">${ids.map((id) => `<button data-pick-menu="${esc(id)}" class="${id === ui.menu ? "on" : ""}"><span>${esc(list[id]?.title || id)}</span><small>${esc(id)}</small></button>`).join("") || '<div class="empty">No menus yet.</div>'}</div>
 				<div class="list-add"><input class="inp mono" id="new-menu" placeholder="new-menu-id"><button class="btn btn-sm" id="add-menu" type="button">Add</button></div></div>
@@ -609,7 +609,7 @@
 		const m = get(`menus.list.${ui.menu}`);
 		if (!el || !m) return;
 		const acc = m.color || get("server.color", "#5aa9ff");
-		el.innerHTML = `<div class="velo-win" style="--acc:${esc(acc)}"><div class="wh">${esc(plain(m.title || ui.menu))}<i>×</i></div><div class="wb">
+		el.innerHTML = `<div class="qrx-win" style="--acc:${esc(acc)}"><div class="wh">${esc(plain(m.title || ui.menu))}<i>×</i></div><div class="wb">
 			<div class="from">FROM ${esc(String(get("server.name", "Server")).toUpperCase())}</div>${m.subtitle ? `<div class="sub">${esc(plain(m.subtitle))}</div>` : ""}
 			${(m.items || []).map((it) => {
 				const ic = it.icon ? `<span class="ic"><img src="${ICON(it.icon)}" alt="" loading="lazy" data-hide-broken></span>` : "";
@@ -905,7 +905,7 @@
 		const owners = {};
 		notes.forEach((n) => (owners[n.ownerName] = (owners[n.ownerName] || 0) + 1));
 		const on = get("notes.server-wide.enabled", false);
-		return `<div class="head"><div><span class="kicker">World Notes for everyone</span><h2>Server notes</h2><p>With server notes on, every QRX_ player can pin a note that everyone on your server sees - only in the areas you allow. They're stored on your server; remove any of them here or with <code>/vb notes</code>. Staff with <code>velobridge.notes.manage</code> can also change and remove them in QRX_.</p></div></div>
+		return `<div class="head"><div><span class="kicker">World Notes for everyone</span><h2>Server notes</h2><p>With server notes on, every QRX_ player can pin a note that everyone on your server sees - only in the areas you allow. They're stored on your server; remove any of them here or with <code>/vb notes</code>. Staff with <code>qrxbridge.notes.manage</code> can also change and remove them in QRX_.</p></div></div>
 		<div class="grid">
 			<div class="card c5 form"><div class="card-h"><h3>Settings</h3><span class="kicker">${on ? "on" : "off"}</span></div>
 				${toggle("notes.server-wide.enabled", "Server notes", "Players can share notes with everyone here.")}
@@ -1083,12 +1083,12 @@
 		const look = npcLook(ui.npc);
 		const items = [look.cape, look.wings, ...look.wear.map((w) => w.id), look.aura].map(byId).filter(Boolean);
 		const skin = `/v1/skins/${encodeURIComponent(look.skin || "MHF_Steve")}/skin.png`;
-		if (!window.velo?.player3d) {
-			await new Promise((r) => addEventListener("velo:skin3d", r, { once: true }));
+		if (!window.qrx?.player3d) {
+			await new Promise((r) => addEventListener("qrx:skin3d", r, { once: true }));
 		}
 		if (!viewer || viewerFor !== stage) {
 			if (viewer) viewer.dispose();
-			viewer = await window.velo.player3d(stage, { skin, slim: false, item: null, fileUrl: (h) => (String(h).startsWith("custom:") ? `/v1/cape/${h.slice(7)}` : `/v1/cosmetics/file/${h}`),
+			viewer = await window.qrx.player3d(stage, { skin, slim: false, item: null, fileUrl: (h) => (String(h).startsWith("custom:") ? `/v1/cape/${h.slice(7)}` : `/v1/cosmetics/file/${h}`),
 				auraUrl: (id, layer) => `https://qrx.invalid/assets/auras/${id.replace(/^aura_/, "")}${layer ? "-" + layer : ""}.webp` });
 			viewerFor = stage;
 			viewer.skinUrl = skin;

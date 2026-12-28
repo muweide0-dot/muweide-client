@@ -6,7 +6,7 @@ everything else as written in seed.json; items added by import_wings.py start as
     python3 tools/cosmetics/publish_wings.py <id> [<id> ...]     e.g. wings_neon_cyan  (or just neon_cyan)
     python3 tools/cosmetics/publish_wings.py --all
 
-Needs VELO_SERVER_URL (e.g. https://api.qrx.invalid) and VELO_ADMIN_TOKEN, from the environment
+Needs QRX_SERVER_URL (e.g. https://api.qrx.invalid) and QRX_ADMIN_TOKEN, from the environment
 or the .env file in the repository root (never commit that file).
 
 Status, price and time window are better changed afterwards in the launcher's Owner panel - publishing
@@ -21,7 +21,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 SEED = ROOT / "server/cosmetics-seed"
-CLIENT = ROOT / "src/client/resources/assets/velo-client"
+CLIENT = ROOT / "src/client/resources/assets/qrx-client"
 
 
 def env(name):
@@ -67,7 +67,7 @@ def main():
     items = [i for i in seed["items"] if args.all or i["id"] in wanted]
     if not items:
         raise SystemExit("Nothing to publish - give item ids from seed.json or --all")
-    base, token = env("VELO_SERVER_URL"), env("VELO_ADMIN_TOKEN")
+    base, token = env("QRX_SERVER_URL"), env("QRX_ADMIN_TOKEN")
 
     for collection in seed["collections"]:
         if any(i.get("collection") == collection["id"] for i in items):

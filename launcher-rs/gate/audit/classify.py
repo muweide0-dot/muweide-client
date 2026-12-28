@@ -6,7 +6,7 @@ import json, os, re, sys, collections
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import deadcode
 JAVA = deadcode.JAVA
-A = os.path.expanduser('~/.cache/velo-rs-gate/audit/')
+A = os.path.expanduser('~/.cache/qrx-rs-gate/audit/')
 dead, dc = deadcode.analyse()
 d = json.load(open(A + 'strings.json'))
 JVM = {'ClassPreloader.java', 'FxStallWatchdog.java', 'ui/FxStallWatchdog.java', 'ui/RenderGate.java', 'ui/NativeWindowDrag.java', 'ui/Clipboards.java',
@@ -20,7 +20,7 @@ for rel, items in d.items():
     for line, txt in items:
         src = lines[line - 1].strip()
         if rel in dc or deadcode.in_dead(dead, rel, line): c = 'dead Java code'
-        elif txt.startswith('velo.') or re.match(r'velo\.\w+', txt): c = 'dev/tour -D flag'
+        elif txt.startswith('qrx.') or re.match(r'qrx\.\w+', txt): c = 'dev/tour -D flag'
         elif rel in JVM: c = 'JVM/platform/dev class'
         elif re.search(r'LauncherLog\.|\.log\(|System\.err|printStackTrace|UpdateService\.log|new (IOException|IllegalStateException|IllegalArgumentException|RuntimeException|UncheckedIOException|Exception)\(|Logger', src): c = 'log or exception text'
         elif re.search(r'DateTimeFormatter|ofPattern|SimpleDateFormat|Pattern\.compile|\.matches\(|replaceAll|\.split\(|\.endsWith\(|\.startsWith\(|getProperty\(', src) or re.fullmatch(r"[dMyHhms ,:\-./]+", txt): c = 'date pattern / regex / property key'
@@ -31,21 +31,21 @@ for rel, items in d.items():
 RULES = [
     ('LauncherApp.java', 267, 267, 'N/A: the fonts are embedded (res.rs)'),
     ('LauncherApp.java', 1032, 1032, 'dev: tour self-check text'),
-    ('LauncherApp.java', 1082, 1082, 'dev: -Dvelo.startupProbe text'),
+    ('LauncherApp.java', 1082, 1082, 'dev: -Dqrx.startupProbe text'),
     ('LauncherApp.java', 2300, 2300, 'ported: Berlin date as UTC+1 (home/mod.rs)'),
     ('LauncherApp.java', 3507, 3507, 'dead Java code: old Home hero (buildHomeHero)'),
-    ('LauncherApp.java', 4832, 4833, 'dev: -Dvelo.launcherDemo demo chat'),
+    ('LauncherApp.java', 4832, 4833, 'dev: -Dqrx.launcherDemo demo chat'),
     ('LauncherApp.java', 5635, 5637, 'N/A: Java exception path'),
     ('LauncherApp.java', 5995, 5995, 'pattern: .zip stripped from the default name (profiles.rs)'),
     ('LauncherApp.java', 7174, 7174, 'Java bug: unreachable "Update now" (GAPS E)'),
     ('doctor/CrashAnalyzer.java', 499, 499, 'ported: crash_analyzer.rs (inotify advice)'),
     ('launch/GameJars.java', 122, 122, 'N/A: gradle build hint'),
-    ('launch/GameJars.java', 143, 146, 'ported as log: velo-core/mods.rs'),
+    ('launch/GameJars.java', 143, 146, 'ported as log: qrx-core/mods.rs'),
     ('launch/GameLauncher.java', 196, 196, 'log text'),
     ('launch/JavaRuntimeFallback.java', 82, 82, 'N/A: gradle build hint'),
-    ('launch/UpdateService.java', 632, 632, 'ported: velo-system/update_service.rs (msiexec arguments)'),
+    ('launch/UpdateService.java', 632, 632, 'ported: qrx-system/update_service.rs (msiexec arguments)'),
     ('ui/BugReportDialog.java', 309, 309, 'log text inside the sent report'),
-    ('ui/BugReportDialog.java', 315, 315, 'ported: velo-system/update_reports.rs (token redaction)'),
+    ('ui/BugReportDialog.java', 315, 315, 'ported: qrx-system/update_reports.rs (token redaction)'),
     ('ui/CosmeticsView.java', 2097, 2097, 'pattern'),
     ('ui/CrashReportDialog.java', 362, 394, 'pattern'),
     ('ui/MediaView.java', 183, 613, 'pattern'),

@@ -1,10 +1,10 @@
-import net.veloclient.velo.client.modules.performance.FrameStats;
-import net.veloclient.velo.client.modules.performance.FrameStats.Phase;
+import net.qrxclient.qrx.client.modules.performance.FrameStats;
+import net.qrxclient.qrx.client.modules.performance.FrameStats.Phase;
 
 /**
  * Checks FrameStats (the numbers of the frame-wait log) without the game. Run from the repo root:
  * <pre>
- * D=$(mktemp -d); javac -d $D src/client/java/net/veloclient/velo/client/modules/performance/FrameStats.java tools/macpresent/FrameStatsCheck.java \
+ * D=$(mktemp -d); javac -d $D src/client/java/net/qrxclient/qrx/client/modules/performance/FrameStats.java tools/macpresent/FrameStatsCheck.java \
  *   && java -cp $D FrameStatsCheck; rm -rf $D
  * </pre>
  */

@@ -8,20 +8,20 @@
 Specs:  f:<path>   content of a file, or of a whole folder tree
         s:<text>   a literal (script name, steps, env, ...)
         a:<dir>    every jar in that launcher-app folder
-        j:         the Java reference: launcher.jar + every jar next to it (VELO_GATE_APP) and the JDK's release file
+        j:         the Java reference: launcher.jar + every jar next to it (QRX_GATE_APP) and the JDK's release file
         t:         the clock (date + hour; the launcher shows greetings, Advent, Easter by the time of day.
-                   VELO_GATE_CACHE_GRAIN=day makes it the date only)
-The key also holds the cache format. Everything lives in ~/.cache/velo-rs-gate/speed/refcache (at most 3 GB, the least
-recently used entries go first). VELO_GATE_NOCACHE=1: neither read nor written (Java runs for real, as before).
+                   QRX_GATE_CACHE_GRAIN=day makes it the date only)
+The key also holds the cache format. Everything lives in ~/.cache/qrx-rs-gate/speed/refcache (at most 3 GB, the least
+recently used entries go first). QRX_GATE_NOCACHE=1: neither read nor written (Java runs for real, as before).
 A hit prints one line to stderr ("refcache hit <key8>"), so a run says what it skipped.
 """
 import hashlib, json, os, shutil, sys, threading, time
 from pathlib import Path
 
-ROOT = Path(os.environ.get('VELO_GATE_CACHE_DIR') or Path.home() / '.cache/velo-rs-gate/speed/refcache')
-MAX_BYTES = int(float(os.environ.get('VELO_GATE_CACHE_MAX_GB', '3')) * 1024 ** 3)
+ROOT = Path(os.environ.get('QRX_GATE_CACHE_DIR') or Path.home() / '.cache/qrx-rs-gate/speed/refcache')
+MAX_BYTES = int(float(os.environ.get('QRX_GATE_CACHE_MAX_GB', '3')) * 1024 ** 3)
 FORMAT = 'refcache-1'
-APP = Path(os.environ.get('VELO_GATE_APP') or Path.home() / '.velo-client-dev/launcher-app/1.6.2.2')
+APP = Path(os.environ.get('QRX_GATE_APP') or Path.home() / '.qrx-client-dev/launcher-app/1.6.2.2')
 MEMO = ROOT / 'memo.json'
 _memo = None
 _lock = threading.RLock()
@@ -93,7 +93,7 @@ def key_of(specs):
         elif kind == 'a':
             part = '|'.join(f'{p.name}={file_hash(p)}' for p in sorted(Path(val).glob('*.jar')))
         elif kind == 't':
-            grain = '%Y%m%d' if os.environ.get('VELO_GATE_CACHE_GRAIN') == 'day' else '%Y%m%d%H'
+            grain = '%Y%m%d' if os.environ.get('QRX_GATE_CACHE_GRAIN') == 'day' else '%Y%m%d%H'
             part = time.strftime(grain)
         else:
             raise SystemExit(f'refcache: bad spec {spec!r}')
@@ -122,7 +122,7 @@ def size_of(p):
 
 
 def fetch(key, paths):
-    if os.environ.get('VELO_GATE_NOCACHE'):
+    if os.environ.get('QRX_GATE_NOCACHE'):
         return 1
     entry = ROOT / key[:2] / key
     try:
@@ -162,7 +162,7 @@ def evict():
 
 
 def store(key, paths):
-    if os.environ.get('VELO_GATE_NOCACHE'):
+    if os.environ.get('QRX_GATE_NOCACHE'):
         return 0
     if any(not Path(p).exists() for p in paths):
         return 1

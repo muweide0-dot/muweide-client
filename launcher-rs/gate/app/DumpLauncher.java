@@ -18,10 +18,10 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
-/** Runs the reference launcher's own screenshot tour and, beside every picture, writes the boxes of all nodes (the format of velo-ui's dump_bounds). */
+/** Runs the reference launcher's own screenshot tour and, beside every picture, writes the boxes of all nodes (the format of qrx-ui's dump_bounds). */
 public class DumpLauncher {
 	public static void main(String[] args) throws Exception {
-		Path out = Path.of(System.getProperty("velo.launcherTour"));
+		Path out = Path.of(System.getProperty("qrx.launcherTour"));
 		Thread watcher = new Thread(() -> watch(out));
 		watcher.setDaemon(true);
 		watcher.start();
@@ -29,13 +29,13 @@ public class DumpLauncher {
 		Thread sampler = new Thread(DumpLauncher::sampleDialogs);
 		sampler.setDaemon(true);
 		sampler.start();
-		String script = System.getProperty("velo.gateScript");
+		String script = System.getProperty("qrx.gateScript");
 		if (script != null) {
 			Thread driver = new Thread(() -> drive(out, Path.of(script)));
 			driver.setDaemon(true);
 			driver.start();
 		}
-		var main = Class.forName("net.veloclient.launcher.LauncherApp").getDeclaredMethod("main", String[].class);
+		var main = Class.forName("net.qrxclient.launcher.LauncherApp").getDeclaredMethod("main", String[].class);
 		main.setAccessible(true);
 		main.invoke(null, (Object) args);
 	}
@@ -144,7 +144,7 @@ public class DumpLauncher {
 	 */
 	static void drive(Path out, Path script) {
 		try {
-			Thread.sleep(Long.getLong("velo.gateScriptDelay", 9000));
+			Thread.sleep(Long.getLong("qrx.gateScriptDelay", 9000));
 			for (String line : Files.readAllLines(script)) {
 				if (line.isBlank() || line.startsWith("#")) continue;
 				int space = line.indexOf(' ');
@@ -216,7 +216,7 @@ public class DumpLauncher {
 		if (kind.equals("webcode")) {
 			for (Window w : windows) {
 				if (w instanceof javafx.stage.Stage st && st.getOwner() == null) {
-					net.veloclient.launcher.ui.WebCodeDialog.show(st, want);
+					net.qrxclient.launcher.ui.WebCodeDialog.show(st, want);
 					return;
 				}
 			}

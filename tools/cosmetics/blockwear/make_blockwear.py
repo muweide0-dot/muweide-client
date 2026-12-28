@@ -39,7 +39,7 @@ def skin():
     if "--skin" in sys.argv:
         path, slim = Path(sys.argv[sys.argv.index("--skin") + 1]), "--wide" not in sys.argv
     else:
-        folder = Path.home() / ".velo-client/skins"
+        folder = Path.home() / ".qrx-client/skins"
         lib = json.loads((folder / "library.json").read_text())
         slim = next((s.get("slim", False) for s in lib["skins"] if s["id"] == lib.get("equippedId")), False)
         path = folder / f"{lib['equippedId']}.png"
@@ -120,7 +120,7 @@ def compare(reference, out):
     mine = [i for i in mine if (out / f"{i}.png").exists()]
     slot = lambda i: json.loads((OUT / f"{i}.json").read_text())["slot"]
     # the back items first, like the reference folders - the QRX_ backpack next to his own backpack
-    mine.sort(key=lambda i: (i != "velo_backpack", slot(i) != "back"))
+    mine.sort(key=lambda i: (i != "qrx_backpack", slot(i) != "back"))
     w, h = 480, 240
     n = len(mine)
     ref = [ref[k % len(ref)] for k in range(n)]

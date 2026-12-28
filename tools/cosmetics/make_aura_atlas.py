@@ -25,7 +25,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 ROOT = Path(__file__).resolve().parents[2]
-OUT = ROOT / "src/client/resources/assets/velo-client/textures/cosmetics/aura/atlas.png"
+OUT = ROOT / "src/client/resources/assets/qrx-client/textures/cosmetics/aura/atlas.png"
 C = 256
 GLYPHS = "0123457ｱｶｻﾀﾅﾊﾏﾗﾜ"
 FONT = "/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc"

@@ -47,7 +47,7 @@
   {
    "type": "list",
    "items": [
-    "Run **/velobridge panel** and open the link: players online, QRX_ versions, modules and join times",
+    "Run **/qrxbridge panel** and open the link: players online, QRX_ versions, modules and join times",
     "Change every setting with live previews - saved to your server within seconds",
     "Design NPCs like in the Locker, with a 3D preview and your own cloaks",
     "Everything at **dev.qrx.invalid**"

@@ -4,8 +4,8 @@ leave dead code out (the Java launcher keeps a lot of it: old home hero, switch-
 Name-based and conservative: a method is alive when its name appears in any live code (any class).
 analyse() -> {rel: [(start_line, end_line, name)]} (dead spans, 1-based inclusive). Run directly for a summary."""
 import re, os, sys, collections, json
-ROOT = os.path.expanduser('~/Dokumente/VSCode/velo-vk')
-JAVA = ROOT + '/launcher/src/main/java/net/veloclient/launcher'
+ROOT = os.path.expanduser('~/Dokumente/VSCode/qrx-vk')
+JAVA = ROOT + '/launcher/src/main/java/net/qrxclient/launcher'
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from methods import strip
 

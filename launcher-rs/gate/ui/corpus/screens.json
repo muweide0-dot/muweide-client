@@ -548,7 +548,7 @@
       "spacing": 10
      }
     ],
-    "style": "-velo-background: rgba(12,10,10,1.000); -velo-surface: rgba(24,10,16,0.670); -velo-surface-2: rgba(255,255,255,0.07); -velo-accent: rgba(215,38,45,1.000); -velo-accent-start: rgba(215,38,45,1.000);"
+    "style": "-qrx-background: rgba(12,10,10,1.000); -qrx-surface: rgba(24,10,16,0.670); -qrx-surface-2: rgba(255,255,255,0.07); -qrx-accent: rgba(215,38,45,1.000); -qrx-accent-start: rgba(215,38,45,1.000);"
    }
   },
   {
@@ -769,7 +769,7 @@
       "alignment": "CENTER_LEFT"
      }
     ],
-    "style": "-velo-background: rgba(12,10,10,1.000); -velo-surface: rgba(24,10,16,0.670); -velo-surface-2: rgba(255,255,255,0.07); -velo-accent: rgba(215,38,45,1.000); -velo-accent-start: rgba(215,38,45,1.000);"
+    "style": "-qrx-background: rgba(12,10,10,1.000); -qrx-surface: rgba(24,10,16,0.670); -qrx-surface-2: rgba(255,255,255,0.07); -qrx-accent: rgba(215,38,45,1.000); -qrx-accent-start: rgba(215,38,45,1.000);"
    }
   },
   {
@@ -990,7 +990,7 @@
       "alignment": "CENTER_LEFT"
      }
     ],
-    "style": "-velo-background: rgba(12,10,10,1.000); -velo-surface: rgba(24,10,16,0.670); -velo-surface-2: rgba(255,255,255,0.07); -velo-accent: rgba(215,38,45,1.000); -velo-accent-start: rgba(215,38,45,1.000);"
+    "style": "-qrx-background: rgba(12,10,10,1.000); -qrx-surface: rgba(24,10,16,0.670); -qrx-surface-2: rgba(255,255,255,0.07); -qrx-accent: rgba(215,38,45,1.000); -qrx-accent-start: rgba(215,38,45,1.000);"
    }
   },
   {
@@ -1112,7 +1112,7 @@
              ],
              "minH": 170,
              "prefH": 190,
-             "style": "-fx-background-color: -velo-surface-2; -fx-background-radius: 14 14 0 0;"
+             "style": "-fx-background-color: -qrx-surface-2; -fx-background-radius: 14 14 0 0;"
             },
             {
              "t": "VBox",
@@ -1151,12 +1151,12 @@
                 {
                  "t": "Label",
                  "text": "1,200",
-                 "style": "-fx-text-fill: -velo-gold; -fx-font-family: 'Geist'; -fx-font-weight: bold; -fx-font-size: 14px;"
+                 "style": "-fx-text-fill: -qrx-gold; -fx-font-family: 'Geist'; -fx-font-weight: bold; -fx-font-size: 14px;"
                 },
                 {
                  "t": "Label",
                  "text": "2,000",
-                 "style": "-fx-text-fill: -velo-text-3; -fx-strikethrough: true; -fx-font-size: 12px;"
+                 "style": "-fx-text-fill: -qrx-text-3; -fx-strikethrough: true; -fx-font-size: 12px;"
                 }
                ],
                "spacing": 6,
@@ -1216,7 +1216,7 @@
              ],
              "minH": 170,
              "prefH": 190,
-             "style": "-fx-background-color: -velo-surface-2; -fx-background-radius: 14 14 0 0;"
+             "style": "-fx-background-color: -qrx-surface-2; -fx-background-radius: 14 14 0 0;"
             },
             {
              "t": "VBox",
@@ -1255,12 +1255,12 @@
                 {
                  "t": "Label",
                  "text": "1,200",
-                 "style": "-fx-text-fill: -velo-gold; -fx-font-family: 'Geist'; -fx-font-weight: bold; -fx-font-size: 14px;"
+                 "style": "-fx-text-fill: -qrx-gold; -fx-font-family: 'Geist'; -fx-font-weight: bold; -fx-font-size: 14px;"
                 },
                 {
                  "t": "Label",
                  "text": "2,000",
-                 "style": "-fx-text-fill: -velo-text-3; -fx-strikethrough: true; -fx-font-size: 12px;"
+                 "style": "-fx-text-fill: -qrx-text-3; -fx-strikethrough: true; -fx-font-size: 12px;"
                 }
                ],
                "spacing": 6,
@@ -1320,7 +1320,7 @@
              ],
              "minH": 170,
              "prefH": 190,
-             "style": "-fx-background-color: -velo-surface-2; -fx-background-radius: 14 14 0 0;"
+             "style": "-fx-background-color: -qrx-surface-2; -fx-background-radius: 14 14 0 0;"
             },
             {
              "t": "VBox",
@@ -1359,12 +1359,12 @@
                 {
                  "t": "Label",
                  "text": "1,200",
-                 "style": "-fx-text-fill: -velo-gold; -fx-font-family: 'Geist'; -fx-font-weight: bold; -fx-font-size: 14px;"
+                 "style": "-fx-text-fill: -qrx-gold; -fx-font-family: 'Geist'; -fx-font-weight: bold; -fx-font-size: 14px;"
                 },
                 {
                  "t": "Label",
                  "text": "2,000",
-                 "style": "-fx-text-fill: -velo-text-3; -fx-strikethrough: true; -fx-font-size: 12px;"
+                 "style": "-fx-text-fill: -qrx-text-3; -fx-strikethrough: true; -fx-font-size: 12px;"
                 }
                ],
                "spacing": 6,
@@ -1424,7 +1424,7 @@
              ],
              "minH": 170,
              "prefH": 190,
-             "style": "-fx-background-color: -velo-surface-2; -fx-background-radius: 14 14 0 0;"
+             "style": "-fx-background-color: -qrx-surface-2; -fx-background-radius: 14 14 0 0;"
             },
             {
              "t": "VBox",
@@ -1463,12 +1463,12 @@
                 {
                  "t": "Label",
                  "text": "1,200",
-                 "style": "-fx-text-fill: -velo-gold; -fx-font-family: 'Geist'; -fx-font-weight: bold; -fx-font-size: 14px;"
+                 "style": "-fx-text-fill: -qrx-gold; -fx-font-family: 'Geist'; -fx-font-weight: bold; -fx-font-size: 14px;"
                 },
                 {
                  "t": "Label",
                  "text": "2,000",
-                 "style": "-fx-text-fill: -velo-text-3; -fx-strikethrough: true; -fx-font-size: 12px;"
+                 "style": "-fx-text-fill: -qrx-text-3; -fx-strikethrough: true; -fx-font-size: 12px;"
                 }
                ],
                "spacing": 6,
@@ -1528,7 +1528,7 @@
              ],
              "minH": 170,
              "prefH": 190,
-             "style": "-fx-background-color: -velo-surface-2; -fx-background-radius: 14 14 0 0;"
+             "style": "-fx-background-color: -qrx-surface-2; -fx-background-radius: 14 14 0 0;"
             },
             {
              "t": "VBox",
@@ -1567,12 +1567,12 @@
                 {
                  "t": "Label",
                  "text": "1,200",
-                 "style": "-fx-text-fill: -velo-gold; -fx-font-family: 'Geist'; -fx-font-weight: bold; -fx-font-size: 14px;"
+                 "style": "-fx-text-fill: -qrx-gold; -fx-font-family: 'Geist'; -fx-font-weight: bold; -fx-font-size: 14px;"
                 },
                 {
                  "t": "Label",
                  "text": "2,000",
-                 "style": "-fx-text-fill: -velo-text-3; -fx-strikethrough: true; -fx-font-size: 12px;"
+                 "style": "-fx-text-fill: -qrx-text-3; -fx-strikethrough: true; -fx-font-size: 12px;"
                 }
                ],
                "spacing": 6,
@@ -1606,7 +1606,7 @@
       }
      }
     ],
-    "style": "-velo-background: rgba(12,10,10,1.000); -velo-surface: rgba(24,10,16,0.670); -velo-surface-2: rgba(255,255,255,0.07); -velo-accent: rgba(215,38,45,1.000); -velo-accent-start: rgba(215,38,45,1.000);"
+    "style": "-qrx-background: rgba(12,10,10,1.000); -qrx-surface: rgba(24,10,16,0.670); -qrx-surface-2: rgba(255,255,255,0.07); -qrx-accent: rgba(215,38,45,1.000); -qrx-accent-start: rgba(215,38,45,1.000);"
    }
   },
   {
@@ -1891,7 +1891,7 @@
      32
     ],
     "spacing": 14,
-    "style": "-velo-background: rgba(12,10,10,1.000); -velo-surface: rgba(24,10,16,0.670); -velo-surface-2: rgba(255,255,255,0.07); -velo-accent: rgba(215,38,45,1.000); -velo-accent-start: rgba(215,38,45,1.000);"
+    "style": "-qrx-background: rgba(12,10,10,1.000); -qrx-surface: rgba(24,10,16,0.670); -qrx-surface-2: rgba(255,255,255,0.07); -qrx-accent: rgba(215,38,45,1.000); -qrx-accent-start: rgba(215,38,45,1.000);"
    }
   },
   {
@@ -2176,7 +2176,7 @@
      32
     ],
     "spacing": 14,
-    "style": "-velo-background: rgba(12,10,10,1.000); -velo-surface: rgba(24,10,16,0.670); -velo-surface-2: rgba(255,255,255,0.07); -velo-accent: rgba(215,38,45,1.000); -velo-accent-start: rgba(215,38,45,1.000);"
+    "style": "-qrx-background: rgba(12,10,10,1.000); -qrx-surface: rgba(24,10,16,0.670); -qrx-surface-2: rgba(255,255,255,0.07); -qrx-accent: rgba(215,38,45,1.000); -qrx-accent-start: rgba(215,38,45,1.000);"
    }
   },
   {
@@ -3265,7 +3265,7 @@
     ],
     "spacing": 8,
     "padding": 20,
-    "style": "-velo-background: rgba(12,10,10,1.000); -velo-surface: rgba(24,10,16,0.670); -velo-surface-2: rgba(255,255,255,0.07); -velo-accent: rgba(215,38,45,1.000); -velo-accent-start: rgba(215,38,45,1.000);"
+    "style": "-qrx-background: rgba(12,10,10,1.000); -qrx-surface: rgba(24,10,16,0.670); -qrx-surface-2: rgba(255,255,255,0.07); -qrx-accent: rgba(215,38,45,1.000); -qrx-accent-start: rgba(215,38,45,1.000);"
    }
   },
   {
@@ -3729,7 +3729,7 @@
     "spacing": 4,
     "padding": 16,
     "fill": false,
-    "style": "-velo-background: rgba(12,10,10,1.000); -velo-surface: rgba(24,10,16,0.670); -velo-surface-2: rgba(255,255,255,0.07); -velo-accent: rgba(215,38,45,1.000); -velo-accent-start: rgba(215,38,45,1.000);"
+    "style": "-qrx-background: rgba(12,10,10,1.000); -qrx-surface: rgba(24,10,16,0.670); -qrx-surface-2: rgba(255,255,255,0.07); -qrx-accent: rgba(215,38,45,1.000); -qrx-accent-start: rgba(215,38,45,1.000);"
    }
   },
   {
@@ -3835,7 +3835,7 @@
     ],
     "spacing": 12,
     "padding": 20,
-    "style": "-velo-background: rgba(12,10,10,1.000); -velo-surface: rgba(24,10,16,0.670); -velo-surface-2: rgba(255,255,255,0.07); -velo-accent: rgba(215,38,45,1.000); -velo-accent-start: rgba(215,38,45,1.000);"
+    "style": "-qrx-background: rgba(12,10,10,1.000); -qrx-surface: rgba(24,10,16,0.670); -qrx-surface-2: rgba(255,255,255,0.07); -qrx-accent: rgba(215,38,45,1.000); -qrx-accent-start: rgba(215,38,45,1.000);"
    }
   },
   {
@@ -3941,7 +3941,7 @@
     ],
     "spacing": 12,
     "padding": 20,
-    "style": "-velo-background: rgba(12,10,10,1.000); -velo-surface: rgba(24,10,16,0.670); -velo-surface-2: rgba(255,255,255,0.07); -velo-accent: rgba(215,38,45,1.000); -velo-accent-start: rgba(215,38,45,1.000);"
+    "style": "-qrx-background: rgba(12,10,10,1.000); -qrx-surface: rgba(24,10,16,0.670); -qrx-surface-2: rgba(255,255,255,0.07); -qrx-accent: rgba(215,38,45,1.000); -qrx-accent-start: rgba(215,38,45,1.000);"
    }
   },
   {
@@ -4278,7 +4278,7 @@
     ],
     "spacing": 16,
     "padding": 20,
-    "style": "-velo-background: rgba(12,10,10,1.000); -velo-surface: rgba(24,10,16,0.670); -velo-surface-2: rgba(255,255,255,0.07); -velo-accent: rgba(215,38,45,1.000); -velo-accent-start: rgba(215,38,45,1.000);"
+    "style": "-qrx-background: rgba(12,10,10,1.000); -qrx-surface: rgba(24,10,16,0.670); -qrx-surface-2: rgba(255,255,255,0.07); -qrx-accent: rgba(215,38,45,1.000); -qrx-accent-start: rgba(215,38,45,1.000);"
    }
   },
   {
@@ -4790,7 +4790,7 @@
     ],
     "spacing": 12,
     "padding": 20,
-    "style": "-velo-background: rgba(12,10,10,1.000); -velo-surface: rgba(24,10,16,0.670); -velo-surface-2: rgba(255,255,255,0.07); -velo-accent: rgba(215,38,45,1.000); -velo-accent-start: rgba(215,38,45,1.000);"
+    "style": "-qrx-background: rgba(12,10,10,1.000); -qrx-surface: rgba(24,10,16,0.670); -qrx-surface-2: rgba(255,255,255,0.07); -qrx-accent: rgba(215,38,45,1.000); -qrx-accent-start: rgba(215,38,45,1.000);"
    }
   },
   {
@@ -4806,7 +4806,7 @@
      {
       "t": "DialogPane",
       "c": [
-       "velo-dialog"
+       "qrx-dialog"
       ],
       "header": "Delete profile",
       "contentText": "This removes its mods and worlds. This cannot be undone.",
@@ -4818,7 +4818,7 @@
       "maxH": "pref"
      }
     ],
-    "style": "-velo-background: rgba(12,10,10,1.000); -velo-surface: rgba(24,10,16,0.670); -velo-surface-2: rgba(255,255,255,0.07); -velo-accent: rgba(215,38,45,1.000); -velo-accent-start: rgba(215,38,45,1.000);"
+    "style": "-qrx-background: rgba(12,10,10,1.000); -qrx-surface: rgba(24,10,16,0.670); -qrx-surface-2: rgba(255,255,255,0.07); -qrx-accent: rgba(215,38,45,1.000); -qrx-accent-start: rgba(215,38,45,1.000);"
    }
   },
   {
@@ -4834,7 +4834,7 @@
      {
       "t": "DialogPane",
       "c": [
-       "velo-dialog"
+       "qrx-dialog"
       ],
       "contentText": "Done.",
       "buttons": [
@@ -4844,7 +4844,7 @@
       "maxH": "pref"
      }
     ],
-    "style": "-velo-background: rgba(12,10,10,1.000); -velo-surface: rgba(24,10,16,0.670); -velo-surface-2: rgba(255,255,255,0.07); -velo-accent: rgba(215,38,45,1.000); -velo-accent-start: rgba(215,38,45,1.000);"
+    "style": "-qrx-background: rgba(12,10,10,1.000); -qrx-surface: rgba(24,10,16,0.670); -qrx-surface-2: rgba(255,255,255,0.07); -qrx-accent: rgba(215,38,45,1.000); -qrx-accent-start: rgba(215,38,45,1.000);"
    }
   },
   {
@@ -4860,7 +4860,7 @@
      {
       "t": "DialogPane",
       "c": [
-       "velo-dialog"
+       "qrx-dialog"
       ],
       "header": "Add server",
       "buttons": [
@@ -4905,7 +4905,7 @@
       "maxH": "pref"
      }
     ],
-    "style": "-velo-background: rgba(12,10,10,1.000); -velo-surface: rgba(24,10,16,0.670); -velo-surface-2: rgba(255,255,255,0.07); -velo-accent: rgba(215,38,45,1.000); -velo-accent-start: rgba(215,38,45,1.000);"
+    "style": "-qrx-background: rgba(12,10,10,1.000); -qrx-surface: rgba(24,10,16,0.670); -qrx-surface-2: rgba(255,255,255,0.07); -qrx-accent: rgba(215,38,45,1.000); -qrx-accent-start: rgba(215,38,45,1.000);"
    }
   },
   {
@@ -4921,7 +4921,7 @@
      {
       "t": "DialogPane",
       "c": [
-       "velo-dialog"
+       "qrx-dialog"
       ],
       "header": "A very long dialog heading that has to wrap onto a second line to fit",
       "contentText": "Fabric profile with Sodium, Iris and every QRX_ module switched on, played today for two hours and a bit more. Fabric profile with Sodium, Iris and every QRX_ module switched on, played today for two hours and a bit more.",
@@ -4934,7 +4934,7 @@
       "maxH": "pref"
      }
     ],
-    "style": "-velo-background: rgba(12,10,10,1.000); -velo-surface: rgba(24,10,16,0.670); -velo-surface-2: rgba(255,255,255,0.07); -velo-accent: rgba(215,38,45,1.000); -velo-accent-start: rgba(215,38,45,1.000);"
+    "style": "-qrx-background: rgba(12,10,10,1.000); -qrx-surface: rgba(24,10,16,0.670); -qrx-surface-2: rgba(255,255,255,0.07); -qrx-accent: rgba(215,38,45,1.000); -qrx-accent-start: rgba(215,38,45,1.000);"
    }
   },
   {
@@ -4953,7 +4953,7 @@
       "prefH": 520
      }
     ],
-    "style": "-velo-background: rgba(12,10,10,1.000); -velo-surface: rgba(24,10,16,0.670); -velo-surface-2: rgba(255,255,255,0.07); -velo-accent: rgba(215,38,45,1.000); -velo-accent-start: rgba(215,38,45,1.000);"
+    "style": "-qrx-background: rgba(12,10,10,1.000); -qrx-surface: rgba(24,10,16,0.670); -qrx-surface-2: rgba(255,255,255,0.07); -qrx-accent: rgba(215,38,45,1.000); -qrx-accent-start: rgba(215,38,45,1.000);"
    }
   },
   {
@@ -4972,7 +4972,7 @@
       "prefH": 700
      }
     ],
-    "style": "-velo-background: rgba(12,10,10,1.000); -velo-surface: rgba(24,10,16,0.670); -velo-surface-2: rgba(255,255,255,0.07); -velo-accent: rgba(215,38,45,1.000); -velo-accent-start: rgba(215,38,45,1.000);"
+    "style": "-qrx-background: rgba(12,10,10,1.000); -qrx-surface: rgba(24,10,16,0.670); -qrx-surface-2: rgba(255,255,255,0.07); -qrx-accent: rgba(215,38,45,1.000); -qrx-accent-start: rgba(215,38,45,1.000);"
    }
   }
  ]

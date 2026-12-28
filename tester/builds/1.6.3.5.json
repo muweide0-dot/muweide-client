@@ -134,7 +134,7 @@
   },
   {
    "group": "Shaders (new)",
-   "id": "v632-veloshaders",
+   "id": "v632-qrxshaders",
    "title": "QRX_ Shaders quality",
    "how": "R-Shift > QRX_ Shaders: try Low / Medium / High / Ultra. Looks good? FPS per level?"
   },

@@ -10,7 +10,7 @@
     python3 tools/cosmetics/release_cosmetics.py            shows what it would do
     python3 tools/cosmetics/release_cosmetics.py --apply    does it
 
-Needs VELO_SERVER_URL and VELO_ADMIN_TOKEN (environment or the repository's .env). The welcome gift (one free
+Needs QRX_SERVER_URL and QRX_ADMIN_TOKEN (environment or the repository's .env). The welcome gift (one free
 cosmetic per account for three months) needs no step here: it runs on its own from store.json's welcomeGift window.
 """
 import argparse
@@ -44,7 +44,7 @@ def main():
 	ap = argparse.ArgumentParser()
 	ap.add_argument("--apply", action="store_true")
 	args = ap.parse_args()
-	base, token = env("VELO_SERVER_URL"), env("VELO_ADMIN_TOKEN")
+	base, token = env("QRX_SERVER_URL"), env("QRX_ADMIN_TOKEN")
 	seed = json.loads((SEED / "seed.json").read_text())
 	live = live_items(base, token)
 	capes = [i for i in seed["items"] if i["type"] == "cape"]

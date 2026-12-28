@@ -4,7 +4,7 @@
 rendered on the GPU (headless EGL), supersampled, with the emissive parts blooming. Pixel-art pets (the block pets of
 tools/cosmetics/blockpets, "pixel": true) are sampled texel-exact - no filtering, so every texel keeps hard edges.
 
-    PYTHONPATH=$HOME/.cache/velo-cape3d-deps python3 tools/cosmetics/render_pet_previews.py [pet ids...] [--out DIR]
+    PYTHONPATH=$HOME/.cache/qrx-cape3d-deps python3 tools/cosmetics/render_pet_previews.py [pet ids...] [--out DIR]
 
 Every picture frames the pet the same way: tight, standing on the same floor line, the same three-quarter view. Per pet:
     DIR/<id>_preview.jpg     1024 x 1024 still (Store tiles and item page, website)             DIR = server/cosmetics-seed/pets
@@ -27,7 +27,7 @@ from scipy import ndimage
 
 ROOT = Path(__file__).resolve().parents[2]
 ASSETS = ROOT / "server/cosmetics-seed/assets"  # pets are remote assets (tools/assets/remote_assets.py)
-LAUNCHER = ROOT / "launcher/src/main/resources/net/veloclient/launcher/pets"  # the launcher's bundled Locker pictures
+LAUNCHER = ROOT / "launcher/src/main/resources/net/qrxclient/launcher/pets"  # the launcher's bundled Locker pictures
 SS = 3
 FRAMES = 48
 PREVIEW, FRAME, FRAME_HD, THUMB, LOCKER = 1024, 176, 352, 512, 800

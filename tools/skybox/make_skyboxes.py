@@ -5,7 +5,7 @@
     python3 tools/skybox/make_skyboxes.py aurora       just these
 
 Every noise is sampled on the unit sphere (3D value noise of the view direction), so nothing smears toward the zenith
-and the seam is invisible. No stars are painted in: the shader draws them per pixel (velo_skybox.fsh), sharp at any
+and the seam is invisible. No stars are painted in: the shader draws them per pixel (qrx_skybox.fsh), sharp at any
 screen size - a star baked into a panorama is always a blurry blob once stretched across the screen. The previews
 render a perspective view (horizon, 80 degree fov) with stars like the shader's, for the picker in game.
 Writes server/cosmetics-seed/assets/textures/skybox/<id>.jpg (then tools/assets/remote_assets.py) and .../skybox/preview/<id>.png.
@@ -20,7 +20,7 @@ ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "server/cosmetics-seed/assets/textures/skybox"  # remote asset (tools/assets/remote_assets.py): published to the server, not the jar
 W, H = 4096, 2048
 
-# view direction per panorama pixel (same convention as velo_skybox.fsh: u = atan(x, -z) / 2pi + 0.5, v = 0.5 - lat / pi)
+# view direction per panorama pixel (same convention as qrx_skybox.fsh: u = atan(x, -z) / 2pi + 0.5, v = 0.5 - lat / pi)
 v = (np.arange(H, dtype=np.float32) + 0.5) / H
 u = (np.arange(W, dtype=np.float32) + 0.5) / W
 LAT = ((0.5 - v) * np.pi)[:, None] * np.ones((1, W), np.float32)
@@ -110,7 +110,7 @@ def starry_night():
     return sky
 
 
-def velo_nebula():
+def qrx_nebula():
     sky = grad([(0, (8, 5, 10)), (0.5, (14, 7, 14)), (1, (4, 2, 5))], 0.5 - UP * 0.5)
     n1 = fbm(2.2, 8, 21, warp=1.2)
     n2 = fbm(2.8, 8, 33, warp=1.0)
@@ -192,7 +192,7 @@ def cotton_candy():
 PRESETS = {
     "starry_night": (starry_night, 1.0),
     "deep_space": (deep_space, 1.0),
-    "velo_nebula": (velo_nebula, 0.8),
+    "qrx_nebula": (qrx_nebula, 0.8),
     "aurora": (aurora, 0.85),
     "crimson_dusk": (crimson_dusk, 0.55),
     "sunset_glow": (sunset_glow, 0.2),

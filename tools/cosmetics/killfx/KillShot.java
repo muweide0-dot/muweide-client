@@ -1,7 +1,7 @@
-package net.veloclient.legacy.cosmetics;
+package net.qrxclient.legacy.cosmetics;
 
-import net.veloclient.velo.client.cosmetics.aura.AuraEffects;
-import net.veloclient.velo.client.cosmetics.killfx.KillFxEffects;
+import net.qrxclient.qrx.client.cosmetics.aura.AuraEffects;
+import net.qrxclient.qrx.client.cosmetics.killfx.KillFxEffects;
 import java.awt.image.BufferedImage;
 import java.io.File;
 import javax.imageio.ImageIO;

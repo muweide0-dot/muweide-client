@@ -6,8 +6,8 @@ import javafx.scene.*;
 import javafx.scene.image.*;
 import javafx.scene.layout.StackPane;
 import javafx.scene.paint.Color;
-import net.veloclient.launcher.data.WingsCatalog;
-import net.veloclient.launcher.ui.PlayerSkin3DView;
+import net.qrxclient.launcher.data.WingsCatalog;
+import net.qrxclient.launcher.ui.PlayerSkin3DView;
 
 /**
  * Wings render gate, Java side: the Store's wings showcase for every pair, snapshot right after show() (no pulse, so

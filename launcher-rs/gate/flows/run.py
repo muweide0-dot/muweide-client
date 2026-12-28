@@ -6,7 +6,7 @@ gate/flows/run.py [--rust-only] <flow> [flow ...]      flows are in flows.py
 
 Both sides run in their own network namespace that holds only loopback; the fake server answers for api.qrx.invalid,
 sessionserver.mojang.com and the rest (gate/net/fake.py), so the real session handshake runs and nothing leaves the
-machine. Homes are throwaway folders under ~/.cache/velo-rs-gate/app-flows. Diffed: every POST/PUT/DELETE (order,
+machine. Homes are throwaway folders under ~/.cache/qrx-rs-gate/app-flows. Diffed: every POST/PUT/DELETE (order,
 method, path, query, headers, body) and, as information, the GETs the clicks cause.
 """
 import difflib, json, os, re, shutil, subprocess, sys
@@ -15,16 +15,16 @@ from pathlib import Path
 here = Path(__file__).resolve().parent
 rs = here.parent.parent
 net = here.parent / 'net'
-work = Path(os.environ.get('VELO_GATE_FLOWS_WORK') or Path.home() / '.cache/velo-rs-gate/flows')   # VELO_GATE_FLOWS_WORK / _HOMES: a private copy of the work folders (parallel runs)
-homes = Path(os.environ.get('VELO_GATE_FLOWS_HOMES') or Path.home() / '.cache/velo-rs-gate/app-flows')
-resources = Path.home() / '.cache/velo-rs-gate/core/flow-resources'   # app/resources, but with the reference launcher's own bundled game jars
-app = Path(os.environ.get('VELO_GATE_APP') or Path.home() / '.velo-client-dev/launcher-app/1.6.2.2')
+work = Path(os.environ.get('QRX_GATE_FLOWS_WORK') or Path.home() / '.cache/qrx-rs-gate/flows')   # QRX_GATE_FLOWS_WORK / _HOMES: a private copy of the work folders (parallel runs)
+homes = Path(os.environ.get('QRX_GATE_FLOWS_HOMES') or Path.home() / '.cache/qrx-rs-gate/app-flows')
+resources = Path.home() / '.cache/qrx-rs-gate/core/flow-resources'   # app/resources, but with the reference launcher's own bundled game jars
+app = Path(os.environ.get('QRX_GATE_APP') or Path.home() / '.qrx-client-dev/launcher-app/1.6.2.2')
 jh = Path('/usr/lib/jvm/java-25-amazon-corretto')
 sys.path.insert(0, str(here))
 sys.path.insert(0, str(net))
 import flows as fl  # noqa: E402
 sys.path.insert(0, str(here.parent / 'lib'))
-import refcache  # noqa: E402   (the Java side of a flow only runs when its input changed; VELO_GATE_NOCACHE=1 = always run)
+import refcache  # noqa: E402   (the Java side of a flow only runs when its input changed; QRX_GATE_NOCACHE=1 = always run)
 
 NS = re.compile(r'\b1[6-9]\d{11}\b')
 UUID = re.compile(r'[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[0-9a-f]{4}-[0-9a-f]{12}')
@@ -48,7 +48,7 @@ def build():
         shutil.rmtree(classes, ignore_errors=True)
         subprocess.run([str(jh / 'bin/javac'), '-d', str(classes), '-cp', f'{cp}:{fx}', str(rs / 'gate/app/DumpLauncher.java'), str(here / 'FlowDump.java')], check=True, stderr=subprocess.DEVNULL)
         (classes / '.stamp').write_text(stamp)
-    subprocess.run([str(here.parent / 'lib/cargo-fast'), 'build', '-q', '-p', 'velo-app'], cwd=rs, check=True,
+    subprocess.run([str(here.parent / 'lib/cargo-fast'), 'build', '-q', '-p', 'qrx-app'], cwd=rs, check=True,
                    env=dict(os.environ, CARGO_BUILD_JOBS='4', CARGO_INCREMENTAL='0', PATH=os.path.expanduser('~/.cargo/bin') + ':' + os.environ['PATH']))
     make_resources()
     subprocess.run([str(net / 'certs.sh'), str(work / 'certs'), str(jh)], check=True)
@@ -56,8 +56,8 @@ def build():
 
 
 def make_resources():
-    """The Rust launcher reads `velo.resources` where Java reads its jar: the reference jar's game jars, the rest of the app's resources."""
-    source = Path.home() / '.cache/velo-rs-gate/app/resources'
+    """The Rust launcher reads `qrx.resources` where Java reads its jar: the reference jar's game jars, the rest of the app's resources."""
+    source = Path.home() / '.cache/qrx-rs-gate/app/resources'
     gamejars = resources / 'gamejars'
     stamp = gamejars / f'.from-{app.name}'
     if stamp.exists():
@@ -68,7 +68,7 @@ def make_resources():
         if part.name != 'gamejars':
             (resources / part.name).symlink_to(part)
     import zipfile
-    prefix = 'net/veloclient/launcher/gamejars/'
+    prefix = 'net/qrxclient/launcher/gamejars/'
     with zipfile.ZipFile(app / 'launcher.jar') as jar:
         for entry in jar.namelist():
             if entry.startswith(prefix) and not entry.endswith('/') and entry[len(prefix):] in ('1.21.11.jar', '1.8.9.jar', 'build.properties'):
@@ -79,7 +79,7 @@ def make_resources():
 def seed_home(side, flow):
     home = homes / f'home-{side}'
     subprocess.run([str(rs / 'gate/app/fixtures.py'), str(home)], check=True, stdout=subprocess.DEVNULL)
-    root = home / '.velo-client-dev'
+    root = home / '.qrx-client-dev'
     for rel, content in flow.get('seed', {}).items():
         p = root / rel
         p.parent.mkdir(parents=True, exist_ok=True)
@@ -151,7 +151,7 @@ def run_java(name, flow, classes, cp, fx):
     inner = work / 'java-inner.sh'
     inner.write_text('#!/bin/bash\nexec unshare -rnm bash -c ' + shlex_quote(
         server_preamble(flow, log) + f"""timeout 240 {jh}/bin/java -Duser.home={home} -Djavax.net.ssl.trustStore={certs}/truststore.p12 -Djavax.net.ssl.trustStorePassword=gatepass -Djavax.net.ssl.trustStoreType=PKCS12 \
- -Dvelo.launcherTour={out} -Dvelo.launcherTourOnly=01-home -Dvelo.flowScript={script} -Dvelo.launcherTourStay=150 {' '.join(flow.get('java_args', []))} \
+ -Dqrx.launcherTour={out} -Dqrx.launcherTourOnly=01-home -Dqrx.flowScript={script} -Dqrx.launcherTourStay=150 {' '.join(flow.get('java_args', []))} \
  --module-path {mods} --add-modules javafx.controls,javafx.graphics,javafx.swing --enable-native-access=ALL-UNNAMED \
  --add-exports=javafx.graphics/com.sun.javafx.stage=ALL-UNNAMED --add-exports=javafx.graphics/com.sun.glass.ui=ALL-UNNAMED --add-opens=javafx.graphics/com.sun.javafx.tk.quantum=ALL-UNNAMED \
  -Xmx768m -XX:ErrorFile={work}/hs_err_pid%p.log -cp {classes}:{cp} FlowDump > {work}/java-{name}.log 2>&1
@@ -161,9 +161,9 @@ exit $code
 """))
     inner.chmod(0o755)
     env = {k: v for k, v in os.environ.items() if k not in ('DISPLAY', 'WAYLAND_DISPLAY', 'DBUS_SESSION_BUS_ADDRESS')}
-    done = subprocess.run(['flock', '/tmp/velo-gui.lock', 'dbus-run-session', '--', 'kwin_wayland', '--virtual', '--xwayland', '--no-lockscreen', '--width', '1920',
+    done = subprocess.run(['flock', '/tmp/qrx-gui.lock', 'dbus-run-session', '--', 'kwin_wayland', '--virtual', '--xwayland', '--no-lockscreen', '--width', '1920',
                            '--height', '1080', '--exit-with-session', str(inner)], env=env, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=400)
-    subprocess.run([os.path.expanduser('~/.cache/velo-bench/bench/cleanup.sh')], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    subprocess.run([os.path.expanduser('~/.cache/qrx-bench/bench/cleanup.sh')], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     collect_texts('java', name, out)
     (work / f'java-{name}.texts.json').write_text(json.dumps(TEXTS[('java', name)]))
     (work / f'java-{name}.tree.json').write_text(json.dumps(tree(home, flow.get('tree', ('instances',)))))
@@ -191,8 +191,8 @@ def run_rust(name, flow, keep=False):
     certs = work / 'certs'
     runtime = work / 'runtime'
     runtime.mkdir(exist_ok=True)
-    binary = rs / 'target/debug/velo-launcher'
-    cmd = server_preamble(flow, log) + f"""timeout 300 {binary} -Dvelo.gateTour={out} -Dvelo.gateSteps=01-home -Dvelo.gateScript={script} -Dvelo.launcherTour={out} -Dvelo.dev=true -Dvelo.flows=true -Dvelo.resources={resources} {' '.join(flow.get('rust_args', []))} > {work}/rust-{name}.log 2>&1
+    binary = rs / 'target/debug/qrx-launcher'
+    cmd = server_preamble(flow, log) + f"""timeout 300 {binary} -Dqrx.gateTour={out} -Dqrx.gateSteps=01-home -Dqrx.gateScript={script} -Dqrx.launcherTour={out} -Dqrx.dev=true -Dqrx.flows=true -Dqrx.resources={resources} {' '.join(flow.get('rust_args', []))} > {work}/rust-{name}.log 2>&1
 code=$?
 kill $fake 2>/dev/null
 exit $code
@@ -208,7 +208,7 @@ exit $code
 def tree(home, roots=('instances',)):
     """What a flow left on disk: every file under the profiles, as normalised text or a hash, by relative path."""
     out = {}
-    base = home / '.velo-client-dev'
+    base = home / '.qrx-client-dev'
     for root in roots:
         for path in sorted((base / root).rglob('*')) if (base / root).exists() else []:
             if not path.is_file() or path.suffix in ('.log', '.lock') or 'crash-reports' in path.parts:
@@ -315,7 +315,7 @@ def main():
         ok = diff('files left behind (new or changed against the start)', [f'{f}: {jtree.get(f, "(gone)")}' for f in changed if jtree.get(f) != seed_tree.get(f)],
                   [f'{f}: {rtree.get(f, "(gone)")}' for f in changed if rtree.get(f) != seed_tree.get(f)]) and ok
         for key, wanted in flow.get('rust_has', {}).items():
-            got = (homes / 'home-rust' / '.velo-client-dev' / key)
+            got = (homes / 'home-rust' / '.qrx-client-dev' / key)
             body = got.read_text() if got.exists() else ''
             lacking = [w for w in wanted if w not in body]
             if lacking:

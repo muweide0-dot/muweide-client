@@ -1,4 +1,4 @@
-# step | actions | dwell ms.   (see velo-app/src/perf.rs start_lag_tour)
+# step | actions | dwell ms.   (see qrx-app/src/perf.rs start_lag_tour)
 warmup | nav:locker; wait:2500; click:text:Done | 13000
 open-locker | nav:locker | 2500
 tab-emotes | click:class:locker-tab-name#4 | 2500

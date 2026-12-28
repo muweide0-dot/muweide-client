@@ -4,7 +4,7 @@
 
     python3 tools/brand/make_badges.py      (rewrites the launcher's badges and the game's glyphs)
 
-The game's velo glyph is not touched."""
+The game's qrx glyph is not touched."""
 import sys
 
 from PIL import Image, ImageDraw
@@ -80,7 +80,7 @@ PARTNERS = {"luckysmp": ("luckysmp/icon.png", (0, 0, 1, 1)), "mythicempire": ("m
 
 def partner(side, picture, crop):
     """The partner's logo, trimmed and centred in a square of `side` px."""
-    art = Image.open(ROOT / "velo-site/assets/partners" / picture).convert("RGBA")
+    art = Image.open(ROOT / "qrx-site/assets/partners" / picture).convert("RGBA")
     art = art.crop(tuple(round(f * (art.width if i % 2 == 0 else art.height)) for i, f in enumerate(crop)))
     art = art.crop(art.getchannel("A").point(lambda a: 255 if a > 90 else 0).getbbox())
     k = side / max(art.size)
@@ -91,11 +91,11 @@ def partner(side, picture, crop):
 
 
 def main():
-    images = ROOT / "launcher/src/main/resources/net/veloclient/launcher/images"
-    glyphs = ROOT / "src/client/resources/assets/velo-client/textures/font"
+    images = ROOT / "launcher/src/main/resources/net/qrxclient/launcher/images"
+    glyphs = ROOT / "src/client/resources/assets/qrx-client/textures/font"
     side = 256
     box = (side * 0.016, side * 0.116, side * 0.984, side * 0.884)
-    draw((side, side), box, RED).save(images / "badges/velo.png")
+    draw((side, side), box, RED).save(images / "badges/qrx.png")
     gold = draw((side, side), box, GOLD)
     gold.save(images / "badges/og.png")
     gold.resize((128, 128), Image.LANCZOS).save(glyphs / "badge_og_glyph.png")

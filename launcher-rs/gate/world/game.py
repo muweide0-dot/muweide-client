@@ -9,19 +9,19 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
-W = Path.home() / ".cache/velo-rs-gate/world"
+W = Path.home() / ".cache/qrx-rs-gate/world"
 sys.path.insert(0, str(HERE))
 import scripts  # noqa: E402
 
-# VELO_GATE_REUSE=1: keep the Java output of scenarios whose script did not change, run only Rust (Java is the slow side)
-REUSE = os.environ.get("VELO_GATE_REUSE") == "1"
+# QRX_GATE_REUSE=1: keep the Java output of scenarios whose script did not change, run only Rust (Java is the slow side)
+REUSE = os.environ.get("QRX_GATE_REUSE") == "1"
 names = sys.argv[1:] or list(scripts.SCENARIOS)
 # the guest's script is made from what the Java host sent, so it runs after the others
 GUEST_LAST = "coop_guest" in names and len(names) > 1
 if GUEST_LAST:
     names.remove("coop_guest")
-# VELO_GATE_INTRINSICS=1 runs the Java side like the shipping launcher (own folder, so the two references don't mix)
-RUN = "run-shipping" if os.environ.get("VELO_GATE_INTRINSICS") == "1" else "run"
+# QRX_GATE_INTRINSICS=1 runs the Java side like the shipping launcher (own folder, so the two references don't mix)
+RUN = "run-shipping" if os.environ.get("QRX_GATE_INTRINSICS") == "1" else "run"
 if RUN == "run-shipping":
     os.environ.setdefault("JAVA_EXTRA", "-XX:TieredStopAtLevel=1")
 (W / RUN).mkdir(parents=True, exist_ok=True)
@@ -40,15 +40,15 @@ for n in names:
     prefix = ""
     if "\nsocial " in "\n" + text:
         # a party scenario runs like a real launcher (the tour never joins one), from an empty save
-        prefix = f"rm -f {W}/home/.velo-client-dev/arcade.json {W}/home/.velo-client/arcade.json; VELO_GATE_NOTOUR=1 "
-    lines.append(f"{prefix}{HERE}/run-java.sh net.veloclient.launcher.sandbox.GameGate {d}/script.txt {d}; cp {W}/java.log {d}/java.log")
+        prefix = f"rm -f {W}/home/.qrx-client-dev/arcade.json {W}/home/.qrx-client/arcade.json; QRX_GATE_NOTOUR=1 "
+    lines.append(f"{prefix}{HERE}/run-java.sh net.qrxclient.launcher.sandbox.GameGate {d}/script.txt {d}; cp {W}/java.log {d}/java.log")
 inner.write_text("\n".join(lines) + "\n")
 inner.chmod(0o755)
 
 subprocess.run([str(HERE / "build-java.sh")], check=True)
-# release by default (the dungeon scenarios are 200 MB of state); VELO_GATE_DEBUG=1 builds debug, where integer overflow panics
-PROFILE = "debug" if os.environ.get("VELO_GATE_DEBUG") == "1" else "release"
-subprocess.run([str(Path(__file__).resolve().parent.parent / "lib/cargo-fast"), "build", "-q", "-p", "velo-world", "--example", "gate_game"] + (["--release"] if PROFILE == "release" else []),
+# release by default (the dungeon scenarios are 200 MB of state); QRX_GATE_DEBUG=1 builds debug, where integer overflow panics
+PROFILE = "debug" if os.environ.get("QRX_GATE_DEBUG") == "1" else "release"
+subprocess.run([str(Path(__file__).resolve().parent.parent / "lib/cargo-fast"), "build", "-q", "-p", "qrx-world", "--example", "gate_game"] + (["--release"] if PROFILE == "release" else []),
                cwd=ROOT, check=True, env={**os.environ, "CARGO_BUILD_JOBS": "4", "CARGO_INCREMENTAL": "0"})
 if len(lines) > 1:
     subprocess.run([str(HERE / "kwin.sh"), str(inner)], check=False)
@@ -101,7 +101,7 @@ def compare(n):
 
 from concurrent.futures import ThreadPoolExecutor  # noqa: E402
 
-with ThreadPoolExecutor(int(os.environ.get("VELO_GATE_JOBS", "2"))) as pool:
+with ThreadPoolExecutor(int(os.environ.get("QRX_GATE_JOBS", "2"))) as pool:
     results = list(pool.map(compare, names))
 bad = 0
 for ok, text in results:

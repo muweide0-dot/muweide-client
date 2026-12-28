@@ -5,18 +5,18 @@ launcher "in the field" (the reference build, made a public 1.6.1.0) is offered 
 It updates itself, restarts, hops into the real Rust binary, which opens its window (a real screenshot of Home); a second start stays
 native; then the server policy flips to java and the next start is the Java launcher again (and back to native).
 
-  gate/pipeline/e2e.py [--version 1.6.1.5] [--binary <velo-launcher>] [--keep] [--skip-build]
+  gate/pipeline/e2e.py [--version 1.6.1.5] [--binary <qrx-launcher>] [--keep] [--skip-build]
 
 What is real: both launchers' own code, the zips and their checks, the hop, the boot markers, the policy cache on both sides, the
 windows (a virtual KWin, nothing on the owner's screen). What is faked: the internet. Everything runs in `unshare -rn` (user + network
 namespace: no real network at all); a small HTTPS server on the namespace's loopback plays api.github.com / github.com / the QRX_
 server (Java trusts its throwaway certificate through a trust store and finds it through -Djdk.net.hosts.file; the native launcher
-reads the policy over plain HTTP from VELO_SERVER_URL). The Install & Restart click is the one step not driven: the update is
+reads the policy over plain HTTP from QRX_SERVER_URL). The Install & Restart click is the one step not driven: the update is
 staged exactly as the background update does it and the NEXT START is the restart (the relaunch script itself is not part of this).
 
 The native binary's own version (compiled in) is the release's version: pass --version when the binary is not 1.6.1.5.
-Needs: JDK 25, the reference build (VELO_GATE_APP, default ~/.velo-client-dev/launcher-app/1.6.2.2), kwin_wayland, spectacle, openssl,
-keytool, ip. Scratch: ~/.cache/velo-rs-gate/release-e2e/run (kept until the next run). Disk: about 2 GB while it runs.
+Needs: JDK 25, the reference build (QRX_GATE_APP, default ~/.qrx-client-dev/launcher-app/1.6.2.2), kwin_wayland, spectacle, openssl,
+keytool, ip. Scratch: ~/.cache/qrx-rs-gate/release-e2e/run (kept until the next run). Disk: about 2 GB while it runs.
 Result: out/ in the scratch folder (screenshots, logs, result.txt); exit code 0 only when every check is ok.
 """
 import argparse, hashlib, json, os, re, shutil, signal, subprocess, sys, threading, time, zipfile
@@ -29,13 +29,13 @@ sys.path.insert(0, str(REPO / "tools/release"))
 import release_assets as RA  # noqa: E402
 
 JH = Path(os.environ.get("JAVA_HOME_25", "/usr/lib/jvm/java-25-amazon-corretto"))
-REF = Path(os.environ.get("VELO_GATE_APP", Path.home() / ".velo-client-dev/launcher-app/1.6.2.2"))
-S = Path(os.environ.get("VELO_E2E_DIR", Path.home() / ".cache/velo-rs-gate/release-e2e/run"))
+REF = Path(os.environ.get("QRX_GATE_APP", Path.home() / ".qrx-client-dev/launcher-app/1.6.2.2"))
+S = Path(os.environ.get("QRX_E2E_DIR", Path.home() / ".cache/qrx-rs-gate/release-e2e/run"))
 OLD = "1.6.1.0"
 PORT_HTTP = 8787
 HOSTS = ["api.github.com", "github.com", "qrx.invalid", "api.qrx.invalid", "objects.githubusercontent.com"]
 HOME = S / "home"
-ROOT = HOME / ".velo-client"           # a public (dev=false) launcher's data folder
+ROOT = HOME / ".qrx-client"           # a public (dev=false) launcher's data folder
 OUT = S / "out"
 PLATFORM = "linux-x64"
 
@@ -68,7 +68,7 @@ def prepare(version, binary, skip_build):
 
 def build_java(version):
     print("== compiling the launcher from the working tree (javac, no Gradle)")
-    c = REPO / "src/client/java/net/veloclient/velo/client"
+    c = REPO / "src/client/java/net/qrxclient/qrx/client"
     sources = [str(p) for p in (REPO / "launcher/src/main/java").rglob("*.java")]
     sources += [str(c / "cosmetics/aura/AuraEffects.java"), str(c / "cosmetics/killfx/KillFxEffects.java"), str(c / "namestyle/NameStyle.java"),
                 str(c / "namestyle/NameStyleEffects.java"), str(c / "cosmetics/capeart/CapeArt.java"), str(c / "cosmetics/wings/WingRigs.java"),
@@ -84,7 +84,7 @@ def build_java(version):
         ":".join(str(REF / n) for n in ("gson-2.11.0.jar", "webp-imageio-0.1.6.jar", "error_prone_annotations-2.27.0.jar")),
         "-d", str(S / "classes"), "@" + str(S / "sources.txt")])
     # the new launcher.jar = the reference jar (all its generated resources) + the freshly compiled classes + the source resources
-    props = S / "tmp/newprops/net/veloclient/launcher"
+    props = S / "tmp/newprops/net/qrxclient/launcher"
     props.mkdir(parents=True, exist_ok=True)
     (props / "version.properties").write_text(f"version={version}\ndev=false\n")
     jar = S / "new/launcher.jar"
@@ -92,12 +92,12 @@ def build_java(version):
     sh([str(JH / "bin/jar"), "--update", "--file", str(jar), "-C", str(S / "classes"), ".", "-C", str(REPO / "launcher/src/main/resources"), ".",
         "-C", str(S / "tmp/newprops"), "."])
     # the Java app zip, as launcher/build.gradle makes it (flat, manifest first)
-    ref_manifest = json.loads((REF / "velo-launcher-app.json").read_text())
+    ref_manifest = json.loads((REF / "qrx-launcher-app.json").read_text())
     names = sorted(p.name for p in REF.glob("*.jar"))
     manifest = {"version": version, "platform": PLATFORM, "javaFeature": 25, "files": names, "javaOptions": ref_manifest["javaOptions"]}
-    zpath = S / "release" / f"velo-client-launcher-{version}-app-{PLATFORM}.zip"
+    zpath = S / "release" / f"qrx-client-launcher-{version}-app-{PLATFORM}.zip"
     with zipfile.ZipFile(zpath, "w", zipfile.ZIP_STORED) as z:
-        z.writestr("velo-launcher-app.json", json.dumps(manifest, separators=(",", ":")))
+        z.writestr("qrx-launcher-app.json", json.dumps(manifest, separators=(",", ":")))
         for n in names:
             z.write(jar if n == "launcher.jar" else REF / n, n)
     print("java app zip:", zpath.name, zpath.stat().st_size // 1_000_000, "MB")
@@ -109,12 +109,12 @@ def build_native(version, binary):
     gj.mkdir(exist_ok=True)
     for mc in ["1.8.9", "1.21.1", "1.21.10", "1.21.11", "26.1", "26.2", "26.3"]:
         with zipfile.ZipFile(gj / f"{mc}.jar", "w") as z:
-            z.writestr("fabric.mod.json", json.dumps({"id": "velo-client", "version": version}))
+            z.writestr("fabric.mod.json", json.dumps({"id": "qrx-client", "version": version}))
     (gj / "build.properties").write_text("builtAt=1\n")
     env = {**os.environ, "GAMEJARS": str(gj)}
     sh([str(RS / "packaging/package-native.sh"), version, "--platform", PLATFORM, "--binary", str(binary), "--out", str(S / "native-dist"),
         "--java-home", str(JH), "--no-runtime"], env=env)
-    shutil.copy(S / "native-dist" / f"velo-client-launcher-{version}-native-{PLATFORM}.zip", S / "release")
+    shutil.copy(S / "native-dist" / f"qrx-client-launcher-{version}-native-{PLATFORM}.zip", S / "release")
     shutil.rmtree(S / "native-dist")
 
 
@@ -158,7 +158,7 @@ def seed_home():
 def certs():
     d = S / "certs"
     san = ",".join("DNS:" + h for h in HOSTS)
-    sh(["openssl", "req", "-x509", "-newkey", "rsa:2048", "-nodes", "-days", "2", "-subj", "/CN=velo-e2e", "-addext", "subjectAltName=" + san,
+    sh(["openssl", "req", "-x509", "-newkey", "rsa:2048", "-nodes", "-days", "2", "-subj", "/CN=qrx-e2e", "-addext", "subjectAltName=" + san,
         "-keyout", str(d / "key.pem"), "-out", str(d / "cert.pem")])
     (d / "trust.jks").unlink(missing_ok=True)
     sh(["keytool", "-importcert", "-noprompt", "-alias", "e2e", "-file", str(d / "cert.pem"), "-keystore", str(d / "trust.jks"), "-storepass", "changeit"])
@@ -171,21 +171,21 @@ def old_install():
     for f in REF.glob("*.jar"):
         if f.name != "launcher.jar" and not (app / f.name).exists():
             os.link(f, app / f.name)
-    props = S / "tmp/oldprops/net/veloclient/launcher"
+    props = S / "tmp/oldprops/net/qrxclient/launcher"
     props.mkdir(parents=True, exist_ok=True)
     (props / "version.properties").write_text(f"version={OLD}\ndev=false\n")
     jar = app / "launcher.jar"
     shutil.copyfile(REF / "launcher.jar", jar)
     sh([str(JH / "bin/jar"), "--update", "--file", str(jar), "-C", str(S / "tmp/oldprops"), "."])
-    opts = json.loads((REF / "velo-launcher-app.json").read_text())["javaOptions"]
+    opts = json.loads((REF / "qrx-launcher-app.json").read_text())["javaOptions"]
     opts = [o.replace("$APPDIR", '"$APP"') for o in opts if not o.startswith("-Djpackage.app-version")]
     cp = ":".join(f'"$APP/{n}"' for n in ("launcher.jar", "gson-2.11.0.jar", "webp-imageio-0.1.6.jar", "error_prone_annotations-2.27.0.jar"))
     script = f"""#!/bin/sh
 # jpackage's launcher, in miniature: the options are the ones the app zip's manifest lists
 APP="$(dirname "$(readlink -f "$0")")/../app"
 exec "{JH}/bin/java" -Djpackage.app-path="$(readlink -f "$0")" -Djpackage.app-version={OLD} -Duser.home="{HOME}" -Duser.language=en \\
-  -Dvelo.serverUrl=http://127.0.0.1:{PORT_HTTP} -Djdk.net.hosts.file="{S / 'certs/hosts'}" -Djavax.net.ssl.trustStore="{S / 'certs/trust.jks'}" \\
-  -Djavax.net.ssl.trustStorePassword=changeit {' '.join(opts)} -cp {cp} net.veloclient.launcher.LauncherApp "$@"
+  -Dqrx.serverUrl=http://127.0.0.1:{PORT_HTTP} -Djdk.net.hosts.file="{S / 'certs/hosts'}" -Djavax.net.ssl.trustStore="{S / 'certs/trust.jks'}" \\
+  -Djavax.net.ssl.trustStorePassword=changeit {' '.join(opts)} -cp {cp} net.qrxclient.launcher.LauncherApp "$@"
 """
     exe = S / "old/bin/QRX_ Client Launcher"
     exe.write_text(script)
@@ -265,7 +265,7 @@ class Run:
     def env(self, extra=None):
         keep = {k: v for k, v in os.environ.items() if k in ("PATH", "LANG", "XDG_RUNTIME_DIR", "WAYLAND_DISPLAY", "DISPLAY", "DBUS_SESSION_BUS_ADDRESS", "XAUTHORITY",
                                                              "XDG_SESSION_TYPE")}
-        keep.update({"HOME": str(HOME), "VELO_SERVER_URL": f"http://127.0.0.1:{PORT_HTTP}", "JAVA_HOME": str(JH), "RUST_BACKTRACE": "1"})
+        keep.update({"HOME": str(HOME), "QRX_SERVER_URL": f"http://127.0.0.1:{PORT_HTTP}", "JAVA_HOME": str(JH), "RUST_BACKTRACE": "1"})
         keep.update(extra or {})
         return keep
 
@@ -296,7 +296,7 @@ class Run:
         for _, cmd in self.ours():
             if str(ROOT / "launcher-native") in cmd.split(" -D")[0].split("--")[0]:
                 kinds.add("native")
-            elif "net.veloclient.launcher.LauncherApp" in cmd:
+            elif "net.qrxclient.launcher.LauncherApp" in cmd:
                 kinds.add("java")
         return "native" if "native" in kinds else "java" if "java" in kinds else None
 
@@ -341,7 +341,7 @@ class Run:
     # --------------------------------------------------------------- phases
     def scenario(self):
         v = self.v
-        native_bin = ROOT / "launcher-native" / v / "velo-launcher"
+        native_bin = ROOT / "launcher-native" / v / "qrx-launcher"
 
         print("== 1. the Java launcher in the field is offered the release and prepares the update by itself")
         self.start_old("p1-old")
@@ -445,7 +445,7 @@ def outer(version):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--version", default="1.6.1.5")
-    ap.add_argument("--binary", default=str(RS / "target/release/velo-launcher"))
+    ap.add_argument("--binary", default=str(RS / "target/release/qrx-launcher"))
     ap.add_argument("--keep", action="store_true")
     ap.add_argument("--skip-build", action="store_true")
     ap.add_argument("--ns", action="store_true")
@@ -455,9 +455,9 @@ def main():
         return namespace_main(a.version)
     if a.outer:
         return outer(a.version)
-    assert str(S).startswith(str(Path.home() / ".cache/velo-rs-gate")), "scratch must stay in the gate folder"
+    assert str(S).startswith(str(Path.home() / ".cache/qrx-rs-gate")), "scratch must stay in the gate folder"
     if not Path(a.binary).is_file():
-        raise SystemExit(f"no release binary {a.binary} (build: CARGO_TARGET_DIR=$HOME/.cache/velo-rs-gate/release-e2e/target cargo build --release -p velo-app)")
+        raise SystemExit(f"no release binary {a.binary} (build: CARGO_TARGET_DIR=$HOME/.cache/qrx-rs-gate/release-e2e/target cargo build --release -p qrx-app)")
     prepare(a.version, a.binary, a.skip_build)
     for f in list(S.glob("*-done")) + list(S.glob("shot-*.req")):
         f.unlink()
@@ -469,9 +469,9 @@ def main():
     inner = S / "inner.sh"
     inner.write_text(f"#!/bin/bash\nexec {cmd}\n")
     inner.chmod(0o755)
-    subprocess.run(["flock", "/tmp/velo-gui.lock", "dbus-run-session", "--", "kwin_wayland", "--virtual", "--xwayland", "--no-lockscreen", "--width", "1920",
+    subprocess.run(["flock", "/tmp/qrx-gui.lock", "dbus-run-session", "--", "kwin_wayland", "--virtual", "--xwayland", "--no-lockscreen", "--width", "1920",
                     "--height", "1080", "--exit-with-session", str(inner)], env=env, stdout=open(S / "kwin.log", "w"), stderr=subprocess.STDOUT)
-    subprocess.run([str(Path.home() / ".cache/velo-bench/bench/cleanup.sh")])
+    subprocess.run([str(Path.home() / ".cache/qrx-bench/bench/cleanup.sh")])
     result = (OUT / "result.txt").read_text() if (OUT / "result.txt").is_file() else "no result (see out/ns.log)"
     print(result)
     if not a.keep:

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Resolves a VELO_PROFILE sample file: `prof.py <samples> <binary> [--thread NAME] [--from MS --to MS] [--step NAME --perf perf.log] [--top N] [--paths N]`.
+"""Resolves a QRX_PROFILE sample file: `prof.py <samples> <binary> [--thread NAME] [--from MS --to MS] [--step NAME --perf perf.log] [--top N] [--paths N]`.
 Threads' sample counts (4 ms apart while running), then for the chosen thread (default: the busiest): top functions by self and by
 inclusive samples (inlined frames count). --step NAME limits to the time span of one lag_step of perf.log. --paths N prints the N
 most common call stacks (12 frames deep) of the top self function."""
@@ -68,7 +68,7 @@ for s in mine:
                 incl[f] += 1; seen.add(f)
 n = len(mine)
 print(f'thread {thread}: {n} samples ({n*4/1000:.2f} s CPU)')
-NOISE = ('catch_unwind', 'call_once', 'do_call', 'std::rt', 'std::panic', 'winit', 'pump_events', 'run_on_demand', 'single_iteration', '_start', '__rust_begin', 'guard<', 'Fn<>', 'poll_events', '??', 'velo_launcher::main', 'app::run', 'run_app', 'closure#0}<>', 'drop_glue', 'deallocate', 'alloc::', 'try_construct', 'construct<>', 'RCHandle', 'C_Gr', 'C_Sk', 'GrDrawingManager', 'GrGLGpu', 'skgpu', '__rdl', 'realloc_nonnull', 'dealloc_nonnull', 'Gr', 'Sk', '(anonymous')
+NOISE = ('catch_unwind', 'call_once', 'do_call', 'std::rt', 'std::panic', 'winit', 'pump_events', 'run_on_demand', 'single_iteration', '_start', '__rust_begin', 'guard<', 'Fn<>', 'poll_events', '??', 'qrx_launcher::main', 'app::run', 'run_app', 'closure#0}<>', 'drop_glue', 'deallocate', 'alloc::', 'try_construct', 'construct<>', 'RCHandle', 'C_Gr', 'C_Sk', 'GrDrawingManager', 'GrGLGpu', 'skgpu', '__rdl', 'realloc_nonnull', 'dealloc_nonnull', 'Gr', 'Sk', '(anonymous')
 print('--- self'); [print(f'{c*100/n:5.1f}% {c:6d}  {f}') for f, c in selfc.most_common(a.top)]
 print('--- inclusive (engine / std noise left out)')
 shown = 0

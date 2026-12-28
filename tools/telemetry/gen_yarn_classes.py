@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Writes assets/velo-client/perf/yarn-classes.txt: intermediary class number -> Yarn name.
+"""Writes assets/qrx-client/perf/yarn-classes.txt: intermediary class number -> Yarn name.
 
 Released 1.21.x games run with intermediary names (class_761), so the performance report's stack sampler needs this to
 sort frames into "terrain", "entities", ... and to name them. Intermediary numbers are stable across versions, so one
@@ -21,7 +21,7 @@ for path in sorted(glob.glob(os.path.expanduser("~/.gradle/caches/fabric-loom/1.
                 m = re.fullmatch(r"net/minecraft/(?:.*/)?class_(\d+)", cols[inter])
                 if m and cols[named].startswith("net/minecraft/") and "class_" not in cols[named]:
                     names[int(m.group(1))] = cols[named][len("net/minecraft/"):].replace("/", ".")
-out = os.path.join(root, "src/client/resources/assets/velo-client/perf/yarn-classes.txt")
+out = os.path.join(root, "src/client/resources/assets/qrx-client/perf/yarn-classes.txt")
 with open(out, "w", encoding="utf-8") as f:
     for number in sorted(names):
         f.write(f"{number} {names[number]}\n")

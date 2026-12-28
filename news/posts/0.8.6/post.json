@@ -41,7 +41,7 @@
     },
     {
       "type": "text",
-      "text": "Load a **.veloschem** or **.litematic** and it follows your crosshair; click to lock it in place. Locked schematics show the **real blocks as holograms** - slightly smaller, glowing and shimmering so you never mistake them for real ones. Like Litematica, wrong blocks are **red**, the right block in the wrong state (facing, waterlogged...) is **yellow** and blocks that shouldn't be there are **pink**. Build layer by layer with **Single layer** or **Range** - and the new **Feet** button jumps to the layer you're standing on."
+      "text": "Load a **.qrxschem** or **.litematic** and it follows your crosshair; click to lock it in place. Locked schematics show the **real blocks as holograms** - slightly smaller, glowing and shimmering so you never mistake them for real ones. Like Litematica, wrong blocks are **red**, the right block in the wrong state (facing, waterlogged...) is **yellow** and blocks that shouldn't be there are **pink**. Build layer by layer with **Single layer** or **Range** - and the new **Feet** button jumps to the layer you're standing on."
     },
     {
       "type": "image",

@@ -8,8 +8,8 @@ name: Tester Build (native)
 #
 # What lands on the server, next to the Java files of the same version (every native file has "-native" in its name, the
 # Java ones never do, so neither can overwrite the other; the server tells the two apart, TesterService.newestInstaller):
-#   velo-client-tester-<v>-native-<platform>.zip    the update the tester launchers unpack (Rust: tester_update, Java bridge: NativeHop)
-#   velo-client-tester-<v>-native-windows-x64-setup.exe, -native-amd64.deb, -native-linux-x64.tar.gz, -native-macos-<cpu>.dmg    first installs
+#   qrx-client-tester-<v>-native-<platform>.zip    the update the tester launchers unpack (Rust: tester_update, Java bridge: NativeHop)
+#   qrx-client-tester-<v>-native-windows-x64-setup.exe, -native-amd64.deb, -native-linux-x64.tar.gz, -native-macos-<cpu>.dmg    first installs
 on:
   push:
     tags:
@@ -48,8 +48,8 @@ jobs:
     needs: [decide, build]
     runs-on: ubuntu-latest
     env:
-      VELO_SERVER: https://api.qrx.invalid
-      TOKEN: ${{ secrets.VELO_TESTER_UPLOAD_TOKEN }}
+      QRX_SERVER: https://api.qrx.invalid
+      TOKEN: ${{ secrets.QRX_TESTER_UPLOAD_TOKEN }}
       MODE: ${{ needs.decide.outputs.tester }}
     steps:
       - uses: actions/checkout@v4
@@ -60,13 +60,13 @@ jobs:
 
       - uses: actions/download-artifact@v4
         with:
-          pattern: velo-client-native-final-*
+          pattern: qrx-client-native-final-*
           merge-multiple: true
           path: native-final
 
       - uses: actions/download-artifact@v4
         with:
-          name: velo-client-tester-modjars
+          name: qrx-client-tester-modjars
           path: modjars
 
       - name: Check the files
@@ -75,7 +75,7 @@ jobs:
           ls -l native-final
           python3 tools/release/release_assets.py check --version "$TESTER_VERSION" --tester --dir native-final --manifests-only
           for p in windows-x64 linux-x64 macos-arm64 macos-x64; do
-            test -s "native-final/velo-client-tester-$TESTER_VERSION-native-$p.zip" || { echo "::error::no native zip for $p"; exit 1; }
+            test -s "native-final/qrx-client-tester-$TESTER_VERSION-native-$p.zip" || { echo "::error::no native zip for $p"; exit 1; }
           done
 
       - name: Upload to the QRX_ server (private)
@@ -89,7 +89,7 @@ jobs:
             echo "Uploading $name ($(du -h "$f" | cut -f1))"
             curl -fsS --retry 3 --retry-all-errors -X POST -H "X-QRX_-Tester-Token: $TOKEN" \
               -H "Content-Type: application/octet-stream" --data-binary @"$f" \
-              "$VELO_SERVER/v1/admin/tester/file?version=$TESTER_VERSION&name=$name"
+              "$QRX_SERVER/v1/admin/tester/file?version=$TESTER_VERSION&name=$name"
             echo
           done
 
@@ -99,15 +99,15 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          for jar in modjars/*/build/libs/velo-client-*-dev+*.jar modjars/*.jar; do
+          for jar in modjars/*/build/libs/qrx-client-*-dev+*.jar modjars/*.jar; do
             [ -f "$jar" ] || continue
             case "$jar" in *-sources.jar) continue;; esac
             mc="${jar##*+}"; mc="${mc%.jar}"
-            name="velo-client-tester-$TESTER_VERSION+$mc.jar"
+            name="qrx-client-tester-$TESTER_VERSION+$mc.jar"
             echo "Uploading $name"
             curl -fsS --retry 3 --retry-all-errors -X POST -H "X-QRX_-Tester-Token: $TOKEN" \
               -H "Content-Type: application/octet-stream" --data-binary @"$jar" \
-              "$VELO_SERVER/v1/admin/tester/file?version=$TESTER_VERSION&name=${name//+/%2B}"
+              "$QRX_SERVER/v1/admin/tester/file?version=$TESTER_VERSION&name=${name//+/%2B}"
             echo
           done
 
@@ -119,4 +119,4 @@ jobs:
           notes="tester/builds/$TESTER_VERSION.json"
           if [ ! -f "$notes" ]; then echo '{"title":"Tester build","changes":[],"test":[]}' > /tmp/notes.json; notes=/tmp/notes.json; fi
           curl -fsS --retry 3 -X POST -H "X-QRX_-Tester-Token: $TOKEN" -H "Content-Type: application/json" \
-            --data-binary @"$notes" "$VELO_SERVER/v1/admin/tester/notes?version=$TESTER_VERSION"
+            --data-binary @"$notes" "$QRX_SERVER/v1/admin/tester/notes?version=$TESTER_VERSION"

@@ -110,7 +110,7 @@ def main():
     dark.putalpha(shade.filter(ImageFilter.GaussianBlur(110)))
     img.alpha_composite(dark)
     d = ImageDraw.Draw(img, "RGBA")
-    logo = Image.open(REPO / "velo-site/assets/logo.png").convert("RGBA").resize((64, 64), Image.LANCZOS)
+    logo = Image.open(REPO / "qrx-site/assets/logo.png").convert("RGBA").resize((64, 64), Image.LANCZOS)
     img.alpha_composite(logo, (84, 82))
     d.text((164, 114), "QRX_ CLIENT", font=font("Sora-Bold.ttf", 30), fill=TEXT, anchor="lm")
     gradient_text(img, (74, 170), "0.9.96", font("Sora-Bold.ttf", 176), (255, 255, 255), (240, 53, 61), halo=RED)

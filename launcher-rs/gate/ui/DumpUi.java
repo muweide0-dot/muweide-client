@@ -16,7 +16,7 @@ import javafx.embed.swing.SwingFXUtils;
 
 /**
  * Geometry gate, Java side: builds scenes from the JSON corpus (gate/ui/corpus/*.json) with the real launcher.css and
- * dumps every node's class list and scene bounds (and a PNG), for comparison with velo-ui's dump of the same corpus.
+ * dumps every node's class list and scene bounds (and a PNG), for comparison with qrx-ui's dump of the same corpus.
  * usage: DumpUi <corpus.json> <out dir>
  */
 public class DumpUi {
@@ -30,7 +30,7 @@ public class DumpUi {
 		Platform.startup(() -> {
 			try {
 				for (String f : FONTS) {
-					Font.loadFont(DumpUi.class.getResourceAsStream("/net/veloclient/launcher/fonts/" + f + ".ttf"), 12);
+					Font.loadFont(DumpUi.class.getResourceAsStream("/net/qrxclient/launcher/fonts/" + f + ".ttf"), 12);
 				}
 				run(args[0], args[1]);
 			} catch (Throwable t) {
@@ -54,7 +54,7 @@ public class DumpUi {
 			Node root = build(s.getAsJsonObject("root"));
 			Scene scene = new Scene((Parent) root, w, h);
 			if (!s.has("noCss")) {
-				scene.getStylesheets().add(DumpUi.class.getResource("/net/veloclient/launcher/launcher.css").toExternalForm());
+				scene.getStylesheets().add(DumpUi.class.getResource("/net/qrxclient/launcher/launcher.css").toExternalForm());
 			}
 			Stage stage = new Stage();
 			stage.setScene(scene);
@@ -181,7 +181,7 @@ public class DumpUi {
 			case "ScrollPane" -> n = new ScrollPane();
 			case "ProgressBar" -> n = new ProgressBar();
 			case "Slider" -> n = new Slider();
-			case "RidgelineView" -> n = new net.veloclient.launcher.ui.RidgelineView();
+			case "RidgelineView" -> n = new net.qrxclient.launcher.ui.RidgelineView();
 			case "ComboBox" -> {
 				ComboBox<String> box = new ComboBox<>();
 				if (s.has("items")) s.getAsJsonArray("items").forEach(i -> box.getItems().add(i.getAsString()));

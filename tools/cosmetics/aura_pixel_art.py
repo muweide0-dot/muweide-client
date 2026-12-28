@@ -20,7 +20,7 @@ import numpy as np
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[2]
-ATLAS = ROOT / "src/client/resources/assets/velo-client/textures/cosmetics/aura/atlas.png"
+ATLAS = ROOT / "src/client/resources/assets/qrx-client/textures/cosmetics/aura/atlas.png"
 SUB = 128
 ART = 112
 MARGIN = (SUB - ART) // 2

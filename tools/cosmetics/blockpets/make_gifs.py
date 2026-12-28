@@ -2,7 +2,7 @@
 """Preview GIFs of the block pets, laid out like the reference previews: 720 x 360, the idle loop seen from the front
 and from behind on a plain dark background, plus the first frame as <id>_static.png.
 
-    PYTHONPATH=$HOME/.cache/velo-cape3d-deps python3 tools/cosmetics/blockpets/make_gifs.py [ids...]
+    PYTHONPATH=$HOME/.cache/qrx-cape3d-deps python3 tools/cosmetics/blockpets/make_gifs.py [ids...]
 
 Rendered from the game's pet files with the Store renderer (texel-exact sampling), 20 frames a second, one shared
 palette without dithering so the flat pixel colours stay flat and the file stays small."""

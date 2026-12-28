@@ -3,9 +3,9 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
-import net.veloclient.launcher.auth.MinecraftSession;
-import net.veloclient.launcher.instance.*;
-import net.veloclient.launcher.launch.*;
+import net.qrxclient.launcher.auth.MinecraftSession;
+import net.qrxclient.launcher.instance.*;
+import net.qrxclient.launcher.launch.*;
 
 /**
  * The Java launcher pressing Play on a test profile with a fake session: the game process is read from /proc (its

@@ -13,7 +13,7 @@ java {
 }
 
 application {
-	mainClass = 'net.veloclient.server.VeloServerApp'
+	mainClass = 'net.qrxclient.server.QrxServerApp'
 }
 
 dependencies {
@@ -51,10 +51,10 @@ sourceSets.main.resources.srcDir(cosmeticSeedRoot)
 tasks.named("processResources") { dependsOn("bundleCosmeticSeed") }
 
 // A single runnable jar with Gson bundled in, so deploying this is just
-// "copy one file, run `java -jar velo-server.jar`" - no classpath wrangling
+// "copy one file, run `java -jar qrx-server.jar`" - no classpath wrangling
 // needed on whatever box ends up hosting it (see server/README.md).
 tasks.named('shadowJar') {
-	archiveBaseName.set('velo-server')
+	archiveBaseName.set('qrx-server')
 	archiveClassifier.set('')
 	archiveVersion.set('')
 	// sqlite-jdbc loads its native library; without this newer JDKs print warnings (and will block it).

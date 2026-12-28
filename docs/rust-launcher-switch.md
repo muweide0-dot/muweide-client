@@ -14,9 +14,9 @@ real Windows / macOS), the server flag (the kill switch, flipped only after the 
 90 s boot markers) and the parked Java installers (`dl/java/`).
 
 **Game jars (2026-12-05):** release zips and installers no longer carry the seven ~55 MB QRX_ mod jars (only the 0.7 MB 1.8.9 one).
-The native launcher downloads a version's jar on its first Play (`velo-system game_jars::ensure`: mirror `releases.json` first,
+The native launcher downloads a version's jar on its first Play (`qrx-system game_jars::ensure`: mirror `releases.json` first,
 GitHub after, resumable, SHA-256 checked, into `updates/gamejars`, one version per `jar.<mc>` entry in `cache.properties`) and
-prefetches the last played version 8 s after every start. So every release MUST attach `velo-client-<v>+<mc>.jar` for every
+prefetches the last played version 8 s after every start. So every release MUST attach `qrx-client-<v>+<mc>.jar` for every
 version in `versions/` and run `mirror_release.sh`. The Java app zip still bundles all jars (~360 MB): `-PgameJars=legacy`
 (slim-updates branch) would make it ~30 MB, but the Java launcher can't download a missing jar and players run Java until the
 engine flag flips, so it is the owner's call (e.g. flip the flag right at release). Tester builds bundle everything.
@@ -39,25 +39,25 @@ One committed file, `tools/release/launcher-engine.json`:
 (`package-launcher.yml`, `tester-build.yml`, `tester-build-native.yml`) read it at the tagged commit.
 
 Why modes and not "always ship both": the two builds produce files with the **same name** (`QRX_-Client-Setup-<v>.exe`,
-`velo-client-launcher-<v>-linux-x64.tar.gz`, `...-macos-<cpu>.dmg`, `velo-client-launcher_<v>_amd64.deb`), and the updaters pick installers by
+`qrx-client-launcher-<v>-linux-x64.tar.gz`, `...-macos-<cpu>.dmg`, `qrx-client-launcher_<v>_amd64.deb`), and the updaters pick installers by
 suffix and keep the **last** match (`UpdateService.check`, `update_service.rs`; the tester server picks the first). A release with both
 engines' installers would give a random one, `gh release upload --clobber` and the tester server's `putFile` would overwrite one with the
 other. So: **both zips always, exactly one engine's installers.** `tools/release/release_assets.py` is the one place that knows all names
 (CI collect / select, `go.sh ci`, the dry run).
 
-Tester builds hold both engines at all times: every native file has `-native` in its name (`velo-client-tester-<v>-native-<platform>.zip`,
+Tester builds hold both engines at all times: every native file has `-native` in its name (`qrx-client-tester-<v>-native-<platform>.zip`,
 `...-native-amd64.deb`, `...-native-linux-x64.tar.gz`, `...-native-macos-<cpu>.dmg`), the Java ones never do. `TesterService` tells them
 apart (`newestInstaller("native-linux-deb")`, `builds()[].engines`). There is **no native Windows tester installer** (the Inno wizard has
 no tester flavour; the Java tester's WiX installer is the first install and the app zip does the rest).
 
 ## 2. Which engine runs (both launchers, same files, never the network)
 
-1. `-Dvelo.engine=java|native` / env `VELO_ENGINE` (this run only; the hand-back to Java sets `VELO_ENGINE=java` so the two never send each other back and forth),
+1. `-Dqrx.engine=java|native` / env `QRX_ENGINE` (this run only; the hand-back to Java sets `QRX_ENGINE=java` so the two never send each other back and forth),
 2. the player's file `<root>/launcher-engine` containing `java` or `native` (`--engine=java|native|auto` on the command line writes / deletes it),
 3. the server's last answer, cached in `<root>/launcher-engine-policy`: `GET /v1/update-policy` -> `engine` (public launcher) / `testerEngine` (Tester launcher),
 4. `java`.
 
-`<root>` = the launcher's data folder (`~/.velo-client`, `%APPDATA%\VeloClient`, `...Dev` for the tester). Rust: `velo-system/src/engine.rs`
+`<root>` = the launcher's data folder (`~/.qrx-client`, `%APPDATA%\QrxClient`, `...Dev` for the tester). Rust: `qrx-system/src/engine.rs`
 (tests); Java: `launcher/.../launch/NativeHop.java`. Both write the cache when they read a policy answer (the Tester launchers do it in their
 tester update check, which is the only check they run).
 
@@ -67,13 +67,13 @@ Java cannot `exec`, so the Java launcher **starts the native binary as a child p
 (executable, JavaFX, the game's Java runtime). It is also the way back.
 
 * **Download and unpack**: `NativeHop.stageAsync` (after the normal update check, only when the engine is native) and the Tester update
-  (`TesterUpdate`, engine native) unpack `velo-client-launcher-<v>-native-<platform>.zip` into `<root>/launcher-native/<v>/` and point
+  (`TesterUpdate`, engine native) unpack `qrx-client-launcher-<v>-native-<platform>.zip` into `<root>/launcher-native/<v>/` and point
   `launcher-native/current.txt` at it. **Separate folder on purpose**: `AppUpdate.cleanUp` deletes every other folder in `launcher-app/`.
   The unpack is the Rust updater's (`app_update::install_zip`) entry for entry: same safe-entry rules, manifest checks (`kind`, `javaFeature`,
   `platform`, `files`, `binary`, a Mac build must be a whole `.app`), executable bit on the binary. The dry run compares the two trees byte for byte.
 * **Start**: `AppUpdate.hop` calls `NativeHop.hop(args)` first (before any window and before the single-instance lock). Engine native and
   `launcher-native/current.txt` valid and not older than the installed Java launcher: spawn `<binary> <args> --app-hop=<v> --installed-exe=<jpackage.app-path>
-  -Dvelo.fromJava=true -Dvelo.installedJava=<java.home>`, write `booting-<v>`, end this JVM. Also from a Java version that was itself hopped into
+  -Dqrx.fromJava=true -Dqrx.installedJava=<java.home>`, write `booting-<v>`, end this JVM. Also from a Java version that was itself hopped into
   (an old installed launcher hops into the newest `-app-` zip, which has the bridge, which goes on to native; `AppUpdate.started()` is called so the old
   launcher's boot marker for that Java version is cleared).
 * **Safety**: after starting the child, `NativeHop.hop` watches it for 1.5 s (the parent has no window yet, so this costs nothing visible): a child that already ended with a
@@ -81,10 +81,10 @@ Java cannot `exec`, so the Java launcher **starts the native binary as a child p
   single-instance hand-over to a launcher that is open already.) The Rust launcher clears `booting-<v>` when its window is up (`app_update::started`). Not shown within 90 s twice -> `failed-<v>` is
   written and Java starts again; a failed version is not downloaded again (`NativeHop.failed`).
 * **The game's Java**: a jpackage install keeps its runtime in `runtime/` only on Windows (`lib/runtime` on Linux, `Contents/runtime/Contents/Home` on a
-  Mac). The Java launcher therefore passes `-Dvelo.installedJava=<java.home>`; `app_update::dirs` uses it. Without it the Rust launcher finds no Java, its
+  Mac). The Java launcher therefore passes `-Dqrx.installedJava=<java.home>`; `app_update::dirs` uses it. Without it the Rust launcher finds no Java, its
   `javaFeature` is 0 and every update zip is refused.
 * **Way back** (engine `java` while running as a hopped native launcher): `startup::run` -> `engine::hand_back` starts the Java launcher
-  (`--installed-exe=`) with `VELO_ENGINE=java` and ends. A natively installed launcher (no Java install) has nothing to go back to: it stays native
+  (`--installed-exe=`) with `QRX_ENGINE=java` and ends. A natively installed launcher (no Java install) has nothing to go back to: it stays native
   (rollback there = the Java installer, section 5).
 * **After an installer upgrade** (native `.deb` / Inno over the Java install): the deb ships a wrapper at the old `bin/QRX_ Client Launcher` path, so old
   menu entries and a still-running old launcher's "restart after update" work. The Inno installer removes the Java files (`RemoveJavaLauncher`).
@@ -97,7 +97,7 @@ Java cannot `exec`, so the Java launcher **starts the native binary as a child p
 * Tester builds: `GET /v1/tester/builds` lists `engines: {java: [platforms], native: [platforms]}` per build; `newestInstaller` / `/v1/tester/get?os=` /
   the Discord `/tester` links have `native-windows|mac-arm|mac-intel|linux-deb|linux-tar` keys next to the Java ones, and the Java keys never answer with a
   native file.
-* Tests: `server/src/test/java/net/veloclient/server/LauncherEngineTest.java` (run without Gradle: `tools/release/server-tests.sh [TestClass...]`).
+* Tests: `server/src/test/java/net/qrxclient/server/LauncherEngineTest.java` (run without Gradle: `tools/release/server-tests.sh [TestClass...]`).
 * The staff panel (`panel/`, Updates page) has a **Launcher engine** card (Players / Testers: Java or New launcher). It posts only the engine fields; the
   "Required update" form posts only `minimum` + `message`. **A post keeps every field it does not name** (`UpdatePolicy.post`, tested: an engine flip never clears
   a forced update). Deploy the panel jar (separate service) with the server.
@@ -120,7 +120,7 @@ Java cannot `exec`, so the Java launcher **starts the native binary as a child p
 
 ## 6. What is verified how (and what is not)
 
-`tools/release/native-dry-run.sh` (about 2 minutes; stand-in executables from Zig, scratch `~/.cache/velo-rs-gate/pipeline/`; no Gradle, git write, push, CI, deploy,
+`tools/release/native-dry-run.sh` (about 2 minutes; stand-in executables from Zig, scratch `~/.cache/qrx-rs-gate/pipeline/`; no Gradle, git write, push, CI, deploy,
 window, real install or server) - 113 checks:
 
 | Step | What it proves | How |
@@ -130,19 +130,19 @@ window, real install or server) - 113 checks:
 | package | `package-native.sh` for 4 platforms + tester flavour, `package-native-linux.sh` (`.deb` name / version / files / wrapper / desktop entry, AppDir), `collect` final names, zip manifests agree with names and contents | the real scripts, `dpkg-deb`, `release_assets.py` |
 | rust | `app_update::install_zip` takes every platform's zip and stages it | `native_zip_check` pretending to be each system |
 | bridge | the Java `NativeHop` unpacks every zip to the **same bytes, modes and `current.txt` as Rust**; unsafe entries skipped; wrong Java / platform / kind / missing file refused | `gate/pipeline/PipelineGate.java` over the 1.6.2.2 reference jar, tree compare |
-| hop | precedence flag > file > policy > java, `--engine=`, `VELO_ENGINE`, failed / booting markers, stale native, not installed, nothing staged; the child gets `--app-hop`, `--installed-exe`, `-Dvelo.fromJava`, `-Dvelo.installedJava` | `NativeHop.hop` really spawning a stand-in script |
+| hop | precedence flag > file > policy > java, `--engine=`, `QRX_ENGINE`, failed / booting markers, stale native, not installed, nothing staged; the child gets `--app-hop`, `--installed-exe`, `-Dqrx.fromJava`, `-Dqrx.installedJava` | `NativeHop.hop` really spawning a stand-in script |
 | engine | Rust precedence, `--engine`, hand-back arguments, Java install's runtime path (Linux / Mac) | cargo unit tests |
 | updaters | for a release in mode both and in mode native, from GitHub's list and from the mirror's `releases.json` (made by `mirror_releases_json.py`): the **Java launcher in the field (1.6.2.2) and the Rust one agree**, pick the expected installer per OS, each downloads its own zip and unpacks it; tester build with both families; policy with the new fields | `gate/system` fake update server, `gate/pipeline/run.py` scenarios |
 
 **End to end, once** (`launcher-rs/gate/pipeline/e2e.py`, 2026-12-01, ALL OK, 16 checks): in a virtual KWin inside `unshare -rn` (no network at all), with a fake GitHub / QRX_
 server on the namespace's loopback: a Java launcher in the field (the 1.6.2.2 reference build as a public 1.6.1.0, jpackage-style `bin/` + `app/`) is offered release 1.6.1.5
 (mode native: its Java app zip with the bridge, **compiled from this working tree with javac, no Gradle**, plus the native zip made by `package-native.sh` around the real
-`target/release/velo-launcher`). Step by step: (1) its background update downloads, checks and unpacks the Java zip; (2) the next start hops in-process into the new Java
+`target/release/qrx-launcher`). Step by step: (1) its background update downloads, checks and unpacks the Java zip; (2) the next start hops in-process into the new Java
 launcher, which reads `engine: native`, caches it and stages the native zip (`launcher-native/current.txt`); (3) the next start: installed launcher -> new Java code ->
 **the real Rust binary opens its window, Home is on screen** (screenshot), boot marker cleared, Java process gone; (4) a second start is native again; (5) policy `java` (cached): the installed Java launcher reads it before hopping and stays Java, `launcher-native/` stays; (6) policy `native` again: the Java launcher caches it, the next start is native without another download.
 Not driven: the **Install & Restart click** (the update is staged exactly as the background update does it; the next start is the restart; the relaunch script itself is
 older code, tested 2026-11-21) and, because the release binary trusts only the public CA roots, the Rust launcher's own policy **fetch** (step 5 writes the cache file the
-Rust update check writes) - so a *running* native launcher handing itself back (`engine::hand_back`) is covered by the `engine.rs` unit tests only, the fetch by the `gate/system` policy scenarios. Screenshots / logs: `~/.cache/velo-rs-gate/release-e2e/run/out/`.
+Rust update check writes) - so a *running* native launcher handing itself back (`engine::hand_back`) is covered by the `engine.rs` unit tests only, the fetch by the `gate/system` policy scenarios. Screenshots / logs: `~/.cache/qrx-rs-gate/release-e2e/run/out/`.
 
 Also: `cargo check --all-targets` green; `gate/platforms/check.sh windows` (the `#[cfg(not(unix))]` hand-back compiles for `x86_64-pc-windows-msvc`); the full `gate/system/run.py`:
 185 same, 1 different - `crash-windows-driver-name` (`native_crash.rs` reports Windows driver names again that `docs/rust-launcher-parity.md` says were removed for 1:1; not part of this work).
@@ -168,7 +168,7 @@ all three systems (Windows child without console, macOS Dock / LaunchServices, L
 * **The policy answer is cached per machine**; a machine that never reaches the server keeps its last engine (default `java`).
 * Native deb `Depends` are derived from the crates' needs, unproven on a clean Ubuntu / Debian; the Java deb needed GTK, this one does not.
 * **Windows: restart after an installer fallback in mode native** (fixed 2026-12-01, not run on Windows). An old launcher's update script restarts through `QRX_ Client Launcher.exe`
-  and `RemoveJavaLauncher` deletes it on the upgrade; `velo-setup.iss` now installs the native launcher a second time under that name (`#ifdef Native`, an installer stores a repeated
+  and `RemoveJavaLauncher` deletes it on the upgrade; `qrx-setup.iss` now installs the native launcher a second time under that name (`#ifdef Native`, an installer stores a repeated
   file once), so the restart opens the new launcher (the `.deb` has the same trick at `bin/QRX_ Client Launcher`). `check_iss.py` passes; the real test is checklist step 1.4.
 * A second start of the launcher while the first runs used to leave the hop's `booting-<v>` marker behind (two such clicks, 90 s apart, would have marked a working
   native version failed); `app_update::already_running` clears it now (no test: it needs a live second instance). The Java `AppUpdate` has the same pattern for its own hops.
@@ -180,9 +180,9 @@ all three systems (Windows child without console, macOS Dock / LaunchServices, L
 ## 8. Files
 
 Server: `UpdatePolicy.java`, `PlusFeatureRoutes.java`, `TesterService.java`, `TesterRoutes.java`, `LauncherEngineTest.java`. Java launcher: `launch/NativeHop.java` (new),
-`AppUpdate.java`, `UpdateService.java`, `TesterUpdate.java`, `LauncherApp.java` (one line). Rust: `velo-system/src/engine.rs` (new), `app_update.rs` (`dirs_with`), `startup.rs`,
+`AppUpdate.java`, `UpdateService.java`, `TesterUpdate.java`, `LauncherApp.java` (one line). Rust: `qrx-system/src/engine.rs` (new), `app_update.rs` (`dirs_with`), `startup.rs`,
 `update_service.rs` (policy fields + cache), `tester_update.rs`, `launcher-rs/packaging/package-native.sh` (names, tarball folder, icon), `package-native-linux.sh` (new: .deb, AppDir).
 CI: `package-launcher.yml` (decide, native call, attach-native, mode-aware Java attach), `package-launcher-native.yml` (`workflow_call`, collect, final artifacts, Linux packages),
 `tester-build.yml` (decide, skipped in native), `tester-build-native.yml` (new). Tools: `tools/release/{launcher-engine.json, release_assets.py, mirror_releases_json.py, native-dry-run.sh,
 server-tests.sh, go.sh, update_aur.sh, mirror_release.sh}`, `packaging/aur-native/PKGBUILD`, `launcher-rs/gate/pipeline/{run.py, PipelineGate.java, e2e.py}`. Release step docs: `docs/rust-launcher-release-checklist.md`. Panel: `panel/src/main/resources/web/app.js` (Launcher engine card).
-Bot: `bot/.../VeloBot.java` (`/tester` native links). Windows installer: `packaging/windows/velo-setup.iss` (`#ifdef Native`). Website: `velo-site/` (`release.launcherTarRun`, `go.sh site` per mode).
+Bot: `bot/.../QrxBot.java` (`/tester` native links). Windows installer: `packaging/windows/qrx-setup.iss` (`#ifdef Native`). Website: `qrx-site/` (`release.launcherTarRun`, `go.sh site` per mode).

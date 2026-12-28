@@ -10,9 +10,9 @@ from pathlib import Path
 import numpy as np
 from PIL import Image
 
-# VELO_GATE_RUN=run-es2 compares against the GPU pipeline reference (frames-es2.sh)
+# QRX_GATE_RUN=run-es2 compares against the GPU pipeline reference (frames-es2.sh)
 import os
-W = Path.home() / ".cache/velo-rs-gate/world" / os.environ.get("VELO_GATE_RUN", "run")
+W = Path.home() / ".cache/qrx-rs-gate/world" / os.environ.get("QRX_GATE_RUN", "run")
 
 
 def load(path):

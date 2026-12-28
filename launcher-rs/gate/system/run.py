@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Differential gate for velo-system: the Java launcher's real classes and the Rust crate get the same scenario
+"""Differential gate for qrx-system: the Java launcher's real classes and the Rust crate get the same scenario
 (a scripted GitHub / QRX_ server, a throwaway home, fake pkexec/apt/dpkg programs, no network) and must do the same.
 
 Usage: gate/system/run.py [scenario name ...]
@@ -12,8 +12,8 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "lib"))
 import refcache  # noqa: E402
 RS = HERE.parent.parent
-CACHE = Path(os.environ.get("VELO_GATE_SYSTEM_CACHE") or Path.home() / ".cache/velo-rs-gate/system")
-APP = Path(os.environ.get("VELO_GATE_APP") or Path.home() / ".velo-client-dev/launcher-app/1.6.2.2")
+CACHE = Path(os.environ.get("QRX_GATE_SYSTEM_CACHE") or Path.home() / ".cache/qrx-rs-gate/system")
+APP = Path(os.environ.get("QRX_GATE_APP") or Path.home() / ".qrx-client-dev/launcher-app/1.6.2.2")
 # one unpacked reference per reference build: a cached folder of an older build made both sides disagree on the game jars
 REF = CACHE / f"ref-{APP.name}"
 # The scenarios are written for an installed launcher older than the scripted releases (v1.6.2): both sides report this version
@@ -30,12 +30,12 @@ GATE_CLASSES = CACHE / "classes"
 def reference_resources():
     """The reference launcher's bundled game jars, unpacked once, and the pinned version file (see APP_VERSION)."""
     pin = f"version={APP_VERSION}\ndev=true\n"
-    shim = VERSION_SHIM / "net/veloclient/launcher/version.properties"
+    shim = VERSION_SHIM / "net/qrxclient/launcher/version.properties"
     shim.parent.mkdir(parents=True, exist_ok=True)
     shim.write_text(pin)
     if (REF / "gamejars/build.properties").exists() and (REF / "version.properties").exists():
         return
-    prefix = "net/veloclient/launcher/"
+    prefix = "net/qrxclient/launcher/"
     with zipfile.ZipFile(APP / "launcher.jar") as jar:
         for entry in jar.namelist():
             if entry.endswith("/") or not (entry.startswith(prefix + "gamejars/") or entry == prefix + "version.properties"):
@@ -81,17 +81,17 @@ MC = ["1.21.1", "1.21.10", "1.21.11", "26.1", "26.2", "26.3"]
 
 
 def jar_assets(version, base_id=100, updated=BUILT_AT + 3600_000):
-    return [asset(f"velo-client-{version}+{mc}.jar", f"jar {version} {mc}".encode(), base_id + i, updated) for i, mc in enumerate(MC)]
+    return [asset(f"qrx-client-{version}+{mc}.jar", f"jar {version} {mc}".encode(), base_id + i, updated) for i, mc in enumerate(MC)]
 
 
 def installers(version):
-    return [asset(f"velo-client-launcher-{version}-linux-x64.tar.gz", b"tar", 1), asset(f"velo-client-launcher_{version}-1_amd64.deb", b"deb" * 10, 2),
-            asset(f"velo-client-launcher-{version}.exe", b"exe", 3), asset(f"QRX_-Client-Setup-{version}.exe", b"inno", 4),
-            asset(f"velo-client-launcher-{version}-macos-arm64.dmg", b"dmg", 5), asset(f"velo-client-launcher-{version}-macos-x64.dmg", b"dmgx", 6)]
+    return [asset(f"qrx-client-launcher-{version}-linux-x64.tar.gz", b"tar", 1), asset(f"qrx-client-launcher_{version}-1_amd64.deb", b"deb" * 10, 2),
+            asset(f"qrx-client-launcher-{version}.exe", b"exe", 3), asset(f"QRX_-Client-Setup-{version}.exe", b"inno", 4),
+            asset(f"qrx-client-launcher-{version}-macos-arm64.dmg", b"dmg", 5), asset(f"qrx-client-launcher-{version}-macos-x64.dmg", b"dmgx", 6)]
 
 
 def pre_props(**extra):
-    p = {"velo.serverUrl": BASE, "velo.noAppUpdate": "true"}
+    p = {"qrx.serverUrl": BASE, "qrx.noAppUpdate": "true"}
     p.update(extra)
     return {k: v for k, v in p.items() if v is not None}   # None = leave the property out
 
@@ -165,9 +165,9 @@ scenario("describe", "describe", data={"cases": [
     [0, 100_000_000, 0, 1], [12_345_678, 98_000_000, 4_404_019, 1], [1_000_000, 500_000_000, 1_000_000, 3], [5_000_000, -1, 2_000_000, 1],
     [100, 100, 100, 1], [10_000_000, 400_000_000, 10_000, 2], [1_572_864, 3_145_728, 524_288, 1]]})
 scenario("scripts", "scripts", data={"cases": [
-    {"installer": "/u/velo-client-launcher-1.6.2.exe", "dir": "/p/QRX_", "exe": "/p/QRX_/QRX_ Client Launcher.exe", "elevate": False, "pid": 4242,
+    {"installer": "/u/qrx-client-launcher-1.6.2.exe", "dir": "/p/QRX_", "exe": "/p/QRX_/QRX_ Client Launcher.exe", "elevate": False, "pid": 4242,
      "script": "/u/run-update.cmd", "repair": False},
-    {"installer": "/u/velo-client-launcher-1.6.2.exe", "dir": "/p/QRX_", "exe": "/p/QRX_/QRX_ Client Launcher.exe", "elevate": True, "pid": 7,
+    {"installer": "/u/qrx-client-launcher-1.6.2.exe", "dir": "/p/QRX_", "exe": "/p/QRX_/QRX_ Client Launcher.exe", "elevate": True, "pid": 7,
      "script": "/u/it's/run-update.cmd", "repair": True},
     {"installer": "/u/QRX_-Client-Setup-1.6.2.exe", "dir": "/p/QRX_", "exe": "/p/QRX_/QRX_.exe", "elevate": False, "pid": 99, "script": "/u/r.cmd", "repair": True},
     {"installer": "/u/QRX_-Client-Setup-1.6.2.exe", "elevate": True, "pid": 1, "script": "/u/r.cmd", "repair": False},
@@ -184,7 +184,7 @@ def ok(releases):
     return {GITHUB: [{"body": json.dumps(releases)}]}
 
 
-APPPATH = "{BIN}/velo-launcher"
+APPPATH = "{BIN}/qrx-launcher"
 checkS("check-linux", ok(LATEST), {"jpackage.app-path": APPPATH, "os.name": "Linux"})
 checkS("check-linux-no-dpkg", ok(LATEST), {"jpackage.app-path": APPPATH, "os.name": "Linux"}, tools=())
 checkS("check-source-tree", ok(LATEST), {"os.name": "Linux"})
@@ -194,14 +194,14 @@ checkS("check-mac-x64", ok(LATEST), {"jpackage.app-path": "/Applications/QRX_", 
 checkS("check-test-channel", ok(LATEST), {"jpackage.app-path": APPPATH, "os.name": "Linux"}, extra={"testChannel": True})
 checkS("check-no-test-release", ok(LATEST[:3]), {"jpackage.app-path": APPPATH, "os.name": "Linux"}, extra={"testChannel": True})
 SAME = [release(f"v{APP_VERSION}", installers(APP_VERSION) + [
-    asset(f"velo-client-{APP_VERSION}+26.2.jar", (REF / "gamejars/26.2.jar").read_bytes(), 300, BUILT_AT + 3600_000),   # same bytes as bundled
-    asset(f"velo-client-{APP_VERSION}+26.1.jar", b"hotfixed 26.1", 301, BUILT_AT + 3600_000),                           # uploaded after the build
-    asset(f"velo-client-{APP_VERSION}+26.3.jar", b"old 26.3", 302, BUILT_AT + 60_000),                                   # within 15 minutes
-    asset(f"velo-client-{APP_VERSION}+1.21.1.jar", b"nodigest", 303, BUILT_AT + 3600_000, digest=False, size=5),
+    asset(f"qrx-client-{APP_VERSION}+26.2.jar", (REF / "gamejars/26.2.jar").read_bytes(), 300, BUILT_AT + 3600_000),   # same bytes as bundled
+    asset(f"qrx-client-{APP_VERSION}+26.1.jar", b"hotfixed 26.1", 301, BUILT_AT + 3600_000),                           # uploaded after the build
+    asset(f"qrx-client-{APP_VERSION}+26.3.jar", b"old 26.3", 302, BUILT_AT + 60_000),                                   # within 15 minutes
+    asset(f"qrx-client-{APP_VERSION}+1.21.1.jar", b"nodigest", 303, BUILT_AT + 3600_000, digest=False, size=5),
 ])]
 checkS("check-same-version-hotfix", ok(SAME), {"jpackage.app-path": APPPATH, "os.name": "Linux"})
 checkS("check-same-downloaded-before", ok(SAME), {"jpackage.app-path": APPPATH, "os.name": "Linux"},
-       files={".velo-client-dev/updates/gamejars/cache.properties": f"version=1.6.1.5\nassets=301\\:{BUILT_AT + 3600_000},bad\n"})
+       files={".qrx-client-dev/updates/gamejars/cache.properties": f"version=1.6.1.5\nassets=301\\:{BUILT_AT + 3600_000},bad\n"})
 checkS("check-older-release", ok([release("v1.6.0", installers("1.6.0") + jar_assets("1.6.0"))]), {"jpackage.app-path": APPPATH, "os.name": "Linux"})
 checkS("check-mirror-after-403", {GITHUB: [{"status": 403, "body": "limit"}], MIRROR: [{"body": json.dumps(LATEST)}]},
        {"jpackage.app-path": APPPATH, "os.name": "Linux"})
@@ -211,7 +211,7 @@ checkS("check-no-releases", ok([release("v1.0", [], draft=True)]), {"jpackage.ap
 checkS("check-newest-wins", ok([release("v1.6.9", installers("1.6.9")), release("v1.6.10", installers("1.6.10")), release("v1.6.3", [])]),
        {"jpackage.app-path": APPPATH, "os.name": "Linux"})
 checkS("modupdate", ok(LATEST), {"jpackage.app-path": APPPATH, "os.name": "Linux"}, command="modupdate",
-       extra={}, routes_extra={f"https://qrx.invalid/dl/v1/velo-client-1.6.2+{mc}.jar": [{"body": f"jar 1.6.2 {mc}"}] for mc in MC})
+       extra={}, routes_extra={f"https://qrx.invalid/dl/v1/qrx-client-1.6.2+{mc}.jar": [{"body": f"jar 1.6.2 {mc}"}] for mc in MC})
 scenario("policy-required", "policy", data={"routes": {f"{BASE}/v1/update-policy": [{"body": json.dumps({"minimum": "1.7.0", "message": "Please update"})}]},
                                             "properties": pre_props()})
 scenario("policy-none", "policy", data={"routes": {f"{BASE}/v1/update-policy": [{"body": json.dumps({"minimum": None})}]}, "properties": pre_props()})
@@ -253,7 +253,7 @@ def pending(to, frm="1.6.1.4"):
     return f"#Launcher update in progress\n#Mon Nov 30 10:00:00 UTC 2026\nfrom={frm}\nstartedAt={int(time.time() * 1000) - 5000}\nto={to}\n"
 
 
-UP = ".velo-client-dev/updates/"
+UP = ".qrx-client-dev/updates/"
 for n, to, exit_, extra in [("after-arrived", "1.6.1.5", "0", {}), ("after-arrived-newer-installed", "1.6.0", None, {}),
                             ("after-cancelled", "1.6.2", "1602", {}), ("after-busy", "1.6.2", "1618", {}), ("after-zero", "1.6.2", "0", {}),
                             ("after-other", "1.6.2", "5", {}), ("after-unknown", "1.6.2", None, {})]:
@@ -269,8 +269,8 @@ def inst(name, routes, props, tools, files=None, extra=None, command="install"):
     scenario(name, command, data={"routes": routes, "properties": pre_props(**props), **(extra or {})}, tools=tools, files=files or {})
 
 
-DEB = f"https://github.com/muweide0-dot/muweide-client/releases/download/v1/velo-client-launcher_1.6.2-1_amd64.deb"
-DEBMIRROR = "https://qrx.invalid/dl/v1/velo-client-launcher_1.6.2-1_amd64.deb"
+DEB = f"https://github.com/muweide0-dot/muweide-client/releases/download/v1/qrx-client-launcher_1.6.2-1_amd64.deb"
+DEBMIRROR = "https://qrx.invalid/dl/v1/qrx-client-launcher_1.6.2-1_amd64.deb"
 LINUX = {"jpackage.app-path": APPPATH, "os.name": "Linux"}
 deb_routes = {**ok(LATEST), DEBMIRROR: [{"body": "deb" * 10}]}
 inst("install-apt", deb_routes, LINUX, ["dpkg", "apt", "pkexec"], extra={"relaunch": True})
@@ -282,25 +282,25 @@ inst("install-no-pkexec-xdg", deb_routes, LINUX, ["dpkg", "xdg-open"])
 inst("install-no-pkexec-mintinstall", deb_routes, LINUX, ["dpkg", "mintinstall", "xdg-open"])
 inst("install-nothing-at-all", deb_routes, LINUX, ["dpkg"])
 inst("install-already-downloaded", deb_routes, LINUX, ["dpkg", "apt", "pkexec"],
-     files={UP + "velo-client-launcher_1.6.2-1_amd64.deb": "deb" * 10})
+     files={UP + "qrx-client-launcher_1.6.2-1_amd64.deb": "deb" * 10})
 inst("install-no-installer", ok([release("v1.6.2", jar_assets("1.6.2"))]), LINUX, ["dpkg", "apt", "pkexec"])
-inst("install-mac", {**ok(LATEST), "https://qrx.invalid/dl/v1/velo-client-launcher-1.6.2-macos-arm64.dmg": [{"body": "dmg"}]},
+inst("install-mac", {**ok(LATEST), "https://qrx.invalid/dl/v1/qrx-client-launcher-1.6.2-macos-arm64.dmg": [{"body": "dmg"}]},
      {"jpackage.app-path": "/Applications/QRX_", "os.name": "Mac OS X", "os.arch": "aarch64"}, ["open"])
-inst("repair-mods-only", {**ok(LATEST), **{f"https://qrx.invalid/dl/v1/velo-client-1.6.2+{mc}.jar": [{"body": f"jar 1.6.2 {mc}"} for _ in [0]] for mc in MC}},
+inst("repair-mods-only", {**ok(LATEST), **{f"https://qrx.invalid/dl/v1/qrx-client-1.6.2+{mc}.jar": [{"body": f"jar 1.6.2 {mc}"} for _ in [0]] for mc in MC}},
      LINUX, ["dpkg", "apt", "pkexec"], extra={"repair": False}, files={})
 inst("repair-with-launcher-newer", deb_routes, LINUX, ["dpkg", "apt", "pkexec"], extra={"repair": True})
 inst("repair-with-launcher-same", {**ok([release("v1.6.1.5", installers("1.6.1.5"))]), "https://api.github.com/repos/muweide0-dot/muweide-client/releases/tags/v1.6.1.5":
      [{"body": json.dumps(release("v1.6.1.5", installers("1.6.1.5")))}],
-     "https://qrx.invalid/dl/v1/velo-client-launcher_1.6.1.5-1_amd64.deb": [{"body": "deb" * 10}]},
+     "https://qrx.invalid/dl/v1/qrx-client-launcher_1.6.1.5-1_amd64.deb": [{"body": "deb" * 10}]},
      LINUX, ["dpkg", "apt", "pkexec"], extra={"repair": True})
 
 # ---- Addons
 def addon_jar(client_version, requires=None, version="1.0"):
     buf = io.BytesIO()
     with zipfile.ZipFile(buf, "w") as z:
-        meta = {"schemaVersion": 1, "id": "velo-addons", "version": version}
+        meta = {"schemaVersion": 1, "id": "qrx-addons", "version": version}
         if requires:
-            meta["depends"] = {"velo-client": requires}
+            meta["depends"] = {"qrx-client": requires}
         z.writestr("fabric.mod.json", json.dumps(meta))
     return buf.getvalue()
 
@@ -308,7 +308,7 @@ def addon_jar(client_version, requires=None, version="1.0"):
 def client_jar(version):
     buf = io.BytesIO()
     with zipfile.ZipFile(buf, "w") as z:
-        z.writestr("fabric.mod.json", json.dumps({"schemaVersion": 1, "id": "velo-client", "version": version}))
+        z.writestr("fabric.mod.json", json.dumps({"schemaVersion": 1, "id": "qrx-client", "version": version}))
     return buf.getvalue()
 
 
@@ -318,29 +318,29 @@ def addons(name, status, published, files=None, action="sync", mc="26.2", tools=
               f"{BASE}/v1/plus/addons": [{"body": json.dumps({"addons": published})}]}
     for entry, jar in published_jars.items():
         routes[f"{BASE}/v1/plus/addons/file?mc={entry}"] = [{"base64": b64(jar)}]
-    scenario(name, "addons", data={"routes": routes, "properties": pre_props(), "action": action, "mc": mc, "mods": "{HOME}/.velo-client-dev/instances/p1/mods"},
+    scenario(name, "addons", data={"routes": routes, "properties": pre_props(), "action": action, "mc": mc, "mods": "{HOME}/.qrx-client-dev/instances/p1/mods"},
              files=files or {}, tools=list(tools), binary=True)
 
 
 AJ = addon_jar("c", "1.6.2+26.2")
 published_jars = {"26.2": AJ}
 PUB = [{"mc": "26.2", "version": "1.6.2", "sha256": sha(AJ), "size": len(AJ)}]
-M = ".velo-client-dev/instances/p1/mods/"
+M = ".qrx-client-dev/instances/p1/mods/"
 CJ = client_jar("1.6.2+26.2")
-addons("addons-install", {"plus": True, "addons": True}, PUB, {M + "velo-client-26.2.jar": CJ}, action="install")
-addons("addons-sync-not-added", {"plus": True, "addons": True}, PUB, {M + "velo-client-26.2.jar": CJ})
-addons("addons-sync-update", {"plus": True, "addons": True}, PUB, {M + "velo-client-26.2.jar": CJ, M + "velo-addons-26.2.jar": addon_jar("x", "1.6.2+26.2", "0.9")})
-addons("addons-sync-same", {"plus": True, "addons": True}, PUB, {M + "velo-client-26.2.jar": CJ, M + "velo-addons-26.2.jar": AJ})
-addons("addons-no-access", {"plus": True, "addons": False}, PUB, {M + "velo-client-26.2.jar": CJ, M + "velo-addons-26.2.jar": AJ}, action="install")
-addons("addons-signed-out", None, PUB, {M + "velo-client-26.2.jar": CJ, M + "velo-addons-26.2.jar": AJ}, action="install")
-addons("addons-not-published", {"plus": True, "addons": True}, [], {M + "velo-client-26.2.jar": CJ}, action="install")
-addons("addons-disabled-stays", {"plus": True, "addons": True}, PUB, {M + "velo-client-26.2.jar": CJ, M + "velo-addons-26.2.jar.disabled": addon_jar("x", "1.6.2+26.2", "0.9")})
-addons("addons-mismatch", {"plus": True, "addons": True}, PUB, {M + "velo-client-26.2.jar": client_jar("1.7.0+26.2"), M + "velo-addons-26.2.jar": AJ}, action="install")
+addons("addons-install", {"plus": True, "addons": True}, PUB, {M + "qrx-client-26.2.jar": CJ}, action="install")
+addons("addons-sync-not-added", {"plus": True, "addons": True}, PUB, {M + "qrx-client-26.2.jar": CJ})
+addons("addons-sync-update", {"plus": True, "addons": True}, PUB, {M + "qrx-client-26.2.jar": CJ, M + "qrx-addons-26.2.jar": addon_jar("x", "1.6.2+26.2", "0.9")})
+addons("addons-sync-same", {"plus": True, "addons": True}, PUB, {M + "qrx-client-26.2.jar": CJ, M + "qrx-addons-26.2.jar": AJ})
+addons("addons-no-access", {"plus": True, "addons": False}, PUB, {M + "qrx-client-26.2.jar": CJ, M + "qrx-addons-26.2.jar": AJ}, action="install")
+addons("addons-signed-out", None, PUB, {M + "qrx-client-26.2.jar": CJ, M + "qrx-addons-26.2.jar": AJ}, action="install")
+addons("addons-not-published", {"plus": True, "addons": True}, [], {M + "qrx-client-26.2.jar": CJ}, action="install")
+addons("addons-disabled-stays", {"plus": True, "addons": True}, PUB, {M + "qrx-client-26.2.jar": CJ, M + "qrx-addons-26.2.jar.disabled": addon_jar("x", "1.6.2+26.2", "0.9")})
+addons("addons-mismatch", {"plus": True, "addons": True}, PUB, {M + "qrx-client-26.2.jar": client_jar("1.7.0+26.2"), M + "qrx-addons-26.2.jar": AJ}, action="install")
 addons("addons-keep-local", {"plus": True, "addons": True}, [{"mc": "26.2", "version": "1.5.0", "sha256": sha(AJ), "size": 1}],
-       {M + "velo-client-26.2.jar": client_jar("1.7.0+26.2"), M + "velo-addons-26.2.jar": addon_jar("x", "1.7.0+26.2", "dev")})
-addons("addons-disable", {"plus": True, "addons": True}, PUB, {M + "velo-client-26.2.jar": CJ, M + "velo-addons-26.2.jar": AJ, M + "velo-addons-26.1.jar.mismatch": AJ}, action="disable")
-addons("addons-plus-only", {"plus": True}, PUB, {M + "velo-client-26.2.jar": CJ, M + "velo-addons-26.2.jar": AJ})
-addons("addons-bad-checksum", {"plus": True, "addons": True}, [{"mc": "26.2", "version": "1", "sha256": sha(b"other"), "size": 1}], {M + "velo-client-26.2.jar": CJ}, action="install")
+       {M + "qrx-client-26.2.jar": client_jar("1.7.0+26.2"), M + "qrx-addons-26.2.jar": addon_jar("x", "1.7.0+26.2", "dev")})
+addons("addons-disable", {"plus": True, "addons": True}, PUB, {M + "qrx-client-26.2.jar": CJ, M + "qrx-addons-26.2.jar": AJ, M + "qrx-addons-26.1.jar.mismatch": AJ}, action="disable")
+addons("addons-plus-only", {"plus": True}, PUB, {M + "qrx-client-26.2.jar": CJ, M + "qrx-addons-26.2.jar": AJ})
+addons("addons-bad-checksum", {"plus": True, "addons": True}, [{"mc": "26.2", "version": "1", "sha256": sha(b"other"), "size": 1}], {M + "qrx-client-26.2.jar": CJ}, action="install")
 
 # ---- profiles
 def profiles(name, command, files, tools=()):
@@ -350,25 +350,25 @@ def profiles(name, command, files, tools=()):
 def instance_files():
     out = {}
     for i, (name, mc) in enumerate([("one", "26.2"), ("two", "1.21.11"), ("three", "26.1"), ("four", "1.8.9")]):
-        out[f".velo-client-dev/instances/p{i + 1}/instance.json"] = json.dumps(instance_json(f"p{i + 1}", name, mc), indent=2)
+        out[f".qrx-client-dev/instances/p{i + 1}/instance.json"] = json.dumps(instance_json(f"p{i + 1}", name, mc), indent=2)
     return out
 
 
 JARS_REF = lambda mc: (REF / f"gamejars/{mc}.jar").read_bytes()
 f = instance_files()
-f[".velo-client-dev/instances/p1/mods/velo-client-26.2.jar"] = b"old build"
-f[".velo-client-dev/instances/p1/mods/other.jar"] = b"x"
-f[".velo-client-dev/instances/p2/mods/velo-client-1.21.11.jar"] = JARS_REF("1.21.11")
-f[".velo-client-dev/instances/p3/mods/velo-client-26.0.jar"] = b"wrong version name"
-f[".velo-client-dev/instances/p4/mods/other.jar"] = b"x"
+f[".qrx-client-dev/instances/p1/mods/qrx-client-26.2.jar"] = b"old build"
+f[".qrx-client-dev/instances/p1/mods/other.jar"] = b"x"
+f[".qrx-client-dev/instances/p2/mods/qrx-client-1.21.11.jar"] = JARS_REF("1.21.11")
+f[".qrx-client-dev/instances/p3/mods/qrx-client-26.0.jar"] = b"wrong version name"
+f[".qrx-client-dev/instances/p4/mods/other.jar"] = b"x"
 profiles("jars-refresh", "jars", f)
 f = instance_files()
-f.update({".velo-client-dev/config/launcher-settings.json": json.dumps({"memoryMode": "FIXED", "fixedMemoryMb": 3072, "gc": "G1", "driverShaderCache": False}),
-          ".velo-client-dev/instances/p1/mods/a.jar": b"aaa", ".velo-client-dev/instances/p1/mods/b.jar": b"bbbb", ".velo-client-dev/instances/p1/options.txt": "fov:1\n"})
+f.update({".qrx-client-dev/config/launcher-settings.json": json.dumps({"memoryMode": "FIXED", "fixedMemoryMb": 3072, "gc": "G1", "driverShaderCache": False}),
+          ".qrx-client-dev/instances/p1/mods/a.jar": b"aaa", ".qrx-client-dev/instances/p1/mods/b.jar": b"bbbb", ".qrx-client-dev/instances/p1/options.txt": "fov:1\n"})
 profiles("fingerprint", "fingerprint", f)
 f = instance_files()
-f.update({".velo-client-dev/config/launcher-settings.json": json.dumps({"silencedChecks": ["Disk space"]}), ".velo-client-dev/instances/p2/mods/a.jar": b"a",
-          ".velo-client-dev/instances/p2/shaderpacks/pack.zip": b"z"})
+f.update({".qrx-client-dev/config/launcher-settings.json": json.dumps({"silencedChecks": ["Disk space"]}), ".qrx-client-dev/instances/p2/mods/a.jar": b"a",
+          ".qrx-client-dev/instances/p2/shaderpacks/pack.zip": b"z"})
 def health(name, available_gb=12, swap_gb=8, disk_mb=None, minecraft=0):
     profiles(name, "health", f)
     # the same memory, disk and neighbours for both sides (see pinned())
@@ -388,15 +388,15 @@ health("health-two-others-tight", available_gb=4, minecraft=2)
 
 profiles("firststart", "firststart", {})
 profiles("firststart-has-profiles", "firststart", instance_files())
-profiles("firststart-done-before", "firststart", {".velo-client-dev/config/default-profile-created": "x"})
+profiles("firststart-done-before", "firststart", {".qrx-client-dev/config/default-profile-created": "x"})
 
 
 # ---- Instant Play: stand-in "games" (sleep processes) parked by the harness; the 1.6.2 rules (options re-baseline, VulkanMod, release)
 def ip_files(quick=("p1",), extra=None, settings=None):
     f = instance_files()
-    f[".velo-client-dev/instances/p5/instance.json"] = json.dumps(instance_json("p5", "five", "26.3"), indent=2)
-    f[".velo-client-dev/config/launcher-settings.json"] = json.dumps({"instantPlay": True, "aiAccess": True, **(settings or {})})
-    f[".velo-client-dev/config/quick_launch.json"] = json.dumps(
+    f[".qrx-client-dev/instances/p5/instance.json"] = json.dumps(instance_json("p5", "five", "26.3"), indent=2)
+    f[".qrx-client-dev/config/launcher-settings.json"] = json.dumps({"instantPlay": True, "aiAccess": True, **(settings or {})})
+    f[".qrx-client-dev/config/quick_launch.json"] = json.dumps(
         [{"instanceId": i, "serverAddress": None, "lastLaunchedEpochMillis": 5000 - n} for n, i in enumerate(quick)])
     f.update(extra or {})
     return f
@@ -407,29 +407,29 @@ def ip(name, steps, **kw):
 
 
 MT = 1_700_000_000_000
-OPT = ".velo-client-dev/instances/p1/options.txt"
-MOD = ".velo-client-dev/instances/p1/mods/a.jar"
+OPT = ".qrx-client-dev/instances/p1/options.txt"
+MOD = ".qrx-client-dev/instances/p1/mods/a.jar"
 park = lambda age=0, id="p1", session="A": {"op": "park", "id": id, "session": session, "age": age}
 tick = lambda session="A": {"op": "tick", "session": session}
-write = lambda path, n, content="x": {"op": "write", "path": path.replace(".velo-client-dev/", ""), "content": content * n, "mtime": MT + n}
+write = lambda path, n, content="x": {"op": "write", "path": path.replace(".qrx-client-dev/", ""), "content": content * n, "mtime": MT + n}
 adopt = lambda id="p1", session="A", quick=None: {"op": "adopt", "id": id, "session": session, "quick": quick}
 ip("ip-options-written-by-the-game", [park(), write(OPT, 5), tick(), tick(), write(OPT, 9), tick(), tick()])
 ip("ip-options-changed-after-settling", [park(age=4 * 60_000), write(OPT, 5), tick(), tick()])
 ip("ip-options-just-inside-settle", [park(age=2 * 60_000 + 50_000), write(OPT, 5), tick(), tick()])
 ip("ip-options-just-outside-settle", [park(age=3 * 60_000 + 5_000), write(OPT, 5), tick(), tick()])
 ip("ip-mod-added", [park(), write(MOD, 3), tick(), tick()])
-ip("ip-quiet-check-resets", [park(), write(MOD, 3), tick(), {"op": "rm", "path": MOD.replace(".velo-client-dev/", "")}, tick(), tick()])
+ip("ip-quiet-check-resets", [park(), write(MOD, 3), tick(), {"op": "rm", "path": MOD.replace(".qrx-client-dev/", "")}, tick(), tick()])
 ip("ip-other-profile-played-last", [park(), tick(), tick()], quick=("p2", "p1"))
 ip("ip-account-changed", [park(), tick("B"), tick("B")])
-ip("ip-vulkanmod-jar-appears", [park(), write(".velo-client-dev/instances/p1/mods/vulkanmod-0.5.jar", 4), tick(), tick(), tick()])
+ip("ip-vulkanmod-jar-appears", [park(), write(".qrx-client-dev/instances/p1/mods/vulkanmod-0.5.jar", 4), tick(), tick(), tick()])
 ip("ip-vulkan-managed-1-21-11", [park(id="p2"), {"op": "write", "path": "instances/p2/graphics-api.txt", "content": "vulkan\n", "mtime": MT}, tick(), tick()], quick=("p2",))
 ip("ip-supported-matrix", [{"op": "supported", "id": i} for i in ("p1", "p2", "p3", "p4", "p5")]
-   + [write(".velo-client-dev/instances/p1/mods/VulkanMod-fabric.jar", 2), {"op": "supported", "id": "p1"},
+   + [write(".qrx-client-dev/instances/p1/mods/VulkanMod-fabric.jar", 2), {"op": "supported", "id": "p1"},
       {"op": "write", "path": "instances/p2/graphics-api.txt", "content": "vulkan\n", "mtime": MT}, {"op": "supported", "id": "p2"},
       {"op": "write", "path": "instances/p2/graphics-api.txt", "content": "opengl\n", "mtime": MT + 1}, {"op": "supported", "id": "p2"},
-      write(".velo-client-dev/instances/p2/mods/vulkanmod-0.5.jar", 2), {"op": "supported", "id": "p2"}])
+      write(".qrx-client-dev/instances/p2/mods/vulkanmod-0.5.jar", 2), {"op": "supported", "id": "p2"}])
 ip("ip-try-park-reasons", [{"op": "try-park", "session": "A"}, {"op": "try-park", "session": "A"}], quick=("p5",))
-ip("ip-try-park-vulkanmod", [write(".velo-client-dev/instances/p1/mods/vulkanmod-0.5.jar", 4), {"op": "try-park", "session": "A"}, {"op": "try-park", "session": "A"}])
+ip("ip-try-park-vulkanmod", [write(".qrx-client-dev/instances/p1/mods/vulkanmod-0.5.jar", 4), {"op": "try-park", "session": "A"}, {"op": "try-park", "session": "A"}])
 ip("ip-try-park-ai-access", [{"op": "try-park", "session": "A"}, {"op": "try-park", "session": "A"}])
 ip("ip-adopt-same", [park(), adopt()])
 ip("ip-adopt-quick-play", [park(), adopt(quick="play.example.org:25565")])
@@ -448,7 +448,7 @@ ip("ip-disabled-setting", [park(), tick()], settings={"instantPlay": False})
 # ---- logs and native crash check (hs_err fixtures; both sides run with the home as working folder and temp folder)
 OURS = "# A fatal error has been detected by the Java Runtime Environment:\n#  SIGSEGV\n# Problematic frame:\n# C  [libfoo.so+0x1]\nQRX_ Client Launcher 1.6.1.5\n"
 THEIRS = "# A fatal error has been detected by the Java Runtime Environment:\n#  SIGSEGV\ncom.other.App main\n"
-H = ".velo-client-dev/"
+H = ".qrx-client-dev/"
 
 
 def crash(name, files, steps=("scan", "offer", "scan"), ages=None, extra=None):
@@ -467,7 +467,7 @@ crash("crash-not-ours", {"hs_err_pid6.log": THEIRS})
 crash("crash-name-must-be-digits", {"hs_err_pid.log": OURS, "hs_err_pidx7.log": OURS, "hs_err_pid7.log.txt": OURS})
 crash("crash-marker-past-200k", {"hs_err_pid8.log": THEIRS + "x" * 250_000 + OURS})
 crash("crash-marker-inside-200k", {"hs_err_pid8.log": THEIRS + "x" * 150_000 + OURS})
-crash("crash-other-markers", {"hs_err_pid9.log": "at net.veloclient.launcher.LauncherApp.main\n", "hs_err_pid10.log": "velo-client-launcher\n"}, ages={"hs_err_pid9.log": 100, "hs_err_pid10.log": 200})
+crash("crash-other-markers", {"hs_err_pid9.log": "at net.qrxclient.launcher.LauncherApp.main\n", "hs_err_pid10.log": "qrx-client-launcher\n"}, ages={"hs_err_pid9.log": 100, "hs_err_pid10.log": 200})
 crash("crash-graphics-lib", {"hs_err_pid11.log": OURS + "libGL.so.1\n"})
 crash("crash-graphics-lib-order", {"hs_err_pid11.log": OURS + "libgtk-3.so\nlibEGL.so\nlibglass.so\n"})
 crash("crash-windows-driver-name", {"hs_err_pid11.log": OURS + "nvoglv64.dll\n"})
@@ -500,20 +500,20 @@ def standin_jar():
     if "jar" not in _STANDIN:
         work = CACHE / "standin"
         shutil.rmtree(work, ignore_errors=True)
-        (work / "src/net/veloclient/launcher").mkdir(parents=True)
-        (work / "src/net/veloclient/launcher/LauncherApp.java").write_text(
-            "package net.veloclient.launcher;\npublic class LauncherApp { public static void main(String[] a) throws Exception {"
+        (work / "src/net/qrxclient/launcher").mkdir(parents=True)
+        (work / "src/net/qrxclient/launcher/LauncherApp.java").write_text(
+            "package net.qrxclient.launcher;\npublic class LauncherApp { public static void main(String[] a) throws Exception {"
             " java.nio.file.Files.writeString(java.nio.file.Path.of(System.getProperty(\"user.home\"), \"hop-ran.txt\"), \"ran\"); } }\n")
-        subprocess.run([JAVAC, "-d", str(work / "classes"), str(work / "src/net/veloclient/launcher/LauncherApp.java")], check=True)
+        subprocess.run([JAVAC, "-d", str(work / "classes"), str(work / "src/net/qrxclient/launcher/LauncherApp.java")], check=True)
         buf = io.BytesIO()
         with zipfile.ZipFile(buf, "w") as z:
-            z.write(work / "classes/net/veloclient/launcher/LauncherApp.class", "net/veloclient/launcher/LauncherApp.class")
+            z.write(work / "classes/net/qrxclient/launcher/LauncherApp.class", "net/qrxclient/launcher/LauncherApp.class")
         _STANDIN["jar"] = buf.getvalue()
     return _STANDIN["jar"]
 
 
 def main_name(side):
-    return "launcher.jar" if side == "java" else "velo-launcher"
+    return "launcher.jar" if side == "java" else "qrx-launcher"
 
 
 def main_bytes(side):
@@ -523,7 +523,7 @@ def main_bytes(side):
 def app_zip(side, version="1.6.9.1", platform="linux-x64", java=25, listed=(), no_manifest=False, no_main=False, entries=None, kind="native"):
     manifest = {"version": version, "platform": platform, "javaFeature": java, "files": [main_name(side), *listed]}
     if side == "rust":
-        manifest.update({"kind": kind, "binary": "velo-launcher"})
+        manifest.update({"kind": kind, "binary": "qrx-launcher"})
     buf = io.BytesIO()
     with zipfile.ZipFile(buf, "w") as z:
         if not no_main:
@@ -531,14 +531,14 @@ def app_zip(side, version="1.6.9.1", platform="linux-x64", java=25, listed=(), n
             info.external_attr = 0o755 << 16
             z.writestr(info, main_bytes(side))
         if not no_manifest:
-            z.writestr("velo-launcher-app.json", json.dumps(manifest))
+            z.writestr("qrx-launcher-app.json", json.dumps(manifest))
         for name, body in (entries or {}).items():
             z.writestr(name, body)
     return buf.getvalue()
 
 
 def app_root(side):
-    return ".velo-client-dev/" + ("launcher-app/" if side == "java" else "launcher-native/")
+    return ".qrx-client-dev/" + ("launcher-app/" if side == "java" else "launcher-native/")
 
 
 def unpacked(side, version, markers=None, main=True):
@@ -548,16 +548,16 @@ def unpacked(side, version, markers=None, main=True):
         files[app_root(side) + f"{version}/{main_name(side)}"] = main_bytes(side)
         manifest = {"version": version, "platform": "linux-x64", "javaFeature": 25, "files": [main_name(side)]}
         if side == "rust":
-            manifest.update({"kind": "native", "binary": "velo-launcher"})
-        files[app_root(side) + f"{version}/velo-launcher-app.json"] = json.dumps(manifest)
+            manifest.update({"kind": "native", "binary": "qrx-launcher"})
+        files[app_root(side) + f"{version}/qrx-launcher-app.json"] = json.dumps(manifest)
     for name, text in (markers or {}).items():
         files[app_root(side) + name] = text
     return files
 
 
 JAVA_HOME = "/usr/lib/jvm/java-25-amazon-corretto"
-APPPROPS = {"jpackage.app-path": APPPATH, "os.name": "Linux", "velo.noAppUpdate": "false", "gate.javaHome": JAVA_HOME}
-UPD = ".velo-client-dev/updates/"
+APPPROPS = {"jpackage.app-path": APPPATH, "os.name": "Linux", "qrx.noAppUpdate": "false", "gate.javaHome": JAVA_HOME}
+UPD = ".qrx-client-dev/updates/"
 
 
 def appinstall(name, spec=None, seed=None, version="1.6.9.1", props=None):
@@ -599,8 +599,8 @@ hop("apphop-booting-second-try-recent", lambda side: {**unpacked(side, "1.6.9.1"
     ages=lambda side: {app_root(side) + "booting-1.6.9.1": 5})
 hop("apphop-booting-garbled-count", lambda side: {**unpacked(side, "1.6.9.1", {"booting-1.6.9.1": "many"}), **cur(side)})
 hop("apphop-not-packaged", lambda side: {**unpacked(side, "1.6.9.1"), **cur(side)}, props={"jpackage.app-path": None})
-hop("apphop-update-flag-off", lambda side: {**unpacked(side, "1.6.9.1"), **cur(side)}, props={"velo.noAppUpdate": "true"})
-hop("apphop-already-hopped", lambda side: {**unpacked(side, "1.6.9.1"), **cur(side)}, props={"velo.appHop": "1.6.9.1"})
+hop("apphop-update-flag-off", lambda side: {**unpacked(side, "1.6.9.1"), **cur(side)}, props={"qrx.noAppUpdate": "true"})
+hop("apphop-already-hopped", lambda side: {**unpacked(side, "1.6.9.1"), **cur(side)}, props={"qrx.appHop": "1.6.9.1"})
 hop("apphop-pointer-has-spaces", lambda side: {**unpacked(side, "1.6.9.1"), **cur(side, " 1.6.9.1 \n")})
 
 
@@ -609,11 +609,11 @@ def prep(name, release_assets, seed=None, props=None, tools=("dpkg",), spec=None
     def data(side):
         zipbytes = app_zip(side, **(spec or {}))
         kind = "app" if side == "java" else "native"
-        zname = f"velo-client-launcher-1.6.9.1-{kind}-linux-x64.zip"
+        zname = f"qrx-client-launcher-1.6.9.1-{kind}-linux-x64.zip"
         assets = release_assets(side, zname, zipbytes)
         routes = {GITHUB: [{"body": json.dumps([release("v1.6.9.1", assets)])}],
                   f"https://qrx.invalid/dl/v1/{zname}": [{"base64": b64(b"broken zip" if bad_hash else zipbytes)} if status is None else {"status": status}],
-                  "https://qrx.invalid/dl/v1/velo-client-launcher_1.6.9.1-1_amd64.deb": [{"body": "deb" * 10}]}
+                  "https://qrx.invalid/dl/v1/qrx-client-launcher_1.6.9.1-1_amd64.deb": [{"body": "deb" * 10}]}
         routes.update(extra_routes or {})
         return {"routes": routes, "properties": pre_props(**{**APPPROPS, **(props or {})})}
     scenario(name, "prepare", data=data, files=(lambda side: seed(side)) if seed else {}, tools=list(tools), binary=True)
@@ -633,14 +633,14 @@ prep("prepare-no-zip-no-installer", lambda side, zname, zipbytes: [])
 prep("prepare-already-staged", with_zip, seed=lambda side: {**unpacked(side, "1.6.9.1"), **cur(side)})
 prep("prepare-staged-but-failed", with_zip, seed=lambda side: {**unpacked(side, "1.6.9.1", {"failed-1.6.9.1": "x"}), **cur(side)})
 prep("prepare-not-packaged", with_zip, props={"jpackage.app-path": None})
-prep("prepare-update-flag-off", with_zip, props={"velo.noAppUpdate": "true"})
+prep("prepare-update-flag-off", with_zip, props={"qrx.noAppUpdate": "true"})
 prep("prepare-no-dpkg", with_zip, bad_hash=True, tools=())
 
 
 def tester(name, builds, files=None, seed=None, props=None, status=None, spec=None, dev=True):
     def data(side):
         kind = "app" if side == "java" else "native"
-        zname = f"velo-client-launcher-1.6.9.1-{kind}-linux-x64.zip"
+        zname = f"qrx-client-launcher-1.6.9.1-{kind}-linux-x64.zip"
         zipbytes = app_zip(side, **(spec or {}))
         routes = {f"{BASE}/v1/tester/builds": builds(side, zname, len(zipbytes))}
         for version, fname in (files or [("1.6.9.1", zname)]):
@@ -662,7 +662,7 @@ tester("tester-not-a-tester", lambda side, z, n: [{"status": 404, "body": json.d
 tester("tester-server-error-text", lambda side, z, n: [{"status": 500, "body": json.dumps({"error": "database is on fire"})}])
 tester("tester-server-error-no-body", lambda side, z, n: [{"status": 502, "body": "bad gateway"}])
 tester("tester-build-without-this-platform", lambda side, z, n: [{"body": json.dumps({"builds": [{"version": "1.6.9.1", "notes": "n", "files": [
-    {"name": "velo-client-launcher-1.6.9.1-app-windows-x64.zip", "size": 5}]}]})}])
+    {"name": "qrx-client-launcher-1.6.9.1-app-windows-x64.zip", "size": 5}]}]})}])
 tester("tester-download-fails", build_list(), status=404)
 tester("tester-zip-wrong-java", build_list(), spec={"java": 21})
 tester("tester-already-unpacked", build_list(), seed=lambda side: {**unpacked(side, "1.6.9.1"), **cur(side)})
@@ -693,7 +693,7 @@ def main():
         GATE_CLASSES.mkdir(parents=True, exist_ok=True)
         subprocess.run([JAVAC, "-nowarn", "-d", str(GATE_CLASSES), "-cp", JARS, str(HERE / "SystemGate.java")], check=True, stderr=subprocess.DEVNULL)
         (GATE_CLASSES / ".stamp").write_text(stamp)
-    subprocess.run([str(HERE.parent / "lib/cargo-fast"), "build", "-q", "-p", "velo-system", "--example", "system_gate"], cwd=RS, check=True,
+    subprocess.run([str(HERE.parent / "lib/cargo-fast"), "build", "-q", "-p", "qrx-system", "--example", "system_gate"], cwd=RS, check=True,
                    env={**os.environ, "CARGO_BUILD_JOBS": "4", "PATH": f"{Path.home()}/.cargo/bin:{os.environ['PATH']}"})
     passed = failed = 0
     for name, sc in S.items():
@@ -739,7 +739,7 @@ def tree(home):
         if not p.is_file():
             continue
         rel = str(p.relative_to(home))
-        if rel.startswith(".openjfx") or rel.startswith(".velo-client-dev/logs") or "update.log" in rel or rel.startswith("bin/") or rel in ("scenario.json", "fake.log") or rel.endswith("cache/plus-member"):
+        if rel.startswith(".openjfx") or rel.startswith(".qrx-client-dev/logs") or "update.log" in rel or rel.startswith("bin/") or rel in ("scenario.json", "fake.log") or rel.endswith("cache/plus-member"):
             continue
         data = p.read_bytes()
         text = None
@@ -754,10 +754,10 @@ def tree(home):
         rel = UUID.sub("UUID", rel)
         # the jar and the native launcher keep their unpacked versions in two folders under other file names
         rel = rel.replace("/launcher-native/", "/launcher-app/").replace("-native-linux-x64.zip", "-app-linux-x64.zip")
-        if rel.startswith(".velo-client-dev/launcher-app/") and rel.count("/") == 3 and rel.rsplit("/", 1)[1] in ("launcher.jar", "velo-launcher", "velo-launcher-app.json"):
+        if rel.startswith(".qrx-client-dev/launcher-app/") and rel.count("/") == 3 and rel.rsplit("/", 1)[1] in ("launcher.jar", "qrx-launcher", "qrx-launcher-app.json"):
             out.append(rel.rsplit("/", 1)[0] + "/<" + ("manifest" if rel.endswith(".json") else "main") + ">")
             continue
-        if rel.startswith(".velo-client-dev/updates/") and rel.endswith(".zip"):   # a zip's size depends on the launcher layout it holds
+        if rel.startswith(".qrx-client-dev/updates/") and rel.endswith(".zip"):   # a zip's size depends on the launcher layout it holds
             out.append(rel)
             continue
         out.append(f"{rel}{length}" + (f" {text!r}" if text is not None and len(data) < 600 else ""))
@@ -780,8 +780,8 @@ def prepare(name, sc, side):
     if "setsid" not in sc.get("tools", []):
         (bin_dir / "setsid").write_text('#!/bin/sh\necho "setsid $@" >> "$FAKE_LOG"\nexec "$@"\n')
         (bin_dir / "setsid").chmod(0o755)
-    (bin_dir / "velo-launcher").write_text('#!/bin/sh\necho "app $1" >> "$FAKE_LOG"\n')
-    (bin_dir / "velo-launcher").chmod(0o755)
+    (bin_dir / "qrx-launcher").write_text('#!/bin/sh\necho "app $1" >> "$FAKE_LOG"\n')
+    (bin_dir / "qrx-launcher").chmod(0o755)
     files = sc.get("files") or {}
     files = files(side) if callable(files) else files   # scenarios whose files differ per side (the jar and native launcher layouts)
     for rel, content in files.items():
@@ -833,7 +833,7 @@ def pinned(home, pin):
 
 
 def cached_java(name, sc):
-    """The Java side of a scenario, or what the last identical run gave (gate/lib/refcache.py; VELO_GATE_NOCACHE=1 = always run)."""
+    """The Java side of a scenario, or what the last identical run gave (gate/lib/refcache.py; QRX_GATE_NOCACHE=1 = always run)."""
     key = refcache.key_of(["a:" + str(APP), "t:", f"s:system-java|{name}|{json.dumps(sc, sort_keys=True, default=lambda o: o("java") if callable(o) else repr(o))}|{APP_VERSION}", f"f:{HERE}/SystemGate.java", "s:ip-jar"])
     cache_file = CACHE / f"java-{name}.result.json"
     if refcache.fetch(key, [str(cache_file)]) == 0:
@@ -877,7 +877,7 @@ def run_side(name, sc, side):
             # bridge (launch/TesterUpdate.java) and the Rust launcher do, the 1.6.2.2 reference jar does not
             out["requests"] = [r for r in out["requests"] if not r.endswith("/v1/update-policy")]
     if isinstance(out.get("error"), str):
-        out["error"] = out["error"].replace("launcher.jar", "<main>").replace("velo-launcher", "<main>")
+        out["error"] = out["error"].replace("launcher.jar", "<main>").replace("qrx-launcher", "<main>")
     out["tree"] = tree(home)
     if log.exists():
         out["programs"] = [re.sub(r"\b\d{3,}\b", "PID", l.replace(str(home), "HOME")) for l in log.read_text().splitlines()]

@@ -424,7 +424,7 @@ def bbmodel(shield):
     Image.fromarray(shield.base, "RGBA").save(png, "PNG")
 
     def uid(seed):
-        return str(uuid.uuid5(uuid.NAMESPACE_URL, f"velo-shields/{shield.id}/{seed}"))
+        return str(uuid.uuid5(uuid.NAMESPACE_URL, f"qrx-shields/{shield.id}/{seed}"))
 
     elements = []
     for i, b in enumerate(shield.boxes):

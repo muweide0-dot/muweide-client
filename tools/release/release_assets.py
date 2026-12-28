@@ -2,7 +2,7 @@
 """The one place that knows every file name of a launcher release / tester build, for both engines (Java, native), and what
 the updaters parse. Used by the CI workflows (collect, select), by go.sh (check) and by tools/release/native-dry-run.sh.
 
-Why one place: the two builds produce files with the SAME name (QRX_-Client-Setup-<v>.exe, velo-client-launcher-<v>-linux-x64.tar.gz,
+Why one place: the two builds produce files with the SAME name (QRX_-Client-Setup-<v>.exe, qrx-client-launcher-<v>-linux-x64.tar.gz,
 ...-macos-<cpu>.dmg), and the updaters pick installers by suffix and keep the LAST match (UpdateService.check / update_service.rs), the
 tester server's newestInstaller the first - so a release that carries both engines' installers would pick one at random, and GitHub's
 --clobber / the tester server's putFile would overwrite one with the other. The rules this enforces (mode = launcher-engine.json):
@@ -25,7 +25,7 @@ MODES = ["java", "both", "native"]
 
 
 def prefix(tester):
-    return "velo-client-tester" if tester else "velo-client-launcher"
+    return "qrx-client-tester" if tester else "qrx-client-launcher"
 
 
 def zips(v, tester=False):
@@ -68,11 +68,11 @@ def expected(v, mode, appimage=False):
 
 # ---- what the updaters parse (kept in step with AppUpdate.pick / NativeHop.pick / app_update::pick / UpdateService.check) ----
 def java_pick(names, v, platform):
-    return next((n for n in names if n == f"velo-client-launcher-{v}-app-{platform}.zip"), None)
+    return next((n for n in names if n == f"qrx-client-launcher-{v}-app-{platform}.zip"), None)
 
 
 def native_pick(names, v, platform):
-    return next((n for n in names if n == f"velo-client-launcher-{v}-native-{platform}.zip"), None)
+    return next((n for n in names if n == f"qrx-client-launcher-{v}-native-{platform}.zip"), None)
 
 
 def installer_pick(names, platform, inno=False):
@@ -118,7 +118,7 @@ def check(names, v, mode, tester=False, appimage=False):
         if not (n.endswith(".AppImage")):
             errors.append(f"missing {n}")
     for n in sorted(set(names) - want):
-        if not re.search(r"velo-client-\d|\.jar$|\.json$|\.sig$|\.txt$|\.md$|-sources", n):
+        if not re.search(r"qrx-client-\d|\.jar$|\.json$|\.sig$|\.txt$|\.md$|-sources", n):
             errors.append(f"unexpected {n} in a {mode} release")
     # exactly what the updaters would pick, per platform: one installer, of the right engine
     for pl in PLATFORMS:
@@ -148,10 +148,10 @@ def check_manifests(directory, v, tester=False):
             continue
         with zipfile.ZipFile(path) as z:
             names = z.namelist()
-            if "velo-launcher-app.json" not in names:
-                errors.append(f"{name}: no velo-launcher-app.json")
+            if "qrx-launcher-app.json" not in names:
+                errors.append(f"{name}: no qrx-launcher-app.json")
                 continue
-            m = json.loads(z.read("velo-launcher-app.json"))
+            m = json.loads(z.read("qrx-launcher-app.json"))
             if m.get("kind") != "native" or m.get("platform") != pl or m.get("version") != v:
                 errors.append(f"{name}: manifest says {m.get('kind')}/{m.get('platform')}/{m.get('version')}")
             if not isinstance(m.get("javaFeature"), int):

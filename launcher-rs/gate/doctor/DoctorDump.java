@@ -1,4 +1,4 @@
-package net.veloclient.launcher.doctor;
+package net.qrxclient.launcher.doctor;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -7,8 +7,8 @@ import com.google.gson.JsonElement;
 import com.google.gson.JsonNull;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
-import net.veloclient.launcher.instance.Instance;
-import net.veloclient.launcher.instance.InstanceStore;
+import net.qrxclient.launcher.instance.Instance;
+import net.qrxclient.launcher.instance.InstanceStore;
 
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
@@ -18,7 +18,7 @@ import java.util.List;
 
 /**
  * The Java Doctor running a case.json (steps against the profile under -Duser.home) and printing what it found: the
- * reference for velo-doctor's examples/doctor_gate.rs. Run by gate/doctor/run.py, never against a real home.
+ * reference for qrx-doctor's examples/doctor_gate.rs. Run by gate/doctor/run.py, never against a real home.
  */
 public class DoctorDump {
 
@@ -214,7 +214,7 @@ public class DoctorDump {
 			case "describe" -> string(Rules.describe(u.get("a")));
 			case "requirementText" -> string(Rules.requirementText(u.get("a")));
 			case "newerThan" -> string(Rules.newerThan(a));
-			case "causeOf" -> string(net.veloclient.launcher.ui.CrashReportDialog.causeOf(a, b));
+			case "causeOf" -> string(net.qrxclient.launcher.ui.CrashReportDialog.causeOf(a, b));
 			case "hash" -> string(Snapshot.hash(a));
 			default -> throw new IllegalArgumentException(fn);
 		};

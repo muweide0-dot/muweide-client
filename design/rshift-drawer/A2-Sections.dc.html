@@ -13,8 +13,8 @@
 <style>
 body{margin:0;background:#0C0A0A}
 a{color:#FF6B6F}a:hover{color:#ff8a8d}
-.velo-tile:hover{background:#1E191A}
-.velo-menu-item:hover{background:#221C1D;color:#F2ECEB}
+.qrx-tile:hover{background:#1E191A}
+.qrx-menu-item:hover{background:#221C1D;color:#F2ECEB}
 </style>
 </helmet>
 <div style="width:1280px;height:720px;position:relative;overflow:hidden;font-family:Inter,system-ui,sans-serif;color:#F2ECEB">
@@ -38,7 +38,7 @@ a{color:#FF6B6F}a:hover{color:#ff8a8d}
 <sc-if value="{{menuOpen}}" hint-placeholder-val="{{ false }}">
 <div role="menu" style="position:absolute;left:16px;top:58px;width:220px;padding:6px;background:#191516;border:1px solid rgba(255,255,255,.08);border-radius:12px;box-shadow:0 18px 40px rgba(0,0,0,.5);z-index:5;display:flex;flex-direction:column">
 <sc-for list="{{menu}}" as="i" hint-placeholder-count="7">
-<button role="menuitem" class="velo-menu-item" onClick="{{toggleMenu}}" style="{{i.style}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{i.icon}}"></path></svg>{{i.label}}</button>
+<button role="menuitem" class="qrx-menu-item" onClick="{{toggleMenu}}" style="{{i.style}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{i.icon}}"></path></svg>{{i.label}}</button>
 </sc-for>
 </div>
 </sc-if>
@@ -49,7 +49,7 @@ a{color:#FF6B6F}a:hover{color:#ff8a8d}
 <div style="display:flex;align-items:baseline;gap:8px;margin:14px 2px 10px"><h2 style="margin:0;font-size:13px;font-weight:600;color:#F2ECEB">{{s.name}}</h2><span style="font-family:'Geist Mono',monospace;font-size:11px;color:#6F6768">{{s.count}}</span><div style="flex:1"></div><a href="#" style="font-size:12px;text-decoration:none;color:#8E8586">Show all</a></div>
 <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px">
 <sc-for list="{{s.mods}}" as="m" hint-placeholder-count="4">
-<div class="velo-tile" style="height:84px;box-sizing:border-box;padding:12px;border-radius:11px;background:#171314;border:1px solid {{m.border}};display:flex;flex-direction:column;justify-content:space-between;cursor:pointer">
+<div class="qrx-tile" style="height:84px;box-sizing:border-box;padding:12px;border-radius:11px;background:#171314;border:1px solid {{m.border}};display:flex;flex-direction:column;justify-content:space-between;cursor:pointer">
 <div style="display:flex;align-items:flex-start;justify-content:space-between">
 <div style="width:32px;height:32px;border-radius:9px;background:{{m.iconBg}};color:{{m.iconFg}};display:flex;align-items:center;justify-content:center"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{m.icon}}"></path></svg></div>
 <button aria-label="{{m.toggleLabel}}" onClick="{{m.toggle}}" style="width:32px;height:18px;border:0;border-radius:9px;padding:2px;background:{{m.track}};cursor:pointer;display:flex;justify-content:{{m.knobSide}}"><span style="width:14px;height:14px;border-radius:7px;background:#fff;display:block"></span></button>

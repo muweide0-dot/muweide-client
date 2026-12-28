@@ -20,7 +20,7 @@ FACES = ("north", "south", "east", "west", "up", "down")
 
 
 def _uid(seed):
-    return str(uuid.uuid5(uuid.NAMESPACE_URL, "velo-blockwings/" + seed))
+    return str(uuid.uuid5(uuid.NAMESPACE_URL, "qrx-blockwings/" + seed))
 
 
 class Model:

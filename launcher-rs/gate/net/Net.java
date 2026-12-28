@@ -9,17 +9,17 @@ import java.util.List;
 import java.util.Map;
 import java.util.concurrent.CompletableFuture;
 import javafx.application.Platform;
-import net.veloclient.launcher.Connectivity;
-import net.veloclient.launcher.auth.*;
-import net.veloclient.launcher.data.VeloPaths;
-import net.veloclient.launcher.instance.InstanceStore;
-import net.veloclient.launcher.net.MotdText;
-import net.veloclient.launcher.net.ServerPinger;
-import net.veloclient.launcher.party.*;
-import net.veloclient.launcher.social.*;
-import net.veloclient.velo.client.clips.core.ClipTools;
+import net.qrxclient.launcher.Connectivity;
+import net.qrxclient.launcher.auth.*;
+import net.qrxclient.launcher.data.QrxPaths;
+import net.qrxclient.launcher.instance.InstanceStore;
+import net.qrxclient.launcher.net.MotdText;
+import net.qrxclient.launcher.net.ServerPinger;
+import net.qrxclient.launcher.party.*;
+import net.qrxclient.launcher.social.*;
+import net.qrxclient.qrx.client.clips.core.ClipTools;
 
-/** The Java launcher's own classes making the calls of one gate/net scenario; velo-net's net_gate makes the same. */
+/** The Java launcher's own classes making the calls of one gate/net scenario; qrx-net's net_gate makes the same. */
 public class Net {
 	static final Gson GSON = new Gson();
 
@@ -65,7 +65,7 @@ public class Net {
 
 	public static void main(String[] args) throws Exception {
 		String scenario = args[0];
-		VeloPaths.ensureDirectories();
+		QrxPaths.ensureDirectories();
 		switch (scenario) {
 			case "auth" -> auth();
 			case "auth_errors" -> authErrors();
@@ -117,7 +117,7 @@ public class Net {
 	}
 
 	static void accounts() throws Exception {
-		Path file = VeloPaths.config().resolve("account.json");
+		Path file = QrxPaths.config().resolve("account.json");
 		out("empty", show(AuthSession.loadCached().orElse(null)));
 		AuthSession.save(session(ME, "Alice", FAR));
 		AuthSession.save(session(DASHED, "Bob", 5));
@@ -353,10 +353,10 @@ public class Net {
 		out("pendingOk", StoreApi.redeemPendingReferral());
 		StoreApi.savePendingReferral("BUSY");
 		out("pendingBusy", StoreApi.redeemPendingReferral());
-		out("pendingKept", Files.exists(VeloPaths.config().resolve("pending-referral.txt")));
+		out("pendingKept", Files.exists(QrxPaths.config().resolve("pending-referral.txt")));
 		StoreApi.savePendingReferral("NOPE");
 		out("pendingNope", StoreApi.redeemPendingReferral());
-		out("pendingGone", Files.exists(VeloPaths.config().resolve("pending-referral.txt")));
+		out("pendingGone", Files.exists(QrxPaths.config().resolve("pending-referral.txt")));
 		out("pendingNone", StoreApi.redeemPendingReferral());
 		call("gift", () -> StoreApi.gift("cape_a", "Bob", null));
 		call("webCode", StoreApi::webCode);
@@ -375,11 +375,11 @@ public class Net {
 		out("wish", new java.util.TreeSet<>(StoreApi.wishlist()) + " " + StoreApi.wishlisted("cape_a") + " " + StoreApi.wishlisted("wings_b"));
 		Thread.sleep(800);
 		// the per-account files, with the one-time hand-over of the global one
-		VeloPaths.setAccount(DASHED);
+		QrxPaths.setAccount(DASHED);
 		StoreApi.resetForAccount();
 		out("reset", StoreApi.balance() + " " + StoreApi.walletLoaded() + " " + StoreApi.isPlusCached() + " " + new java.util.TreeSet<>(StoreApi.wishlist()));
 		call("plusStatus2", StoreApi::plusStatus);
-		VeloPaths.setAccount("66666666666666666666666666666666");
+		QrxPaths.setAccount("66666666666666666666666666666666");
 		StoreApi.resetForAccount();
 		out("second", StoreApi.isPlusCached() + " " + new java.util.TreeSet<>(StoreApi.wishlist()));
 		wallet.forEach(w -> out("walletEvent", w));
@@ -460,10 +460,10 @@ public class Net {
 		call("buildsEmpty", TesterApi::builds);
 		call("overview", TesterApi::overview);
 		Path dir = Path.of(System.getProperty("user.home"), "work");
-		Path target = dir.resolve("dl").resolve("velo.jar");
+		Path target = dir.resolve("dl").resolve("qrx.jar");
 		call("download", () -> {
 			double[] last = {0};
-			TesterApi.download("1.0 a", "velo&.jar", 11, target, p -> last[0] = p);
+			TesterApi.download("1.0 a", "qrx&.jar", 11, target, p -> last[0] = p);
 			return Files.readString(target) + " " + last[0];
 		});
 		call("downloadRedirect", () -> {
@@ -511,7 +511,7 @@ public class Net {
 		call("htmlError", TesterApi::me);
 	}
 
-	static net.veloclient.launcher.instance.Instance instance(String id) {
+	static net.qrxclient.launcher.instance.Instance instance(String id) {
 		return InstanceStore.loadAll().stream().filter(i -> i.id().equals(id)).findFirst().orElseThrow();
 	}
 
@@ -544,21 +544,21 @@ public class Net {
 	static void clientImport() throws Exception {
 		Path home = Path.of(System.getProperty("user.home"));
 		Path ext = home.resolve("ext");
-		var source = new net.veloclient.launcher.data.ClientImport.Source("Other launchers", "Gate", ext, ext.resolve("mods"), "1.20.1", "forge", null, null);
+		var source = new net.qrxclient.launcher.data.ClientImport.Source("Other launchers", "Gate", ext, ext.resolve("mods"), "1.20.1", "forge", null, null);
 		List<Path> jars;
 		try (var files = Files.list(ext.resolve("mods"))) {
 			jars = files.sorted().toList();
 		}
-		var identified = net.veloclient.launcher.data.ClientImport.identify(jars);
+		var identified = net.qrxclient.launcher.data.ClientImport.identify(jars);
 		jars.forEach(j -> out("identify", j.getFileName() + " " + (identified.get(j) == null ? "null" : identified.get(j).id() + " " + identified.get(j).title())));
-		String result = net.veloclient.launcher.data.ClientImport.importInto(source,
-				new net.veloclient.launcher.data.ClientImport.Options(false, false, true, false, false, false, false), "mine", "1.21.11", line -> out("progress", line), f -> { });
+		String result = net.qrxclient.launcher.data.ClientImport.importInto(source,
+				new net.qrxclient.launcher.data.ClientImport.Options(false, false, true, false, false, false, false), "mine", "1.21.11", line -> out("progress", line), f -> { });
 		out("result", result);
 		tree("imported", "mine");
 	}
 
 	static void tree(String name, String id) throws Exception {
-		Path root = VeloPaths.root().resolve("instances").resolve(id);
+		Path root = QrxPaths.root().resolve("instances").resolve(id);
 		try (var files = Files.walk(root)) {
 			out(name, files.filter(Files::isRegularFile).map(p -> root.relativize(p).toString()).sorted().toList());
 		}
@@ -567,21 +567,21 @@ public class Net {
 	static void relaunch() throws Exception {
 		java.util.List<String> launched = new java.util.concurrent.CopyOnWriteArrayList<>();
 		Path home = Path.of(System.getProperty("user.home"));
-		Files.copy(home.resolve("mod-fix.json"), VeloPaths.config().resolve("pending-mod-fix.json"));
+		Files.copy(home.resolve("mod-fix.json"), QrxPaths.config().resolve("pending-mod-fix.json"));
 		ModFixRelaunch.start((i, server) -> launched.add("fix " + i.id() + " " + server),
 				(title, text) -> launched.add("message " + title + " | " + text));
 		waitFor(() -> launched.size() >= 2);
 		launched.forEach(l -> out("launched", l));
 		launched.clear();
 		tree("fixed", "mine");
-		Files.copy(home.resolve("world.json"), VeloPaths.config().resolve("pending-world-join.json"));
+		Files.copy(home.resolve("world.json"), QrxPaths.config().resolve("pending-world-join.json"));
 		WorldRelaunch.start(i -> launched.add("world " + i.name() + " " + i.mcVersion()),
 				(title, text) -> launched.add("message " + title + " | " + text));
 		waitFor(() -> launched.size() >= 2);
 		launched.forEach(l -> out("launched", l));
 		var world = InstanceStore.loadAll().stream().filter(i -> i.name().startsWith("World:")).findFirst().orElseThrow();
 		tree("worldProfile", world.id());
-		out("note", Files.readString(VeloPaths.config().resolve("pending-world-join.json")));
+		out("note", Files.readString(QrxPaths.config().resolve("pending-world-join.json")));
 	}
 
 	static String ping(ServerPinger.PingResult r) {
@@ -590,8 +590,8 @@ public class Net {
 	}
 
 	static void ping() {
-		for (String target : new String[] {"localhost:25601", "localhost:25602", "localhost:25603", "localhost:25604", "velo.test:25565",
-				"srv.velo.test:25565", "other.velo.test:25565", "nowhere.invalid:25601", "localhost:25699"}) {
+		for (String target : new String[] {"localhost:25601", "localhost:25602", "localhost:25603", "localhost:25604", "qrx.test:25565",
+				"srv.qrx.test:25565", "other.qrx.test:25565", "nowhere.invalid:25601", "localhost:25699"}) {
 			String[] p = target.split(":");
 			call(target, () -> ping(ServerPinger.ping(p[0], Integer.parseInt(p[1]))));
 		}
@@ -616,8 +616,8 @@ public class Net {
 		Field token = LauncherSocial.class.getDeclaredField("token");
 		token.setAccessible(true);
 		token.set(null, "fake-session-token");
-		call("look", () -> reflect(Class.forName("net.veloclient.launcher.ui.glass.PartyLobby"), "look", new Class<?>[] {String.class}, ME));
-		call("lookNone", () -> reflect(Class.forName("net.veloclient.launcher.ui.glass.PartyLobby"), "look", new Class<?>[] {String.class}, "x"));
+		call("look", () -> reflect(Class.forName("net.qrxclient.launcher.ui.glass.PartyLobby"), "look", new Class<?>[] {String.class}, ME));
+		call("lookNone", () -> reflect(Class.forName("net.qrxclient.launcher.ui.glass.PartyLobby"), "look", new Class<?>[] {String.class}, "x"));
 		Path dir = Path.of(System.getProperty("user.home"), "work");
 		Files.createDirectories(dir);
 		Path mp4 = Files.writeString(dir.resolve("clip.share.mp4"), "mp4-bytes");
@@ -641,21 +641,21 @@ public class Net {
 		});
 		out("shareId", ClipTools.shareId("https://qrx.invalid/c/AbC123xyz9") + " " + ClipTools.shareId("https://qrx.invalid/c/short")
 				+ " " + ClipTools.shareId("qrx.invalid/c/AbC123xyz99"));
-		var sharing = Class.forName("net.veloclient.launcher.media.ClipSharing");
+		var sharing = Class.forName("net.qrxclient.launcher.media.ClipSharing");
 		Path clip = dir.resolve("clip.mp4");
 		var shared = new ClipTools.Shared("id1", "https://qrx.invalid/c/AbC123xyz9", 5);
 		reflect(sharing, "remember", new Class<?>[] {Path.class, String.class, ClipTools.Shared.class}, clip, "clip", shared);
 		out("sidecar", Files.readString(dir.resolve("clip.json")));
 		JsonObject m = JsonParser.parseString(Files.readString(dir.resolve("clip.json"))).getAsJsonObject();
-		out("sharedUrl", net.veloclient.launcher.media.ClipSharing.sharedUrl(m));
+		out("sharedUrl", net.qrxclient.launcher.media.ClipSharing.sharedUrl(m));
 		m.addProperty("shareExpires", FAR);
-		out("sharedUrl2", net.veloclient.launcher.media.ClipSharing.sharedUrl(m));
-		var remote = net.veloclient.launcher.sandbox.RemoteSkins.class;
+		out("sharedUrl2", net.qrxclient.launcher.media.ClipSharing.sharedUrl(m));
+		var remote = net.qrxclient.launcher.sandbox.RemoteSkins.class;
 		call("remoteSkin", () -> {
-			byte[][] s = net.veloclient.launcher.sandbox.RemoteSkins.fetch("33333333-3333-3333-3333-333333333333");
+			byte[][] s = net.qrxclient.launcher.sandbox.RemoteSkins.fetch("33333333-3333-3333-3333-333333333333");
 			return s == null ? "none" : new String(s[0]) + " " + s[1][0];
 		});
-		call("remoteNone", () -> net.veloclient.launcher.sandbox.RemoteSkins.fetch("44444444444444444444444444444444"));
+		call("remoteNone", () -> net.qrxclient.launcher.sandbox.RemoteSkins.fetch("44444444444444444444444444444444"));
 		// the requests LauncherApp / DiscoverView build inline (copied from there: UI code can't be driven here)
 		String base = LauncherSocial.baseUrl();
 		var plain = java.net.http.HttpClient.newHttpClient();
@@ -669,7 +669,7 @@ public class Net {
 	}
 
 	static void coop() throws Exception {
-		Class<?> coop = Class.forName("net.veloclient.launcher.sandbox.Coop");
+		Class<?> coop = Class.forName("net.qrxclient.launcher.sandbox.Coop");
 		java.util.function.BiFunction<Object, String, Object> run = (o, name) -> {
 			try {
 				Method m = coop.getDeclaredMethod(name);
@@ -755,7 +755,7 @@ public class Net {
 
 	static void share(String name, Path clip, JsonObject meta, double from, double to) throws Exception {
 		var done = new java.util.concurrent.CountDownLatch(1);
-		net.veloclient.launcher.media.ClipSharing.share(clip, meta, from, to,
+		net.qrxclient.launcher.media.ClipSharing.share(clip, meta, from, to,
 				p -> out(name, p.startsWith("Couldn't share: FFmpeg failed") ? "Couldn't share: FFmpeg failed" : p), s -> {
 					out(name + "Done", s == null ? "none" : s.id() + " " + s.url() + " " + s.expiresAt());
 					done.countDown();
@@ -764,14 +764,14 @@ public class Net {
 	}
 
 	static void baseurl() throws Exception {
-		Path file = VeloPaths.config().resolve("network.json");
+		Path file = QrxPaths.config().resolve("network.json");
 		out("default", LauncherSocial.baseUrl());
-		for (String text : new String[] {"{\"serverUrl\":\"https://velo.test/\"}", "{\"serverUrl\":\" https://client.asteriasmp.net/ \"}",
+		for (String text : new String[] {"{\"serverUrl\":\"https://qrx.test/\"}", "{\"serverUrl\":\" https://client.asteriasmp.net/ \"}",
 				"{\"serverUrl\":\"\"}", "{\"serverUrl\":null}", "{}", "broken", "{\"serverUrl\":\"http://localhost:8787//\"}"}) {
 			Files.writeString(file, text);
 			out(text, LauncherSocial.baseUrl());
 		}
-		System.setProperty("velo.serverUrl", "http://localhost:1//");
+		System.setProperty("qrx.serverUrl", "http://localhost:1//");
 		out("property", LauncherSocial.baseUrl());
 	}
 }

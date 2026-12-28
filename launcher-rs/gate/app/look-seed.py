@@ -1,19 +1,19 @@
 #!/usr/bin/env python3
-"""A made-up look for the fixture account, as a folder to lay over the throwaway home (VELO_GATE_SEED): a skin in the
+"""A made-up look for the fixture account, as a folder to lay over the throwaway home (QRX_GATE_SEED): a skin in the
 skin cache, wings + aura + a cloak equipped, bodywear (crown, backpack, cat ears, boots) from the repository's cosmetics
 seed worn, and the Store catalog cache that knows those bodywear items. The wallet owns the bodywear through
-`-Dvelo.tourOwned` (VELO_GATE_FLAGS, printed at the end).   usage: look-seed.py <folder> [wings-id] [aura-id]"""
+`-Dqrx.tourOwned` (QRX_GATE_FLAGS, printed at the end).   usage: look-seed.py <folder> [wings-id] [aura-id]"""
 import hashlib, io, json, struct, sys, zipfile, zlib
 from pathlib import Path
 
 out = Path(sys.argv[1])
 wings = sys.argv[2] if len(sys.argv) > 2 else 'phoenix'
 aura = sys.argv[3] if len(sys.argv) > 3 else 'orbit'
-assert ".cache/velo-rs-gate/app" in str(out), "only inside the gate folder"
+assert ".cache/qrx-rs-gate/app" in str(out), "only inside the gate folder"
 repo = Path(__file__).resolve().parents[3]
 seed = repo / 'server' / 'cosmetics-seed' / 'wear'
 uuid = '00000000000040008000000000000001'
-root = out / '.velo-client-dev'
+root = out / '.qrx-client-dev'
 config = root / 'config' / 'accounts' / uuid
 files = root / 'cache' / 'cosmetics' / 'files'
 for d in (config, files, root / 'cache' / 'skins', root / 'capes'):
@@ -70,9 +70,9 @@ slots = {i['slot']: i['id'].removeprefix('wear_') for i in items}
 # a cloak: a plain 128x64 picture in a bundle of the shared library
 cape = png(128, 64, lambda x, y: (200, 40, 60, 255) if (x // 8 + y // 8) % 2 else (240, 200, 70, 255))
 meta = {'id': 'seedcape', 'name': 'Seed cloak', 'custom': False}
-with zipfile.ZipFile(root / 'capes' / 'Seed-cloak-seedcape.velocape', 'w') as z:
+with zipfile.ZipFile(root / 'capes' / 'Seed-cloak-seedcape.qrxcape', 'w') as z:
     z.writestr('texture.png', cape)
     z.writestr('physics.json', json.dumps({'stiffness': 0.6, 'gravityMultiplier': 1.0, 'damping': 0.9, 'windResponsiveness': 0.5, 'segments': 6}))
     z.writestr('meta.json', json.dumps(meta))
 (config / 'cosmetics-cape.json').write_text(json.dumps({'equippedCapeId': 'seedcape'}))
-print('-Dvelo.tourOwned=' + ','.join(owned))
+print('-Dqrx.tourOwned=' + ','.join(owned))

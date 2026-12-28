@@ -1,4 +1,4 @@
-# Locker interactions: VELO_GATE_SCRIPT=$PWD/scripts/locker.txt ./run.sh "01-home"  (nav-item#2 is the Locker)
+# Locker interactions: QRX_GATE_SCRIPT=$PWD/scripts/locker.txt ./run.sh "01-home"  (nav-item#2 is the Locker)
 lk1-cloaks class:nav-item#2;wait:1500
 lk2-wings text:Wings;text:Phoenix Wings
 lk3-auras text:Auras;text:Void Rift

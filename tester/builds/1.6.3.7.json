@@ -140,7 +140,7 @@
    "group": "Worlds, datapacks, schematics",
    "id": "v637-schematics",
    "title": "My schematics",
-   "how": "Do the pictures look like your builds (.veloschem, .litematic, .schem)? Add a file by button and by dropping it, delete one."
+   "how": "Do the pictures look like your builds (.qrxschem, .litematic, .schem)? Add a file by button and by dropping it, delete one."
   },
   {
    "group": "Worlds, datapacks, schematics",

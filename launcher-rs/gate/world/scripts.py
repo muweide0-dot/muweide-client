@@ -232,7 +232,7 @@ def test_skin(w, h, seed):
         return struct.pack(">I", len(data)) + kind + data + struct.pack(">I", zlib.crc32(kind + data))
 
     png = b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", struct.pack(">IIBBBBB", w, h, 8, 6, 0, 0, 0)) + chunk(b"IDAT", zlib.compress(rows)) + chunk(b"IEND", b"")
-    path = Path.home() / f".cache/velo-rs-gate/world/skin-{w}x{h}-{seed}.png"
+    path = Path.home() / f".cache/qrx-rs-gate/world/skin-{w}x{h}-{seed}.png"
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_bytes(png)
     return path
@@ -446,7 +446,7 @@ def coop_host():
 
 def coop_guest():
     """This launcher joins: it gets exactly what the Java host of coop_host sent to the first guest."""
-    host = Path.home() / ".cache/velo-rs-gate/world/run/coop_host/java.txt"
+    host = Path.home() / ".cache/qrx-rs-gate/world/run/coop_host/java.txt"
     members = f"{ME},{GUEST}"
     r = random.Random(11)
     out = ["size 960 540", "seed 7", f"social {GUEST} {ME} Guesty {members}", "start", "coop guest", "tick 20"] + stock()

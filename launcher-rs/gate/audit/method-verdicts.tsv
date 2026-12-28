@@ -4,7 +4,7 @@ LauncherApp.java|buildLaunchBar|1496	fixed	app.rs launch_bar::Host	openProfileOp
 LauncherApp.java|refreshLaunchBarSocial|1611	same	launch_bar.set_social_line("")	
 LauncherApp.java|playMenuRow|1781	same	widgets::menu_row	
 LauncherApp.java|describeRunningTarget|1974	fixed	shell/menus.rs, data::saved_name_exact	address compare is case-sensitive in Java (was ignore-case)
-LauncherApp.java|installQuietTrim|2033	fixed	app.rs install_idle_mode, velo-system idle.rs	input filter now counts every mouse/key/scroll event (InputEvent.ANY)
+LauncherApp.java|installQuietTrim|2033	fixed	app.rs install_idle_mode, qrx-system idle.rs	input filter now counts every mouse/key/scroll event (InputEvent.ANY)
 LauncherApp.java|enterIdle|2050	same	app.rs idle_action EnterIdle	
 LauncherApp.java|leaveIdle|2065	same	app.rs idle_action LeaveIdle	
 LauncherApp.java|homeSearchEntries|2150	same	search.rs home_entries	
@@ -13,7 +13,7 @@ LauncherApp.java|orderedLaunchTargetsForHome|2206	same	data.rs ordered_launch_ta
 LauncherApp.java|homeTargetServerName|2240	fixed	data.rs saved_name_exact	exact (case-sensitive) address match like Java; profile switcher uses it
 LauncherApp.java|checkSale|2265	differs	screens/store/sale.rs check, try_popup	sale pop-up opens (Java bails on layer count); documented in parity doc
 LauncherApp.java|maybeShowAdvent|2326	differs	screens/advent.rs	retry every 3 s up to 40 times when covered: same as Java; Java never opened it (guard bug), Rust does on purpose
-LauncherApp.java|showHome|2383	fixed	screens/home/mod.rs show	party lobby / party chat also with -Dvelo.tourParty and no session
+LauncherApp.java|showHome|2383	fixed	screens/home/mod.rs show	party lobby / party chat also with -Dqrx.tourParty and no session
 LauncherApp.java|addHomePartyChat|2561	same	home/mod.rs add_party_chat	
 LauncherApp.java|refreshHomeForAccount|2574	fixed	home/mod.rs refresh_for_account, home_player::account_changed	tourParty condition; stale skin of an earlier account switch is dropped (Java: session != now)
 LauncherApp.java|insertHomeSale|2648	same	store/sale.rs home_strip	
@@ -50,7 +50,7 @@ LauncherApp.java|redeemPendingReferralSoon|5838	same	app.rs on_signed_in
 LauncherApp.java|startLauncher|252	same	app.rs start, main.rs	read in the earlier audit (GAPS.md)
 LauncherApp.java|runScreenshotTour|708	dev	gate_a.rs, gate_b.rs	Rust has its own tour gate
 LauncherApp.java|logStartup|1071	dev		startup probe text
-LauncherApp.java|startFpsLog|1104	dev		-Dvelo.launcherFps
+LauncherApp.java|startFpsLog|1104	dev		-Dqrx.launcherFps
 LauncherApp.java|runTourStep|1131	dev	gate_*.rs	
 LauncherApp.java|warmUp3d|1220	jvm	app.rs "warmUp3d invisible holder"	no JavaFX 3D to warm up
 LauncherApp.java|countNodes|1273	dev		tour self-check
@@ -94,16 +94,16 @@ ui/UiImages.java|forgetWings|92	fixed	store/art.rs forget_wings	was missing: the
 ui/UiImages.java|removeEldestEntry|22	jvm		LinkedHashMap LRU hook
 ui/ScrollKeeper.java|captureAll|51	same	shell/scroll_keeper.rs	read in the earlier audit
 ui/ScrollKeeper.java|restoreAll|56	same	shell/scroll_keeper.rs	read in the earlier audit
-ui/WindowPlacement.java|fitMinimumToScreen|139	same	velo-ui window_placement.rs restore (min size capped to the screen)	
+ui/WindowPlacement.java|fitMinimumToScreen|139	same	qrx-ui window_placement.rs restore (min size capped to the screen)	
 ui/WindowPlacement.java|screenUnderMouse|157	jvm		Wayland gives no pointer position before the window exists; the placement uses the primary screen
 ui/WindowChrome.java|animateTo|373	differs	window chrome (platform)	GAPS.md C: Rust asks the window manager, no 180 ms glide
 ui/WindowChrome.java|pointerX|84	jvm		AWT pointer position for the frame drag; winit drag_window
 ui/WindowChrome.java|pointerY|95	jvm		AWT pointer position for the frame drag; winit drag_window
-ui/WindowChrome.java|maximizedProperty|67	same	velo-ui window state Prop::Maximized	
-ui/WindowChrome.java|windowedBounds|76	same	velo-ui window state	
+ui/WindowChrome.java|maximizedProperty|67	same	qrx-ui window state Prop::Maximized	
+ui/WindowChrome.java|windowedBounds|76	same	qrx-ui window state	
 ui/WindowChrome.java|apply|124	same	shell/window_chrome.rs	read in the earlier audit
-ui/UiSounds.java|pick|98	same	velo-ui ui_sounds.rs	read in the earlier audit (variant choice)
-ui/UiMotion.java|holds3d|257	same	velo-ui ui_motion.rs	
+ui/UiSounds.java|pick|98	same	qrx-ui ui_sounds.rs	read in the earlier audit (variant choice)
+ui/UiMotion.java|holds3d|257	same	qrx-ui ui_motion.rs	
 ui/LauncherCaches.java|trimAll|35	same	res::trim	
 ui/TopBar.java|buildSidebar|178	shown-never		GAPS.md E: the old sidebar is built and never added; NavRail is the real one
 ui/TopBar.java|navRow|293	shown-never		old sidebar
@@ -136,96 +136,96 @@ ui/TestingView.java|testRow|280	dead		GAPS.md E: the page is unreachable (the na
 ui/TestingView.java|testersCard|357	dead		GAPS.md E: the page is unreachable (the nav row opens the Tester window)
 ui/TestingView.java|statChip|414	dead		GAPS.md E: the page is unreachable (the nav row opens the Tester window)
 ui/TestingView.java|section|439	dead		GAPS.md E: the page is unreachable (the nav row opens the Tester window)
-ClassPreloader.java|*|*	jvm	velo-system native_memory / render_gate	JavaFX / JVM only (GAPS.md C)
-ui/FxStallWatchdog.java|*|*	jvm	velo-system native_memory / render_gate	JavaFX / JVM only (GAPS.md C)
-ui/RenderGate.java|*|*	jvm	velo-system native_memory / render_gate	JavaFX / JVM only (GAPS.md C)
-ui/NativeWindowDrag.java|*|*	jvm	velo-system native_memory / render_gate	JavaFX / JVM only (GAPS.md C)
-NativeCrashCheck.java|*|*	jvm	velo-system native_memory / render_gate	JavaFX / JVM only (GAPS.md C)
-NativeMemory.java|*|*	jvm	velo-system native_memory / render_gate	JavaFX / JVM only (GAPS.md C)
+ClassPreloader.java|*|*	jvm	qrx-system native_memory / render_gate	JavaFX / JVM only (GAPS.md C)
+ui/FxStallWatchdog.java|*|*	jvm	qrx-system native_memory / render_gate	JavaFX / JVM only (GAPS.md C)
+ui/RenderGate.java|*|*	jvm	qrx-system native_memory / render_gate	JavaFX / JVM only (GAPS.md C)
+ui/NativeWindowDrag.java|*|*	jvm	qrx-system native_memory / render_gate	JavaFX / JVM only (GAPS.md C)
+NativeCrashCheck.java|*|*	jvm	qrx-system native_memory / render_gate	JavaFX / JVM only (GAPS.md C)
+NativeMemory.java|*|*	jvm	qrx-system native_memory / render_gate	JavaFX / JVM only (GAPS.md C)
 ui/Clipboards.java|*|*	jvm	widgets web_code::copy	AWT / clip.exe fallbacks (GAPS.md C); the engine has its own clipboard
-data/GifFrames.java|*|*	jvm	velo-ui gif decoder	ImageIO metadata walking (GAPS.md C)
-ui/PlayerSkin3DView.java|*|*	jvm	velo-ui skin3d	JavaFX TriangleMesh building; the engine has its own 3D (checked by eye + engine gate)
+data/GifFrames.java|*|*	jvm	qrx-ui gif decoder	ImageIO metadata walking (GAPS.md C)
+ui/PlayerSkin3DView.java|*|*	jvm	qrx-ui skin3d	JavaFX TriangleMesh building; the engine has its own 3D (checked by eye + engine gate)
 ui/VersionArt.java|*|*	jvm	screens/version_art.rs	ray-traced fallback pictures; the Blender pictures are bundled for every version (GAPS.md C)
 ui/VoxelArt.java|*|*	jvm		ray tracer for the fallback pictures
 ui/ParticleBackground.java|*|*	dead		unused in Java
-ui/PromoCapture.java|*|*	dev		-Dvelo.promo
+ui/PromoCapture.java|*|*	dev		-Dqrx.promo
 ui/OwnerPreviews.java|*|*	jvm	owner/previews	thread / LRU plumbing of the owner panel previews
 ui/PetSheetView.java|*|*	layout	screens/pets (sheet viewer)	
-ui/FlatSkin.java|*|*	layout	velo-ui skin flat render	pixel code, compared by the Home / Store pictures
+ui/FlatSkin.java|*|*	layout	qrx-ui skin flat render	pixel code, compared by the Home / Store pictures
 ui/PlayerHeadView.java|*|*	layout	widgets::head	
-ui/AuraFx.java|*|*	layout	velo-ui aura_fx	aura stills compared by eye (parity doc)
-ui/Wings3D.java|*|*	layout	velo-ui wings3d	
-ui/glass/Backdrop.java|*|*	layout	velo-ui glass backdrop	
-ui/glass/Glass.java|*|*	layout	velo-ui glass	
+ui/AuraFx.java|*|*	layout	qrx-ui aura_fx	aura stills compared by eye (parity doc)
+ui/Wings3D.java|*|*	layout	qrx-ui wings3d	
+ui/glass/Backdrop.java|*|*	layout	qrx-ui glass backdrop	
+ui/glass/Glass.java|*|*	layout	qrx-ui glass	
 ui/RidgelineView.java|*|*	layout	screens/advent.rs, shell backdrop	
 ui/CoverImageView.java|*|*	layout	widgets::cover	
 ui/NamePreview.java|*|*	layout	locker/name_preview.rs	
-ui/VeloColorPicker.java|*|*	layout	screens/velo_color_picker.rs	picker pixels
-launch/AppUpdate.java|*|*	gate	velo-system updater	gate/system/run.py (90 scenarios)
-launch/UpdateService.java|*|*	gate	velo-system updater	gate/system/run.py (90 scenarios)
-launch/AssetInstaller.java|*|*	gate	velo-core launch / velo-system	gate/launch.py: byte-identical command and files in mods/ on 11 cases
-launch/FabricApiInstaller.java|*|*	gate	velo-core launch / velo-system	gate/launch.py: byte-identical command and files in mods/ on 11 cases
-launch/FabricMetaService.java|*|*	gate	velo-core launch / velo-system	gate/launch.py: byte-identical command and files in mods/ on 11 cases
-launch/FirstRunOptions.java|*|*	gate	velo-core launch / velo-system	gate/launch.py: byte-identical command and files in mods/ on 11 cases
-launch/ForeignClientJars.java|*|*	gate	velo-core launch / velo-system	gate/launch.py: byte-identical command and files in mods/ on 11 cases
-launch/GameDataPaths.java|*|*	gate	velo-core launch / velo-system	gate/launch.py: byte-identical command and files in mods/ on 11 cases
-launch/GameJars.java|*|*	gate	velo-core launch / velo-system	gate/launch.py: byte-identical command and files in mods/ on 11 cases
-launch/GameLauncher.java|*|*	gate	velo-core launch / velo-system	gate/launch.py: byte-identical command and files in mods/ on 11 cases
-launch/GameVersion.java|*|*	gate	velo-core launch / velo-system	gate/launch.py: byte-identical command and files in mods/ on 11 cases
-launch/GraphicsApi.java|*|*	gate	velo-core launch / velo-system	gate/launch.py: byte-identical command and files in mods/ on 11 cases
-launch/ImmediatelyFastConfig.java|*|*	gate	velo-core launch / velo-system	gate/launch.py: byte-identical command and files in mods/ on 11 cases
-launch/LegacyOptions.java|*|*	gate	velo-core launch / velo-system	gate/launch.py: byte-identical command and files in mods/ on 11 cases
-launch/LibraryResolver.java|*|*	gate	velo-core launch / velo-system	gate/launch.py: byte-identical command and files in mods/ on 11 cases
-launch/LoaderVersions.java|*|*	gate	velo-core launch / velo-system	gate/launch.py: byte-identical command and files in mods/ on 11 cases
-launch/MemoryPlanner.java|*|*	gate	velo-core launch / velo-system	gate/launch.py: byte-identical command and files in mods/ on 11 cases
-launch/MetaCache.java|*|*	gate	velo-core launch / velo-system	gate/launch.py: byte-identical command and files in mods/ on 11 cases
-launch/MojangVersionService.java|*|*	gate	velo-core launch / velo-system	gate/launch.py: byte-identical command and files in mods/ on 11 cases
-launch/NativesExtractor.java|*|*	gate	velo-core launch / velo-system	gate/launch.py: byte-identical command and files in mods/ on 11 cases
-launch/OsRules.java|*|*	gate	velo-core launch / velo-system	gate/launch.py: byte-identical command and files in mods/ on 11 cases
-launch/PerformanceModsInstaller.java|*|*	gate	velo-core launch / velo-system	gate/launch.py: byte-identical command and files in mods/ on 11 cases
-launch/PlusAddons.java|*|*	gate	velo-core launch / velo-system	gate/launch.py: byte-identical command and files in mods/ on 11 cases
-launch/VerifiedFileIndex.java|*|*	gate	velo-core launch / velo-system	gate/launch.py: byte-identical command and files in mods/ on 11 cases
-launch/JavaRuntimeFallback.java|*|*	pending	velo-core java	the copy path is not run by the launch gate
-doctor/CrashAnalyzer.java|*|*	gate	velo-doctor	gate/doctor/run.py: 337 synthetic + 201 replayed cases identical
-doctor/Doctor.java|*|*	gate	velo-doctor	gate/doctor/run.py: 337 synthetic + 201 replayed cases identical
-doctor/FixRunner.java|*|*	gate	velo-doctor	gate/doctor/run.py: 337 synthetic + 201 replayed cases identical
-doctor/ModScanner.java|*|*	gate	velo-doctor	gate/doctor/run.py: 337 synthetic + 201 replayed cases identical
-doctor/Planner.java|*|*	gate	velo-doctor	gate/doctor/run.py: 337 synthetic + 201 replayed cases identical
-doctor/Rules.java|*|*	gate	velo-doctor	gate/doctor/run.py: 337 synthetic + 201 replayed cases identical
-doctor/Snapshot.java|*|*	gate	velo-doctor	gate/doctor/run.py: 337 synthetic + 201 replayed cases identical
-data/AuraCatalog.java|*|*	gate	velo-core data	gate/data.sh, gate/datalayer.sh: 25 files byte for byte
-data/ClientImport.java|*|*	gate	velo-core data	gate/data.sh, gate/datalayer.sh: 25 files byte for byte
-data/DatapackRegistry.java|*|*	gate	velo-core data	gate/data.sh, gate/datalayer.sh: 25 files byte for byte
-data/EmoteCatalog.java|*|*	gate	velo-core data	gate/data.sh, gate/datalayer.sh: 25 files byte for byte
-data/KillFxCatalog.java|*|*	gate	velo-core data	gate/data.sh, gate/datalayer.sh: 25 files byte for byte
-data/LauncherSettings.java|*|*	gate	velo-core data	gate/data.sh, gate/datalayer.sh: 25 files byte for byte
-data/OgBadgeSetting.java|*|*	gate	velo-core data	gate/data.sh, gate/datalayer.sh: 25 files byte for byte
-data/PetsSetting.java|*|*	gate	velo-core data	gate/data.sh, gate/datalayer.sh: 25 files byte for byte
-data/PlayTimeStore.java|*|*	gate	velo-core data	gate/data.sh, gate/datalayer.sh: 25 files byte for byte
-data/PlusBadgeSetting.java|*|*	gate	velo-core data	gate/data.sh, gate/datalayer.sh: 25 files byte for byte
-data/QuickLaunchStore.java|*|*	gate	velo-core data	gate/data.sh, gate/datalayer.sh: 25 files byte for byte
-data/SavedServerStore.java|*|*	gate	velo-core data	gate/data.sh, gate/datalayer.sh: 25 files byte for byte
-data/VeloPaths.java|*|*	gate	velo-core data	gate/data.sh, gate/datalayer.sh: 25 files byte for byte
-data/WingsCatalog.java|*|*	gate	velo-core data	gate/data.sh, gate/datalayer.sh: 25 files byte for byte
-theme/LauncherCustomThemeStore.java|*|*	gate	velo-core data	gate/data.sh, gate/datalayer.sh: 25 files byte for byte
-theme/ThemeRadii.java|*|*	gate	velo-core data	gate/data.sh, gate/datalayer.sh: 25 files byte for byte
-instance/BuiltinIcons.java|*|*	gate	velo-core data	gate/data.sh, gate/datalayer.sh: 25 files byte for byte
-instance/ProfileArchive.java|*|*	gate	velo-core data	gate/data.sh, gate/datalayer.sh: 25 files byte for byte
-AppVersion.java|*|*	gate	velo-core data	gate/data.sh, gate/datalayer.sh: 25 files byte for byte
-world/NbtReader.java|*|*	gate	velo-core world	worlds / NBT gate
-net/MotdText.java|*|*	gate	velo-net motd	net gate (MOTD)
-net/ServerPinger.java|*|*	gate	velo-net pinger	net gate (pinger)
-auth/MicrosoftAuth.java|*|*	gate	velo-net auth	gate/net: device-code flow against a fake server
-social/StoreApi.java|*|*	gate	velo-net store	gate/net/run.py
-social/TesterApi.java|*|*	gate	velo-net tester	gate/net/run.py
-sandbox/Arcade.java|*|*	gate	velo-world	gate/world: 2.8 million state lines, audio bit-identical, frames, controls, co-op
-sandbox/ChipAudio.java|*|*	gate	velo-world	gate/world: 2.8 million state lines, audio bit-identical, frames, controls, co-op
-sandbox/Coop.java|*|*	gate	velo-world	gate/world: 2.8 million state lines, audio bit-identical, frames, controls, co-op
-sandbox/Liquids.java|*|*	gate	velo-world	gate/world: 2.8 million state lines, audio bit-identical, frames, controls, co-op
-sandbox/SnakeGame.java|*|*	gate	velo-world	gate/world: 2.8 million state lines, audio bit-identical, frames, controls, co-op
-sandbox/WorldGame.java|*|*	gate	velo-world	gate/world: 2.8 million state lines, audio bit-identical, frames, controls, co-op
-modrinth/ModrinthClient.java|*|*	pending	velo-core modrinth	parity doc: Modrinth has no gate yet
-modpack/ModpackInstaller.java|*|*	pending	velo-core modpack	no gate
+ui/QrxColorPicker.java|*|*	layout	screens/qrx_color_picker.rs	picker pixels
+launch/AppUpdate.java|*|*	gate	qrx-system updater	gate/system/run.py (90 scenarios)
+launch/UpdateService.java|*|*	gate	qrx-system updater	gate/system/run.py (90 scenarios)
+launch/AssetInstaller.java|*|*	gate	qrx-core launch / qrx-system	gate/launch.py: byte-identical command and files in mods/ on 11 cases
+launch/FabricApiInstaller.java|*|*	gate	qrx-core launch / qrx-system	gate/launch.py: byte-identical command and files in mods/ on 11 cases
+launch/FabricMetaService.java|*|*	gate	qrx-core launch / qrx-system	gate/launch.py: byte-identical command and files in mods/ on 11 cases
+launch/FirstRunOptions.java|*|*	gate	qrx-core launch / qrx-system	gate/launch.py: byte-identical command and files in mods/ on 11 cases
+launch/ForeignClientJars.java|*|*	gate	qrx-core launch / qrx-system	gate/launch.py: byte-identical command and files in mods/ on 11 cases
+launch/GameDataPaths.java|*|*	gate	qrx-core launch / qrx-system	gate/launch.py: byte-identical command and files in mods/ on 11 cases
+launch/GameJars.java|*|*	gate	qrx-core launch / qrx-system	gate/launch.py: byte-identical command and files in mods/ on 11 cases
+launch/GameLauncher.java|*|*	gate	qrx-core launch / qrx-system	gate/launch.py: byte-identical command and files in mods/ on 11 cases
+launch/GameVersion.java|*|*	gate	qrx-core launch / qrx-system	gate/launch.py: byte-identical command and files in mods/ on 11 cases
+launch/GraphicsApi.java|*|*	gate	qrx-core launch / qrx-system	gate/launch.py: byte-identical command and files in mods/ on 11 cases
+launch/ImmediatelyFastConfig.java|*|*	gate	qrx-core launch / qrx-system	gate/launch.py: byte-identical command and files in mods/ on 11 cases
+launch/LegacyOptions.java|*|*	gate	qrx-core launch / qrx-system	gate/launch.py: byte-identical command and files in mods/ on 11 cases
+launch/LibraryResolver.java|*|*	gate	qrx-core launch / qrx-system	gate/launch.py: byte-identical command and files in mods/ on 11 cases
+launch/LoaderVersions.java|*|*	gate	qrx-core launch / qrx-system	gate/launch.py: byte-identical command and files in mods/ on 11 cases
+launch/MemoryPlanner.java|*|*	gate	qrx-core launch / qrx-system	gate/launch.py: byte-identical command and files in mods/ on 11 cases
+launch/MetaCache.java|*|*	gate	qrx-core launch / qrx-system	gate/launch.py: byte-identical command and files in mods/ on 11 cases
+launch/MojangVersionService.java|*|*	gate	qrx-core launch / qrx-system	gate/launch.py: byte-identical command and files in mods/ on 11 cases
+launch/NativesExtractor.java|*|*	gate	qrx-core launch / qrx-system	gate/launch.py: byte-identical command and files in mods/ on 11 cases
+launch/OsRules.java|*|*	gate	qrx-core launch / qrx-system	gate/launch.py: byte-identical command and files in mods/ on 11 cases
+launch/PerformanceModsInstaller.java|*|*	gate	qrx-core launch / qrx-system	gate/launch.py: byte-identical command and files in mods/ on 11 cases
+launch/PlusAddons.java|*|*	gate	qrx-core launch / qrx-system	gate/launch.py: byte-identical command and files in mods/ on 11 cases
+launch/VerifiedFileIndex.java|*|*	gate	qrx-core launch / qrx-system	gate/launch.py: byte-identical command and files in mods/ on 11 cases
+launch/JavaRuntimeFallback.java|*|*	pending	qrx-core java	the copy path is not run by the launch gate
+doctor/CrashAnalyzer.java|*|*	gate	qrx-doctor	gate/doctor/run.py: 337 synthetic + 201 replayed cases identical
+doctor/Doctor.java|*|*	gate	qrx-doctor	gate/doctor/run.py: 337 synthetic + 201 replayed cases identical
+doctor/FixRunner.java|*|*	gate	qrx-doctor	gate/doctor/run.py: 337 synthetic + 201 replayed cases identical
+doctor/ModScanner.java|*|*	gate	qrx-doctor	gate/doctor/run.py: 337 synthetic + 201 replayed cases identical
+doctor/Planner.java|*|*	gate	qrx-doctor	gate/doctor/run.py: 337 synthetic + 201 replayed cases identical
+doctor/Rules.java|*|*	gate	qrx-doctor	gate/doctor/run.py: 337 synthetic + 201 replayed cases identical
+doctor/Snapshot.java|*|*	gate	qrx-doctor	gate/doctor/run.py: 337 synthetic + 201 replayed cases identical
+data/AuraCatalog.java|*|*	gate	qrx-core data	gate/data.sh, gate/datalayer.sh: 25 files byte for byte
+data/ClientImport.java|*|*	gate	qrx-core data	gate/data.sh, gate/datalayer.sh: 25 files byte for byte
+data/DatapackRegistry.java|*|*	gate	qrx-core data	gate/data.sh, gate/datalayer.sh: 25 files byte for byte
+data/EmoteCatalog.java|*|*	gate	qrx-core data	gate/data.sh, gate/datalayer.sh: 25 files byte for byte
+data/KillFxCatalog.java|*|*	gate	qrx-core data	gate/data.sh, gate/datalayer.sh: 25 files byte for byte
+data/LauncherSettings.java|*|*	gate	qrx-core data	gate/data.sh, gate/datalayer.sh: 25 files byte for byte
+data/OgBadgeSetting.java|*|*	gate	qrx-core data	gate/data.sh, gate/datalayer.sh: 25 files byte for byte
+data/PetsSetting.java|*|*	gate	qrx-core data	gate/data.sh, gate/datalayer.sh: 25 files byte for byte
+data/PlayTimeStore.java|*|*	gate	qrx-core data	gate/data.sh, gate/datalayer.sh: 25 files byte for byte
+data/PlusBadgeSetting.java|*|*	gate	qrx-core data	gate/data.sh, gate/datalayer.sh: 25 files byte for byte
+data/QuickLaunchStore.java|*|*	gate	qrx-core data	gate/data.sh, gate/datalayer.sh: 25 files byte for byte
+data/SavedServerStore.java|*|*	gate	qrx-core data	gate/data.sh, gate/datalayer.sh: 25 files byte for byte
+data/QrxPaths.java|*|*	gate	qrx-core data	gate/data.sh, gate/datalayer.sh: 25 files byte for byte
+data/WingsCatalog.java|*|*	gate	qrx-core data	gate/data.sh, gate/datalayer.sh: 25 files byte for byte
+theme/LauncherCustomThemeStore.java|*|*	gate	qrx-core data	gate/data.sh, gate/datalayer.sh: 25 files byte for byte
+theme/ThemeRadii.java|*|*	gate	qrx-core data	gate/data.sh, gate/datalayer.sh: 25 files byte for byte
+instance/BuiltinIcons.java|*|*	gate	qrx-core data	gate/data.sh, gate/datalayer.sh: 25 files byte for byte
+instance/ProfileArchive.java|*|*	gate	qrx-core data	gate/data.sh, gate/datalayer.sh: 25 files byte for byte
+AppVersion.java|*|*	gate	qrx-core data	gate/data.sh, gate/datalayer.sh: 25 files byte for byte
+world/NbtReader.java|*|*	gate	qrx-core world	worlds / NBT gate
+net/MotdText.java|*|*	gate	qrx-net motd	net gate (MOTD)
+net/ServerPinger.java|*|*	gate	qrx-net pinger	net gate (pinger)
+auth/MicrosoftAuth.java|*|*	gate	qrx-net auth	gate/net: device-code flow against a fake server
+social/StoreApi.java|*|*	gate	qrx-net store	gate/net/run.py
+social/TesterApi.java|*|*	gate	qrx-net tester	gate/net/run.py
+sandbox/Arcade.java|*|*	gate	qrx-world	gate/world: 2.8 million state lines, audio bit-identical, frames, controls, co-op
+sandbox/ChipAudio.java|*|*	gate	qrx-world	gate/world: 2.8 million state lines, audio bit-identical, frames, controls, co-op
+sandbox/Coop.java|*|*	gate	qrx-world	gate/world: 2.8 million state lines, audio bit-identical, frames, controls, co-op
+sandbox/Liquids.java|*|*	gate	qrx-world	gate/world: 2.8 million state lines, audio bit-identical, frames, controls, co-op
+sandbox/SnakeGame.java|*|*	gate	qrx-world	gate/world: 2.8 million state lines, audio bit-identical, frames, controls, co-op
+sandbox/WorldGame.java|*|*	gate	qrx-world	gate/world: 2.8 million state lines, audio bit-identical, frames, controls, co-op
+modrinth/ModrinthClient.java|*|*	pending	qrx-core modrinth	parity doc: Modrinth has no gate yet
+modpack/ModpackInstaller.java|*|*	pending	qrx-core modpack	no gate
 ui/StoreView.java|*|*	layout	screens/store/*	page boxes in the parity doc; the openX / openCoins methods are the Host callbacks LauncherApp implements (show*Detail, showCoins)
 ui/AuraDetailView.java|*|*	layout	screens/store/*	page boxes in the parity doc; the openX / openCoins methods are the Host callbacks LauncherApp implements (show*Detail, showCoins)
 ui/EmoteDetailView.java|*|*	layout	screens/store/*	page boxes in the parity doc; the openX / openCoins methods are the Host callbacks LauncherApp implements (show*Detail, showCoins)
@@ -267,7 +267,7 @@ LauncherApp.java|homeBackgroundRow|3160	same	screens/settings.rs background_row	
 LauncherApp.java|profileMenuItems|4005	same	profiles.rs menu_items	same entries, order and separators; Memory & Java settings saves and re-runs the page
 LauncherApp.java|showAccountProfile|4103	layout	screens/account/profile.rs	page boxes 114/114; handlers not read
 LauncherApp.java|showFriends|4734	same	screens/social/friends.rs show	party column when wider than 980 px; Java sets friendsTabParty = null before the first layout, so showParty never forces it there (bug LauncherApp.java:4777-4783, harmless: the minimum window is 1240)
-LauncherApp.java|clickFriendRow|4789	dev		-Dvelo.friendsFlicker
+LauncherApp.java|clickFriendRow|4789	dev		-Dqrx.friendsFlicker
 LauncherApp.java|discoverJoiner|4987	same	screens/servers.rs joiner	server join, hosted world, reward preview (aura / catalog / partner item)
 LauncherApp.java|newsHost|5126	same	screens/news/view.rs, app.rs set_news_feed	seen(feed) refreshes the badge
 LauncherApp.java|showCosmetics|5184	fixed	screens/locker/view.rs show, refresh_owned	refreshOwned now redraws whatever page is open (Java captures currentPage), not only the Locker; wing catalog refresh forgets the preview cache
@@ -296,41 +296,41 @@ LauncherApp.java|updateActions|7140	same	screens/update_popup.rs actions	Maybe l
 LauncherApp.java|showSettings|7223	fixed	screens/settings.rs	manual update check now sets available / required update and redraws the bell (Java does, Rust only showed the dialog); test channel clears the pending update; Instant Play toggle uses park_later (was tick)
 LauncherApp.java|playedLine|3501	dead		only feeds Header.meta, which InstanceDetailView never reads
 ui/VersionDropdown.java|versionsFor|156	same	version_migration.rs newest_first	sorted by date, newest first
-modrinth/ModrinthClient.java|versionByFileSha1|189	same	velo-core modrinth.rs version_by_sha1	
+modrinth/ModrinthClient.java|versionByFileSha1|189	same	qrx-core modrinth.rs version_by_sha1	
 modrinth/ModrinthClient.java|galleryOrEmpty|237	same	Option<Vec>	
 modrinth/ModrinthClient.java|categoriesOrEmpty|241	same	Option<Vec>	
 modrinth/ModrinthClient.java|singleFacet|254	same	search facets built with serde_json	
 modrinth/ModrinthClient.java|wrapArray|261	same	get::<Vec<_>>	
 modrinth/ModrinthClient.java|postRaw|303	same	modrinth.rs send(body)	429 wait (X-Ratelimit-Reset / Retry-After, 1..20 s, 3 tries), HTTP >= 400 error text
 modrinth/ModrinthClient.java|versionsByFileSha1|343	same	modrinth.rs versions_by_sha1	
-modpack/ModpackInstaller.java|extractOverrides|96	pending	velo-core modpack	no gate, not read
-launch/JavaRuntimeFallback.java|ensureAvailable|51	pending	velo-core java	the copy path is not run by the launch gate, not read
-launch/JavaRuntimeFallback.java|readMarker|102	pending	velo-core java	the copy path is not run by the launch gate, not read
-launch/JavaRuntimeFallback.java|deleteRecursively|110	pending	velo-core java	the copy path is not run by the launch gate, not read
-launch/JavaRuntimeFallback.java|copyRuntimeTree|121	pending	velo-core java	the copy path is not run by the launch gate, not read
-modpack/ModpackInstaller.java|extractOverrides|96	same	velo-core modpack.rs extract_prefixed	overrides/ then client-overrides/ (wins), blank and escaping paths skipped
-launch/JavaRuntimeFallback.java|ensureAvailable|51	differs	velo-core java runtimes	copies the launcher's own bundled JVM; the Rust launcher has no JVM to copy, the Java choice per version is verified by the launch gate
+modpack/ModpackInstaller.java|extractOverrides|96	pending	qrx-core modpack	no gate, not read
+launch/JavaRuntimeFallback.java|ensureAvailable|51	pending	qrx-core java	the copy path is not run by the launch gate, not read
+launch/JavaRuntimeFallback.java|readMarker|102	pending	qrx-core java	the copy path is not run by the launch gate, not read
+launch/JavaRuntimeFallback.java|deleteRecursively|110	pending	qrx-core java	the copy path is not run by the launch gate, not read
+launch/JavaRuntimeFallback.java|copyRuntimeTree|121	pending	qrx-core java	the copy path is not run by the launch gate, not read
+modpack/ModpackInstaller.java|extractOverrides|96	same	qrx-core modpack.rs extract_prefixed	overrides/ then client-overrides/ (wins), blank and escaping paths skipped
+launch/JavaRuntimeFallback.java|ensureAvailable|51	differs	qrx-core java runtimes	copies the launcher's own bundled JVM; the Rust launcher has no JVM to copy, the Java choice per version is verified by the launch gate
 launch/JavaRuntimeFallback.java|readMarker|102	differs		part of the JVM copy
 launch/JavaRuntimeFallback.java|deleteRecursively|110	differs		part of the JVM copy
 launch/JavaRuntimeFallback.java|copyRuntimeTree|121	differs		part of the JVM copy
-data/ClientImport.java|modrinthVersion|811	pending	velo-core client_import	parity doc: client import built, Modrinth lookups not verified
-data/ClientImport.java|countWorlds|78	pending	velo-core client_import	client import is built, not compared with Java beyond the page boxes
-launch/GameLauncher.java|launchParked|71	pending	velo-system instant_play	Instant Play is tested with stand-in processes only (parity doc)
-launch/GameLauncher.java|startProcess|229	gate	velo-core launch, velo-system game	gate/launch.py compares the command line it builds; starting the real process is not run by a gate
-launch/UpdateService.java|macArch|402	pending	velo-system updater	macOS untested (parity doc)
-launch/UpdateService.java|runInstallerTracked|420	pending	velo-system updater	the system gate covers Linux decisions, not a real installer run
+data/ClientImport.java|modrinthVersion|811	pending	qrx-core client_import	parity doc: client import built, Modrinth lookups not verified
+data/ClientImport.java|countWorlds|78	pending	qrx-core client_import	client import is built, not compared with Java beyond the page boxes
+launch/GameLauncher.java|launchParked|71	pending	qrx-system instant_play	Instant Play is tested with stand-in processes only (parity doc)
+launch/GameLauncher.java|startProcess|229	gate	qrx-core launch, qrx-system game	gate/launch.py compares the command line it builds; starting the real process is not run by a gate
+launch/UpdateService.java|macArch|402	pending	qrx-system updater	macOS untested (parity doc)
+launch/UpdateService.java|runInstallerTracked|420	pending	qrx-system updater	the system gate covers Linux decisions, not a real installer run
 launch/AppUpdate.java|loadClass|438	jvm		the JVM hop into launcher-app/<v> (class loading)
 launch/AppUpdate.java|installedJavaOptions|315	jvm		JVM options of the installed app folder (GAPS.md C: "needs another JavaFX")
-launch/AppUpdate.java|writeRetry|192	pending	velo-system updater	Windows file-lock retries; the system gate runs on Linux only
-launch/AppUpdate.java|deleteRetry|215	pending	velo-system updater	Windows file-lock retries; the system gate runs on Linux only
-launch/AppUpdate.java|deleteTreeRetry|229	pending	velo-system updater	Windows file-lock retries; the system gate runs on Linux only
-launch/NativesExtractor.java|deleteRetrying|102	pending	velo-core natives	Windows file-lock retry; not run on Linux
-launch/PlusAddons.java|disableMismatched|241	pending	velo-core plus_addons	parity doc: add-on server sync not verified
+launch/AppUpdate.java|writeRetry|192	pending	qrx-system updater	Windows file-lock retries; the system gate runs on Linux only
+launch/AppUpdate.java|deleteRetry|215	pending	qrx-system updater	Windows file-lock retries; the system gate runs on Linux only
+launch/AppUpdate.java|deleteTreeRetry|229	pending	qrx-system updater	Windows file-lock retries; the system gate runs on Linux only
+launch/NativesExtractor.java|deleteRetrying|102	pending	qrx-core natives	Windows file-lock retry; not run on Linux
+launch/PlusAddons.java|disableMismatched|241	pending	qrx-core plus_addons	parity doc: add-on server sync not verified
 theme/ThemeRadii.java|update|55	jvm		extra JavaFX stylesheet for corner sizes; the engine reads the radius directly (GAPS.md C)
 AppVersion.java|load|25	jvm	env.app_version	the version comes from the build, not a resource file
 AppVersion.java|loadDev|41	jvm	env.dev	
 LauncherApp.java|refreshHomeForAccount|2574	fixed	home/mod.rs refresh_for_account, TAG_NAME, home_player::account_changed	tourParty condition; the name tag changes only when the user name differs (homeTagName); a stale skin of an earlier switch is dropped (Java: session != now)
-LauncherApp.java|showHome|2383	fixed	screens/home/mod.rs show	party lobby / party chat also with -Dvelo.tourParty and no session
+LauncherApp.java|showHome|2383	fixed	screens/home/mod.rs show	party lobby / party chat also with -Dqrx.tourParty and no session
 LauncherApp.java|showAccountProfile|4103	same	screens/account/profile.rs show, reload	goBack -> Home, openLocker -> Skins, openReferrals, signOut, withFreshSession; active page ""; signed out Java still builds the page, Rust shows Home (every entry to it signs in first)
 LauncherApp.java|showCoins|5380	same	screens/store/coins.rs	links: Store (featured tab), referrals, Plus; active page "store"
 LauncherApp.java|showAuraDetail|5264	same	screens/store/item_pages.rs present	sets the current page to itself, active page "store", back -> Store, openCoins -> coins
@@ -381,11 +381,11 @@ ui/AccountProfileView.java|openReferrals|81	same	screens/account/profile.rs	inte
 ui/AccountProfileView.java|buildMostPlayed|430	same	screens/account/profile.rs most_played	read: top 4 by play time (stable sort), bar width max(8, 260 * ms / top), empty text
 ui/AdventCalendar.java|rootMessage|482	same	screens/advent.rs open_today	the error text (Java: root cause message, fallback "Couldn't open the door") - Rust gets the text from the claim call
 ui/AuraDetailView.java|settingsPanel|92	same	screens/store/item_pages.rs aura_settings_panel, colour_swatches	read: slider text + live update, settings written on mouse / key release, swatch border, QRX_ colour picker as custom colour
-ui/AuraFx.java|diskStamp|197	differs	velo-ui aura_fx.rs	stills are kept in memory only (Java also saves them as PNGs in cache/fx-stills; drawing takes milliseconds here)
-ui/AuraFx.java|diskFile|217	differs	velo-ui aura_fx.rs	see diskStamp
-ui/AuraFx.java|projectKill|348	gate	velo-ui aura_fx.rs burst_sprites	kill effect stills: gate/ui/aurafx.sh + effects.sh (every draw call bit-identical)
-ui/AuraFx.java|facingFor|637	gate	velo-ui aura_fx.rs	same formula (|-nx sin + nz cos|); aurafx.sh stills
-ui/AuraFx.java|clipHalf|785	gate	velo-ui aura_fx.rs	front / back half clip of ground pieces; aurafx.sh stills
+ui/AuraFx.java|diskStamp|197	differs	qrx-ui aura_fx.rs	stills are kept in memory only (Java also saves them as PNGs in cache/fx-stills; drawing takes milliseconds here)
+ui/AuraFx.java|diskFile|217	differs	qrx-ui aura_fx.rs	see diskStamp
+ui/AuraFx.java|projectKill|348	gate	qrx-ui aura_fx.rs burst_sprites	kill effect stills: gate/ui/aurafx.sh + effects.sh (every draw call bit-identical)
+ui/AuraFx.java|facingFor|637	gate	qrx-ui aura_fx.rs	same formula (|-nx sin + nz cos|); aurafx.sh stills
+ui/AuraFx.java|clipHalf|785	gate	qrx-ui aura_fx.rs	front / back half clip of ground pieces; aurafx.sh stills
 ui/BugReportDialog.java|orEmpty|399	same		null -> ""
 ui/ClientImportView.java|segment|559	same	screens/client_import.rs segment_style	same style string
 ui/CosmeticUi.java|viewerFrames|135	same	screens/cosmetic_ui.rs viewer_frames_async	HD frames memoised per cape ("lib:<id>")
@@ -436,10 +436,10 @@ ui/PlayerHeadView.java|hasTransparency|61	same	screens/widgets.rs head_view	alph
 ui/PlayerHeadView.java|blitLayer|73	same	widgets.rs head_view	nearest scale, skip alpha < 13 on the hat layer
 ui/ProjectDetailView.java|statLabel|284	fixed	screens/instance/project_detail.rs build, stat, heading, version_row	the page set no text colour at all (Java: the theme's text colour on the stats, description, category chips, headings, body and version rows)
 ui/ProjectDetailView.java|accent|341	same	screens/instance/project_detail.rs	accent colour of the theme
-ui/RemoteIconLoader.java|load|46	fixed	velo-net icons.rs fetch, screens/instance/packs.rs icon_view	the icon cache is back (Java keeps the last 250 per process; every list redraw fetched the icon again)
-ui/RemoteIconLoader.java|fetchAndDecode|67	same	velo-net icons.rs fetch	GET (15 s), status >= 400 -> none, any image format
-ui/RidgelineView.java|watchWindow|144	same	velo-ui ridgeline_view.rs sync_running	runs while shown and not minimised, suspended while covered
-ui/RidgelineView.java|buildWinter|192	same	velo-ui ridgeline_view.rs rebuild	village scene + player with a Santa hat standing on the snow, 1.7 s bob; run state as sync_running
+ui/RemoteIconLoader.java|load|46	fixed	qrx-net icons.rs fetch, screens/instance/packs.rs icon_view	the icon cache is back (Java keeps the last 250 per process; every list redraw fetched the icon again)
+ui/RemoteIconLoader.java|fetchAndDecode|67	same	qrx-net icons.rs fetch	GET (15 s), status >= 400 -> none, any image format
+ui/RidgelineView.java|watchWindow|144	same	qrx-ui ridgeline_view.rs sync_running	runs while shown and not minimised, suspended while covered
+ui/RidgelineView.java|buildWinter|192	same	qrx-ui ridgeline_view.rs rebuild	village scene + player with a Santa hat standing on the snow, 1.7 s bob; run state as sync_running
 ui/SchematicsTabView.java|buildLocalView|108	fixed	screens/instance/schematics_tab.rs local_view	read; "Open folder" error dialog as in the datapacks tab
 ui/SchematicsTabView.java|buildFileRow|238	same	screens/instance/schematics_tab.rs file_row	read
 ui/SchematicsTabView.java|buildDependencyBanner|302	same	screens/instance/schematics_tab.rs dependency_banner	read
@@ -455,19 +455,19 @@ ui/TesterWindow.java|openReportDialog|533	differs	screens/tester/report.rs open_
 ui/TesterWindow.java|reportPage|554	same	screens/tester/report.rs page	read: type toggle, files (10 max, drop rules, 200 MB), paste, send order and texts, status lines
 ui/TesterWindow.java|stopLogs|1213	same	screens/tester/window.rs	the log viewer stops with its page
 ui/ThemeEditorView.java|colorField|350	same	screens/theme_editor.rs	picker + name + hex (t-body / t-mono)
-ui/VeloColorPicker.java|pickSv|173	same	screens/velo_color_picker.rs	sat = x / 216, bri = 1 - y / 140, clamped
-ui/VeloColorPicker.java|pickHue|179	same	screens/velo_color_picker.rs	hue = x / 216 * 360
-ui/VeloColorPicker.java|drawSv|228	same	screens/velo_color_picker.rs	one bulk image per hue, ring black when bright and pale
-ui/VeloColorPicker.java|drawHueBar|258	same	screens/velo_color_picker.rs	7-stop gradient, pill
-ui/Wings3D.java|stepLiving|361	gate	velo-ui wings3d/mod.rs	wings3d.sh / wingrigs.sh (living pairs among the 41 renders)
+ui/QrxColorPicker.java|pickSv|173	same	screens/qrx_color_picker.rs	sat = x / 216, bri = 1 - y / 140, clamped
+ui/QrxColorPicker.java|pickHue|179	same	screens/qrx_color_picker.rs	hue = x / 216 * 360
+ui/QrxColorPicker.java|drawSv|228	same	screens/qrx_color_picker.rs	one bulk image per hue, ring black when bright and pale
+ui/QrxColorPicker.java|drawHueBar|258	same	screens/qrx_color_picker.rs	7-stop gradient, pill
+ui/Wings3D.java|stepLiving|361	gate	qrx-ui wings3d/mod.rs	wings3d.sh / wingrigs.sh (living pairs among the 41 renders)
 ui/WorldsTabView.java|fill|149	same	screens/instance/worlds_tab.rs refresh	read: empty text, one card per world (the card's Open button now reports a failed start in the status line)
-ui/glass/Backdrop.java|pixelView|143	gate	velo-ui glass backdrop	backdrop.sh byte for byte
+ui/glass/Backdrop.java|pixelView|143	gate	qrx-ui glass backdrop	backdrop.sh byte for byte
 ui/glass/Backdrop.java|frostedProperty|160	jvm		JavaFX property accessor
 ui/glass/Backdrop.java|geometryProperty|164	jvm		JavaFX property accessor
 ui/glass/Backdrop.java|tintProperty|168	jvm		JavaFX property accessor
-ui/glass/Backdrop.java|boxV|488	gate	velo-ui glass backdrop	backdrop.sh byte for byte
-ui/glass/Backdrop.java|plainFrostImage|555	gate	velo-ui glass backdrop	backdrop.sh byte for byte
-ui/glass/Glass.java|radiusOf|274	same	velo-ui glass/glass.rs place	own corner radius, else the install radius
+ui/glass/Backdrop.java|boxV|488	gate	qrx-ui glass backdrop	backdrop.sh byte for byte
+ui/glass/Backdrop.java|plainFrostImage|555	gate	qrx-ui glass backdrop	backdrop.sh byte for byte
+ui/glass/Glass.java|radiusOf|274	same	qrx-ui glass/glass.rs place	own corner radius, else the install radius
 ui/glass/PartyChat.java|build|52	same	screens/home/party_chat.rs create	read: leave, input (Enter / send, error as prompt), live lines, "Say hi" row, title count
 ui/glass/PartyLobby.java|placeMembers|175	same	screens/home/party_lobby.rs wrap	width listener moves the first three by STEPS * step
 ui/glass/PartyLobby.java|layoutMembers|187	fixed	screens/home/party_lobby.rs refresh	the party key (uuid, online, leader) ignores names: a rename alone neither rebuilds nor re-enters anyone

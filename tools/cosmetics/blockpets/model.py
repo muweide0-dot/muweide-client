@@ -196,7 +196,7 @@ class Skin:
 
 
 def _uid(seed):
-    return str(uuid.uuid5(uuid.NAMESPACE_URL, "velo-blockpets/" + seed))
+    return str(uuid.uuid5(uuid.NAMESPACE_URL, "qrx-blockpets/" + seed))
 
 
 class Pet:

@@ -1,8 +1,8 @@
 import java.io.DataOutputStream;
 import java.lang.reflect.Field;
 import java.util.Random;
-import net.veloclient.velo.client.cosmetics.aura.AuraEffects;
-import net.veloclient.velo.client.cosmetics.killfx.KillFxEffects;
+import net.qrxclient.qrx.client.cosmetics.aura.AuraEffects;
+import net.qrxclient.qrx.client.cosmetics.killfx.KillFxEffects;
 
 /**
  * Effects gate, Java side: every aura (seeded) and kill effect, in several settings, played frame by frame; every call

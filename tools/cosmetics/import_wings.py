@@ -38,7 +38,7 @@ import numpy as np
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[2]
-ASSETS = ROOT / "src/client/resources/assets/velo-client"
+ASSETS = ROOT / "src/client/resources/assets/qrx-client"
 TEXTURE_SIZE = 512
 
 

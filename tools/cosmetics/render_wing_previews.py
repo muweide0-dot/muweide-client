@@ -15,7 +15,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 
 ROOT = Path(__file__).resolve().parents[2]
-ASSETS = ROOT / "src/client/resources/assets/velo-client"
+ASSETS = ROOT / "src/client/resources/assets/qrx-client"
 W, H, SS = 384, 288, 3
 
 

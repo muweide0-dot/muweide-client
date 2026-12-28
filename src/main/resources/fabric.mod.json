@@ -1,6 +1,6 @@
 {
 	"schemaVersion": 1,
-	"id": "velo-client",
+	"id": "qrx-client",
 	"version": "${version}",
 	"name": "QRX_ Client",
 	"description": "Cheat-free, anti-cheat-safe all-in-one QoL/performance/server-testing client. Everything you're allowed to have, nothing you're not.",
@@ -13,24 +13,24 @@
 		"issues": "https://github.com/muweide0-dot/muweide-client/issues"
 	},
 	"license": "MIT",
-	"icon": "assets/velo-client/icon.png",
+	"icon": "assets/qrx-client/icon.png",
 	"environment": "client",
 	"mixins": [
-		"velo-client.client.mixins.json",
-		"velo-client.client.optional.mixins.json",
-		"velo-client.features.mixins.json",
-		"velo-client.preview.mixins.json",
-		"velo-client.devbuild.mixins.json"${dev_mixins}
+		"qrx-client.client.mixins.json",
+		"qrx-client.client.optional.mixins.json",
+		"qrx-client.features.mixins.json",
+		"qrx-client.preview.mixins.json",
+		"qrx-client.devbuild.mixins.json"${dev_mixins}
 	],
 	"entrypoints": {
 		"voicechat": [
-			"net.veloclient.velo.devbuild.rewind.RewindVoicePlugin"
+			"net.qrxclient.qrx.devbuild.rewind.RewindVoicePlugin"
 		],
 		"main": [
-			"net.veloclient.velo.VeloClient"
+			"net.qrxclient.qrx.QrxClient"
 		],
 		"client": [
-			"net.veloclient.velo.client.VeloClientMod"
+			"net.qrxclient.qrx.client.QrxClientMod"
 		]
 	},
 	"depends": {

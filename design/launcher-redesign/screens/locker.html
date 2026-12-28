@@ -59,7 +59,7 @@
 <div class="stage"><canvas class="bg"></canvas><div class="shade"></div>
  <div class="who"><div class="hop"><div class="me"></div></div></div>
  <div class="foe"><div class="dummy"></div></div><img class="fx" alt="">
- <div class="tag"><span><img data-a="badge_velo" alt="">Velo2k</span></div>
+ <div class="tag"><span><img data-a="badge_qrx" alt="">Qrx2k</span></div>
  <div class="cap"><div class="c min0"><h2 class="ell"></h2><p class="mute ell num"></p></div><span class="sp"></span><button class="ib" title="Play the effect" data-i="play"></button><button class="btn act"></button></div></div>
 <div class="looks"><div class="hd2"><h2>Saved looks</h2><span class="sp"></span><button class="btn g s" data-k="rnd" style="margin-right:-3px"><svg class="i" viewBox="0 0 24 24"><path d="M3 7h3.500c5 0 6 10 11 10H21M3 17h3.500c1.700 0 2.900-1.200 3.900-2.700M13.600 9.700c1-1.500 2.200-2.700 3.900-2.700H21M18 4l3 3-3 3M18 14l3 3-3 3"/></svg>Surprise me</button><button class="btn s" data-k="save"><span data-i="plus" style="display:contents"></span>Save look</button></div><div class="lrow"></div></div>
 <div class="cats" role="group" aria-label="Cosmetic categories"></div>
@@ -69,8 +69,8 @@ init(r){const{$,$$,A,icon,anim,data}=QRX_,S=QRX_.state,q=s=>$(s,r),T=this;
 const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 /* id, name, price (0 = comes with QRX_), owned */
 const C={
- skin:{l:'Skins',one:'skin',n:4,h:186,yaw:-24,it:[['velo','Everyday'],['violet','Violet'],['white','Snow white'],['flannel','Flannel'],['pink','Pink hair'],['ender','Ender'],['duck','Rubber duck'],['cyan','Neon cyan'],['pumpkin','Pumpkin'],['ghost','Ghost']].map(a=>[...a,0,1])},
- cloak:{l:'Cloaks',one:'cloak',n:4,h:222,yaw:156,p:'cloak_',it:[['velo_neon','QRX_ Neon',0,1],['snow_globe','Snow Globe',1350,1],['alpine_dawn','Alpine Dawn',1700,1],['dragon_eye','Dragon Eye',1700,1],['koi_pond','Koi Pond',1700,1],['wildfire','Wildfire',1100,1],['kintsugi','Kintsugi',1200,1],['prism','Prism',1700,1],['crimson_storm','Crimson Storm',1200,1],['aurora_cabin','Aurora Cabin',1700,1],['obsidian','Obsidian',1100,1],['glacier','Glacier',1100,1],['hearth','Cozy Hearth',1350],['evergreen','Evergreen',1350],['eclipse','Eclipse',1250],['clockwork','Clockwork',1700],['silent_night','Silent Night',1350],['plasma_orb','Plasma Orb',1700],['hieroglyph','Hieroglyph',1200],['abyss','Abyss',1700],['gift_wrap','Gift Wrap',1200],['thunderstrike','Thunderstrike',1200],['circuit','Circuit',1350],['heaven','Heaven',1100],['supernova','Supernova',1700]]},
+ skin:{l:'Skins',one:'skin',n:4,h:186,yaw:-24,it:[['qrx','Everyday'],['violet','Violet'],['white','Snow white'],['flannel','Flannel'],['pink','Pink hair'],['ender','Ender'],['duck','Rubber duck'],['cyan','Neon cyan'],['pumpkin','Pumpkin'],['ghost','Ghost']].map(a=>[...a,0,1])},
+ cloak:{l:'Cloaks',one:'cloak',n:4,h:222,yaw:156,p:'cloak_',it:[['qrx_neon','QRX_ Neon',0,1],['snow_globe','Snow Globe',1350,1],['alpine_dawn','Alpine Dawn',1700,1],['dragon_eye','Dragon Eye',1700,1],['koi_pond','Koi Pond',1700,1],['wildfire','Wildfire',1100,1],['kintsugi','Kintsugi',1200,1],['prism','Prism',1700,1],['crimson_storm','Crimson Storm',1200,1],['aurora_cabin','Aurora Cabin',1700,1],['obsidian','Obsidian',1100,1],['glacier','Glacier',1100,1],['hearth','Cozy Hearth',1350],['evergreen','Evergreen',1350],['eclipse','Eclipse',1250],['clockwork','Clockwork',1700],['silent_night','Silent Night',1350],['plasma_orb','Plasma Orb',1700],['hieroglyph','Hieroglyph',1200],['abyss','Abyss',1700],['gift_wrap','Gift Wrap',1200],['thunderstrike','Thunderstrike',1200],['circuit','Circuit',1350],['heaven','Heaven',1100],['supernova','Supernova',1700]]},
  wings:{l:'Wings',one:'wings',n:2,h:196,yaw:166,p:'wings_',it:[['shadowfang','Shadowfang Wings',1950,1],['phoenix','Phoenix Wings',2250,1],['frost','Frost Wings',1950,1],['angelic','Angelic Wings',2100,1],['clockwork','Clockwork Wings',2250],['wraith','Wraith Wings',1950],['bonedragon','Bone Dragon Wings',2100],['cobweb','Cobweb Wings',1800],['raven','Raven Wings',1700]]},
  aura:{l:'Auras',one:'aura',n:3,h:189,yaw:-20,p:'aura_',it:[['blades','Spirit Blades',2100,1],['sakura','Sakura Storm',1700,1],['frost','Frost Halo',1400,1],['soul','Soulfire',1800,1],['lantern','Sky Lanterns',1700,1],['lucky','Lucky',0,1],['orbit','Celestial Orbit',1550,1],['dragon','Yin & Yang',2250],['bloom','Bloom',1550],['chrono','Timekeeper',1950],['festive','Festive',1800],['matrix','Code Rain',1700],['inferno','Inferno',1700],['aurora','Aurora',1800],['heartbeat','Heartbeat',1550],['void','Void Rift',1700],['crystal','Amethyst',1800],['hologram','Hologram',1950],['bass','Bass Drop',1800],['ribbon','Silk Ribbons',1700],['seraph','Seraph',1800],['koi','Koi Pond',1950],['butterfly','Butterflies',1700],['galaxy','Galaxy',1950],['ember','Ember Spiral',1400],['storm','Storm Sparks',1700],['raincloud','Rain Cloud',1700],['firework','Fireworks',1950],['pyjama','Pyjama',1800]]},
  kill:{l:'Kill effects',one:'kill effect',n:2,h:190,yaw:38,p:'kill_',it:[['thunder','Thunder God',1700,1],['blackhole','Black Hole',1700,1],['shatter','Shatter',1250,1],['jackpot','Jackpot',1400,1],['supernova','Supernova',1950],['orbital','Orbital Strike',1700],['meteor','Meteor',1800],['phoenix','Phoenix',1950],['frostbite','Frostbite',1550],['shadow','Shadow',1700],['tornado','Tornado',1400],['reaper','Soul Reaper',1700],['glitch','Glitch',1400],['katana','Katana',1550],['grave','R.I.P.',1250]]},
@@ -78,7 +78,7 @@ const C={
 /* Local samples for the additional launcher slots. */
 const samples={
  nameStyle:['Name style',['ember','Ember'],['ice','Glacier'],['mint','Mint']],
- badge:['Badges',['velo','QRX_'],['og','Original'],['plus','QRX_+']],
+ badge:['Badges',['qrx','QRX_'],['og','Original'],['plus','QRX_+']],
  body:['Bodywear',['ruby','Ruby scarf'],['ocean','Ocean scarf'],['gold','Gold scarf']],
  shield:['Shields',['ruby','Crimson'],['ocean','Deep sea'],['gold','Sunburst']],
  pet:['Pets',['fox','Fox'],['cat','Black cat'],['snow','Snow fox']],
@@ -87,14 +87,14 @@ const samples={
 for(const [k,[l,...items]] of Object.entries(samples)){
  C[k]={l,one:k==='nameStyle'?'name style':k==='body'?'bodywear':k,n:3,h:156,yaw:0,it:items.map(a=>[...a,0,1])};
 }
-S.look.badge??='velo';
+S.look.badge??='qrx';
 const symbols={skin:'user',head:'layers',body:'hanger',cloak:'image',wings:'feather',aura:'flame',pet:'paw',shield:'shield',nameStyle:'type',badge:'star',emote:'smile',kill:'sword'};
 const paths={type:'M4 7V4h16v3M12 4v16m-4 0h8',smile:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M8 14q4 5 8 0M9 9v1m6-1v1',feather:'M3 21 15 9M6 18v-6l8-8a4.25 4.25 0 0 1 6 6l-8 8H6m5-5h6',paw:'M6 17q6-12 12 0c2 6-4 3-6 3s-8 3-6-3M4 9a1.5 2 0 1 0 .1 0M9 4a1.5 2 0 1 0 .1 0M15 4a1.5 2 0 1 0 .1 0M20 9a1.5 2 0 1 0 .1 0'};
 const K=Object.keys(symbols);
 const ink={ember:'#ff8866',ice:'#80cfff',mint:'#70efbb',ruby:'#db344a',ocean:'#278ad5',gold:'#ffbc36',fox:'#e88137',cat:'#45404e',snow:'#dce3f2'};
 const sample=(k,id)=>{
  if(k==='badge')return `<img alt="" src="${A('badge_'+id)}">`;
- if(k==='nameStyle')return `<span style="color:${ink[id]}">Velo2k</span>`;
+ if(k==='nameStyle')return `<span style="color:${ink[id]}">Qrx2k</span>`;
  if(k==='emote')return icon({jump:'up',spin:'refresh',bow:'down'}[id],36);
  const shape={
  body:'<path d="M0 5h16v3H6v7H3V8H0z"/><path fill="#fff5" d="M0 5h16v1H0zm3 8h3v1H3z"/>',
@@ -104,7 +104,7 @@ const sample=(k,id)=>{
  return `<svg width="${k==='body'?94:80}" viewBox="0 0 16 16" fill="${ink[id]}">${shape[k]}</svg>`;
 };
 const names=data.names??={};K.forEach(k=>C[k].it=C[k].it.map(([id,name,price,own],i)=>({k,id,name,price:price||0,own:!!own,base:!!own,fav:false,ord:i,o0:i})));
-const find=(k,id)=>C[k].it.find(i=>i.id===id);find('cloak','velo_neon').fav=true;C.cloak.it.forEach(i=>names[i.id]=i.name);
+const find=(k,id)=>C[k].it.find(i=>i.id===id);find('cloak','qrx_neon').fav=true;C.cloak.it.forEach(i=>names[i.id]=i.name);
 S.look.kill??='thunder';S.look.head??=null;
 const pick=l=>Object.fromEntries(K.map(k=>[k,l[k]||null])),same=(a,b)=>K.every(k=>(a[k]||null)===(b[k]||null));
 /* headwear is built from boxes on the real 3D head: w h d x y z colour, in skin pixels */
@@ -121,7 +121,7 @@ const me=q('.me'),pl=QRX_.player(me,{...S.look,u:10.6,yaw:-24}),foe=QRX_.player(
 let cat='cloak',hov=null,trial=null,query='',drawn='',busy=false,ht,last;
 const face=(ms=650)=>{const y=C[cat].yaw,t=y+360*Math.round((pl.yaw-y)/360);if(Math.abs(t-pl.yaw)>4)pl.turn(t,ms)};
 const draw=l=>{const key=K.map(k=>l[k]).join();if(key===drawn)return;drawn=key;pl.set({skin:l.skin,cloak:l.cloak,wings:l.wings,aura:l.aura});hat(me,l.head);
- const tag=q('.tag span');tag.style.color=ink[l.nameStyle]||'';tag.innerHTML=(l.badge?sample('badge',l.badge):'')+'Velo2k';
+ const tag=q('.tag span');tag.style.color=ink[l.nameStyle]||'';tag.innerHTML=(l.badge?sample('badge',l.badge):'')+'Qrx2k';
  $$('.extra',me.parentElement).forEach(e=>e.remove());
  for(const k of ['body','shield','pet'])if(l[k])me.insertAdjacentHTML('afterend',`<span class="extra ${k}">${sample(k,l[k])}</span>`);
  stage.classList.toggle('hat',!!l.head)};

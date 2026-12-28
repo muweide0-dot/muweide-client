@@ -924,19 +924,19 @@
   "category": "server_tools"
  },
  {
-  "id": "velo-loading-screen",
+  "id": "qrx-loading-screen",
   "name": "QRX_ Loading Screen",
   "description": "A clean QRX_ loading screen at startup instead of the red Mojang one.",
   "category": "qol"
  },
  {
-  "id": "velo-network",
+  "id": "qrx-network",
   "name": "QRX_ Network",
   "description": "See other online QRX_ Client users' badge and cloak, and share yours (including your own custom cloak) with them.",
   "category": "cosmetics"
  },
  {
-  "id": "velo-rewind",
+  "id": "qrx-rewind",
   "name": "QRX_ Rewind",
   "description": "Record 3D replays of what happens around you - F6 to start / stop, pause from the pause menu. AI Access lets AI agents edit and export replays through a local API.",
   "category": "qol"

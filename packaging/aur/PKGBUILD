@@ -1,7 +1,7 @@
 # Maintainer: QRX_ Client <support@qrx.invalid>
 # QRX_ Client Launcher for Arch Linux: the release's prebuilt app folder (own Java runtime inside), installed to /opt.
 # Updated per release by tools/release/update_aur.sh (version + checksum + .SRCINFO).
-pkgname=velo-client-launcher-bin
+pkgname=qrx-client-launcher-bin
 pkgver=1.1.2
 pkgrel=1
 pkgdesc="Launch Minecraft with your QRX_ Client mod profiles"
@@ -13,35 +13,35 @@ depends=('gtk3' 'libxtst' 'libxrandr' 'libxxf86vm' 'libxi' 'alsa-lib' 'libglvnd'
 optdepends=('vulkan-icd-loader: Vulkan renderer on Minecraft 26.x'
             'pipewire-pulse: sound and Clips audio on PipeWire systems'
             'gamemode: Feral GameMode while playing')
-provides=('velo-client-launcher')
-conflicts=('velo-client-launcher')
+provides=('qrx-client-launcher')
+conflicts=('qrx-client-launcher')
 options=('!strip' '!debug')
-source=("velo-client-launcher-${pkgver}-linux-x64.tar.gz::https://github.com/muweide0-dot/muweide-client/releases/download/v${pkgver}/velo-client-launcher-${pkgver}-linux-x64.tar.gz")
+source=("qrx-client-launcher-${pkgver}-linux-x64.tar.gz::https://github.com/muweide0-dot/muweide-client/releases/download/v${pkgver}/qrx-client-launcher-${pkgver}-linux-x64.tar.gz")
 sha256sums=('SKIP')
 
 package() {
 	install -d "${pkgdir}/opt"
-	cp -a "${srcdir}/velo-client-launcher" "${pkgdir}/opt/velo-client-launcher"
+	cp -a "${srcdir}/qrx-client-launcher" "${pkgdir}/opt/qrx-client-launcher"
 
 	# A small wrapper (the jpackage launcher finds its runtime next to its real path).
-	install -Dm755 /dev/stdin "${pkgdir}/usr/bin/velo-client-launcher" <<'EOF'
+	install -Dm755 /dev/stdin "${pkgdir}/usr/bin/qrx-client-launcher" <<'EOF'
 #!/bin/sh
-exec "/opt/velo-client-launcher/bin/QRX_ Client Launcher" "$@"
+exec "/opt/qrx-client-launcher/bin/QRX_ Client Launcher" "$@"
 EOF
 
-	install -Dm644 "${srcdir}/velo-client-launcher/lib/QRX_ Client Launcher.png" \
-		"${pkgdir}/usr/share/icons/hicolor/256x256/apps/velo-client-launcher.png"
+	install -Dm644 "${srcdir}/qrx-client-launcher/lib/QRX_ Client Launcher.png" \
+		"${pkgdir}/usr/share/icons/hicolor/256x256/apps/qrx-client-launcher.png"
 
-	install -Dm644 /dev/stdin "${pkgdir}/usr/share/applications/velo-client-launcher.desktop" <<'EOF'
+	install -Dm644 /dev/stdin "${pkgdir}/usr/share/applications/qrx-client-launcher.desktop" <<'EOF'
 [Desktop Entry]
 Type=Application
 Name=QRX_ Client Launcher
 GenericName=Minecraft Launcher
 Comment=Launch Minecraft with your QRX_ Client mod profiles
-Exec=velo-client-launcher
-Icon=velo-client-launcher
+Exec=qrx-client-launcher
+Icon=qrx-client-launcher
 Terminal=false
 Categories=Game;
-Keywords=minecraft;velo;launcher;
+Keywords=minecraft;qrx;launcher;
 EOF
 }

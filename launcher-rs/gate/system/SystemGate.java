@@ -43,7 +43,7 @@ public class SystemGate {
 
 	static final java.io.PrintStream ORIG_OUT = System.out;
 	static final Gson GSON = new Gson();
-	static final String L = "net.veloclient.launcher.";
+	static final String L = "net.qrxclient.launcher.";
 	static final List<String> REQUESTS = new ArrayList<>();
 	static JsonObject scenario;
 	static final Map<String, Deque<JsonObject>> ROUTES = new java.util.HashMap<>();
@@ -185,7 +185,7 @@ public class SystemGate {
 			case "after" -> {
 				String message = (String) call("launch.UpdateService", "afterRestart");
 				out.addProperty("message", message == null ? null : message.replace(System.getProperty("user.home"), "HOME"));
-				Path updates = Path.of(System.getProperty("user.home"), ".velo-client-dev", "updates");
+				Path updates = Path.of(System.getProperty("user.home"), ".qrx-client-dev", "updates");
 				try (var files = Files.list(updates)) {
 					out.add("files", GSON.toJsonTree(files.map(f -> f.getFileName().toString()).filter(n -> !n.startsWith("update.log")).sorted().toList()));
 				}
@@ -210,7 +210,7 @@ public class SystemGate {
 					call("launch.UpdateService", "relaunch");
 				}
 				out.add("statuses", GSON.toJsonTree(statuses));
-				out.addProperty("pending", Files.exists(Path.of(System.getProperty("user.home"), ".velo-client-dev", "updates", "pending-update.properties")));
+				out.addProperty("pending", Files.exists(Path.of(System.getProperty("user.home"), ".qrx-client-dev", "updates", "pending-update.properties")));
 				Thread.sleep(700); // let the spawned fake programs write their lines
 				REQUESTS.clear();
 			}
@@ -290,14 +290,14 @@ public class SystemGate {
 				String[] mismatch = (String[]) call("launch.PlusAddons", "mismatch", mods);
 				out.add("mismatch", GSON.toJsonTree(mismatch));
 				folder(mods, out);
-				Path proof = Path.of(System.getProperty("user.home"), ".velo-client-dev", "config", "velo-plus.json");
+				Path proof = Path.of(System.getProperty("user.home"), ".qrx-client-dev", "config", "qrx-plus.json");
 				out.addProperty("proof", Files.exists(proof) ? Files.readString(proof) : null);
 				REQUESTS.clear();
 			}
 			case "jars" -> {
 				fakeHttp("social.StoreApi");
 				call("launch.GameJars", "refreshProfiles");
-				try (var dirs = Files.list(Path.of(System.getProperty("user.home"), ".velo-client-dev", "instances"))) {
+				try (var dirs = Files.list(Path.of(System.getProperty("user.home"), ".qrx-client-dev", "instances"))) {
 					for (Path dir : dirs.sorted().toList()) {
 						JsonObject one = new JsonObject();
 						folder(dir.resolve("mods"), one);
@@ -363,7 +363,7 @@ public class SystemGate {
 				out.addProperty("hopped", (boolean) call("launch.AppUpdate", "hop", (Object) new String[0]));
 				Path ran = Path.of(System.getProperty("user.home"), "hop-ran.txt");
 				out.addProperty("ran", Files.exists(ran));
-				out.addProperty("hopProperty", System.getProperty("velo.appHop"));
+				out.addProperty("hopProperty", System.getProperty("qrx.appHop"));
 			}
 			case "prepare" -> {
 				fakeHttp("launch.UpdateService");
@@ -468,12 +468,12 @@ public class SystemGate {
 				case "supported" -> r.addProperty("supported", (boolean) call(ip, null, "supported", instance.apply(step.get("id").getAsString())));
 				case "try-park" -> call(ip, null, "park", session.apply(step.get("session").getAsString()));
 				case "write" -> {
-					Path file = home.resolve(".velo-client-dev").resolve(step.get("path").getAsString());
+					Path file = home.resolve(".qrx-client-dev").resolve(step.get("path").getAsString());
 					Files.createDirectories(file.getParent());
 					Files.writeString(file, step.get("content").getAsString());
 					Files.setLastModifiedTime(file, java.nio.file.attribute.FileTime.fromMillis(step.get("mtime").getAsLong()));
 				}
-				case "rm" -> Files.deleteIfExists(home.resolve(".velo-client-dev").resolve(step.get("path").getAsString()));
+				case "rm" -> Files.deleteIfExists(home.resolve(".qrx-client-dev").resolve(step.get("path").getAsString()));
 				default -> throw new IllegalArgumentException(op);
 			}
 			r.addProperty("parked", parkedField.get(null) != null);
@@ -503,7 +503,7 @@ public class SystemGate {
 		System.setOut(new java.io.PrintStream(captured, true));
 		System.setErr(System.out);
 		Path home = Path.of(System.getProperty("user.home"));
-		Path logs = home.resolve(".velo-client-dev/logs");
+		Path logs = home.resolve(".qrx-client-dev/logs");
 		Class<?> check = type("NativeCrashCheck");
 		Field pending = check.getDeclaredField("pending");
 		pending.setAccessible(true);
@@ -524,7 +524,7 @@ public class SystemGate {
 			r.addProperty("seen", Files.exists(seen) ? Files.readString(seen).replace(home.toString(), "HOME") : null);
 			Path safe = logs.resolve("safe-graphics.txt");
 			r.addProperty("safe", Files.exists(safe) ? Files.readString(safe) : null);
-			r.addProperty("no3d", System.getProperty("velo.no3d"));
+			r.addProperty("no3d", System.getProperty("qrx.no3d"));
 			String text = captured.toString();
 			JsonArray lines = new JsonArray();
 			for (String line : text.substring(logged[0]).split("\\R")) {
@@ -541,7 +541,7 @@ public class SystemGate {
 
 	/** LauncherLog: install (rotation, banner), info, warn; the two files afterwards, timestamps stripped. */
 	static void launcherLog(JsonObject out) throws Exception {
-		Path logs = Path.of(System.getProperty("user.home"), ".velo-client-dev", "logs");
+		Path logs = Path.of(System.getProperty("user.home"), ".qrx-client-dev", "logs");
 		JsonArray steps = new JsonArray();
 		for (JsonElement element : scenario.getAsJsonArray("steps")) {
 			String op = element.getAsString();
@@ -583,7 +583,7 @@ public class SystemGate {
 	}
 
 	static void cacheState(JsonObject out) throws IOException {
-		Path dir = Path.of(System.getProperty("user.home"), ".velo-client-dev", "updates", "gamejars");
+		Path dir = Path.of(System.getProperty("user.home"), ".qrx-client-dev", "updates", "gamejars");
 		java.util.Properties p = new java.util.Properties();
 		try (var reader = Files.newBufferedReader(dir.resolve("cache.properties"))) {
 			p.load(reader);

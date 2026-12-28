@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Synthesises the emotes' sound effects (no vanilla sounds, no samples - every one is made here) and writes them as
-mono Ogg Vorbis to assets/velo-client/sounds/emote/<name>.ogg, plus the sounds.json entries ("velo-client:emote.<name>").
+mono Ogg Vorbis to assets/qrx-client/sounds/emote/<name>.ogg, plus the sounds.json entries ("qrx-client:emote.<name>").
 
     python3 tools/cosmetics/emotes/make_sounds.py [--play name]
 
@@ -17,7 +17,7 @@ from pathlib import Path
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[3]
-ASSETS = ROOT / "src/client/resources/assets/velo-client"
+ASSETS = ROOT / "src/client/resources/assets/qrx-client"
 OUT = ASSETS / "sounds/emote"
 SR = 44100
 RNG = np.random.default_rng(7)
@@ -562,7 +562,7 @@ def main():
     for name in names:
         x = loudness(SOUNDS[name]())
         write_ogg(x, OUT / f"{name}.ogg")
-        entries[f"emote.{name}"] = {"sounds": [{"name": f"velo-client:emote/{name}"}]}
+        entries[f"emote.{name}"] = {"sounds": [{"name": f"qrx-client:emote/{name}"}]}
         print(f"{name:14s} {len(x) / SR:5.2f}s  {(OUT / f'{name}.ogg').stat().st_size // 1024} KB")
     update_sounds_json(entries)
 

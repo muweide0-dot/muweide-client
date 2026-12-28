@@ -2,8 +2,8 @@
 """Toast audit: every Java `Toasts.show` call against the Rust `toasts::show` call with the same text: icon, colour (the icon
 and colour decide the sound too). Usage: toasts.py"""
 import re, os, sys, collections
-ROOT = os.path.expanduser('~/Dokumente/VSCode/velo-vk')
-J = ROOT + '/launcher/src/main/java/net/veloclient/launcher'
+ROOT = os.path.expanduser('~/Dokumente/VSCode/qrx-vk')
+J = ROOT + '/launcher/src/main/java/net/qrxclient/launcher'
 R = ROOT + '/launcher-rs'
 
 def split_args(args):

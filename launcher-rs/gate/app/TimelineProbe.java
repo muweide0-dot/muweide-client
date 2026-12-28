@@ -7,7 +7,7 @@ import java.util.List;
 /**
  * How often JavaFX fires the actions of a repeating Timeline: per cycle, at the ends, with autoReverse, and when one
  * pulse jumps over several cycles (the FX thread is blocked for a while). The Rust engine's tests
- * (velo-ui/src/anim.rs) say the same. Run with gate/app/timeline-probe.sh.
+ * (qrx-ui/src/anim.rs) say the same. Run with gate/app/timeline-probe.sh.
  */
 public class TimelineProbe {
 	static int pulse;

@@ -8,8 +8,8 @@
 
 Needs the Addons built (`./gradlew :1.21.11:build :26.1:build :26.2:build :26.3:build`, with the private
 submodule src/addon checked out) and `gh` logged in with access to muweide0-dot/muweide-client-plus. It creates (or
-updates) the release `v<version>` there with every `velo-addons-<version>+<minecraft>.jar`, then asks the
-QRX_ server to fetch it (`POST /v1/admin/addons/sync`; needs VELO_SERVER_URL and VELO_ADMIN_TOKEN from the
+updates) the release `v<version>` there with every `qrx-addons-<version>+<minecraft>.jar`, then asks the
+QRX_ server to fetch it (`POST /v1/admin/addons/sync`; needs QRX_SERVER_URL and QRX_ADMIN_TOKEN from the
 environment or .env) - otherwise the server picks it up within the hour. QRX_+ members then get it through the
 launcher; nobody needs access to the private repo.
 """
@@ -23,7 +23,7 @@ import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-REPO = os.environ.get("VELO_PLUS_GITHUB_REPO", "muweide0-dot/muweide-client-plus")
+REPO = os.environ.get("QRX_PLUS_GITHUB_REPO", "muweide0-dot/muweide-client-plus")
 
 
 def env(name):
@@ -44,9 +44,9 @@ def main():
     parser.add_argument("--prerelease", action="store_true", help="mark it a pre-release (not served until promoted); implies --no-sync")
     args = parser.parse_args()
     version = re.search(r'^mod\.version\s*=\s*"([^"]+)"', (ROOT / "stonecutter.properties.toml").read_text(), re.M).group(1)
-    jars = sorted(p for p in (ROOT / "versions").glob(f"*/build/libs/velo-addons-{version}+*.jar") if "sources" not in p.name)
+    jars = sorted(p for p in (ROOT / "versions").glob(f"*/build/libs/qrx-addons-{version}+*.jar") if "sources" not in p.name)
     if not jars:
-        sys.exit(f"No velo-addons-{version}+*.jar built - build all versions first (with the src/addon submodule checked out)")
+        sys.exit(f"No qrx-addons-{version}+*.jar built - build all versions first (with the src/addon submodule checked out)")
     tag = f"v{version}"
     names = [p.name for p in jars]
     print("Publishing", ", ".join(names), "to", REPO, tag)
@@ -63,7 +63,7 @@ def main():
         print(f"Uploaded as a pre-release - the server keeps serving the previous release. Promote with:\n"
               f"  gh release edit {tag} -R {REPO} --prerelease=false && python3 tools/release/publish_addons.py")
         return
-    base, token = env("VELO_SERVER_URL"), env("VELO_ADMIN_TOKEN")
+    base, token = env("QRX_SERVER_URL"), env("QRX_ADMIN_TOKEN")
     if args.no_sync or not base or not token:
         print("Done (the server fetches it within the hour).")
         return

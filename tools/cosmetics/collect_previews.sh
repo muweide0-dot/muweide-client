@@ -12,7 +12,7 @@ sync() { # <name> <source dir> [rsync filters...]
 	rsync -a --delete --prune-empty-dirs "$@" --include='*/' --include='*.png' --include='*.gif' --include='*.jpg' --include='*.webp' --exclude='*' "$src"/ "$OUT/$name"/
 }
 sync "1 Wings" "$REPO/tools/cosmetics/blockwings/preview"
-sync "2 Auras" "$HOME/.cache/velo-trailer-work/aura-voxel"
+sync "2 Auras" "$HOME/.cache/qrx-trailer-work/aura-voxel"
 sync "3 Cloaks" "$REPO/build/cape-previews/scenery"
 sync "4 Headwear + Back items" "$REPO/tools/cosmetics/blockwear/preview"
 sync "5 Pets" "$REPO/tools/cosmetics/blockpets/preview"

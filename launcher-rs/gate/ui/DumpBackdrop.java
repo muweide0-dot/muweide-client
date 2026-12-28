@@ -8,8 +8,8 @@ import javafx.beans.property.ObjectProperty;
 import javafx.scene.image.Image;
 import javafx.scene.image.PixelFormat;
 import javafx.scene.paint.Color;
-import net.veloclient.launcher.ui.glass.Backdrop;
-import net.veloclient.launcher.ui.glass.PixelScenes;
+import net.qrxclient.launcher.ui.glass.Backdrop;
+import net.qrxclient.launcher.ui.glass.PixelScenes;
 
 /** Runs the real Backdrop's frost code on every scene at two glass strengths and writes the pictures. */
 public class DumpBackdrop {

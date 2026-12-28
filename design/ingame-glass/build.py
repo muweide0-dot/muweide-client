@@ -1,12 +1,12 @@
-"""Builds velo-glass.html: one self-contained design prototype (design only, not game code)."""
+"""Builds qrx-glass.html: one self-contained design prototype (design only, not game code)."""
 import base64, io, json, pathlib
 from PIL import Image
 
 W = pathlib.Path(__file__).resolve().parents[2]
 A = W / 'design/launcher-redesign/assets'
-R = W / 'src/client/resources/assets/velo-client'
-P = W / 'launcher-rs/velo-ui/assets/places'
-V = W / 'launcher-rs/velo-app/assets/versions'
+R = W / 'src/client/resources/assets/qrx-client'
+P = W / 'launcher-rs/qrx-ui/assets/places'
+V = W / 'launcher-rs/qrx-app/assets/versions'
 PETS = W / 'server/cosmetics-seed/pets'
 
 def uri(data, mime):
@@ -31,14 +31,14 @@ for n in ['cherry', 'snow', 'reef', 'end', 'nether', 'trial']:
 for i, f in enumerate(sorted(V.glob('*.jpg'))[:8]):
     imgs['w%d' % i] = img(f, 640)
 imgs['logo'] = img(R / 'textures/icon/logo.png', 160)
-imgs['skin'] = img(A / 'skin_velo.png', scale=12)
-imgs['head'] = img(A / 'head_velo.png', scale=8)
+imgs['skin'] = img(A / 'skin_qrx.png', scale=12)
+imgs['head'] = img(A / 'head_qrx.png', scale=8)
 for n in ['ender', 'duck', 'pink', 'white', 'flannel', 'ghost']:
     imgs['h_' + n] = img(A / ('skin_%s.png' % n), scale=12)
 for n in ['pouch', 'crate', 'chest', 'vault']:
     imgs['pack_' + n] = img(A / ('pack_%s_px.png' % n), scale=2)
 imgs['coin'] = img(A / 'coin.webp', 64)
-for n in ['koi_pond', 'velo_neon', 'heaven', 'eclipse', 'glacier', 'kintsugi', 'supernova', 'wildfire']:
+for n in ['koi_pond', 'qrx_neon', 'heaven', 'eclipse', 'glacier', 'kintsugi', 'supernova', 'wildfire']:
     imgs['cl_' + n] = img(A / ('cloak_%s.webp' % n))
 for n in ['phoenix', 'frost', 'angelic', 'raven']:
     imgs['wg_' + n] = img(A / ('wings_%s.webp' % n))
@@ -62,6 +62,6 @@ here = pathlib.Path(__file__).parent
 html = (here / 'app.html').read_text()
 html = (html.replace('/*FONTS*/', fonts).replace('/*CSS*/', (here / 'app.css').read_text())
         .replace('/*IMG*/{}', json.dumps(imgs)).replace('/*JS*/', (here / 'app.js').read_text()))
-out = here / 'velo-glass.html'  # open in a browser; not committed
+out = here / 'qrx-glass.html'  # open in a browser; not committed
 out.write_text(html)
 print(out, len(html) // 1024, 'KB')

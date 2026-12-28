@@ -5,7 +5,7 @@ The wood, leather roughness and Studio Small 09 lighting are [CC0 assets from Po
 The coin and its relief are meshes built by the script.
 
 ```bash
-cache="$HOME/.cache/velo-coinpacks"
+cache="$HOME/.cache/qrx-coinpacks"
 mkdir -p "$cache"
 base=https://dl.polyhaven.org/file/ph-assets
 curl -fsSL "$base/HDRIs/hdr/1k/studio_small_09_1k.hdr" -o "$cache/studio.hdr"

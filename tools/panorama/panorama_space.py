@@ -813,7 +813,7 @@ def build_space(mats):
 
 def neon_cape(fighter):
 	"""Swaps the fighter's made-up voxel cape for the real QRX_ Neon cloak (outer face from the store art, the
-	brightest frame of its pulse; velo_neon_cape.png is cut from server/cosmetics-seed/capes/velo_neon.gif)."""
+	brightest frame of its pulse; qrx_neon_cape.png is cut from server/cosmetics-seed/capes/qrx_neon.gif)."""
 	old = fighter.cape
 	old.hide_render = True
 	u = P.PX
@@ -821,16 +821,16 @@ def neon_cape(fighter):
 	v = [(x0, y0, z0), (x1, y0, z0), (x1, y0, z1), (x0, y0, z1), (x0, y1, z0), (x1, y1, z0), (x1, y1, z1), (x0, y1, z1)]
 	# the outer face (-y, the side you see from behind the player) first; the rest are dark edges
 	faces = [(0, 1, 2, 3), (5, 4, 7, 6), (4, 0, 3, 7), (1, 5, 6, 2), (3, 2, 6, 7), (4, 5, 1, 0)]
-	me = bpy.data.meshes.new("velo_neon_cape")
+	me = bpy.data.meshes.new("qrx_neon_cape")
 	me.from_pydata(v, [], faces)
 	uv = me.uv_layers.new(name="UVMap")
 	for poly in me.polygons:
 		for k, li in enumerate(poly.loop_indices):
 			uv.data[li].uv = [(0, 0), (1, 0), (1, 1), (0, 1)][k] if poly.index == 0 else (0.01, 0.99)
 		poly.material_index = 0 if poly.index == 0 else 1
-	img = bpy.data.images.load(os.path.join(os.path.dirname(os.path.abspath(__file__)), "velo_neon_cape.png"))
+	img = bpy.data.images.load(os.path.join(os.path.dirname(os.path.abspath(__file__)), "qrx_neon_cape.png"))
 	img.colorspace_settings.name = "sRGB"
-	m = bpy.data.materials.new("velo_neon")
+	m = bpy.data.materials.new("qrx_neon")
 	m.use_nodes = True
 	nt = m.node_tree
 	b = nt.nodes["Principled BSDF"]
@@ -841,7 +841,7 @@ def neon_cape(fighter):
 	nt.links.new(tex.outputs["Color"], b.inputs["Emission Color"])
 	b.inputs["Emission Strength"].default_value = 2.2 if ACCENT else 1.2
 	b.inputs["Roughness"].default_value = 0.35
-	edge = bpy.data.materials.new("velo_neon_edge")
+	edge = bpy.data.materials.new("qrx_neon_edge")
 	edge.use_nodes = True
 	eb = edge.node_tree.nodes["Principled BSDF"]
 	eb.inputs["Base Color"].default_value = (0.03, 0.03, 0.035, 1)
@@ -849,7 +849,7 @@ def neon_cape(fighter):
 		eb.inputs["Base Color"].default_value = (0, 0, 0, 1)
 	me.materials.append(m)
 	me.materials.append(edge)
-	ob = bpy.data.objects.new("velo_neon_cape", me)
+	ob = bpy.data.objects.new("qrx_neon_cape", me)
 	bpy.context.scene.collection.objects.link(ob)
 	ob.parent = old.parent
 	ob.location = old.location

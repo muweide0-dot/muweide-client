@@ -5,7 +5,7 @@ import urllib.error
 import urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-BASE = os.environ.get("YOUTRACK_URL", "https://velo-client.youtrack.cloud")
+BASE = os.environ.get("YOUTRACK_URL", "https://qrx-client.youtrack.cloud")
 
 
 TOKEN_KEY = os.environ.get("YOUTRACK_TOKEN_KEY", "YOUTRACK_TOKEN")

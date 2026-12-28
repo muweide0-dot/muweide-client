@@ -29,7 +29,7 @@ def instance(id, name, mc, **extra):
 
 
 def root(path):
-    return '.velo-client-dev/' + path
+    return '.qrx-client-dev/' + path
 
 
 MS = r'POST login\.microsoftonline\.com/consumers/oauth2/v2\.0/'
@@ -192,7 +192,7 @@ def scenarios():
         r('(GET|POST) ' + API + '/.*', j({'ok': True, 'x': 'a<b'})),
     ])
 
-    out['store_demo'] = dict(args=['-Dvelo.launcherTour=1', '-Dvelo.tourSale=true', '-Dvelo.adventDay=21'], http=[
+    out['store_demo'] = dict(args=['-Dqrx.launcherTour=1', '-Dqrx.tourSale=true', '-Dqrx.adventDay=21'], http=[
         r(get + '/v1/partners', j({'partners': []})),
     ])
 
@@ -200,8 +200,8 @@ def scenarios():
     out['news'] = dict(http=[
         r(get + '/v1/news', j('{"posts":[{"id":"1","t":"\\u003cb\\u003e  ","n":1.5,"z":null}],"polls":[]}'), j('<html>', 500)),
         img,
-        r(get + r'/v1/news/image/a{32}\.jpg', dict(status=302, headers={'Location': 'https://other.velo.test/img2'})),
-        r(r'GET other\.velo\.test/img2', j('IMG2')),
+        r(get + r'/v1/news/image/a{32}\.jpg', dict(status=302, headers={'Location': 'https://other.qrx.test/img2'})),
+        r(r'GET other\.qrx\.test/img2', j('IMG2')),
         r(get + r'/v1/news/image/f{32}\.jpg', j('no', 404)),
         r(post + '/v1/admin/news/image', j({'id': 'b' * 32 + '.png'})),
         r(get + '/v1/admin/reports', j({'reports': [1]})),
@@ -217,7 +217,7 @@ def scenarios():
         r(get + '/v1/tester/me', j({'tester': True}), j({'error': 'Testers only'}, 403), j('<html>', 500)),
         r(get + '/v1/tester/builds', j({'builds': [{'version': '1'}]}), j({})),
         r(get + '/v1/tester/overview', j({'a': 1})),
-        r(get + r'/v1/tester/file\?version=1\.0\+a&name=velo%26\.jar', j('hello world')),
+        r(get + r'/v1/tester/file\?version=1\.0\+a&name=qrx%26\.jar', j('hello world')),
         r(get + r'/v1/tester/file\?version=redirect&name=f', dict(status=302, headers={'Location': 'https://cdn.modrinth.com/dl/f'})),
         r(r'GET cdn\.modrinth\.com/dl/f', j('redirected')),
         r(get + r'/v1/tester/file\?.*', j({'error': 'no'}, 403)),
@@ -241,13 +241,13 @@ def scenarios():
         root('instances/leader/mods/sodium.jar'): 'SODIUM',
         root('instances/leader/mods/lithium.jar'): 'LITHIUM',
         root('instances/leader/mods/custom.jar'): 'CUSTOM',
-        root('instances/leader/mods/velo-client-1.jar'): 'QRX_',
+        root('instances/leader/mods/qrx-client-1.jar'): 'QRX_',
         root('instances/leader/mods/Fabric-API-x.jar'): 'FAPI',
         root('instances/leader/mods/off.jar.disabled'): 'OFF',
         root('instances/mine/instance.json'): instance('mine', 'Mine <&>', '26.2', ramMaxMb=3000, extraJvmArgs='-Da=b'),
         root('instances/mine/mods/mine.jar'): 'MINE',
         root('instances/mine/mods/other.jar.disabled'): 'OTHER',
-        root('instances/mine/mods/velo-client-2.jar'): 'VELO2',
+        root('instances/mine/mods/qrx-client-2.jar'): 'QRX2',
         root('cache/party-mods/%s.jar' % sha1('CACHED')): 'CACHED',
     }
 
@@ -284,7 +284,7 @@ def scenarios():
 
     relaunch_seed = dict(seed)
     relaunch_seed[root('instances/stale/instance.json')] = instance('stale', 'World: Old', '26.2')
-    relaunch_seed[root('instances/stale/velo-world-temporary')] = 'Temporary profile for a hosted world'
+    relaunch_seed[root('instances/stale/qrx-world-temporary')] = 'Temporary profile for a hosted world'
     relaunch_seed['mod-fix.json'] = json.dumps({'at': '@NOW@', 'pid': 999999999, 'gameDir': '@ROOT@/instances/mine', 'mc': '26.2',
         'server': 'play.example:25566', 'remove': ['mine.jar', '../instance.json', 'nothere.jar'],
         'add': [{'modrinth': 'good', 'label': 'Good Mod'}, {'modrinth': 'none'}, {'modrinth': 'badsha'}]}).replace('"@NOW@"', '@NOW@')
@@ -311,7 +311,7 @@ def scenarios():
     status = {'25601': {'json': simple}, '25602': {'json': rich}, '25603': {'json': '{}', 'packet': 1},
               '25604': {'json': '{"description":{"text":"two\nlines"},"version":{}}'}, '25565': {'json': '{"description":"no srv"}'},
               '25605': {'json': '{"description":"via srv"}'}}
-    out['ping'] = dict(http=[], status=status, srv={'_minecraft._tcp.srv.velo.test': [25605, 'other.velo.test']})
+    out['ping'] = dict(http=[], status=status, srv={'_minecraft._tcp.srv.qrx.test': [25605, 'other.qrx.test']})
 
     out['misc'] = dict(unordered=True, http=[
         r(post + '/v1/cosmetics/of', j({'users': [{'uuid': ME, 'cape': 'c'}]}), body_has=ME),
@@ -349,8 +349,8 @@ def scenarios():
         r(r'GET cdn\.modrinth\.com/data/known-fabric\.jar', j('KNOWN-FORGE-NEW')),
     ])
 
-    out['ipv6'] = dict(seed={root('config/network.json'): '{"serverUrl":"https://velo.test"}'},
-                       http=[r(r'GET velo\.test/v1/partners', j({'partners': []}))])
+    out['ipv6'] = dict(seed={root('config/network.json'): '{"serverUrl":"https://qrx.test"}'},
+                       http=[r(r'GET qrx\.test/v1/partners', j({'partners': []}))])
     out['services'] = dict(unordered=True, http=[
         r(get + '/v1/store/wallet', j(wallet)),
         r(post + '/v1/store/welcome-gift', j({'balance': 10, 'owned': ['cape_a', 'cape_b']}), body_has='cape_b'),

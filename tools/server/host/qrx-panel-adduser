@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+# Adds (or resets) an owner-panel account and prints its authenticator secret: sudo qrx-panel-adduser <name>
+set -euo pipefail
+[ "$(id -u)" = 0 ] || { echo "run with sudo"; exit 1; }
+PANEL_USERS_FILE=/etc/qrx-panel/users.json /usr/bin/java -jar /opt/qrx/panel/qrx-panel.jar adduser "${1:?usage: qrx-panel-adduser <name>}"
+chown qrx-panel:root /etc/qrx-panel/users.json
+chmod 400 /etc/qrx-panel/users.json

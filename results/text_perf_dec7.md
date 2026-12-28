@@ -1,10 +1,10 @@
 # Text rendering: chat, F3, tab list, HUD numbers, and the Name Style animation lag (2026-12-07)
 
 Branch `merge-dec1`. Rig: Linux, RTX 3060, headless nested KWin, audio off, 1920x1080, GUI scale 2, RD16, Sodium + ImmediatelyFast +
-Gnetum + the usual perf mods (the bench mod sets of `~/.cache/velo-bench`), clean world, standing still. Scenes are driven by the dev
-tool `devtools/FontBench` (`-Dvelo.benchFont=f3|chat|chatclosed|tab|hud|parity`), frames come from the neutral bench probe.
+Gnetum + the usual perf mods (the bench mod sets of `~/.cache/qrx-bench`), clean world, standing still. Scenes are driven by the dev
+tool `devtools/FontBench` (`-Dqrx.benchFont=f3|chat|chatclosed|tab|hud|parity`), frames come from the neutral bench probe.
 Other agents were running benchmarks on the same machine (load 2-6), so every number that matters is an **in-run A/B**
-(`-Dvelo.perfAB=...`: optimisation on in even wall-clock seconds, off in odd ones, frames split the same way). Noise of one A/B
+(`-Dqrx.perfAB=...`: optimisation on in even wall-clock seconds, off in odd ones, frames split the same way). Noise of one A/B
 is about +-7 %; single-switch runs and the interleaved absolute runs below are the cross-check.
 
 Scenes: **f3** = debug overlay open; **chat** = chat screen open, 40 lines/s (coloured, bold, hover/click, `:emoji:`, wrapped,
@@ -23,14 +23,14 @@ Earlier dead ends (text cache, MemoryStack, quad bulk) were not repeated; the pr
 
 ## What changed (all default on, internal, no setting; kill switches are system properties)
 1. **Name Style animation fix** (`FontPrepareMemo`): text with Name Style letters (or obfuscated letters) is remembered as *volatile* and prepared normally
-   every frame; every other line still comes from the memo. Dev A/B switch `-Dvelo.textMemoNameStyles=true` brings the old behaviour back.
+   every frame; every other line still comes from the memo. Dev A/B switch `-Dqrx.textMemoNameStyles=true` brings the old behaviour back.
    1.21.11, 26.1, 26.2, 26.3 (the memo does not exist below 1.21.11). Also: 26.1 never cleared the memo on a font reload - fixed.
-2. **`FontStringMemo`** (`TurboFontStringMixin`, `TurboFontWidthMixin`; `-Dvelo.stringMemo=false`): a plain string drawn again gets the same character
+2. **`FontStringMemo`** (`TurboFontStringMixin`, `TurboFontWidthMixin`; `-Dqrx.stringMemo=false`): a plain string drawn again gets the same character
    sequence object (so the memo hits) and the same width, keyed by content + language/font, two-way fixed tables, render thread only, cleared on font reload.
    1.21.11, 26.1, 26.2, 26.3.
-3. **`GlyphRuns`** (`TurboGlyphRunMixin`; `-Dvelo.noGlyphRuns`): the letters of one text that share pipeline + glyph texture become one render state
+3. **`GlyphRuns`** (`TurboGlyphRunMixin`; `-Dqrx.noGlyphRuns`): the letters of one text that share pipeline + glyph texture become one render state
    (one texture setup, one matrix, same vertices in the same order). 1.21.11, 26.1, 26.2, 26.3.
-4. **Layer rectangles** (`GuiCellMaskList.anyIntersect`; `-Dvelo.noGuiLayerRects`): the layers' cell mask already said "no" quickly; on "maybe" the remembered
+4. **Layer rectangles** (`GuiCellMaskList.anyIntersect`; `-Dqrx.noGuiLayerRects`): the layers' cell mask already said "no" quickly; on "maybe" the remembered
    element rectangles (plain ints) answer vanilla's exact strict-overlap question instead of asking every element for its bounds record.
    1.21.5+ (the existing `GuiLayerIntersectMixin`).
 Tried and removed because they did not measure: a banded spatial index for the layering test (on-half 5x slower layering in JFR, tab -11 %), and an allocation-free
@@ -59,7 +59,7 @@ Single switches on tab: layer rectangles alone 993 -> 1147 (+15.5 %); glyph runs
 1.21.11 (OpenGL/Vulkan jar as in the bench, benchspawn world, much heavier frames): f3 544 -> 582 (+7 %, 1 % low +44 %), hud -0.7 %; chat 595 -> 580 (-2.5 %, noise); tab not measured (no player-list accessor on 1.21.11).
 
 ## Pixel output
-Same-run A/B screenshots (switches flipped by hand, world frozen with `/tick freeze`, `-Dvelo.benchFontParityAB`): the fixed parity screen
+Same-run A/B screenshots (switches flipped by hand, world frozen with `/tick freeze`, `-Dqrx.benchFontParityAB`): the fixed parity screen
 (plain strings the F3 way, boxes, colours, bold/italic/underline/strike, unicode, half-transparent, repeated strings, 40 tab-like rows):
 **0 differing pixels**. Chat open, chat closed and tab list with static Name Styles: the only differences are +-1 per channel (max channel-sum 3) spread over the
 world behind the text (sky/cloud noise between two ticks); **0 pixels differ by more than 3**, i.e. no glyph, box or layer differs. Obfuscated text, Anti Coords Leak
@@ -71,7 +71,7 @@ Cause: `NameStyleGlyphMixin` works out each styled letter's colour *while the te
 and hands it out again, so the colour frozen into it only moved when the memo was missed: the tab list rebuilds a row's name Component every 500 ms (`TabListCache`) -> the
 animation stepped at ~2 Hz; a chat line (same sequence object for as long as it exists) stayed frozen until it scrolled, faded or was evicted -> "every few seconds".
 Name tags rebuild their components each frame, which is why only chat and tab list showed it.
-Evidence (`NameStyles.restyled` counter, letters given a colour per second, same scene, old behaviour via `-Dvelo.textMemoNameStyles=true` vs fixed):
+Evidence (`NameStyles.restyled` counter, letters given a colour per second, same scene, old behaviour via `-Dqrx.textMemoNameStyles=true` vs fixed):
 | scene | old: letters coloured / s (frames / s) | fixed |
 |---|---|---|
 | tab, 80 players (HUD, recorded at display rate) | 1220 (206-721 frames) = 2 refreshes per second | 29,000-35,000 = ~56 refreshes per second (display 60 Hz), every record |

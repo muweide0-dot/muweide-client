@@ -62,8 +62,8 @@ for i, s in enumerate(steps):
     cpu = ''
     if s['cpu'] and nxt:
         dd = {k: (nxt[k] - s['cpu'].get(k, 0)) * 1000 / TICK / dur for k in nxt}
-        main = dd.get('velo-launcher', 0)
-        d3 = sum(v for k, v in dd.items() if k.startswith(('velo-3d', 'velo_3d', 'raster', 'rayon')))
-        other = sorted(((v, k) for k, v in dd.items() if v > 20 and k != 'velo-launcher' and not k.startswith('velo-3d')), reverse=True)[:4]
+        main = dd.get('qrx-launcher', 0)
+        d3 = sum(v for k, v in dd.items() if k.startswith(('qrx-3d', 'qrx_3d', 'raster', 'rayon')))
+        other = sorted(((v, k) for k, v in dd.items() if v > 20 and k != 'qrx-launcher' and not k.startswith('qrx-3d')), reverse=True)[:4]
         cpu = f"{main:6.0f} | {d3:6.0f} | " + ' '.join(f'{k}={v:.0f}' for v, k in other)
     print(f"{s['name']:24} {dur:5.1f} {len(f):6d} {len(f)/dur:5.1f} {ui_us/1000/dur:8.0f} {ui_us/10/dur/1000*1000/1000:8.1f} {sum(paint)/max(1,len(paint))/1000:9.2f} {max(paint, default=0)/1000:9.1f} {sum(swap)/max(1,len(swap))/1000:8.1f} {max((u for _, u in p), default=0)/1000:9.1f}  {sum(1 for _, u in p if u > 8000):8d} {max(s['actions'], default=0)/1000:9.1f} {first_frame(s):>9}  {cpu}" + (f"  MISSING x{s['missing']}" if s['missing'] else ''))

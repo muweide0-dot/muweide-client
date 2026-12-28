@@ -77,7 +77,7 @@ Jar before the change against jar after it, two runs each:
 - 1.21.11 FPS flying 1233/1175 -> 1276/1271; standing unchanged (CPU bound).
 - Screenshots: no difference beyond what two identical runs show.
 
-Switch: `-Dvelo.noRgssBranch=true` (or `-Dvelo.turboOff=true`). The shader text is edited only if the expected lines
+Switch: `-Dqrx.noRgssBranch=true` (or `-Dqrx.turboOff=true`). The shader text is edited only if the expected lines
 are present exactly once, otherwise it is left alone.
 
 ### 2. Nearest terrain planes first (on, small)
@@ -92,7 +92,7 @@ Each section's quads per face direction are stored nearest plane first, so the d
 - Sort cost on the meshing thread: about 2 / 4 / 16 us per face list of 100 / 500 / 2000 quads (micro benchmark).
 - Screenshots: 1.21.11 max 1 level; 26.2 eleven pixels at one screen edge differ by up to 5 levels.
 
-Switch: `-Dvelo.noQuadOrder=true` (or `-Dvelo.turboOff=true`). Skips translucent geometry and any vertex format other
+Switch: `-Dqrx.noQuadOrder=true` (or `-Dqrx.turboOff=true`). Skips translucent geometry and any vertex format other
 than Sodium's compact one; any exception turns it off for the session.
 
 ## Master switch
@@ -133,12 +133,12 @@ None of these were measured as builds; they were ranked out.
    flying 1737 as shipped, 1938 with the three off).
 3. The Auto preset on a fresh profile raises clouds from fast to fancy.
 
-Afterwards: quad order set to off by default (no measurable FPS gain); `-Dvelo.quadOrder=true` turns it on. This replaces `-Dvelo.noQuadOrder`.
+Afterwards: quad order set to off by default (no measurable FPS gain); `-Dqrx.quadOrder=true` turns it on. This replaces `-Dqrx.noQuadOrder`.
 
 ## Follow-up: hidden section culling (26.2 with Sodium, on)
 
 Opaque terrain depth is reduced to near/far tiles, read back without waiting and tested on a worker thread.
-Sections that were covered from (nearly) the same eye position are left out. Off: `-Dvelo.noOcclusion`, the Turbo
+Sections that were covered from (nearly) the same eye position are left out. Off: `-Dqrx.noOcclusion`, the Turbo
 master switch, shaders and shader packs, a second terrain camera, Distant Horizons, VulkanMod.
 
 RTX 3060, 1920x1080 headless, Vulkan.

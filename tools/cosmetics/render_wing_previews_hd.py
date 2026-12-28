@@ -4,7 +4,7 @@
 a faint glow behind it. Replaces the old flat-triangle pictures of render_wing_previews.py (which still serves the pairs
 bundled with the client).
 
-    PYTHONPATH=$HOME/.cache/velo-cape3d-deps python3 tools/cosmetics/render_wing_previews_hd.py [pair ids...] [--out DIR]
+    PYTHONPATH=$HOME/.cache/qrx-cape3d-deps python3 tools/cosmetics/render_wing_previews_hd.py [pair ids...] [--out DIR]
 
 Writes <id>_preview.png next to each pair's texture in server/cosmetics-seed (or into DIR).
 """

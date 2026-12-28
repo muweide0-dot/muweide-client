@@ -546,7 +546,7 @@
     "spacing": 18,
     "padding": 16,
     "fill": false,
-    "style": "-velo-background: rgba(12,10,10,1.000); -velo-surface: rgba(24,10,16,0.670); -velo-surface-2: rgba(255,255,255,0.07); -velo-accent: rgba(215,38,45,1.000); -velo-accent-start: rgba(215,38,45,1.000);"
+    "style": "-qrx-background: rgba(12,10,10,1.000); -qrx-surface: rgba(24,10,16,0.670); -qrx-surface-2: rgba(255,255,255,0.07); -qrx-accent: rgba(215,38,45,1.000); -qrx-accent-start: rgba(215,38,45,1.000);"
    }
   }
  ]

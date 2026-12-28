@@ -25,7 +25,7 @@ Every Java method the name audit (`methods.py`) found without a snake_case twin,
 | `startLauncher`@252 | 171 | same | app.rs start, main.rs | read in the earlier audit (GAPS.md) |
 | `runScreenshotTour`@708 | 358 | dev | gate_a.rs, gate_b.rs | Rust has its own tour gate |
 | `logStartup`@1071 | 22 | dev |  | startup probe text |
-| `startFpsLog`@1104 | 26 | dev |  | -Dvelo.launcherFps |
+| `startFpsLog`@1104 | 26 | dev |  | -Dqrx.launcherFps |
 | `runTourStep`@1131 | 48 | dev | gate_*.rs |  |
 | `warmUp3d`@1220 | 22 | jvm | app.rs "warmUp3d invisible holder" | no JavaFX 3D to warm up |
 | `countNodes`@1273 | 9 | dev |  | tour self-check |
@@ -37,7 +37,7 @@ Every Java method the name audit (`methods.py`) found without a snake_case twin,
 | `refreshLaunchBarSocial`@1611 | 6 | same | launch_bar.set_social_line("") |  |
 | `playMenuRow`@1781 | 12 | same | widgets::menu_row |  |
 | `describeRunningTarget`@1974 | 8 | fixed | shell/menus.rs, data::saved_name_exact | address compare is case-sensitive in Java (was ignore-case) |
-| `installQuietTrim`@2033 | 16 | fixed | app.rs install_idle_mode, velo-system idle.rs | input filter now counts every mouse/key/scroll event (InputEvent.ANY) |
+| `installQuietTrim`@2033 | 16 | fixed | app.rs install_idle_mode, qrx-system idle.rs | input filter now counts every mouse/key/scroll event (InputEvent.ANY) |
 | `enterIdle`@2050 | 14 | same | app.rs idle_action EnterIdle |  |
 | `leaveIdle`@2065 | 5 | same | app.rs idle_action LeaveIdle |  |
 | `homeSearchEntries`@2150 | 36 | same | search.rs home_entries |  |
@@ -46,7 +46,7 @@ Every Java method the name audit (`methods.py`) found without a snake_case twin,
 | `safeWhatsNew`@2249 | 9 | dead |  | deadcode.py: nothing calls it |
 | `checkSale`@2265 | 26 | differs | screens/store/sale.rs check, try_popup | sale pop-up opens (Java bails on layer count); documented in parity doc |
 | `maybeShowAdvent`@2326 | 20 | differs | screens/advent.rs | retry every 3 s up to 40 times when covered: same as Java; Java never opened it (guard bug), Rust does on purpose |
-| `showHome`@2383 | 138 | fixed | screens/home/mod.rs show | party lobby / party chat also with -Dvelo.tourParty and no session |
+| `showHome`@2383 | 138 | fixed | screens/home/mod.rs show | party lobby / party chat also with -Dqrx.tourParty and no session |
 | `addHomePartyChat`@2561 | 7 | same | home/mod.rs add_party_chat |  |
 | `refreshHomeForAccount`@2574 | 72 | fixed | home/mod.rs refresh_for_account, TAG_NAME, home_player::account_changed | tourParty condition; the name tag changes only when the user name differs (homeTagName); a stale skin of an earlier switch is dropped (Java: session != now) |
 | `insertHomeSale`@2648 | 21 | same | store/sale.rs home_strip |  |
@@ -61,8 +61,8 @@ Every Java method the name audit (`methods.py`) found without a snake_case twin,
 | `homeBackgroundRow`@3160 | 90 | same | screens/settings.rs background_row | pick saves backdrop + backdropPicked, applies, re-runs the page; custom needs QRX_+ (else the Plus page), file filter, cancel keeps an existing custom picture, error toast |
 | `buildHomeHero`@3252 | 121 | dead |  | deadcode.py: nothing calls it |
 | `heroStat`@3375 | 18 | dead |  | deadcode.py: nothing calls it |
-| `fillVeloLiveStats`@3406 | 26 | dead |  | deadcode.py: nothing calls it |
-| `showVeloLive`@3433 | 7 | dead |  | deadcode.py: nothing calls it |
+| `fillQrxLiveStats`@3406 | 26 | dead |  | deadcode.py: nothing calls it |
+| `showQrxLive`@3433 | 7 | dead |  | deadcode.py: nothing calls it |
 | `pingHomeStats`@3442 | 25 | dead |  | deadcode.py: nothing calls it |
 | `homePartyLine`@3469 | 31 | dead |  | deadcode.py: nothing calls it |
 | `playedLine`@3501 | 8 | dead |  | only feeds Header.meta, which InstanceDetailView never reads |
@@ -88,7 +88,7 @@ Every Java method the name audit (`methods.py`) found without a snake_case twin,
 | `buildServerRow`@4271 | 168 | same | servers.rs server_row | Join when signed out: Java shows the page again after sign-in, Rust re-runs the current page in refresh_for_account_change |
 | `applyServerFavicon`@4517 | 15 | same | widgets::load_favicon / servers.rs ping_into |  |
 | `showFriends`@4734 | 54 | same | screens/social/friends.rs show | party column when wider than 980 px; Java sets friendsTabParty = null before the first layout, so showParty never forces it there (bug LauncherApp.java:4777-4783, harmless: the minimum window is 1240) |
-| `clickFriendRow`@4789 | 8 | dev |  | -Dvelo.friendsFlicker |
+| `clickFriendRow`@4789 | 8 | dev |  | -Dqrx.friendsFlicker |
 | `runFriendsDemo`@4799 | 182 | dev | gate_*.rs | friends demo tour |
 | `discoverJoiner`@4987 | 46 | same | screens/servers.rs joiner | server join, hosted world, reward preview (aura / catalog / partner item) |
 | `newsHost`@5126 | 29 | same | screens/news/view.rs, app.rs set_news_feed | seen(feed) refreshes the badge |
@@ -166,11 +166,11 @@ Every Java method the name audit (`methods.py`) found without a snake_case twin,
 
 | Java | lines | verdict | Rust | note |
 |---|---|---|---|---|
-| `diskStamp`@197 | 19 | differs | velo-ui aura_fx.rs | stills are kept in memory only (Java also saves them as PNGs in cache/fx-stills; drawing takes milliseconds here) |
-| `diskFile`@217 | 5 | differs | velo-ui aura_fx.rs | see diskStamp |
-| `projectKill`@348 | 8 | gate | velo-ui aura_fx.rs burst_sprites | kill effect stills: gate/ui/aurafx.sh + effects.sh (every draw call bit-identical) |
-| `facingFor`@637 | 5 | gate | velo-ui aura_fx.rs | same formula (|-nx sin + nz cos|); aurafx.sh stills |
-| `clipHalf`@785 | 16 | gate | velo-ui aura_fx.rs | front / back half clip of ground pieces; aurafx.sh stills |
+| `diskStamp`@197 | 19 | differs | qrx-ui aura_fx.rs | stills are kept in memory only (Java also saves them as PNGs in cache/fx-stills; drawing takes milliseconds here) |
+| `diskFile`@217 | 5 | differs | qrx-ui aura_fx.rs | see diskStamp |
+| `projectKill`@348 | 8 | gate | qrx-ui aura_fx.rs burst_sprites | kill effect stills: gate/ui/aurafx.sh + effects.sh (every draw call bit-identical) |
+| `facingFor`@637 | 5 | gate | qrx-ui aura_fx.rs | same formula (|-nx sin + nz cos|); aurafx.sh stills |
+| `clipHalf`@785 | 16 | gate | qrx-ui aura_fx.rs | front / back half clip of ground pieces; aurafx.sh stills |
 
 ## ui/BugReportDialog.java
 
@@ -328,7 +328,7 @@ Every Java method the name audit (`methods.py`) found without a snake_case twin,
 
 | Java | lines | verdict | Rust | note |
 |---|---|---|---|---|
-| `start`@22 | 28 | jvm | velo-system native_memory / render_gate | JavaFX / JVM only (GAPS.md C) |
+| `start`@22 | 28 | jvm | qrx-system native_memory / render_gate | JavaFX / JVM only (GAPS.md C) |
 
 ## ui/IconColorExtractor.java
 
@@ -427,8 +427,8 @@ Every Java method the name audit (`methods.py`) found without a snake_case twin,
 
 | Java | lines | verdict | Rust | note |
 |---|---|---|---|---|
-| `gdkWindow`@75 | 20 | jvm | velo-system native_memory / render_gate | JavaFX / JVM only (GAPS.md C) |
-| `nativeWindow`@97 | 19 | jvm | velo-system native_memory / render_gate | JavaFX / JVM only (GAPS.md C) |
+| `gdkWindow`@75 | 20 | jvm | qrx-system native_memory / render_gate | JavaFX / JVM only (GAPS.md C) |
+| `nativeWindow`@97 | 19 | jvm | qrx-system native_memory / render_gate | JavaFX / JVM only (GAPS.md C) |
 
 ## ui/NewsView.java
 
@@ -497,22 +497,22 @@ Every Java method the name audit (`methods.py`) found without a snake_case twin,
 
 | Java | lines | verdict | Rust | note |
 |---|---|---|---|---|
-| `supports3d`@128 | 11 | jvm | velo-ui skin3d | JavaFX TriangleMesh building; the engine has its own 3D (checked by eye + engine gate) |
-| `smooth`@816 | 4 | jvm | velo-ui skin3d | JavaFX TriangleMesh building; the engine has its own 3D (checked by eye + engine gate) |
-| `spawn`@822 | 23 | jvm | velo-ui skin3d | JavaFX TriangleMesh building; the engine has its own 3D (checked by eye + engine gate) |
-| `buildLayerVoxels`@989 | 66 | jvm | velo-ui skin3d | JavaFX TriangleMesh building; the engine has its own 3D (checked by eye + engine gate) |
-| `paletteUv`@1063 | 13 | jvm | velo-ui skin3d | JavaFX TriangleMesh building; the engine has its own 3D (checked by eye + engine gate) |
-| `paletteTexture`@1077 | 12 | jvm | velo-ui skin3d | JavaFX TriangleMesh building; the engine has its own 3D (checked by eye + engine gate) |
-| `addLayerFace`@1090 | 52 | jvm | velo-ui skin3d | JavaFX TriangleMesh building; the engine has its own 3D (checked by eye + engine gate) |
-| `facePoint`@1152 | 9 | jvm | velo-ui skin3d | JavaFX TriangleMesh building; the engine has its own 3D (checked by eye + engine gate) |
+| `supports3d`@128 | 11 | jvm | qrx-ui skin3d | JavaFX TriangleMesh building; the engine has its own 3D (checked by eye + engine gate) |
+| `smooth`@816 | 4 | jvm | qrx-ui skin3d | JavaFX TriangleMesh building; the engine has its own 3D (checked by eye + engine gate) |
+| `spawn`@822 | 23 | jvm | qrx-ui skin3d | JavaFX TriangleMesh building; the engine has its own 3D (checked by eye + engine gate) |
+| `buildLayerVoxels`@989 | 66 | jvm | qrx-ui skin3d | JavaFX TriangleMesh building; the engine has its own 3D (checked by eye + engine gate) |
+| `paletteUv`@1063 | 13 | jvm | qrx-ui skin3d | JavaFX TriangleMesh building; the engine has its own 3D (checked by eye + engine gate) |
+| `paletteTexture`@1077 | 12 | jvm | qrx-ui skin3d | JavaFX TriangleMesh building; the engine has its own 3D (checked by eye + engine gate) |
+| `addLayerFace`@1090 | 52 | jvm | qrx-ui skin3d | JavaFX TriangleMesh building; the engine has its own 3D (checked by eye + engine gate) |
+| `facePoint`@1152 | 9 | jvm | qrx-ui skin3d | JavaFX TriangleMesh building; the engine has its own 3D (checked by eye + engine gate) |
 | `copyOf`@1211 | 6 | dead |  | deadcode.py: nothing calls it |
 | `compositeSkin`@1301 | 21 | dead |  | deadcode.py: nothing calls it |
 | `blendPart`@1323 | 13 | dead |  | deadcode.py: nothing calls it |
 | `faceRectsPx`@1338 | 6 | dead |  | deadcode.py: nothing calls it |
-| `buildBoxMesh`@1405 | 46 | jvm | velo-ui skin3d | JavaFX TriangleMesh building; the engine has its own 3D (checked by eye + engine gate) |
-| `addFace`@1453 | 23 | jvm | velo-ui skin3d | JavaFX TriangleMesh building; the engine has its own 3D (checked by eye + engine gate) |
-| `toFloatArray`@1477 | 7 | jvm | velo-ui skin3d | JavaFX TriangleMesh building; the engine has its own 3D (checked by eye + engine gate) |
-| `toIntArray`@1485 | 7 | jvm | velo-ui skin3d | JavaFX TriangleMesh building; the engine has its own 3D (checked by eye + engine gate) |
+| `buildBoxMesh`@1405 | 46 | jvm | qrx-ui skin3d | JavaFX TriangleMesh building; the engine has its own 3D (checked by eye + engine gate) |
+| `addFace`@1453 | 23 | jvm | qrx-ui skin3d | JavaFX TriangleMesh building; the engine has its own 3D (checked by eye + engine gate) |
+| `toFloatArray`@1477 | 7 | jvm | qrx-ui skin3d | JavaFX TriangleMesh building; the engine has its own 3D (checked by eye + engine gate) |
+| `toIntArray`@1485 | 7 | jvm | qrx-ui skin3d | JavaFX TriangleMesh building; the engine has its own 3D (checked by eye + engine gate) |
 
 ## ui/ProjectDetailView.java
 
@@ -525,9 +525,9 @@ Every Java method the name audit (`methods.py`) found without a snake_case twin,
 
 | Java | lines | verdict | Rust | note |
 |---|---|---|---|---|
-| `start`@71 | 40 | dev |  | -Dvelo.promo |
-| `hideCoins`@195 | 5 | dev |  | -Dvelo.promo |
-| `save`@234 | 30 | dev |  | -Dvelo.promo |
+| `start`@71 | 40 | dev |  | -Dqrx.promo |
+| `hideCoins`@195 | 5 | dev |  | -Dqrx.promo |
+| `save`@234 | 30 | dev |  | -Dqrx.promo |
 
 ## ui/ReferralView.java
 
@@ -539,22 +539,22 @@ Every Java method the name audit (`methods.py`) found without a snake_case twin,
 
 | Java | lines | verdict | Rust | note |
 |---|---|---|---|---|
-| `load`@46 | 20 | fixed | velo-net icons.rs fetch, screens/instance/packs.rs icon_view | the icon cache is back (Java keeps the last 250 per process; every list redraw fetched the icon again) |
-| `fetchAndDecode`@67 | 18 | same | velo-net icons.rs fetch | GET (15 s), status >= 400 -> none, any image format |
+| `load`@46 | 20 | fixed | qrx-net icons.rs fetch, screens/instance/packs.rs icon_view | the icon cache is back (Java keeps the last 250 per process; every list redraw fetched the icon again) |
+| `fetchAndDecode`@67 | 18 | same | qrx-net icons.rs fetch | GET (15 s), status >= 400 -> none, any image format |
 
 ## ui/RenderGate.java
 
 | Java | lines | verdict | Rust | note |
 |---|---|---|---|---|
-| `computeVisible`@121 | 31 | jvm | velo-system native_memory / render_gate | JavaFX / JVM only (GAPS.md C) |
-| `activeProperty`@153 | 3 | jvm | velo-system native_memory / render_gate | JavaFX / JVM only (GAPS.md C) |
+| `computeVisible`@121 | 31 | jvm | qrx-system native_memory / render_gate | JavaFX / JVM only (GAPS.md C) |
+| `activeProperty`@153 | 3 | jvm | qrx-system native_memory / render_gate | JavaFX / JVM only (GAPS.md C) |
 
 ## ui/RidgelineView.java
 
 | Java | lines | verdict | Rust | note |
 |---|---|---|---|---|
-| `watchWindow`@144 | 7 | same | velo-ui ridgeline_view.rs sync_running | runs while shown and not minimised, suspended while covered |
-| `buildWinter`@192 | 34 | same | velo-ui ridgeline_view.rs rebuild | village scene + player with a Santa hat standing on the snow, 1.7 s bob; run state as sync_running |
+| `watchWindow`@144 | 7 | same | qrx-ui ridgeline_view.rs sync_running | runs while shown and not minimised, suspended while covered |
+| `buildWinter`@192 | 34 | same | qrx-ui ridgeline_view.rs rebuild | village scene + player with a Santa hat standing on the snow, 1.7 s bob; run state as sync_running |
 
 ## ui/RunningInstanceView.java
 
@@ -680,22 +680,22 @@ Every Java method the name audit (`methods.py`) found without a snake_case twin,
 
 | Java | lines | verdict | Rust | note |
 |---|---|---|---|---|
-| `holds3d`@257 | 14 | same | velo-ui ui_motion.rs |  |
+| `holds3d`@257 | 14 | same | qrx-ui ui_motion.rs |  |
 
 ## ui/UiSounds.java
 
 | Java | lines | verdict | Rust | note |
 |---|---|---|---|---|
-| `pick`@98 | 13 | same | velo-ui ui_sounds.rs | read in the earlier audit (variant choice) |
+| `pick`@98 | 13 | same | qrx-ui ui_sounds.rs | read in the earlier audit (variant choice) |
 
-## ui/VeloColorPicker.java
+## ui/QrxColorPicker.java
 
 | Java | lines | verdict | Rust | note |
 |---|---|---|---|---|
-| `pickSv`@173 | 5 | same | screens/velo_color_picker.rs | sat = x / 216, bri = 1 - y / 140, clamped |
-| `pickHue`@179 | 4 | same | screens/velo_color_picker.rs | hue = x / 216 * 360 |
-| `drawSv`@228 | 29 | same | screens/velo_color_picker.rs | one bulk image per hue, ring black when bright and pale |
-| `drawHueBar`@258 | 10 | same | screens/velo_color_picker.rs | 7-stop gradient, pill |
+| `pickSv`@173 | 5 | same | screens/qrx_color_picker.rs | sat = x / 216, bri = 1 - y / 140, clamped |
+| `pickHue`@179 | 4 | same | screens/qrx_color_picker.rs | hue = x / 216 * 360 |
+| `drawSv`@228 | 29 | same | screens/qrx_color_picker.rs | one bulk image per hue, ring black when bright and pale |
+| `drawHueBar`@258 | 10 | same | screens/qrx_color_picker.rs | 7-stop gradient, pill |
 
 ## ui/VersionArt.java
 
@@ -764,8 +764,8 @@ Every Java method the name audit (`methods.py`) found without a snake_case twin,
 
 | Java | lines | verdict | Rust | note |
 |---|---|---|---|---|
-| `maximizedProperty`@67 | 3 | same | velo-ui window state Prop::Maximized |  |
-| `windowedBounds`@76 | 4 | same | velo-ui window state |  |
+| `maximizedProperty`@67 | 3 | same | qrx-ui window state Prop::Maximized |  |
+| `windowedBounds`@76 | 4 | same | qrx-ui window state |  |
 | `pointerX`@84 | 10 | jvm |  | AWT pointer position for the frame drag; winit drag_window |
 | `pointerY`@95 | 10 | jvm |  | AWT pointer position for the frame drag; winit drag_window |
 | `apply`@124 | 18 | same | shell/window_chrome.rs | read in the earlier audit |
@@ -776,7 +776,7 @@ Every Java method the name audit (`methods.py`) found without a snake_case twin,
 
 | Java | lines | verdict | Rust | note |
 |---|---|---|---|---|
-| `fitMinimumToScreen`@139 | 12 | same | velo-ui window_placement.rs restore (min size capped to the screen) |  |
+| `fitMinimumToScreen`@139 | 12 | same | qrx-ui window_placement.rs restore (min size capped to the screen) |  |
 | `screenUnderMouse`@157 | 14 | jvm |  | Wayland gives no pointer position before the window exists; the placement uses the primary screen |
 
 ## ui/WingDetailView.java
@@ -789,7 +789,7 @@ Every Java method the name audit (`methods.py`) found without a snake_case twin,
 
 | Java | lines | verdict | Rust | note |
 |---|---|---|---|---|
-| `stepLiving`@361 | 23 | gate | velo-ui wings3d/mod.rs | wings3d.sh / wingrigs.sh (living pairs among the 41 renders) |
+| `stepLiving`@361 | 23 | gate | qrx-ui wings3d/mod.rs | wings3d.sh / wingrigs.sh (living pairs among the 41 renders) |
 
 ## ui/WorldsTabView.java
 
@@ -801,12 +801,12 @@ Every Java method the name audit (`methods.py`) found without a snake_case twin,
 
 | Java | lines | verdict | Rust | note |
 |---|---|---|---|---|
-| `pixelView`@143 | 6 | gate | velo-ui glass backdrop | backdrop.sh byte for byte |
+| `pixelView`@143 | 6 | gate | qrx-ui glass backdrop | backdrop.sh byte for byte |
 | `frostedProperty`@160 | 3 | jvm |  | JavaFX property accessor |
 | `geometryProperty`@164 | 3 | jvm |  | JavaFX property accessor |
 | `tintProperty`@168 | 3 | jvm |  | JavaFX property accessor |
-| `boxV`@488 | 20 | gate | velo-ui glass backdrop | backdrop.sh byte for byte |
-| `plainFrostImage`@555 | 19 | gate | velo-ui glass backdrop | backdrop.sh byte for byte |
+| `boxV`@488 | 20 | gate | qrx-ui glass backdrop | backdrop.sh byte for byte |
+| `plainFrostImage`@555 | 19 | gate | qrx-ui glass backdrop | backdrop.sh byte for byte |
 
 ## ui/glass/FlowCard.java
 
@@ -818,7 +818,7 @@ Every Java method the name audit (`methods.py`) found without a snake_case twin,
 
 | Java | lines | verdict | Rust | note |
 |---|---|---|---|---|
-| `radiusOf`@274 | 15 | same | velo-ui glass/glass.rs place | own corner radius, else the install radius |
+| `radiusOf`@274 | 15 | same | qrx-ui glass/glass.rs place | own corner radius, else the install radius |
 
 ## ui/glass/PartyChat.java
 
@@ -851,171 +851,171 @@ Every Java method the name audit (`methods.py`) found without a snake_case twin,
 
 | Java | lines | verdict | Rust | note |
 |---|---|---|---|---|
-| `start`@20 | 8 | jvm | velo-system native_memory / render_gate | JavaFX / JVM only (GAPS.md C) |
-| `classNames`@46 | 28 | jvm | velo-system native_memory / render_gate | JavaFX / JVM only (GAPS.md C) |
+| `start`@20 | 8 | jvm | qrx-system native_memory / render_gate | JavaFX / JVM only (GAPS.md C) |
+| `classNames`@46 | 28 | jvm | qrx-system native_memory / render_gate | JavaFX / JVM only (GAPS.md C) |
 
 ## NativeCrashCheck.java
 
 | Java | lines | verdict | Rust | note |
 |---|---|---|---|---|
-| `applySafeGraphics`@90 | 19 | jvm | velo-system native_memory / render_gate | JavaFX / JVM only (GAPS.md C) |
+| `applySafeGraphics`@90 | 19 | jvm | qrx-system native_memory / render_gate | JavaFX / JVM only (GAPS.md C) |
 
 ## NativeMemory.java
 
 | Java | lines | verdict | Rust | note |
 |---|---|---|---|---|
-| `find`@20 | 13 | jvm | velo-system native_memory / render_gate | JavaFX / JVM only (GAPS.md C) |
+| `find`@20 | 13 | jvm | qrx-system native_memory / render_gate | JavaFX / JVM only (GAPS.md C) |
 
 ## auth/MicrosoftAuth.java
 
 | Java | lines | verdict | Rust | note |
 |---|---|---|---|---|
-| `parseSeconds`@311 | 7 | gate | velo-net auth | gate/net: device-code flow against a fake server |
-| `urlEncode`@328 | 3 | gate | velo-net auth | gate/net: device-code flow against a fake server |
+| `parseSeconds`@311 | 7 | gate | qrx-net auth | gate/net: device-code flow against a fake server |
+| `urlEncode`@328 | 3 | gate | qrx-net auth | gate/net: device-code flow against a fake server |
 
 ## data/AuraCatalog.java
 
 | Java | lines | verdict | Rust | note |
 |---|---|---|---|---|
-| `read`@110 | 10 | gate | velo-core data | gate/data.sh, gate/datalayer.sh: 25 files byte for byte |
+| `read`@110 | 10 | gate | qrx-core data | gate/data.sh, gate/datalayer.sh: 25 files byte for byte |
 
 ## data/ClientImport.java
 
 | Java | lines | verdict | Rust | note |
 |---|---|---|---|---|
-| `countWorlds`@78 | 11 | pending | velo-core client_import | client import is built, not compared with Java beyond the page boxes |
-| `modrinthVersion`@811 | 14 | pending | velo-core client_import | parity doc: client import built, Modrinth lookups not verified |
+| `countWorlds`@78 | 11 | pending | qrx-core client_import | client import is built, not compared with Java beyond the page boxes |
+| `modrinthVersion`@811 | 14 | pending | qrx-core client_import | parity doc: client import built, Modrinth lookups not verified |
 
 ## data/DatapackRegistry.java
 
 | Java | lines | verdict | Rust | note |
 |---|---|---|---|---|
-| `file`@34 | 3 | gate | velo-core data | gate/data.sh, gate/datalayer.sh: 25 files byte for byte |
+| `file`@34 | 3 | gate | qrx-core data | gate/data.sh, gate/datalayer.sh: 25 files byte for byte |
 
 ## data/EmoteCatalog.java
 
 | Java | lines | verdict | Rust | note |
 |---|---|---|---|---|
-| `read`@198 | 10 | gate | velo-core data | gate/data.sh, gate/datalayer.sh: 25 files byte for byte |
+| `read`@198 | 10 | gate | qrx-core data | gate/data.sh, gate/datalayer.sh: 25 files byte for byte |
 
 ## data/GifFrames.java
 
 | Java | lines | verdict | Rust | note |
 |---|---|---|---|---|
-| `normalizeDelay`@170 | 4 | jvm | velo-ui gif decoder | ImageIO metadata walking (GAPS.md C) |
-| `readScreenSize`@175 | 16 | jvm | velo-ui gif decoder | ImageIO metadata walking (GAPS.md C) |
-| `findChild`@192 | 7 | jvm | velo-ui gif decoder | ImageIO metadata walking (GAPS.md C) |
-| `intAttr`@200 | 14 | jvm | velo-ui gif decoder | ImageIO metadata walking (GAPS.md C) |
-| `deepCopy`@215 | 7 | jvm | velo-ui gif decoder | ImageIO metadata walking (GAPS.md C) |
+| `normalizeDelay`@170 | 4 | jvm | qrx-ui gif decoder | ImageIO metadata walking (GAPS.md C) |
+| `readScreenSize`@175 | 16 | jvm | qrx-ui gif decoder | ImageIO metadata walking (GAPS.md C) |
+| `findChild`@192 | 7 | jvm | qrx-ui gif decoder | ImageIO metadata walking (GAPS.md C) |
+| `intAttr`@200 | 14 | jvm | qrx-ui gif decoder | ImageIO metadata walking (GAPS.md C) |
+| `deepCopy`@215 | 7 | jvm | qrx-ui gif decoder | ImageIO metadata walking (GAPS.md C) |
 
 ## data/KillFxCatalog.java
 
 | Java | lines | verdict | Rust | note |
 |---|---|---|---|---|
-| `read`@144 | 10 | gate | velo-core data | gate/data.sh, gate/datalayer.sh: 25 files byte for byte |
+| `read`@144 | 10 | gate | qrx-core data | gate/data.sh, gate/datalayer.sh: 25 files byte for byte |
 
 ## data/LauncherSettings.java
 
 | Java | lines | verdict | Rust | note |
 |---|---|---|---|---|
-| `file`@95 | 3 | gate | velo-core data | gate/data.sh, gate/datalayer.sh: 25 files byte for byte |
-| `copy`@122 | 3 | gate | velo-core data | gate/data.sh, gate/datalayer.sh: 25 files byte for byte |
+| `file`@95 | 3 | gate | qrx-core data | gate/data.sh, gate/datalayer.sh: 25 files byte for byte |
+| `copy`@122 | 3 | gate | qrx-core data | gate/data.sh, gate/datalayer.sh: 25 files byte for byte |
 
 ## data/OgBadgeSetting.java
 
 | Java | lines | verdict | Rust | note |
 |---|---|---|---|---|
-| `file`@21 | 3 | gate | velo-core data | gate/data.sh, gate/datalayer.sh: 25 files byte for byte |
-| `read`@25 | 10 | gate | velo-core data | gate/data.sh, gate/datalayer.sh: 25 files byte for byte |
-| `write`@41 | 13 | gate | velo-core data | gate/data.sh, gate/datalayer.sh: 25 files byte for byte |
+| `file`@21 | 3 | gate | qrx-core data | gate/data.sh, gate/datalayer.sh: 25 files byte for byte |
+| `read`@25 | 10 | gate | qrx-core data | gate/data.sh, gate/datalayer.sh: 25 files byte for byte |
+| `write`@41 | 13 | gate | qrx-core data | gate/data.sh, gate/datalayer.sh: 25 files byte for byte |
 
 ## data/PetsSetting.java
 
 | Java | lines | verdict | Rust | note |
 |---|---|---|---|---|
-| `inSeason`@23 | 3 | gate | velo-core data | gate/data.sh, gate/datalayer.sh: 25 files byte for byte |
+| `inSeason`@23 | 3 | gate | qrx-core data | gate/data.sh, gate/datalayer.sh: 25 files byte for byte |
 
 ## data/PlayTimeStore.java
 
 | Java | lines | verdict | Rust | note |
 |---|---|---|---|---|
-| `get`@35 | 15 | gate | velo-core data | gate/data.sh, gate/datalayer.sh: 25 files byte for byte |
+| `get`@35 | 15 | gate | qrx-core data | gate/data.sh, gate/datalayer.sh: 25 files byte for byte |
 
 ## data/PlusBadgeSetting.java
 
 | Java | lines | verdict | Rust | note |
 |---|---|---|---|---|
-| `file`@17 | 3 | gate | velo-core data | gate/data.sh, gate/datalayer.sh: 25 files byte for byte |
-| `set`@33 | 8 | gate | velo-core data | gate/data.sh, gate/datalayer.sh: 25 files byte for byte |
+| `file`@17 | 3 | gate | qrx-core data | gate/data.sh, gate/datalayer.sh: 25 files byte for byte |
+| `set`@33 | 8 | gate | qrx-core data | gate/data.sh, gate/datalayer.sh: 25 files byte for byte |
 
 ## data/QuickLaunchStore.java
 
 | Java | lines | verdict | Rust | note |
 |---|---|---|---|---|
-| `loadAll`@38 | 13 | gate | velo-core data | gate/data.sh, gate/datalayer.sh: 25 files byte for byte |
-| `save`@66 | 9 | gate | velo-core data | gate/data.sh, gate/datalayer.sh: 25 files byte for byte |
+| `loadAll`@38 | 13 | gate | qrx-core data | gate/data.sh, gate/datalayer.sh: 25 files byte for byte |
+| `save`@66 | 9 | gate | qrx-core data | gate/data.sh, gate/datalayer.sh: 25 files byte for byte |
 
 ## data/SavedServerStore.java
 
 | Java | lines | verdict | Rust | note |
 |---|---|---|---|---|
-| `loadAll`@33 | 12 | gate | velo-core data | gate/data.sh, gate/datalayer.sh: 25 files byte for byte |
-| `seedForNewPlayer`@50 | 14 | gate | velo-core data | gate/data.sh, gate/datalayer.sh: 25 files byte for byte |
-| `saveAll`@65 | 9 | gate | velo-core data | gate/data.sh, gate/datalayer.sh: 25 files byte for byte |
+| `loadAll`@33 | 12 | gate | qrx-core data | gate/data.sh, gate/datalayer.sh: 25 files byte for byte |
+| `seedForNewPlayer`@50 | 14 | gate | qrx-core data | gate/data.sh, gate/datalayer.sh: 25 files byte for byte |
+| `saveAll`@65 | 9 | gate | qrx-core data | gate/data.sh, gate/datalayer.sh: 25 files byte for byte |
 
-## data/VeloPaths.java
+## data/QrxPaths.java
 
 | Java | lines | verdict | Rust | note |
 |---|---|---|---|---|
-| `resolveRoot`@21 | 15 | gate | velo-core data | gate/data.sh, gate/datalayer.sh: 25 files byte for byte |
+| `resolveRoot`@21 | 15 | gate | qrx-core data | gate/data.sh, gate/datalayer.sh: 25 files byte for byte |
 
 ## data/WingsCatalog.java
 
 | Java | lines | verdict | Rust | note |
 |---|---|---|---|---|
-| `loadBundled`@80 | 41 | gate | velo-core data | gate/data.sh, gate/datalayer.sh: 25 files byte for byte |
+| `loadBundled`@80 | 41 | gate | qrx-core data | gate/data.sh, gate/datalayer.sh: 25 files byte for byte |
 
 ## doctor/CrashAnalyzer.java
 
 | Java | lines | verdict | Rust | note |
 |---|---|---|---|---|
-| `physicalMb`@884 | 8 | gate | velo-doctor | gate/doctor/run.py: 337 synthetic + 201 replayed cases identical |
+| `physicalMb`@884 | 8 | gate | qrx-doctor | gate/doctor/run.py: 337 synthetic + 201 replayed cases identical |
 
 ## doctor/Doctor.java
 
 | Java | lines | verdict | Rust | note |
 |---|---|---|---|---|
-| `byFile`@415 | 9 | gate | velo-doctor | gate/doctor/run.py: 337 synthetic + 201 replayed cases identical |
+| `byFile`@415 | 9 | gate | qrx-doctor | gate/doctor/run.py: 337 synthetic + 201 replayed cases identical |
 
 ## doctor/FixRunner.java
 
 | Java | lines | verdict | Rust | note |
 |---|---|---|---|---|
-| `clearFabricCache`@111 | 11 | gate | velo-doctor | gate/doctor/run.py: 337 synthetic + 201 replayed cases identical |
+| `clearFabricCache`@111 | 11 | gate | qrx-doctor | gate/doctor/run.py: 337 synthetic + 201 replayed cases identical |
 
 ## doctor/ModScanner.java
 
 | Java | lines | verdict | Rust | note |
 |---|---|---|---|---|
-| `read`@88 | 18 | gate | velo-doctor | gate/doctor/run.py: 337 synthetic + 201 replayed cases identical |
+| `read`@88 | 18 | gate | qrx-doctor | gate/doctor/run.py: 337 synthetic + 201 replayed cases identical |
 
 ## doctor/Planner.java
 
 | Java | lines | verdict | Rust | note |
 |---|---|---|---|---|
-| `alreadyChosen`@109 | 8 | gate | velo-doctor | gate/doctor/run.py: 337 synthetic + 201 replayed cases identical |
+| `alreadyChosen`@109 | 8 | gate | qrx-doctor | gate/doctor/run.py: 337 synthetic + 201 replayed cases identical |
 
 ## doctor/Rules.java
 
 | Java | lines | verdict | Rust | note |
 |---|---|---|---|---|
-| `physicalMemoryMb`@380 | 8 | gate | velo-doctor | gate/doctor/run.py: 337 synthetic + 201 replayed cases identical |
+| `physicalMemoryMb`@380 | 8 | gate | qrx-doctor | gate/doctor/run.py: 337 synthetic + 201 replayed cases identical |
 
 ## doctor/Snapshot.java
 
 | Java | lines | verdict | Rust | note |
 |---|---|---|---|---|
-| `normalizedMc`@139 | 3 | gate | velo-doctor | gate/doctor/run.py: 337 synthetic + 201 replayed cases identical |
+| `normalizedMc`@139 | 3 | gate | qrx-doctor | gate/doctor/run.py: 337 synthetic + 201 replayed cases identical |
 
 ## instance/BuiltinIcons.java
 
@@ -1027,112 +1027,112 @@ Every Java method the name audit (`methods.py`) found without a snake_case twin,
 
 | Java | lines | verdict | Rust | note |
 |---|---|---|---|---|
-| `addDirectoryIfPresent`@62 | 13 | gate | velo-core data | gate/data.sh, gate/datalayer.sh: 25 files byte for byte |
-| `extractEntry`@99 | 12 | gate | velo-core data | gate/data.sh, gate/datalayer.sh: 25 files byte for byte |
+| `addDirectoryIfPresent`@62 | 13 | gate | qrx-core data | gate/data.sh, gate/datalayer.sh: 25 files byte for byte |
+| `extractEntry`@99 | 12 | gate | qrx-core data | gate/data.sh, gate/datalayer.sh: 25 files byte for byte |
 
 ## launch/AppUpdate.java
 
 | Java | lines | verdict | Rust | note |
 |---|---|---|---|---|
-| `writeRetry`@192 | 22 | pending | velo-system updater | Windows file-lock retries; the system gate runs on Linux only |
-| `deleteRetry`@215 | 13 | pending | velo-system updater | Windows file-lock retries; the system gate runs on Linux only |
-| `deleteTreeRetry`@229 | 13 | pending | velo-system updater | Windows file-lock retries; the system gate runs on Linux only |
-| `installedDir`@306 | 7 | gate | velo-system updater | gate/system/run.py (90 scenarios) |
+| `writeRetry`@192 | 22 | pending | qrx-system updater | Windows file-lock retries; the system gate runs on Linux only |
+| `deleteRetry`@215 | 13 | pending | qrx-system updater | Windows file-lock retries; the system gate runs on Linux only |
+| `deleteTreeRetry`@229 | 13 | pending | qrx-system updater | Windows file-lock retries; the system gate runs on Linux only |
+| `installedDir`@306 | 7 | gate | qrx-system updater | gate/system/run.py (90 scenarios) |
 | `installedJavaOptions`@315 | 16 | jvm |  | JVM options of the installed app folder (GAPS.md C: "needs another JavaFX") |
 | `loadClass`@438 | 20 | jvm |  | the JVM hop into launcher-app/<v> (class loading) |
-| `parseInt`@494 | 7 | gate | velo-system updater | gate/system/run.py (90 scenarios) |
+| `parseInt`@494 | 7 | gate | qrx-system updater | gate/system/run.py (90 scenarios) |
 
 ## launch/AssetInstaller.java
 
 | Java | lines | verdict | Rust | note |
 |---|---|---|---|---|
-| `readAssetIndexInfo`@32 | 8 | gate | velo-core launch / velo-system | gate/launch.py: byte-identical command and files in mods/ on 11 cases |
+| `readAssetIndexInfo`@32 | 8 | gate | qrx-core launch / qrx-system | gate/launch.py: byte-identical command and files in mods/ on 11 cases |
 
 ## launch/FabricApiInstaller.java
 
 | Java | lines | verdict | Rust | note |
 |---|---|---|---|---|
-| `isOslJar`@88 | 4 | gate | velo-core launch / velo-system | gate/launch.py: byte-identical command and files in mods/ on 11 cases |
-| `installInto`@97 | 51 | gate | velo-core launch / velo-system | gate/launch.py: byte-identical command and files in mods/ on 11 cases |
-| `newestFor`@150 | 42 | gate | velo-core launch / velo-system | gate/launch.py: byte-identical command and files in mods/ on 11 cases |
-| `isFabricApiJar`@248 | 4 | gate | velo-core launch / velo-system | gate/launch.py: byte-identical command and files in mods/ on 11 cases |
+| `isOslJar`@88 | 4 | gate | qrx-core launch / qrx-system | gate/launch.py: byte-identical command and files in mods/ on 11 cases |
+| `installInto`@97 | 51 | gate | qrx-core launch / qrx-system | gate/launch.py: byte-identical command and files in mods/ on 11 cases |
+| `newestFor`@150 | 42 | gate | qrx-core launch / qrx-system | gate/launch.py: byte-identical command and files in mods/ on 11 cases |
+| `isFabricApiJar`@248 | 4 | gate | qrx-core launch / qrx-system | gate/launch.py: byte-identical command and files in mods/ on 11 cases |
 
 ## launch/FabricMetaService.java
 
 | Java | lines | verdict | Rust | note |
 |---|---|---|---|---|
-| `fetchLoaderProfile`@22 | 3 | gate | velo-core launch / velo-system | gate/launch.py: byte-identical command and files in mods/ on 11 cases |
-| `fetchLoaderProfile`@27 | 4 | gate | velo-core launch / velo-system | gate/launch.py: byte-identical command and files in mods/ on 11 cases |
-| `fetchUncached`@32 | 19 | gate | velo-core launch / velo-system | gate/launch.py: byte-identical command and files in mods/ on 11 cases |
-| `addLibraryUpgrades`@57 | 13 | gate | velo-core launch / velo-system | gate/launch.py: byte-identical command and files in mods/ on 11 cases |
+| `fetchLoaderProfile`@22 | 3 | gate | qrx-core launch / qrx-system | gate/launch.py: byte-identical command and files in mods/ on 11 cases |
+| `fetchLoaderProfile`@27 | 4 | gate | qrx-core launch / qrx-system | gate/launch.py: byte-identical command and files in mods/ on 11 cases |
+| `fetchUncached`@32 | 19 | gate | qrx-core launch / qrx-system | gate/launch.py: byte-identical command and files in mods/ on 11 cases |
+| `addLibraryUpgrades`@57 | 13 | gate | qrx-core launch / qrx-system | gate/launch.py: byte-identical command and files in mods/ on 11 cases |
 
 ## launch/FirstRunOptions.java
 
 | Java | lines | verdict | Rust | note |
 |---|---|---|---|---|
-| `apply`@34 | 26 | gate | velo-core launch / velo-system | gate/launch.py: byte-identical command and files in mods/ on 11 cases |
+| `apply`@34 | 26 | gate | qrx-core launch / qrx-system | gate/launch.py: byte-identical command and files in mods/ on 11 cases |
 
 ## launch/ForeignClientJars.java
 
 | Java | lines | verdict | Rust | note |
 |---|---|---|---|---|
-| `disableIn`@45 | 17 | gate | velo-core launch / velo-system | gate/launch.py: byte-identical command and files in mods/ on 11 cases |
+| `disableIn`@45 | 17 | gate | qrx-core launch / qrx-system | gate/launch.py: byte-identical command and files in mods/ on 11 cases |
 
 ## launch/GameDataPaths.java
 
 | Java | lines | verdict | Rust | note |
 |---|---|---|---|---|
-| `root`@20 | 3 | gate | velo-core launch / velo-system | gate/launch.py: byte-identical command and files in mods/ on 11 cases |
-| `versionDir`@24 | 3 | gate | velo-core launch / velo-system | gate/launch.py: byte-identical command and files in mods/ on 11 cases |
+| `root`@20 | 3 | gate | qrx-core launch / qrx-system | gate/launch.py: byte-identical command and files in mods/ on 11 cases |
+| `versionDir`@24 | 3 | gate | qrx-core launch / qrx-system | gate/launch.py: byte-identical command and files in mods/ on 11 cases |
 | `versionProfileFile`@28 | 3 | dead |  | deadcode.py: nothing calls it |
-| `assetIndexes`@40 | 3 | gate | velo-core launch / velo-system | gate/launch.py: byte-identical command and files in mods/ on 11 cases |
-| `assetObjects`@44 | 3 | gate | velo-core launch / velo-system | gate/launch.py: byte-identical command and files in mods/ on 11 cases |
-| `ensureDirectories`@52 | 9 | gate | velo-core launch / velo-system | gate/launch.py: byte-identical command and files in mods/ on 11 cases |
+| `assetIndexes`@40 | 3 | gate | qrx-core launch / qrx-system | gate/launch.py: byte-identical command and files in mods/ on 11 cases |
+| `assetObjects`@44 | 3 | gate | qrx-core launch / qrx-system | gate/launch.py: byte-identical command and files in mods/ on 11 cases |
+| `ensureDirectories`@52 | 9 | gate | qrx-core launch / qrx-system | gate/launch.py: byte-identical command and files in mods/ on 11 cases |
 
 ## launch/GameJars.java
 
 | Java | lines | verdict | Rust | note |
 |---|---|---|---|---|
-| `currentBytes`@155 | 9 | gate | velo-core launch / velo-system | gate/launch.py: byte-identical command and files in mods/ on 11 cases |
-| `hasOwnVulkan`@169 | 4 | gate | velo-core launch / velo-system | gate/launch.py: byte-identical command and files in mods/ on 11 cases |
-| `cacheIsCurrent`@189 | 11 | gate | velo-core launch / velo-system | gate/launch.py: byte-identical command and files in mods/ on 11 cases |
-| `installAddons`@202 | 3 | gate | velo-core launch / velo-system | gate/launch.py: byte-identical command and files in mods/ on 11 cases |
+| `currentBytes`@155 | 9 | gate | qrx-core launch / qrx-system | gate/launch.py: byte-identical command and files in mods/ on 11 cases |
+| `hasOwnVulkan`@169 | 4 | gate | qrx-core launch / qrx-system | gate/launch.py: byte-identical command and files in mods/ on 11 cases |
+| `cacheIsCurrent`@189 | 11 | gate | qrx-core launch / qrx-system | gate/launch.py: byte-identical command and files in mods/ on 11 cases |
+| `installAddons`@202 | 3 | gate | qrx-core launch / qrx-system | gate/launch.py: byte-identical command and files in mods/ on 11 cases |
 
 ## launch/GameLauncher.java
 
 | Java | lines | verdict | Rust | note |
 |---|---|---|---|---|
-| `launchParked`@71 | 15 | pending | velo-system instant_play | Instant Play is tested with stand-in processes only (parity doc) |
-| `downloadLibraries`@200 | 28 | gate | velo-core launch / velo-system | gate/launch.py: byte-identical command and files in mods/ on 11 cases |
-| `startProcess`@229 | 233 | gate | velo-core launch, velo-system game | gate/launch.py compares the command line it builds; starting the real process is not run by a gate |
-| `buildClasspath`@463 | 8 | gate | velo-core launch / velo-system | gate/launch.py: byte-identical command and files in mods/ on 11 cases |
+| `launchParked`@71 | 15 | pending | qrx-system instant_play | Instant Play is tested with stand-in processes only (parity doc) |
+| `downloadLibraries`@200 | 28 | gate | qrx-core launch / qrx-system | gate/launch.py: byte-identical command and files in mods/ on 11 cases |
+| `startProcess`@229 | 233 | gate | qrx-core launch, qrx-system game | gate/launch.py compares the command line it builds; starting the real process is not run by a gate |
+| `buildClasspath`@463 | 8 | gate | qrx-core launch / qrx-system | gate/launch.py: byte-identical command and files in mods/ on 11 cases |
 
 ## launch/GameVersion.java
 
 | Java | lines | verdict | Rust | note |
 |---|---|---|---|---|
-| `fabricLoaderVersion`@38 | 3 | gate | velo-core launch / velo-system | gate/launch.py: byte-identical command and files in mods/ on 11 cases |
-| `fabricApiVersion`@42 | 3 | gate | velo-core launch / velo-system | gate/launch.py: byte-identical command and files in mods/ on 11 cases |
+| `fabricLoaderVersion`@38 | 3 | gate | qrx-core launch / qrx-system | gate/launch.py: byte-identical command and files in mods/ on 11 cases |
+| `fabricApiVersion`@42 | 3 | gate | qrx-core launch / qrx-system | gate/launch.py: byte-identical command and files in mods/ on 11 cases |
 
 ## launch/GraphicsApi.java
 
 | Java | lines | verdict | Rust | note |
 |---|---|---|---|---|
-| `chosenInLauncher`@52 | 3 | gate | velo-core launch / velo-system | gate/launch.py: byte-identical command and files in mods/ on 11 cases |
-| `needsOpenGl`@113 | 11 | gate | velo-core launch / velo-system | gate/launch.py: byte-identical command and files in mods/ on 11 cases |
-| `isOpenGl`@182 | 3 | gate | velo-core launch / velo-system | gate/launch.py: byte-identical command and files in mods/ on 11 cases |
+| `chosenInLauncher`@52 | 3 | gate | qrx-core launch / qrx-system | gate/launch.py: byte-identical command and files in mods/ on 11 cases |
+| `needsOpenGl`@113 | 11 | gate | qrx-core launch / qrx-system | gate/launch.py: byte-identical command and files in mods/ on 11 cases |
+| `isOpenGl`@182 | 3 | gate | qrx-core launch / qrx-system | gate/launch.py: byte-identical command and files in mods/ on 11 cases |
 
 ## launch/ImmediatelyFastConfig.java
 
 | Java | lines | verdict | Rust | note |
 |---|---|---|---|---|
-| `fixIn`@28 | 15 | gate | velo-core launch / velo-system | gate/launch.py: byte-identical command and files in mods/ on 11 cases |
+| `fixIn`@28 | 15 | gate | qrx-core launch / qrx-system | gate/launch.py: byte-identical command and files in mods/ on 11 cases |
 
 ## launch/JavaRuntimeFallback.java
 
 | Java | lines | verdict | Rust | note |
 |---|---|---|---|---|
-| `ensureAvailable`@51 | 50 | differs | velo-core java runtimes | copies the launcher's own bundled JVM; the Rust launcher has no JVM to copy, the Java choice per version is verified by the launch gate |
+| `ensureAvailable`@51 | 50 | differs | qrx-core java runtimes | copies the launcher's own bundled JVM; the Rust launcher has no JVM to copy, the Java choice per version is verified by the launch gate |
 | `readMarker`@102 | 7 | differs |  | part of the JVM copy |
 | `deleteRecursively`@110 | 10 | differs |  | part of the JVM copy |
 | `copyRuntimeTree`@121 | 15 | differs |  | part of the JVM copy |
@@ -1141,105 +1141,105 @@ Every Java method the name audit (`methods.py`) found without a snake_case twin,
 
 | Java | lines | verdict | Rust | note |
 |---|---|---|---|---|
-| `apply`@29 | 29 | gate | velo-core launch / velo-system | gate/launch.py: byte-identical command and files in mods/ on 11 cases |
+| `apply`@29 | 29 | gate | qrx-core launch / qrx-system | gate/launch.py: byte-identical command and files in mods/ on 11 cases |
 
 ## launch/LibraryResolver.java
 
 | Java | lines | verdict | Rust | note |
 |---|---|---|---|---|
-| `coordinateKey`@60 | 7 | gate | velo-core launch / velo-system | gate/launch.py: byte-identical command and files in mods/ on 11 cases |
+| `coordinateKey`@60 | 7 | gate | qrx-core launch / qrx-system | gate/launch.py: byte-identical command and files in mods/ on 11 cases |
 
 ## launch/LoaderVersions.java
 
 | Java | lines | verdict | Rust | note |
 |---|---|---|---|---|
-| `forInstance`@43 | 14 | gate | velo-core launch / velo-system | gate/launch.py: byte-identical command and files in mods/ on 11 cases |
-| `set`@59 | 9 | gate | velo-core launch / velo-system | gate/launch.py: byte-identical command and files in mods/ on 11 cases |
-| `resolveFor`@74 | 19 | gate | velo-core launch / velo-system | gate/launch.py: byte-identical command and files in mods/ on 11 cases |
-| `compare`@124 | 12 | gate | velo-core launch / velo-system | gate/launch.py: byte-identical command and files in mods/ on 11 cases |
+| `forInstance`@43 | 14 | gate | qrx-core launch / qrx-system | gate/launch.py: byte-identical command and files in mods/ on 11 cases |
+| `set`@59 | 9 | gate | qrx-core launch / qrx-system | gate/launch.py: byte-identical command and files in mods/ on 11 cases |
+| `resolveFor`@74 | 19 | gate | qrx-core launch / qrx-system | gate/launch.py: byte-identical command and files in mods/ on 11 cases |
+| `compare`@124 | 12 | gate | qrx-core launch / qrx-system | gate/launch.py: byte-identical command and files in mods/ on 11 cases |
 
 ## launch/MemoryPlanner.java
 
 | Java | lines | verdict | Rust | note |
 |---|---|---|---|---|
-| `roundUp256`@252 | 3 | gate | velo-core launch / velo-system | gate/launch.py: byte-identical command and files in mods/ on 11 cases |
-| `readRenderDistance`@382 | 16 | gate | velo-core launch / velo-system | gate/launch.py: byte-identical command and files in mods/ on 11 cases |
-| `countFiles`@407 | 7 | gate | velo-core launch / velo-system | gate/launch.py: byte-identical command and files in mods/ on 11 cases |
-| `totalSystemMb`@423 | 7 | gate | velo-core launch / velo-system | gate/launch.py: byte-identical command and files in mods/ on 11 cases |
-| `availableSystemMb`@432 | 18 | gate | velo-core launch / velo-system | gate/launch.py: byte-identical command and files in mods/ on 11 cases |
+| `roundUp256`@252 | 3 | gate | qrx-core launch / qrx-system | gate/launch.py: byte-identical command and files in mods/ on 11 cases |
+| `readRenderDistance`@382 | 16 | gate | qrx-core launch / qrx-system | gate/launch.py: byte-identical command and files in mods/ on 11 cases |
+| `countFiles`@407 | 7 | gate | qrx-core launch / qrx-system | gate/launch.py: byte-identical command and files in mods/ on 11 cases |
+| `totalSystemMb`@423 | 7 | gate | qrx-core launch / qrx-system | gate/launch.py: byte-identical command and files in mods/ on 11 cases |
+| `availableSystemMb`@432 | 18 | gate | qrx-core launch / qrx-system | gate/launch.py: byte-identical command and files in mods/ on 11 cases |
 
 ## launch/MetaCache.java
 
 | Java | lines | verdict | Rust | note |
 |---|---|---|---|---|
-| `getOrFetch`@29 | 20 | gate | velo-core launch / velo-system | gate/launch.py: byte-identical command and files in mods/ on 11 cases |
+| `getOrFetch`@29 | 20 | gate | qrx-core launch / qrx-system | gate/launch.py: byte-identical command and files in mods/ on 11 cases |
 
 ## launch/MojangVersionService.java
 
 | Java | lines | verdict | Rust | note |
 |---|---|---|---|---|
-| `fetchVersionDetail`@24 | 4 | gate | velo-core launch / velo-system | gate/launch.py: byte-identical command and files in mods/ on 11 cases |
-| `fetchOrnitheVersionDetail`@33 | 4 | gate | velo-core launch / velo-system | gate/launch.py: byte-identical command and files in mods/ on 11 cases |
-| `fetchVersionDetailUncached`@38 | 11 | gate | velo-core launch / velo-system | gate/launch.py: byte-identical command and files in mods/ on 11 cases |
+| `fetchVersionDetail`@24 | 4 | gate | qrx-core launch / qrx-system | gate/launch.py: byte-identical command and files in mods/ on 11 cases |
+| `fetchOrnitheVersionDetail`@33 | 4 | gate | qrx-core launch / qrx-system | gate/launch.py: byte-identical command and files in mods/ on 11 cases |
+| `fetchVersionDetailUncached`@38 | 11 | gate | qrx-core launch / qrx-system | gate/launch.py: byte-identical command and files in mods/ on 11 cases |
 
 ## launch/NativesExtractor.java
 
 | Java | lines | verdict | Rust | note |
 |---|---|---|---|---|
-| `deleteRetrying`@102 | 20 | pending | velo-core natives | Windows file-lock retry; not run on Linux |
-| `cleanOldFallbacks`@124 | 19 | gate | velo-core launch / velo-system | gate/launch.py: byte-identical command and files in mods/ on 11 cases |
-| `extractAll`@144 | 31 | gate | velo-core launch / velo-system | gate/launch.py: byte-identical command and files in mods/ on 11 cases |
-| `extractJar`@176 | 19 | gate | velo-core launch / velo-system | gate/launch.py: byte-identical command and files in mods/ on 11 cases |
+| `deleteRetrying`@102 | 20 | pending | qrx-core natives | Windows file-lock retry; not run on Linux |
+| `cleanOldFallbacks`@124 | 19 | gate | qrx-core launch / qrx-system | gate/launch.py: byte-identical command and files in mods/ on 11 cases |
+| `extractAll`@144 | 31 | gate | qrx-core launch / qrx-system | gate/launch.py: byte-identical command and files in mods/ on 11 cases |
+| `extractJar`@176 | 19 | gate | qrx-core launch / qrx-system | gate/launch.py: byte-identical command and files in mods/ on 11 cases |
 
 ## launch/OsRules.java
 
 | Java | lines | verdict | Rust | note |
 |---|---|---|---|---|
-| `ruleApplies`@37 | 21 | gate | velo-core launch / velo-system | gate/launch.py: byte-identical command and files in mods/ on 11 cases |
-| `currentOsName`@59 | 10 | gate | velo-core launch / velo-system | gate/launch.py: byte-identical command and files in mods/ on 11 cases |
+| `ruleApplies`@37 | 21 | gate | qrx-core launch / qrx-system | gate/launch.py: byte-identical command and files in mods/ on 11 cases |
+| `currentOsName`@59 | 10 | gate | qrx-core launch / qrx-system | gate/launch.py: byte-identical command and files in mods/ on 11 cases |
 
 ## launch/PerformanceModsInstaller.java
 
 | Java | lines | verdict | Rust | note |
 |---|---|---|---|---|
-| `installInto`@214 | 121 | gate | velo-core launch / velo-system | gate/launch.py: byte-identical command and files in mods/ on 11 cases |
-| `firstThatFits`@410 | 22 | gate | velo-core launch / velo-system | gate/launch.py: byte-identical command and files in mods/ on 11 cases |
-| `modIdOf`@541 | 13 | gate | velo-core launch / velo-system | gate/launch.py: byte-identical command and files in mods/ on 11 cases |
-| `installedModIds`@675 | 3 | gate | velo-core launch / velo-system | gate/launch.py: byte-identical command and files in mods/ on 11 cases |
-| `enabledModIds`@680 | 3 | gate | velo-core launch / velo-system | gate/launch.py: byte-identical command and files in mods/ on 11 cases |
+| `installInto`@214 | 121 | gate | qrx-core launch / qrx-system | gate/launch.py: byte-identical command and files in mods/ on 11 cases |
+| `firstThatFits`@410 | 22 | gate | qrx-core launch / qrx-system | gate/launch.py: byte-identical command and files in mods/ on 11 cases |
+| `modIdOf`@541 | 13 | gate | qrx-core launch / qrx-system | gate/launch.py: byte-identical command and files in mods/ on 11 cases |
+| `installedModIds`@675 | 3 | gate | qrx-core launch / qrx-system | gate/launch.py: byte-identical command and files in mods/ on 11 cases |
+| `enabledModIds`@680 | 3 | gate | qrx-core launch / qrx-system | gate/launch.py: byte-identical command and files in mods/ on 11 cases |
 
 ## launch/PlusAddons.java
 
 | Java | lines | verdict | Rust | note |
 |---|---|---|---|---|
-| `disableMismatched`@241 | 40 | pending | velo-core plus_addons | parity doc: add-on server sync not verified |
+| `disableMismatched`@241 | 40 | pending | qrx-core plus_addons | parity doc: add-on server sync not verified |
 
 ## launch/UpdateService.java
 
 | Java | lines | verdict | Rust | note |
 |---|---|---|---|---|
-| `installModUpdatesTracked`@317 | 23 | gate | velo-system updater | gate/system/run.py (90 scenarios) |
-| `macArch`@402 | 4 | pending | velo-system updater | macOS untested (parity doc) |
-| `runInstallerTracked`@420 | 97 | pending | velo-system updater | the system gate covers Linux decisions, not a real installer run |
+| `installModUpdatesTracked`@317 | 23 | gate | qrx-system updater | gate/system/run.py (90 scenarios) |
+| `macArch`@402 | 4 | pending | qrx-system updater | macOS untested (parity doc) |
+| `runInstallerTracked`@420 | 97 | pending | qrx-system updater | the system gate covers Linux decisions, not a real installer run |
 
 ## launch/VerifiedFileIndex.java
 
 | Java | lines | verdict | Rust | note |
 |---|---|---|---|---|
-| `loadOnce`@35 | 23 | gate | velo-core launch / velo-system | gate/launch.py: byte-identical command and files in mods/ on 11 cases |
-| `save`@79 | 21 | gate | velo-core launch / velo-system | gate/launch.py: byte-identical command and files in mods/ on 11 cases |
+| `loadOnce`@35 | 23 | gate | qrx-core launch / qrx-system | gate/launch.py: byte-identical command and files in mods/ on 11 cases |
+| `save`@79 | 21 | gate | qrx-core launch / qrx-system | gate/launch.py: byte-identical command and files in mods/ on 11 cases |
 
 ## modpack/ModpackInstaller.java
 
 | Java | lines | verdict | Rust | note |
 |---|---|---|---|---|
-| `extractOverrides`@96 | 4 | same | velo-core modpack.rs extract_prefixed | overrides/ then client-overrides/ (wins), blank and escaping paths skipped |
+| `extractOverrides`@96 | 4 | same | qrx-core modpack.rs extract_prefixed | overrides/ then client-overrides/ (wins), blank and escaping paths skipped |
 
 ## modrinth/ModrinthClient.java
 
 | Java | lines | verdict | Rust | note |
 |---|---|---|---|---|
-| `versionByFileSha1`@189 | 9 | same | velo-core modrinth.rs version_by_sha1 |  |
+| `versionByFileSha1`@189 | 9 | same | qrx-core modrinth.rs version_by_sha1 |  |
 | `galleryOrEmpty`@237 | 3 | same | Option<Vec> |  |
 | `categoriesOrEmpty`@241 | 3 | same | Option<Vec> |  |
 | `singleFacet`@254 | 5 | same | search facets built with serde_json |  |
@@ -1251,52 +1251,52 @@ Every Java method the name audit (`methods.py`) found without a snake_case twin,
 
 | Java | lines | verdict | Rust | note |
 |---|---|---|---|---|
-| `legacyColorAt`@145 | 5 | gate | velo-net motd | net gate (MOTD) |
+| `legacyColorAt`@145 | 5 | gate | qrx-net motd | net gate (MOTD) |
 
 ## net/ServerPinger.java
 
 | Java | lines | verdict | Rust | note |
 |---|---|---|---|---|
-| `resolveSrv`@105 | 33 | gate | velo-net pinger | net gate (pinger) |
+| `resolveSrv`@105 | 33 | gate | qrx-net pinger | net gate (pinger) |
 
 ## sandbox/Arcade.java
 
 | Java | lines | verdict | Rust | note |
 |---|---|---|---|---|
-| `layoutChildren`@178 | 23 | gate | velo-world | gate/world: 2.8 million state lines, audio bit-identical, frames, controls, co-op |
-| `onMouse`@863 | 17 | gate | velo-world | gate/world: 2.8 million state lines, audio bit-identical, frames, controls, co-op |
-| `hudButton`@883 | 12 | gate | velo-world | gate/world: 2.8 million state lines, audio bit-identical, frames, controls, co-op |
-| `buildMenuContent`@970 | 89 | gate | velo-world | gate/world: 2.8 million state lines, audio bit-identical, frames, controls, co-op |
-| `volumeRow`@1061 | 24 | gate | velo-world | gate/world: 2.8 million state lines, audio bit-identical, frames, controls, co-op |
-| `gameTile`@1101 | 22 | gate | velo-world | gate/world: 2.8 million state lines, audio bit-identical, frames, controls, co-op |
-| `openCrafting`@1200 | 5 | gate | velo-world | gate/world: 2.8 million state lines, audio bit-identical, frames, controls, co-op |
-| `buildInventory`@1224 | 51 | gate | velo-world | gate/world: 2.8 million state lines, audio bit-identical, frames, controls, co-op |
+| `layoutChildren`@178 | 23 | gate | qrx-world | gate/world: 2.8 million state lines, audio bit-identical, frames, controls, co-op |
+| `onMouse`@863 | 17 | gate | qrx-world | gate/world: 2.8 million state lines, audio bit-identical, frames, controls, co-op |
+| `hudButton`@883 | 12 | gate | qrx-world | gate/world: 2.8 million state lines, audio bit-identical, frames, controls, co-op |
+| `buildMenuContent`@970 | 89 | gate | qrx-world | gate/world: 2.8 million state lines, audio bit-identical, frames, controls, co-op |
+| `volumeRow`@1061 | 24 | gate | qrx-world | gate/world: 2.8 million state lines, audio bit-identical, frames, controls, co-op |
+| `gameTile`@1101 | 22 | gate | qrx-world | gate/world: 2.8 million state lines, audio bit-identical, frames, controls, co-op |
+| `openCrafting`@1200 | 5 | gate | qrx-world | gate/world: 2.8 million state lines, audio bit-identical, frames, controls, co-op |
+| `buildInventory`@1224 | 51 | gate | qrx-world | gate/world: 2.8 million state lines, audio bit-identical, frames, controls, co-op |
 
 ## sandbox/ChipAudio.java
 
 | Java | lines | verdict | Rust | note |
 |---|---|---|---|---|
-| `mixLoop`@101 | 57 | gate | velo-world | gate/world: 2.8 million state lines, audio bit-identical, frames, controls, co-op |
+| `mixLoop`@101 | 57 | gate | qrx-world | gate/world: 2.8 million state lines, audio bit-identical, frames, controls, co-op |
 
 ## sandbox/Coop.java
 
 | Java | lines | verdict | Rust | note |
 |---|---|---|---|---|
-| `drop`@229 | 6 | gate | velo-world | gate/world: 2.8 million state lines, audio bit-identical, frames, controls, co-op |
-| `write`@254 | 4 | gate | velo-world | gate/world: 2.8 million state lines, audio bit-identical, frames, controls, co-op |
-| `closeQuietly`@274 | 9 | gate | velo-world | gate/world: 2.8 million state lines, audio bit-identical, frames, controls, co-op |
+| `drop`@229 | 6 | gate | qrx-world | gate/world: 2.8 million state lines, audio bit-identical, frames, controls, co-op |
+| `write`@254 | 4 | gate | qrx-world | gate/world: 2.8 million state lines, audio bit-identical, frames, controls, co-op |
+| `closeQuietly`@274 | 9 | gate | qrx-world | gate/world: 2.8 million state lines, audio bit-identical, frames, controls, co-op |
 
 ## sandbox/Liquids.java
 
 | Java | lines | verdict | Rust | note |
 |---|---|---|---|---|
-| `ky`@46 | 3 | gate | velo-world | gate/world: 2.8 million state lines, audio bit-identical, frames, controls, co-op |
+| `ky`@46 | 3 | gate | qrx-world | gate/world: 2.8 million state lines, audio bit-identical, frames, controls, co-op |
 
 ## sandbox/SnakeGame.java
 
 | Java | lines | verdict | Rust | note |
 |---|---|---|---|---|
-| `copy`@78 | 7 | gate | velo-world | gate/world: 2.8 million state lines, audio bit-identical, frames, controls, co-op |
+| `copy`@78 | 7 | gate | qrx-world | gate/world: 2.8 million state lines, audio bit-identical, frames, controls, co-op |
 
 ## sandbox/Sprites.java
 
@@ -1309,30 +1309,30 @@ Every Java method the name audit (`methods.py`) found without a snake_case twin,
 
 | Java | lines | verdict | Rust | note |
 |---|---|---|---|---|
-| `levelById`@231 | 6 | gate | velo-world | gate/world: 2.8 million state lines, audio bit-identical, frames, controls, co-op |
+| `levelById`@231 | 6 | gate | qrx-world | gate/world: 2.8 million state lines, audio bit-identical, frames, controls, co-op |
 | `giveTo`@1787 | 31 | dead |  | deadcode.py: nothing calls it |
 
 ## social/StoreApi.java
 
 | Java | lines | verdict | Rust | note |
 |---|---|---|---|---|
-| `wishlistFile`@689 | 3 | gate | velo-net store | gate/net/run.py |
-| `loadWishlist`@693 | 14 | gate | velo-net store | gate/net/run.py |
+| `wishlistFile`@689 | 3 | gate | qrx-net store | gate/net/run.py |
+| `loadWishlist`@693 | 14 | gate | qrx-net store | gate/net/run.py |
 
 ## social/TesterApi.java
 
 | Java | lines | verdict | Rust | note |
 |---|---|---|---|---|
-| `enc`@215 | 3 | gate | velo-net tester | gate/net/run.py |
+| `enc`@215 | 3 | gate | qrx-net tester | gate/net/run.py |
 
 ## theme/LauncherCustomThemeStore.java
 
 | Java | lines | verdict | Rust | note |
 |---|---|---|---|---|
-| `asMap`@62 | 7 | gate | velo-core data | gate/data.sh, gate/datalayer.sh: 25 files byte for byte |
-| `create`@75 | 15 | gate | velo-core data | gate/data.sh, gate/datalayer.sh: 25 files byte for byte |
-| `update`@92 | 10 | gate | velo-core data | gate/data.sh, gate/datalayer.sh: 25 files byte for byte |
-| `delete`@103 | 6 | gate | velo-core data | gate/data.sh, gate/datalayer.sh: 25 files byte for byte |
+| `asMap`@62 | 7 | gate | qrx-core data | gate/data.sh, gate/datalayer.sh: 25 files byte for byte |
+| `create`@75 | 15 | gate | qrx-core data | gate/data.sh, gate/datalayer.sh: 25 files byte for byte |
+| `update`@92 | 10 | gate | qrx-core data | gate/data.sh, gate/datalayer.sh: 25 files byte for byte |
+| `delete`@103 | 6 | gate | qrx-core data | gate/data.sh, gate/datalayer.sh: 25 files byte for byte |
 
 ## theme/ThemeRadii.java
 
@@ -1344,6 +1344,6 @@ Every Java method the name audit (`methods.py`) found without a snake_case twin,
 
 | Java | lines | verdict | Rust | note |
 |---|---|---|---|---|
-| `readCompoundBody`@51 | 11 | gate | velo-core world | worlds / NBT gate |
-| `readPayload`@63 | 44 | gate | velo-core world | worlds / NBT gate |
-| `skipString`@115 | 4 | gate | velo-core world | worlds / NBT gate |
+| `readCompoundBody`@51 | 11 | gate | qrx-core world | worlds / NBT gate |
+| `readPayload`@63 | 44 | gate | qrx-core world | worlds / NBT gate |
+| `skipString`@115 | 4 | gate | qrx-core world | worlds / NBT gate |

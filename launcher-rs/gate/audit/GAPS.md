@@ -1,6 +1,6 @@
 # Rust launcher: gap audit (2026-12-01)
 
-What the Java launcher (`launcher/src/main/java/net/veloclient/launcher/`, 99,904 lines in 309 files) does or says that the Rust
+What the Java launcher (`launcher/src/main/java/net/qrxclient/launcher/`, 99,904 lines in 309 files) does or says that the Rust
 launcher (`launcher-rs/`) did not, and what was done about it. `GAPS.md` is generated: `gate/audit/gaps.py` writes this file from
 `GAPS-head.md` (this part, written by hand) and the tool output (the appendices).
 
@@ -27,22 +27,22 @@ library-tile code, `Toasts`, `Popover`, `ScrollKeeper`, `UiSounds`, `WindowChrom
 `TestingView`. The other classes were covered by the scripts and by the page compares already in the parity doc.
 
 Things that exist **nowhere** in the Java: system tray, desktop notifications, deep links / URL scheme registration. Command line: `--launch`, `--ai`, `--hidden`, `--visible`,
-`--ai-port`, `--after-update` (all ported, in `velo-system::startup` and `launch.rs`).
+`--ai-port`, `--after-update` (all ported, in `qrx-system::startup` and `launch.rs`).
 
 ## A. Gaps found and closed
 
 | # | Java | What was missing in Rust | Fixed in |
 |---|---|---|---|
-| 1 | `LauncherApp.showNotifications`, `downloadNotification`, `backgroundUpdate`, `showUpdateReady` | the bell had one row for every update state and ran the install itself. Java: a live **download row** (title, progress bar, "12 / 98 MB, 4 MB/s, about 20 s left", "Starting the download...") while the background update runs, a **"Launcher X is ready"** row that opens the update pop-up, and **"Update ready"** that opens the update dialog (not an install straight from the bell). The bell's dot also counts a running download and a ready release. | `velo-app/src/app.rs` (`background_update`, `set_background_progress`, state), `shell/menus.rs` (`download_notification`) |
-| 2 | `ScrollKeeper` (`setAll`, `samePage`, `captureAll`, `restoreAll`, `follow`) | scroll positions were kept as 0..1 fractions, only vertical, set once. Java keeps **pixels** (vertical and horizontal), matches the panes in order, **follows content that grows after the rebuild** (lazy loads) until the player scrolls, clicks or 2.5 s passed, and decides "same page" by root type plus first label (Rust used the page id) | new `velo-app/src/shell/scroll_keeper.rs`; used by `App::set_content`, `kit::keep_scroll_set`, `instance::keep_scroll` |
+| 1 | `LauncherApp.showNotifications`, `downloadNotification`, `backgroundUpdate`, `showUpdateReady` | the bell had one row for every update state and ran the install itself. Java: a live **download row** (title, progress bar, "12 / 98 MB, 4 MB/s, about 20 s left", "Starting the download...") while the background update runs, a **"Launcher X is ready"** row that opens the update pop-up, and **"Update ready"** that opens the update dialog (not an install straight from the bell). The bell's dot also counts a running download and a ready release. | `qrx-app/src/app.rs` (`background_update`, `set_background_progress`, state), `shell/menus.rs` (`download_notification`) |
+| 2 | `ScrollKeeper` (`setAll`, `samePage`, `captureAll`, `restoreAll`, `follow`) | scroll positions were kept as 0..1 fractions, only vertical, set once. Java keeps **pixels** (vertical and horizontal), matches the panes in order, **follows content that grows after the rebuild** (lazy loads) until the player scrolls, clicks or 2.5 s passed, and decides "same page" by root type plus first label (Rust used the page id) | new `qrx-app/src/shell/scroll_keeper.rs`; used by `App::set_content`, `kit::keep_scroll_set`, `instance::keep_scroll` |
 | 3 | `Toasts.show(...)` (13 call sites) | another icon / colour than Java's (and so another sound: error vs confirm vs soft): web code failure "info" blue (Java: green check), "Copied - works for 5 minutes", "Address copied", the Fabric Loader / Fabric API toasts (info / warning), "Friend's code: ...", the selection bar's "Enabled / Deleted ...", the world report result, the home background error, the owner bundle toggle | `settings.rs`, `discover.rs`, `instance/chips.rs`, `instance/selection.rs`, `app.rs`, `owner/view.rs`; `gate/audit/toasts.py` shows 0 differences now |
 | 4 | `Clipboards.copy` users: `LauncherApp` web code, `ProfileCodeDialog` | "Copied" was shown without checking. Java writes, reads back and says **"Type the code shown - works for 5 minutes"** / **"Copy failed"** / "Copy" when the clipboard did not take it | `settings.rs`, `profile_code.rs` (use `store::web_code::copy`) |
 | 5 | `InstanceDetailView.downloadAndRecord` / `askForAccess` | a mod / pack install into a folder QRX_ may not write just failed. Java asks **"Permission needed - QRX_ needs permission to install X"**, then runs `FolderAccess.grant` (UAC / pkexec) and retries | `instance/install.rs` (`ask_for_access`, `init`) |
 | 6 | `GameWindow.focus` (Home's Running card) | clicking a running game always opened its log page. Java brings the **game window to the front** (xdotool, wmctrl, AppActivate, System Events) and opens the log only when that fails | new `shell/game_window.rs`; `home/mod.rs::show_running_window` |
 | 7 | `LauncherApp.stop` | the arcade's save and `LauncherSocial.shutdown` (tells the QRX_ server at once that the launcher went away, so friends see it offline immediately) did not run at exit | `app.rs::stop`, `main.rs`, `home/arcade.rs::save` |
-| 8 | `TesterWindow` drop zone, `InstanceDetailView` Add panel drop zone | no highlight while files are dragged over (`tw-drop-hover`; `add-drop-hover` was added every frame and never removed): the engine had no `DragExited` (now fired when the files leave or are dropped) | `tester/report.rs`; engine `Ui::files_hover_cancelled`, `on_drag_exited` (`velo-ui/src/event.rs`, `app.rs`) |
+| 8 | `TesterWindow` drop zone, `InstanceDetailView` Add panel drop zone | no highlight while files are dragged over (`tw-drop-hover`; `add-drop-hover` was added every frame and never removed): the engine had no `DragExited` (now fired when the files leave or are dropped) | `tester/report.rs`; engine `Ui::files_hover_cancelled`, `on_drag_exited` (`qrx-ui/src/event.rs`, `app.rs`) |
 | 9 | `TesterLogging` (tester builds) | every click, shortcut, focus change and window that opens did not go to launcher.log (what the tester did before a report) | new `shell/tester_logging.rs`; engine `Ui::prompt_text`, `window_title` |
-| 10 | `-Dvelo.autoLaunch`, `-Dvelo.tourPopover` (dev) | not read | `app.rs::auto_launch`, `start` |
+| 10 | `-Dqrx.autoLaunch`, `-Dqrx.tourPopover` (dev) | not read | `app.rs::auto_launch`, `start` |
 | 11 | `BugReportDialog.yourReports` (gate only) | the tour answered "Sign in to see your earlier reports." where Java (real, offline call) says "Couldn't load your reports right now." | `bug_report.rs` |
 | 12 | `LoaderPicker`, `VersionDropdown` | "No loader builds found" (empty list) was shown as "Couldn't reach Fabric - try again"; the version dropdown had no "Couldn't reach Modrinth - try again" | `instance/chips.rs`, `instance/packs.rs` |
 | 13 | `downloadAndRecord` callers without a bar (dependencies, "Update all", a picked version, a profile's version change) | a failed install was swallowed; Java shows "Couldn't install X" | `instance/install.rs::download_and_record_alert` |
@@ -53,7 +53,7 @@ Closed by the method audit (`METHODS.md`): some of them were Java methods the na
 forget the wing previews; a manual update check in Settings sets the update and redraws the bell; Instant Play's toggle uses `parkLater`; a game's exit
 brings the launcher back before the Doctor runs, and tester builds count launches and sessions; a launch that panics ends in the error dialog; the Home
 arcade's drop asks for a memory trim; "Update all" remembers what it installed; read-only files are cleared before a delete on Windows; the Modrinth owner
-lookup is cached; `navigate` falls back to Home like Java; the party lobby / chat show with `-Dvelo.tourParty`; exact (case-sensitive) address matches where
+lookup is cached; `navigate` falls back to Home like Java; the party lobby / chat show with `-Dqrx.tourParty`; exact (case-sensitive) address matches where
 Java compares exactly; the Play bar's profile button creates a profile when there is none.
 
 Gate tooling made on the way: `compare.py` strips JavaFX's popup wrapper pane and moves popovers to their own origin (popovers were
@@ -62,7 +62,7 @@ button on the Java side, the same state on the Rust side) so the maximized frame
 
 ## B. Shell items (parity doc: "without a verified status")
 
-Java 1.6.2.2 (the 1.6.1.5 reference is gone from `~/.velo-client-dev/launcher-app/`; `AGENTS.md` and the gate scripts now default to 1.6.2.2) against the Rust debug build,
+Java 1.6.2.2 (the 1.6.1.5 reference is gone from `~/.qrx-client-dev/launcher-app/`; `AGENTS.md` and the gate scripts now default to 1.6.2.2) against the Rust debug build,
 throwaway home, no network, `scripts/shell.txt` / `scripts/toast.txt`.
 
 | Item | Result |
@@ -83,7 +83,7 @@ throwaway home, no network, `scripts/shell.txt` / `scripts/toast.txt`.
 * **Window maximize**: Java's `WindowChrome` animates the stage's bounds to the screen's usable area and restores the saved bounds; the
   Rust window asks the window manager. Wayland clients cannot set their own position or size, so the Java way does not exist there. No
   180 ms glide on maximize / restore.
-* **`NativeWindowDrag`** (Linux, reflection into JavaFX glass, `velo.nativeDrag`): winit's `drag_window` / `drag_resize_window` do it.
+* **`NativeWindowDrag`** (Linux, reflection into JavaFX glass, `qrx.nativeDrag`): winit's `drag_window` / `drag_resize_window` do it.
 * **`Clipboards`** AWT / `clip.exe` fallbacks, **`GifFrames`** (ImageIO metadata), **`VersionArt`** ray-traced fallback (the Blender
   pictures are bundled for every version), **`PlayerSkin3DView.supports3d`** (no JavaFX 3D = flat heads): not needed, the engine has its
   own clipboard, GIF decoder and 3D.
@@ -91,8 +91,8 @@ throwaway home, no network, `scripts/shell.txt` / `scripts/toast.txt`.
   JavaFX"**: JVM only. `ThemeRadii` (extra stylesheet for corner sizes): the engine reads the radius directly.
 * Java exceptions that cannot happen in Rust (`Couldn't open "profile"` after an exception in `InstanceDetailView.build`,
   `SignInDialog` "Unexpected error:", `After sign-in` log): no exception path.
-* **Log lines** (74 strings, listed in Appendix A): Rust writes the important ones (`velo_system::log`), not word for word.
-* **Dev / tour flags** with no Rust twin because Rust has its own gate (`velo.gateTour`, `velo.gateScript`, `velo.smoke`):
+* **Log lines** (74 strings, listed in Appendix A): Rust writes the important ones (`qrx_system::log`), not word for word.
+* **Dev / tour flags** with no Rust twin because Rust has its own gate (`qrx.gateTour`, `qrx.gateScript`, `qrx.smoke`):
   `runPageShot`, `runPageLog`, `pageFlicker`, `pageFlickerTimes`, `friendsFlicker`, `launcherDemoPage`, `navRounds`, `launcherFps`,
   `startupProbe`, `fxWatchdog`, `fontDebug`, `promo`, `promoOnly`, `tourHomeBg`, `tourLauncherTour`, `tourTesterPage`, `tourTesterShot`,
   `tourSidebarOpen`, `tourWings`, `tourWave`, `tourModSearch`, `launcherTourOnly`, `launcherTourStay`, `launcherTourDwell`,
@@ -117,7 +117,7 @@ throwaway home, no network, `scripts/shell.txt` / `scripts/toast.txt`.
   (the Locker rebuilt itself every second while the cloak stayed missing). Rust compares the bytes with the server's hash first.
 * **Kept pictures** (`paint::PaintCache`): a filtered leaf node (slider thumb, glow) is drawn into a picture once and shown from it while it and its
   place on the pixel grid stay the same, and a canvas's picture goes into one GPU texture that is updated in place. Same pixels (the `sweep` corpus
-  differs from the uncached render in 700 pixels of 2 million by at most 2/255; `VELO_NO_PAINT_CACHE=1` turns it off).
+  differs from the uncached render in 700 pixels of 2 million by at most 2/255; `QRX_NO_PAINT_CACHE=1` turns it off).
 * **Long Store grids are built over a few frames** (`kit::fill`, perf round 4): the click's pulse builds as many tiles as fit in about 10 ms
   (shared by every grid of the page), the rest 6 ms a frame after; each tile still fades in at its own stagger moment (25 ms apart), so the
   grid looks as in Java, which builds all 46 cloak tiles in the click (a 200 ms freeze). Live windows only: the headless gate builds at once.
@@ -126,7 +126,7 @@ throwaway home, no network, `scripts/shell.txt` / `scripts/toast.txt`.
 * **The interface sounds' audio device is let go after 30 s without a sound** (`ui_sounds`, perf round 4) and opened again when the mouse
   enters / moves over the window or the window gets focus; clips are decoded on their first play. Java opens every `Clip` at start and keeps them.
 * **"Reserve memory up front (smoother FPS)"** (Rust only, owner 2026-12-01: "raise the minimum heap for users who have enough RAM,
-  otherwise not ... QRX_ must not use the whole PC's RAM"; `velo_core::memory::reserve_heap`): on G1 only, PCs with 12 GB+ (MemTotal
+  otherwise not ... QRX_ must not use the whole PC's RAM"; `qrx_core::memory::reserve_heap`): on G1 only, PCs with 12 GB+ (MemTotal
   11 000+), free memory readable, no other game of this launcher running, no heap flag (`-Xms` / `-Xmx` / `-XX:*HeapSize=`) in the
   profile's extra JVM args: `-Xms = min(Xmx, max(1024, Xmx / 2), 1.5 / 2 / 3 GB for 12 / 16 / 32 GB+ PCs)`, lowered (256 MB steps) so
   that the floor + the game's native memory still leave 4 GB free right now; never below Java's floor, never above `-Xmx`. Java keeps
@@ -141,7 +141,7 @@ throwaway home, no network, `scripts/shell.txt` / `scripts/toast.txt`.
 |---|---|
 | Coins page, owner panel: the cosmetic `ComboBox` is 168 px wide in Rust, 172 in Java (the next four buttons shift by 4 px) | the item list comes from `StoreCatalog.all()` (Java) vs `store_items::all` (Rust), so the widest id differs in the throwaway home. Owner-only row, needs the real catalog to compare |
 | Window maximize glide (C) | platform |
-| `gate/system/run.py` still names `APP_VERSION = "1.6.1.5"` for its made-up releases | `APP` now defaults to the 1.6.2.2 folder (`VELO_GATE_APP`); whether the scenarios assume the launcher's own version is the flows agent's to check |
+| `gate/system/run.py` still names `APP_VERSION = "1.6.1.5"` for its made-up releases | `APP` now defaults to the 1.6.2.2 folder (`QRX_GATE_APP`); whether the scenarios assume the launcher's own version is the flows agent's to check |
 | Sound output, Windows and macOS behaviour of the new code (`game_window`, `ask_for_access`, `tester_logging`) | untested here (Linux only); `game_window` needs `xdotool` or `wmctrl` installed, as in Java |
 
 Appendix C was worked through in `METHODS.md` (generated by `methods_table.py` from `method-verdicts.tsv`): 570 methods - 157 read side by side with
@@ -185,30 +185,30 @@ Sorted by what the literal is. "dead Java code" is code nothing calls (`deadcode
 
 | Java | text | verdict |
 |---|---|---|
-| LauncherApp.java:267 | `/net/veloclient/launcher/fonts/Audiowide-Regular.ttf` | N/A: the fonts are embedded (res.rs) |
+| LauncherApp.java:267 | `/net/qrxclient/launcher/fonts/Audiowide-Regular.ttf` | N/A: the fonts are embedded (res.rs) |
 | LauncherApp.java:1032 | ` hero=` | dev: tour self-check text |
 | LauncherApp.java:1032 | ` layers=` | dev: tour self-check text |
-| LauncherApp.java:1082 | ` (incl. intro), first Home frame %d ms later - %d ms after main` | dev: -Dvelo.startupProbe text |
+| LauncherApp.java:1082 | ` (incl. intro), first Home frame %d ms later - %d ms after main` | dev: -Dqrx.startupProbe text |
 | LauncherApp.java:2300 | `Europe/Berlin` | ported: Berlin date as UTC+1 (home/mod.rs) |
 | LauncherApp.java:3507 | ` h played` | dead Java code: old Home hero (buildHomeHero) |
 | LauncherApp.java:3507 | ` min played` | dead Java code: old Home hero (buildHomeHero) |
-| LauncherApp.java:4832 | `yo, you on tonight?` | dev: -Dvelo.launcherDemo demo chat |
-| LauncherApp.java:4832 | `yeah, just finishing my base` | dev: -Dvelo.launcherDemo demo chat |
-| LauncherApp.java:4833 | `nice - I'm in the bedwars queue on hypixel, join me when you're done` | dev: -Dvelo.launcherDemo demo chat |
+| LauncherApp.java:4832 | `yo, you on tonight?` | dev: -Dqrx.launcherDemo demo chat |
+| LauncherApp.java:4832 | `yeah, just finishing my base` | dev: -Dqrx.launcherDemo demo chat |
+| LauncherApp.java:4833 | `nice - I'm in the bedwars queue on hypixel, join me when you're done` | dev: -Dqrx.launcherDemo demo chat |
 | LauncherApp.java:5635 | `Couldn't open "` | N/A: Java exception path |
 | LauncherApp.java:5637 | `\n\nThis profile's data may be from an older/incompatible launcher version.` | N/A: Java exception path |
 | LauncherApp.java:5995 | `(?i)\.zip$` | pattern: .zip stripped from the default name (profiles.rs) |
 | LauncherApp.java:7174 | `Update now` | Java bug: unreachable "Update now" (GAPS E) |
 | doctor/CrashAnalyzer.java:499 | ` run "sudo sysctl fs.inotify.max_user_instances=512" (and put fs.inotify.max_user_instances=512 into` | ported: crash_analyzer.rs (inotify advice) |
 | launch/GameJars.java:122 | ` (was the launcher built with ./gradlew :launcher:build?)` | N/A: gradle build hint |
-| launch/GameJars.java:143 | ` (likely locked by another running instance of this profile) - it'll stay on its current version until that in` | ported as log: velo-core/mods.rs |
+| launch/GameJars.java:143 | ` (likely locked by another running instance of this profile) - it'll stay on its current version until that in` | ported as log: qrx-core/mods.rs |
 | launch/GameLauncher.java:196 | ` ms after Play (last phase ` | log text |
 | launch/JavaRuntimeFallback.java:82 | ` - was the launcher built with ./gradlew :launcher:build?)` | N/A: gradle build hint |
-| launch/UpdateService.java:632 | ` /norestart /l*v "` | ported: velo-system/update_service.rs (msiexec arguments) |
+| launch/UpdateService.java:632 | ` /norestart /l*v "` | ported: qrx-system/update_service.rs (msiexec arguments) |
 | ui/BugReportDialog.java:309 | `\n(couldn't attach the game log: ` | log text inside the sent report |
-| ui/BugReportDialog.java:315 | `(--accessToken\s+)\S+\|eyJ[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}` | ported: velo-system/update_reports.rs (token redaction) |
+| ui/BugReportDialog.java:315 | `(--accessToken\s+)\S+\|eyJ[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}` | ported: qrx-system/update_reports.rs (token redaction) |
 | ui/CosmeticsView.java:2097 | `\.png$` | pattern |
-| ui/CrashReportDialog.java:394 | `(?i)^velo-client-` | pattern |
+| ui/CrashReportDialog.java:394 | `(?i)^qrx-client-` | pattern |
 | ui/CustomizeView.java:207 | `The QRX_ menu and every QRX_ window. Click the preview to play the animation again.` | dead: the "menu" and "launcher" tabs (CustomizeView.java:120-125 forces one of five tabs) |
 | ui/CustomizeView.java:528 | `Warm, calm, almost solid` | dead: the "menu" and "launcher" tabs (CustomizeView.java:120-125 forces one of five tabs) |
 | ui/CustomizeView.java:528 | `See-through with a sheen` | dead: the "menu" and "launcher" tabs (CustomizeView.java:120-125 forces one of five tabs) |
@@ -315,7 +315,7 @@ Sorted by what the literal is. "dead Java code" is code nothing calls (`deadcode
 | LauncherApp.java:3323 | `RUNNING NOW` | `Label over = new Label(running ? "RUNNING NOW" : QuickLaunchStore.loadAll().isEmpty() ? "R` |
 | LauncherApp.java:3323 | `READY TO PLAY` | `Label over = new Label(running ? "RUNNING NOW" : QuickLaunchStore.loadAll().isEmpty() ? "R` |
 | LauncherApp.java:3331 | `through your ` | `Label meta = new Label(serverName != null ? "through your " + instance.name() + " profile"` |
-| LauncherApp.java:3348 | `ON QRX_ · TODAY` | `Label onVelo = heroStat(stats, "ON QRX_ · TODAY", "…", true);` |
+| LauncherApp.java:3348 | `ON QRX_ · TODAY` | `Label onQrx = heroStat(stats, "ON QRX_ · TODAY", "…", true);` |
 | LauncherApp.java:3490 | `Your party is ready` | `Label line = new Label(others.isEmpty() ? "Your party is ready" : others.size() == 1 ? "In` |
 | LauncherApp.java:3490 | `In a party with ` | `Label line = new Label(others.isEmpty() ? "Your party is ready" : others.size() == 1 ? "In` |
 | LauncherApp.java:3493 | `Open party` | `Label open = new Label("Open party");` |
@@ -359,44 +359,44 @@ Sorted by what the literal is. "dead Java code" is code nothing calls (`deadcode
 
 | Java | text | line of code |
 |---|---|---|
-| ClassPreloader.java:21 | `velo.noPreload` | `if (System.getProperty("velo.noPreload") != null) {` |
-| LauncherApp.java:275 | `velo.fontDebug` | `} else if (Boolean.getBoolean("velo.fontDebug")) {` |
-| LauncherApp.java:583 | `velo.runPageShot` | `String runShot = System.getProperty("velo.runPageShot");` |
-| LauncherApp.java:590 | `velo.runPageLog` | `java.nio.file.Path.of(System.getProperty("velo.runPageLog")), "luckysmp.net");` |
-| LauncherApp.java:779 | `velo.tourWings` | `for (String id : System.getProperty("velo.tourWings", "").split(",")) {` |
+| ClassPreloader.java:21 | `qrx.noPreload` | `if (System.getProperty("qrx.noPreload") != null) {` |
+| LauncherApp.java:275 | `qrx.fontDebug` | `} else if (Boolean.getBoolean("qrx.fontDebug")) {` |
+| LauncherApp.java:583 | `qrx.runPageShot` | `String runShot = System.getProperty("qrx.runPageShot");` |
+| LauncherApp.java:590 | `qrx.runPageLog` | `java.nio.file.Path.of(System.getProperty("qrx.runPageLog")), "luckysmp.net");` |
+| LauncherApp.java:779 | `qrx.tourWings` | `for (String id : System.getProperty("qrx.tourWings", "").split(",")) {` |
 | LauncherApp.java:892 | `[resizetest] step %d mouse=%.0f,%.0f stage=%.0f,%.0f %.0fx%.0f%n` | `Platform.runLater(() -> System.out.printf("[resizetest] step %d mouse=%.0f,%.0f stage=%.0f` |
-| LauncherApp.java:904 | `velo.navRounds` | `for (int round = 0; round < Integer.getInteger("velo.navRounds", 2); round++) {` |
+| LauncherApp.java:904 | `qrx.navRounds` | `for (int round = 0; round < Integer.getInteger("qrx.navRounds", 2); round++) {` |
 | LauncherApp.java:912 | `[navtiming] round %d %-9s build %5.1f ms  css+layout %5.1f ms  nodes %d%n` | `System.out.printf("[navtiming] round %d %-9s build %5.1f ms  css+layout %5.1f ms  nodes %d` |
-| LauncherApp.java:918 | `velo.launcherTourOnly` | `String only = System.getProperty("velo.launcherTourOnly", "");` |
-| LauncherApp.java:937 | `velo.tourHomeBg` | `String picture = System.getProperty("velo.tourHomeBg");` |
-| LauncherApp.java:1008 | `velo.tourLauncherTour` | `if (System.getProperty("velo.tourLauncherTour") != null) {` |
-| LauncherApp.java:1012 | `velo.tourTesterPage` | `if (System.getProperty("velo.tourTesterPage") != null) {` |
-| LauncherApp.java:1061 | `velo.fxWatchdog` | `if (System.getProperty("velo.fxWatchdog") != null) {` |
+| LauncherApp.java:918 | `qrx.launcherTourOnly` | `String only = System.getProperty("qrx.launcherTourOnly", "");` |
+| LauncherApp.java:937 | `qrx.tourHomeBg` | `String picture = System.getProperty("qrx.tourHomeBg");` |
+| LauncherApp.java:1008 | `qrx.tourLauncherTour` | `if (System.getProperty("qrx.tourLauncherTour") != null) {` |
+| LauncherApp.java:1012 | `qrx.tourTesterPage` | `if (System.getProperty("qrx.tourTesterPage") != null) {` |
+| LauncherApp.java:1061 | `qrx.fxWatchdog` | `if (System.getProperty("qrx.fxWatchdog") != null) {` |
 | LauncherApp.java:1081 | `Startup: JVM to main ~%d ms, main to JavaFX %d ms, window (splash) up %d ms later, Home built %d ms after that` | `"Startup: JVM to main ~%d ms, main to JavaFX %d ms, window (splash) up %d ms later, Home b` |
-| LauncherApp.java:1134 | `velo.launcherTourStay` | `long stay = Long.getLong("velo.launcherTourStay", 0);` |
-| LauncherApp.java:1155 | `velo.launcherTourDwell` | `Long.getLong("velo.launcherTourDwell", 2600)));` |
-| LauncherApp.java:1161 | `velo.launcherTourScale` | `double scale = Double.parseDouble(System.getProperty("velo.launcherTourScale", "1"));` |
-| LauncherApp.java:4847 | `velo.launcherDemoPage` | `if ("settings".equals(System.getProperty("velo.launcherDemoPage"))) {` |
-| LauncherApp.java:4862 | `velo.pageFlicker` | `String pageDir = System.getProperty("velo.pageFlicker");` |
-| LauncherApp.java:4869 | `velo.pageFlickerTimes` | `if (Boolean.getBoolean("velo.pageFlickerTimes")) {` |
+| LauncherApp.java:1134 | `qrx.launcherTourStay` | `long stay = Long.getLong("qrx.launcherTourStay", 0);` |
+| LauncherApp.java:1155 | `qrx.launcherTourDwell` | `Long.getLong("qrx.launcherTourDwell", 2600)));` |
+| LauncherApp.java:1161 | `qrx.launcherTourScale` | `double scale = Double.parseDouble(System.getProperty("qrx.launcherTourScale", "1"));` |
+| LauncherApp.java:4847 | `qrx.launcherDemoPage` | `if ("settings".equals(System.getProperty("qrx.launcherDemoPage"))) {` |
+| LauncherApp.java:4862 | `qrx.pageFlicker` | `String pageDir = System.getProperty("qrx.pageFlicker");` |
+| LauncherApp.java:4869 | `qrx.pageFlickerTimes` | `if (Boolean.getBoolean("qrx.pageFlickerTimes")) {` |
 | LauncherApp.java:4878 | `[pageFlicker] slow frame at ` | `System.out.println("[pageFlicker] slow frame at " + ms + " ms: " + (now - last) / 1_000_00` |
-| LauncherApp.java:4924 | `velo.friendsFlicker` | `String flickerDir = System.getProperty("velo.friendsFlicker");` |
-| ui/InstanceDetailView.java:922 | `velo.tourModSearch` | `String tourSearch = System.getProperty("velo.tourModSearch");` |
-| ui/InstanceDetailView.java:1160 | `velo.rowsGeneration` | `int generation = (int) list.getProperties().merge("velo.rowsGeneration", 1, (a, b) -> (Int` |
-| ui/NativeWindowDrag.java:122 | `velo.noNativeDrag` | `if (!System.getProperty("os.name", "").toLowerCase(java.util.Locale.ROOT).contains("linux"` |
-| ui/NativeWindowDrag.java:128 | `velo.nativeDrag` | `if (!desktop.contains("KDE") && !Boolean.getBoolean("velo.nativeDrag")) {` |
-| ui/PlayerSkin3DView.java:802 | `velo.tourWave` | `private static final boolean TOUR_WAVE = Boolean.getBoolean("velo.tourWave");` |
-| ui/PromoCapture.java:83 | `velo.promoOnly` | `String only = System.getProperty("velo.promoOnly", "");` |
-| ui/RenderGate.java:94 | `velo.renderGate.seenAt` | `private static final String SEEN_AT = "velo.renderGate.seenAt";` |
-| ui/RenderGate.java:95 | `velo.renderGate.seen` | `private static final String SEEN = "velo.renderGate.seen";` |
-| ui/RenderGate.java:119 | `velo.renderGate.viewer` | `public static final String VIEWER = "velo.renderGate.viewer";` |
-| ui/TesterLogging.java:48 | `velo.testerLogging` | `if (w.getProperties().containsKey("velo.testerLogging")) {` |
-| ui/TesterWindow.java:107 | `velo.tourTesterPage` | `String tourPage = System.getProperty("velo.tourTesterPage");` |
-| ui/TesterWindow.java:109 | `velo.tourTesterShot` | `String tourShot = System.getProperty("velo.tourTesterShot");` |
-| ui/TopBar.java:431 | `velo.tourSidebarOpen` | `if (System.getProperty("velo.tourSidebarOpen") != null && System.getProperty("velo.launche` |
-| ui/UiMotion.java:186 | `velo.cascadeY` | `node.getProperties().put("velo.cascadeY", b.getMinY() * 4 + b.getMinX() / 400);` |
-| ui/VersionArt.java:110 | `velo.versionArtNoCache` | `if (!Boolean.getBoolean("velo.versionArtNoCache")) {` |
-| ui/glass/HomePanels.java:103 | `velo.progressWatch` | `card.getProperties().put("velo.progressWatch", progressWatch);` |
+| LauncherApp.java:4924 | `qrx.friendsFlicker` | `String flickerDir = System.getProperty("qrx.friendsFlicker");` |
+| ui/InstanceDetailView.java:922 | `qrx.tourModSearch` | `String tourSearch = System.getProperty("qrx.tourModSearch");` |
+| ui/InstanceDetailView.java:1160 | `qrx.rowsGeneration` | `int generation = (int) list.getProperties().merge("qrx.rowsGeneration", 1, (a, b) -> (Int` |
+| ui/NativeWindowDrag.java:122 | `qrx.noNativeDrag` | `if (!System.getProperty("os.name", "").toLowerCase(java.util.Locale.ROOT).contains("linux"` |
+| ui/NativeWindowDrag.java:128 | `qrx.nativeDrag` | `if (!desktop.contains("KDE") && !Boolean.getBoolean("qrx.nativeDrag")) {` |
+| ui/PlayerSkin3DView.java:802 | `qrx.tourWave` | `private static final boolean TOUR_WAVE = Boolean.getBoolean("qrx.tourWave");` |
+| ui/PromoCapture.java:83 | `qrx.promoOnly` | `String only = System.getProperty("qrx.promoOnly", "");` |
+| ui/RenderGate.java:94 | `qrx.renderGate.seenAt` | `private static final String SEEN_AT = "qrx.renderGate.seenAt";` |
+| ui/RenderGate.java:95 | `qrx.renderGate.seen` | `private static final String SEEN = "qrx.renderGate.seen";` |
+| ui/RenderGate.java:119 | `qrx.renderGate.viewer` | `public static final String VIEWER = "qrx.renderGate.viewer";` |
+| ui/TesterLogging.java:48 | `qrx.testerLogging` | `if (w.getProperties().containsKey("qrx.testerLogging")) {` |
+| ui/TesterWindow.java:107 | `qrx.tourTesterPage` | `String tourPage = System.getProperty("qrx.tourTesterPage");` |
+| ui/TesterWindow.java:109 | `qrx.tourTesterShot` | `String tourShot = System.getProperty("qrx.tourTesterShot");` |
+| ui/TopBar.java:431 | `qrx.tourSidebarOpen` | `if (System.getProperty("qrx.tourSidebarOpen") != null && System.getProperty("qrx.launche` |
+| ui/UiMotion.java:186 | `qrx.cascadeY` | `node.getProperties().put("qrx.cascadeY", b.getMinY() * 4 + b.getMinX() / 400);` |
+| ui/VersionArt.java:110 | `qrx.versionArtNoCache` | `if (!Boolean.getBoolean("qrx.versionArtNoCache")) {` |
+| ui/glass/HomePanels.java:103 | `qrx.progressWatch` | `card.getProperties().put("qrx.progressWatch", progressWatch);` |
 
 ### log or exception text (71)
 
@@ -419,7 +419,7 @@ Sorted by what the literal is. "dead Java code" is code nothing calls (`deadcode
 | LauncherApp.java:4944 | `flicker frame` | `LauncherLog.warn("flicker frame", ex);` |
 | LauncherApp.java:4971 | `Friends demo screenshot saved to ` | `LauncherLog.info("Friends demo screenshot saved to " + output);` |
 | LauncherApp.java:4973 | `Friends demo screenshot failed` | `LauncherLog.warn("Friends demo screenshot failed", ex);` |
-| LauncherApp.java:5027 | `Reward preview failed: ` | `net.veloclient.launcher.LauncherLog.info("Reward preview failed: " + e.getMessage());` |
+| LauncherApp.java:5027 | `Reward preview failed: ` | `net.qrxclient.launcher.LauncherLog.info("Reward preview failed: " + e.getMessage());` |
 | LauncherApp.java:5860 | `Couldn't look for other launchers` | `LauncherLog.warn("Couldn't look for other launchers", e);` |
 | LauncherApp.java:6212 | `System check failed - launching anyway` | `LauncherLog.warn("System check failed - launching anyway", e);` |
 | LauncherApp.java:6269 | `: checks done, ` | `LauncherLog.info("[play] " + instance.name() + ": checks done, " + (session == null ? "ask` |
@@ -432,7 +432,7 @@ Sorted by what the literal is. "dead Java code" is code nothing calls (`deadcode
 | data/InstalledAssetStore.java:95 | ` registry for instance ` | `throw new RuntimeException("Failed to save " + kind + " registry for instance " + instance` |
 | data/QuickLaunchStore.java:72 | `Failed to save quick launch history` | `throw new RuntimeException("Failed to save quick launch history", e);` |
 | data/SavedServerStore.java:71 | `Failed to save server list` | `throw new RuntimeException("Failed to save server list", e);` |
-| data/VeloPaths.java:144 | `Failed to create QRX_ Client directory: ` | `throw new RuntimeException("Failed to create QRX_ Client directory: " + dir, e);` |
+| data/QrxPaths.java:144 | `Failed to create QRX_ Client directory: ` | `throw new RuntimeException("Failed to create QRX_ Client directory: " + dir, e);` |
 | theme/LauncherCustomThemeStore.java:58 | `Failed to save custom themes` | `throw new RuntimeException("Failed to save custom themes", e);` |
 | theme/ThemeStore.java:60 | `Failed to save theme` | `throw new RuntimeException("Failed to save theme", e);` |
 | modrinth/ModrinthClient.java:338 | `Interrupted contacting Modrinth` | `throw new IOException("Interrupted contacting Modrinth", e);` |
@@ -451,8 +451,8 @@ Sorted by what the literal is. "dead Java code" is code nothing calls (`deadcode
 | launch/FabricMetaService.java:62 | ` fetching Ornithe's libraries for Minecraft ` | `throw new IOException("HTTP " + response.statusCode() + " fetching Ornithe's libraries for` |
 | launch/ForeignClientJars.java:55 | `Couldn't check for other clients' mods in ` | `LauncherLog.warn("Couldn't check for other clients' mods in " + modsDir, e);` |
 | launch/GameDataPaths.java:57 | `Failed to create game data directory: ` | `throw new RuntimeException("Failed to create game data directory: " + dir, e);` |
-| launch/GameJars.java:146 | `Failed to install velo-client jar into ` | `throw new RuntimeException("Failed to install velo-client jar into " + modsDir, e);` |
-| launch/GameLauncher.java:195 | `[launch] game process started ` | `net.veloclient.launcher.LauncherLog.info("[launch] game process started " + (System.nanoTi` |
+| launch/GameJars.java:146 | `Failed to install qrx-client jar into ` | `throw new RuntimeException("Failed to install qrx-client jar into " + modsDir, e);` |
+| launch/GameLauncher.java:195 | `[launch] game process started ` | `net.qrxclient.launcher.LauncherLog.info("[launch] game process started " + (System.nanoTi` |
 | launch/GameLauncher.java:220 | `Library download interrupted` | `throw new IOException("Library download interrupted", e);` |
 | launch/GameLauncher.java:223 | `Failed to download libraries` | `throw cause instanceof IOException io ? io : new IOException("Failed to download libraries` |
 | launch/ImmediatelyFastConfig.java:40 | `Couldn't set ImmediatelyFast's fast_text_lookup off in ` | `LauncherLog.warn("Couldn't set ImmediatelyFast's fast_text_lookup off in " + file, e);` |
@@ -463,16 +463,16 @@ Sorted by what the literal is. "dead Java code" is code nothing calls (`deadcode
 | launch/LoaderVersions.java:106 | ` from Fabric Meta` | `throw new IOException("HTTP " + response.statusCode() + " from Fabric Meta");` |
 | launch/MojangVersionService.java:47 | `Minecraft version "` | `throw new IOException("Minecraft version \"" + mcVersion + "\" not found in Mojang's versi` |
 | launch/MojangVersionService.java:60 | `Interrupted fetching ` | `throw new IOException("Interrupted fetching " + url, e);` |
-| launch/NativesExtractor.java:82 | ` is still in use (game closing, antivirus) - using ` | `net.veloclient.launcher.LauncherLog.info("A file in " + dir + " is still in use (game clos` |
+| launch/NativesExtractor.java:82 | ` is still in use (game closing, antivirus) - using ` | `net.qrxclient.launcher.LauncherLog.info("A file in " + dir + " is still in use (game clos` |
 | launch/PlusAddons.java:278 | `Couldn't check the Addons version in ` | `LauncherLog.warn("Couldn't check the Addons version in " + modsDir, e);` |
-| ui/ClientImportView.java:135 | `Client import: looking for other clients failed` | `net.veloclient.launcher.LauncherLog.warn("Client import: looking for other clients failed"` |
-| ui/DoctorPanel.java:212 | `Doctor ring failed` | `net.veloclient.launcher.LauncherLog.warn("Doctor ring failed", e);` |
-| ui/SignInDialog.java:107 | `After sign-in` | `net.veloclient.launcher.LauncherLog.warn("After sign-in", e);` |
+| ui/ClientImportView.java:135 | `Client import: looking for other clients failed` | `net.qrxclient.launcher.LauncherLog.warn("Client import: looking for other clients failed"` |
+| ui/DoctorPanel.java:212 | `Doctor ring failed` | `net.qrxclient.launcher.LauncherLog.warn("Doctor ring failed", e);` |
+| ui/SignInDialog.java:107 | `After sign-in` | `net.qrxclient.launcher.LauncherLog.warn("After sign-in", e);` |
 | ui/TesterWindow.java:118 | `[tester] tour shot failed` | `LauncherLog.warn("[tester] tour shot failed", ex);` |
 | ui/TesterWindow.java:294 | `[tester] plan preview unreadable: ` | `LauncherLog.warn("[tester] plan preview unreadable: " + e.getMessage(), null);` |
 | ui/TesterWindow.java:1101 | `[tester] paste failed` | `LauncherLog.warn("[tester] paste failed", e instanceof Exception ex ? ex : null);` |
-| ui/VersionArt.java:94 | `Version picture for ` | `net.veloclient.launcher.LauncherLog.warn("Version picture for " + version + " failed", e);` |
-| ui/glass/Backdrop.java:233 | ` failed to render` | `net.veloclient.launcher.LauncherLog.warn("Backdrop " + id + " failed to render", e);` |
+| ui/VersionArt.java:94 | `Version picture for ` | `net.qrxclient.launcher.LauncherLog.warn("Version picture for " + version + " failed", e);` |
+| ui/glass/Backdrop.java:233 | ` failed to render` | `net.qrxclient.launcher.LauncherLog.warn("Backdrop " + id + " failed to render", e);` |
 
 ### JVM/platform/dev class (59)
 
@@ -480,7 +480,7 @@ Sorted by what the literal is. "dead Java code" is code nothing calls (`deadcode
 |---|---|---|
 | ClassPreloader.java:42 | `Preloaded ` | `LauncherLog.info("Preloaded " + loaded + " classes in " + (System.nanoTime() - started) / ` |
 | ClassPreloader.java:42 | ` classes in ` | `LauncherLog.info("Preloaded " + loaded + " classes in " + (System.nanoTime() - started) / ` |
-| ClassPreloader.java:61 | `net.veloclient.launcher.LauncherApp` | `if (name.startsWith("net.veloclient.launcher.ui.") \|\| name.startsWith("net.veloclient.la` |
+| ClassPreloader.java:61 | `net.qrxclient.launcher.LauncherApp` | `if (name.startsWith("net.qrxclient.launcher.ui.") \|\| name.startsWith("net.qrxclient.la` |
 | data/GifFrames.java:93 | `ImageDescriptor` | `int left = intAttr(findChild(root, "ImageDescriptor"), "imageLeftPosition", 0);` |
 | data/GifFrames.java:95 | `GraphicControlExtension` | `IIOMetadataNode gce = findChild(root, "GraphicControlExtension");` |
 | data/GifFrames.java:182 | `LogicalScreenDescriptor` | `IIOMetadataNode descriptor = findChild(root, "LogicalScreenDescriptor");` |
@@ -500,7 +500,7 @@ Sorted by what the literal is. "dead Java code" is code nothing calls (`deadcode
 | launch/AppUpdate.java:320 | `java-options=` | `if (line.startsWith("java-options=") && !line.startsWith("java-options=-Djpackage.app-vers` |
 | launch/AppUpdate.java:320 | `java-options=-Djpackage.app-version` | `if (line.startsWith("java-options=") && !line.startsWith("java-options=-Djpackage.app-vers` |
 | launch/AppUpdate.java:381 | `: launcher.jar ` | `UpdateService.log("[hop] not starting " + version + ": launcher.jar " + Files.isRegularFil` |
-| launch/AppUpdate.java:412 | `net.veloclient.launcher.LauncherApp` | `Class<?> main = Class.forName("net.veloclient.launcher.LauncherApp", true, loader);` |
+| launch/AppUpdate.java:412 | `net.qrxclient.launcher.LauncherApp` | `Class<?> main = Class.forName("net.qrxclient.launcher.LauncherApp", true, loader);` |
 | launch/WindowsGpuPreference.java:22 | `HKCU\Software\Microsoft\DirectX\UserGpuPreferences` | `private static final String KEY = "HKCU\\Software\\Microsoft\\DirectX\\UserGpuPreferences"` |
 | launch/WindowsGpuPreference.java:33 | `(?i)java\.exe$` | `for (String path : new String[] {exe, exe.replaceFirst("(?i)java\\.exe$", "javaw.exe")}) {` |
 | launch/WindowsProcessBoost.java:124 | `Couldn't boost the game process` | `LauncherLog.warn("Couldn't boost the game process", e);` |
@@ -525,7 +525,7 @@ Sorted by what the literal is. "dead Java code" is code nothing calls (`deadcode
 | ui/NativeWindowDrag.java:158 | `Window drag: native ` | `LauncherLog.info("Window drag: native " + what + " unavailable (" + t + ") - moving the wi` |
 | ui/NativeWindowDrag.java:158 | ` unavailable (` | `LauncherLog.info("Window drag: native " + what + " unavailable (" + t + ") - moving the wi` |
 | ui/NativeWindowDrag.java:158 | `) - moving the window ourselves` | `LauncherLog.info("Window drag: native " + what + " unavailable (" + t + ") - moving the wi` |
-| ui/PlayerSkin3DView.java:133 | `No JavaFX 3D on this PC (prism ` | `net.veloclient.launcher.LauncherLog.info("No JavaFX 3D on this PC (prism " + System.getPro` |
+| ui/PlayerSkin3DView.java:133 | `No JavaFX 3D on this PC (prism ` | `net.qrxclient.launcher.LauncherLog.info("No JavaFX 3D on this PC (prism " + System.getPro` |
 | ui/PlayerSkin3DView.java:134 | `) - players are shown flat` | `+ ") - players are shown flat");` |
 | ui/PromoCapture.java:75 | `promo folder` | `LauncherLog.warn("promo folder", e);` |
 | ui/PromoCapture.java:106 | `[promo] done` | `LauncherLog.info("[promo] done");` |
@@ -567,69 +567,69 @@ Sorted by what the literal is. "dead Java code" is code nothing calls (`deadcode
 
 Mostly style classes that the Rust side builds with `format!` (`tw-answer-{kind}`), dead UI (sidebar, Testing page, Arcade CSS ids) and JVM property names.
 
-- **ClassPreloader.java**: `velo.noPreload`@21, `velo-preload`@24, `module-info`@57, `net.veloclient.launcher.ui.`@61, `net.veloclient.launcher.LauncherApp`@61
-- **LauncherApp.java**: `jdk.gtk.version`@150, `XDG_SESSION_TYPE`@156, `prism.vsync`@156, `javafx.animation.pulse`@160, `velo.fontDebug`@275, `velo.runPageShot`@583, `velo.runPageLog`@590, `velo.promo`@611, `velo.tourWings`@779, `velo.navRounds`@904, `velo.launcherTourOnly`@918, `vibe`@928, `velo.tourHomeBg`@937, `velo.tourLauncherTour`@1008, `velo.tourTesterPage`@1012, `velo.fxWatchdog`@1061, `velo.launcherTourStay`@1134, `velo.launcherTourDwell`@1155, `velo.launcherTourScale`@1161, `CONNECT`@1590, `Europe/Berlin`@2300, `hero-title`@3329, `hero-sub`@3332, `hero-stats`@3337, `PLAYED`@3346, `hero-stat-label`@3377, `hero-stat-value`@3379, `hero-stat-first`@3387, `hero-stat`@3387, `hero-party-head`@3483, `pill-blue`@3541, `tile-play`@3646, `velo-minimize-when-shown`@3915, `velo.launcherDemoPage`@4847, `velo.pageFlicker`@4862, `velo.pageFlickerTimes`@4869, `velo.friendsFlicker`@4924, `velo-reward-preview`@5016, `icon-action-button`@5591, `icon-action-button-danger`@5593, `velo-cli-launch`@6122, `velo-prelaunch`@6204, `badge-mono`@6868, `velo-update-check`@7018, `velo-update-background`@7153, `velo-update-restart`@7214, `settings-rail-item`@7460, `section-heading`@7639
+- **ClassPreloader.java**: `qrx.noPreload`@21, `qrx-preload`@24, `module-info`@57, `net.qrxclient.launcher.ui.`@61, `net.qrxclient.launcher.LauncherApp`@61
+- **LauncherApp.java**: `jdk.gtk.version`@150, `XDG_SESSION_TYPE`@156, `prism.vsync`@156, `javafx.animation.pulse`@160, `qrx.fontDebug`@275, `qrx.runPageShot`@583, `qrx.runPageLog`@590, `qrx.promo`@611, `qrx.tourWings`@779, `qrx.navRounds`@904, `qrx.launcherTourOnly`@918, `vibe`@928, `qrx.tourHomeBg`@937, `qrx.tourLauncherTour`@1008, `qrx.tourTesterPage`@1012, `qrx.fxWatchdog`@1061, `qrx.launcherTourStay`@1134, `qrx.launcherTourDwell`@1155, `qrx.launcherTourScale`@1161, `CONNECT`@1590, `Europe/Berlin`@2300, `hero-title`@3329, `hero-sub`@3332, `hero-stats`@3337, `PLAYED`@3346, `hero-stat-label`@3377, `hero-stat-value`@3379, `hero-stat-first`@3387, `hero-stat`@3387, `hero-party-head`@3483, `pill-blue`@3541, `tile-play`@3646, `qrx-minimize-when-shown`@3915, `qrx.launcherDemoPage`@4847, `qrx.pageFlicker`@4862, `qrx.pageFlickerTimes`@4869, `qrx.friendsFlicker`@4924, `qrx-reward-preview`@5016, `icon-action-button`@5591, `icon-action-button-danger`@5593, `qrx-cli-launch`@6122, `qrx-prelaunch`@6204, `badge-mono`@6868, `qrx-update-check`@7018, `qrx-update-background`@7153, `qrx-update-restart`@7214, `settings-rail-item`@7460, `section-heading`@7639
 - **LauncherLog.java**: `java.version`@61
 - **NativeCrashCheck.java**: `user.home`@35, `java.io.tmpdir`@36, `prism.order`@100
 - **data/ClientImport.java**: `user.home`@167
 - **data/GifFrames.java**: `javax_imageio_gif_image_1.0`@91, `ImageDescriptor`@93, `imageLeftPosition`@93, `imageTopPosition`@94, `GraphicControlExtension`@95, `delayTime`@96, `disposalMethod`@97, `restoreToPrevious`@117, `restoreToBackgroundColor`@127, `javax_imageio_gif_stream_1.0`@181, `LogicalScreenDescriptor`@182, `logicalScreenWidth`@186, `logicalScreenHeight`@186
-- **data/VeloPaths.java**: `user.home`@27
-- **launch/AppUpdate.java**: `launcher.jar`@101, `javaOptions`@285, `jpackage.app-version`@403, `net.veloclient.launcher.LauncherApp`@412, `javax.`@441
-- **launch/CdsArchive.java**: `velo-cds-dump`@74
+- **data/QrxPaths.java**: `user.home`@27
+- **launch/AppUpdate.java**: `launcher.jar`@101, `javaOptions`@285, `jpackage.app-version`@403, `net.qrxclient.launcher.LauncherApp`@412, `javax.`@441
+- **launch/CdsArchive.java**: `qrx-cds-dump`@74
 - **launch/GameDataPaths.java**: `version.json`@29
 - **launch/LaunchErrors.java**: `abort`@46
 - **launch/OsRules.java**: `darwin`@64
 - **launch/PerformanceModsInstaller.java**: `simple-voice-chat`@636, `xaerominimap`@637, `xaeroworldmap`@638
-- **launch/TesterUpdate.java**: `launcher.jar`@54, `velo-tester-restart`@98
+- **launch/TesterUpdate.java**: `launcher.jar`@54, `qrx-tester-restart`@98
 - **launch/UpdateReports.java**: `java.version`@39
-- **launch/UpdateService.java**: `velo-update-watchdog`@1106
+- **launch/UpdateService.java**: `qrx-update-watchdog`@1106
 - **net/ServerPinger.java**: `java.naming.factory.initial`@107, `com.sun.jndi.dns.DnsContextFactory`@107, `java.naming.provider.url`@108, `dns:`@108, `com.sun.jndi.dns.timeout.initial`@109, `com.sun.jndi.dns.timeout.retries`@110
 - **sandbox/Arcade.java**: `arcade-scrim`@682, `arcade-menu`@685, `arcade-title`@710, `arcade-sub`@714, `arcade-recipe-name`@722, `arcade-need-missing`@727, `arcade-need-ok`@737, `arcade-recipe`@752, `arcade-hud-button`@886, `arcade-danger`@1001, `arcade-slider`@1067, `arcade-volume`@1081, `arcade-tile-name`@1108, `arcade-tile-text`@1110, `arcade-game-tile`@1112, `arcade-game-tile-on`@1114, `arcade-button`@1169, `arcade-slot`@1284, `arcade-slot-hotbar`@1286, `arcade-slot-selected`@1289, `arcade-count`@1301, `arcade-recipe-off`@1354
-- **sandbox/ChipAudio.java**: `velo-arcade-music`@77
+- **sandbox/ChipAudio.java**: `qrx-arcade-music`@77
 - **schematic/PhantomMarketClient.java**: `colorHex`@46, `authorUsername`@53, `downloadCount`@54, `viewCount`@55, `displayType`@56
-- **theme/ThemeRadii.java**: `java.io.tmpdir`@72, `velo-launcher-corners-`@72
+- **theme/ThemeRadii.java**: `java.io.tmpdir`@72, `qrx-launcher-corners-`@72
 - **ui/AdventCalendar.java**: `RRRRRRyyRRRRRR`@893
-- **ui/AuraFx.java**: `fx-stills`@220, `velo.killfx.restart`@437
+- **ui/AuraFx.java**: `fx-stills`@220, `qrx.killfx.restart`@437
 - **ui/AuraPreviewExport.java**: `build/aura-previews`@27, `killfx-`@80
 - **ui/BugReportDialog.java**: `java.version`@134
 - **ui/BugReportsView.java**: `user.home`@268
-- **ui/ClipPlayerView.java**: `velo-ffmpeg`@214, `velo-clip-open`@241
+- **ui/ClipPlayerView.java**: `qrx-ffmpeg`@214, `qrx-clip-open`@241
 - **ui/Clipboards.java**: `clip.exe`@74
-- **ui/CosmeticUi.java**: `velo-cape-decoder`@57
-- **ui/CosmeticsView.java**: `velo-skin-autocopy`@2168
-- **ui/CrashReportDialog.java**: `velo-crash-telemetry`@294, `java.version`@381, `java.vendor`@381
+- **ui/CosmeticUi.java**: `qrx-cape-decoder`@57
+- **ui/CosmeticsView.java**: `qrx-skin-autocopy`@2168
+- **ui/CrashReportDialog.java**: `qrx-crash-telemetry`@294, `java.version`@381, `java.vendor`@381
 - **ui/CustomizeView.java**: `spring`@545, `slide-up`@546, `slide-down`@546, `slide-left`@546, `slide-right`@547, `Unfold`@547
 - **ui/DatapacksTabView.java**: `Install...`@535
-- **ui/DiscoverView.java**: `velo-partner-reward`@414
+- **ui/DiscoverView.java**: `qrx-partner-reward`@414
 - **ui/FriendsView.java**: `utab-active`@682, `INCOMING`@869, `Deny`@877, `sidebar-section-title`@1017
-- **ui/FxStallWatchdog.java**: `velo-fx-watchdog`@46
-- **ui/InstanceDetailView.java**: `velo.menu`@151, `aside-chip-on`@391, `aside-chip`@391, `velo.tourModSearch`@922, `velo.rowsGeneration`@1160, `Install...`@1820
+- **ui/FxStallWatchdog.java**: `qrx-fx-watchdog`@46
+- **ui/InstanceDetailView.java**: `qrx.menu`@151, `aside-chip-on`@391, `aside-chip`@391, `qrx.tourModSearch`@922, `qrx.rowsGeneration`@1160, `Install...`@1820
 - **ui/ItemPage.java**: `gift-form`@256
-- **ui/LauncherErrors.java**: `velo-bug-report`@164, `java.version`@192
-- **ui/LoaderPicker.java**: `velo.value`@48
-- **ui/MediaView.java**: `velo-media`@65, `user.home`@841
-- **ui/NativeWindowDrag.java**: `com.sun.javafx.stage.WindowHelper`@98, `getPeer`@98, `getPlatformWindow`@105, `com.sun.glass.ui.Window`@114, `getNativeWindow`@114, `velo.noNativeDrag`@122, `XDG_CURRENT_DESKTOP`@127, `KDE`@128, `velo.nativeDrag`@128, `libgdk-3.so.0`@133, `gdk_display_get_default`@134, `gdk_x11_display_get_type`@136, `libgobject-2.0.so.0`@137, `g_type_check_instance_is_a`@137, `gdk_x11_window_lookup_for_display`@144, `gdk_window_begin_resize_drag`@146, `gdk_window_begin_move_drag`@148
-- **ui/OwnerPreviews.java**: `velo-owner-previews`@32
+- **ui/LauncherErrors.java**: `qrx-bug-report`@164, `java.version`@192
+- **ui/LoaderPicker.java**: `qrx.value`@48
+- **ui/MediaView.java**: `qrx-media`@65, `user.home`@841
+- **ui/NativeWindowDrag.java**: `com.sun.javafx.stage.WindowHelper`@98, `getPeer`@98, `getPlatformWindow`@105, `com.sun.glass.ui.Window`@114, `getNativeWindow`@114, `qrx.noNativeDrag`@122, `XDG_CURRENT_DESKTOP`@127, `KDE`@128, `qrx.nativeDrag`@128, `libgdk-3.so.0`@133, `gdk_display_get_default`@134, `gdk_x11_display_get_type`@136, `libgobject-2.0.so.0`@137, `g_type_check_instance_is_a`@137, `gdk_x11_window_lookup_for_display`@144, `gdk_window_begin_resize_drag`@146, `gdk_window_begin_move_drag`@148
+- **ui/OwnerPreviews.java**: `qrx-owner-previews`@32
 - **ui/PackSelection.java**: `select-mode-on`@164
-- **ui/PartyView.java**: `velo-width-listener`@128
-- **ui/PlayerSkin3DView.java**: `prism.order`@133, `velo.tourWave`@802
-- **ui/PromoCapture.java**: `velo.promoOnly`@83, `to-locker`@90, `locker-idle`@91, `to-store`@92, `store-idle`@93, `to-customize`@94, `to-library`@95, `to-profile`@96, `to-home`@97, `times.txt`@156, `whole.png`@226, `layers.json`@227
-- **ui/RenderGate.java**: `velo.renderGate.seenAt`@94, `velo.renderGate.seen`@95, `velo.renderGate.viewer`@119
-- **ui/RepairDialog.java**: `velo-repair`@117
-- **ui/ReportQuestionsDialog.java**: `velo-report-questions`@74
+- **ui/PartyView.java**: `qrx-width-listener`@128
+- **ui/PlayerSkin3DView.java**: `prism.order`@133, `qrx.tourWave`@802
+- **ui/PromoCapture.java**: `qrx.promoOnly`@83, `to-locker`@90, `locker-idle`@91, `to-store`@92, `store-idle`@93, `to-customize`@94, `to-library`@95, `to-profile`@96, `to-home`@97, `times.txt`@156, `whole.png`@226, `layers.json`@227
+- **ui/RenderGate.java**: `qrx.renderGate.seenAt`@94, `qrx.renderGate.seen`@95, `qrx.renderGate.viewer`@119
+- **ui/RepairDialog.java**: `qrx-repair`@117
+- **ui/ReportQuestionsDialog.java**: `qrx-report-questions`@74
 - **ui/SchematicsTabView.java**: `user.home`@472
-- **ui/SkinsSection.java**: `skin-stage`@149, `theme-row-delete`@181, `velo-skin`@215
-- **ui/TesterLogging.java**: `velo.testerLogging`@48
-- **ui/TesterWindow.java**: `velo.tourTesterPage`@107, `velo.tourTesterShot`@109, `tw-answer-works`@492, `tw-answer-broken`@494
+- **ui/SkinsSection.java**: `skin-stage`@149, `theme-row-delete`@181, `qrx-skin`@215
+- **ui/TesterLogging.java**: `qrx.testerLogging`@48
+- **ui/TesterWindow.java**: `qrx.tourTesterPage`@107, `qrx.tourTesterShot`@109, `tw-answer-works`@492, `tw-answer-broken`@494
 - **ui/TestingView.java**: `tester-page`@47, `tester-build-number`@137, `tester-hero`@199, `tester-version`@220, `tester-pill-current`@224, `tester-pill-new`@226, `tester-build`@234, `tester-build-title`@237, `tester-dot`@252, `tester-item-title`@283, `tester-pill-used`@290, `tester-pill-works`@297, `tester-pill-broken`@297, `tester-pill-skip`@297, `tester-pill`@298, `Skipped`@303, `tester-works`@327, `tester-broken`@329, `tester-item`@351, `tester-owner`@364, `lastSeen`@384, `tester-owner-row`@408, `downloadedAt`@419, `tester-chip-none`@421, `tester-chip-good`@428, `tester-chip-some`@428, `tester-chip`@433
-- **ui/TopBar.java**: `sidebar-rail`@179, `sidebar-brand`@186, `sidebar-selection`@194, `sidebar-testing`@215, `sidebar-divider`@220, `sidebar-plus-label`@236, `sidebar-strip-value`@237, `sidebar-strip-cell`@239, `sidebar-coins`@243, `sidebar-strip-line`@252, `sidebar-strip`@254, `sidebar-account`@286, `sidebar-count`@309, `sidebar-nav-text`@316, `sidebar-shadow`@403, `velo.tourSidebarOpen`@431, `sidebar-nav-active`@510, `sidebar-strip-muted`@591
-- **ui/UiMotion.java**: `velo.cascadeY`@186
-- **ui/UpdateDialog.java**: `darwin`@122, `velo-updater`@163
-- **ui/VersionArt.java**: `version-art`@43, `velo.versionArtNoCache`@110, `block/grass_block_side`@219, `block/grass_block_side_overlay`@220, `assets/minecraft/textures/`@240, `block/grass_block_top`@345, `block/dirt`@346, `block/oak_log_top`@348, `block/oak_log`@348, `block/oak_leaves`@349, `block/golden_dandelion`@366, `block/dandelion`@366, `block/poppy`@366, `block/cornflower`@366, `block/short_grass`@374, `block/sand`@400, `block/water_still`@401, `item/copper_lantern`@424, `item/diamond_spear`@428, `item/golden_spear`@428, `item/netherite_spear`@428, `item/copper_spear`@428, `item/golden_nautilus_armor`@434, `item/nautilus_shell`@435, `block/sulfur`@455, `block/potent_sulfur`@456, `block/cinnabar`@457, `block/cinnabar_bricks`@458, `block/lava_still`@459, `block/sulfur_spike_up_tip`@494, `block/sulfur_spike_down_tip`@498, `block/poplar_log_top`@528, `block/poplar_log`@528, `block/orange_poplar_leaves`@529, `block/red_poplar_leaves`@529, `block/yellow_poplar_leaves`@529
+- **ui/TopBar.java**: `sidebar-rail`@179, `sidebar-brand`@186, `sidebar-selection`@194, `sidebar-testing`@215, `sidebar-divider`@220, `sidebar-plus-label`@236, `sidebar-strip-value`@237, `sidebar-strip-cell`@239, `sidebar-coins`@243, `sidebar-strip-line`@252, `sidebar-strip`@254, `sidebar-account`@286, `sidebar-count`@309, `sidebar-nav-text`@316, `sidebar-shadow`@403, `qrx.tourSidebarOpen`@431, `sidebar-nav-active`@510, `sidebar-strip-muted`@591
+- **ui/UiMotion.java**: `qrx.cascadeY`@186
+- **ui/UpdateDialog.java**: `darwin`@122, `qrx-updater`@163
+- **ui/VersionArt.java**: `version-art`@43, `qrx.versionArtNoCache`@110, `block/grass_block_side`@219, `block/grass_block_side_overlay`@220, `assets/minecraft/textures/`@240, `block/grass_block_top`@345, `block/dirt`@346, `block/oak_log_top`@348, `block/oak_log`@348, `block/oak_leaves`@349, `block/golden_dandelion`@366, `block/dandelion`@366, `block/poppy`@366, `block/cornflower`@366, `block/short_grass`@374, `block/sand`@400, `block/water_still`@401, `item/copper_lantern`@424, `item/diamond_spear`@428, `item/golden_spear`@428, `item/netherite_spear`@428, `item/copper_spear`@428, `item/golden_nautilus_armor`@434, `item/nautilus_shell`@435, `block/sulfur`@455, `block/potent_sulfur`@456, `block/cinnabar`@457, `block/cinnabar_bricks`@458, `block/lava_still`@459, `block/sulfur_spike_up_tip`@494, `block/sulfur_spike_down_tip`@498, `block/poplar_log_top`@528, `block/poplar_log`@528, `block/orange_poplar_leaves`@529, `block/red_poplar_leaves`@529, `block/yellow_poplar_leaves`@529
 - **ui/VersionMigration.java**: `migrate-target-version`@248
 - **ui/Wings3D.java**: `textures/living/`@394
-- **ui/glass/FlowCard.java**: `velo.flow.listener`@66
-- **ui/glass/HomePanels.java**: `velo.watch`@99, `velo.progressWatch`@103
+- **ui/glass/FlowCard.java**: `qrx.flow.listener`@66
+- **ui/glass/HomePanels.java**: `qrx.watch`@99, `qrx.progressWatch`@103
 
 ## Appendix C: Java methods with no Rust twin (name-based)
 
@@ -661,7 +661,7 @@ Mostly style classes that the Rust side builds with `format!` (`tw-answer-{kind}
 - **ui/OwnerPreviews.java** (4): `removeEldestEntry`@25, `onFxThreadSoon`@44, `drainFx`@54, `wingsPicture`@170
 - **ui/PetSheetView.java** (4): `removeEldestEntry`@31, `loadStill`@95, `sheetKey`@156, `stopTimerIfIdle`@191
 - **ui/TestingView.java** (4): `buildCard`@216, `testRow`@280, `testersCard`@357, `statChip`@414
-- **ui/VeloColorPicker.java** (4): `pickSv`@173, `pickHue`@179, `drawSv`@228, `drawHueBar`@258
+- **ui/QrxColorPicker.java** (4): `pickSv`@173, `pickHue`@179, `drawSv`@228, `drawHueBar`@258
 - **ui/glass/Backdrop.java** (4): `pixelView`@143, `geometryProperty`@164, `boxV`@488, `plainFrostImage`@555
 - **data/SavedServerStore.java** (3): `loadAll`@33, `seedForNewPlayer`@50, `saveAll`@65
 - **launch/FabricApiInstaller.java** (3): `isOslJar`@88, `newestFor`@150, `isFabricApiJar`@248
@@ -700,7 +700,7 @@ Mostly style classes that the Rust side builds with `format!` (`tw-answer-{kind}
 - **NativeCrashCheck.java** (1): `applySafeGraphics`@90
 - **data/PetsSetting.java** (1): `inSeason`@23
 - **data/QuickLaunchStore.java** (1): `loadAll`@38
-- **data/VeloPaths.java** (1): `resolveRoot`@21
+- **data/QrxPaths.java** (1): `resolveRoot`@21
 - **data/WingsCatalog.java** (1): `loadBundled`@80
 - **doctor/CrashAnalyzer.java** (1): `physicalMb`@884
 - **doctor/Doctor.java** (1): `byFile`@415
@@ -759,7 +759,7 @@ Mostly style classes that the Rust side builds with `format!` (`tw-answer-{kind}
 
 Dead classes: `data/ManifestReader.java`, `data/ProfileStore.java`, `ui/AuraPreviewExport.java`, `ui/VoxelSceneryView.java`
 
-- **LauncherApp.java**: `safeWhatsNew`@2249-2257, `buildHomeHero`@3252-3372, `heroStat`@3375-3392, `fillVeloLiveStats`@3406-3431, `showVeloLive`@3433-3439, `pingHomeStats`@3442-3466, `homePartyLine`@3469-3499, `pingHomePill`@3511-3530, `homePartyPill`@3533-3545, `buildHomeWhatsNew`@3548-3582, `buildHomeRecent`@3585-3629, `homeTargetTile`@3631-3685, `fadeTo`@3687-3696, `webColor`@3698-3700, `openFolder`@3702-3712, `loadHomePlayerModel`@3942-3971, `homeProfileIconImage`@3974-3989, `homeDetailsLine`@3992-4002, `profileMenu`@4025-4034, `iconActionButton`@5587-5597, `launchInstance`@6153-6155, `filterChip`@6755-6763, `iconTint`@6768-6778, `libraryTile`@6780-6894, `settingsCard`@7621-7632, `sectionBox`@7636-7643, `wrapGlass`@7645-7650, `sectionSubtitle`@7652-7658
+- **LauncherApp.java**: `safeWhatsNew`@2249-2257, `buildHomeHero`@3252-3372, `heroStat`@3375-3392, `fillQrxLiveStats`@3406-3431, `showQrxLive`@3433-3439, `pingHomeStats`@3442-3466, `homePartyLine`@3469-3499, `pingHomePill`@3511-3530, `homePartyPill`@3533-3545, `buildHomeWhatsNew`@3548-3582, `buildHomeRecent`@3585-3629, `homeTargetTile`@3631-3685, `fadeTo`@3687-3696, `webColor`@3698-3700, `openFolder`@3702-3712, `loadHomePlayerModel`@3942-3971, `homeProfileIconImage`@3974-3989, `homeDetailsLine`@3992-4002, `profileMenu`@4025-4034, `iconActionButton`@5587-5597, `launchInstance`@6153-6155, `filterChip`@6755-6763, `iconTint`@6768-6778, `libraryTile`@6780-6894, `settingsCard`@7621-7632, `sectionBox`@7636-7643, `wrapGlass`@7645-7650, `sectionSubtitle`@7652-7658
 - **ui/VoxelSceneryView.java**: `VoxelSceneryView`@111-188, `setTheme`@191-219, `layoutChildren`@222-225, `set`@229-236, `get`@238-246, `noise`@249-255, `generate`@257-320, `tree`@322-349, `cloud`@351-360, `occludes`@362-364, `finish`@385-413, `buildFaces`@416-452, `cornerOcclusion`@455-482, `quad`@484-495, `faceVisible`@497-502, `textureFor`@504-515, `buildAtlas`@519-567, `waterFrames`@577-609, `pick`@612-615, `ramp`@617-624, `texture`@627-671, `argb`@673-678
 - **sandbox/Sprites.java**: `px`@22-24, `box`@126-147, `slime`@153-178, `flyer`@180-206, `imp`@208-226, `scuttler`@228-247, `humanoid`@249-292, `limb`@294-302, `trader`@304-327
 - **ui/FriendsView.java**: `buildRight`@649-675, `segment`@677-689, `buildRequests`@867-896, `buildBlocked`@898-914, `personRow`@916-935, `sectionLabel`@1015-1020, `accent`@1054-1056

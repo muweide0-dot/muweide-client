@@ -119,7 +119,7 @@ def og_card(img):
     shadow(img, box, 22, blur=50, alpha=90, offset=(0, 0), color=GOLD)
     d = card(img, box, radius=22)
     d.text((1210, 158), "THANK YOU, OG", font=font("Inter-Bold.ttf", 16), fill=(247, 192, 74, 255), anchor="lm")
-    badge = Image.open(REPO / "launcher/src/main/resources/net/veloclient/launcher/images/badge_og.png").convert("RGBA")
+    badge = Image.open(REPO / "launcher/src/main/resources/net/qrxclient/launcher/images/badge_og.png").convert("RGBA")
     badge = badge.resize((236, 118), Image.LANCZOS)
     halo = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     halo.alpha_composite(badge, (1237, 178))
@@ -170,7 +170,7 @@ def main():
     img.alpha_composite(dark)
 
     d = ImageDraw.Draw(img, "RGBA")
-    logo = Image.open(REPO / "velo-site/assets/logo.png").convert("RGBA").resize((54, 54), Image.LANCZOS)
+    logo = Image.open(REPO / "qrx-site/assets/logo.png").convert("RGBA").resize((54, 54), Image.LANCZOS)
     word = font("Sora-Bold.ttf", 28)
     ww = d.textlength("QRX_ CLIENT", font=word)
     lx = round(CX - (54 + 14 + ww) / 2)

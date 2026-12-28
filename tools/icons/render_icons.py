@@ -14,7 +14,7 @@ from PIL import Image, ImageDraw
 from svgpathtools import parse_path
 
 ROOT = Path(__file__).resolve().parents[2]
-OUT = ROOT / "src/client/resources/assets/velo-client/textures/icon/module"
+OUT = ROOT / "src/client/resources/assets/qrx-client/textures/icon/module"
 SIZE = 112
 SCALE = 8
 STROKE = 2.0

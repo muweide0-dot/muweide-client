@@ -1,0 +1,122 @@
+{
+ "killfx.blackhole": {
+  "category": "player",
+  "sounds": [
+   "qrx-client:killfx/blackhole"
+  ]
+ },
+ "killfx.cuberocket": {
+  "category": "player",
+  "sounds": [
+   "qrx-client:killfx/cuberocket"
+  ]
+ },
+ "killfx.frostbite": {
+  "category": "player",
+  "sounds": [
+   "qrx-client:killfx/frostbite"
+  ]
+ },
+ "killfx.gg": {
+  "category": "player",
+  "sounds": [
+   "qrx-client:killfx/gg"
+  ]
+ },
+ "killfx.glitch": {
+  "category": "player",
+  "sounds": [
+   "qrx-client:killfx/glitch"
+  ]
+ },
+ "killfx.grave": {
+  "category": "player",
+  "sounds": [
+   "qrx-client:killfx/grave"
+  ]
+ },
+ "killfx.jackpot": {
+  "category": "player",
+  "sounds": [
+   "qrx-client:killfx/jackpot"
+  ]
+ },
+ "killfx.katana": {
+  "category": "player",
+  "sounds": [
+   "qrx-client:killfx/katana"
+  ]
+ },
+ "killfx.lineclear": {
+  "category": "player",
+  "sounds": [
+   "qrx-client:killfx/lineclear"
+  ]
+ },
+ "killfx.meteor": {
+  "category": "player",
+  "sounds": [
+   "qrx-client:killfx/meteor"
+  ]
+ },
+ "killfx.orbital": {
+  "category": "player",
+  "sounds": [
+   "qrx-client:killfx/orbital"
+  ]
+ },
+ "killfx.phoenix": {
+  "category": "player",
+  "sounds": [
+   "qrx-client:killfx/phoenix"
+  ]
+ },
+ "killfx.reaper": {
+  "category": "player",
+  "sounds": [
+   "qrx-client:killfx/reaper"
+  ]
+ },
+ "killfx.shadow": {
+  "category": "player",
+  "sounds": [
+   "qrx-client:killfx/shadow"
+  ]
+ },
+ "killfx.shatter": {
+  "category": "player",
+  "sounds": [
+   "qrx-client:killfx/shatter"
+  ]
+ },
+ "killfx.supernova": {
+  "category": "player",
+  "sounds": [
+   "qrx-client:killfx/supernova"
+  ]
+ },
+ "killfx.thunder": {
+  "category": "player",
+  "sounds": [
+   "qrx-client:killfx/thunder"
+  ]
+ },
+ "killfx.tornado": {
+  "category": "player",
+  "sounds": [
+   "qrx-client:killfx/tornado"
+  ]
+ },
+ "killfx.vortex": {
+  "category": "player",
+  "sounds": [
+   "qrx-client:killfx/vortex"
+  ]
+ },
+ "killfx.voxelbreak": {
+  "category": "player",
+  "sounds": [
+   "qrx-client:killfx/voxelbreak"
+  ]
+ }
+}

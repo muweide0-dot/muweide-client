@@ -14,7 +14,7 @@ from pathlib import Path
 from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont
 
 ROOT = Path(__file__).resolve().parents[3]
-OUT = ROOT / "src/client/resources/assets/velo-client/textures/cosmetics/emote/fx.png"
+OUT = ROOT / "src/client/resources/assets/qrx-client/textures/cosmetics/emote/fx.png"
 C = 128
 S = C * 4  # drawn big, scaled down: smooth edges
 FONT = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"

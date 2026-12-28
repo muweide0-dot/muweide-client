@@ -1,4 +1,4 @@
-package net.veloclient.velo.client.voice;
+package net.qrxclient.qrx.client.voice;
 
 import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
@@ -6,7 +6,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 
 /**
- * The real capture/playback path without a server or sound card: a WAV plays as the microphone ({@code velo.voice.testInput}),
+ * The real capture/playback path without a server or sound card: a WAV plays as the microphone ({@code qrx.voice.testInput}),
  * VoiceChat's mic test sends it through VoiceProcessor + Opus + VoiceSpeaker into the real OpenAL playback, and OpenAL
  * Soft's "wave" backend writes what it would have played to a file. Run via {@code tools/voice/run-bench.sh e2e}.
  */
@@ -20,7 +20,7 @@ public final class EndToEnd {
 		short[] pcm = VoiceBench.toPcm(VoiceBench.mic(clean, mic, 1));
 		Path wav = dir.resolve("mic.wav");
 		AudioIo.writeWav(wav, pcm, pcm.length);
-		System.setProperty("velo.voice.testInput", wav.toString());
+		System.setProperty("qrx.voice.testInput", wav.toString());
 		VoiceConfig cfg = new VoiceConfig();
 		cfg.echoCancellation = true;
 		VoiceConfig.use(cfg);

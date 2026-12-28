@@ -1,4 +1,4 @@
-package net.veloclient.launcher.sandbox;
+package net.qrxclient.launcher.sandbox;
 
 import javax.sound.sampled.Mixer;
 import javax.sound.sampled.SourceDataLine;
@@ -17,7 +17,7 @@ import java.util.concurrent.CountDownLatch;
  * Rust side (examples/gate_audio.rs mix) does the same. Usage: MixGate script.txt out.raw
  */
 public class MixGate extends MixerProvider {
-	static final Mixer.Info INFO = new Mixer.Info("velogate", "velo", "gate", "1") {
+	static final Mixer.Info INFO = new Mixer.Info("qrxgate", "qrx", "gate", "1") {
 	};
 	static ChipAudio audio;
 	static final java.io.ByteArrayOutputStream bytes = new java.io.ByteArrayOutputStream();
@@ -41,7 +41,7 @@ public class MixGate extends MixerProvider {
 			case "getSourceLineInfo", "getTargetLineInfo" -> new javax.sound.sampled.Line.Info[0];
 			case "hashCode" -> 1;
 			case "equals" -> p == a[0];
-			case "toString" -> "velogate";
+			case "toString" -> "qrxgate";
 			default -> null;
 		});
 	}

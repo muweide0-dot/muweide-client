@@ -1,0 +1,8 @@
+[Unit]
+Description=QRX_ backup (server data, bot data, website)
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/qrx-backup
+Nice=10
+IOSchedulingClass=idle

@@ -6,7 +6,7 @@
 #     package  gate/platforms/package.sh: the packaging assembly with stand-in executables, bundle / installer-script checks
 #   gate/platforms/check.sh clean                      deletes the scratch folder (several GB) and nothing else
 #
-# What it needs and where it keeps it (all under ~/.cache/velo-rs-gate/platforms2 or $VELO_PLATFORMS_CACHE, deleted by `clean`):
+# What it needs and where it keeps it (all under ~/.cache/qrx-rs-gate/platforms2 or $QRX_PLATFORMS_CACHE, deleted by `clean`):
 #  - the rustup targets x86_64-pc-windows-msvc, aarch64-apple-darwin, x86_64-apple-darwin (rustup downloads them, once).
 #    Windows is checked as MSVC because Skia only ships ready-made libraries for that target; `cargo check` never links,
 #    so no Windows SDK is needed.
@@ -19,7 +19,7 @@
 set -euo pipefail
 here=$(cd "$(dirname "$0")" && pwd)
 rs=$(cd "$here/../.." && pwd)
-P=${VELO_PLATFORMS_CACHE:-$HOME/.cache/velo-rs-gate/platforms2}
+P=${QRX_PLATFORMS_CACHE:-$HOME/.cache/qrx-rs-gate/platforms2}
 export PATH=$HOME/.cargo/bin:$PATH CARGO_BUILD_JOBS=4 CARGO_INCREMENTAL=0
 
 if [ "${1:-}" = clean ]; then rm -rf "$P"; echo "removed $P"; exit 0; fi
@@ -50,7 +50,7 @@ if has windows; then
 		&& echo "ok   winit keeps maximized undecorated windows inside the work area ($winit)" \
 		|| { echo "FAIL winit no longer clamps a maximized undecorated window to rcWork: the launcher would cover the taskbar"; exit 1; }
 	echo "== x86_64-pc-windows-msvc (debug and release)"
-	(cd "$rs" && cargo check --target x86_64-pc-windows-msvc --workspace --all-targets && cargo check --release --target x86_64-pc-windows-msvc -p velo-app)
+	(cd "$rs" && cargo check --target x86_64-pc-windows-msvc --workspace --all-targets && cargo check --release --target x86_64-pc-windows-msvc -p qrx-app)
 fi
 if has mac; then
 	# cpal without CoreAudio, and the workspace copied beside a link to the Java launcher (include_bytes! reaches into it)
@@ -75,10 +75,10 @@ PY
 fi
 if has test; then
 	echo "== the tests that ask the platform-specific decisions about Windows and macOS (run here, on Linux)"
-	(unset CARGO_TARGET_DIR; cd "$rs" && cargo test -p velo-core --lib -- os:: rules:: paths:: runtime:: natives:: \
-		&& cargo test -p velo-system --lib -- open:: platform:: folder_access:: windows:: update_service:: app_update:: \
-		&& cargo test -p velo-app -- game_window:: && cargo test -p velo-ui --lib -- manual_resize:: \
-		&& cargo test -p velo-system --test macos_layout)
+	(unset CARGO_TARGET_DIR; cd "$rs" && cargo test -p qrx-core --lib -- os:: rules:: paths:: runtime:: natives:: \
+		&& cargo test -p qrx-system --lib -- open:: platform:: folder_access:: windows:: update_service:: app_update:: \
+		&& cargo test -p qrx-app -- game_window:: && cargo test -p qrx-ui --lib -- manual_resize:: \
+		&& cargo test -p qrx-system --test macos_layout)
 fi
 if has package; then
 	bash "$here/package.sh"

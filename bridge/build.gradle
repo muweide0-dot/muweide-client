@@ -3,7 +3,7 @@ plugins {
 }
 
 // QRX_ Bridge - the server plugin (Paper, Purpur, Folia, Pufferfish; Spigot with fewer features).
-group = 'net.veloclient'
+group = 'net.qrxclient'
 version = '1.2.0'
 
 repositories {
@@ -32,5 +32,5 @@ processResources {
 }
 
 jar {
-	archiveFileName = "VeloBridge-${pluginVersion}.jar"
+	archiveFileName = "QrxBridge-${pluginVersion}.jar"
 }

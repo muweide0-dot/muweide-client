@@ -54,17 +54,17 @@
 #s-settings .hdp{width:36px;height:36px;border-radius:min(var(--r),8px)}
 #s-settings .none{padding:120px 0;text-align:center}#s-settings .none h2{margin-bottom:14px;font-size:20px}
 /* the look applies to the whole launcher */
-html.velo-accent .btn.p:hover,html.velo-accent .play:not(.run):hover{background:var(--hot)}
-html.velo-ink .btn.p,html.velo-ink .play:not(.run){color:#15171c}html.velo-ink .play:not(.run):not(#dock .play) svg{fill:#15171c}html.velo-ink .tg.on:after{background:#15171c}
-html.velo-calm .vp *{animation-play-state:paused!important}html.velo-still *{transition:none!important;animation-play-state:paused!important}
-html.velo-wipe::view-transition{pointer-events:none}html.velo-wipe::view-transition-old(root),html.velo-wipe::view-transition-new(root){animation:none;mix-blend-mode:normal}
+html.qrx-accent .btn.p:hover,html.qrx-accent .play:not(.run):hover{background:var(--hot)}
+html.qrx-ink .btn.p,html.qrx-ink .play:not(.run){color:#15171c}html.qrx-ink .play:not(.run):not(#dock .play) svg{fill:#15171c}html.qrx-ink .tg.on:after{background:#15171c}
+html.qrx-calm .vp *{animation-play-state:paused!important}html.qrx-still *{transition:none!important;animation-play-state:paused!important}
+html.qrx-wipe::view-transition{pointer-events:none}html.qrx-wipe::view-transition-old(root),html.qrx-wipe::view-transition-new(root){animation:none;mix-blend-mode:normal}
 .settings-ck{display:flex;align-items:center;gap:12px;height:50px;border-bottom:1px solid var(--line)}.settings-ck:last-child{border:0}.settings-ck b{font-weight:500;font-size:14px}.settings-ck .st{width:18px;height:18px;display:grid;place-items:center}.settings-ck .st u{width:8px;height:2px;background:var(--dim)}.settings-ck .res{margin-left:auto;color:var(--mute)}
 .settings-ta{display:block;width:100%;height:120px;resize:none;background:var(--s2);border-radius:var(--r);padding:10px 12px;margin:12px 0}.settings-ta::placeholder{color:var(--mute)}.settings-ta:focus{box-shadow:0 0 0 1.5px var(--line2)}
 </style>
 <div class="wrap"><nav class="toc" aria-label="Settings sections"></nav><div class="body"></div></div>
 <script>QRX_.screen('settings',{init(r){
 const {$,$$,icon,anim,toast,menu,modal,data,state}=QRX_,H=document.documentElement,self=this,esc=s=>s.replace(/[&<>"]/g,c=>`&#${c.charCodeAt()};`);
-const THEMES={velo:{n:'QRX_ dark',c:['#121013','#0c0b0d','#1a181b','#232024','#2e2a30','#2a272c','#3b363d','#f5f1f0','#a59ea3','#77707a','#ee243e','#c60f2a']},
+const THEMES={qrx:{n:'QRX_ dark',c:['#121013','#0c0b0d','#1a181b','#232024','#2e2a30','#2a272c','#3b363d','#f5f1f0','#a59ea3','#77707a','#ee243e','#c60f2a']},
 midnight:{n:'Midnight',c:['#0d1220','#090d18','#141b2b','#1d2639','#2a354c','#222c40','#35425c','#eef1ff','#9aa4bf','#6a7592','#4f7dff','#3b5bdb']},
 emerald:{n:'Emerald',c:['#0b1611','#07110d','#12201a','#1a2c24','#263d32','#1d2f27','#30483d','#e8fff4','#94aaa0','#667c71','#22c17a','#16a066']},
 mono:{n:'Monochrome',c:['#111111','#0b0b0b','#191919','#232323','#303030','#282828','#3a3a3a','#f5f5f5','#a3a3a3','#757575','#e6e6e6','#bdbdbd']},
@@ -83,7 +83,7 @@ const SECS=[['general','General',[
  ['close','When I close the window','',pick('Quit QRX_','Keep running in the tray'),'Quit QRX_','exit quit tray behaviour'],
  ['language','Language','Changes after a restart',pick('English','Deutsch','Español','Français','Polski'),'English']]],
 ['look','Look',[
- ['theme','','',{t:'theme'},'velo','theme colours preview midnight emerald monochrome sunset velo dark'],
+ ['theme','','',{t:'theme'},'qrx','theme colours preview midnight emerald monochrome sunset qrx dark'],
  ['accent','Accent colour','Buttons and whatever is selected',{t:'accent'},null,'color theme'],
  ['world','World background','',{t:'world'},()=>own[state.profile.id],'scene backdrop '+Object.values(WN).join(' ')],
  ['round','Corner roundness','',{t:'range',min:0,max:16,f:v=>v+' px'},8,'radius square'],
@@ -111,7 +111,7 @@ const SECS=[['general','General',[
  ['sounds','Interface sounds','Quiet clicks here and in the QRX_ menus',tg,true],
  ['volume','Interface volume','',{t:'range',min:0,max:100,f:v=>v+'%'},60,'sound ui loud']]],
 ['account','Account',[
- ['ms','Velo2k','Signed in with Microsoft',btn('Sign out',sign),,'account microsoft login'],
+ ['ms','Qrx2k','Signed in with Microsoft',btn('Sign out',sign),,'account microsoft login'],
  ['web','Website sign-in','A code to buy on qrx.invalid with this account',btn('Get a code',code),,'login store']]],
 ['help','Files and help',[
  ['fdata','Launcher data','Profiles, cloaks and settings',btn('Open folder',()=>toast('Opening the launcher data folder')),,'files folder'],
@@ -146,22 +146,22 @@ function ctl(x){const c=x.c,ct=x.ct;
  $('.rs',x.el)?.addEventListener('click',e=>x.id==='accent'?wipe(e,()=>set(x.id,defOf(x))):set(x.id,defOf(x)))}
 /* ---- hero: the launcher in small, drawn with the same variables as the real one ---- */
 
-function hero(x){x.el.innerHTML=`<div class="mini" aria-hidden="true"><div class="mw"><canvas class="a"></canvas><canvas class="b"></canvas><div class="mf"></div><div class="mp"></div><div class="mc">${icon('minus')+icon('max')+icon('x')}</div><div class="mr"><b>Friends online</b>${data.friends.slice(0,3).map(f=>`<div><img class="px" data-a="head_${f.head}" alt="">${f.name}<em>Join</em></div>`).join('')}</div><div class="mt"><b></b><div class="mb">${QRX_.PL}Play</div></div></div><div class="ms"><div class="ml"><img data-a="logo" alt="">QRX_</div><div class="mn"><i></i>${['Home','Profiles','Servers','Friends','Locker','Store'].map(n=>`<div>${n}</div>`).join('')}</div><div class="ma"><img data-a="head_velo" alt="">Velo2k</div></div></div>
+function hero(x){x.el.innerHTML=`<div class="mini" aria-hidden="true"><div class="mw"><canvas class="a"></canvas><canvas class="b"></canvas><div class="mf"></div><div class="mp"></div><div class="mc">${icon('minus')+icon('max')+icon('x')}</div><div class="mr"><b>Friends online</b>${data.friends.slice(0,3).map(f=>`<div><img class="px" data-a="head_${f.head}" alt="">${f.name}<em>Join</em></div>`).join('')}</div><div class="mt"><b></b><div class="mb">${QRX_.PL}Play</div></div></div><div class="ms"><div class="ml"><img data-a="logo" alt="">QRX_</div><div class="mn"><i></i>${['Home','Profiles','Servers','Friends','Locker','Store'].map(n=>`<div>${n}</div>`).join('')}</div><div class="ma"><img data-a="head_qrx" alt="">Qrx2k</div></div></div>
  <div class="ths" role="group" aria-label="Theme">${Object.entries(THEMES).map(([k,t])=>`<button class="th" data-t="${k}"><span style="background:${t.c[0]}"><i style="background:${t.c[4]}"></i><i style="background:${t.c[10]}"></i></span>${t.n}${icon('check')}</button>`).join('')}</div>`;
  x.el.querySelector('.ths').onclick=e=>{const b=e.target.closest('.th');if(b)wipe(e,()=>{V.accent=null;set('theme',b.dataset.t)})};
  live=QRX_.scene($('.a',x.el),V.world||state.profile.world,{animate:true});still=QRX_.scene($('.b',x.el),state.profile.world);
  fig=QRX_.player($('.mp',x.el),{...state.look,u:4.5,yaw:-22,drag:false});QRX_.on('look',l=>fig.set(l));
  x.sync=v=>$$('.th',x.el).forEach(b=>{b.classList.toggle('on',b.dataset.t===v);b.setAttribute('aria-pressed',b.dataset.t===v)})}
 function miniNav(){const l=$$('.mn div',R.theme.el);$('.mn i',R.theme.el).style.transform=`translateY(${mi*25}px)`;l.forEach((e,i)=>e.classList.toggle('on',i===mi))}
-function applyLook(){const t=THEMES[V.theme].c,a=V.accent||t[10],plain=V.theme==='velo'&&!V.accent,p=(k,v)=>v===null?H.style.removeProperty(k):H.style.setProperty(k,v);
+function applyLook(){const t=THEMES[V.theme].c,a=V.accent||t[10],plain=V.theme==='qrx'&&!V.accent,p=(k,v)=>v===null?H.style.removeProperty(k):H.style.setProperty(k,v);
  VARS.forEach((k,i)=>p('--'+k,plain?null:k==='red'?a:k==='red2'?(V.accent?mix(a,0,.22):t[11]):t[i]));
- const ink=1.05/(lum(a)+.05)<3;H.classList.toggle('velo-accent',!plain);H.classList.toggle('velo-ink',ink);p('--hot',plain?null:mix(a,255,.16));p('--on',ink?'#15171c':null);
+ const ink=1.05/(lum(a)+.05)<3;H.classList.toggle('qrx-accent',!plain);H.classList.toggle('qrx-ink',ink);p('--hot',plain?null:mix(a,255,.16));p('--on',ink?'#15171c':null);
  p('--r',V.round===8?null:V.round+'px');p('--r2',V.round===8?null:V.round*1.5+'px');
- H.classList.toggle('velo-calm',V.motion!=='Full');H.classList.toggle('velo-still',V.motion==='Off');const f=V.motion==='Full';$('.a',R.theme.el).style.display=f?'':'none';$('.b',R.theme.el).style.display=f?'none':''}
+ H.classList.toggle('qrx-calm',V.motion!=='Full');H.classList.toggle('qrx-still',V.motion==='Off');const f=V.motion==='Full';$('.a',R.theme.el).style.display=f?'':'none';$('.b',R.theme.el).style.display=f?'none':''}
 /* the Animation setting also governs scripted motion everywhere */
 const ea=Element.prototype.animate;Element.prototype.animate=function(k,o){return ea.call(this,k,V.motion==='Off'?{...o,duration:1,delay:0}:o)};
 /* new colours spread over the whole window from where you clicked */
-let wn=0;function wipe(e,fn){if(QRX_.reduced||V.motion!=='Full'||!document.startViewTransition)return fn();const b=e.target.closest('button').getBoundingClientRect(),X=e.clientX||b.left+b.width/2,Y=e.clientY||b.top+b.height/2,rad=Math.hypot(Math.max(X,innerWidth-X),Math.max(Y,innerHeight-Y)),n=++wn;H.classList.add('velo-wipe');const t=document.startViewTransition(fn);t.ready.then(()=>H.animate({clipPath:[`circle(0px at ${X}px ${Y}px)`,`circle(${rad}px at ${X}px ${Y}px)`]},{duration:450,easing:'cubic-bezier(.4,0,.2,1)',pseudoElement:'::view-transition-new(root)'})).catch(()=>{});t.finished.finally(()=>n===wn&&H.classList.remove('velo-wipe'))}
+let wn=0;function wipe(e,fn){if(QRX_.reduced||V.motion!=='Full'||!document.startViewTransition)return fn();const b=e.target.closest('button').getBoundingClientRect(),X=e.clientX||b.left+b.width/2,Y=e.clientY||b.top+b.height/2,rad=Math.hypot(Math.max(X,innerWidth-X),Math.max(Y,innerHeight-Y)),n=++wn;H.classList.add('qrx-wipe');const t=document.startViewTransition(fn);t.ready.then(()=>H.animate({clipPath:[`circle(0px at ${X}px ${Y}px)`,`circle(${rad}px at ${X}px ${Y}px)`]},{duration:450,easing:'cubic-bezier(.4,0,.2,1)',pseudoElement:'::view-transition-new(root)'})).catch(()=>{});t.finished.finally(()=>n===wn&&H.classList.remove('qrx-wipe'))}
 /* ---- values ---- */
 function set(id,v){const old=V[id];V[id]=v;
  if(id==='world'&&state.profile.world!==v){state.profile.world=v;live.set(v);still.set(v);QRX_.setProfile(state.profile)}
@@ -198,7 +198,7 @@ let ac;function blip(v){try{ac||=new AudioContext;const o=ac.createOscillator(),
 function run(x,steps,ms,done){const b=x.b,f=$('i',b),s=$('span',b),w=b.offsetWidth;b.disabled=true;b.style.width=w+'px';const t0=performance.now();let c=-1;const tick=()=>{const p=Math.min(1,(performance.now()-t0)/ms),i=Math.min(steps.length-1,p*steps.length|0);f.style.transform=`scaleX(${p})`;s.textContent=Math.round(p*100)+'%';if(i!==c)say(x,steps[c=i]);if(p<1)return setTimeout(tick,30);b.disabled=false;f.style.transform='';s.textContent=x.c.b;b.style.width='';done()};tick()}
 function check(x){run(x,['Looking for a newer version'],1400,()=>say(x,"You're up to date",'ok'))}
 function repair(x){run(x,["Clearing Fabric's cache",'Downloading QRX_ 1.6.3',`Putting the mod back into ${data.profiles.length} profiles`],4200,()=>{say(x,'Repaired, everything is in place','ok');toast('QRX_ is repaired')})}
-function sign(x){const put=on=>{x.label=on?'Velo2k':'Not signed in';x.c.b=on?'Sign out':'Sign in';$('span',x.b).textContent=x.c.b;say(x,on?'Signed in with Microsoft':'Sign in to play online');dep(R.web,on);if(!on){clearInterval(ct);$('.code',R.web.ct)?.remove();$('span',R.web.b).textContent='Get a code';say(R.web,'Sign in first')}else say(R.web,'A code to buy on qrx.invalid with this account');const a=$('#acct');$('b',a).textContent=on?'Velo2k':'Not signed in';$('.mute',a).textContent=on?'QRX_+':'';$('img',a).style.opacity=on?'':.35};const on=x.label==='Velo2k';put(!on);on?toast('Signed out','Undo',()=>put(true)):toast('Signed in as Velo2k')}
+function sign(x){const put=on=>{x.label=on?'Qrx2k':'Not signed in';x.c.b=on?'Sign out':'Sign in';$('span',x.b).textContent=x.c.b;say(x,on?'Signed in with Microsoft':'Sign in to play online');dep(R.web,on);if(!on){clearInterval(ct);$('.code',R.web.ct)?.remove();$('span',R.web.b).textContent='Get a code';say(R.web,'Sign in first')}else say(R.web,'A code to buy on qrx.invalid with this account');const a=$('#acct');$('b',a).textContent=on?'Qrx2k':'Not signed in';$('.mute',a).textContent=on?'QRX_+':'';$('img',a).style.opacity=on?'':.35};const on=x.label==='Qrx2k';put(!on);on?toast('Signed out','Undo',()=>put(true)):toast('Signed in as Qrx2k')}
 let ct;function code(x){clearInterval(ct);const c=()=>[...Array(4)].map(()=>'ABCDEFGHJKMNPQRSTUVWXYZ23456789'[Math.random()*31|0]).join('');let o=$('.code',x.ct);if(!o){o=document.createElement('span');o.className='code num';x.ct.prepend(o)}o.textContent=c()+'-'+c();anim(o,[{opacity:0,transform:'translateX(12px)'},{opacity:1,transform:'none'}]);navigator.clipboard?.writeText(o.textContent).catch(()=>{});$('span',x.b).textContent='New code';let s=300;const t=()=>{if(s<0){clearInterval(ct);o.remove();$('span',x.b).textContent='Get a code';return say(x,'That code ran out, get a new one')}say(x,`Type it on qrx.invalid, works for ${s/60|0}:${String(s%60).padStart(2,'0')}`);s--};t();ct=setInterval(t,1000)}
 function syscheck(x){const S=[['Memory','16 GB, 9 GB free',1],['Swap','2 GB, a bit small for big modpacks',0],['Disk space','214 GB free',1],['Other games','None running',1]];const m=modal(`<h2 style="font-size:20px;margin-bottom:10px">Checking your PC</h2><div>${S.map(s=>`<div class="settings-ck"><span class="st"><u></u></span><b>${s[0]}</b><span class="res num"></span></div>`).join('')}</div><div class="r" style="margin-top:16px;justify-content:flex-end"><button class="btn g" data-again>Run again</button><button class="btn p" data-close>Done</button></div>`,{width:460}),rows=$$('.settings-ck',m.el),ag=$('[data-again]',m.el);
  const go=()=>{ag.disabled=true;ag.style.opacity=.4;$('h2',m.el).textContent='Checking your PC';rows.forEach(e=>{$('.st',e).innerHTML='<u></u>';$('.res',e).textContent=''});S.forEach((s,i)=>setTimeout(()=>{const e=rows[i],k=$('.st',e);k.innerHTML=icon(s[2]?'check':'info');k.style.color=`var(--${s[2]?'green':'amber'})`;$('.res',e).textContent=s[1];anim(k,[{transform:'scale(.4)',opacity:0},{transform:'none',opacity:1}],{duration:240});anim($('.res',e),[{transform:'translateX(8px)',opacity:0},{transform:'none',opacity:1}],{duration:240});if(i===3){$('h2',m.el).textContent='Ready to play';ag.disabled=false;ag.style.opacity='';say(x,'Ready to play, swap is a bit small')}},450*(i+1)))};ag.onclick=go;go()}

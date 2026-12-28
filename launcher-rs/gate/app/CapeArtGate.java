@@ -1,10 +1,10 @@
-import net.veloclient.velo.client.cosmetics.capeart.CapeArt;
-import net.veloclient.velo.client.cosmetics.capeart.CapeArt.*;
+import net.qrxclient.qrx.client.cosmetics.capeart.CapeArt;
+import net.qrxclient.qrx.client.cosmetics.capeart.CapeArt.*;
 import java.util.*;
 import java.util.zip.CRC32;
 
-/** Prints what Java's CapeArt does with the made-up pictures of velo-app's cape_art tests (same formulas).
- *  java -cp <launcher.jar> CapeArtGate.java > velo-app/src/screens/locker/cape_art_java.txt */
+/** Prints what Java's CapeArt does with the made-up pictures of qrx-app's cape_art tests (same formulas).
+ *  java -cp <launcher.jar> CapeArtGate.java > qrx-app/src/screens/locker/cape_art_java.txt */
 public class CapeArtGate {
 	static Picture input(int kind) {
 		int[][] sizes = {{64, 32}, {128, 128}, {46, 22}, {22, 17}, {200, 100}, {300, 260}, {16, 16}, {640, 320}, {96, 96}};

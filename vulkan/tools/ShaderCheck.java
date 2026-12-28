@@ -1,7 +1,7 @@
 import java.nio.file.*;
 import java.util.*;
 import java.util.regex.*;
-import net.veloclient.velo.vk.core.*;
+import net.qrxclient.qrx.vk.core.*;
 import org.lwjgl.system.MemoryUtil;
 
 /** Translates and compiles every vanilla core/post vertex+fragment pair. args: extracted assets root */

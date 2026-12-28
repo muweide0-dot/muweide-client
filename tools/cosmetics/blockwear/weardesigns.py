@@ -735,7 +735,7 @@ def work_boots():
 
 # ============================================================ the QRX_ backpack
 # The logo as a pixel patch (from Logo.png, 18 x 14): two strokes on the left, the arrow, the right stroke.
-VELO_LOGO = ["######.......#.###",
+QRX_LOGO = ["######.......#.###",
              ".######...####.###",
              ".....###.#####.##.",
              "..##..##..###.###.",
@@ -751,15 +751,15 @@ VELO_LOGO = ["######.......#.###",
              "........##........"]
 
 
-def velo_backpack():
+def qrx_backpack():
     BODYM, TRIM, PATCH, BASE = 0, 1, 2, 3
-    m = WearModel("velo_backpack", "QRX_ Backpack", "back", "body", mats(BLACK, RED, IRON, IRON), tint=[BODYM, BASE], price=1100, accent="#d83a34",
+    m = WearModel("qrx_backpack", "QRX_ Backpack", "back", "body", mats(BLACK, RED, IRON, IRON), tint=[BODYM, BASE], price=1100, accent="#d83a34",
                   description="A sturdy backpack with the QRX_ logo on a dark patch - recolour the bag, the logo stays.")
 
     def logo(c):
         c.put(c.rect(0, 0, c.w, c.h), PATCH, 0.12)                              # a plain dark patch, no light slab and no border
         ox, oy = (c.w - 18) // 2, (c.h - 14) // 2
-        for y, row in enumerate(VELO_LOGO):
+        for y, row in enumerate(QRX_LOGO):
             for x, ch in enumerate(row):
                 if ch == "#":
                     c.put(c.rect(ox + x, oy + y, ox + x + 1, oy + y + 1), TRIM, 0.72 - 0.02 * y)
@@ -783,4 +783,4 @@ def velo_backpack():
 
 ALL = [viking_helmet, flower_crown, pirate_hat, straw_hat, propeller_cap, antlers, miner_helmet,
        greatsword, guitar, knight_shield, hunters_quiver, turtle_shell,
-       bandana, hockey_mask, plague_doctor, skull_mask, welding_mask, court_sneakers, work_boots, velo_backpack]
+       bandana, hockey_mask, plague_doctor, skull_mask, welding_mask, court_sneakers, work_boots, qrx_backpack]

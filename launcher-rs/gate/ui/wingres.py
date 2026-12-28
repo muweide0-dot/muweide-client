@@ -5,7 +5,7 @@ import hashlib, json, os, shutil, sys, zipfile
 
 here = os.path.dirname(os.path.abspath(__file__))
 repo = os.path.abspath(os.path.join(here, "../../.."))
-work = os.path.expanduser("~/.cache/velo-rs-gate/ui/wings")
+work = os.path.expanduser("~/.cache/qrx-rs-gate/ui/wings")
 jar = sys.argv[1]
 res = os.path.join(work, "res")
 shutil.rmtree(work, ignore_errors=True)
@@ -13,9 +13,9 @@ os.makedirs(res)
 with zipfile.ZipFile(jar) as z:
     for name in z.namelist():
         for sub in ("wings/", "aura/"):
-            prefix = "net/veloclient/launcher/" + sub
+            prefix = "net/qrxclient/launcher/" + sub
             if name.startswith(prefix) and not name.endswith("/"):
-                out = os.path.join(res, name[len("net/veloclient/launcher/"):])
+                out = os.path.join(res, name[len("net/qrxclient/launcher/"):])
                 os.makedirs(os.path.dirname(out), exist_ok=True)
                 open(out, "wb").write(z.read(name))
 seed = json.load(open(os.path.join(repo, "server/cosmetics-seed/seed.json")))
@@ -38,7 +38,7 @@ for item in seed["items"]:
     o["inStore"] = True
     items.append(o)
 catalog = {"items": items, "collections": seed.get("collections", [])}
-for root in (".velo-client", ".velo-client-dev"):
+for root in (".qrx-client", ".qrx-client-dev"):
     cache = os.path.join(work, "home", root, "cache/cosmetics")
     os.makedirs(os.path.join(cache, "files"))
     json.dump(catalog, open(os.path.join(cache, "launcher-catalog.json"), "w"))

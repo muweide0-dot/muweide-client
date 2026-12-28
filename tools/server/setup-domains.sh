@@ -5,10 +5,10 @@
 #
 # - installs nginx and certbot (python3-certbot-nginx) if missing
 # - installs tools/server/nginx/{qrx.invalid,api.qrx.invalid}.conf as nginx sites and enables them
-# - creates /var/www/qrx.invalid for the website (filled by velo-site/deploy.sh)
+# - creates /var/www/qrx.invalid for the website (filled by qrx-site/deploy.sh)
 # - gets Let's Encrypt certificates for qrx.invalid, www.qrx.invalid and api.qrx.invalid
 #   (certbot --nginx; renewals run from certbot's own timer)
-# - sets VELO_PUBLIC_URL=https://api.qrx.invalid on velo-server.service (Tebex checkout returns, ad postbacks)
+# - sets QRX_PUBLIC_URL=https://api.qrx.invalid on qrx-server.service (Tebex checkout returns, ad postbacks)
 #
 # --with-legacy also serves the server on client.asteriasmp.net (needs that DNS name pointing here), for clients
 # older than 0.9.8 until AsteriaSMP's domain goes away.
@@ -17,14 +17,14 @@
 # api.qrx.invalid must point at this machine - certbot checks them over http.
 set -euo pipefail
 
-say() { printf '\033[1;31m[velo-domains]\033[0m %s\n' "$*"; }
+say() { printf '\033[1;31m[qrx-domains]\033[0m %s\n' "$*"; }
 [[ $EUID -eq 0 ]] || { say "Run with sudo."; exit 1; }
 cd "$(dirname "${BASH_SOURCE[0]}")"
 
 LEGACY=0
 [[ "${1:-}" == "--with-legacy" ]] && LEGACY=1
 EMAIL="${CERTBOT_EMAIL:-}"
-SERVER_UNIT="${SERVER_UNIT:-velo-server}"
+SERVER_UNIT="${SERVER_UNIT:-qrx-server}"
 
 if ! command -v nginx >/dev/null || ! command -v certbot >/dev/null; then
 	say "Installing nginx and certbot"
@@ -70,21 +70,21 @@ else
 fi
 
 if systemctl cat "$SERVER_UNIT" >/dev/null 2>&1; then
-	say "Setting VELO_PUBLIC_URL on $SERVER_UNIT"
+	say "Setting QRX_PUBLIC_URL on $SERVER_UNIT"
 	mkdir -p "/etc/systemd/system/$SERVER_UNIT.service.d"
 	cat > "/etc/systemd/system/$SERVER_UNIT.service.d/public-url.conf" <<'EOF'
 [Service]
-Environment=VELO_PUBLIC_URL=https://api.qrx.invalid
+Environment=QRX_PUBLIC_URL=https://api.qrx.invalid
 EOF
 	systemctl daemon-reload
 	systemctl restart "$SERVER_UNIT"
 else
-	say "No $SERVER_UNIT service here yet - set VELO_PUBLIC_URL=https://api.qrx.invalid when you install it (server/README.md)."
+	say "No $SERVER_UNIT service here yet - set QRX_PUBLIC_URL=https://api.qrx.invalid when you install it (server/README.md)."
 fi
 
 say "Done. Check:"
 say "  curl -I https://api.qrx.invalid/v1/health"
 say "  curl -I https://qrx.invalid"
-say "Then deploy the site from your PC: velo-site/deploy.sh <user>@<this server>"
+say "Then deploy the site from your PC: qrx-site/deploy.sh <user>@<this server>"
 say "Tebex: set the webhook to https://api.qrx.invalid/v1/store/webhook/tebex in the Tebex dashboard."
 say "ayeT: set the postback to https://api.qrx.invalid/v1/rewards/ayet (qrx.invalid/ads.txt is passed through to the server)."

@@ -1,4 +1,4 @@
-package net.veloclient.launcher.sandbox;
+package net.qrxclient.launcher.sandbox;
 
 import javafx.application.Platform;
 import javafx.geometry.Bounds;
@@ -84,10 +84,10 @@ public class LayoutDump {
 		Platform.startup(() -> {
 			try {
 				for (String f : new String[] {"Geist-Regular", "Geist-Medium", "Geist-SemiBold", "Geist-Bold", "Monocraft-Regular", "Monocraft-Bold"}) {
-					Font font = Font.loadFont(LayoutDump.class.getResourceAsStream("/net/veloclient/launcher/fonts/" + f + ".ttf"), 12);
+					Font font = Font.loadFont(LayoutDump.class.getResourceAsStream("/net/qrxclient/launcher/fonts/" + f + ".ttf"), 12);
 					out.println("font " + f + " -> " + (font == null ? null : font.getName() + " | " + font.getFamily()));
 				}
-				var theme = net.veloclient.launcher.theme.LauncherThemePresets.class;
+				var theme = net.qrxclient.launcher.theme.LauncherThemePresets.class;
 				out.println("presets " + java.util.Arrays.toString(theme.getDeclaredFields()));
 				for (String what : new String[] {"menu", "inventory", "trade", "hud"}) {
 					Arcade arcade = new Arcade(Color.web("#D7262D"), Color.web("#0C0A0A"), new Arcade.Host() {
@@ -102,7 +102,7 @@ public class LayoutDump {
 					});
 					StackPane root = new StackPane(arcade);
 					Scene scene = new Scene(root, 1000, 600);
-					scene.getStylesheets().add(LayoutDump.class.getResource("/net/veloclient/launcher/launcher.css").toExternalForm());
+					scene.getStylesheets().add(LayoutDump.class.getResource("/net/qrxclient/launcher/launcher.css").toExternalForm());
 					WorldGame world = (WorldGame) field(arcade, "world");
 					world.newWorld(7);
 					if (what.equals("menu")) {

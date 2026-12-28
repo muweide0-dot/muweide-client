@@ -173,7 +173,7 @@ async function api(path, opts = {}) {
 	if (!res.ok) throw new ApiError(res.status, (data && data.error) || "HTTP " + res.status);
 	return data;
 }
-const velo = (path, opts) => api("/api/velo/" + path, opts);
+const qrx = (path, opts) => api("/api/qrx/" + path, opts);
 
 function toast(message, kind = "ok") {
 	const el = h("div", { class: "toast " + kind }, h("i"), h("div", {}, message));
@@ -481,7 +481,7 @@ const kindPill = (kind) => h("span", { class: "pill " + (kind === "game" ? "red"
 const initials = (name) => h("span", { class: "avatar", style: "width:28px;height:28px;font-size:12px;border-radius:8px", "aria-hidden": "true" }, (name || "?").slice(0, 1).toUpperCase());
 /** The player's face from their skin (the QRX_ server fetches and caches it); their initial if that fails. */
 const playerHead = (uuid, name, size = 28) => /^[0-9a-f]{32}$/.test(uuid || "")
-	? h("img", { class: "head", src: `/api/velo/skins/${uuid}/head.png`, alt: "", width: size, height: size, style: `width:${size}px;height:${size}px`, loading: "lazy",
+	? h("img", { class: "head", src: `/api/qrx/skins/${uuid}/head.png`, alt: "", width: size, height: size, style: `width:${size}px;height:${size}px`, loading: "lazy",
 		onerror: (e) => e.target.replaceWith(initials(name)) })
 	: initials(name);
 
@@ -757,8 +757,8 @@ RENDER.overview = async (root) => {
 	};
 	const load = async (rebuild) => {
 		const [st, money, sys, svc] = await Promise.all([
-			velo("admin/panel/stats?days=" + overviewDays + "&hours=48"),
-			velo("admin/panel/store?days=" + overviewDays).catch(() => null),
+			qrx("admin/panel/stats?days=" + overviewDays + "&hours=48"),
+			qrx("admin/panel/store?days=" + overviewDays).catch(() => null),
 			api("/api/system"),
 			api("/api/services").catch(() => ({ services: [] })),
 		]).catch((e) => { setLive(false, "QRX_ server unreachable"); throw e; });
@@ -794,7 +794,7 @@ RENDER.players = async (root) => {
 	root.append(card("Players", "Live sessions and everyone who ever signed in", null, h("div", { class: "row", style: "margin-bottom:14px" }, search, lookup), tabs, body));
 	async function draw() {
 		if (tab === "online") {
-			const { sessions } = await velo("admin/panel/sessions");
+			const { sessions } = await qrx("admin/panel/sessions");
 			if (!root.isConnected) return;
 			setLive(true, `Live · ${sessions.filter((x) => x.kind === "game").length} in game`);
 			sessions.sort((a, b) => a.kind.localeCompare(b.kind) || a.username.localeCompare(b.username));
@@ -811,7 +811,7 @@ RENDER.players = async (root) => {
 			]), (i) => openPlayer(sessions[i].uuid)));
 		} else {
 			lastSessions = "";
-			const { players } = await velo("admin/panel/players?limit=300&q=" + encodeURIComponent(search.value.trim()));
+			const { players } = await qrx("admin/panel/players?limit=300&q=" + encodeURIComponent(search.value.trim()));
 			subtitle(players.length + " players shown");
 			body.replaceChildren(table(["Player", "First seen", "Last seen", "Apps", "num:Sign-ins"], players.map((p) => [
 				h("span", { class: "player" }, playerHead(p.uuid, p.username), p.username || p.uuid),
@@ -826,7 +826,7 @@ RENDER.players = async (root) => {
 };
 
 async function catalog() {
-	if (!state.catalog) state.catalog = await velo("admin/cosmetics");
+	if (!state.catalog) state.catalog = await qrx("admin/cosmetics");
 	return state.catalog;
 }
 
@@ -837,8 +837,8 @@ async function openPlayer(target) {
 	let view, staffView;
 	try {
 		[view, staffView] = await Promise.all([
-			velo("admin/store/lookup", { body: { target } }),
-			velo("staff/lookup", { body: { target } }).catch(() => null),
+			qrx("admin/store/lookup", { body: { target } }),
+			qrx("staff/lookup", { body: { target } }).catch(() => null),
 		]);
 	} catch (e) {
 		toast(e.message, "err");
@@ -846,12 +846,12 @@ async function openPlayer(target) {
 	}
 	const cat = await catalog().catch(() => ({ items: [] }));
 	const byId = Object.fromEntries((cat.items || []).map((i) => [i.id, i]));
-	const live = await velo("admin/panel/sessions").then((r) => r.sessions.filter((x) => x.uuid === view.uuid)).catch(() => []);
+	const live = await qrx("admin/panel/sessions").then((r) => r.sessions.filter((x) => x.uuid === view.uuid)).catch(() => []);
 	const body = h("div", { class: "grid", style: "gap:16px" });
 	const dlg = dialog(view.username || view.uuid, body, null, true);
 	dlg.querySelector(".dlg-head h2").prepend(playerHead(view.uuid, view.username, 34));
 	dlg.querySelector(".dlg-head h2").style.cssText = "display:flex;align-items:center;gap:12px";
-	const refreshStaff = async () => { staffView = await velo("staff/lookup", { body: { target: view.uuid } }); render(view); };
+	const refreshStaff = async () => { staffView = await qrx("staff/lookup", { body: { target: view.uuid } }); render(view); };
 
 	const render = (v) => {
 		view = v;
@@ -865,7 +865,7 @@ async function openPlayer(target) {
 		const doCoins = (sign, btn) => busy(btn, async () => {
 			const n = Math.abs(parseInt(amount.value, 10) || 0) * sign;
 			if (!n) throw new Error("Enter an amount");
-			render(await velo("admin/store/coins", { body: { target: v.uuid, amount: n, note: note.value || "Owner panel" } }));
+			render(await qrx("admin/store/coins", { body: { target: v.uuid, amount: n, note: note.value || "Owner panel" } }));
 			toast((n > 0 ? "Added " : "Took ") + fmt(Math.abs(n)) + " coins");
 		});
 		coinsBtn.onclick = () => doCoins(1, coinsBtn);
@@ -873,12 +873,12 @@ async function openPlayer(target) {
 		// ---- Items ----
 		const itemSel = h("select", { "aria-label": "Item" }, (cat.items || []).filter((i) => !v.owned.includes(i.id)).map((i) => h("option", { value: i.id }, `${i.name} (${i.type})`)));
 		const grantBtn = h("button", { class: "btn shrink", type: "button" }, "Give item");
-		grantBtn.onclick = () => busy(grantBtn, async () => { render(await velo("admin/store/item", { body: { target: v.uuid, itemId: itemSel.value, grant: true } })); toast("Item given"); });
+		grantBtn.onclick = () => busy(grantBtn, async () => { render(await qrx("admin/store/item", { body: { target: v.uuid, itemId: itemSel.value, grant: true } })); toast("Item given"); });
 		// For testing: every cosmetic that isn't hidden (testing ones too), in one go.
 		const allBtn = h("button", { class: "btn shrink", type: "button" }, "Give everything");
 		allBtn.onclick = () => busy(allBtn, async () => {
 			if (!(await confirmBox("Give every cosmetic?", "This player gets every cosmetic that isn't hidden - testing ones too. Ones they own stay."))) return;
-			render(await velo("admin/store/grant-all", { body: { target: v.uuid } }));
+			render(await qrx("admin/store/grant-all", { body: { target: v.uuid } }));
 			toast("Every cosmetic given");
 		});
 		const ownedTiles = v.owned.map((id) => {
@@ -887,7 +887,7 @@ async function openPlayer(target) {
 			take.onclick = async (e) => {
 				e.stopPropagation();
 				if (!(await confirmBox("Take back " + it.name + "?", "The player loses this item."))) return;
-				render(await velo("admin/store/item", { body: { target: v.uuid, itemId: id, grant: false } }));
+				render(await qrx("admin/store/item", { body: { target: v.uuid, itemId: id, grant: false } }));
 				toast("Item taken back");
 			};
 			return h("div", { class: "card item", style: "cursor:default;animation:none" },
@@ -898,21 +898,21 @@ async function openPlayer(target) {
 		const days = h("input", { type: "number", value: "30", "aria-label": "Days" });
 		const plusBtn = h("button", { class: "btn primary shrink", type: "button" }, "Give QRX_+ days");
 		const endBtn = h("button", { class: "btn danger shrink", type: "button" }, "End QRX_+");
-		plusBtn.onclick = () => busy(plusBtn, async () => { await velo("admin/store/plus", { body: { target: v.uuid, days: parseInt(days.value, 10) || 30 } }); render(await velo("admin/store/lookup", { body: { target: v.uuid } })); toast("QRX_+ extended"); });
+		plusBtn.onclick = () => busy(plusBtn, async () => { await qrx("admin/store/plus", { body: { target: v.uuid, days: parseInt(days.value, 10) || 30 } }); render(await qrx("admin/store/lookup", { body: { target: v.uuid } })); toast("QRX_+ extended"); });
 		const foreverBtn = h("button", { class: "btn shrink", type: "button" }, "QRX_+ forever");
 		foreverBtn.onclick = async () => {
 			if (!(await confirmBox("QRX_+ forever for " + v.username + "?", "Their membership never runs out (monthly coins included) until you end it here.", "Give forever", false))) return;
-			await busy(foreverBtn, async () => { await velo("admin/store/plus", { body: { target: v.uuid, forever: true } }); render(await velo("admin/store/lookup", { body: { target: v.uuid } })); toast("QRX_+ forever"); });
+			await busy(foreverBtn, async () => { await qrx("admin/store/plus", { body: { target: v.uuid, forever: true } }); render(await qrx("admin/store/lookup", { body: { target: v.uuid } })); toast("QRX_+ forever"); });
 		};
 		endBtn.onclick = async () => {
 			if (!(await confirmBox("End QRX_+?", "This ends " + (v.username || "the player") + "'s membership right now."))) return;
-			await busy(endBtn, async () => { await velo("admin/store/plus", { body: { target: v.uuid, days: 0 } }); render(await velo("admin/store/lookup", { body: { target: v.uuid } })); toast("QRX_+ ended"); });
+			await busy(endBtn, async () => { await qrx("admin/store/plus", { body: { target: v.uuid, days: 0 } }); render(await qrx("admin/store/lookup", { body: { target: v.uuid } })); toast("QRX_+ ended"); });
 		};
 		// ---- Addons (invite only, separate from QRX_+) ----
 		const addonsBtn = h("button", { class: v.addons ? "btn danger shrink" : "btn primary shrink", type: "button" }, v.addons ? "Take away access" : "Give access");
 		addonsBtn.onclick = async () => {
 			if (v.addons && !(await confirmBox("Take away the Addons?", "They're switched off in " + (v.username || "the player") + "'s profiles at the next launch."))) return;
-			await busy(addonsBtn, async () => { render(await velo("admin/store/addons", { body: { target: v.uuid, granted: !v.addons } })); toast(v.addons ? "Addons access removed" : "Addons access given"); });
+			await busy(addonsBtn, async () => { render(await qrx("admin/store/addons", { body: { target: v.uuid, granted: !v.addons } })); toast(v.addons ? "Addons access removed" : "Addons access given"); });
 		};
 
 		body.replaceChildren(
@@ -958,11 +958,11 @@ function staffCard(v, sv, refresh) {
 		if (!services.length) return toast("Pick at least one service", "err");
 		const len = days.options[days.selectedIndex].text.toLowerCase();
 		if (!(await confirmBox(`Ban ${v.username}?`, `From ${services.map((x) => BAN_SERVICES.find((b) => b[0] === x)[1]).join(", ")} for ${len}.` + (services.includes("network") ? " They're signed out right away." : ""), "Ban"))) return;
-		await busy(banBtn, async () => { await velo("staff/ban", { body: { target: v.uuid, services, days: Number(days.value), reason: reason.value } }); await refresh(); toast(v.username + " banned"); });
+		await busy(banBtn, async () => { await qrx("staff/ban", { body: { target: v.uuid, services, days: Number(days.value), reason: reason.value } }); await refresh(); toast(v.username + " banned"); });
 	};
 	if (liftBtn) liftBtn.onclick = async () => {
 		if (!(await confirmBox("Lift the ban?", v.username + " gets all services back right away.", "Lift ban", false))) return;
-		await busy(liftBtn, async () => { await velo("staff/unban", { body: { target: v.uuid } }); await refresh(); toast("Ban lifted"); });
+		await busy(liftBtn, async () => { await qrx("staff/unban", { body: { target: v.uuid } }); await refresh(); toast("Ban lifted"); });
 	};
 	const status = active
 		? h("div", { class: "error-box" }, h("b", {}, "Banned from " + ban.services.map((x) => (BAN_SERVICES.find((b) => b[0] === x) || [x, x])[1]).join(", ")),
@@ -986,11 +986,11 @@ function cosmeticsCard(live, byId, sv, refresh) {
 	const hash = sv && sv.customCape;
 	let capeBox;
 	if (hash) {
-		const url = "/api/velo/cape/" + hash;
+		const url = "/api/qrx/cape/" + hash;
 		const remove = h("button", { class: "btn danger", type: "button" }, "Remove cape & block uploads");
 		remove.onclick = async () => {
 			if (!(await confirmBox("Remove this custom cape?", "It disappears for everyone, and the player can't upload custom capes any more (a 'custom capes' ban you can lift in Moderation).", "Remove & block"))) return;
-			await busy(remove, async () => { await velo("staff/censor-cape", { body: { target: sv.uuid } }); await refresh(); toast("Custom cape removed"); });
+			await busy(remove, async () => { await qrx("staff/censor-cape", { body: { target: sv.uuid } }); await refresh(); toast("Custom cape removed"); });
 		};
 		capeBox = h("div", { style: "display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:center" },
 			h("div", { class: "art", style: "display:grid;place-items:center;width:200px;height:220px;border-radius:14px;background:radial-gradient(circle at 50% 70%, rgba(224,38,46,.3), transparent 65%), #0c0c10" }, cape3d(url, 11)),
@@ -1023,11 +1023,11 @@ function orderPill(o) {
 /** Takes an owner test payment out of the Store (Tebex sends no webhook when a payment is deleted there). */
 async function voidOrder(btn, o, redraw) {
 	if (!confirm(`Remove this ${euro(o.price)} payment by ${o.username || o.uuid.slice(0, 8)} as a test?\n\n${fmt(o.coins)} coins are taken back from the wallet and it no longer counts as revenue.`)) return;
-	await busy(btn, async () => { await velo("admin/panel/store/void", { body: { orderId: o.orderId } }); toast("Test payment removed"); await redraw(); });
+	await busy(btn, async () => { await qrx("admin/panel/store/void", { body: { orderId: o.orderId } }); toast("Test payment removed"); await redraw(); });
 }
 RENDER.store = async (root) => {
 	const draw = async () => {
-		const m = await velo("admin/panel/store?days=" + storeDays);
+		const m = await qrx("admin/panel/store?days=" + storeDays);
 		const cat = await catalog().catch(() => ({ items: [] }));
 		const names = Object.fromEntries((cat.items || []).map((i) => [i.id, i.name]));
 		const days = [];
@@ -1078,11 +1078,11 @@ function cape3d(url, k = 9) {
 
 /** The right picture for any cosmetic: wings' rendered preview, a live 3D cape, or the aura's animation. */
 function cosmeticArt(i, k) {
-	if (i.type === "cape" && i.files && i.files.gif) return cape3d("/api/velo/cosmetics/file/" + i.files.gif, k);
+	if (i.type === "cape" && i.files && i.files.gif) return cape3d("/api/qrx/cosmetics/file/" + i.files.gif, k);
 	if (i.type === "aura") return h("img", { class: "aura-art", src: "/auras/" + i.id.replace(/^aura_/, "") + ".webp", alt: "", loading: "lazy" });
 	if (i.type === "killfx") return h("img", { class: "aura-art", src: "/killfx/" + i.id.replace(/^killfx_/, "") + ".webp", alt: "", loading: "lazy" });
 	if (i.type === "emote") return h("span", { class: "muted" }, "✦ emote");
-	if (i.files && i.files.preview) return h("img", { src: "/api/velo/cosmetics/file/" + i.files.preview, alt: "", loading: "lazy" });
+	if (i.files && i.files.preview) return h("img", { src: "/api/qrx/cosmetics/file/" + i.files.preview, alt: "", loading: "lazy" });
 	return h("span", { class: "muted" }, i.type);
 }
 
@@ -1128,7 +1128,7 @@ RENDER.cosmetics = async (root) => {
 			const add = h("button", { class: "btn primary", type: "button", onclick: () => editCollection(null, data, reload) }, icon("plus"), "New collection");
 			const featured = h("select", { "aria-label": "Featured collection" }, h("option", { value: "" }, "None"), data.collections.map((c) => h("option", { value: c.id, selected: c.id === data.featured }, c.name)));
 			const save = h("button", { class: "btn shrink", type: "button" }, "Set featured");
-			save.onclick = () => busy(save, async () => { await velo("admin/cosmetics/featured", { body: { id: featured.value || null } }); toast("Featured collection set"); reload(); });
+			save.onclick = () => busy(save, async () => { await qrx("admin/cosmetics/featured", { body: { id: featured.value || null } }); toast("Featured collection set"); reload(); });
 			body.replaceChildren(card("Featured", "The collection the Store opens on", null, h("div", { class: "row", style: "max-width:520px" }, featured, save)),
 				h("div", { class: "stack" }, card("Collections", "Themed drops", add, table(["Name", "Tag", "Items", "Description"], data.collections.map((c) => [
 					c.name, c.tag, data.items.filter((i) => i.collection === c.id).length, h("span", { class: "muted small" }, c.description)]), (i) => editCollection(data.collections[i], data, reload)))));
@@ -1161,7 +1161,7 @@ function editItem(item, data, reload) {
 		h("p", { class: "muted small", style: "margin:0" }, "Testing items are only shown to players you give them to. Hidden items aren't shown anywhere."),
 	], [h("button", { class: "btn ghost", type: "button", onclick: () => dlg.close() }, "Cancel"), save]);
 	save.onclick = () => busy(save, async () => {
-		await velo("admin/cosmetics/item", { body: { clearWindow: clear.checked, item: {
+		await qrx("admin/cosmetics/item", { body: { clearWindow: clear.checked, item: {
 			id: item.id, name: name.value, description: desc.value, price: parseInt(price.value, 10) || 0, status: status.value,
 			collection: coll.value || null, availableFrom: clear.checked ? null : fromDate(from.value), availableUntil: clear.checked ? null : fromDate(until.value) } } });
 		toast("Saved " + name.value);
@@ -1193,7 +1193,7 @@ function editBundle(bundle, data, reload) {
 		h("div", {}, h("h3", { style: "margin-bottom:8px" }, "Items"), picks), full,
 	], [del, h("button", { class: "btn ghost", type: "button", onclick: () => dlg.close() }, "Cancel"), save].filter(Boolean), true);
 	save.onclick = () => busy(save, async () => {
-		await velo("admin/cosmetics/bundle", { body: { id: id.value.trim(), name: name.value, description: desc.value, price: parseInt(price.value, 10) || 0,
+		await qrx("admin/cosmetics/bundle", { body: { id: id.value.trim(), name: name.value, description: desc.value, price: parseInt(price.value, 10) || 0,
 			active: active.checked, availableUntil: fromDate(until.value), items: [...picks.querySelectorAll("input:checked")].map((x) => x.value) } });
 		toast("Bundle saved");
 		dlg.close();
@@ -1201,7 +1201,7 @@ function editBundle(bundle, data, reload) {
 	});
 	if (del) del.onclick = async () => {
 		if (!(await confirmBox("Delete " + b.name + "?", "Players who bought it keep their items."))) return;
-		await velo("admin/cosmetics/bundle/delete", { body: { id: b.id } });
+		await qrx("admin/cosmetics/bundle/delete", { body: { id: b.id } });
 		toast("Bundle deleted");
 		dlg.close();
 		reload();
@@ -1218,7 +1218,7 @@ function editCollection(c, data, reload) {
 	const dlg = dialog(c ? x.name : "New collection", [h("div", { class: "row" }, field("Id", id), field("Name", name)), field("Tag", tag), field("Description", desc)],
 		[h("button", { class: "btn ghost", type: "button", onclick: () => dlg.close() }, "Cancel"), save]);
 	save.onclick = () => busy(save, async () => {
-		await velo("admin/cosmetics/collection", { body: { id: id.value.trim(), name: name.value, tag: tag.value, description: desc.value } });
+		await qrx("admin/cosmetics/collection", { body: { id: id.value.trim(), name: name.value, tag: tag.value, description: desc.value } });
 		toast("Collection saved");
 		dlg.close();
 		reload();
@@ -1229,7 +1229,7 @@ function editCollection(c, data, reload) {
 
 RENDER.news = async (root) => {
 	const draw = async () => {
-		const feed = await velo("news");
+		const feed = await qrx("news");
 		const add = h("button", { class: "btn primary", type: "button", onclick: () => editPost(null, draw) }, icon("plus"), "New post");
 		const addPoll = h("button", { class: "btn", type: "button", onclick: () => editPoll(draw) }, icon("plus"), "New poll");
 		root.replaceChildren(
@@ -1242,7 +1242,7 @@ RENDER.news = async (root) => {
 				del.onclick = async (e) => {
 					e.stopPropagation();
 					if (!(await confirmBox("Delete this poll?", p.question))) return;
-					await velo("admin/news/poll/delete", { body: { id: p.id } });
+					await qrx("admin/news/poll/delete", { body: { id: p.id } });
 					toast("Poll deleted");
 					draw();
 				};
@@ -1265,14 +1265,14 @@ function editPost(post, reload) {
 	const pinned = h("input", { type: "checkbox", checked: p.pinned });
 	let cover = p.cover || null;
 	const coverImg = h("img", { alt: "", style: "max-width:100%;border-radius:12px;display:" + (cover ? "block" : "none") });
-	if (cover) coverImg.src = "/api/velo/news/image/" + cover;
+	if (cover) coverImg.src = "/api/qrx/news/image/" + cover;
 	const coverFile = h("input", { type: "file", accept: "image/png,image/jpeg" });
 	coverFile.onchange = async () => {
 		const f = coverFile.files[0];
 		if (!f) return;
-		const r = await velo("admin/news/image", { body: f, headers: { "Content-Type": "application/octet-stream" } });
+		const r = await qrx("admin/news/image", { body: f, headers: { "Content-Type": "application/octet-stream" } });
 		cover = r.id;
-		coverImg.src = "/api/velo/news/image/" + cover;
+		coverImg.src = "/api/qrx/news/image/" + cover;
 		coverImg.style.display = "block";
 		toast("Cover uploaded");
 	};
@@ -1284,7 +1284,7 @@ function editPost(post, reload) {
 			: b.type === "image" ? h("input", { value: b.caption || "", placeholder: "Caption" }) : h("textarea", { style: "min-height:" + (b.type === "heading" ? "44px" : "80px") }, b.text || "");
 		if (text) text.oninput = () => { if (b.type === "list") b.items = text.value.split("\n").filter(Boolean); else if (b.type === "image") b.caption = text.value; else b.text = text.value; };
 		const img = b.type === "image" ? h("input", { type: "file", accept: "image/png,image/jpeg", "aria-label": "Image" }) : null;
-		if (img) img.onchange = async () => { const r = await velo("admin/news/image", { body: img.files[0], headers: { "Content-Type": "application/octet-stream" } }); b.image = r.id; toast("Image uploaded"); };
+		if (img) img.onchange = async () => { const r = await qrx("admin/news/image", { body: img.files[0], headers: { "Content-Type": "application/octet-stream" } }); b.image = r.id; toast("Image uploaded"); };
 		const up = h("button", { class: "icon-btn", type: "button", "aria-label": "Move up", onclick: () => { if (i) { p.blocks.splice(i - 1, 0, p.blocks.splice(i, 1)[0]); drawBlocks(); } } }, "↑");
 		const rm = h("button", { class: "icon-btn", type: "button", "aria-label": "Remove block", onclick: () => { p.blocks.splice(i, 1); drawBlocks(); } }, icon("close"));
 		return h("div", { class: "card", style: "padding:12px;display:grid;gap:8px;animation:none" }, h("div", { class: "row" }, type, h("span", { class: "shrink", style: "display:flex;gap:6px" }, up, rm)), text, img,
@@ -1303,14 +1303,14 @@ function editPost(post, reload) {
 		h("div", { class: "card-head", style: "margin:6px 0 0" }, h("h3", {}, "Content"), addBlock), blocks,
 	], [del, h("button", { class: "btn ghost", type: "button", onclick: () => dlg.close() }, "Cancel"), save].filter(Boolean), true);
 	save.onclick = () => busy(save, async () => {
-		await velo("admin/news/post", { body: { ...p, title: title.value, summary: summary.value, tag: tag.value, version: version.value || null, cover, published: published.checked, pinned: pinned.checked } });
+		await qrx("admin/news/post", { body: { ...p, title: title.value, summary: summary.value, tag: tag.value, version: version.value || null, cover, published: published.checked, pinned: pinned.checked } });
 		toast("Post saved");
 		dlg.close();
 		reload();
 	});
 	if (del) del.onclick = async () => {
 		if (!(await confirmBox("Delete this post?", p.title))) return;
-		await velo("admin/news/post/delete", { body: { id: p.id } });
+		await qrx("admin/news/post/delete", { body: { id: p.id } });
 		toast("Post deleted");
 		dlg.close();
 		reload();
@@ -1328,7 +1328,7 @@ function editPoll(reload) {
 	const dlg = dialog("New poll", [field("Question", q), field("Description", desc), field("Options", opts), h("div", { class: "row" }, field("Closes", closes), field("Show results", show)),
 		h("label", { class: "check" }, multi, "Allow several answers")], [h("button", { class: "btn ghost", type: "button", onclick: () => dlg.close() }, "Cancel"), save]);
 	save.onclick = () => busy(save, async () => {
-		await velo("admin/news/poll", { body: { question: q.value, description: desc.value, options: opts.value.split("\n").map((x) => x.trim()).filter(Boolean), multi: multi.checked, closesAt: fromDate(closes.value) || 0, showResults: show.value } });
+		await qrx("admin/news/poll", { body: { question: q.value, description: desc.value, options: opts.value.split("\n").map((x) => x.trim()).filter(Boolean), multi: multi.checked, closesAt: fromDate(closes.value) || 0, showResults: show.value } });
 		toast("Poll created");
 		dlg.close();
 		reload();
@@ -1350,7 +1350,7 @@ RENDER.reports = async (root) => {
 	root.append(tabs, body);
 	async function draw() {
 		if (tab === "players") {
-			const { reports } = await velo("staff/reports?status=" + status);
+			const { reports } = await qrx("staff/reports?status=" + status);
 			subtitle(reports.length + (status === "open" ? " open player reports" : " player reports"));
 			const filter = seg([["open", "Open"], ["all", "All"]], status, (s) => { status = s; draw(); });
 			body.replaceChildren(card("Player reports", "Chat reported by players (DMs and parties)", filter,
@@ -1359,7 +1359,7 @@ RENDER.reports = async (root) => {
 					h("span", { class: "small" }, (r.reason || "").slice(0, 120)),
 					h("span", { class: "pill " + (r.status === "open" ? "warn" : r.status === "actioned" ? "bad" : "good") }, r.status)]), (i) => openPlayerReport(reports[i], draw))));
 		} else {
-			const { reports } = await velo("admin/reports");
+			const { reports } = await qrx("admin/reports");
 			const open = reports.filter((r) => r.status !== "closed" && r.status !== "resolved").length;
 			subtitle(open + " open bug reports");
 			body.replaceChildren(card("Bug reports", "From the launcher and the game", null, table(["When", "From", "Title", "Kind", "Version", "Status"], reports.map((r) => [
@@ -1378,7 +1378,7 @@ function openPlayerReport(r, reload) {
 	const action = h("button", { class: "btn danger", type: "button" }, "Ban from friends & parties");
 	const player = h("button", { class: "btn ghost", type: "button" }, "Open player");
 	const resolve = (btn, ban) => busy(btn, async () => {
-		await velo("staff/reports/resolve", { body: { id: r.id, status: ban ? "actioned" : "dismissed", note: note.value,
+		await qrx("staff/reports/resolve", { body: { id: r.id, status: ban ? "actioned" : "dismissed", note: note.value,
 			ban: ban ? { services: ["friends", "parties"], days: Number(days.value), reason: "Reported chat" + (r.category ? " (" + r.category + ")" : "") } : null } });
 		toast(ban ? "Report actioned, player banned" : "Report dismissed");
 		dlg.close();
@@ -1399,7 +1399,7 @@ function openPlayerReport(r, reload) {
 }
 
 async function openReport(id, reload) {
-	const r = await velo("admin/reports/get?id=" + encodeURIComponent(id));
+	const r = await qrx("admin/reports/get?id=" + encodeURIComponent(id));
 	const status = h("select", {}, ["new", "open", "in_progress", "resolved", "closed"].map((x) => h("option", { value: x, selected: r.status === x }, x.replace("_", " "))));
 	const save = h("button", { class: "btn primary", type: "button" }, "Set status");
 	const del = h("button", { class: "btn danger", type: "button" }, "Delete");
@@ -1414,10 +1414,10 @@ async function openReport(id, reload) {
 		...Object.entries(r).filter(([, v]) => v && typeof v === "object").map(([k, v]) => h("details", {}, h("summary", { style: "cursor:pointer;font-weight:600" }, k), h("pre", { class: "logs", style: "height:auto;max-height:360px" }, typeof v === "string" ? v : JSON.stringify(v, null, 2)))),
 		h("div", { class: "row" }, status, save),
 	], addFix ? [del, addFix] : [del], true);
-	save.onclick = () => busy(save, async () => { await velo("admin/reports/status", { body: { id, status: status.value } }); toast("Status saved"); reload(); });
+	save.onclick = () => busy(save, async () => { await qrx("admin/reports/status", { body: { id, status: status.value } }); toast("Status saved"); reload(); });
 	del.onclick = async () => {
 		if (!(await confirmBox("Delete this report?", "It can't be restored."))) return;
-		await velo("admin/reports/delete", { body: { id } });
+		await qrx("admin/reports/delete", { body: { id } });
 		toast("Report deleted");
 		dlg.close();
 		reload();
@@ -1436,7 +1436,7 @@ function doctorDiff(diff) {
 
 RENDER.doctor = async (root) => {
 	const draw = async () => {
-		const { candidates, rules } = await velo("admin/doctor");
+		const { candidates, rules } = await qrx("admin/doctor");
 		subtitle(candidates.length + " fixes players found · " + rules.length + " active");
 		root.replaceChildren(
 			card("Fixes players found", "Crashes the Doctor couldn't fix, and what the player changed that made it work. Approve one and every launcher offers it for that crash.", null,
@@ -1466,13 +1466,13 @@ function openDoctorApprove(c, reload) {
 		c.excerpt ? h("details", {}, h("summary", { style: "cursor:pointer;font-weight:600" }, "Crash"), h("pre", { class: "logs", style: "height:auto;max-height:320px" }, c.excerpt)) : null,
 	], reject ? [reject, approve] : [approve], true);
 	approve.onclick = () => busy(approve, async () => {
-		await velo("admin/doctor/approve", { body: { candidateId: c.id || null, reportId: c.reportId || null, title: title.value, detail: detail.value, fixLabel: fixLabel.value, pattern: pattern.value } });
+		await qrx("admin/doctor/approve", { body: { candidateId: c.id || null, reportId: c.reportId || null, title: title.value, detail: detail.value, fixLabel: fixLabel.value, pattern: pattern.value } });
 		toast("Approved - every launcher offers this fix now");
 		dlg.close();
 		reload();
 	});
 	if (reject) reject.onclick = () => busy(reject, async () => {
-		await velo("admin/doctor/reject", { body: { candidateId: c.id } });
+		await qrx("admin/doctor/reject", { body: { candidateId: c.id } });
 		toast("Rejected");
 		dlg.close();
 		reload();
@@ -1485,7 +1485,7 @@ function openDoctorRule(r, reload) {
 		h("p", { class: "muted small", style: "margin:0" }, "Signature " + r.signature + (r.pattern ? " · pattern " + r.pattern : ""))], [del]);
 	del.onclick = async () => {
 		if (!(await confirmBox("Delete this rule?", "Launchers stop offering this fix within a few hours."))) return;
-		await velo("admin/doctor/rule/delete", { body: { id: r.id } });
+		await qrx("admin/doctor/rule/delete", { body: { id: r.id } });
 		toast("Rule deleted");
 		dlg.close();
 		reload();
@@ -1496,14 +1496,14 @@ function openDoctorRule(r, reload) {
 
 RENDER.bridge = async (root) => {
 	const draw = async () => {
-		const o = await velo("admin/bridge/servers");
-		subtitle(o.onlineServers + " servers online with QRX_ Bridge · " + fmt(o.veloPlayersNow) + " QRX_ players on them now");
+		const o = await qrx("admin/bridge/servers");
+		subtitle(o.onlineServers + " servers online with QRX_ Bridge · " + fmt(o.qrxPlayersNow) + " QRX_ players on them now");
 		const live = (s) => Date.now() - s.lastSeen < 15 * 60 * 1000;
 		const versions = Object.entries(o.versions || {}).sort((a, b) => b[1] - a[1]);
 		root.replaceChildren(
 			h("div", { class: "grid kpis" },
 				kpi("Servers online", "bridge", o.onlineServers, fmt, "running QRX_ Bridge right now"),
-				kpi("QRX_ players on them", "players", o.veloPlayersNow, fmt, "across all Bridge servers"),
+				kpi("QRX_ players on them", "players", o.qrxPlayersNow, fmt, "across all Bridge servers"),
 				kpi("Known servers", "server", o.servers.length, fmt, "seen in the last 30 days")),
 			versions.length ? card("QRX_ versions on Bridge servers", "What players are on right now", null,
 				h("div", { class: "row" }, versions.map(([v, c]) => h("span", { class: "pill" }, v + " · " + c)))) : null,
@@ -1511,7 +1511,7 @@ RENDER.bridge = async (root) => {
 				table(["Server", "Status", "num:QRX_ / online", "num:Peak QRX_", "Software", "Minecraft", "Plugin", "Last seen"], o.servers.map((s) => [
 					h("div", {}, h("b", {}, s.name || "(unnamed)"), h("div", { class: "muted small" }, s.ip || "")),
 					h("span", { class: "pill " + (live(s) ? "good" : "") }, live(s) ? "online" : "offline"),
-					fmt(s.velo) + " / " + fmt(s.online), fmt(s.peakVelo), h("span", { class: "muted small" }, s.software || "–"),
+					fmt(s.qrx) + " / " + fmt(s.online), fmt(s.peakQrx), h("span", { class: "muted small" }, s.software || "–"),
 					s.minecraft || "–", s.plugin || "–", when(s.lastSeen)]))));
 	};
 	await draw();
@@ -1524,7 +1524,7 @@ const RULE_MATCH = { id: "Mod id", modrinth: "Modrinth project", name: "Name con
 
 RENDER.serverrules = async (root) => {
 	const draw = async () => {
-		const { profiles, presets } = await velo("admin/servers/profiles");
+		const { profiles, presets } = await qrx("admin/servers/profiles");
 		subtitle(profiles.length + " servers with mod rules · only warnings, never enforced");
 		const add = h("button", { class: "btn primary", type: "button" }, icon("plus"), "Add server");
 		add.onclick = () => openServerRules({ name: "", addresses: [], recommend: [], forbid: [], note: "" }, presets, draw);
@@ -1574,7 +1574,7 @@ function openServerRules(p, presets, reload) {
 		h("label", {}, "Note", note),
 	], del ? [del, save] : [save], true);
 	save.onclick = () => busy(save, async () => {
-		await velo("admin/servers/profiles/save", { body: { id: p.id || null, name: name.value, addresses: addresses.value.split(",").map((x) => x.trim()).filter(Boolean),
+		await qrx("admin/servers/profiles/save", { body: { id: p.id || null, name: name.value, addresses: addresses.value.split(",").map((x) => x.trim()).filter(Boolean),
 			note: note.value, forbid: state.forbid, recommend: state.recommend } });
 		toast("Saved - launchers pick it up within an hour");
 		dlg.close();
@@ -1582,7 +1582,7 @@ function openServerRules(p, presets, reload) {
 	});
 	if (del) del.onclick = async () => {
 		if (!(await confirmBox("Delete the rules for " + p.name + "?", "Players stop getting warnings for this server."))) return;
-		await velo("admin/servers/profiles/delete", { body: { id: p.id } });
+		await qrx("admin/servers/profiles/delete", { body: { id: p.id } });
 		toast("Deleted");
 		dlg.close();
 		reload();
@@ -1609,12 +1609,12 @@ RENDER.addons = async (root) => {
 		const up = h("button", { class: "btn primary shrink", type: "button" }, icon("upload"), "Upload");
 		up.onclick = () => busy(up, async () => {
 			if (!file.files[0] || !version.value.trim()) throw new Error("Pick a jar and enter its version");
-			await velo(`admin/addons?mc=${encodeURIComponent(mc.value)}&version=${encodeURIComponent(version.value.trim())}`, { body: file.files[0], headers: { "Content-Type": "application/java-archive" } });
+			await qrx(`admin/addons?mc=${encodeURIComponent(mc.value)}&version=${encodeURIComponent(version.value.trim())}`, { body: file.files[0], headers: { "Content-Type": "application/java-archive" } });
 			toast("Uploaded Addons " + version.value + " for " + mc.value);
 			draw();
 		});
 		const sync = h("button", { class: "btn", type: "button" }, icon("refresh"), "Sync from GitHub");
-		sync.onclick = () => busy(sync, async () => { const r = await velo("admin/addons/sync", { method: "POST", body: {} }); toast("Synced: " + JSON.stringify(r.stored)); draw(); });
+		sync.onclick = () => busy(sync, async () => { const r = await qrx("admin/addons/sync", { method: "POST", body: {} }); toast("Synced: " + JSON.stringify(r.stored)); draw(); });
 		root.replaceChildren(
 			card("Addons on the server", "One jar per Minecraft version - only players you gave access (Players) download it", sync,
 				table(["Minecraft", "Version", "num:Size", "Uploaded", "SHA-256"], rows.map((r) => [h("b", {}, r.mc), r.version, bytes(r.size), when(r.uploadedAt), h("span", { class: "mono muted" }, (r.sha256 || "").slice(0, 16) + "…")]))),
@@ -1750,7 +1750,7 @@ function serviceButton(x, action, cls, refresh) {
 	const b = h("button", { class: "btn small " + (cls || ""), type: "button" }, label);
 	b.onclick = async () => {
 		if (action !== "start" && !(await confirmBox(label + " " + x.unit + "?",
-			x.unit === "velo-server" ? "Players lose their connection to QRX_ for a few seconds." : x.self ? "The panel reloads in a few seconds." : "The service will be " + action + "ed.", label))) return;
+			x.unit === "qrx-server" ? "Players lose their connection to QRX_ for a few seconds." : x.self ? "The panel reloads in a few seconds." : "The service will be " + action + "ed.", label))) return;
 		await busy(b, async () => { const r = await api("/api/services/action", { body: { unit: x.unit, action } }); toast(x.unit + ": " + r.result); });
 		setTimeout(() => refresh().catch(() => {}), x.self ? 4000 : 800);
 	};
@@ -1813,7 +1813,7 @@ RENDER.files = async (root) => {
 			h("button", { class: "btn small", type: "button", onclick: () => openFile(r, join(prompt("New file name") || ""), draw, true) }, icon("file"), "New file"),
 		];
 		root.replaceChildren(
-			h("div", { class: "notice", style: "margin-bottom:16px" }, "Edits go live straight away. The QRX_ server keeps some files in memory (social.json, staff.json, store.json…) - restart velo-server after editing those, and download a backup first."),
+			h("div", { class: "notice", style: "margin-bottom:16px" }, "Edits go live straight away. The QRX_ server keeps some files in memory (social.json, staff.json, store.json…) - restart qrx-server after editing those, and download a backup first."),
 			card("Files", r.path, h("div", { style: "display:flex;gap:8px;flex-wrap:wrap;align-items:center" }, rootSel, ...actions),
 				h("div", { style: "margin-bottom:12px" }, crumbs),
 				table(["Name", "num:Size", "Modified", "Owner", ""], entries.map((e) => {
@@ -1921,7 +1921,7 @@ RENDER.account = async (root) => {
 			h("li", {}, "Sign-in needs your password and a one-time code from your authenticator app; each code works once."),
 			h("li", {}, "A passkey replaces both, but only with your fingerprint, face or device PIN; it only works on panel.qrx.invalid."),
 			h("li", {}, "5 failed tries block the network for 15 minutes; 10 lock the account for 15 minutes."),
-			h("li", {}, "Add or reset an account on the server: sudo velo-panel-adduser <name>."),
+			h("li", {}, "Add or reset an account on the server: sudo qrx-panel-adduser <name>."),
 			h("li", {}, "Every change is written to the activity log.")))));
 };
 
@@ -1940,7 +1940,7 @@ RENDER.monitor = async (root) => {
 	root.append(kpis, rows);
 	const ui = {};
 	const draw = async () => {
-		const o = await velo("staff/overview");
+		const o = await qrx("staff/overview");
 		if (!root.isConnected) return;
 		setLive(true, `Live · ${o.online.game} in game`);
 		subtitle("Updated " + new Date().toLocaleTimeString());
@@ -2009,11 +2009,11 @@ RENDER.clips = async (root) => {
 					(i) => { search = st.topUploaders[i].username; tab = "all"; tabs.querySelectorAll("button").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.t === "all"))); draw(); }))));
 	};
 	async function draw() {
-		const data = await velo("staff/clips?limit=200&q=" + encodeURIComponent(search));
+		const data = await qrx("staff/clips?limit=200&q=" + encodeURIComponent(search));
 		if (!root.isConnected) return;
 		drawStats(data.stats);
 		if (tab === "reports") {
-			const { reports } = await velo("staff/moderation?kind=clip&status=" + status);
+			const { reports } = await qrx("staff/moderation?kind=clip&status=" + status);
 			subtitle(reports.length + (status === "open" ? " open clip reports" : " clip reports"));
 			const filter = seg([["open", "Open"], ["all", "All"]], status, (x) => { status = x; draw(); });
 			body.replaceChildren(card("Reported clips", "Watch it, then remove it or dismiss the report. One decision closes every report on that clip.", filter,
@@ -2043,14 +2043,14 @@ function openClip(c, report, reload) {
 	const open = report && report.status === "open";
 	remove.onclick = () => busy(remove, async () => {
 		const blockDays = block.value === "" ? null : Number(block.value);
-		if (report) await velo("staff/moderation/resolve", { body: { kind: "clip", target: report.target, action: "remove", note: note.value, blockDays } });
-		else await velo("staff/clips/remove", { body: { id: c.id, note: note.value, blockDays } });
+		if (report) await qrx("staff/moderation/resolve", { body: { kind: "clip", target: report.target, action: "remove", note: note.value, blockDays } });
+		else await qrx("staff/clips/remove", { body: { id: c.id, note: note.value, blockDays } });
 		toast("Clip removed");
 		dlg.close();
 		reload();
 	});
 	dismiss.onclick = () => busy(dismiss, async () => {
-		await velo("staff/moderation/resolve", { body: { kind: "clip", target: report.target, action: "dismiss", note: note.value } });
+		await qrx("staff/moderation/resolve", { body: { kind: "clip", target: report.target, action: "dismiss", note: note.value } });
 		toast("Reports dismissed");
 		dlg.close();
 		reload();
@@ -2074,7 +2074,7 @@ RENDER.worlds = async (root) => {
 	const body = h("div", { class: "stack" });
 	root.append(body);
 	const draw = async () => {
-		const [{ worlds, relayBytes }, { reports }] = await Promise.all([velo("staff/worlds"), velo("staff/moderation?kind=world&status=open")]);
+		const [{ worlds, relayBytes }, { reports }] = await Promise.all([qrx("staff/worlds"), qrx("staff/moderation?kind=world&status=open")]);
 		if (!root.isConnected) return;
 		setLive(true, `Live · ${worlds.length} worlds open`);
 		subtitle(`${worlds.filter((w) => w.visibility !== "friends").length} public · ${worlds.length} open · ${bytes(relayBytes)} through the relay`);
@@ -2103,15 +2103,15 @@ function openWorld(w, report, reload) {
 		if (!(await confirmBox("Take this world down?", "The host and every guest are disconnected and it leaves Discover."))) return;
 		await busy(down, async () => {
 			const blockDays = block.value === "" ? null : Number(block.value);
-			if (report) await velo("staff/moderation/resolve", { body: { kind: "world", target: report.target, action: "remove", note: note.value, blockDays } });
-			else await velo("staff/worlds/takedown", { body: { id: w.id, note: note.value, blockDays } });
+			if (report) await qrx("staff/moderation/resolve", { body: { kind: "world", target: report.target, action: "remove", note: note.value, blockDays } });
+			else await qrx("staff/worlds/takedown", { body: { id: w.id, note: note.value, blockDays } });
 			toast("World taken down");
 			dlg.close();
 			reload();
 		});
 	};
 	dismiss.onclick = () => busy(dismiss, async () => {
-		await velo("staff/moderation/resolve", { body: { kind: "world", target: report.target, action: "dismiss", note: note.value } });
+		await qrx("staff/moderation/resolve", { body: { kind: "world", target: report.target, action: "dismiss", note: note.value } });
 		toast("Reports dismissed");
 		dlg.close();
 		reload();
@@ -2144,7 +2144,7 @@ RENDER.notes = async (root) => {
 	root.append(tabs, body);
 	async function draw() {
 		if (tab === "reports") {
-			const { reports } = await velo("staff/moderation?kind=note&status=" + status);
+			const { reports } = await qrx("staff/moderation?kind=note&status=" + status);
 			if (!root.isConnected) return;
 			subtitle(reports.length + (status === "open" ? " open note reports" : " note reports"));
 			const filter = seg([["open", "Open"], ["all", "All"]], status, (x) => { status = x; draw(); });
@@ -2155,7 +2155,7 @@ RENDER.notes = async (root) => {
 					fmt(r.reportsOnTarget), h("span", { class: "pill " + (r.status === "open" ? "warn" : r.status === "removed" ? "bad" : "good") }, r.exists || r.status !== "open" ? r.status : "deleted")]),
 					(i) => openNote(reports[i].target, reports[i], draw))));
 		} else {
-			const data = await velo("staff/notes?limit=300&q=" + encodeURIComponent(search));
+			const data = await qrx("staff/notes?limit=300&q=" + encodeURIComponent(search));
 			if (!root.isConnected) return;
 			subtitle(`${fmt(data.total)} shared notes · ${fmt(data.openReports)} open reports`);
 			const box = h("input", { type: "search", placeholder: "Search a player, title, text, server or note id", value: search, "aria-label": "Search notes" });
@@ -2195,7 +2195,7 @@ function boardCanvas(strokes) {
 async function openNote(id, report, reload) {
 	let view = null;
 	try {
-		view = await velo("staff/notes/view?id=" + encodeURIComponent(id));
+		view = await qrx("staff/notes/view?id=" + encodeURIComponent(id));
 	} catch {
 		view = null;
 	}
@@ -2209,15 +2209,15 @@ async function openNote(id, report, reload) {
 		if (!(await confirmBox("Remove this note?", "It disappears for the owner and everyone it was shared with."))) return;
 		await busy(del, async () => {
 			const blockDays = block.value === "" ? null : Number(block.value);
-			if (report) await velo("staff/moderation/resolve", { body: { kind: "note", target: id, action: "remove", note: reason.value, blockDays } });
-			else await velo("staff/notes/remove", { body: { id, note: reason.value, blockDays } });
+			if (report) await qrx("staff/moderation/resolve", { body: { kind: "note", target: id, action: "remove", note: reason.value, blockDays } });
+			else await qrx("staff/notes/remove", { body: { id, note: reason.value, blockDays } });
 			toast("Note removed");
 			dlg.close();
 			reload();
 		});
 	};
 	dismiss.onclick = () => busy(dismiss, async () => {
-		await velo("staff/moderation/resolve", { body: { kind: "note", target: id, action: "dismiss", note: reason.value } });
+		await qrx("staff/moderation/resolve", { body: { kind: "note", target: id, action: "dismiss", note: reason.value } });
 		toast("Reports dismissed");
 		dlg.close();
 		reload();
@@ -2245,7 +2245,7 @@ RENDER.capes = async (root) => {
 	const body = h("div");
 	root.append(body);
 	const draw = async () => {
-		const data = await velo("staff/capes?filter=" + filter);
+		const data = await qrx("staff/capes?filter=" + filter);
 		if (!root.isConnected) return;
 		subtitle(`${fmt(data.total)} custom capes · ${fmt(data.animated)} animated`);
 		const pick = seg([["unreviewed", "To review"], ["animated", "Animated"], ["all", "All"]], filter, (f) => { filter = f; draw(); });
@@ -2253,14 +2253,14 @@ RENDER.capes = async (root) => {
 			h("div", { class: "clip-grid" }, data.capes.length ? data.capes.map((c) => {
 				const keep = h("button", { class: "btn small", type: "button" }, "Keep");
 				const del = h("button", { class: "btn small danger", type: "button" }, "Remove");
-				keep.onclick = () => busy(keep, async () => { await velo("staff/capes/review", { body: { uuid: c.uuid, action: "keep" } }); toast("Marked reviewed"); draw(); });
+				keep.onclick = () => busy(keep, async () => { await qrx("staff/capes/review", { body: { uuid: c.uuid, action: "keep" } }); toast("Marked reviewed"); draw(); });
 				del.onclick = async () => {
 					if (!(await confirmBox("Remove " + c.username + "'s cape?", "It's taken off and that image can't be uploaded again."))) return;
-					await busy(del, async () => { await velo("staff/capes/review", { body: { uuid: c.uuid, action: "remove" } }); toast("Cape removed"); draw(); });
+					await busy(del, async () => { await qrx("staff/capes/review", { body: { uuid: c.uuid, action: "remove" } }); toast("Cape removed"); draw(); });
 				};
 				return h("div", { class: "clip-card cape-card" },
-					h("img", { class: "cape-art", src: "/api/velo/cape/" + c.hash, alt: "Cape of " + c.username, loading: "lazy", title: "Click to enlarge",
-						onclick: () => capeZoom("/api/velo/cape/" + c.hash, c.username + "'s cape", h("div", { class: "row", style: "gap:6px" }, h("b", {}, c.username), c.reviewed ? h("span", { class: "pill good" }, "Reviewed") : proxy(keep), proxy(del))) }),
+					h("img", { class: "cape-art", src: "/api/qrx/cape/" + c.hash, alt: "Cape of " + c.username, loading: "lazy", title: "Click to enlarge",
+						onclick: () => capeZoom("/api/qrx/cape/" + c.hash, c.username + "'s cape", h("div", { class: "row", style: "gap:6px" }, h("b", {}, c.username), c.reviewed ? h("span", { class: "pill good" }, "Reviewed") : proxy(keep), proxy(del))) }),
 					h("div", { class: "clip-meta" }, h("b", {}, c.username), h("span", { class: "muted small" }, (c.animated ? "Animated · " : "") + bytes(c.size) + (c.at ? " · " + ago(c.at) : "")),
 						h("div", { class: "row", style: "gap:6px" }, c.reviewed ? h("span", { class: "pill good" }, "Reviewed") : keep, del)));
 			}) : h("p", { class: "muted" }, "Nothing to review"))));
@@ -2295,7 +2295,7 @@ function cloakUploadsPage(root, capeBase) {
 		: c.status === "rejected" ? h("span", { class: "pill bad", title: c.reason || "" }, "Rejected")
 		: h("span", { class: "pill warn" }, "In review");
 	const draw = async () => {
-		const data = await velo("staff/cloaks?filter=" + filter);
+		const data = await qrx("staff/cloaks?filter=" + filter);
 		if (!root.isConnected) return;
 		subtitle(`${fmt(data.pending)} to review · ${fmt(data.reported)} reported · ${fmt(data.approved)} approved · ${fmt(data.total)} uploads`);
 		const pick = seg([["pending", "To review"], ["reported", "Reported"], ["approved", "Approved"], ["rejected", "Rejected"], ["animated", "Animated"], ["all", "All"]], filter, (f) => { filter = f; draw(); });
@@ -2307,7 +2307,7 @@ function cloakUploadsPage(root, capeBase) {
 				const dismiss = h("button", { class: "btn small", type: "button" }, "Dismiss reports");
 				const down = h("button", { class: "btn small danger", type: "button" }, "Take down");
 				const review = (button, action, reason, done) => busy(button, async () => {
-					await velo("staff/cloaks/review", { body: { uuid: c.uuid, hash: c.hash, action, reason } });
+					await qrx("staff/cloaks/review", { body: { uuid: c.uuid, hash: c.hash, action, reason } });
 					toast(done);
 					draw();
 				});
@@ -2339,7 +2339,7 @@ function cloakUploadsPage(root, capeBase) {
 	return draw();
 }
 
-RENDER.uploads = (root) => cloakUploadsPage(root, "/api/velo/cape/");
+RENDER.uploads = (root) => cloakUploadsPage(root, "/api/qrx/cape/");
 
 // Partner codes: players enter one in the Store and pay less for coin packs (never QRX_+); every paid order counts for the code.
 function editCode(c, partners, reload) {
@@ -2363,7 +2363,7 @@ function editCode(c, partners, reload) {
 		hintField("Note", note)), [ok]);
 	ok.onclick = () => busy(ok, async () => {
 		if (!code.value || !partner.value.trim()) throw new Error("A code needs a name and a partner");
-		await velo("admin/partner-codes", { body: { action: "save", previous: isNew ? null : c.code,
+		await qrx("admin/partner-codes", { body: { action: "save", previous: isNew ? null : c.code,
 			code: { code: code.value, partner: partner.value.trim(), partnerId: server.value || null, active: active.checked, note: note.value.trim() || null,
 				tebexCode: tebex.value.trim() || null } } });
 		dlg.close();
@@ -2380,7 +2380,7 @@ RENDER.codes = async (root) => {
 	const body = h("div");
 	root.append(body);
 	const load = async () => {
-		const [data, partners] = await Promise.all([velo("admin/partner-codes"), velo("admin/partners").then((r) => r.partners).catch(() => [])]);
+		const [data, partners] = await Promise.all([qrx("admin/partner-codes"), qrx("admin/partners").then((r) => r.partners).catch(() => [])]);
 		if (!root.isConnected) return;
 		const money = new Intl.NumberFormat(undefined, { style: "currency", currency: data.currency || "EUR" });
 		const total = data.codes.reduce((a, c) => ({ orders: a.orders + c.stats.orders, revenue: a.revenue + c.stats.revenue, month: a.month + c.stats.orders30d }), { orders: 0, revenue: 0, month: 0 });
@@ -2394,11 +2394,11 @@ RENDER.codes = async (root) => {
 			const del = h("button", { class: "btn small danger", type: "button" }, "Delete");
 			del.onclick = async () => {
 				if (!(await confirmBox("Delete " + c.code + "?", "Players can't use it any more. Its past orders stay in the money stats, but its numbers here are gone (switch it off instead to keep them).", "Delete"))) return;
-				await busy(del, async () => { await velo("admin/partner-codes", { body: { action: "delete", previous: c.code } }); toast("Deleted " + c.code); load(); });
+				await busy(del, async () => { await qrx("admin/partner-codes", { body: { action: "delete", previous: c.code } }); toast("Deleted " + c.code); load(); });
 			};
 			const server = partners.find((p) => p.id === c.partnerId);
 			const recheck = h("button", { class: "btn small ghost", type: "button", title: "Ask Tebex again" }, "Check");
-			recheck.onclick = () => busy(recheck, async () => { await velo("admin/partner-codes", { body: { action: "check", previous: c.code } }); load(); });
+			recheck.onclick = () => busy(recheck, async () => { await qrx("admin/partner-codes", { body: { action: "check", previous: c.code } }); load(); });
 			const kind = c.type === "creator" ? "Creator code" : "Coupon";
 			const tebexState = c.tebexOk
 				? h("div", {}, h("span", { class: "pill good" }, h("i"), kind), h("div", { class: "muted small" }, (c.percent > 0 ? c.percent + "% off" : "no discount") + (c.type === "creator" ? " · partner gets a share" : "")))
@@ -2423,7 +2423,7 @@ RENDER.codes = async (root) => {
 // Partner servers: the whole list is saved at once (in order), like the launcher's Owner panel does.
 const partnerFields = (p) => ({ id: p.id || null, name: p.name, address: p.address, description: p.description || "", versions: p.versions || "", accent: p.accent || null });
 const partnerIcon = (p, size = 256) => p.icon
-	? h("img", { class: "partner-icon" + (p.iconSize > 64 ? " hd" : ""), src: "/api/velo/partners/icon/" + p.id + "?s=" + size + "&v=" + p.icon, alt: "" })
+	? h("img", { class: "partner-icon" + (p.iconSize > 64 ? " hd" : ""), src: "/api/qrx/partners/icon/" + p.id + "?s=" + size + "&v=" + p.icon, alt: "" })
 	: h("div", { class: "partner-icon blank" });
 
 function editPartner(p, list, save) {
@@ -2473,13 +2473,13 @@ function partnerIconDialog(p, reload) {
 		const size = await new Promise((resolve) => { const img = new Image(); img.onload = () => resolve([img.naturalWidth, img.naturalHeight]); img.onerror = () => resolve(null); img.src = URL.createObjectURL(f); });
 		if (!size) throw new Error("That isn't a PNG or JPEG image");
 		if (Math.min(...size) < 128) toast("That image is only " + size[0] + "×" + size[1] + " - 512×512 looks best", "warn");
-		await velo("admin/partners/icon?id=" + encodeURIComponent(p.id), { body: f, headers: { "Content-Type": "application/octet-stream" } });
+		await qrx("admin/partners/icon?id=" + encodeURIComponent(p.id), { body: f, headers: { "Content-Type": "application/octet-stream" } });
 		toast("Icon saved");
 		dlg.close();
 		reload();
 	});
 	if (reset) reset.onclick = () => busy(reset, async () => {
-		await velo("admin/partners/icon?id=" + encodeURIComponent(p.id), { body: new Blob([]), headers: { "Content-Type": "application/octet-stream" } });
+		await qrx("admin/partners/icon?id=" + encodeURIComponent(p.id), { body: new Blob([]), headers: { "Content-Type": "application/octet-stream" } });
 		toast("Using the server's own icon");
 		dlg.close();
 		reload();
@@ -2491,12 +2491,12 @@ RENDER.partners = async (root) => {
 	root.append(body);
 	let partners = [];
 	const save = async (next, message) => {
-		partners = (await velo("admin/partners", { body: { partners: next } })).partners;
+		partners = (await qrx("admin/partners", { body: { partners: next } })).partners;
 		toast(message);
 		draw();
 	};
 	const load = async () => {
-		partners = (await velo("admin/partners")).partners;
+		partners = (await qrx("admin/partners")).partners;
 		draw();
 	};
 	const draw = () => {
@@ -2535,7 +2535,7 @@ RENDER.partners = async (root) => {
 };
 
 RENDER.updates = async (root) => {
-	const p = await velo("admin/update-policy");
+	const p = await qrx("admin/update-policy");
 	const min = h("input", { value: p.minimum || "", placeholder: "0.9.91", "aria-label": "Minimum version" });
 	const msg = h("input", { value: p.message || "", maxlength: 200, placeholder: "What the update fixes (shown in the dialog)" });
 	const save = h("button", { class: "btn primary", type: "button" }, "Save");
@@ -2543,8 +2543,8 @@ RENDER.updates = async (root) => {
 	const now = h("p", { class: "muted small", style: "margin:0" });
 	const show = (x) => { now.textContent = x.minimum ? "Launchers older than " + x.minimum + " open the update dialog on start and before every Play." : "Nothing is required - updates show in the launcher's bell only."; subtitle(x.minimum ? "Required: " + x.minimum + " or newer" : "No required update"); };
 	show(p);
-	save.onclick = () => busy(save, async () => { const x = await velo("admin/update-policy", { body: { minimum: min.value.trim(), message: msg.value.trim() } }); show(x); toast("Saved"); });
-	clear.onclick = () => busy(clear, async () => { const x = await velo("admin/update-policy", { body: { minimum: "", message: "" } }); min.value = ""; msg.value = ""; show(x); toast("Nothing required any more"); });
+	save.onclick = () => busy(save, async () => { const x = await qrx("admin/update-policy", { body: { minimum: min.value.trim(), message: msg.value.trim() } }); show(x); toast("Saved"); });
+	clear.onclick = () => busy(clear, async () => { const x = await qrx("admin/update-policy", { body: { minimum: "", message: "" } }); min.value = ""; msg.value = ""; show(x); toast("Nothing required any more"); });
 	root.append(card("Required update", "For hotfixes everyone needs. Set it only after the GitHub release has its installers - players get pushed to the newest release.", null,
 		h("div", { class: "row" }, field("Minimum version", min), field("Note", msg)), now, h("div", { class: "row", style: "gap:8px" }, save, clear),
 		h("p", { class: "muted small", style: "margin:0" }, "Works for launchers 0.9.91 and newer. World Hosting always requires 0.9.91 (older versions couldn't connect).")));
@@ -2567,7 +2567,7 @@ RENDER.updates = async (root) => {
 		if (!(await confirmBox(toNative ? "Switch launchers to the new one?" : "Switch launchers back to Java?",
 			toNative ? "Launchers that already have the bridge download the new launcher at their next update check and start it the start after. Check that the release has the native zips first."
 				: "Launchers cache this at their next update check and start the Java launcher again the start after.", "Apply", toNative ? false : true))) return;
-		busy(apply, async () => { const x = await velo("admin/update-policy", { body }); engines.engine = x.engine === "native" ? "native" : "java"; engines.testerEngine = x.testerEngine === "native" ? "native" : "java"; showEngines(); toast("Saved"); });
+		busy(apply, async () => { const x = await qrx("admin/update-policy", { body }); engines.engine = x.engine === "native" ? "native" : "java"; engines.testerEngine = x.testerEngine === "native" ? "native" : "java"; showEngines(); toast("Saved"); });
 	};
 	root.append(card("Launcher engine", "Which launcher players run. Takes effect for each player at their next update check and start; flip back any time.", null,
 		h("div", { class: "row" }, field("Players", pick("engine")), field("Testers", pick("testerEngine"))), engineNow, h("div", { class: "row", style: "gap:8px" }, apply),
@@ -2575,12 +2575,12 @@ RENDER.updates = async (root) => {
 };
 
 RENDER.stafflog = async (root) => {
-	const { log } = await velo("staff/log");
-	const blocks = await velo("staff/blocks");
+	const { log } = await qrx("staff/log");
+	const blocks = await qrx("staff/blocks");
 	subtitle(log.length + " recent staff actions");
 	const blockRows = (list, what) => list.map((b) => {
 		const lift = h("button", { class: "btn small ghost", type: "button" }, "Lift");
-		lift.onclick = () => busy(lift, async () => { await velo("staff/blocks/set", { body: { what, target: b.uuid, days: -1 } }); toast("Block lifted"); route(document.querySelector(".side"), document.getElementById("main")); });
+		lift.onclick = () => busy(lift, async () => { await qrx("staff/blocks/set", { body: { what, target: b.uuid, days: -1 } }); toast("Block lifted"); route(document.querySelector(".side"), document.getElementById("main")); });
 		return [b.username, what === "clip" ? "Clip sharing" : what === "note" ? "World notes" : "Public worlds", b.reason, b.by, b.until ? when(b.until) : "Until lifted", lift];
 	});
 	root.append(
@@ -2619,9 +2619,9 @@ function perfShares(list, label, when) {
 }
 
 /** "What costs FPS": the cards under the per-version table. */
-function perfDetail(d, velov, pickVersion) {
+function perfDetail(d, qrxv, pickVersion) {
 	const version = h("select", { "aria-label": "QRX_ version" }, h("option", { value: "" }, "All QRX_ versions"),
-		d.veloVersions.map((v) => h("option", { value: v, selected: v === velov ? "" : null }, v)));
+		d.qrxVersions.map((v) => h("option", { value: v, selected: v === qrxv ? "" : null }, v)));
 	version.addEventListener("change", () => pickVersion(version.value));
 	const limits = Object.entries(d.limits).map(([k, n]) => `${PERF_LIMIT[k] || k}: ${n}`).join(" · ");
 	const head = card("What costs FPS", `${fmt(d.sampled)} sampled reports from ${fmt(d.sampledInstalls)} PCs. Share of the game thread's time while playing; every PC counts once.` + (limits ? " " + limits : ""),
@@ -2636,7 +2636,7 @@ function perfDetail(d, velov, pickVersion) {
 	return [head,
 		h("div", { class: "grid cols-2" },
 			card("Mods", "Time spent inside each mod's code. \"minecraft\" is the unmodded game.", null, perfShares(d.modCost, null, true)),
-			card("QRX_'s own parts", "Module id, or the QRX_ class (velo:Name) or added code (velo:@name) where no module owns it", null, perfShares(d.veloCost, null, true))),
+			card("QRX_'s own parts", "Module id, or the QRX_ class (qrx:Name) or added code (qrx:@name) where no module owns it", null, perfShares(d.qrxCost, null, true))),
 		h("div", { class: "grid cols-2" },
 			card("Smoothness", `Medians of ${fmt(sm.reports)} uncapped sessions (${fmt(sm.cappedReports)} capped ones left out)`, null,
 				table(["What", "num:Median"], [["Average FPS", num(sm.fps)], ["1% low FPS", num(sm.fps1)], ["0.1% low FPS", num(sm.fps01)],
@@ -2651,7 +2651,7 @@ function perfDetail(d, velov, pickVersion) {
 
 /** Anonymous reports, one minute of play after each update: did a version start slower, run worse, eat more RAM? */
 RENDER.perf = async (root) => {
-	let days = 90, mc = "", os = "", backend = "", gpu = "", velov = "", capped = false;
+	let days = 90, mc = "", os = "", backend = "", gpu = "", qrxv = "", capped = false;
 	const body = h("div");
 	const filters = h("div", { class: "row", style: "gap:10px;flex-wrap:wrap;margin-bottom:14px" });
 	const eaters = h("div", { class: "stack" });
@@ -2673,7 +2673,7 @@ RENDER.perf = async (root) => {
 	async function draw() {
 		const e = encodeURIComponent;
 		const common = `days=${days}&mc=${e(mc)}&os=${e(os)}&backend=${e(backend)}&gpu=${e(gpu)}`;
-		const [r, d] = await Promise.all([velo(`admin/panel/perf?${common}&capped=${capped ? 1 : 0}`), velo(`admin/panel/perf/detail?${common}&velo=${e(velov)}`)]);
+		const [r, d] = await Promise.all([qrx(`admin/panel/perf?${common}&capped=${capped ? 1 : 0}`), qrx(`admin/panel/perf/detail?${common}&qrx=${e(qrxv)}`)]);
 		if (!root.isConnected) return;
 		filters.replaceChildren(
 			seg([["30", "30 days"], ["90", "90 days"], ["365", "1 year"]], String(days), (v) => { days = +v; draw(); }),
@@ -2687,7 +2687,7 @@ RENDER.perf = async (root) => {
 		body.replaceChildren(table(["QRX_", "num:Reports", "num:Installs", "num:Start-up", "num:FPS", "num:1% low", "num:Slowest 5% FPS", "num:Heap in menu", "First report"], v.map((x, i) => {
 			const prev = v[i + 1];
 			return [
-				h("b", {}, x.velo),
+				h("b", {}, x.qrx),
 				fmt(x.reports), fmt(x.installs),
 				h("span", {}, cell(x.launchMs, (n) => (n / 1000).toFixed(1) + " s"), prev ? delta(x.launchMs, prev.launchMs, false) : null),
 				h("span", {}, cell(x.fpsAvg, fmt), prev ? delta(x.fpsAvg, prev.fpsAvg, true) : null),
@@ -2697,7 +2697,7 @@ RENDER.perf = async (root) => {
 				when(x.since),
 			];
 		})));
-		eaters.replaceChildren(...perfDetail(d, velov, (v) => { velov = v; draw(); }));
+		eaters.replaceChildren(...perfDetail(d, qrxv, (v) => { qrxv = v; draw(); }));
 	}
 	await draw();
 };
@@ -2711,7 +2711,7 @@ RENDER.socials = async (root) => {
 	const igBtn = h("button", { class: "btn", type: "button" }, "Connect Instagram");
 	const igState = h("small", { class: "muted" });
 	const igLogin = h("button", { class: "btn primary", type: "button" }, "Log in with Instagram");
-	igLogin.onclick = () => busy(igLogin, async () => { location.href = (await velo("admin/panel/socials/edit", { body: { instagramLogin: true } })).url; });
+	igLogin.onclick = () => busy(igLogin, async () => { location.href = (await qrx("admin/panel/socials/edit", { body: { instagramLogin: true } })).url; });
 	root.append(card("Track your videos", "YouTube channels and your connected Instagram pick up new videos by themselves · add TikToks by video link · numbers refresh every 3 hours", null,
 		h("div", { class: "row" }, input, addBtn, refreshBtn), h("div", { class: "row" }, igLogin, igInput, igBtn), igState), body);
 	const igResult = new URLSearchParams(location.hash.split("?")[1] || "").get("instagram");
@@ -2760,14 +2760,14 @@ RENDER.socials = async (root) => {
 	};
 	const removeBtn = (key) => {
 		const b = h("button", { class: "btn small ghost", type: "button", title: "Stop tracking" }, "Remove");
-		b.onclick = (e) => { e.stopPropagation(); busy(b, async () => draw(await velo("admin/panel/socials/edit", { body: { remove: key } }))); };
+		b.onclick = (e) => { e.stopPropagation(); busy(b, async () => draw(await qrx("admin/panel/socials/edit", { body: { remove: key } }))); };
 		return b;
 	};
 	const youtubeThumb = (url) => { const m = url.match(/(?:shorts\/|v=|youtu\.be\/)([A-Za-z0-9_-]{11})/); return m ? `https://i.ytimg.com/vi/${m[1]}/mqdefault.jpg` : null; };
-	const load = async () => draw(await velo("admin/panel/socials"));
+	const load = async () => draw(await qrx("admin/panel/socials"));
 	addBtn.onclick = () => busy(addBtn, async () => {
 		if (!input.value.trim()) return;
-		draw(await velo("admin/panel/socials/edit", { body: { url: input.value.trim() } }));
+		draw(await qrx("admin/panel/socials/edit", { body: { url: input.value.trim() } }));
 		input.value = "";
 		toast("Tracking - first numbers in a minute");
 		setTimeout(() => load().catch(() => {}), 45_000);
@@ -2775,12 +2775,12 @@ RENDER.socials = async (root) => {
 	input.addEventListener("keydown", (e) => { if (e.key === "Enter") addBtn.click(); });
 	igBtn.onclick = () => busy(igBtn, async () => {
 		if (!igInput.value.trim()) return;
-		draw(await velo("admin/panel/socials/edit", { body: { instagramToken: igInput.value.trim() } }));
+		draw(await qrx("admin/panel/socials/edit", { body: { instagramToken: igInput.value.trim() } }));
 		igInput.value = "";
 		toast("Instagram connected - Reels show up in a minute");
 		setTimeout(() => load().catch(() => {}), 45_000);
 	});
-	refreshBtn.onclick = () => busy(refreshBtn, async () => { draw(await velo("admin/panel/socials/edit", { body: { refresh: true } })); toast("Measuring - give it a minute"); });
+	refreshBtn.onclick = () => busy(refreshBtn, async () => { draw(await qrx("admin/panel/socials/edit", { body: { refresh: true } })); toast("Measuring - give it a minute"); });
 	await load();
 	state.timers.push(setInterval(() => load().catch(() => {}), 60_000));
 };
@@ -2941,7 +2941,7 @@ RENDER.countries = async (root) => {
 	}
 
 	async function load() {
-		const res = await velo("admin/panel/countries");
+		const res = await qrx("admin/panel/countries");
 		if (!root.isConnected) return;
 		res.byCc = Object.fromEntries(res.countries.map((r) => [r.country, r]));
 		data = res;

@@ -3,7 +3,7 @@
 follow, trick, celebrate, you were hit, onto the shoulder, sleep, wake) playing together for six seconds; the loops
 loop, the scenes play once and hold their last frame. Effects (Zs, hearts, notes, smoke, stars, bubbles) are drawn in.
 
-    PYTHONPATH=$HOME/.cache/velo-cape3d-deps python3 tools/cosmetics/blockpets/make_states.py [ids...] [--strip DIR]
+    PYTHONPATH=$HOME/.cache/qrx-cape3d-deps python3 tools/cosmetics/blockpets/make_states.py [ids...] [--strip DIR]
 
 --strip DIR   also <id>_strip.png there: ten frames of every clip in a row, for a frame-by-frame look
 --no-gif      only that
@@ -29,7 +29,7 @@ CELL, FPS, SECONDS, SS = 240, 15, 6.0, 3
 PANELS = [("idle", "IDLE"), ("move", "FOLLOW"), ("special", "TRICK"), ("kill", "CELEBRATE"),
           ("hit", "YOU WERE HIT"), ("perch", "ONTO SHOULDER"), ("sleep", "SLEEP"), ("wake", "WAKE")]
 DARK = np.array([0.0105, 0.0105, 0.0135], dtype="f4")
-FX = rpp.ROOT / "src/client/resources/assets/velo-client/textures/pets"
+FX = rpp.ROOT / "src/client/resources/assets/qrx-client/textures/pets"
 AZ = math.radians(-32)
 
 

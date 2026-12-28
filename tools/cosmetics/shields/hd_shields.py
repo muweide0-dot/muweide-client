@@ -577,8 +577,8 @@ def logo_on(g, cx, cy, width):
     return a, lt, dist
 
 
-class VeloCrest(Design):
-    id, name = "velo", "QRX_ Crest"
+class QrxCrest(Design):
+    id, name = "qrx", "QRX_ Crest"
     description = "The QRX_ mark in full red over rays that turn behind it while rings of light roll outward - the crest breathes with them."
     accent, price, ph = "#ff2e4a", 3000, 20
     rim, key, strap, strap_line = "#e2183a", "#0b0306", "#3a0a16", "#e2183a"
@@ -632,9 +632,9 @@ class VeloCrest(Design):
         return img
 
 
-class VeloBasic(VeloCrest):
+class QrxBasic(QrxCrest):
     """The free shield every account owns: the QRX_ mark on plain black, no animation (no glow layer)."""
-    id, name = "velo_basic", "QRX_ Basic"
+    id, name = "qrx_basic", "QRX_ Basic"
     description = "The QRX_ mark on a dark red fade to black. Free for everyone."
     accent, price, ph = "#ff2e4a", 0, 20
     rim, key, strap, strap_line = "#26262c", "#000000", "#141418", "#3a3a42"
@@ -816,7 +816,7 @@ class Hypno(Design):
         return img
 
 
-DESIGNS = [Stardrift(), LavaLamp(), HexPulse(), PolarNight(), Contour(), VeloCrest(), Outrun(), Tidal(), Hypno(), VeloBasic()]
+DESIGNS = [Stardrift(), LavaLamp(), HexPulse(), PolarNight(), Contour(), QrxCrest(), Outrun(), Tidal(), Hypno(), QrxBasic()]
 
 
 def frames_sheet(shield, path, count=4, size=560):

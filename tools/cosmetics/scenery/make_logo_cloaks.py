@@ -200,8 +200,8 @@ def bg_grid():
 
 
 CLOAKS = {
-    "velo_starfield": bg_stars, "velo_pixel_rain": bg_rain, "velo_aurora": bg_aurora,
-    "velo_embers": bg_embers, "velo_grid": bg_grid,
+    "qrx_starfield": bg_stars, "qrx_pixel_rain": bg_rain, "qrx_aurora": bg_aurora,
+    "qrx_embers": bg_embers, "qrx_grid": bg_grid,
 }
 
 

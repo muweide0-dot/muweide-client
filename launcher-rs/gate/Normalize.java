@@ -5,16 +5,16 @@ import java.lang.reflect.Type;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
-import net.veloclient.launcher.data.*;
-import net.veloclient.launcher.instance.Instance;
+import net.qrxclient.launcher.data.*;
+import net.qrxclient.launcher.instance.Instance;
 
-/** The Java launcher's own classes reading and re-writing a file: the reference for velo-core's output. */
+/** The Java launcher's own classes reading and re-writing a file: the reference for qrx-core's output. */
 public class Normalize {
 	public static void main(String[] args) throws Exception {
 		Gson gson = new GsonBuilder().setPrettyPrinting().create();
 		if (args[0].equals("wear")) {
 			// as WearCatalog.read() then write(): slots keep their order, the other maps become HashMaps
-			Class<?> state = Class.forName("net.veloclient.launcher.data.WearCatalog$State");
+			Class<?> state = Class.forName("net.qrxclient.launcher.data.WearCatalog$State");
 			Object s = gson.fromJson(Files.readString(Path.of(args[1])), state);
 			Object[] values = new Object[4];
 			var parts = state.getRecordComponents();
@@ -39,12 +39,12 @@ public class Normalize {
 			case "assets" -> new TypeToken<List<InstalledAsset>>() { }.getType();
 			case "modpack" -> AppliedModpack.class;
 			case "datapacks" -> new TypeToken<List<DatapackAsset>>() { }.getType();
-			case "theme" -> Class.forName("net.veloclient.launcher.theme.ThemeStore$Persisted");
-			case "customthemes" -> Class.forName("net.veloclient.launcher.theme.LauncherCustomThemeStore$Data");
+			case "theme" -> Class.forName("net.qrxclient.launcher.theme.ThemeStore$Persisted");
+			case "customthemes" -> Class.forName("net.qrxclient.launcher.theme.LauncherCustomThemeStore$Data");
 			case "interface" -> InterfacePrefs.Data.class;
-			case "skins" -> Class.forName("net.veloclient.launcher.data.SkinLibrary$Data");
+			case "skins" -> Class.forName("net.qrxclient.launcher.data.SkinLibrary$Data");
 			case "profile" -> ProfileData.class;
-			case "cape" -> Class.forName("net.veloclient.launcher.data.CapeLibrary$EquipState");
+			case "cape" -> Class.forName("net.qrxclient.launcher.data.CapeLibrary$EquipState");
 			default -> throw new IllegalArgumentException(args[0]);
 		};
 		Object value = gson.fromJson(Files.readString(Path.of(args[1])), type);

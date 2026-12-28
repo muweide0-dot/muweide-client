@@ -4,8 +4,8 @@ Written by the cosmetics agent, 2026-12-06. The game side is done; these are the
 
 ## 1. WearTint.colorize changed (colour picks now tint whole items) - launcher must match the game
 
-Game: `src/client/java/net/veloclient/velo/client/cosmetics/wear/WearTint.java` (`colorize`). Port it into
-`launcher-rs/velo-core/src/shared/wear_tint.rs` (and wherever `wear3d.rs` / the DataCheck gate copies the maths, and
+Game: `src/client/java/net/qrxclient/qrx/client/cosmetics/wear/WearTint.java` (`colorize`). Port it into
+`launcher-rs/qrx-core/src/shared/wear_tint.rs` (and wherever `wear3d.rs` / the DataCheck gate copies the maths, and
 the website try-on if it has its own copy). Three differences from the old version:
 
 1. The reference brightness `base` is the **median** of the masked pixels' brightness (weighted by the mask), not
@@ -24,9 +24,9 @@ follows `rev`/`hash`).
 
 ## 2. Removed from the catalog (hidden on the server) - drop from launcher lists
 
-- Pet `seal` (Mochi the Seal Pup): `launcher-rs/velo-core/src/data/pets.rs` line 52 still lists it. Remove the entry.
+- Pet `seal` (Mochi the Seal Pup): `launcher-rs/qrx-core/src/data/pets.rs` line 52 still lists it. Remove the entry.
 - Cloak `cape_wine_silk` (Wine Silk): hidden on the server, nothing hard-coded known in the launcher - check
-  `velo-core` for the id.
+  `qrx-core` for the id.
 - Headbands `wear_headband_lava` (Lava Cave) and `wear_headband_clouds` (Cloud Sky): replaced by
   `wear_headband_magma` (Magma Headband) and `wear_headband_drift` (Drift Headband), both HD animated.
 
@@ -34,7 +34,7 @@ follows `rev`/`hash`).
 
 - Hand and foot effects (`wear_fx_flamegloves`, `_frostgloves`, `_voltgloves`, `_flameboots`, `_voidboots`, `_galeboots`) have
   no mesh and no texture: their only catalog file is `preview` (`wear/fx_<id>_preview.png`, 384 x 288, transparent
-  background, rendered from the launcher's own 3D player by `velo-ui/examples/limb_fx_gate` and cut by
+  background, rendered from the launcher's own 3D player by `qrx-ui/examples/limb_fx_gate` and cut by
   `tools/cosmetics/blockwear/fx_previews.py`). The Locker and the Store page draw them live on the 3D player in the picked
   colour (`skin3d::limb_fx`); the picture is only the card art.
 - Headbands: the launcher and the website show `files.texture` (frame 0, the still). In game the strip

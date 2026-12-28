@@ -302,8 +302,8 @@ FLOWS['party-go'] = dict(texts=['g0', 'g1'], dedupe='cosmetics/of', tree=('insta
 ], http=FLOWS['party-launch']['http'])
 
 
-# ---- the store flows without the demo answers (-Dvelo.flowRealStore: Java's StoreApi.DEMO off; -Dvelo.tourRealNews: NewsApi.DEMO off) ----
-REAL = ['-Dvelo.flowRealStore=true', '-Dvelo.tourRealNews=true']
+# ---- the store flows without the demo answers (-Dqrx.flowRealStore: Java's StoreApi.DEMO off; -Dqrx.tourRealNews: NewsApi.DEMO off) ----
+REAL = ['-Dqrx.flowRealStore=true', '-Dqrx.tourRealNews=true']
 REFERRAL = {'code': 'K7Q2MX', 'friendCoins': 300, 'targetSeconds': 7200, 'maxInvites': 10, 'paidInvites': 3, 'earned': 1000, 'nextReward': 400,
             'ladder': [{'from': 1, 'to': 2, 'coins': 300}, {'from': 3, 'to': 5, 'coins': 400}, {'from': 6, 'to': 10, 'coins': 500}],
             'invites': [{'username': 'Nyxie', 'joinedAt': 1760900000000, 'playedSeconds': 3120, 'rewarded': False, 'coins': 0}],

@@ -9,7 +9,7 @@ import zipfile
 from pathlib import Path
 
 OUT = Path(sys.argv[1])
-ROOT = "home/.velo-client-dev"
+ROOT = "home/.qrx-client-dev"
 INSTANCE = ROOT + "/instances/i1"
 
 
@@ -68,7 +68,7 @@ def case(name, *, mc="26.2", mods=None, steps=None, files=None, instance=None, o
         (d / INSTANCE / sub).mkdir(parents=True, exist_ok=True)
     for sub in ("config", "profiles", "capes", "logs"):
         (d / ROOT / sub).mkdir(parents=True, exist_ok=True)
-    (d / "home/.velo-client").mkdir(parents=True, exist_ok=True)
+    (d / "home/.qrx-client").mkdir(parents=True, exist_ok=True)
     write(d / ROOT / "config/network.json", json.dumps({"serverUrl": ""}))
     write(d / ROOT / "cache/doctor-rules.json", json.dumps(rules or []))
     if settings is not None:
@@ -188,7 +188,7 @@ case("rules_foreign_builtin_capes", mods={
     "slugcase.jar": mod("JourneyMap"), "title.jar": mod("something", name="Cool Motion Blur Mod"),
     "flash.jar": mod("flashback", name="Flashback"), "cosmetica.jar": mod("cosmetica", name="Cosmetica"),
     "capes.jar": mod("capes", name="Capes"), "mcc.jar": mod("minecraftcapes", name="MinecraftCapes"),
-    "cp.jar": mod("cloaksplus", name="Cloaks+"), "velo.jar": mod("velo-client", name="QRX_ Client", depends={"nothing": "*"}),
+    "cp.jar": mod("cloaksplus", name="Cloaks+"), "qrx.jar": mod("qrx-client", name="QRX_ Client", depends={"nothing": "*"}),
     "managed.jar": mod("fabric-screen-api-v1", depends={"nothing": "*"}),
     "noid.jar": mod(None, name="No Id Mod", depends={"nothing": "*"}),
     "optifabric.jar": mod("optifabric", name="OptiFabric"), "sodium.jar": mod("sodium", name="Sodium"),
@@ -234,7 +234,7 @@ case("rules_memory_legacy_default", instance={"ramMaxMb": 4096, "ramMinMb": 4096
 case("rules_memory_high_small", ram=7000, machine={"total_mb": 8192}, steps=CHECK + FIXALL)
 
 loader_jar = mod("fabricloader", "0.19.5", nested=[mod("mixinextras", "0.5.0")])
-LOADER_PATH = "home/.velo-client/gamedata/libraries/net/fabricmc/fabric-loader/{0}/fabric-loader-{0}.jar"
+LOADER_PATH = "home/.qrx-client/gamedata/libraries/net/fabricmc/fabric-loader/{0}/fabric-loader-{0}.jar"
 case("rules_loader_jar", mods={"n.jar": mod("needsmixin", name="Needs Mixin", depends={"mixinextras": ">=0.6"}),
                                "me.jar": mod("mixinextras", "0.4.0")},
      files={LOADER_PATH.format("0.19.5"): loader_jar}, steps=CHECK + FIXALL)
@@ -255,7 +255,7 @@ STD = {
     "voicechat.jar": mod("voicechat", "2.6.0", name="Simple Voice Chat", packages=["de.maxhenkel.voicechat"], mixins=["voicechat.mixins.json"]),
     "shine.jar": mod("shine", name="Shine", packages=["com.example.shine"], nested=[mod("shinecore", mixins=["shinecore.mixins.json"])]),
     "yacl.jar": mod("yet_another_config_lib_v3", "3.6.0", name="YACL", packages=["dev.isxander.yacl3"]),
-    "velo.jar": mod("velo-client", "1.6.1", name="QRX_ Client", packages=["net.veloclient.velo"]),
+    "qrx.jar": mod("qrx-client", "1.6.1", name="QRX_ Client", packages=["net.qrxclient.qrx"]),
     "off.jar.disabled": mod("modmenu", name="Mod Menu", packages=["com.terraformersmc.modmenu"]),
     "iris.jar": mod("iris", "1.8.0", name="Iris", packages=["net.irisshaders.iris"]),
 }
@@ -297,7 +297,7 @@ fabric = log_lines(
     "\t - Mod 'Shine' (shine) 1.0 is incompatible with any version of mod 'Sodium' (sodium), yet a conflicting version is present: /mods/sodium.jar!",
     "\t - Mod 'Sodium' (sodium) 0.6.0+mc26.2 is incompatible with version 1.8.0 or earlier of mod 'Iris' (iris), yet a conflicting version is present: x!",
     "\t - Replace mod 'Sodium' (sodium) 0.6.0+mc26.2 with any version that is compatible with:",
-    "\t - Mod 'QRX_ Client' (velo-client) 1.6.1 is incompatible with any version of mod 'Iris' (iris), yet a conflicting version is present: x!",
+    "\t - Mod 'QRX_ Client' (qrx-client) 1.6.1 is incompatible with any version of mod 'Iris' (iris), yet a conflicting version is present: x!",
     "\t - Mod 'Absent' (absent) 1.0 is incompatible with any version of mod 'Nothing' (nothing), yet a conflicting version is present: x!",
 )
 FABRIC_MODS = dict(STD, **{
@@ -377,7 +377,7 @@ vk = report_text("Rendering", "java.lang.RuntimeException: vkCreateGraphicsPipel
 for label, text in (("create", vk), ("error", vk.replace("vkCreateGraphicsPipelines failed", "VK_ERROR_OUT_OF_DEVICE_MEMORY")),
                     ("lost", vk.replace("vkCreateGraphicsPipelines failed", "vulkan device lost")),
                     ("init", vk.replace("vkCreateGraphicsPipelines failed", "Vulkan initialisation failed")),
-                    ("own", vk.replace("a.B.c(B.java:1)", "net.veloclient.velo.vk.core.Swapchain.present(Swapchain.java:1)")),
+                    ("own", vk.replace("a.B.c(B.java:1)", "net.qrxclient.qrx.vk.core.Swapchain.present(Swapchain.java:1)")),
                     ("ownmsg", vk.replace("vkCreateGraphicsPipelines failed", "Vulkan submit frame failed: -4")),
                     ("nocontext", "Rendering with QRX_'s Vulkan renderer\nFATAL ERROR in native method: No context is current\n")):
     crash_case(f"crash_vulkan_{label}", crash=text, options=VULKAN, then=APPLY, crlf=label == "create")
@@ -410,12 +410,12 @@ for i, line in enumerate(("Mixin apply for mod shine failed shine.json", "someth
 crash_case("crash_apply_failed_log", crash=report_text("Unexpected error", 'java.lang.NullPointerException: Cannot invoke "net.minecraft.class_746.method()" because "this.player" is null',
            ["net.minecraft.client.Minecraft.tick(Minecraft.java:100)"]),
            log="[12:00:00] [Render thread/WARN]: Mixin [shine.mixins.json:sodium.SomeMixin from mod shine] from phase [DEFAULT] in config [x] FAILED during APPLY\n", then=APPLY)
-crash_case("crash_apply_failed_velo", crash=report_text("x", "java.lang.NullPointerException: y", ["net.veloclient.velo.A.b(A.java:1)"]),
-           log="Mixin [a.mixins.json:B from mod velo-client] FAILED during APPLY\nMixin [shine.mixins.json:B from mod shine] FAILED during APPLY\n", crlf=False)
+crash_case("crash_apply_failed_qrx", crash=report_text("x", "java.lang.NullPointerException: y", ["net.qrxclient.qrx.A.b(A.java:1)"]),
+           log="Mixin [a.mixins.json:B from mod qrx-client] FAILED during APPLY\nMixin [shine.mixins.json:B from mod shine] FAILED during APPLY\n", crlf=False)
 crash_case("crash_apply_failed_only_log", log="Mixin [shine.mixins.json:B from mod shine] x FAILED during APPLY\n", crlf=False)
 
 for handler in ("handler$zza000$sodium$onRender", "wrapOperation$bhl000$fabric-screen-api-v1$x", "modifyArgs$abc$voicechat$y",
-                "modifyReturnValue$abc$shine$y", "redirect$abc$ghost$y", "localvar$abc$velo-client$y", "modify$abc$mixinextras$y"):
+                "modifyReturnValue$abc$shine$y", "redirect$abc$ghost$y", "localvar$abc$qrx-client$y", "modify$abc$mixinextras$y"):
     crash_case(f"crash_handler_{handler.split('$')[0]}_{handler.split('$')[2]}", crash=report_text("Tick", "java.lang.NullPointerException: x",
                [f"net.minecraft.client.Minecraft.{handler}(Minecraft.java:1)", "de.maxhenkel.voicechat.A.b(A.java:2)"]), then=APPLY, crlf=False)
 for prefix in ("", "knot//", "app//", "java.base/", "knot/net.x@1.0/", "TRANSFORMER/mod@1/"):
@@ -425,7 +425,7 @@ for prefix in ("", "knot//", "app//", "java.base/", "knot/net.x@1.0/", "TRANSFOR
 crash_case("crash_frame_caused_by_first", crash=report_text("Tick", "java.lang.RuntimeException: wrapper", ["de.maxhenkel.voicechat.A.b(A.java:2)"],
            [("java.lang.IllegalStateException: inner", ["knot//com.example.shine.Main.<init>(Main.java:1)"])]), then=FIXALL)
 crash_case("crash_frame_after_40", crash=report_text("Tick", "java.lang.StackOverflowError", [f"net.minecraft.A.m{i}(A.java:1)" for i in range(45)] + ["com.example.shine.Main.x(M.java:1)"]), crlf=False)
-crash_case("crash_velo", crash=report_text("Tick", "java.lang.NullPointerException: x", ["net.veloclient.velo.hud.Hud.render(Hud.java:1)"]), then=[{"op": "report"}])
+crash_case("crash_qrx", crash=report_text("Tick", "java.lang.NullPointerException: x", ["net.qrxclient.qrx.hud.Hud.render(Hud.java:1)"]), then=[{"op": "report"}])
 crash_case("crash_oldmc", crash=report_text("Init", "java.lang.NoClassDefFoundError: net/minecraft/class_310", ["com.example.shine.Main.<clinit>(Main.java:1)"]), then=APPLY)
 crash_case("crash_oldmc_method", crash=report_text("Init", "java.lang.NoSuchMethodError: 'void net.minecraft.class_310.method_1()'", ["com.example.shine.Main.a(Main.java:1)"]), crlf=False)
 crash_case("crash_oldmc_on_121", crash=report_text("Init", "java.lang.NoClassDefFoundError: net/minecraft/class_310", ["com.example.shine.Main.<clinit>(Main.java:1)"]), mc="1.21.1", crlf=False)
@@ -477,7 +477,7 @@ crash_case("crash_essential", log="at gg.essential.loader.stage1.EssentialLoader
            then=FIXALL, files={"essential/loader/stage1/x.jar": b"x"})
 crash_case("crash_mod_gone", log="net.fabricmc.loader.impl.discovery.ModResolutionException: Mod discovery failed!\nCaused by: java.nio.file.NoSuchFileException: C:\\Users\\x\\mods\\cool-mod-1.0.jar\n", then=APPLY)
 crash_case("crash_mod_gone_unix", log="ModResolutionException\njava.nio.file.NoSuchFileException: /home/x/mods/a b.jar\njava.nio.file.NoSuchFileException: /home/x/mods/ab.jar\n", crlf=False)
-PARTICLES = {"p1.jar": mod("particlerain", name="Particle Rain"), "p2.jar": mod("fx", name="Cool Particles"), "v.jar": mod("velo-client", name="QRX_ particle")}
+PARTICLES = {"p1.jar": mod("particlerain", name="Particle Rain"), "p2.jar": mod("fx", name="Cool Particles"), "v.jar": mod("qrx-client", name="QRX_ particle")}
 crash_case("crash_particle", crash=report_text("Ticking Particle", "java.lang.NullPointerException: x", ["net.minecraft.client.particle.A.tick(A.java:1)"]), mods=PARTICLES, then=FIXALL)
 crash_case("crash_particle_one", crash=report_text("Ticking Particle", "java.lang.NullPointerException: x", []), mods={"p.jar": mod("particlerain", name="Particle Rain")}, crlf=False)
 crash_case("crash_particle_none", crash=report_text("Ticking Particle", "java.lang.NullPointerException: x", []), mods={}, crlf=False)
@@ -485,10 +485,10 @@ crash_case("crash_particle_none", crash=report_text("Ticking Particle", "java.la
 noise = log_lines(
     "[12:00:00] [main/INFO]: Loading",
     "[12:00:00] [main/WARN]: Error loading class: mezz/jei/Thing (java.lang.ClassNotFoundException: mezz/jei/Thing)",
-    "[12:00:00] [main/WARN]: @Mixin target x was not found velo-client.mixins.json:Foo",
+    "[12:00:00] [main/WARN]: @Mixin target x was not found qrx-client.mixins.json:Foo",
     "[12:00:01] [pool/WARN]: QRX_ friends: request timed out",
     "java.net.http.HttpTimeoutException: request timed out",
-    "\tat net.veloclient.velo.social.Friends.poll(Friends.java:1)",
+    "\tat net.qrxclient.qrx.social.Friends.poll(Friends.java:1)",
     "Caused by: java.io.IOException: x",
     "\t... 3 more",
     "Suppressed: java.lang.Exception",
@@ -526,7 +526,7 @@ GOOD = {"at": 5, "fingerprint": "x", "mods": [{"file": "old.jar", "id": "old", "
 for count in (1, 3, 6):
     added = {f"new{i}.jar": mod(f"new{i}", name=f"New {i}") for i in range(count)}
     case(f"since_last_good_{count}", memory={"attempts": [], "lastGood": GOOD},
-         mods=dict({"old.jar": mod("old", name="Old"), "velo-client-1.jar": mod("velo-client"), "fabric-api-1.jar": mod("fabric-api")}, **added),
+         mods=dict({"old.jar": mod("old", name="Old"), "qrx-client-1.jar": mod("qrx-client"), "fabric-api-1.jar": mod("fabric-api")}, **added),
          texts={"log.txt": "[12:00:00] [main/ERROR]: x\njava.lang.IllegalStateException: no idea\n"},
          steps=crashed(False, True, then=FIXALL))
     case(f"since_last_good_sudden_{count}", memory={"attempts": [], "lastGood": GOOD}, mods=added,

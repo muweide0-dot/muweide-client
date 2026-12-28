@@ -12,7 +12,7 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 OUT = os.path.join(ROOT, "bot/src/main/resources/posts")
-FONTS = os.path.join(ROOT, "launcher/src/main/resources/net/veloclient/launcher/fonts")
+FONTS = os.path.join(ROOT, "launcher/src/main/resources/net/qrxclient/launcher/fonts")
 CAPES = os.path.join(ROOT, "server/cosmetics-seed/capes")
 W, H = 1200, 400
 
@@ -151,7 +151,7 @@ def free_cape():
     glow(img, (1040, 120), 160, (255, 120, 60), 80)
     sparkles(img, 90, (255, 170, 170), 3)
     for i, (frame, x, y, sc) in enumerate([(12, 880, 50, 2), (0, 720, 20, 2)]):
-        face = framed(cape_front("velo_neon", frame, sc))
+        face = framed(cape_front("qrx_neon", frame, sc))
         img.alpha_composite(face, (x, y))
     text(img, (70, 104), "QRX_ NEON", font("Audiowide-Regular.ttf", 84), fill=(255, 120, 120))
     text(img, (74, 212), "The animated cloak - free for", font("Inter-SemiBold.ttf", 32))

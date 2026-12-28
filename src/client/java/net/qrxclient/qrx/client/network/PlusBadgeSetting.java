@@ -1,0 +1,24 @@
+package net.qrxclient.qrx.client.network;
+
+import net.qrxclient.qrx.config.ConfigManager;
+
+/**
+ * Whether the + of QRX_+ shows on your badge for other players. On by default; the launcher (Mods tab) and the game
+ * (QRX_ Network settings) share it through {@code ~/.qrx-client/config/plus-badge.json}.
+ */
+public final class PlusBadgeSetting {
+
+	private record Data(boolean show) {
+	}
+
+	private PlusBadgeSetting() {
+	}
+
+	public static boolean show() {
+		return ConfigManager.load("plus-badge", Data.class, new Data(true)).show();
+	}
+
+	public static void set(boolean show) {
+		ConfigManager.save("plus-badge", new Data(show));
+	}
+}

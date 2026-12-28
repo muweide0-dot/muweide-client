@@ -1,5 +1,5 @@
 @everyone **QRX_ 1.6 IS OUT NOW** 💎
-https://qrx.invalid/dl/media/velo-1-6-release.mp4
+https://qrx.invalid/dl/media/qrx-1-6-release.mp4
 
 **A whole new look - for the game and the launcher.**
 

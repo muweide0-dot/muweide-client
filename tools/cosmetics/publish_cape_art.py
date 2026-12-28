@@ -6,7 +6,7 @@ set them. publish_wings.py would overwrite those with seed.json.
     python3 tools/cosmetics/publish_cape_art.py              every cape whose GIF is in cosmetics-seed/capes
     python3 tools/cosmetics/publish_cape_art.py glacier pearl
 
-Needs VELO_SERVER_URL and VELO_ADMIN_TOKEN (environment or the repository's .env).
+Needs QRX_SERVER_URL and QRX_ADMIN_TOKEN (environment or the repository's .env).
 """
 import json
 import sys
@@ -19,7 +19,7 @@ from publish_cape_cards import make_card  # noqa: E402
 
 
 def main():
-    base, token = env("VELO_SERVER_URL"), env("VELO_ADMIN_TOKEN")
+    base, token = env("QRX_SERVER_URL"), env("QRX_ADMIN_TOKEN")
     wanted = set(sys.argv[1:])
     seed = json.loads((SEED / "seed.json").read_text())
     request = urllib.request.Request(base.rstrip("/") + "/v1/admin/cosmetics", headers={"X-QRX_-Admin-Token": token})

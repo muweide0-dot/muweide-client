@@ -2,8 +2,8 @@
 """Method audit: Java methods whose snake_case name appears in no Rust file that mentions the Java class.
 Usage: methods.py [out.json]  (Rust files are linked to a Java class by naming it in a comment or doc line.)"""
 import re, os, sys, json, collections
-ROOT = os.path.expanduser('~/Dokumente/VSCode/velo-vk')
-JAVA = ROOT + '/launcher/src/main/java/net/veloclient/launcher'
+ROOT = os.path.expanduser('~/Dokumente/VSCode/qrx-vk')
+JAVA = ROOT + '/launcher/src/main/java/net/qrxclient/launcher'
 RS = ROOT + '/launcher-rs'
 sys.path.insert(0, os.path.dirname(__file__))
 
@@ -105,7 +105,7 @@ def main():
             if not ok:
                 miss += 1; lost.append((line, name, mod, len(fl)))
         if lost: out[rel] = lost
-    path = sys.argv[1] if len(sys.argv) > 1 else os.path.expanduser('~/.cache/velo-rs-gate/audit/methods.json')
+    path = sys.argv[1] if len(sys.argv) > 1 else os.path.expanduser('~/.cache/qrx-rs-gate/audit/methods.json')
     json.dump(out, open(path, 'w'), indent=1)
     print(f'{tot} methods, {miss} without a Rust counterpart in {len(out)} classes')
     for k, v in sorted(out.items(), key=lambda kv: -len(kv[1]))[:80]:

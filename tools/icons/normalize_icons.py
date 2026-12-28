@@ -8,7 +8,7 @@ import numpy as np
 from PIL import Image
 from scipy import ndimage
 
-DIR = Path(__file__).resolve().parents[2] / "src/client/resources/assets/velo-client/textures/icon/module"
+DIR = Path(__file__).resolve().parents[2] / "src/client/resources/assets/qrx-client/textures/icon/module"
 SIZE = 112   # the texture
 BOX = 90     # longest side of the drawing
 STROKE = 9.0

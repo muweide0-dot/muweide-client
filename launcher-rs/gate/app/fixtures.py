@@ -4,9 +4,9 @@ import json, shutil, sys
 from pathlib import Path
 
 home = Path(sys.argv[1])
-assert ".cache/velo-rs-gate/app" in str(home), "only inside the gate folder"
+assert ".cache/qrx-rs-gate/app" in str(home), "only inside the gate folder"
 shutil.rmtree(home, ignore_errors=True)
-root = home / '.velo-client-dev'
+root = home / '.qrx-client-dev'
 NOW = 1796000000000          # a fixed "now" far enough back for "x days ago" texts to be stable within a run
 
 
@@ -45,11 +45,11 @@ w(config / 'quick_launch.json', [{'instanceId': 'p-survival', 'serverAddress': N
 w(config / 'playtime.json', {'millisByProfile': {'p-survival': 45296000, 'p-pvp': 5400000}, 'sessionsByProfile': {'p-survival': 21, 'p-pvp': 4},
                              'longestSessionMillis': 9000000})
 
-# VELO_GATE_MEDIA=1: clips and screenshots for the Media page (made with FFmpeg's test picture)
+# QRX_GATE_MEDIA=1: clips and screenshots for the Media page (made with FFmpeg's test picture)
 import os, subprocess
-if os.environ.get('VELO_GATE_MEDIA'):
+if os.environ.get('QRX_GATE_MEDIA'):
     game = root / 'instances' / 'p-survival'
-    clips, shots = game / 'velo-clips', game / 'screenshots'
+    clips, shots = game / 'qrx-clips', game / 'screenshots'
     clips.mkdir(parents=True, exist_ok=True)
     shots.mkdir(parents=True, exist_ok=True)
 
@@ -73,8 +73,8 @@ if os.environ.get('VELO_GATE_MEDIA'):
     for minutes, path in enumerate([clips / 'fight.avi', clips / 'clip.mp4', shots / '2026-11-20_18.02.11.png', shots / '2026-11-19_09.40.00.png']):
         stamp(path, 60 + minutes * 600)
 
-# VELO_GATE_TESTER=1: a made-up test plan the Tester window shows offline (<data folder>/tester-plan-preview.json)
-if os.environ.get('VELO_GATE_TESTER'):
+# QRX_GATE_TESTER=1: a made-up test plan the Tester window shows offline (<data folder>/tester-plan-preview.json)
+if os.environ.get('QRX_GATE_TESTER'):
     w(root / 'tester-plan-preview.json', {
         'version': '9.9.9.9', 'title': 'Gate build',
         'changes': ['A change'],

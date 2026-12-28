@@ -27,7 +27,7 @@ stutter first, in-game RAM too, LuckySMP-like spawns in focus. At the end compar
 
 ## Review (measured on this PC)
 
-Rig: `~/.cache/velo-bench/dec9` (spawn replica: 60 players, 120 mobs, 70 holograms, 225 block displays, particles),
+Rig: `~/.cache/qrx-bench/dec9` (spawn replica: 60 players, 120 mobs, 70 holograms, 225 block displays, particles),
 1920x1080, RD16, RTX 3060, Linux. Run-to-run noise is about ±8 % on averages and lows.
 
 Baseline (HEAD before tonight):

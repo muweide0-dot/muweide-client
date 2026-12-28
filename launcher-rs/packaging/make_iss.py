@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Fills packaging/windows/velo-setup.iss for the native launcher: the same token substitution as launcher/build.gradle's
+"""Fills packaging/windows/qrx-setup.iss for the native launcher: the same token substitution as launcher/build.gradle's
 buildInnoSetup (the Java build), plus `#define Native` (the part that removes the Java launcher's files on an upgrade).
 Used by .github/workflows/package-launcher-native.yml and by gate/platforms/check_iss.py, so what CI compiles is what the
 gate checks.
 
 usage: make_iss.py <repo> <out folder> <version> <install folder of the native launcher> [--style "modern dark"]
-       [--exe velo-launcher.exe] [--tester] [--java]     (--java: the Java build's values, to compare - no Native part)
-writes <out folder>/velo-setup.generated.iss
+       [--exe qrx-launcher.exe] [--tester] [--java]     (--java: the Java build's values, to compare - no Native part)
+writes <out folder>/qrx-setup.generated.iss
 """
 import re, sys
 
@@ -20,12 +20,12 @@ TESTER_TOKENS = {"@APP_NAME@": "QRX_ Client Tester", "@APP_ID@": "B3F0A7D2-91C4-
 
 def output_name(version, tester):
     # "-native" is how the tester server tells these from the Java launcher's files
-    return f"velo-client-tester-{version}-native-windows-x64-setup" if tester else "QRX_-Client-Setup-" + version
+    return f"qrx-client-tester-{version}-native-windows-x64-setup" if tester else "QRX_-Client-Setup-" + version
 
 
-def fill(repo, out, version, source, style="modern dark", exe="velo-launcher.exe", native=True, tester=False):
+def fill(repo, out, version, source, style="modern dark", exe="qrx-launcher.exe", native=True, tester=False):
     numeric = ".".join((re.findall(r"\d+", version) + ["0", "0", "0"])[:4])
-    iss = open(repo + "/packaging/windows/velo-setup.iss", encoding="utf-8").read()
+    iss = open(repo + "/packaging/windows/qrx-setup.iss", encoding="utf-8").read()
     values = dict(TESTER_TOKENS if tester else TOKENS)
     values.update({
         "@VERSION@": version, "@NUMERIC_VERSION@": numeric, "@EXE_NAME@": exe, "@OUTPUT_DIR@": out,
@@ -43,7 +43,7 @@ def main():
     args = sys.argv[1:]
     java = "--java" in args
     tester = "--tester" in args
-    flags = {"--style": "modern dark", "--exe": "QRX_ Client Launcher.exe" if java else "velo-launcher.exe"}
+    flags = {"--style": "modern dark", "--exe": "QRX_ Client Launcher.exe" if java else "qrx-launcher.exe"}
     rest = []
     i = 0
     while i < len(args):
@@ -57,7 +57,7 @@ def main():
             i += 1
     repo, out, version, source = rest
     text = fill(repo, out, version, source, flags["--style"], flags["--exe"], native=not java, tester=tester)
-    open(out + "/velo-setup.generated.iss", "w", encoding="utf-8").write(text)
+    open(out + "/qrx-setup.generated.iss", "w", encoding="utf-8").write(text)
 
 
 if __name__ == "__main__":

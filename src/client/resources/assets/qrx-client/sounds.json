@@ -1,0 +1,731 @@
+{
+  "emote.boing": {
+    "sounds": [
+      {
+        "name": "qrx-client:emote/boing"
+      }
+    ]
+  },
+  "emote.chime": {
+    "sounds": [
+      {
+        "name": "qrx-client:emote/chime"
+      }
+    ]
+  },
+  "emote.dust": {
+    "sounds": [
+      {
+        "name": "qrx-client:emote/dust"
+      }
+    ]
+  },
+  "emote.heart": {
+    "sounds": [
+      {
+        "name": "qrx-client:emote/heart"
+      }
+    ]
+  },
+  "emote.magic": {
+    "sounds": [
+      {
+        "name": "qrx-client:emote/magic"
+      }
+    ]
+  },
+  "emote.pop": {
+    "sounds": [
+      {
+        "name": "qrx-client:emote/pop"
+      }
+    ]
+  },
+  "emote.popper": {
+    "sounds": [
+      {
+        "name": "qrx-client:emote/popper"
+      }
+    ]
+  },
+  "emote.sad_trombone": {
+    "sounds": [
+      {
+        "name": "qrx-client:emote/sad_trombone"
+      }
+    ]
+  },
+  "emote.slap": {
+    "sounds": [
+      {
+        "name": "qrx-client:emote/slap"
+      }
+    ]
+  },
+  "emote.stomp": {
+    "sounds": [
+      {
+        "name": "qrx-client:emote/stomp"
+      }
+    ]
+  },
+  "emote.tap": {
+    "sounds": [
+      {
+        "name": "qrx-client:emote/tap"
+      }
+    ]
+  },
+  "emote.whoosh": {
+    "sounds": [
+      {
+        "name": "qrx-client:emote/whoosh"
+      }
+    ]
+  },
+  "killfx.blackhole": {
+    "sounds": [
+      {
+        "name": "qrx-client:killfx/blackhole"
+      }
+    ]
+  },
+  "killfx.frostbite": {
+    "sounds": [
+      {
+        "name": "qrx-client:killfx/frostbite"
+      }
+    ]
+  },
+  "killfx.glitch": {
+    "sounds": [
+      {
+        "name": "qrx-client:killfx/glitch"
+      }
+    ]
+  },
+  "killfx.grave": {
+    "sounds": [
+      {
+        "name": "qrx-client:killfx/grave"
+      }
+    ]
+  },
+  "killfx.jackpot": {
+    "sounds": [
+      {
+        "name": "qrx-client:killfx/jackpot"
+      }
+    ]
+  },
+  "killfx.katana": {
+    "sounds": [
+      {
+        "name": "qrx-client:killfx/katana"
+      }
+    ]
+  },
+  "killfx.meteor": {
+    "sounds": [
+      {
+        "name": "qrx-client:killfx/meteor"
+      }
+    ]
+  },
+  "killfx.orbital": {
+    "sounds": [
+      {
+        "name": "qrx-client:killfx/orbital"
+      }
+    ]
+  },
+  "killfx.phoenix": {
+    "sounds": [
+      {
+        "name": "qrx-client:killfx/phoenix"
+      }
+    ]
+  },
+  "killfx.reaper": {
+    "sounds": [
+      {
+        "name": "qrx-client:killfx/reaper"
+      }
+    ]
+  },
+  "killfx.shadow": {
+    "sounds": [
+      {
+        "name": "qrx-client:killfx/shadow"
+      }
+    ]
+  },
+  "killfx.shatter": {
+    "sounds": [
+      {
+        "name": "qrx-client:killfx/shatter"
+      }
+    ]
+  },
+  "killfx.supernova": {
+    "sounds": [
+      {
+        "name": "qrx-client:killfx/supernova"
+      }
+    ]
+  },
+  "killfx.thunder": {
+    "sounds": [
+      {
+        "name": "qrx-client:killfx/thunder"
+      }
+    ]
+  },
+  "killfx.tornado": {
+    "sounds": [
+      {
+        "name": "qrx-client:killfx/tornado"
+      }
+    ]
+  },
+  "killfx.voxelbreak": {
+    "sounds": [
+      {
+        "name": "qrx-client:killfx/voxelbreak"
+      }
+    ]
+  },
+  "killfx.lineclear": {
+    "sounds": [
+      {
+        "name": "qrx-client:killfx/lineclear"
+      }
+    ]
+  },
+  "killfx.cuberocket": {
+    "sounds": [
+      {
+        "name": "qrx-client:killfx/cuberocket"
+      }
+    ]
+  },
+  "killfx.gg": {
+    "sounds": [
+      {
+        "name": "qrx-client:killfx/gg"
+      }
+    ]
+  },
+  "killfx.vortex": {
+    "sounds": [
+      {
+        "name": "qrx-client:killfx/vortex"
+      }
+    ]
+  },
+  "music.title_ambient": {
+    "sounds": [
+      {
+        "name": "qrx-client:music/title_ambient",
+        "stream": false
+      }
+    ]
+  },
+  "ui.click": {
+    "sounds": [
+      {
+        "name": "qrx-client:ui/click"
+      },
+      {
+        "name": "qrx-client:ui/click_1"
+      },
+      {
+        "name": "qrx-client:ui/click_2"
+      },
+      {
+        "name": "qrx-client:ui/click_3"
+      },
+      {
+        "name": "qrx-client:ui/click_4"
+      }
+    ]
+  },
+  "ui.game_loaded": {
+    "sounds": [
+      {
+        "name": "qrx-client:ui/game_loaded"
+      }
+    ]
+  },
+  "ui.guide_back": {
+    "sounds": [
+      {
+        "name": "qrx-client:ui/guide_back"
+      },
+      {
+        "name": "qrx-client:ui/guide_back_1"
+      },
+      {
+        "name": "qrx-client:ui/guide_back_2"
+      },
+      {
+        "name": "qrx-client:ui/guide_back_3"
+      },
+      {
+        "name": "qrx-client:ui/guide_back_4"
+      }
+    ]
+  },
+  "ui.guide_done": {
+    "sounds": [
+      {
+        "name": "qrx-client:ui/guide_done"
+      }
+    ]
+  },
+  "ui.guide_next": {
+    "sounds": [
+      {
+        "name": "qrx-client:ui/guide_next"
+      },
+      {
+        "name": "qrx-client:ui/guide_next_1"
+      },
+      {
+        "name": "qrx-client:ui/guide_next_2"
+      },
+      {
+        "name": "qrx-client:ui/guide_next_3"
+      },
+      {
+        "name": "qrx-client:ui/guide_next_4"
+      }
+    ]
+  },
+  "ui.hover": {
+    "sounds": [
+      {
+        "name": "qrx-client:ui/hover"
+      },
+      {
+        "name": "qrx-client:ui/hover_1"
+      },
+      {
+        "name": "qrx-client:ui/hover_2"
+      },
+      {
+        "name": "qrx-client:ui/hover_3"
+      },
+      {
+        "name": "qrx-client:ui/hover_4"
+      }
+    ]
+  },
+  "ui.launch": {
+    "sounds": [
+      {
+        "name": "qrx-client:ui/launch"
+      }
+    ]
+  },
+  "ui.launcher_start": {
+    "sounds": [
+      {
+        "name": "qrx-client:ui/launcher_start"
+      }
+    ]
+  },
+  "ui.menu_close": {
+    "sounds": [
+      {
+        "name": "qrx-client:ui/menu_close"
+      }
+    ]
+  },
+  "ui.menu_open": {
+    "sounds": [
+      {
+        "name": "qrx-client:ui/menu_open"
+      }
+    ]
+  },
+  "ui.pause_close": {
+    "sounds": [
+      {
+        "name": "qrx-client:ui/pause_close"
+      }
+    ]
+  },
+  "ui.pause_open": {
+    "sounds": [
+      {
+        "name": "qrx-client:ui/pause_open"
+      }
+    ]
+  },
+  "ui.slider": {
+    "sounds": [
+      {
+        "name": "qrx-client:ui/slider"
+      },
+      {
+        "name": "qrx-client:ui/slider_1"
+      },
+      {
+        "name": "qrx-client:ui/slider_2"
+      },
+      {
+        "name": "qrx-client:ui/slider_3"
+      },
+      {
+        "name": "qrx-client:ui/slider_4"
+      }
+    ]
+  },
+  "ui.tab": {
+    "sounds": [
+      {
+        "name": "qrx-client:ui/tab"
+      },
+      {
+        "name": "qrx-client:ui/tab_1"
+      },
+      {
+        "name": "qrx-client:ui/tab_2"
+      },
+      {
+        "name": "qrx-client:ui/tab_3"
+      },
+      {
+        "name": "qrx-client:ui/tab_4"
+      }
+    ]
+  },
+  "ui.toggle_off": {
+    "sounds": [
+      {
+        "name": "qrx-client:ui/toggle_off"
+      },
+      {
+        "name": "qrx-client:ui/toggle_off_1"
+      },
+      {
+        "name": "qrx-client:ui/toggle_off_2"
+      },
+      {
+        "name": "qrx-client:ui/toggle_off_3"
+      },
+      {
+        "name": "qrx-client:ui/toggle_off_4"
+      }
+    ]
+  },
+  "ui.toggle_on": {
+    "sounds": [
+      {
+        "name": "qrx-client:ui/toggle_on"
+      },
+      {
+        "name": "qrx-client:ui/toggle_on_1"
+      },
+      {
+        "name": "qrx-client:ui/toggle_on_2"
+      },
+      {
+        "name": "qrx-client:ui/toggle_on_3"
+      },
+      {
+        "name": "qrx-client:ui/toggle_on_4"
+      }
+    ]
+  },
+  "ui.welcome": {
+    "sounds": [
+      {
+        "name": "qrx-client:ui/welcome"
+      }
+    ]
+  },
+  "ui.back": {
+    "sounds": [
+      {
+        "name": "qrx-client:ui/back"
+      },
+      {
+        "name": "qrx-client:ui/back_1"
+      },
+      {
+        "name": "qrx-client:ui/back_2"
+      },
+      {
+        "name": "qrx-client:ui/back_3"
+      },
+      {
+        "name": "qrx-client:ui/back_4"
+      }
+    ]
+  },
+  "ui.page": {
+    "sounds": [
+      {
+        "name": "qrx-client:ui/page"
+      },
+      {
+        "name": "qrx-client:ui/page_1"
+      },
+      {
+        "name": "qrx-client:ui/page_2"
+      },
+      {
+        "name": "qrx-client:ui/page_3"
+      },
+      {
+        "name": "qrx-client:ui/page_4"
+      }
+    ]
+  },
+  "ui.confirm": {
+    "sounds": [
+      {
+        "name": "qrx-client:ui/confirm"
+      },
+      {
+        "name": "qrx-client:ui/confirm_1"
+      },
+      {
+        "name": "qrx-client:ui/confirm_2"
+      },
+      {
+        "name": "qrx-client:ui/confirm_3"
+      },
+      {
+        "name": "qrx-client:ui/confirm_4"
+      }
+    ]
+  },
+  "ui.error": {
+    "sounds": [
+      {
+        "name": "qrx-client:ui/error"
+      }
+    ]
+  },
+  "ui.notify": {
+    "sounds": [
+      {
+        "name": "qrx-client:ui/notify"
+      }
+    ]
+  },
+  "ui.drag": {
+    "sounds": [
+      {
+        "name": "qrx-client:ui/drag"
+      },
+      {
+        "name": "qrx-client:ui/drag_1"
+      },
+      {
+        "name": "qrx-client:ui/drag_2"
+      },
+      {
+        "name": "qrx-client:ui/drag_3"
+      },
+      {
+        "name": "qrx-client:ui/drag_4"
+      }
+    ]
+  },
+  "ui.drop": {
+    "sounds": [
+      {
+        "name": "qrx-client:ui/drop"
+      },
+      {
+        "name": "qrx-client:ui/drop_1"
+      },
+      {
+        "name": "qrx-client:ui/drop_2"
+      },
+      {
+        "name": "qrx-client:ui/drop_3"
+      },
+      {
+        "name": "qrx-client:ui/drop_4"
+      }
+    ]
+  },
+  "ui.expand": {
+    "sounds": [
+      {
+        "name": "qrx-client:ui/expand"
+      },
+      {
+        "name": "qrx-client:ui/expand_1"
+      },
+      {
+        "name": "qrx-client:ui/expand_2"
+      },
+      {
+        "name": "qrx-client:ui/expand_3"
+      },
+      {
+        "name": "qrx-client:ui/expand_4"
+      }
+    ]
+  },
+  "ui.collapse": {
+    "sounds": [
+      {
+        "name": "qrx-client:ui/collapse"
+      },
+      {
+        "name": "qrx-client:ui/collapse_1"
+      },
+      {
+        "name": "qrx-client:ui/collapse_2"
+      },
+      {
+        "name": "qrx-client:ui/collapse_3"
+      },
+      {
+        "name": "qrx-client:ui/collapse_4"
+      }
+    ]
+  },
+  "emote.music.air_guitar": {
+    "sounds": [
+      {
+        "name": "qrx-client:emote/music/air_guitar",
+        "stream": false,
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "emote.music.arm_letters": {
+    "sounds": [
+      {
+        "name": "qrx-client:emote/music/arm_letters",
+        "stream": false,
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "emote.music.dab_groove": {
+    "sounds": [
+      {
+        "name": "qrx-client:emote/music/dab_groove",
+        "stream": false,
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "emote.music.disco_fever": {
+    "sounds": [
+      {
+        "name": "qrx-client:emote/music/disco_fever",
+        "stream": false,
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "emote.music.floorwork": {
+    "sounds": [
+      {
+        "name": "qrx-client:emote/music/floorwork",
+        "stream": false,
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "emote.music.flossing": {
+    "sounds": [
+      {
+        "name": "qrx-client:emote/music/flossing",
+        "stream": false,
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "emote.music.hero_jump": {
+    "sounds": [
+      {
+        "name": "qrx-client:emote/music/hero_jump",
+        "stream": false,
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "emote.music.hype": {
+    "sounds": [
+      {
+        "name": "qrx-client:emote/music/hype",
+        "stream": false,
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "emote.music.jumping_jacks": {
+    "sounds": [
+      {
+        "name": "qrx-client:emote/music/jumping_jacks",
+        "stream": false,
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "emote.music.moonwalk": {
+    "sounds": [
+      {
+        "name": "qrx-client:emote/music/moonwalk",
+        "stream": false,
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "emote.music.robot_dance": {
+    "sounds": [
+      {
+        "name": "qrx-client:emote/music/robot_dance",
+        "stream": false,
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "emote.music.shoot_dance": {
+    "sounds": [
+      {
+        "name": "qrx-client:emote/music/shoot_dance",
+        "stream": false,
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "emote.music.trend_combo": {
+    "sounds": [
+      {
+        "name": "qrx-client:emote/music/trend_combo",
+        "stream": false,
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "emote.music.zen": {
+    "sounds": [
+      {
+        "name": "qrx-client:emote/music/zen",
+        "stream": false,
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "emote.music.zombie_dance": {
+    "sounds": [
+      {
+        "name": "qrx-client:emote/music/zombie_dance",
+        "stream": false,
+        "attenuation_distance": 32
+      }
+    ]
+  }
+}

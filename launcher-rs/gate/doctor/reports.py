@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Turns cached bug reports (read only, ~/.cache/velo-reports*) into cases for run.py --cases: stub mod jars named like
+"""Turns cached bug reports (read only, ~/.cache/qrx-reports*) into cases for run.py --cases: stub mod jars named like
 the report's mod list (id from the file name, packages from the trace that contain the id), the crash and log texts,
 the exit code. Written only into the scratch cache - nothing from a report (names, ids, tokens) goes into the repo.
 Usage: reports.py <output dir> [max cases]"""
@@ -29,7 +29,7 @@ def stub(mod_id, version, packages):
     return buffer.getvalue()
 
 
-files = sorted(set(glob.glob(str(Path.home() / ".cache/velo-reports*/**/*.json*"), recursive=True)))
+files = sorted(set(glob.glob(str(Path.home() / ".cache/qrx-reports*/**/*.json*"), recursive=True)))
 seen, count = set(), 0
 for f in files:
     try:
@@ -50,7 +50,7 @@ for f in files:
     classes = set(m.group(1) for m in re.finditer(r"^\s+at (?:[\w.\-]*/+)?([\w.$]+)\.[\w$<>\-]+\(", text, re.M))
     prefixes = {".".join(c.split(".")[:3]) for c in classes if c.count(".") >= 2}
     case = OUT / f"report_{key}"
-    mods = case / "home/.velo-client-dev/instances/i1/mods"
+    mods = case / "home/.qrx-client-dev/instances/i1/mods"
     mods.mkdir(parents=True)
     for name in d["mods"]:
         if not isinstance(name, str) or "/" in name or "\\" in name or not name.endswith((".jar", ".jar.disabled")):
@@ -61,13 +61,13 @@ for f in files:
         packages = [p for p in prefixes if mod_id.replace("-", "").replace("_", "") in p.lower().replace("_", "")]
         (mods / name).write_bytes(stub(mod_id, "1.0.0", packages))
     for sub in ("resourcepacks", "shaderpacks", "logs"):
-        (case / "home/.velo-client-dev/instances/i1" / sub).mkdir(exist_ok=True)
+        (case / "home/.qrx-client-dev/instances/i1" / sub).mkdir(exist_ok=True)
     for sub in ("config", "cache"):
-        (case / "home/.velo-client-dev" / sub).mkdir(parents=True, exist_ok=True)
-    (case / "home/.velo-client").mkdir(exist_ok=True)
-    (case / "home/.velo-client-dev/config/network.json").write_text('{"serverUrl": ""}')
-    (case / "home/.velo-client-dev/cache/doctor-rules.json").write_text("[]")
-    (case / "home/.velo-client-dev/instances/i1/instance.json").write_text(json.dumps({"id": "i1", "name": "T", "mcVersion": mc, "createdAtEpochMillis": 1}))
+        (case / "home/.qrx-client-dev" / sub).mkdir(parents=True, exist_ok=True)
+    (case / "home/.qrx-client").mkdir(exist_ok=True)
+    (case / "home/.qrx-client-dev/config/network.json").write_text('{"serverUrl": ""}')
+    (case / "home/.qrx-client-dev/cache/doctor-rules.json").write_text("[]")
+    (case / "home/.qrx-client-dev/instances/i1/instance.json").write_text(json.dumps({"id": "i1", "name": "T", "mcVersion": mc, "createdAtEpochMillis": 1}))
     step = {"op": "afterCrash", "exit": int(re.sub(r"[^-0-9]", "", d["system"].get("Exit code", "1")) or 1)}
     if crash:
         (case / "crash.txt").write_text(crash)

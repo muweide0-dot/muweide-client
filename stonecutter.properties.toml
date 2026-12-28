@@ -1,9 +1,9 @@
 # Properties shared across every targeted Minecraft version. Per-version
 # overrides (mappings, Fabric API build, etc.) live in the [version] tables
 # below - see https://stonecutter.kikugie.dev/wiki/config/properties
-mod.id = "velo-client"
+mod.id = "qrx-client"
 mod.name = "QRX_ Client"
-mod.group = "net.veloclient"
+mod.group = "net.qrxclient"
 mod.version = "1.6.3"
 
 deps.fabric_loader = "0.19.5"

@@ -21,7 +21,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import methods, deadcode
 
-CACHE = os.path.expanduser('~/.cache/velo-rs-gate/methods')
+CACHE = os.path.expanduser('~/.cache/qrx-rs-gate/methods')
 os.makedirs(CACHE, exist_ok=True)
 # the list is frozen (methods-baseline.json = what methods.py found before the audit started): methods.py is name-based, so
 # a Rust function named after a Java method (added by this audit) would make that method drop out of its output

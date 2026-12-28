@@ -8,7 +8,7 @@ from pathlib import Path
 from PIL import Image, ImageDraw
 
 ROOT = Path(__file__).resolve().parents[2]
-OUT = ROOT / "src/client/resources/assets/velo-client/textures/icon/nav"
+OUT = ROOT / "src/client/resources/assets/qrx-client/textures/icon/nav"
 SIZE = 56
 K = 16  # supersampling
 U = SIZE * K / 24  # one unit of a 24x24 grid

@@ -4,8 +4,8 @@ set can be tuned and rebuilt in one go:
 
   python3 tools/sounds/make_ui_sounds.py
 
-Writes WAV for the launcher (launcher/src/main/resources/net/veloclient/launcher/sounds/) and mono OGG for the game
-(src/client/resources/assets/velo-client/sounds/ui/). Levels are low on purpose: a hover is barely there, a click is
+Writes WAV for the launcher (launcher/src/main/resources/net/qrxclient/launcher/sounds/) and mono OGG for the game
+(src/client/resources/assets/qrx-client/sounds/ui/). Levels are low on purpose: a hover is barely there, a click is
 a soft tap, only "launch" and "welcome" are a little bigger.
 """
 import os
@@ -16,8 +16,8 @@ import numpy as np
 from scipy.signal import butter, lfilter
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-LAUNCHER = os.path.join(ROOT, "launcher/src/main/resources/net/veloclient/launcher/sounds")
-GAME = os.path.join(ROOT, "src/client/resources/assets/velo-client/sounds/ui")
+LAUNCHER = os.path.join(ROOT, "launcher/src/main/resources/net/qrxclient/launcher/sounds")
+GAME = os.path.join(ROOT, "src/client/resources/assets/qrx-client/sounds/ui")
 SR = 44100
 RNG = np.random.default_rng(7)
 
@@ -357,10 +357,10 @@ def main():
         print(f"{name:15s} {len(takes)} take(s)")
     os.remove(tmp)
     # the game's sounds.json lists every take, Minecraft picks one at random
-    sj = os.path.join(ROOT, "src/client/resources/assets/velo-client/sounds.json")
+    sj = os.path.join(ROOT, "src/client/resources/assets/qrx-client/sounds.json")
     data = json.load(open(sj))
     for name, takes in files.items():
-        data["ui." + name] = {"sounds": [{"name": "velo-client:ui/" + f} for f in takes]}
+        data["ui." + name] = {"sounds": [{"name": "qrx-client:ui/" + f} for f in takes]}
     with open(sj, "w") as out:
         json.dump(data, out, indent=2)
         out.write("\n")

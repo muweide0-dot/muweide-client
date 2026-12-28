@@ -63,7 +63,7 @@ def owner(pcs):
     for mod, fn in fr:
         if LIBGLUE.match(mod) or GLUE.match(fn):
             continue
-        if mod.startswith('velo-launcher'):
+        if mod.startswith('qrx-launcher'):
             if re.match(r'^(Sk|Gr|sk_|skgpu|SkSL|skif|GrGL|skia|\(anonymous namespace\)::Sk|SkTArray|skia_private|SkSurface|SkFont|SkTypeface|SkScaler|SkStrike|SkGlyph|SkPicture|SkRecord|SkCanvas|hb_|FT_|ft_|Fc)', fn):
                 if fn.startswith(('hb_',)):
                     return 'harfbuzz (in binary)', fr
@@ -98,7 +98,7 @@ if os.environ.get('GL_CALLERS'):
     for live, count, o, fr in rows:
         if not o.startswith(os.environ.get("GL_PREFIX", "gl:")):
             continue
-        app = [f for m, f in fr if m.startswith('velo-launcher')]
+        app = [f for m, f in fr if m.startswith('qrx-launcher')]
         key = ' <- '.join(a[:60] for a in app[:int(os.environ.get('GL_CALLERS'))]) or '(no binary frame: ' + ' <- '.join(f'{m[:20]}:{f[:30]}' for m, f in fr[-4:]) + ')'
         g[key] += live; gc[key] += count
     for k, b in g.most_common(30):

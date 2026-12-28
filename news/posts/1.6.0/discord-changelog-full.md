@@ -83,7 +83,7 @@ Someone asked for *everything* that changed in 1.6. Here it is — every detail,
 - Normal browsing keeps your data locally; a Chrome-like **incognito** toggle; Clear Browsing Data; faster page drawing.
 
 ## 🧪 Testers & reports
-- QRX_ Client Tester launcher and in-game `/velo tester` (test plan, reports with screenshots, clips and logs).
+- QRX_ Client Tester launcher and in-game `/qrx tester` (test plan, reports with screenshots, clips and logs).
 - Anonymous performance reports for the first 3 sessions after an update (start-up, FPS, memory, hardware class) so we can see if an update made things slower.
 
 ## 🩺 Doctor & fixes

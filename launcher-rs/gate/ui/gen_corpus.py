@@ -4,9 +4,9 @@ sweep over every selector of launcher.css."""
 import json, os, re
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-CSS = os.path.join(HERE, '../../../launcher/src/main/resources/net/veloclient/launcher/launcher.css')
-THEME = ("-velo-background: rgba(12,10,10,1.000); -velo-surface: rgba(24,10,16,0.670); -velo-surface-2: rgba(255,255,255,0.07);"
-         " -velo-accent: rgba(215,38,45,1.000); -velo-accent-start: rgba(215,38,45,1.000);")
+CSS = os.path.join(HERE, '../../../launcher/src/main/resources/net/qrxclient/launcher/launcher.css')
+THEME = ("-qrx-background: rgba(12,10,10,1.000); -qrx-surface: rgba(24,10,16,0.670); -qrx-surface-2: rgba(255,255,255,0.07);"
+         " -qrx-accent: rgba(215,38,45,1.000); -qrx-accent-start: rgba(215,38,45,1.000);")
 LOREM = "Fabric profile with Sodium, Iris and every QRX_ module switched on, played today for two hours and a bit more."
 
 
@@ -64,7 +64,7 @@ def settings(width):
 
 def tile(name, rarity, price):
     stage = n('StackPane', 'tile-stage', minH=170, prefH=190,
-              style="-fx-background-color: -velo-surface-2; -fx-background-radius: 14 14 0 0;", children=[
+              style="-fx-background-color: -qrx-surface-2; -fx-background-radius: 14 14 0 0;", children=[
                   box(80, 100),
                   n('Region', minH=3, maxH=3, align='BOTTOM_CENTER', style='-fx-background-color: #7DBBFF;'),
                   L('-40%', 'badge badge-new', style='-fx-font-size: 11px;', align='TOP_LEFT', m=10)])
@@ -73,8 +73,8 @@ def tile(name, rarity, price):
         L(name, 't-strong', style='-fx-font-size: 15px;'),
         n('HBox', spacing=6, alignment='CENTER_LEFT', children=[
             L('', minW=17, minH=17, maxW=17, maxH=17, graphic=box(17, 17)),
-            L(price, style="-fx-text-fill: -velo-gold; -fx-font-family: 'Geist'; -fx-font-weight: bold; -fx-font-size: 14px;"),
-            L('2,000', style='-fx-text-fill: -velo-text-3; -fx-strikethrough: true; -fx-font-size: 12px;')])])
+            L(price, style="-fx-text-fill: -qrx-gold; -fx-font-family: 'Geist'; -fx-font-weight: bold; -fx-font-size: 14px;"),
+            L('2,000', style='-fx-text-fill: -qrx-text-3; -fx-strikethrough: true; -fx-font-size: 12px;')])])
     return n('VBox', 'tile motion-card', prefW=240, maxW=240, children=[stage, text])
 
 
@@ -189,12 +189,12 @@ def scrolls():
 def dialogs():
     out = []
     cases = [
-        ('dialog_confirm', n('DialogPane', 'velo-dialog', header='Delete profile', contentText='This removes its mods and worlds. This cannot be undone.', buttons=['OK', 'CANCEL'])),
-        ('dialog_message', n('DialogPane', 'velo-dialog', contentText='Done.', buttons=['OK'])),
-        ('dialog_form', n('DialogPane', 'velo-dialog', header='Add server', buttons=['Save', 'CANCEL'], content=n('VBox', spacing=8, prefW=420, children=[
+        ('dialog_confirm', n('DialogPane', 'qrx-dialog', header='Delete profile', contentText='This removes its mods and worlds. This cannot be undone.', buttons=['OK', 'CANCEL'])),
+        ('dialog_message', n('DialogPane', 'qrx-dialog', contentText='Done.', buttons=['OK'])),
+        ('dialog_form', n('DialogPane', 'qrx-dialog', header='Add server', buttons=['Save', 'CANCEL'], content=n('VBox', spacing=8, prefW=420, children=[
             L('NAME', 'field-label'), n('TextField', prompt='My server'), L('ADDRESS', 'field-label'), n('TextField', text='play.example.net'),
             n('CheckBox', text='Use the server resource pack', selected=True)]))),
-        ('dialog_long', n('DialogPane', 'velo-dialog', header='A very long dialog heading that has to wrap onto a second line to fit', contentText=LOREM + ' ' + LOREM, buttons=['YES', 'NO', 'CANCEL'])),
+        ('dialog_long', n('DialogPane', 'qrx-dialog', header='A very long dialog heading that has to wrap onto a second line to fit', contentText=LOREM + ' ' + LOREM, buttons=['YES', 'NO', 'CANCEL'])),
     ]
     for name, d in cases:
         d['maxW'] = 'pref'

@@ -3,14 +3,14 @@
 # runtime/, <prefix>.png). The Java build ships a jpackage .deb, a tarball for Arch (packaging/aur) and nothing else; this makes
 # the native twins:
 #
-#   velo-client-launcher_<version>_amd64.deb      same file name and PACKAGE NAME as jpackage's, so `apt install ./new.deb` upgrades the
-#                                                 Java package in place. Installs to /opt/velo-client-launcher like jpackage; the old
+#   qrx-client-launcher_<version>_amd64.deb      same file name and PACKAGE NAME as jpackage's, so `apt install ./new.deb` upgrades the
+#                                                 Java package in place. Installs to /opt/qrx-client-launcher like jpackage; the old
 #                                                 `bin/QRX_ Client Launcher` path is a tiny wrapper, so an old menu entry, an old launcher's
 #                                                 "restart after update" and the AUR-style /usr/bin command keep working.
 #   QRX_-Client-<version>-x86_64.AppImage         optional (needs appimagetool: APPIMAGETOOL=<path>); the AppDir is always built and checked
 #
 # usage: package-native-linux.sh <version> [--out <dir>] [--install <dir>]
-# env: VELO_LAUNCHER_DEV=true (tester flavour: package velo-client-tester, "QRX_ Client Tester"), APPIMAGETOOL=<appimagetool binary>
+# env: QRX_LAUNCHER_DEV=true (tester flavour: package qrx-client-tester, "QRX_ Client Tester"), APPIMAGETOOL=<appimagetool binary>
 set -euo pipefail
 version=${1:?usage: package-native-linux.sh <version> [--out dir] [--install dir]}
 shift
@@ -26,10 +26,10 @@ while [ $# -gt 0 ]; do
 	shift
 done
 install=${install:-$out/install-linux-x64}
-[ -x "$install/velo-launcher" ] || { echo "no $install/velo-launcher (run package-native.sh first)" >&2; exit 1; }
+[ -x "$install/qrx-launcher" ] || { echo "no $install/qrx-launcher (run package-native.sh first)" >&2; exit 1; }
 
-pkg=velo-client-launcher; title="QRX_ Client Launcher"; infix=Client
-if [ "${VELO_LAUNCHER_DEV:-}" = true ]; then pkg=velo-client-tester; title="QRX_ Client Tester"; infix=Tester; fi
+pkg=qrx-client-launcher; title="QRX_ Client Launcher"; infix=Client
+if [ "${QRX_LAUNCHER_DEV:-}" = true ]; then pkg=qrx-client-tester; title="QRX_ Client Tester"; infix=Tester; fi
 icon=$install/$pkg.png
 [ -f "$icon" ] || { echo "no $icon" >&2; exit 1; }
 opt=/opt/$pkg
@@ -46,7 +46,7 @@ Exec=$1
 Icon=$pkg
 Terminal=false
 Categories=Game;
-Keywords=minecraft;velo;launcher;
+Keywords=minecraft;qrx;launcher;
 StartupWMClass=$pkg
 DESKTOP
 }
@@ -59,10 +59,10 @@ rm -f "$tree$opt/$pkg.png"
 # jpackage's layout had bin/<App name>: an old menu entry, an old launcher's relaunch (jpackage.app-path) and the user's own shortcuts still point there
 cat > "$tree$opt/bin/$title" <<'WRAP'
 #!/bin/sh
-exec "$(dirname "$(readlink -f "$0")")/../velo-launcher" "$@"
+exec "$(dirname "$(readlink -f "$0")")/../qrx-launcher" "$@"
 WRAP
 chmod 755 "$tree$opt/bin/$title"
-ln -s "$opt/velo-launcher" "$tree/usr/bin/$pkg"
+ln -s "$opt/qrx-launcher" "$tree/usr/bin/$pkg"
 cp "$icon" "$tree/usr/share/icons/hicolor/256x256/apps/$pkg.png"
 desktop "$pkg" > "$tree/usr/share/applications/$pkg.desktop"
 size=$(du -sk "$tree" | cut -f1)
@@ -107,7 +107,7 @@ ln -s "$pkg.png" "$dir/.DirIcon"
 cat > "$dir/AppRun" <<'RUN'
 #!/bin/sh
 here=$(dirname "$(readlink -f "$0")")
-exec "$here/usr/bin/velo-launcher" "$@"
+exec "$here/usr/bin/qrx-launcher" "$@"
 RUN
 chmod 755 "$dir/AppRun"
 if [ -n "${APPIMAGETOOL:-}" ] && [ -x "$APPIMAGETOOL" ]; then

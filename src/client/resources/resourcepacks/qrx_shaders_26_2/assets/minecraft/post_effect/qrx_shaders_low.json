@@ -1,0 +1,56 @@
+{
+	"targets": {
+		"qrx_bloom_a": {
+			"width": 16,
+			"height": 9
+		},
+		"qrx_bloom_b": {
+			"width": 16,
+			"height": 9
+		},
+		"qrx_swap": {}
+	},
+	"passes": [
+		{
+			"vertex_shader": "minecraft:core/screenquad",
+			"fragment_shader": "minecraft:post/qrx_composite",
+			"inputs": [
+				{
+					"sampler_name": "In",
+					"target": "minecraft:main"
+				},
+				{
+					"sampler_name": "Bloom",
+					"target": "qrx_bloom_a",
+					"bilinear": true
+				}
+			],
+			"output": "qrx_swap"
+		},
+		{
+			"vertex_shader": "minecraft:core/screenquad",
+			"fragment_shader": "minecraft:post/blit",
+			"inputs": [
+				{
+					"sampler_name": "In",
+					"target": "qrx_swap"
+				}
+			],
+			"output": "minecraft:main",
+			"uniforms": {
+				"BlitConfig": [
+					{
+						"name": "ColorModulate",
+						"type": "vec4",
+						"value": [
+							1.0,
+							1.0,
+							1.0,
+							1.0
+						]
+					}
+				]
+			}
+		}
+	]
+}

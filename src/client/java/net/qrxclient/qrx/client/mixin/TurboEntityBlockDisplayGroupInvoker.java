@@ -1,0 +1,21 @@
+package net.qrxclient.qrx.client.mixin;
+
+import org.spongepowered.asm.mixin.Mixin;
+//? if >=26.2 {
+/*import org.spongepowered.asm.mixin.gen.Invoker;
+*///?}
+
+/** QRX_ GPU block displays (26.2+): calls the private render-type group's builder from {@link TurboEntityBlockDisplayCaptureMixin}. */
+//? if >=26.2 {
+/*@Mixin(targets = "net.minecraft.client.renderer.feature.RenderTypeFeatureRenderer$Group")
+public interface TurboEntityBlockDisplayGroupInvoker {
+
+	@Invoker("getVertexBuilder")
+	com.mojang.blaze3d.vertex.VertexConsumer qrx$vertexBuilder(net.minecraft.client.renderer.rendertype.RenderType type);
+}
+*///?} else {
+@Mixin(targets = "net.minecraft.client.MinecraftClient")
+public interface TurboEntityBlockDisplayGroupInvoker {
+	// 26.2+ only (QrxMixinPlugin skips it elsewhere).
+}
+//?}

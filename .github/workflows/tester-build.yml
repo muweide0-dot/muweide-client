@@ -40,7 +40,7 @@ jobs:
         os: [ubuntu-latest, windows-latest, macos-latest, macos-15-intel]
     runs-on: ${{ matrix.os }}
     env:
-      VELO_SERVER: https://api.qrx.invalid
+      QRX_SERVER: https://api.qrx.invalid
     steps:
       - uses: actions/checkout@v4
 
@@ -59,16 +59,16 @@ jobs:
 
       - name: Build the dev mod jars (everything in development)
         shell: bash
-        run: ./gradlew :1.21.1:build :1.21.4:build :1.21.10:build :1.21.11:build :26.1:build :26.2:build :26.3:build :26.4:build -PveloDev=true -PtesterVersion="$TESTER_VERSION" -x test --max-workers=2 -q || ./gradlew :1.21.1:build :1.21.4:build :1.21.10:build :1.21.11:build :26.1:build :26.2:build :26.3:build :26.4:build -PveloDev=true -PtesterVersion="$TESTER_VERSION" -x test --max-workers=2 -q
+        run: ./gradlew :1.21.1:build :1.21.4:build :1.21.10:build :1.21.11:build :26.1:build :26.2:build :26.3:build :26.4:build -PqrxDev=true -PtesterVersion="$TESTER_VERSION" -x test --max-workers=2 -q || ./gradlew :1.21.1:build :1.21.4:build :1.21.10:build :1.21.11:build :26.1:build :26.2:build :26.3:build :26.4:build -PqrxDev=true -PtesterVersion="$TESTER_VERSION" -x test --max-workers=2 -q
 
       - name: Build the QRX_ Client Tester launcher
         shell: bash
-        run: ./gradlew :launcher:jpackageDist -PveloDev=true -PlauncherVersion="$TESTER_VERSION" -q
+        run: ./gradlew :launcher:jpackageDist -PqrxDev=true -PlauncherVersion="$TESTER_VERSION" -q
 
       - name: Upload to the QRX_ server (private)
         shell: bash
         env:
-          TOKEN: ${{ secrets.VELO_TESTER_UPLOAD_TOKEN }}
+          TOKEN: ${{ secrets.QRX_TESTER_UPLOAD_TOKEN }}
         run: |
           set -euo pipefail
           cd launcher/build/jpackage-dist
@@ -78,7 +78,7 @@ jobs:
             echo "Uploading $name ($(du -h "$f" | cut -f1))"
             curl -fsS --retry 3 --retry-all-errors -X POST -H "X-QRX_-Tester-Token: $TOKEN" \
               -H "Content-Type: application/octet-stream" --data-binary @"$f" \
-              "$VELO_SERVER/v1/admin/tester/file?version=$TESTER_VERSION&name=$name"
+              "$QRX_SERVER/v1/admin/tester/file?version=$TESTER_VERSION&name=$name"
             echo
           done
 
@@ -87,17 +87,17 @@ jobs:
         if: runner.os == 'Linux'
         shell: bash
         env:
-          TOKEN: ${{ secrets.VELO_TESTER_UPLOAD_TOKEN }}
+          TOKEN: ${{ secrets.QRX_TESTER_UPLOAD_TOKEN }}
         run: |
           set -euo pipefail
-          for jar in versions/*/build/libs/velo-client-*-dev+*.jar; do
+          for jar in versions/*/build/libs/qrx-client-*-dev+*.jar; do
             case "$jar" in *-sources.jar) continue;; esac
             mc="${jar##*+}"; mc="${mc%.jar}"
-            name="velo-client-tester-$TESTER_VERSION+$mc.jar"
+            name="qrx-client-tester-$TESTER_VERSION+$mc.jar"
             echo "Uploading $name"
             curl -fsS --retry 3 --retry-all-errors -X POST -H "X-QRX_-Tester-Token: $TOKEN" \
               -H "Content-Type: application/octet-stream" --data-binary @"$jar" \
-              "$VELO_SERVER/v1/admin/tester/file?version=$TESTER_VERSION&name=${name//+/%2B}"
+              "$QRX_SERVER/v1/admin/tester/file?version=$TESTER_VERSION&name=${name//+/%2B}"
             echo
           done
 
@@ -105,10 +105,10 @@ jobs:
         if: runner.os == 'Linux'
         shell: bash
         env:
-          TOKEN: ${{ secrets.VELO_TESTER_UPLOAD_TOKEN }}
+          TOKEN: ${{ secrets.QRX_TESTER_UPLOAD_TOKEN }}
         run: |
           set -euo pipefail
           notes="tester/builds/$TESTER_VERSION.json"
           if [ ! -f "$notes" ]; then echo "No $notes - writing a minimal one"; echo '{"title":"Tester build","changes":[],"test":[]}' > /tmp/notes.json; notes=/tmp/notes.json; fi
           curl -fsS --retry 3 -X POST -H "X-QRX_-Tester-Token: $TOKEN" -H "Content-Type: application/json" \
-            --data-binary @"$notes" "$VELO_SERVER/v1/admin/tester/notes?version=$TESTER_VERSION"
+            --data-binary @"$notes" "$QRX_SERVER/v1/admin/tester/notes?version=$TESTER_VERSION"

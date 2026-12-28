@@ -19,16 +19,16 @@ CI itself, Inno / dmg / `apt install` over the Java package, anything on real Wi
 | # | Do | Verify | Roll back |
 |---|---|---|---|
 | 0.1 | Commit everything (Java bridge, server, panel, bot, workflows, scripts, Rust). Version: bump `mod.version` (stonecutter.properties.toml) **and** `launcherAppVersion` (launcher/build.gradle) to `<v>`: the Java zips are named after the second, the native ones after the tag. `go.sh check` refuses a mismatch | `tools/release/go.sh engine` shows `"release": "native"`, `"tester": "both"` | `git revert` |
-| 0.2 | `tools/server/deploy-server.sh` (server jar; the new policy fields are inert until set). Panel + bot are separate services: `./gradlew :panel:shadowJar :bot:shadowJar`, then `scp panel/build/libs/velo-panel.jar velo-brand:/opt/velo/panel/` and `bot/build/libs/velo-bot.jar` to `/opt/velo/bot/` (`chown root:velo`, `chmod 640`, `systemctl restart velo-panel velo-bot`), as in `tools/server/README.md` | `tools/release/go.sh policy` shows `engine` and `testerEngine`; panel > Updates has a **Launcher engine** card; Discord `/tester` still answers | `deploy-server.sh` keeps the 5 last jars in `/opt/velo/backups/`: copy one back, restart the service |
+| 0.2 | `tools/server/deploy-server.sh` (server jar; the new policy fields are inert until set). Panel + bot are separate services: `./gradlew :panel:shadowJar :bot:shadowJar`, then `scp panel/build/libs/qrx-panel.jar qrx-brand:/opt/qrx/panel/` and `bot/build/libs/qrx-bot.jar` to `/opt/qrx/bot/` (`chown root:qrx`, `chmod 640`, `systemctl restart qrx-panel qrx-bot`), as in `tools/server/README.md` | `tools/release/go.sh policy` shows `engine` and `testerEngine`; panel > Updates has a **Launcher engine** card; Discord `/tester` still answers | `deploy-server.sh` keeps the 5 last jars in `/opt/qrx/backups/`: copy one back, restart the service |
 | 0.3 | `tools/release/native-dry-run.sh` (about 2 min) | `113 ok`, no FAIL | fix, rerun |
-| 0.4 | After the **last** Rust / launcher change: build the release binary once (`cd launcher-rs && CARGO_BUILD_JOBS=4 CARGO_INCREMENTAL=0 cargo build --release -p velo-app`), then `launcher-rs/gate/pipeline/e2e.py --version <the binary's own version, see the Home log line "QRX_ Client Launcher X starting">` (about 3 min, 1.5 GB scratch, window only inside a virtual KWin). Uses the real binary, the Java launcher compiled from the tree | prints `ALL OK`; screenshots in `~/.cache/velo-rs-gate/release-e2e/run/out/` (`home-first-start.png` must be the launcher's Home) | fix the failing step (its log is in `out/`) |
+| 0.4 | After the **last** Rust / launcher change: build the release binary once (`cd launcher-rs && CARGO_BUILD_JOBS=4 CARGO_INCREMENTAL=0 cargo build --release -p qrx-app`), then `launcher-rs/gate/pipeline/e2e.py --version <the binary's own version, see the Home log line "QRX_ Client Launcher X starting">` (about 3 min, 1.5 GB scratch, window only inside a virtual KWin). Uses the real binary, the Java launcher compiled from the tree | prints `ALL OK`; screenshots in `~/.cache/qrx-rs-gate/release-e2e/run/out/` (`home-first-start.png` must be the launcher's Home) | fix the failing step (its log is in `out/`) |
 
 ## 1. Tester round (the owner tests first)
 
 | # | Do | Verify | Roll back |
 |---|---|---|---|
 | 1.1 | Write `tester/builds/<tv>.json` as usual, tag `tester-<tv>`, push. Two workflows run (`Tester Build`, `Tester Build (native)`): both engines' files go to the private server folder | `curl -s https://api.qrx.invalid/v1/tester/builds` (with a tester token or the panel's Testing page): `engines.native` lists `windows-x64, linux-x64, macos-arm64, macos-x64` | delete the tag; the tester server keeps the files, nothing changes for anyone |
-| 1.2 | The Tester launchers update to this build through the Testing page (still Java) | update.log (`<root>/updates/update.log`, root = `~/.velo-client-dev`, `%APPDATA%\VeloClientDev`) | none needed |
+| 1.2 | The Tester launchers update to this build through the Testing page (still Java) | update.log (`<root>/updates/update.log`, root = `~/.qrx-client-dev`, `%APPDATA%\QrxClientDev`) | none needed |
 | 1.3 | Panel > Updates > **Launcher engine**: Testers = *New launcher*, Apply | `tools/release/go.sh policy` -> `"testerEngine": "native"` | Testers = *Java*, Apply (next update check + next start) |
 | 1.4 | **Gate:** on real machines, start the Tester launcher twice: **Windows 10/11, macOS arm64 + Intel, Linux (.deb and tar.gz)**. First start unpacks `launcher-native/` (log `[native]`), the next start is the new launcher (log `[native-hop]`). Check the items of `launcher-rs/PLATFORMS.md` section 5, and: Windows no console window, macOS Dock icon, `.deb` over the Java `.deb` keeps one package. **Windows installer upgrade:** install the Java `QRX_-Client-Setup-<old>.exe`, run `QRX_-Client-Setup-<v>.exe /VERYSILENT /SUPPRESSMSGBOXES` over it (what an old launcher's update does), then start `%LOCALAPPDATA%\Programs\QRX_ Client\QRX_ Client Launcher.exe`: it must open the new launcher (the Inno script keeps a copy under that name for old update scripts) | all pass | do **not** release; keep `tester` at `both`; fix; new tester build |
 
@@ -39,9 +39,9 @@ Do not continue until 1.4 passed on Windows and macOS: in mode `native` they bec
 | # | Do | Verify | Roll back |
 |---|---|---|---|
 | 2.1 | `git status` clean, on `origin/main`; news bundle in `news/posts/<v>/`; `tools/release/go.sh check` | `all in place for v<v>` and `launcher engine mode: native` | fix what it names |
-| 2.2 | `tools/release/go.sh release` (tag + GitHub release with the jars), then `tools/release/go.sh ci` (waits for the CI, checks every asset against mode native: both engines' four app zips + the native installers `QRX_-Client-Setup-<v>.exe`, `velo-client-launcher_<v>_amd64.deb`, `...-linux-x64.tar.gz`, `...-macos-arm64.dmg`, `...-macos-x64.dmg`, and **no** Java installer) | last line `ok: N files, mode native` | before step 2.6 nobody can reach the new files by accident except by the update check: `gh release delete v<v> --cleanup-tag --yes` and fix |
+| 2.2 | `tools/release/go.sh release` (tag + GitHub release with the jars), then `tools/release/go.sh ci` (waits for the CI, checks every asset against mode native: both engines' four app zips + the native installers `QRX_-Client-Setup-<v>.exe`, `qrx-client-launcher_<v>_amd64.deb`, `...-linux-x64.tar.gz`, `...-macos-arm64.dmg`, `...-macos-x64.dmg`, and **no** Java installer) | last line `ok: N files, mode native` | before step 2.6 nobody can reach the new files by accident except by the update check: `gh release delete v<v> --cleanup-tag --yes` and fix |
 | 2.3 | `tools/release/go.sh park` (the **Java** installers go to `https://qrx.invalid/dl/java/v<v>/`, the way back for natively installed players) | `curl -sI https://qrx.invalid/dl/java/v<v>/QRX_-Client-Setup-<v>.exe` -> 200 | none (nothing refers to it) |
-| 2.4 | `tools/release/go.sh mirror` (mirror + `releases.json`) | every printed code is 200; `releases.json mentions the tag: 1`; `curl -s https://qrx.invalid/dl/releases.json \| grep -c native-linux-x64` -> 1 or more | `ssh velo-brand 'rm -rf /var/www/qrx.invalid/dl/v<v>'` and rerun `mirror` |
+| 2.4 | `tools/release/go.sh mirror` (mirror + `releases.json`) | every printed code is 200; `releases.json mentions the tag: 1`; `curl -s https://qrx.invalid/dl/releases.json \| grep -c native-linux-x64` -> 1 or more | `ssh qrx-brand 'rm -rf /var/www/qrx.invalid/dl/v<v>'` and rerun `mirror` |
 | 2.5 | `tools/release/update_aur.sh <v>` (uses `packaging/aur-native` by itself), publish PKGBUILD + .SRCINFO to the AUR as before. Then `tools/release/go.sh addons` and `tools/release/go.sh site` (writes `QRX_-Client-Setup-<v>.exe` as the Windows button and the native tarball start command, deploys the website, commits the bump) | open https://qrx.invalid/download : Windows, macOS (both), `.deb`, `.tar.gz` buttons all 200 (`curl -sIL <link> \| head -1`) | `git revert` the bump commit and `go.sh site` again |
 | 2.6 | **HARD REQUIREMENT: right after 2.4, not days later.** The Java app zip of a mode-native release carries no game jars (`-PgameJars=legacy`, ~30 MB instead of ~360): until the flag flips, players who updated run Java <v>, which can't download a missing QRX_ jar (Play fails for every version its old launcher didn't prefetch). **The switch for everyone.** Panel > Updates > **Launcher engine**: Players = *New launcher*, Apply | `tools/release/go.sh policy` -> `"engine": "native"` | Players = *Java*, Apply: hopped launchers hand back at their next start after the next update check |
 | 2.7 | Optional **force** (see section 3), only after 2.6 | `go.sh policy` shows `minimum` | panel "Don't require anything" |
@@ -58,12 +58,12 @@ way back (and as the game's Java).
     (Saving this form never touches the engine; flipping the engine never touches the minimum.)
   * Without the panel (as for 1.2.6): keep the other fields, set the two new ones, restart (the file is read at start):
     ```
-    ssh velo-brand "sudo python3 - <<'PY'
-    import json; p='/opt/velo/server/data/update-policy.json'; d=json.load(open(p))
+    ssh qrx-brand "sudo python3 - <<'PY'
+    import json; p='/opt/qrx/server/data/update-policy.json'; d=json.load(open(p))
     d['minimum']='<v>'; d['message']='QRX_ Client <v> is out: a faster launcher, same profiles. Updating takes a minute. If it does not start by itself: https://qrx.invalid/download'
     json.dump(d,open(p,'w'))
     PY
-    sudo chown velo-server:velo /opt/velo/server/data/update-policy.json && sudo chmod 600 /opt/velo/server/data/update-policy.json && sudo systemctl restart velo-server"
+    sudo chown qrx-server:qrx /opt/qrx/server/data/update-policy.json && sudo chmod 600 /opt/qrx/server/data/update-policy.json && sudo systemctl restart qrx-server"
     tools/release/go.sh policy
     ```
   * Undo: panel "Don't require anything", or the same with `d['minimum']=None; d['message']=None`.
@@ -88,7 +88,7 @@ way back (and as the game's Java).
 | Native binary dies at once (old system library) | that very start runs Java; twice -> `failed-<v>`, Java until the next release |
 | Window never appears (2 starts, 90 s apart) | `failed-<v>`, Java until the next release |
 | Offline for months on 1.5.x or older | its first update check finds N: zip route if possible, else the native installer (above) |
-| Linux with AUR (`velo-client-launcher-bin`) | the package manager: `update_aur.sh` at 2.5 |
+| Linux with AUR (`qrx-client-launcher-bin`) | the package manager: `update_aur.sh` at 2.5 |
 
 ## 6. What this does not cover
 

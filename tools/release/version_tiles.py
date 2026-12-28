@@ -12,7 +12,7 @@ from mathutils import Vector
 args = sys.argv[sys.argv.index("--") + 1:]
 VERSION, JAR, OUT = args[0], args[1], args[2]
 RW, RH, SAMPLES = (int(args[3]), int(args[4]), int(args[5])) if len(args) > 5 else (1408, 792, 192)
-CACHE = Path(os.environ.get("VELO_TILE_CACHE", "/tmp/velo-tile-tex")) / VERSION
+CACHE = Path(os.environ.get("QRX_TILE_CACHE", "/tmp/qrx-tile-tex")) / VERSION
 CACHE.mkdir(parents=True, exist_ok=True)
 random.seed(hash(VERSION) & 0xFFFF)
 LEGACY = VERSION in ("1.8.9", "1.9.4")

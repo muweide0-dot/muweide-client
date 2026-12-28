@@ -10,7 +10,7 @@
     "Store poses now pose the whole character, not only the wings",
     "Launcher: Theme editor redesigned in glass, readable Create a theme tile, solid toasts and notifications, dropdowns with blur",
     "Customize settings are brought up to date at launcher start (no page visit needed after an update)",
-    "Doctor: knows the inotify limit crash and packs that need a newer Minecraft; /velostaff no longer spams warnings",
+    "Doctor: knows the inotify limit crash and packs that need a newer Minecraft; /qrxstaff no longer spams warnings",
     "Linux .deb now carries the full version (1.6.0.7), so apt updates it",
     "Welcome gift of 1,000 QRX_ Coins is permanent and was paid to everyone who missed it"
   ],

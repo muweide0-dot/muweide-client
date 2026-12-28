@@ -15,7 +15,7 @@ from PIL import Image, ImageDraw
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
-ASSETS = ROOT / "src/client/resources/assets/velo-client"
+ASSETS = ROOT / "src/client/resources/assets/qrx-client"
 BOXES = [(-4, -8, -4, 8, 8, 8), (-4, 0, -2, 8, 12, 4), (-3, -2, -2, 4, 12, 4), (-1, -2, -2, 4, 12, 4), (-2, 0, -2, 4, 12, 4),
          (-2, 0, -2, 4, 12, 4)]
 COLOURS = [(222, 180, 140), (40, 180, 190), (200, 150, 120), (200, 150, 120), (70, 60, 170), (90, 80, 190)]

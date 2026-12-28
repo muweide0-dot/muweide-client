@@ -1,4 +1,4 @@
-package net.veloclient.velo.dev.christmas;
+package net.qrxclient.qrx.dev.christmas;
 
 import org.joml.Matrix4f;
 

@@ -6,7 +6,7 @@ cd "$(dirname "${BASH_SOURCE[0]}")/../.."
 python3 - <<'PY'
 import json, re, pathlib
 mods = {}
-root = pathlib.Path("src/client/java/net/veloclient/velo")
+root = pathlib.Path("src/client/java/net/qrxclient/qrx")
 for f in root.rglob("*Module.java"):
     if "preview" in f.parts:  # dev-build-only modules stay unlisted
         continue
@@ -29,11 +29,11 @@ pathlib.Path("dev-site/config.yml").write_text(text, encoding="utf-8")
 PY2
 # the owner panel's 3D NPC preview: the website's try-on viewer
 mkdir -p dev-site/vendor
-cp velo-site/assets/skin3d.js dev-site/skin3d.js
-cp velo-site/assets/vendor/three.module.min.js dev-site/vendor/three.module.min.js
+cp qrx-site/assets/skin3d.js dev-site/skin3d.js
+cp qrx-site/assets/vendor/three.module.min.js dev-site/vendor/three.module.min.js
 # living wing pairs (energy waves) next to it - skin3d.js looks for wings-living/ beside itself
-mkdir -p dev-site/wings-living && cp velo-site/assets/wings-living/* dev-site/wings-living/
+mkdir -p dev-site/wings-living && cp qrx-site/assets/wings-living/* dev-site/wings-living/
 ./gradlew :bridge:build -q
 mkdir -p dev-site/downloads
-cp bridge/build/libs/VeloBridge-*.jar dev-site/downloads/
+cp bridge/build/libs/QrxBridge-*.jar dev-site/downloads/
 ls dev-site/downloads

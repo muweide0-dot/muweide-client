@@ -10,7 +10,7 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 REPO = Path(sys.argv[1])
 OUT = Path(sys.argv[2])
-FONTS = REPO / "launcher/src/main/resources/net/veloclient/launcher/fonts"
+FONTS = REPO / "launcher/src/main/resources/net/qrxclient/launcher/fonts"
 SHOTS = REPO / "news/posts/0.9.7/images"
 W, H = 1600, 976
 RED = (224, 38, 46)
@@ -126,7 +126,7 @@ def main():
     left = Image.new("RGBA", img.size, (0, 0, 0, 0))
 
     d = ImageDraw.Draw(left)
-    logo = Image.open(REPO / "velo-site/assets/logo.png").convert("RGBA").resize((64, 64), Image.LANCZOS)
+    logo = Image.open(REPO / "qrx-site/assets/logo.png").convert("RGBA").resize((64, 64), Image.LANCZOS)
     left.alpha_composite(logo, (90, 92))
     d.text((170, 124), "QRX_ CLIENT", font=font("Sora-Bold.ttf", 30), fill=(244, 244, 246, 255), anchor="lm")
 

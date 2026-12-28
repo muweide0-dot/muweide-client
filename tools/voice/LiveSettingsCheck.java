@@ -1,10 +1,10 @@
-package net.veloclient.velo.client.voice;
+package net.qrxclient.qrx.client.voice;
 
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
 
-/** The launcher edits voice.json while the game runs: the same VoiceConfig instance must follow (run with -Dvelo.bench.config=dir). */
+/** The launcher edits voice.json while the game runs: the same VoiceConfig instance must follow (run with -Dqrx.bench.config=dir). */
 public final class LiveSettingsCheck {
 	static void check(boolean ok, String what) {
 		System.out.println((ok ? "ok   " : "FAIL ") + what);
@@ -14,7 +14,7 @@ public final class LiveSettingsCheck {
 	}
 
 	public static void main(String[] args) throws Exception {
-		Path dir = Path.of(System.getProperty("velo.bench.config"));
+		Path dir = Path.of(System.getProperty("qrx.bench.config"));
 		Files.createDirectories(dir);
 		Files.deleteIfExists(dir.resolve("voice.json"));
 		VoiceConfig c = VoiceConfig.get();

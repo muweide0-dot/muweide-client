@@ -2,7 +2,7 @@
 """Checks the Windows installer script of the native launcher without Inno Setup (it only runs on Windows; if `iscc` is on
 PATH it is run too). What it does:
 
- 1. fills packaging/windows/velo-setup.iss exactly as CI does (packaging/make_iss.py) - for the native launcher and, to
+ 1. fills packaging/windows/qrx-setup.iss exactly as CI does (packaging/make_iss.py) - for the native launcher and, to
     compare, with the Java build's values - and fails on any @TOKEN@ left over
  2. a small ISPP: #define / #ifdef / #endif / {#Name}, so the Native-only part is on in one variant and off in the other
  3. every file the script reads exists: the wizard's bitmaps (every name the [Code] loads, 1x and 2x), the icon, and
@@ -148,7 +148,7 @@ def check_variant(label, text, stage, exe, art_dir, native):
         elif not os.path.exists(src.replace("\\", "/")):
             fail(f"{label}: [Files] Source {src} missing")
     # --- tree the installer would copy: the packaged folder
-    for need in (exe, "resources", "velo-launcher-app.json"):
+    for need in (exe, "resources", "qrx-launcher-app.json"):
         if native and not os.path.exists(os.path.join(stage, need)):
             fail(f"{label}: the installed tree has no {need}")
     # --- icons and uninstall entry point at files of the tree
@@ -215,9 +215,9 @@ def main():
     java_stage = os.path.join(work, "java-tree")
     os.makedirs(java_stage)
     open(os.path.join(java_stage, "QRX_ Client Launcher.exe"), "wb").write(b"MZ")
-    native_text = make_iss.fill(REPO, work, "1.7.0", stage, "modern dark", "velo-launcher.exe", native=True)
+    native_text = make_iss.fill(REPO, work, "1.7.0", stage, "modern dark", "qrx-launcher.exe", native=True)
     java_text = make_iss.fill(REPO, work, "1.7.0", java_stage, "modern dark", "QRX_ Client Launcher.exe", native=False)
-    native = check_variant("native", native_text, stage, "velo-launcher.exe", art, True)
+    native = check_variant("native", native_text, stage, "qrx-launcher.exe", art, True)
     java = check_variant("java", java_text, java_stage, "QRX_ Client Launcher.exe", art, False)
     # --- same Windows entries as the Java installer's
     for key in ("AppId", "AppName", "AppPublisher", "DefaultDirName", "DefaultGroupName", "PrivilegesRequired", "UsePreviousAppDir",
@@ -227,14 +227,14 @@ def main():
     names = lambda v: [(i.get("Name"), i.get("Check")) for i in v["icons"]]  # noqa: E731
     if names(native) != names(java):
         fail(f"shortcut names differ from the Java installer: {names(native)} vs {names(java)}")
-    if native["udi"].replace("velo-launcher.exe", "X") != java["udi"].replace("QRX_ Client Launcher.exe", "X"):
+    if native["udi"].replace("qrx-launcher.exe", "X") != java["udi"].replace("QRX_ Client Launcher.exe", "X"):
         fail("UninstallDisplayIcon differs in shape")
     # --- tokens against launcher/build.gradle
     gradle = open(os.path.join(REPO, "launcher", "build.gradle"), encoding="utf-8").read()
     for token, value in make_iss.TOKENS.items():
         if f'.replace("{token}", "{value}")' not in gradle:
             fail(f'launcher/build.gradle no longer replaces {token} with "{value}" - make_iss.py has drifted')
-    app_name = re.search(r'String appName = veloDev \? "[^"]+" : "([^"]+)"', gradle)
+    app_name = re.search(r'String appName = qrxDev \? "[^"]+" : "([^"]+)"', gradle)
     if not app_name:
         fail("cannot find the Java build's appName in build.gradle")
     else:
@@ -250,8 +250,8 @@ def main():
     # --- the real compiler, if there is one
     iscc = shutil.which("iscc") or shutil.which("ISCC.exe")
     if iscc:
-        open(os.path.join(work, "velo-setup.generated.iss"), "w", encoding="utf-8").write(native_text)
-        run = subprocess.run([iscc, "/Q", os.path.join(work, "velo-setup.generated.iss")], capture_output=True, text=True)
+        open(os.path.join(work, "qrx-setup.generated.iss"), "w", encoding="utf-8").write(native_text)
+        run = subprocess.run([iscc, "/Q", os.path.join(work, "qrx-setup.generated.iss")], capture_output=True, text=True)
         if run.returncode != 0:
             fail("iscc: " + (run.stdout + run.stderr)[-400:])
     if errors:

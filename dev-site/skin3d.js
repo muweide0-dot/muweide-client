@@ -2,7 +2,7 @@
  * Try-on viewer for qrx.invalid: a Minecraft player with 3D skin layers (every overlay pixel a small voxel, like
  * the launcher), wearing a cape (animated GIF, frame by frame), real 3D wings from their .vmesh (flapping around the
  * hinge, like in game), an aura or an emote (the player does it, with its effects). three.js, self-hosted. Exposes
- * window.velo.player3d(container, options).
+ * window.qrx.player3d(container, options).
  */
 import * as THREE from "./vendor/three.module.min.js";
 
@@ -111,7 +111,7 @@ function parseVmesh(buffer) {
 
 /*
  * Wing effects: the game's WingRigs (src/client/.../cosmetics/wings/WingRigs.java, ported number for number to the
- * Rust launcher in launcher-rs/velo-ui/src/wings3d/rigs.rs - this follows that port). Arms that move one by one
+ * Rust launcher in launcher-rs/qrx-ui/src/wings3d/rigs.rs - this follows that port). Arms that move one by one
  * (tentacles writhe, flames lick, feathers flutter, blades fan, shards float, claws flex), glows over parts of the
  * texture in the pair's pattern, particles coming off the wing, polished glints and clockwork gears. Everything is
  * worked out from the time alone. Geometry here is the game's body space (blocks, y down, +z backwards).
@@ -1294,6 +1294,6 @@ async function player3d(container, options) {
 	return { setItem, setItems, setSkin, restartEmote, dispose, pause, turnTo };
 }
 
-window.velo = window.velo || {};
-window.velo.player3d = player3d;
-window.dispatchEvent(new Event("velo:skin3d"));
+window.qrx = window.qrx || {};
+window.qrx.player3d = player3d;
+window.dispatchEvent(new Event("qrx:skin3d"));

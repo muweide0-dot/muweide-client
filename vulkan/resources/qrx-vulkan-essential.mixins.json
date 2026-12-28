@@ -1,0 +1,10 @@
+{
+	"required": false,
+	"minVersion": "0.8",
+	"package": "net.qrxclient.qrx.vk.mixin",
+	"compatibilityLevel": "JAVA_21",
+	"plugin": "net.qrxclient.qrx.vk.mixin.VkMixinPlugin",
+	"client": [
+		"RedirectEssentialMixin"
+	]
+}

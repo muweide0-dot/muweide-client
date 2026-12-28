@@ -41,7 +41,7 @@ stonecutter {
 	}
 }
 
-rootProject.name = "velo-client"
+rootProject.name = "qrx-client"
 
 include("launcher")
 include("server")

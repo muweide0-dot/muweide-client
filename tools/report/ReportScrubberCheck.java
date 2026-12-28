@@ -1,9 +1,9 @@
-import net.veloclient.velo.client.report.ReportScrubber;
+import net.qrxclient.qrx.client.report.ReportScrubber;
 
 /**
  * Checks that nothing private passes ReportScrubber, without the game. Run from the repo root:
  * <pre>
- * D=$(mktemp -d); javac -d $D src/client/java/net/veloclient/velo/client/report/ReportScrubber.java tools/report/ReportScrubberCheck.java \
+ * D=$(mktemp -d); javac -d $D src/client/java/net/qrxclient/qrx/client/report/ReportScrubber.java tools/report/ReportScrubberCheck.java \
  *   && java -cp $D ReportScrubberCheck; rm -rf $D
  * </pre>
  */
@@ -62,7 +62,7 @@ public final class ReportScrubberCheck {
 		kept("sodium 0.8.2+mc1.21.11, iris 1.10.4, Fabric Loader 0.18.0");
 		kept("12:34:56 Screen GameMenuScreen, closed after 2.4 s");
 		kept("\tat java.base@21.0.4/java.lang.Object.wait(Native Method)");
-		kept("\tat net.veloclient.velo.client.hud.HudCanvas.draw(HudCanvas.java:120)");
+		kept("\tat net.qrxclient.qrx.client.hud.HudCanvas.draw(HudCanvas.java:120)");
 		kept("Joined: Server play.example.net, minecraft:overworld");
 		kept("Window 1920x1080 -> 2560x1440");
 		kept("Option render distance: 12 -> 8, by PerformanceBoostModule");

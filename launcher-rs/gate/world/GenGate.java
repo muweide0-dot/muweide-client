@@ -1,4 +1,4 @@
-package net.veloclient.launcher.sandbox;
+package net.qrxclient.launcher.sandbox;
 
 import javafx.application.Platform;
 import javafx.scene.image.Image;

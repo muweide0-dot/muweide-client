@@ -7,7 +7,7 @@ a little different in pitch, timing and noise, so a repeated step never sounds m
 
     python3 tools/cosmetics/emotes/dance_sounds.py [name ...]
 
-Writes assets/velo-client/sounds/emote/<name>_<1..3>.ogg and the sounds.json entries "velo-client:emote.<name>"
+Writes assets/qrx-client/sounds/emote/<name>_<1..3>.ogg and the sounds.json entries "qrx-client:emote.<name>"
 (emote.d_tap, emote.d_stomp, ...).
 """
 import sys
@@ -152,7 +152,7 @@ def main():
                 x = lp(x, SOFTEN[name], 2)
             x = ms.loudness(x, target=TARGET, peak=PEAK)
             ms.write_ogg(x, ms.OUT / f"{name}_{take}.ogg")
-            files.append({"name": f"velo-client:emote/{name}_{take}"})
+            files.append({"name": f"qrx-client:emote/{name}_{take}"})
         entries[f"emote.{name}"] = {"sounds": files}
         print(f"{name:13s} {len(x) / SR:5.2f}s x{TAKES}")
     ms.update_sounds_json(entries)

@@ -108,7 +108,7 @@ ap("ap_map_tint_opaque", {"map": "checker:4:4:#c0c0c0:#c0c0c0", "diffuse": "#ff8
 ap("ap_map_alpha_tint", {"map": "checker:4:4:#ff804080:#ff804080", "diffuse": "#80ff40c0"})
 ap("ap_color_opaque", {"diffuse": "#ff8040"})
 
-# AdventCalendar.Present3D, spelled out (the Rust side builds it with velo_ui::present3d)
+# AdventCalendar.Present3D, spelled out (the Rust side builds it with qrx_ui::present3d)
 def present(name, spin=-28, tilt=0, gift_y=0, scale=(1, 1, 1), lid=(-0.82, 0, 0)):
     spec = "#ffffff59"
     mat = lambda c: {"diffuse": c, "spec": spec, "power": 18}

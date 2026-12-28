@@ -1,4 +1,4 @@
-package net.veloclient.launcher.sandbox;
+package net.qrxclient.launcher.sandbox;
 
 import java.io.DataOutputStream;
 import java.lang.reflect.Method;

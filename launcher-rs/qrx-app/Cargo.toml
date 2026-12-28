@@ -1,0 +1,35 @@
+[package]
+name = "qrx-app"
+version = "0.1.0"
+edition = "2021"
+description = "The QRX_ Client launcher"
+
+[[bin]]
+name = "qrx-launcher"
+path = "src/main.rs"
+
+[features]
+# perf builds: the sampling allocation profiler (`src/alloc_prof.rs`), written at the perf tour's `mem` points
+alloc-prof = []
+
+[dependencies]
+qrx-core = { path = "../qrx-core" }
+qrx-ui = { path = "../qrx-ui" }
+qrx-net = { path = "../qrx-net" }
+qrx-system = { path = "../qrx-system" }
+qrx-doctor = { path = "../qrx-doctor" }
+qrx-world = { path = "../qrx-world" }
+qrx-canvas = { path = "../qrx-canvas" }
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+sha2 = "0.10"
+chrono = "0.4"
+regex = "1"
+zip = { version = "4", default-features = false, features = ["deflate"] }
+anyhow = "1"
+flate2 = "1"
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "gif", "bmp"] }
+rodio = { version = "0.20", default-features = false, features = ["wav"] }
+# party voice chat from the launcher (src/voice.rs): the same cpal rodio uses, libopus built from source (BSD)
+cpal = "0.15"
+opus = "0.4"

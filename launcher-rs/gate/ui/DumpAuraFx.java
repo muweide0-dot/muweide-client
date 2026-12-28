@@ -9,9 +9,9 @@ import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.image.*;
 import javafx.scene.paint.Color;
-import net.veloclient.launcher.ui.AuraFx;
-import net.veloclient.velo.client.cosmetics.aura.AuraEffects;
-import net.veloclient.velo.client.cosmetics.killfx.KillFxEffects;
+import net.qrxclient.launcher.ui.AuraFx;
+import net.qrxclient.qrx.client.cosmetics.aura.AuraEffects;
+import net.qrxclient.qrx.client.cosmetics.killfx.KillFxEffects;
 
 /**
  * AuraFx pixel gate, Java side: AuraFx's own project / draw / silhouette on a seeded emitter (a still as `snapshot`

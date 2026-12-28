@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Synthesises the Store kill effects' sounds (cosmetics/killfx/KillFxEffects - no vanilla sounds, no samples) as
-mono Ogg Vorbis in assets/velo-client/sounds/killfx/<id>.ogg plus their sounds.json entries ("velo-client:killfx.<id>"),
-an MP3 copy for the website (velo-site/assets/killfx) and a small WAV for the launcher (Java Sound plays no MP3).
+mono Ogg Vorbis in assets/qrx-client/sounds/killfx/<id>.ogg plus their sounds.json entries ("qrx-client:killfx.<id>"),
+an MP3 copy for the website (qrx-site/assets/killfx) and a small WAV for the launcher (Java Sound plays no MP3).
 
     python3 tools/cosmetics/killfx/make_sounds.py [id ...]
 
@@ -22,8 +22,8 @@ spec.loader.exec_module(E)
 
 ROOT = HERE.parents[2]
 OUT = E.ASSETS / "sounds/killfx"
-SITE = ROOT / "velo-site/assets/killfx"
-LAUNCHER = ROOT / "launcher/src/main/resources/net/veloclient/launcher/killfx"
+SITE = ROOT / "qrx-site/assets/killfx"
+LAUNCHER = ROOT / "launcher/src/main/resources/net/qrxclient/launcher/killfx"
 SR = E.SR
 RNG = np.random.default_rng(23)
 t_, env, sine, saw, square, noise = E.t_, E.env, E.sine, E.saw, E.square, E.noise
@@ -399,7 +399,7 @@ def main():
         E.write_ogg(x, ogg)
         write_mp3(ogg, SITE / f"{name}.mp3")
         write_wav(ogg, LAUNCHER / f"{name}.wav")
-        entries[f"killfx.{name}"] = {"sounds": [{"name": f"velo-client:killfx/{name}"}]}
+        entries[f"killfx.{name}"] = {"sounds": [{"name": f"qrx-client:killfx/{name}"}]}
         print(f"{name:10s} {len(x) / SR:5.2f}s  {ogg.stat().st_size // 1024} KB")
     E.update_sounds_json(entries)
 

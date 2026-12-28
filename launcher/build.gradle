@@ -21,7 +21,7 @@ javafx {
 }
 
 application {
-	mainClass = 'net.veloclient.launcher.LauncherApp'
+	mainClass = 'net.qrxclient.launcher.LauncherApp'
 	// webp-imageio (RemoteIconLoader) loads a native decoder via System.load()
 	// - silences the JDK's restricted-native-access warning now, and avoids
 	// it becoming a hard failure on a future JDK that blocks this by default.
@@ -46,17 +46,17 @@ test {
 	useJUnitPlatform()
 }
 
-// Bundles each supported Minecraft version's built velo-client jar straight
+// Bundles each supported Minecraft version's built qrx-client jar straight
 // into the launcher's own resources, so it's a fully self-contained app that
 // can always install the right jar into a profile's mods folder without
 // needing the rest of this monorepo checked out alongside it.
 def gameVersions = ["1.21.1", "1.21.4", "1.21.10", "1.21.11", "26.1", "26.2", "26.3"]
-// Dev build (./build-dev.sh / -PveloDev=true): bundles the dev client jars (with src/dev) and runs on its own data folder.
-def veloDev = (findProperty("veloDev") ?: "false").toString().toBoolean()
+// Dev build (./build-dev.sh / -PqrxDev=true): bundles the dev client jars (with src/dev) and runs on its own data folder.
+def qrxDev = (findProperty("qrxDev") ?: "false").toString().toBoolean()
 // -PgameJars=legacy: only the 0.7 MB 1.8.9 jar goes into the launcher, so the Java app zip is ~30 MB instead of ~360. Used by
 // package-launcher.yml in launcher-engine mode native, where the Java launcher is only the bridge to the native one (the Java
 // launcher can't download a missing jar: the server engine flag must flip to native at release time). Tester builds bundle all.
-def bundleAllGameJars = veloDev || (findProperty("gameJars") ?: "all").toString() != "legacy"
+def bundleAllGameJars = qrxDev || (findProperty("gameJars") ?: "all").toString() != "legacy"
 // Resolved eagerly at configuration time (plain java.io.File, not a live
 // Project reference) so the doLast below stays configuration-cache-safe.
 def libsDirs = gameVersions.collectEntries { v -> [(v): rootProject.file("versions/${v}/build/libs")] }
@@ -66,7 +66,7 @@ def legacyDir = rootProject.file("legacy")
 def legacyLibs = new File(legacyDir, "build/libs")
 tasks.register("buildLegacyJar", Exec) {
 	group = "build"
-	description = "Builds the 1.8.9 velo-client jar (legacy/, Ornithe)."
+	description = "Builds the 1.8.9 qrx-client jar (legacy/, Ornithe)."
 	notCompatibleWithConfigurationCache("Runs a separate Gradle build")
 	workingDir legacyDir
 	commandLine(System.getProperty("os.name").toLowerCase().contains("win") ? ["cmd", "/c", "gradlew.bat", "build"] : ["./gradlew", "build"])
@@ -74,11 +74,11 @@ tasks.register("buildLegacyJar", Exec) {
 	inputs.files(new File(legacyDir, "build.gradle"), new File(legacyDir, "gradle.properties"))
 	outputs.dir(legacyLibs)
 }
-def gameJarsOutputDir = gameJarsResourceRoot.map { it.dir("net/veloclient/launcher/gamejars") }
+def gameJarsOutputDir = gameJarsResourceRoot.map { it.dir("net/qrxclient/launcher/gamejars") }
 
 tasks.register("bundleGameJars") {
 	group = "build"
-	description = "Copies each supported Minecraft version's built velo-client jar into launcher resources."
+	description = "Copies each supported Minecraft version's built qrx-client jar into launcher resources."
 	// Selects and copies a sibling project's build output after it builds -
 	// not something the configuration cache can track precisely.
 	notCompatibleWithConfigurationCache("Copies a sibling project's build output jar, resolved after that project builds")
@@ -89,11 +89,11 @@ tasks.register("bundleGameJars") {
 	inputs.dir(legacyLibs)
 	if (bundleAllGameJars) {
 		gameVersions.each { v ->
-			inputs.files(fileTree(libsDirs[v]) { include "velo-client-*.jar", "velo-addons-*.jar"; exclude "*-sources.jar" })
+			inputs.files(fileTree(libsDirs[v]) { include "qrx-client-*.jar", "qrx-addons-*.jar"; exclude "*-sources.jar" })
 		}
 	}
 	// which flavour gets bundled is part of the output (dev and release jars sit side by side in libs/)
-	inputs.property("dev", veloDev)
+	inputs.property("dev", qrxDev)
 	inputs.property("all", bundleAllGameJars)
 	outputs.dir(gameJarsOutputDir)
 	doLast {
@@ -107,10 +107,10 @@ tasks.register("bundleGameJars") {
 		}
 		(bundleAllGameJars ? gameVersions : []).each { v ->
 			def libsDir = libsDirs[v]
-			def matches = libsDir.listFiles({ f -> f.name.startsWith("velo-client-") && f.name.endsWith(".jar") && !f.name.contains("-sources")
-					&& f.name.contains("-dev+") == veloDev } as FileFilter)
+			def matches = libsDir.listFiles({ f -> f.name.startsWith("qrx-client-") && f.name.endsWith(".jar") && !f.name.contains("-sources")
+					&& f.name.contains("-dev+") == qrxDev } as FileFilter)
 			if (matches == null || matches.length == 0) {
-				throw new GradleException("Expected a built velo-client jar for Minecraft ${v} in ${libsDir}, found none")
+				throw new GradleException("Expected a built qrx-client jar for Minecraft ${v} in ${libsDir}, found none")
 			}
 			// After a version bump the previous version's jar is still lying around in libs/ -
 			// the one just built (newest) is the right one.
@@ -120,16 +120,16 @@ tasks.register("bundleGameJars") {
 		// marks the jars that carry QRX_'s own Vulkan renderer (GameJars.hasOwnVulkan)
 		(bundleAllGameJars ? gameVersions : []).each { v ->
 			def marker = new File(outDir, "${v}.vulkan")
-			boolean own = new java.util.zip.ZipFile(new File(outDir, "${v}.jar")).withCloseable { it.getEntry("velo-vulkan.mixins.json") != null }
+			boolean own = new java.util.zip.ZipFile(new File(outDir, "${v}.jar")).withCloseable { it.getEntry("qrx-vulkan.mixins.json") != null }
 			if (own) {
-				marker.text = "velo\n"
+				marker.text = "qrx\n"
 			} else {
 				marker.delete()
 			}
 		}
-		def legacy = legacyLibs.listFiles({ f -> f.name.startsWith("velo-client-") && f.name.endsWith("+mc1.8.9.jar") } as FileFilter)
+		def legacy = legacyLibs.listFiles({ f -> f.name.startsWith("qrx-client-") && f.name.endsWith("+mc1.8.9.jar") } as FileFilter)
 		if (legacy == null || legacy.length == 0) {
-			throw new GradleException("Expected a built 1.8.9 velo-client jar in ${legacyLibs}, found none")
+			throw new GradleException("Expected a built 1.8.9 qrx-client jar in ${legacyLibs}, found none")
 		}
 		new File(outDir, "1.8.9.jar").bytes = legacy.max { it.lastModified() }.bytes
 		// When these jars were bundled - the updater only treats a same-version release as a
@@ -139,7 +139,7 @@ tasks.register("bundleGameJars") {
 }
 
 // Bundles a plain copy of the building JDK's own "java" launcher binary as an
-// ordinary jar resource (net.veloclient.launcher.launch.JavaRuntimeFallback
+// ordinary jar resource (net.qrxclient.launcher.launch.JavaRuntimeFallback
 // reads it back at runtime) - jpackage's bundled runtime doesn't reliably
 // have this binary (see jpackageDist's comment for why patching it in at
 // build/install time turned out to be a dead end), so the app carries its
@@ -155,7 +155,7 @@ tasks.register("bundleJavaRuntimeFallback") {
 	def sourceBinary = new File(binDir, isWindows ? "java.exe" : "java")
 	// javaw.exe too: the game must run as javaw.exe for Discord to recognise Minecraft (game overlay, "Playing Minecraft").
 	def windowedBinary = new File(binDir, "javaw.exe")
-	def outDir = javaRuntimeResourceRoot.map { it.dir("net/veloclient/launcher/javaruntime") }
+	def outDir = javaRuntimeResourceRoot.map { it.dir("net/qrxclient/launcher/javaruntime") }
 	inputs.file(sourceBinary)
 	outputs.dir(outDir)
 	doLast {
@@ -182,21 +182,21 @@ def launcherAppVersion = (project.findProperty("launcherVersion") ?: "1.6.3").to
 // tell it apart from "already installed". MUST NEVER CHANGE, or every
 // future version breaks upgrading again the exact same way.
 // The Tester build is its own app: with the release's upgrade UUID, installing "QRX_ Client Tester" on Windows
-// uninstalled the normal QRX_ Client (2026-12-06 report). Data folders were always separate (VeloClient / VeloClientDev).
-def launcherWindowsUpgradeUuid = veloDev ? "7E1D9C42-5B3A-4F8E-9C61-3A2B8D4E0F17" : "2AC3F105-4C66-4B28-8ABE-B8FF7CCD58EF"
+// uninstalled the normal QRX_ Client (2026-12-06 report). Data folders were always separate (QrxClient / QrxClientDev).
+def launcherWindowsUpgradeUuid = qrxDev ? "7E1D9C42-5B3A-4F8E-9C61-3A2B8D4E0F17" : "2AC3F105-4C66-4B28-8ABE-B8FF7CCD58EF"
 def launcherVersionResourceRoot = layout.buildDirectory.dir("generated/launcherversion")
 
 tasks.register("writeLauncherVersion") {
 	group = "build"
 	description = "Writes launcherAppVersion into a version.properties resource for AppVersion to read at runtime."
-	def outDir = launcherVersionResourceRoot.map { it.dir("net/veloclient/launcher") }
+	def outDir = launcherVersionResourceRoot.map { it.dir("net/qrxclient/launcher") }
 	inputs.property("version", launcherAppVersion)
-	inputs.property("dev", veloDev)
+	inputs.property("dev", qrxDev)
 	outputs.dir(outDir)
 	doLast {
 		def dir = outDir.get().asFile
 		dir.mkdirs()
-		new File(dir, "version.properties").text = "version=${launcherAppVersion}\ndev=${veloDev}\n"
+		new File(dir, "version.properties").text = "version=${launcherAppVersion}\ndev=${qrxDev}\n"
 	}
 }
 
@@ -207,18 +207,18 @@ def wingAssetsResourceRoot = layout.buildDirectory.dir("generated/wings")
 tasks.register("bundleWingAssets", Copy) {
 	group = "build"
 	description = "Copies the mod's 3D wing assets into launcher resources."
-	from(rootProject.file("src/client/resources/assets/velo-client/cosmetics/wings"))
-	from(rootProject.file("src/client/resources/assets/velo-client/textures/cosmetics/wings")) {
+	from(rootProject.file("src/client/resources/assets/qrx-client/cosmetics/wings"))
+	from(rootProject.file("src/client/resources/assets/qrx-client/textures/cosmetics/wings")) {
 		into("textures")
 	}
-	into(wingAssetsResourceRoot.map { it.dir("net/veloclient/launcher/wings") })
+	into(wingAssetsResourceRoot.map { it.dir("net/qrxclient/launcher/wings") })
 }
 // The auras' particle atlas, so the launcher draws the same feathers, petals, wings and ribbons as the game.
 tasks.register("bundleAuraAtlas", Copy) {
 	group = "build"
 	description = "Copies the mod's aura texture atlas into launcher resources."
-	from(rootProject.file("src/client/resources/assets/velo-client/textures/cosmetics/aura")) { include("atlas.png") }
-	into(wingAssetsResourceRoot.map { it.dir("net/veloclient/launcher/aura") })
+	from(rootProject.file("src/client/resources/assets/qrx-client/textures/cosmetics/aura")) { include("atlas.png") }
+	into(wingAssetsResourceRoot.map { it.dir("net/qrxclient/launcher/aura") })
 }
 
 // The auras' animation code is plain Java shared with the mod: compiled into the launcher too, so its
@@ -227,49 +227,49 @@ def auraSourceRoot = layout.buildDirectory.dir("generated/aura-src")
 tasks.register("bundleAuraEffects", Copy) {
 	group = "build"
 	description = "Copies the mod's AuraEffects (plain Java) into launcher sources."
-	from(rootProject.file("src/client/java/net/veloclient/velo/client/cosmetics/aura")) { include("AuraEffects.java") }
-	into(auraSourceRoot.map { it.dir("net/veloclient/velo/client/cosmetics/aura") })
+	from(rootProject.file("src/client/java/net/qrxclient/qrx/client/cosmetics/aura")) { include("AuraEffects.java") }
+	into(auraSourceRoot.map { it.dir("net/qrxclient/qrx/client/cosmetics/aura") })
 }
 // The Store's kill effects too (plain Java, drawn with the auras' sprites).
 tasks.register("bundleKillFxEffects", Copy) {
 	group = "build"
 	description = "Copies the mod's KillFxEffects (plain Java) into launcher sources."
-	from(rootProject.file("src/client/java/net/veloclient/velo/client/cosmetics/killfx")) { include("KillFxEffects.java") }
-	into(auraSourceRoot.map { it.dir("net/veloclient/velo/client/cosmetics/killfx") })
+	from(rootProject.file("src/client/java/net/qrxclient/qrx/client/cosmetics/killfx")) { include("KillFxEffects.java") }
+	into(auraSourceRoot.map { it.dir("net/qrxclient/qrx/client/cosmetics/killfx") })
 }
 // Name Styles too (plain Java): the Locker's previews animate exactly like names in game.
 tasks.register("bundleNameStyles", Copy) {
 	group = "build"
 	description = "Copies the mod's NameStyle + NameStyleEffects (plain Java) into launcher sources."
-	from(rootProject.file("src/client/java/net/veloclient/velo/client/namestyle")) { include("NameStyle.java", "NameStyleEffects.java") }
-	into(auraSourceRoot.map { it.dir("net/veloclient/velo/client/namestyle") })
+	from(rootProject.file("src/client/java/net/qrxclient/qrx/client/namestyle")) { include("NameStyle.java", "NameStyleEffects.java") }
+	into(auraSourceRoot.map { it.dir("net/qrxclient/qrx/client/namestyle") })
 }
 tasks.register("bundleClipCore", Copy) {
 	group = "build"
 	description = "Copies the mod's clip player + FFmpeg tools (plain Java, clips/core) into launcher sources."
-	from(rootProject.file("src/client/java/net/veloclient/velo/client/clips/core")) { include("*.java") }
-	into(auraSourceRoot.map { it.dir("net/veloclient/velo/client/clips/core") })
+	from(rootProject.file("src/client/java/net/qrxclient/qrx/client/clips/core")) { include("*.java") }
+	into(auraSourceRoot.map { it.dir("net/qrxclient/qrx/client/clips/core") })
 }
 // Custom cloak uploads (plain Java): the same cloak detection and picture-to-cloak conversion as the game.
 tasks.register("bundleCapeArt", Copy) {
 	group = "build"
 	description = "Copies the mod's CapeArt (plain Java) into launcher sources."
-	from(rootProject.file("src/client/java/net/veloclient/velo/client/cosmetics/capeart")) { include("CapeArt.java") }
-	into(auraSourceRoot.map { it.dir("net/veloclient/velo/client/cosmetics/capeart") })
+	from(rootProject.file("src/client/java/net/qrxclient/qrx/client/cosmetics/capeart")) { include("CapeArt.java") }
+	into(auraSourceRoot.map { it.dir("net/qrxclient/qrx/client/cosmetics/capeart") })
 }
 // Tentacle and clockwork rigs (plain Java), so the launcher's wings move like the game's.
 tasks.register("bundleWingRigs", Copy) {
 	group = "build"
 	description = "Copies the mod's WingRigs (plain Java) into launcher sources."
-	from(rootProject.file("src/client/java/net/veloclient/velo/client/cosmetics/wings")) { include("WingRigs.java") }
-	into(auraSourceRoot.map { it.dir("net/veloclient/velo/client/cosmetics/wings") })
+	from(rootProject.file("src/client/java/net/qrxclient/qrx/client/cosmetics/wings")) { include("WingRigs.java") }
+	into(auraSourceRoot.map { it.dir("net/qrxclient/qrx/client/cosmetics/wings") })
 }
 // Bodywear colours (plain Java): the same recolouring as the game.
 tasks.register("bundleWearTint", Copy) {
 	group = "build"
 	description = "Copies the mod's WearTint (plain Java) into launcher sources."
-	from(rootProject.file("src/client/java/net/veloclient/velo/client/cosmetics/wear")) { include("WearTint.java") }
-	into(auraSourceRoot.map { it.dir("net/veloclient/velo/client/cosmetics/wear") })
+	from(rootProject.file("src/client/java/net/qrxclient/qrx/client/cosmetics/wear")) { include("WearTint.java") }
+	into(auraSourceRoot.map { it.dir("net/qrxclient/qrx/client/cosmetics/wear") })
 }
 tasks.named("compileJava") { dependsOn("bundleCapeArt", "bundleWingRigs", "bundleWearTint", "bundleAuraEffects", "bundleKillFxEffects", "bundleNameStyles", "bundleClipCore") }
 
@@ -360,12 +360,12 @@ tasks.register("jpackageDist") {
 		boolean isWindows = osName.contains("win")
 		boolean isMac = osName.contains("mac")
 		String installerType = isWindows ? "exe" : (isMac ? "dmg" : "deb")
-		// The tester flavour (-PveloDev=true): "QRX_ Client Tester" - its own app name, so it installs next to the normal
+		// The tester flavour (-PqrxDev=true): "QRX_ Client Tester" - its own app name, so it installs next to the normal
 		// launcher (own folder, start menu entry, Windows product id), its own icon and file names.
-		String logo = veloDev ? "Logo-dev" : "Logo"
+		String logo = qrxDev ? "Logo-dev" : "Logo"
 		File iconFile = isWindows ? new File(rootDir, logo + ".ico") : (isMac ? new File(rootDir, logo + ".icns") : new File(rootDir, logo + ".png"))
-		String appName = veloDev ? "QRX_ Client Tester" : "QRX_ Client Launcher"
-		String filePrefix = veloDev ? "velo-client-tester" : "velo-client-launcher"
+		String appName = qrxDev ? "QRX_ Client Tester" : "QRX_ Client Launcher"
+		String filePrefix = qrxDev ? "qrx-client-tester" : "qrx-client-launcher"
 		// installers take at most three numbers; tester builds are 1.5.1.4 - the full one lives in version.properties
 		// ...except deb/rpm, which take the full number: a tester build 1.6.0.7 is then a different (newer) package than
 		// 1.6.0.3 for apt/dnf, which otherwise answers "already the newest version (1.6.0)" (2026-11-27)
@@ -396,7 +396,7 @@ tasks.register("jpackageDist") {
 				"--vendor", "QRX_ Client",
 				"--description", "Launch Minecraft with your QRX_ Client mod profiles",
 				"--main-jar", jarFile.get().asFile.name,
-				"--main-class", "net.veloclient.launcher.LauncherApp",
+				"--main-class", "net.qrxclient.launcher.LauncherApp",
 				"--icon", iconFile.absolutePath,
 				// Without this, jpackage runs jdeps against only the
 				// launcher's *own* classpath (JavaFX/our own GUI code) to
@@ -451,7 +451,7 @@ tasks.register("jpackageDist") {
 				"--java-options", "-Dprism.maxvram=512m"
 		]
 		// The installer-free update (launch/AppUpdate.java): the app folder's files + a small manifest, as
-		// velo-client-launcher-<version>-app-<platform>.zip. Launchers that already run this version's runtime just
+		// qrx-client-launcher-<version>-app-<platform>.zip. Launchers that already run this version's runtime just
 		// unpack it into their user folder and start from there - no installer, no admin rights, no password prompt.
 		String cpu = System.getProperty("os.arch", "").toLowerCase(Locale.ROOT)
 		String platform = isWindows ? "windows-x64" : isMac ? "macos-" + (cpu.contains("aarch64") || cpu.contains("arm") ? "arm64" : "x64") : "linux-x64"
@@ -468,7 +468,7 @@ tasks.register("jpackageDist") {
 			String manifest = groovy.json.JsonOutput.toJson([version: launcherAppVersion, platform: platform,
 					javaFeature: Runtime.version().feature(), files: staging.listFiles().collect { it.name }.sort(),
 					javaOptions: javaOptions])
-			zip.putNextEntry(new java.util.zip.ZipEntry("velo-launcher-app.json"))
+			zip.putNextEntry(new java.util.zip.ZipEntry("qrx-launcher-app.json"))
 			zip.write(manifest.getBytes("UTF-8"))
 			zip.closeEntry()
 			staging.listFiles().sort { it.name }.each { File f ->
@@ -481,25 +481,25 @@ tasks.register("jpackageDist") {
 			command += ["--win-shortcut", "--win-menu", "--win-dir-chooser", "--win-upgrade-uuid", launcherWindowsUpgradeUuid]
 		}
 		if (isMac) {
-			command += ["--mac-package-identifier", veloDev ? "net.veloclient.tester" : "net.veloclient.launcher", "--mac-package-name", veloDev ? "QRX_ Tester" : "QRX_ Client"]
+			command += ["--mac-package-identifier", qrxDev ? "net.qrxclient.tester" : "net.qrxclient.launcher", "--mac-package-name", qrxDev ? "QRX_ Tester" : "QRX_ Client"]
 		}
 		List<String> appImage = new ArrayList<>(command)
 		if (!isWindows && !isMac) {
 			command += ["--linux-shortcut"]
 		}
 		if (isMac) {
-			buildMacDmg(appImage, dist, launcherAppVersion, packageVersion, appName, filePrefix, veloDev)
+			buildMacDmg(appImage, dist, launcherAppVersion, packageVersion, appName, filePrefix, qrxDev)
 			return
 		}
 		runJpackage(command)
 		if (!isWindows && !isMac) {
 			relaxDebDependencies(dist)
 		}
-		if (isWindows && !veloDev) {
+		if (isWindows && !qrxDev) {
 			buildInnoSetup(appImage, dist, launcherAppVersion, packageVersion, appName, rootDir)
 		}
 		// Linux without dpkg (Arch, Fedora, ...): the same app as a plain folder with its runtime, packed as
-		// velo-client-launcher-<version>-linux-x64.tar.gz - what packaging/aur/PKGBUILD installs to /opt.
+		// qrx-client-launcher-<version>-linux-x64.tar.gz - what packaging/aur/PKGBUILD installs to /opt.
 		if (!isWindows && !isMac) {
 			File imageDir = new File(dist, "app-image")
 			int type = appImage.indexOf("--type")
@@ -548,7 +548,7 @@ void relaxDebDependencies(File dist) {
 	}
 }
 
-// Windows: "QRX_-Client-Setup-<version>.exe" - the branded installer for new players (packaging/windows/velo-setup.iss,
+// Windows: "QRX_-Client-Setup-<version>.exe" - the branded installer for new players (packaging/windows/qrx-setup.iss,
 // Inno Setup 6.6+ for its dark wizard; built with the plain modern one on an older Inno). Per-user, no admin prompt.
 // Built from jpackage's app image of the same files. Skipped (with a note) where Inno Setup isn't installed - the
 // jpackage .exe is built either way, the updater's fallback keeps using that one for its installs.
@@ -580,7 +580,7 @@ void buildInnoSetup(List<String> appImageCommand, File dist, String version, Str
 	if (!app.isDirectory()) {
 		throw new GradleException("jpackage app-image not found at " + app)
 	}
-	String template = new File(rootDir, "packaging/windows/velo-setup.iss").getText("UTF-8")
+	String template = new File(rootDir, "packaging/windows/qrx-setup.iss").getText("UTF-8")
 	String numeric = (packageVersion.tokenize(".") + ["0", "0", "0"]).take(4).join(".")
 	for (String style : ["modern dark", "modern"]) {
 		String iss = template
@@ -595,7 +595,7 @@ void buildInnoSetup(List<String> appImageCommand, File dist, String version, Str
 				.replace("@IMAGES@", new File(rootDir, "packaging/windows").absolutePath)
 				.replace("@SOURCE_DIR@", app.absolutePath)
 				.replace("@STYLE@", style)
-		File script = new File(dist, "velo-setup.generated.iss")
+		File script = new File(dist, "qrx-setup.generated.iss")
 		script.setText(iss, "UTF-8")
 		Process p = new ProcessBuilder(iscc.absolutePath, "/Q", script.absolutePath).redirectErrorStream(true).start()
 		String out = p.inputStream.getText("UTF-8")
@@ -619,7 +619,7 @@ void buildInnoSetup(List<String> appImageCommand, File dist, String version, Str
 // covers every nested binary keeps the bundle's seal consistent, so Gatekeeper shows its normal
 // "unidentified developer" prompt (right-click > Open, or Open Anyway in Privacy & Security) instead
 // of "is damaged and can't be opened". Then the dmg is packed from that signed image and named
-// velo-client-launcher-<version>-macos-<arm64|x64>.dmg - UpdateService picks the asset by that suffix.
+// qrx-client-launcher-<version>-macos-<arm64|x64>.dmg - UpdateService picks the asset by that suffix.
 void buildMacDmg(List<String> appImageCommand, File dist, String version, String packageVersion, String appName, String filePrefix, boolean tester) {
 	String arch = System.getProperty("os.arch", "").toLowerCase(Locale.ROOT)
 	String archSuffix = arch.contains("aarch64") || arch.contains("arm") ? "arm64" : "x64"
@@ -638,7 +638,7 @@ void buildMacDmg(List<String> appImageCommand, File dist, String version, String
 	String jpackageBin = new File(new File(System.getProperty("java.home"), "bin"), "jpackage").absolutePath
 	runJpackage([jpackageBin, "--type", "dmg", "--app-image", app.absolutePath, "--dest", dist.absolutePath,
 			"--name", appName, "--app-version", packageVersion, "--vendor", "QRX_ Client",
-			"--mac-package-identifier", tester ? "net.veloclient.tester" : "net.veloclient.launcher"])
+			"--mac-package-identifier", tester ? "net.qrxclient.tester" : "net.qrxclient.launcher"])
 	File dmg = dist.listFiles().find { it.name.endsWith(".dmg") }
 	if (dmg == null) {
 		throw new GradleException("jpackage produced no .dmg in " + dist)
@@ -681,11 +681,11 @@ void runJpackage(List<String> command) {
 // Dev: exports every aura's Store-card animation as PNG frames (see ui/AuraPreviewExport and
 // tools/cosmetics/export_aura_previews.sh, which turns them into animated WebP for the website and the owner panel).
 tasks.register("auraPreviews", JavaExec) {
-	group = "velo"
+	group = "qrx"
 	description = "Renders aura preview frames with the launcher's own aura renderer."
 	dependsOn("classes")
 	classpath = sourceSets.main.runtimeClasspath
-	mainClass = "net.veloclient.launcher.ui.AuraPreviewExport"
+	mainClass = "net.qrxclient.launcher.ui.AuraPreviewExport"
 	args = [project.findProperty("auraOut") ?: layout.buildDirectory.dir("aura-previews").get().asFile.path, "300", "72"]
 	// -PauraOnly=id,id renders just those.
 	if (project.findProperty("auraOnly")) {

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Differential gate for velo-doctor: the Java Doctor and the Rust one run the same cases (a profile folder plus steps)
+"""Differential gate for qrx-doctor: the Java Doctor and the Rust one run the same cases (a profile folder plus steps)
 and must print the same findings and leave the same files behind.
 
   gate/doctor/run.py                  generate the fixtures and run them
@@ -21,12 +21,12 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 WORKSPACE = HERE.parent.parent
-JAVA_SOURCES = WORKSPACE.parent / "launcher/src/main/java/net/veloclient/launcher/doctor"
-APP = Path(os.environ.get("VELO_GATE_APP") or Path.home() / ".velo-client-dev/launcher-app/1.6.2.2")
+JAVA_SOURCES = WORKSPACE.parent / "launcher/src/main/java/net/qrxclient/launcher/doctor"
+APP = Path(os.environ.get("QRX_GATE_APP") or Path.home() / ".qrx-client-dev/launcher-app/1.6.2.2")
 JDK = Path("/usr/lib/jvm/java-25-amazon-corretto/bin")
-CACHE = Path(os.environ.get("VELO_GATE_DOCTOR_CACHE") or Path.home() / ".cache/velo-rs-gate/velo-doctor")
+CACHE = Path(os.environ.get("QRX_GATE_DOCTOR_CACHE") or Path.home() / ".cache/qrx-rs-gate/qrx-doctor")
 sys.path.insert(0, str(HERE.parent / "lib"))
-import refcache  # noqa: E402   (a case's Java side only runs when its input changed; VELO_GATE_NOCACHE=1 = always run)
+import refcache  # noqa: E402   (a case's Java side only runs when its input changed; QRX_GATE_NOCACHE=1 = always run)
 
 
 def sh(*args, **kw):
@@ -49,7 +49,7 @@ def build():
            launch / "GraphicsApi.java", launch / "GameJars.java", HERE / "DoctorDump.java")
         (classes / ".stamp").write_text(stamp)
     env = dict(os.environ, CARGO_BUILD_JOBS="4")
-    sh(HERE.parent / "lib/cargo-fast", "build", "-q", "-p", "velo-doctor", "--example", "doctor_gate", cwd=WORKSPACE, env=env)
+    sh(HERE.parent / "lib/cargo-fast", "build", "-q", "-p", "qrx-doctor", "--example", "doctor_gate", cwd=WORKSPACE, env=env)
     tls = CACHE / "tls"
     if not (tls / "trust.p12").exists():
         tls.mkdir(exist_ok=True)
@@ -68,7 +68,7 @@ def build():
     (resources / "1.21.11.vulkan").write_text("1")
     # the same marker for Java (a launcher build whose 1.21.11 jar brings QRX_'s own Vulkan renderer): a reference jar built
     # without it would send Java down the VulkanMod / OpenGL branches while Rust gets the marker from `resources`
-    shim = CACHE / "cmp/shim/net/veloclient/launcher/gamejars"
+    shim = CACHE / "cmp/shim/net/qrxclient/launcher/gamejars"
     shim.mkdir(parents=True, exist_ok=True)
     (shim / "1.21.11.vulkan").write_text("1")
     return f"{CACHE / 'cmp/shim'}:{classes}:{classpath}", WORKSPACE / "target/debug/examples/doctor_gate"
@@ -127,7 +127,7 @@ def run_side(side, case, work, classpath, rust, spec):
                         str(CACHE / "tls/key.pem"), "--", *java, "-Dhttps.proxyHost=127.0.0.1", "-Dhttps.proxyPort=PROXY_PORT"]
         else:
             command += java
-        command += ["-cp", classpath, "net.veloclient.launcher.doctor.DoctorDump", str(target)]
+        command += ["-cp", classpath, "net.qrxclient.launcher.doctor.DoctorDump", str(target)]
         if "total_mb" in machine:
             # Java reads total memory from its cgroup limit
             command = ["systemd-run", "--user", "--scope", "-q", "-p", f"MemoryMax={total}M", *command]

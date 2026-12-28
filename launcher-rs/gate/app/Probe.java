@@ -15,10 +15,10 @@ import java.nio.file.Path;
 /** Dev probe: DumpLauncher plus measurements of hand-built nodes inside the launcher's own scene (CSS, fonts) -> <tour folder>/probe.txt. Edit `run`. */
 public class Probe {
 	public static void main(String[] args) throws Exception {
-		Path out = Path.of(System.getProperty("velo.launcherTour"));
+		Path out = Path.of(System.getProperty("qrx.launcherTour"));
 		Thread t = new Thread(() -> {
 			try {
-				Thread.sleep(Long.getLong("velo.probeDelay", 6000));
+				Thread.sleep(Long.getLong("qrx.probeDelay", 6000));
 				Platform.runLater(() -> {
 					StringBuilder sb = new StringBuilder();
 					try {
@@ -63,7 +63,7 @@ public class Probe {
 		holder.setLayoutY(0);
 		holder.setPrefWidth(300);
 		root.getChildren().add(holder);
-		javafx.scene.control.ColorPicker cp = new net.veloclient.launcher.ui.VeloColorPicker(javafx.scene.paint.Color.web("#ff4444"));
+		javafx.scene.control.ColorPicker cp = new net.qrxclient.launcher.ui.QrxColorPicker(javafx.scene.paint.Color.web("#ff4444"));
 		cp.getStyleClass().add("button");
 		cp.setDisable(true);
 		holder.getChildren().add(cp);
@@ -78,13 +78,13 @@ public class Probe {
 				sb.append("  " + sel + ": " + n.getLayoutBounds() + "\n");
 			}
 		}
-		javafx.scene.control.ColorPicker cp2 = new net.veloclient.launcher.ui.VeloColorPicker(javafx.scene.paint.Color.web("#ff4444"));
+		javafx.scene.control.ColorPicker cp2 = new net.qrxclient.launcher.ui.QrxColorPicker(javafx.scene.paint.Color.web("#ff4444"));
 		cp2.getStyleClass().add("button");
 		holder.getChildren().add(cp2);
 		root.applyCss();
 		root.layout();
 		sb.append(String.format("enabled picker pref %.3f%n", cp2.prefWidth(-1)));
-		javafx.scene.control.ColorPicker cp3 = new net.veloclient.launcher.ui.VeloColorPicker(javafx.scene.paint.Color.web("#000000"));
+		javafx.scene.control.ColorPicker cp3 = new net.qrxclient.launcher.ui.QrxColorPicker(javafx.scene.paint.Color.web("#000000"));
 		holder.getChildren().add(cp3);
 		root.applyCss();
 		root.layout();

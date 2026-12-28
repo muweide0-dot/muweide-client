@@ -10,7 +10,7 @@ import javax.tools.*;
  * Translates the mod's plain-Java effect classes (AuraEffects, KillFxEffects - arithmetic, particles, switches) into
  * Rust, keeping Java's types: javac tells the exact type of every expression, so every promotion and conversion is
  * written out. Objects become Rc'd structs with cells, arrays {@code Arr}, lists {@code JList} (see
- * velo-ui/src/effects/java.rs, which also holds java.util.Random bit for bit). Checked number for number by
+ * qrx-ui/src/effects/java.rs, which also holds java.util.Random bit for bit). Checked number for number by
  * gate/ui/effects.sh. Anything it doesn't know stops it; the few methods listed in SKIP are written by hand.
  *
  * usage: java J2R.java <out dir> <AuraEffects.java> <KillFxEffects.java>

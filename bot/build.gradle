@@ -13,7 +13,7 @@ java {
 }
 
 application {
-	mainClass = 'net.veloclient.bot.VeloBot'
+	mainClass = 'net.qrxclient.bot.QrxBot'
 }
 
 dependencies {
@@ -34,7 +34,7 @@ test {
 }
 
 tasks.named('shadowJar') {
-	archiveBaseName.set('velo-bot')
+	archiveBaseName.set('qrx-bot')
 	archiveClassifier.set('')
 	archiveVersion.set('')
 }

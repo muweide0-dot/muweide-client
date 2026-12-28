@@ -9,13 +9,13 @@ plugins {
 // DO NOT set group here - loom-back-compat needs it set before its own
 // plugin application resolves per-node dependencies.
 group = property("mod.group") as String
-// Dev build (./build-dev.sh or -PveloDev=true): unreleased features from src/dev ride inside the client jar, which is
+// Dev build (./build-dev.sh or -PqrxDev=true): unreleased features from src/dev ride inside the client jar, which is
 // versioned "<version>-dev" so it can never be mistaken for a release. Production builds never see src/dev.
-val veloDev = (findProperty("veloDev") as String?)?.toBoolean() == true
+val qrxDev = (findProperty("qrxDev") as String?)?.toBoolean() == true
 // Tester builds (CI passes -PtesterVersion=1.6.0.3 from the tag): the jar and the Fabric mod version carry the tester
 // build, so 1.6.0.1 and 1.6.0.3 are told apart in the file name, the mod list, crash reports and the in-game Tester screen.
 val testerVersion = (findProperty("testerVersion") as String?)?.takeIf { it.isNotBlank() }
-version = "${testerVersion ?: property("mod.version")}${if (veloDev) "-dev" else ""}+${sc.current.version}"
+version = "${testerVersion ?: property("mod.version")}${if (qrxDev) "-dev" else ""}+${sc.current.version}"
 
 base {
 	archivesName.set(property("mod.id") as String)
@@ -44,7 +44,7 @@ loom {
 	splitEnvironmentSourceSets()
 
 	mods {
-		create("velo-client") {
+		create("qrx-client") {
 			sourceSet(sourceSets["main"])
 			sourceSet(sourceSets["client"])
 		}
@@ -57,7 +57,7 @@ fabricApi {
 
 // "QRX_ Client Addons" - the optional second mod holding the experimental singleplayer/minigame
 // modules (src/addon). Compiled against the core mod's own classes + the same Minecraft/Fabric
-// classpath, but packaged into its own jar (velo-addons-<version>.jar) with its own
+// classpath, but packaged into its own jar (qrx-addons-<version>.jar) with its own
 // fabric.mod.json, so players only get those modules if they install that jar too. Stonecutter
 // transforms src/addon per version exactly like src/main and src/client.
 // The Addons are QRX_+ only: their source lives in the private repo muweide0-dot/muweide-client-plus, checked
@@ -70,7 +70,7 @@ val addon: SourceSet = sourceSets.create("addon") {
 	runtimeClasspath += sourceSets["main"].output + sourceSets["client"].output + sourceSets["client"].runtimeClasspath
 }
 
-// src/dev: features still being built (see veloDev above). Always compiled, so it can't rot, but only packed into the
+// src/dev: features still being built (see qrxDev above). Always compiled, so it can't rot, but only packed into the
 // client jar of a dev build.
 val dev: SourceSet = sourceSets.create("dev") {
 	compileClasspath += sourceSets["main"].output + sourceSets["client"].output + sourceSets["client"].compileClasspath
@@ -79,9 +79,9 @@ val dev: SourceSet = sourceSets.create("dev") {
 // QRX_'s own Vulkan renderer: vulkan/java for 1.21.11, vulkan/java261 for 26.1 (26.1's pluggable GpuBackend), both in
 // every build and on by default there; vulkan/shared is the part both use. Outside src/ on purpose: Stonecutter never rewrites it, and no other version
 // compiles it.
-val veloVulkan = sc.current.version == "1.21.11" || sc.current.version == "26.1"
-val vulkanShips = veloVulkan
-if (veloVulkan) {
+val qrxVulkan = sc.current.version == "1.21.11" || sc.current.version == "26.1"
+val vulkanShips = qrxVulkan
+if (qrxVulkan) {
 	val vk261 = sc.current.version == "26.1"
 	val vkSet = sourceSets["client"]
 	vkSet.java.srcDir(rootProject.file("vulkan/shared"))
@@ -138,10 +138,10 @@ if (sc.current.version == "26.3") {
 	sourceSets["client"].java.srcDir(shaderpack263)
 	sourceSets["client"].java.srcDir(rootProject.file("shaderpack/java263"))
 }
-// 26.1 has no Vulkan of its own: the packs run on QRX_'s Vulkan device (vulkan/java261, VeloVkExtras for float targets and
+// 26.1 has no Vulkan of its own: the packs run on QRX_'s Vulkan device (vulkan/java261, QrxVkExtras for float targets and
 // several targets per pass). The shared tree is compiled from a copy whose 26.2-only types (GpuFormat, BindGroupLayout,
 // ColorTargetState, the pipeline builder, pass/encoder/device calls) point at stand-ins in shaderpack/java261/.../compat,
-// per shaderpack/renames-26.1.txt. Terrain/shadow (SodiumTerrain) and entity programs (VeloVkExtras.passHook) run on QRX_'s Vulkan.
+// per shaderpack/renames-26.1.txt. Terrain/shadow (SodiumTerrain) and entity programs (QrxVkExtras.passHook) run on QRX_'s Vulkan.
 if (sc.current.version == "26.1") {
 	val renameFile = rootProject.file("shaderpack/renames-26.1.txt")
 	val shaderpack261 = tasks.register<Sync>("shaderpackSources261") {
@@ -191,7 +191,7 @@ if (sc.current.version == "1.21.11") {
 	}
 	dev.java.srcDir(shaderpack1211)
 }
-if (veloDev) {
+if (qrxDev) {
 	tasks.named<Jar>("jar") { from(dev.output) }
 	// Dev client runs (screenshot tours of dev features) need the dev classes too.
 	tasks.named<JavaExec>("runClient") {
@@ -203,12 +203,12 @@ if (veloDev) {
 		}
 	}
 	// ...and its resources (pet textures, note art) as part of the mod, not just loose classpath files.
-	loom.mods.named("velo-client") { sourceSet(dev) }
+	loom.mods.named("qrx-client") { sourceSet(dev) }
 }
 
 loom {
 	mods {
-		create("velo-addons") {
+		create("qrx-addons") {
 			sourceSet(addon)
 		}
 	}
@@ -226,8 +226,8 @@ tasks.named<JavaExec>("runClient") {
 	// Dev hook: extra JVM flags for the game process only (e.g. a Flight Recorder profile),
 	// without JAVA_TOOL_OPTIONS also hitting the Gradle JVMs.
 	// Dev hook: extra program arguments (e.g. --quickPlaySingleplayer <world>)
-	System.getenv("VELO_RUN_ARGS")?.trim()?.takeIf { it.isNotEmpty() }?.let { args(it.split(" ")) }
-	System.getenv("VELO_RUN_JVM_ARGS")?.trim()?.takeIf { it.isNotEmpty() }?.let { jvmArgs(it.split(" ")) }
+	System.getenv("QRX_RUN_ARGS")?.trim()?.takeIf { it.isNotEmpty() }?.let { args(it.split(" ")) }
+	System.getenv("QRX_RUN_JVM_ARGS")?.trim()?.takeIf { it.isNotEmpty() }?.let { jvmArgs(it.split(" ")) }
 }
 
 dependencies {
@@ -285,8 +285,8 @@ dependencies {
 // vanilla paths there. Everything else (HUD, GUI, PvP, utility modules) runs the same code as on the other versions.
 val mixins264Off = listOf(
 	// Still being ported to 26.4's parameterised pipelines (each comes off this list once it is verified in game)
-	"TurboTerrainOcclusionPassMixin", "VeloShadowPackTerrainMixin",
-	"VeloShadowSodiumMixin", "VeloShadersPackWeatherMixin"
+	"TurboTerrainOcclusionPassMixin", "QrxShadowPackTerrainMixin",
+	"QrxShadowSodiumMixin", "QrxShadersPackWeatherMixin"
 )
 if (sc.current.version == "26.4") {
 	sourceSets["client"].java.exclude(mixins264Off.map { "**/mixin/$it.java" })
@@ -305,10 +305,10 @@ tasks.named<org.gradle.language.jvm.tasks.ProcessResources>("processResources") 
 	inputs.property("version", modVersion)
 	inputs.property("minecraftDependency", minecraftDependency)
 	inputs.property("javaVersion", javaVersion)
-	// The dev build's own mixins (src/dev/resources/velo-dev.mixins.json) are only listed in a dev jar.
-	var devMixins = if (veloDev && rootProject.file("src/dev/resources/velo-dev.mixins.json").exists()) ",\n\t\t\"velo-dev.mixins.json\"" else ""
+	// The dev build's own mixins (src/dev/resources/qrx-dev.mixins.json) are only listed in a dev jar.
+	var devMixins = if (qrxDev && rootProject.file("src/dev/resources/qrx-dev.mixins.json").exists()) ",\n\t\t\"qrx-dev.mixins.json\"" else ""
 	if (vulkanShips) {
-		devMixins += ",\n\t\t\"velo-vulkan.mixins.json\""
+		devMixins += ",\n\t\t\"qrx-vulkan.mixins.json\""
 	}
 	inputs.property("devMixins", devMixins)
 
@@ -329,47 +329,47 @@ tasks.named<ProcessResources>("processClientResources") {
 	}
 	if (sc.current.version == "26.4") {
 		val off = mixins264Off.map { "\"$it\"" }.toSet()
-		filesMatching("velo-client.*mixins.json") {
+		filesMatching("qrx-client.*mixins.json") {
 			filter { line: String -> if (line.trim().trimEnd(',') in off) null else line }
 		}
 	}
 	// the first-person held item outline (1.21.9+ GPU held meshes) imports dynamictransforms.glsl, which 1.21.5 and older lack
 	if (sc.current.parsed < "1.21.5") {
-		exclude("assets/velo-client/shaders/core/held_outline.vsh")
+		exclude("assets/qrx-client/shaders/core/held_outline.vsh")
 	}
 	if (sc.current.parsed < "26.2") {
-		exclude("assets/velo-client/shaders/core/cosmetic*.vsh")
+		exclude("assets/qrx-client/shaders/core/cosmetic*.vsh")
 		// GPU item/model meshes (26.2+) import the same 26.2-only includes: QRX_ 1.5.0 was black / text-less on 1.21.x
-		exclude("assets/velo-client/shaders/core/held_mesh*.vsh")
-		exclude("assets/velo-client/shaders/core/model_mesh*.vsh")
-		exclude("assets/velo-client/shaders/core/text_*mesh*.vsh")
+		exclude("assets/qrx-client/shaders/core/held_mesh*.vsh")
+		exclude("assets/qrx-client/shaders/core/model_mesh*.vsh")
+		exclude("assets/qrx-client/shaders/core/text_*mesh*.vsh")
 	}
 	// GPU text meshes' renderpearl shader: 26.3's jar only
 	if (sc.current.version != "26.3") {
-		exclude("assets/velo-client/shaders/core/text_mesh_rp.vsh")
+		exclude("assets/qrx-client/shaders/core/text_mesh_rp.vsh")
 	}
 	// GPU entities (GpuModelMeshes) run on 26.2 and 26.3, each with its own vertex shader: no other jar ships one (an unused
 	// shader whose import is missing would fail the whole resource reload there)
 	if (sc.current.version != "26.2") {
-		exclude("assets/velo-client/shaders/core/entity_gpu.vsh")
+		exclude("assets/qrx-client/shaders/core/entity_gpu.vsh")
 		// GPU block displays (GpuBlockDisplays): 26.2 only, imports 26.2's sample_lightmap include
-		exclude("assets/velo-client/shaders/core/block_display_gpu.vsh")
+		exclude("assets/qrx-client/shaders/core/block_display_gpu.vsh")
 	}
 	// the 26.1 variant (uniform-buffer windows): only its jar ships it
 	if (sc.current.version != "26.1") {
-		exclude("assets/velo-client/shaders/core/entity_gpu_261.vsh")
-		exclude("assets/velo-client/shaders/core/block_display_gpu_261.vsh")
+		exclude("assets/qrx-client/shaders/core/entity_gpu_261.vsh")
+		exclude("assets/qrx-client/shaders/core/block_display_gpu_261.vsh")
 	}
 	// the 26.3 (renderpearl) variant: #include + explicit locations, only its jar ships it
 	if (sc.current.parsed < "26.3") {
-		exclude("assets/velo-client/shaders/core/entity_gpu_rp.vsh")
-		exclude("assets/velo-client/shaders/core/block_display_gpu_rp.vsh")
+		exclude("assets/qrx-client/shaders/core/entity_gpu_rp.vsh")
+		exclude("assets/qrx-client/shaders/core/block_display_gpu_rp.vsh")
 	}
 	// QRX_ Christmas pack: min_format / max_format are 1.21.9+; older versions get pack_format + supported_formats
 	if (sc.current.parsed < "1.21.9") {
 		val legacyFormat = if (sc.current.version == "1.21.1") "34" else "46"
-		inputs.property("veloChristmasFormat", legacyFormat)
-		filesMatching("resourcepacks/velo_christmas/pack.mcmeta") {
+		inputs.property("qrxChristmasFormat", legacyFormat)
+		filesMatching("resourcepacks/qrx_christmas/pack.mcmeta") {
 			filter { line: String ->
 				when {
 					line.contains("min_format") -> "\t\t\"pack_format\": $legacyFormat, \"supported_formats\": {\"min_inclusive\": $legacyFormat, \"max_inclusive\": 999},"
@@ -382,70 +382,70 @@ tasks.named<ProcessResources>("processClientResources") {
 	// 1.21.4 reads every post chain at resource load, in its own (pre-1.21.5) format: QRX_'s would only log parse errors
 	// there, and the modules using them (Motion Blur, Color Grading, Skybox, Lyrics pulse) are off on 1.21.4.
 	if (sc.current.version == "1.21.4") {
-		exclude("assets/velo-client/post_effect/**")
-		exclude("assets/velo-client/shaders/post/**")
+		exclude("assets/qrx-client/post_effect/**")
+		exclude("assets/qrx-client/shaders/post/**")
 	}
 	// QRX_ Shaders on 26.1 and 1.21.11: the screen passes only (grade, and the light chain without shadow maps) - post chains,
 	// post shaders and includes are the same there as on 26.2 - as their own built-in pack, without the 26.2 pack's core and
 	// Sodium shader overrides (written for 26.2's shader interfaces)
 	if (sc.current.version == "26.1" || sc.current.version == "1.21.11") {
 		val packFormat = if (sc.current.version == "26.1") "84" else "75"
-		inputs.property("veloShadersPostFormat", packFormat)
-		from(rootProject.file("src/client/resources/resourcepacks/velo_shaders_26_2")) {
-			include("assets/minecraft/post_effect/**", "assets/minecraft/shaders/post/**", "assets/velo-client/textures/effect/**", "pack.mcmeta")
-			include(listOf("globals", "velo_lib", "velo_post", "velo_depth").map { "assets/minecraft/shaders/include/$it.glsl" })
+		inputs.property("qrxShadersPostFormat", packFormat)
+		from(rootProject.file("src/client/resources/resourcepacks/qrx_shaders_26_2")) {
+			include("assets/minecraft/post_effect/**", "assets/minecraft/shaders/post/**", "assets/qrx-client/textures/effect/**", "pack.mcmeta")
+			include(listOf("globals", "qrx_lib", "qrx_post", "qrx_depth").map { "assets/minecraft/shaders/include/$it.glsl" })
 			filesMatching("pack.mcmeta") {
 				filter { line: String -> line.replace(Regex("\"(min|max)_format\": \\d+"), "\"$1_format\": $packFormat") }
 			}
-			into("resourcepacks/velo_shaders_post")
+			into("resourcepacks/qrx_shaders_post")
 		}
 		// 1x1 stand-ins for the sun shadow maps the light chain names (no shadow map here: the chain reads it as unused)
-		from(rootProject.file("shaderpack/velo_shaders_post")) {
-			into("resourcepacks/velo_shaders_post")
+		from(rootProject.file("shaderpack/qrx_shaders_post")) {
+			into("resourcepacks/qrx_shaders_post")
 		}
 	}
-	// QRX_ Shaders' built-in pack: each jar ships only the one VeloShadersModule.PACK_NAME registers (26_3 on 26.3+, 26_2
+	// QRX_ Shaders' built-in pack: each jar ships only the one QrxShadersModule.PACK_NAME registers (26_3 on 26.3+, 26_2
 	// below) - both were in every jar (~0.9 MB each, cloud_noise.png twice)
 	if (sc.current.parsed >= "26.3") {
-		exclude("resourcepacks/velo_shaders_26_2/**")
+		exclude("resourcepacks/qrx_shaders_26_2/**")
 	} else {
-		exclude("resourcepacks/velo_shaders_26_3/**")
+		exclude("resourcepacks/qrx_shaders_26_3/**")
 	}
 	// written against 1.21.11's includes: only its jar ships it
 	if (sc.current.version != "1.21.11") {
-		exclude("assets/velo-client/shaders/core/gpu_cosmetic_1211.vsh")
+		exclude("assets/qrx-client/shaders/core/gpu_cosmetic_1211.vsh")
 	}
 	// GPU block displays on 1.21.11 and 1.21.10 (same entity shader there)
 	if (sc.current.version != "1.21.11" && sc.current.version != "1.21.10") {
-		exclude("assets/velo-client/shaders/core/block_display_gpu_1211.vsh")
+		exclude("assets/qrx-client/shaders/core/block_display_gpu_1211.vsh")
 	}
 	// GPU entities on 1.21.10 / 1.21.11 (same entity shaders there)
 	if (sc.current.version != "1.21.11" && sc.current.version != "1.21.10") {
-		exclude("assets/velo-client/shaders/core/entity_gpu_1211.vsh")
+		exclude("assets/qrx-client/shaders/core/entity_gpu_1211.vsh")
 	}
 	// GPU particles (GpuParticles): one vertex shader per renderer generation, each only in its own jar
 	if (sc.current.version != "1.21.11" && sc.current.version != "1.21.10") {
-		exclude("assets/velo-client/shaders/core/particle_gpu_1211.vsh")
+		exclude("assets/qrx-client/shaders/core/particle_gpu_1211.vsh")
 	}
 	if (sc.current.version != "26.1" && sc.current.version != "26.2") {
-		exclude("assets/velo-client/shaders/core/particle_gpu_261.vsh")
+		exclude("assets/qrx-client/shaders/core/particle_gpu_261.vsh")
 	}
 	if (sc.current.parsed < "26.3") {
-		exclude("assets/velo-client/shaders/core/particle_gpu_rp.vsh")
+		exclude("assets/qrx-client/shaders/core/particle_gpu_rp.vsh")
 	}
 	// GPU text (GpuTextMeshes) on 1.21.11: written against its text shaders, only its jar ships it
 	if (sc.current.version != "1.21.11") {
-		exclude("assets/velo-client/shaders/core/gpu_text_1211.vsh")
+		exclude("assets/qrx-client/shaders/core/gpu_text_1211.vsh")
 	}
 	// GPU held items (GpuHeldMeshes): one vertex shader per renderer generation, each only in its own jar
 	if (sc.current.version != "1.21.11" && sc.current.version != "1.21.10") {
-		exclude("assets/velo-client/shaders/core/held_item_1211.vsh")
+		exclude("assets/qrx-client/shaders/core/held_item_1211.vsh")
 	}
 	if (sc.current.version != "26.1") {
-		exclude("assets/velo-client/shaders/core/held_item_261.vsh")
+		exclude("assets/qrx-client/shaders/core/held_item_261.vsh")
 	}
 	if (sc.current.parsed < "26.3") {
-		exclude("assets/velo-client/shaders/core/held_item_rp.vsh")
+		exclude("assets/qrx-client/shaders/core/held_item_rp.vsh")
 	}
 	// the build stops on the mistake the excludes above are there for: a shader whose include this version doesn't have
 	val classpath: FileCollection = sourceSets["client"].compileClasspath
@@ -491,15 +491,15 @@ tasks.named<ProcessResources>("processAddonResources") {
 	filesMatching("fabric.mod.json") {
 		// The add-on reaches into QRX_ Client's own classes, so it's pinned to the exact same build.
 		expand("version" to modVersion, "minecraft_dependency" to minecraftDependency,
-				"java_version" to javaVersion, "velo_client_version" to modVersion)
+				"java_version" to javaVersion, "qrx_client_version" to modVersion)
 	}
 }
 
 val addonJar = tasks.register<Jar>("addonJar") {
 	enabled = hasAddons
 	from(addon.output)
-	from(rootProject.file("LICENSE")) { rename { "${it}_velo-addons" } }
-	archiveBaseName.set("velo-addons")
+	from(rootProject.file("LICENSE")) { rename { "${it}_qrx-addons" } }
+	archiveBaseName.set("qrx-addons")
 	// 1.21.11 still needs Loom's intermediary remap below; 26.1+ ships unobfuscated, so this
 	// plain jar is already the final one there.
 	if (sc.current.parsed < "26.1") {
@@ -512,7 +512,7 @@ if (sc.current.parsed < "26.1") {
 	val remapAddonJar = tasks.register<net.fabricmc.loom.task.RemapJarTask>("remapAddonJar") {
 		enabled = hasAddons
 		inputFile.set(addonJar.flatMap { it.archiveFile })
-		archiveBaseName.set("velo-addons")
+		archiveBaseName.set("qrx-addons")
 		addNestedDependencies.set(false)
 		classpath.from(sourceSets["main"].output, sourceSets["client"].output)
 	}
@@ -572,7 +572,7 @@ tasks.named<Jar>("jar") {
 		mods.from(fileTree(dir) { include("*.jar") }, benchApi, tasks.named(if (tasks.names.contains("remapJar")) "remapJar" else "jar"))
 		runDir.set(layout.projectDirectory.dir("run"))
 		jvmArgs.add("-Djava.awt.headless=false")
-		System.getenv("VELO_RUN_JVM_ARGS")?.trim()?.takeIf { it.isNotEmpty() }?.let { jvmArgs.addAll(it.split(" ")) }
-		System.getenv("VELO_RUN_ARGS")?.trim()?.takeIf { it.isNotEmpty() }?.let { programArgs.addAll(it.split(" ")) }
+		System.getenv("QRX_RUN_JVM_ARGS")?.trim()?.takeIf { it.isNotEmpty() }?.let { jvmArgs.addAll(it.split(" ")) }
+		System.getenv("QRX_RUN_ARGS")?.trim()?.takeIf { it.isNotEmpty() }?.let { programArgs.addAll(it.split(" ")) }
 	}
 }

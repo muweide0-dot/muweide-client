@@ -1,0 +1,27 @@
+[package]
+name = "qrx-net"
+version = "0.1.0"
+edition = "2021"
+description = "QRX_ launcher: sign-in, the QRX_ server APIs, parties and server pings, as the Java launcher does them"
+
+[dependencies]
+qrx-core = { path = "../qrx-core" }
+qrx-system = { path = "../qrx-system" }
+qrx-world = { path = "../qrx-world" }
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order", "float_roundtrip"] }
+ureq = { version = "3", default-features = false, features = ["rustls"] }
+base64 = "0.23"
+sha1 = "0.10"
+sha2 = "0.10"
+getrandom = "0.3"
+ring = "0.17"
+sysinfo = { version = "0.37", default-features = false, features = ["system"] }
+
+[features]
+# Only for gate/net: trust the fake server's own certificate authority. Never enabled in a shipped build.
+gate-ca = []
+
+[[example]]
+name = "net_gate"
+required-features = ["gate-ca"]

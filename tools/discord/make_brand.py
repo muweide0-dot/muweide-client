@@ -18,7 +18,7 @@ from scipy import ndimage
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-FONTS = os.path.join(ROOT, "launcher/src/main/resources/net/veloclient/launcher/fonts")
+FONTS = os.path.join(ROOT, "launcher/src/main/resources/net/qrxclient/launcher/fonts")
 OUT = os.path.join(ROOT, "assets/discord")
 WELCOME_OUT = os.path.join(ROOT, "bot/src/main/resources/welcome")
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""QRX_ Shaders: writes the 26.3 copies of the post shaders and velo_* includes from the 26.2 pack.
+"""QRX_ Shaders: writes the 26.3 copies of the post shaders and qrx_* includes from the 26.2 pack.
 
 26.3 compiles post shaders to SPIR-V through its own preprocessor: #include instead of #moj_import, explicit
 in/out locations, the separate-shader-objects extension, and include guards instead of a #version line in includes.
@@ -8,8 +8,8 @@ not touched. Usage: tools/shaders/sync_26_3.py [--check]
 """
 import os, re, sys
 ROOT = os.path.join(os.path.dirname(__file__), '..', '..', 'src', 'client', 'resources', 'resourcepacks')
-SRC = os.path.join(ROOT, 'velo_shaders_26_2', 'assets', 'minecraft')
-DST = os.path.join(ROOT, 'velo_shaders_26_3', 'assets', 'minecraft')
+SRC = os.path.join(ROOT, 'qrx_shaders_26_2', 'assets', 'minecraft')
+DST = os.path.join(ROOT, 'qrx_shaders_26_3', 'assets', 'minecraft')
 
 def post(text):
     lines = text.split('\n')
@@ -24,7 +24,7 @@ def post(text):
     return '\n'.join(out)
 
 def include(name, text):
-    guard = 'VELO_' + name.upper().replace('.', '_')
+    guard = 'QRX_' + name.upper().replace('.', '_')
     lines = text.split('\n')
     assert lines[0].startswith('#version'), name
     body = '\n'.join(lines[1:]).rstrip('\n')
@@ -34,7 +34,7 @@ check = '--check' in sys.argv
 changed = []
 for sub, conv in (('shaders/post', lambda n, t: post(t)), ('shaders/include', include)):
     for n in sorted(os.listdir(os.path.join(SRC, sub))):
-        if sub.endswith('include') and not n.startswith('velo_'):
+        if sub.endswith('include') and not n.startswith('qrx_'):
             continue
         src = open(os.path.join(SRC, sub, n)).read()
         new = conv(n, src)

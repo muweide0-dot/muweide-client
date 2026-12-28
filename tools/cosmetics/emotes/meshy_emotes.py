@@ -156,7 +156,7 @@ def write_glb(pos, nrm, uvs, idx, png):
     while len(blob) % 4:
         blob += b"\0"
     gltf = {
-        "asset": {"version": "2.0", "generator": "velo meshy_emotes.py"},
+        "asset": {"version": "2.0", "generator": "qrx meshy_emotes.py"},
         "scene": 0, "scenes": [{"nodes": [0]}], "nodes": [{"mesh": 0, "name": "Steve"}],
         "meshes": [{"primitives": [{"attributes": {"POSITION": 0, "NORMAL": 1, "TEXCOORD_0": 2}, "indices": 3, "material": 0}]}],
         "materials": [{"pbrMetallicRoughness": {"baseColorTexture": {"index": 0}, "metallicFactor": 0.0, "roughnessFactor": 1.0}}],

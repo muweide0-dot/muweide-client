@@ -7,7 +7,7 @@ claim against the actual code rather than take our word for it.
 
 ## How to verify this yourself
 
-Every module lives under [`src/client/java/net/veloclient/velo/client/modules/`](src/client/java/net/veloclient/velo/client/modules/)
+Every module lives under [`src/client/java/net/qrxclient/qrx/client/modules/`](src/client/java/net/qrxclient/qrx/client/modules/)
 and every module's outbound behavior is limited to: reading client-local
 state (window size, keyboard/mouse state, entities already sent to and
 rendered by this client) and drawing to the HUD layer. None of them touch
@@ -66,7 +66,7 @@ grep -rn "sendPacket\|ClientPlayerEntity#setVelocity\|noClip" src/
 | World Border Visualizer | Server Tools | Always Safe | Draws a box along `ClientWorld#getWorldBorder()`'s existing bounds — the server-enforced boundary the client already knows about and is already prevented from crossing. |
 | Light Level Overlay | Server Tools | Always Safe | Reads `World#getLightLevel` and the heightmap for already-loaded chunk columns near you and labels them via the same `GizmoDrawing` API vanilla's own debug renderers use. Cannot see through unloaded chunks. |
 | TPS & Tick Graph | Server Tools | Always Safe | On singleplayer/LAN, reads the local `IntegratedServer`'s real tick time (same number vanilla's F3 shows). On a remote server, falls back to `ClientConnection`'s own packet-rate counters rather than guessing at a TPS figure the client was never sent. |
-| Packet Traffic Monitor | Server Tools | Always Safe | A `Mixin` observes `ClientConnection#channelRead0`/`#send` to tally packet counts by class name — see [`ClientConnectionMixin`](src/client/java/net/veloclient/velo/client/mixin/ClientConnectionMixin.java). It only increments counters; it never reads packet fields, cancels, delays, or mutates anything. |
+| Packet Traffic Monitor | Server Tools | Always Safe | A `Mixin` observes `ClientConnection#channelRead0`/`#send` to tally packet counts by class name — see [`ClientConnectionMixin`](src/client/java/net/qrxclient/qrx/client/mixin/ClientConnectionMixin.java). It only increments counters; it never reads packet fields, cancels, delays, or mutates anything. |
 | Particle Debug Overlay | Server Tools | Always Safe | Reads `ParticleManager#getDebugString()` — vanilla's own F3 "P:" line. |
 | Client Log Viewer | Server Tools | Always Safe | A `Log4j2` appender captures this client's own formatted log lines into a bounded ring buffer for in-game viewing/export. Never reads or sends anything beyond this client's own log output. |
 | Command Keybinds | Utility | Always Safe | Sends a normal chat command via `ClientPlayNetworkHandler#sendChatCommand` on a keypress — the exact same client→server message typing the command and pressing Enter produces, just bound to a key. No packet is altered, and it can only send commands, never move the player or touch combat. |
@@ -80,9 +80,9 @@ of "any hitbox/chunk debug rendering" as a blanket policy — not because
 either module provides an advantage. Enable them once you've checked a
 server's rules, or leave Safe Mode on to keep them off automatically.
 
-The [module manifest](src/main/java/net/veloclient/velo/module/ModuleRegistry.java)
+The [module manifest](src/main/java/net/qrxclient/qrx/module/ModuleRegistry.java)
 (`exportManifest()`) writes this same id/category/safety-tag/description data
-to `~/.velo-client/manifest.json` at runtime, so tooling (including a future
+to `~/.qrx-client/manifest.json` at runtime, so tooling (including a future
 launcher UI) reads from the same source of truth as this table — it cannot
 drift out of sync with the code.
 
@@ -125,10 +125,10 @@ indistinguishable from a vanilla client's packets.
   client uses to populate the multiplayer server list) to show MOTD/player
   count/version for servers you add. It only pings addresses you explicitly
   enter, sends no authentication, and is a status-only handshake — see
-  [`ServerPinger`](launcher/src/main/java/net/veloclient/launcher/net/ServerPinger.java).
+  [`ServerPinger`](launcher/src/main/java/net/qrxclient/launcher/net/ServerPinger.java).
   The launcher also implements real Microsoft account sign-in (device-code
   flow → Xbox Live → XSTS → Minecraft Services) — see
-  [`MicrosoftAuth`](launcher/src/main/java/net/veloclient/launcher/auth/MicrosoftAuth.java)
+  [`MicrosoftAuth`](launcher/src/main/java/net/qrxclient/launcher/auth/MicrosoftAuth.java)
   and [README.md](README.md#setting-up-account-sign-in) for the standard,
   publicly-documented endpoints it talks to (login.microsoftonline.com,
   xboxlive.com, api.minecraftservices.com) and why it needs Mojang's

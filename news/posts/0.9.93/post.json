@@ -79,7 +79,7 @@
     {
       "type": "list",
       "items": [
-        "**Save as .litematic** (Ctrl+S) and convert any schematic between .veloschem and .litematic, so friends on Litematica can load your builds. Search when loading (Ctrl+L).",
+        "**Save as .litematic** (Ctrl+S) and convert any schematic between .qrxschem and .litematic, so friends on Litematica can load your builds. Search when loading (Ctrl+L).",
         "Wrong blocks only show where you can see them, and a panel next to your crosshair shows what **should** be there and what you **placed**.",
         "New setting **Show schematic water / lava**."
       ]
@@ -96,7 +96,7 @@
         "The launcher's 3D character shows the outer skin layer in its real colours (it looked greyish).",
         "Title screen: buttons from mods like Flashback's Replays look like the rest of the menu, and the menu shrinks to fit instead of running off small windows.",
         "**GPU Utilization** HUD shows real numbers (it said 0%).",
-        "**/velo toggle <module>** switches any module from chat or a command keybind.",
+        "**/qrx toggle <module>** switches any module from chat or a command keybind.",
         "The launcher uses less memory while it sits in the background.",
         "Anti Farm Lag is now off by default, and its notifications too.",
         "**Discord overlay on Windows** works with the new launcher, and player names above heads no longer vanish from 48 blocks on hologram servers."

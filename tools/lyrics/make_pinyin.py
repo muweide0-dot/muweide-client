@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Builds src/client/resources/assets/velo-client/lyrics/pinyin.bin from the Unicode Unihan database (kMandarin =
+"""Builds src/client/resources/assets/qrx-client/lyrics/pinyin.bin from the Unicode Unihan database (kMandarin =
 the most customary Mandarin reading), for the Lyrics romanizer (Romanizer.java).
 
 Usage: python3 make_pinyin.py <path to Unihan_Readings.txt> <out pinyin.bin>

@@ -1,0 +1,72 @@
+package net.qrxclient.launcher.ui;
+
+import javafx.geometry.Insets;
+import javafx.geometry.Pos;
+import javafx.scene.Node;
+import javafx.scene.control.Label;
+import javafx.scene.image.ImageView;
+import javafx.scene.layout.HBox;
+import net.qrxclient.qrx.client.namestyle.NameStyle;
+import net.qrxclient.launcher.data.NameStyleSetting;
+import net.qrxclient.launcher.data.OgBadgeSetting;
+import net.qrxclient.launcher.data.PlusBadgeSetting;
+
+/**
+ * The name tag over Home's player (2026-11-25 glass launcher): your real badge (OG, QRX_+ or QRX_ - the one others see),
+ * then your name in your QRX_+ Name Style, animated like in game; plain white for everyone else.
+ */
+public final class NameTag {
+
+	private NameTag() {
+	}
+
+	/** Which badge others see on you: "og", "plus" or "qrx". */
+	public static String badge(boolean plus) {
+		if (OgBadgeSetting.eligible() && OgBadgeSetting.use()) {
+			return "og";
+		}
+		return plus && PlusBadgeSetting.show() ? "plus" : "qrx";
+	}
+
+	/** The badge picture, {@code height} px tall (width follows its shape: QRX_+ 1.5:1, the rest 1:1). */
+	public static ImageView badgeImage(String badge, double height) {
+		double ratio = badge.equals("plus") ? 1.5 : 1;
+		ImageView view = new ImageView(UiImages.resource("/net/qrxclient/launcher/images/badges/" + badge + ".png",
+				Math.round(height * ratio * 2), Math.round(height * 2)));
+		view.setFitHeight(height);
+		view.setFitWidth(height * ratio);
+		view.setSmooth(true);
+		return view;
+	}
+
+	public static Node create(String name, boolean plus) {
+		return create(name, badge(plus), plus && NameStyleSetting.enabled());
+	}
+
+	/** Someone else's tag (the party on Home): the plain QRX_ badge - never your own OG / QRX_+ badge or Name Style. */
+	public static Node other(String name) {
+		return create(name, "qrx", false);
+	}
+
+	private static Node create(String name, String badgeId, boolean styled) {
+		ImageView badge = badgeImage(badgeId, 18);
+		Node text;
+		if (styled) {
+			NameStyle style = NameStyleSetting.style();
+			javafx.scene.text.Font measure = javafx.scene.text.Font.font(NamePreview.family(style.font()), javafx.scene.text.FontWeight.BOLD, 19);
+			double width = NamePreview.width((style.iconText().isEmpty() ? "" : style.iconText() + " ") + name, measure) + 14;
+			text = new NamePreview(name, () -> style, 19, Math.min(260, width));
+		} else {
+			Label plain = new Label(name);
+			plain.getStyleClass().add("name-tag-plain");
+			text = plain;
+		}
+		HBox tag = new HBox(7, badge, text);
+		tag.setAlignment(Pos.CENTER);
+		tag.setPadding(new Insets(4, 12, 4, 8));
+		tag.getStyleClass().add("name-tag");
+		tag.setMaxSize(HBox.USE_PREF_SIZE, HBox.USE_PREF_SIZE);
+		tag.setMouseTransparent(true);
+		return tag;
+	}
+}

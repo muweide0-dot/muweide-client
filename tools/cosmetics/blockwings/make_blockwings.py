@@ -25,7 +25,7 @@ SEED = bb2vmesh.SEED
 def find_skin():
     """The owner's equipped skin from the launcher's library (never copied into the repository): (pixels, slim) or (None, False)."""
     import json
-    root = Path.home() / ".velo-client" / "skins"
+    root = Path.home() / ".qrx-client" / "skins"
     try:
         lib = json.loads((root / "library.json").read_text())
         entry = next(s for s in lib["skins"] if s["id"] == lib["equippedId"])

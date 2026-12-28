@@ -7,7 +7,7 @@ docker run -d --name youtrack --restart unless-stopped \
   --security-opt no-new-privileges:true --cap-drop ALL \
   --memory 4g --memory-swap 4g --pids-limit 512 --cpus 2 \
   --log-opt max-size=20m --log-opt max-file=3 \
-  --env-file /etc/velo/youtrack.env \
+  --env-file /etc/qrx/youtrack.env \
   -p 127.0.0.1:8180:8080 \
   -v /opt/youtrack/data:/opt/youtrack/data -v /opt/youtrack/conf:/opt/youtrack/conf \
   -v /opt/youtrack/logs:/opt/youtrack/logs -v /opt/youtrack/backups:/opt/youtrack/backups \

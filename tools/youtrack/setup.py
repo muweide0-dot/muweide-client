@@ -130,12 +130,12 @@ def ideas_project(proto, type_bundle, state_bundle):
     if not found:
         return None
     pid = found[0]
-    velo = [p["id"] for p in yt.get("admin/projects", "id,shortName", "$top=100") if p["shortName"] == PROJECT][0]
+    qrx = [p["id"] for p in yt.get("admin/projects", "id,shortName", "$top=100") if p["shortName"] == PROJECT][0]
     shared_fields(pid, proto, type_bundle, state_bundle)
     suggestion = [v for v in yt.get(f"admin/customFieldSettings/bundles/enum/{type_bundle}/values", "id,name") if v["name"] == "Suggestion"][0]
     attach(pid, proto["Type"], "EnumProjectCustomField", type_bundle, can_be_empty=False, default=[{"id": suggestion["id"]}])
     have = {f["field"]["name"] for f in yt.get(f"admin/projects/{pid}/customFields", "field(name)", "$top=100")}
-    for f in yt.get(f"admin/projects/{velo}/customFields", "id,$type,field(id,name),bundle(id),canBeEmpty,emptyFieldText", "$top=100"):
+    for f in yt.get(f"admin/projects/{qrx}/customFields", "id,$type,field(id,name),bundle(id),canBeEmpty,emptyFieldText", "$top=100"):
         name = f["field"]["name"]
         if name in ("Priority", "Subsystem", "Assignee") and name not in have:
             body = {"$type": f["$type"], "field": {"id": f["field"]["id"]}, "canBeEmpty": f.get("canBeEmpty", True),

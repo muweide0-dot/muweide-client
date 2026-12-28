@@ -2,7 +2,7 @@
 """Puts the exported shields (out/<id>.item.json, written by pixel_shields.py / hd_shields.py) into
 server/cosmetics-seed/seed.json: new items are added (status "testing"), existing ones get their files, model and
 text refreshed with rev + 1 when something changed. The "shields" collection is added when missing. Shields named
-in REMOVED are taken out. VELO_SEED names another seed file to write (the art files are still looked up here).
+in REMOVED are taken out. QRX_SEED names another seed file to write (the art files are still looked up here).
 
     python3 tools/cosmetics/shields/merge_seed.py [id ...]     (all exported ones without arguments)
 """
@@ -13,7 +13,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 FILES = HERE.parents[2] / "server/cosmetics-seed"
-SEED = Path(os.environ.get("VELO_SEED") or FILES / "seed.json")
+SEED = Path(os.environ.get("QRX_SEED") or FILES / "seed.json")
 ORDER = ["lionheart", "blacktide", "drakescale", "hive", "sculkward", "toadstool", "geode"]
 REMOVED = ["shield_ronin"]
 

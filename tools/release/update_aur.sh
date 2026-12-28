@@ -4,8 +4,8 @@
 # Run after CI attached the tarball to the release:   tools/release/update_aur.sh 1.1.3
 # Then publish to the AUR (once: create the package on aur.archlinux.org with your SSH key):
 # <version> native  (or: the launcher-engine.json mode is "native") uses packaging/aur-native/PKGBUILD, the native build's.
-#   git clone ssh://aur@aur.archlinux.org/velo-client-launcher-bin.git /tmp/aur-velo
-#   cp packaging/aur/PKGBUILD packaging/aur/.SRCINFO /tmp/aur-velo/ && cd /tmp/aur-velo && git commit -am "1.1.3" && git push
+#   git clone ssh://aur@aur.archlinux.org/qrx-client-launcher-bin.git /tmp/aur-qrx
+#   cp packaging/aur/PKGBUILD packaging/aur/.SRCINFO /tmp/aur-qrx/ && cd /tmp/aur-qrx && git commit -am "1.1.3" && git push
 set -euo pipefail
 version="${1:?usage: update_aur.sh <version>}"
 here="$(cd "$(dirname "$0")/../.." && pwd)"
@@ -13,7 +13,7 @@ flavour="${2:-}"
 [ -n "$flavour" ] || { [ "$(python3 -c 'import json,sys;print(json.load(open(sys.argv[1]))["release"])' "$here/tools/release/launcher-engine.json")" = native ] && flavour=native || flavour=java; }
 dir="$here/packaging/aur"; [ "$flavour" = native ] && dir="$here/packaging/aur-native"
 echo "AUR package flavour: $flavour ($dir)"
-asset="velo-client-launcher-${version}-linux-x64.tar.gz"
+asset="qrx-client-launcher-${version}-linux-x64.tar.gz"
 url="https://github.com/muweide0-dot/muweide-client/releases/download/v${version}/${asset}"
 
 tmp="$(mktemp -d)"
@@ -21,8 +21,8 @@ trap 'rm -rf "$tmp"' EXIT
 echo "Downloading $url"
 curl -fsSL -o "$tmp/$asset" "$url"
 sum="$(sha256sum "$tmp/$asset" | cut -d' ' -f1)"
-# The folder inside must be velo-client-launcher/ (what package() copies).
-tar -tzf "$tmp/$asset" | head -1 | grep -q '^velo-client-launcher/' || { echo "tarball has no velo-client-launcher/ folder" >&2; exit 1; }
+# The folder inside must be qrx-client-launcher/ (what package() copies).
+tar -tzf "$tmp/$asset" | head -1 | grep -q '^qrx-client-launcher/' || { echo "tarball has no qrx-client-launcher/ folder" >&2; exit 1; }
 
 sed -i -E "s/^pkgver=.*/pkgver=${version}/; s/^pkgrel=.*/pkgrel=1/; s/^sha256sums=.*/sha256sums=('${sum}')/" "$dir/PKGBUILD"
 

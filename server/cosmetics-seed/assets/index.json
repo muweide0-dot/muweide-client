@@ -1333,7 +1333,7 @@
    "item": null
   },
   {
-   "path": "textures/skybox/preview/velo_nebula.png",
+   "path": "textures/skybox/preview/qrx_nebula.png",
    "sha256": "77e007fbfcf89d41c7306a38ad7447ff1b258e78727b7cd1ba4feaf43aa6b4c2",
    "size": 59089,
    "item": null
@@ -1351,7 +1351,7 @@
    "item": null
   },
   {
-   "path": "textures/skybox/velo_nebula.jpg",
+   "path": "textures/skybox/qrx_nebula.jpg",
    "sha256": "a9f07528a74dc36b3f96ef45f26dff8b93894cc42e159e1280d16d89e1f6bb58",
    "size": 663171,
    "item": null

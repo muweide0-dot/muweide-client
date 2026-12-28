@@ -8,7 +8,7 @@ zipfile.time.localtime = lambda *a: time.gmtime(1700000000)
 home = Path(sys.argv[1])
 port = sys.argv[2] if len(sys.argv) > 2 else '9'
 shutil.rmtree(home, ignore_errors=True)
-root = home / '.velo-client-dev'
+root = home / '.qrx-client-dev'
 
 
 def w(path, text='', binary=False):
@@ -52,13 +52,13 @@ w(root / 'saved-profiles' / 'taken.json', '{}')
 # instances with installed-mods registries
 inst = root / 'instances' / 'inst-one'
 w(inst / 'instance.json', json.dumps({'id': 'inst-one', 'name': 'One', 'mcVersion': '1.21.11', 'icon': {'kind': 'BUILTIN', 'value': 'sword'}, 'createdAtEpochMillis': 1700000000000, 'ramMaxMb': 4096}))
-for f in ('a.jar', 'c.jar.disabled', 'velo-client-1.jar', 'fabric-api-0.1.jar', 'loose.jar'):
+for f in ('a.jar', 'c.jar.disabled', 'qrx-client-1.jar', 'fabric-api-0.1.jar', 'loose.jar'):
     w(inst / 'mods' / f, b'x' + f.encode(), True)
 w(inst / 'installed-mods.json', json.dumps([
     {'projectId': 'P1', 'versionId': 'V1', 'filename': 'a.jar', 'title': 'Alpha <mod>', 'description': 'd', 'iconUrl': 'https://x/i.png', 'versionNumber': '1.0', 'projectType': 'mod'},
     {'projectId': 'P2', 'versionId': 'V2', 'filename': 'b.jar', 'title': 'Missing', 'projectType': 'mod'},
     {'projectId': 'P3', 'versionId': 'V3', 'filename': 'c.jar', 'title': 'Charlie', 'projectType': 'mod'},
-    {'projectId': 'P4', 'versionId': 'V4', 'filename': 'velo-client-1.jar', 'title': 'QRX_', 'projectType': 'mod'}, None], indent=2))
+    {'projectId': 'P4', 'versionId': 'V4', 'filename': 'qrx-client-1.jar', 'title': 'QRX_', 'projectType': 'mod'}, None], indent=2))
 w(inst / 'installed-resourcepacks.json', '[{"projectId":"R1","versionId":"RV","filename":"pack.zip","title":"Pack","projectType":"resourcepack"}]')
 w(inst / 'resourcepacks' / 'pack.zip', b'zip', True)
 w(inst / 'applied-modpack.json', '{"projectId":"MP","versionId":"MV","title":"Pack & Co","versionNumber":"2.0","iconUrl":null}')
@@ -69,7 +69,7 @@ w(inst / 'saves' / 'World A' / 'icon.png', png(4, 4), True)
 w(inst / 'saves' / 'World B' / 'level.dat', nbt_level('Beta', 3, 1, 1700000900000), True)
 w(inst / 'saves' / 'Broken' / 'level.dat', b'not gzip', True)
 w(inst / 'saves' / 'NoLevel' / 'x.txt', 'x')
-w(inst / 'saves' / 'World A' / 'datapacks' / '.velo-datapacks.json', '[{"projectId":"D1","versionId":"DV","filename":"d.zip","title":"DP"},{"filename":"x.zip"}]')
+w(inst / 'saves' / 'World A' / 'datapacks' / '.qrx-datapacks.json', '[{"projectId":"D1","versionId":"DV","filename":"d.zip","title":"DP"},{"filename":"x.zip"}]')
 
 # skins
 skins = root / 'skins'
@@ -237,7 +237,7 @@ jar('dup-b.jar', {'id': 'dupe', 'depends': {'minecraft': '*'}})
 jar('lib-module.jar', {'id': 'fabric-rendering-v1'})
 jar('extras.jar', {'id': 'mixinextras'})
 jar('theirs.jar', {'id': 'oneconfig-v1'})
-jar('velo-client-9.jar', {'id': 'velo'})
+jar('qrx-client-9.jar', {'id': 'qrx'})
 jar('foreign.jar', {'id': 'foreign'}, {'com/moonsworth/A.class': 'x'})
 jar('forge-only.jar', None, {'META-INF/mods.toml': 'modId="some_mod"\n'})
 tie = home / '.technic' / 'modpacks' / 'Tie'

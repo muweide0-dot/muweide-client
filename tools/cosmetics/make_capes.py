@@ -100,7 +100,7 @@ def logo_masks():
     return LOGO
 
 
-def velo_neon(phase):
+def qrx_neon(phase):
     x, y = coords()
     mask, edge, angle = logo_masks()
     red = np.array([255, 42, 58]) / 255
@@ -1363,7 +1363,7 @@ STAFF_COLOURS = {
 }
 
 
-def velo_staff(phase, accent=(0.95, 0.16, 0.22), tint_logo=False):
+def qrx_staff(phase, accent=(0.95, 0.16, 0.22), tint_logo=False):
     """Minimal and calm: matte black, the QRX_ logo in flat white, a thin red line and STAFF in spaced letters."""
     from PIL import ImageDraw, ImageFont
     global STAFF3
@@ -1373,7 +1373,7 @@ def velo_staff(phase, accent=(0.95, 0.16, 0.22), tint_logo=False):
         W2, H2 = HW * 2, HH * 2
         text = Image.new("L", (W2, H2), 0)
         # Large, tracked-out letters across ~74% of the width: readable on a player's back, not a smudge.
-        font = ImageFont.truetype(str(ROOT / "launcher/src/main/resources/net/veloclient/launcher/fonts/Inter-Bold.ttf"), int(H2 * 0.088))
+        font = ImageFont.truetype(str(ROOT / "launcher/src/main/resources/net/qrxclient/launcher/fonts/Inter-Bold.ttf"), int(H2 * 0.088))
         d = ImageDraw.Draw(text)
         letters = "STAFF"
         widths = [d.textbbox((0, 0), ch, font=font)[2] - d.textbbox((0, 0), ch, font=font)[0] for ch in letters]
@@ -1477,7 +1477,7 @@ def booster(phase):
     return vignette(tonemap(img * 1.05), 0.2)
 
 
-# velo_neon and booster are rendered in real 3D by cape3d/render_cape3d.py since 0.9.97.
+# qrx_neon and booster are rendered in real 3D by cape3d/render_cape3d.py since 0.9.97.
 CAPES = {
     "wildfire": wildfire,
     "glacier": glacier,
@@ -1495,13 +1495,13 @@ CAPES = {
     "silent_night": silent_night,
     "festive_lights": festive_lights,
     "gift_wrap": gift_wrap,
-    "velo_staff": velo_staff,
+    "qrx_staff": qrx_staff,
     "haunted": haunted,
     "jack_o_lantern": jack_o_lantern,
     "witching_hour": witching_hour,
 }
 for _name, _rgb in STAFF_COLOURS.items():
-    CAPES[f"velo_staff_{_name}"] = (lambda rgb: lambda phase: velo_staff(phase, rgb, True))(_rgb)
+    CAPES[f"qrx_staff_{_name}"] = (lambda rgb: lambda phase: qrx_staff(phase, rgb, True))(_rgb)
 
 
 # ---- cape layout ----
@@ -1510,8 +1510,8 @@ for _name, _rgb in STAFF_COLOURS.items():
 # Every frame stays decoded in the game's memory (scale^2 * 8 KB each), so only where it matters.
 # Every cape is 1024 x 512 (OUT_SCALE 16); these differ in frame count / dithering.
 HIGH_RES = {
-    "velo_staff": (OUT_SCALE, 24, False),   # flat colours: no dither speckle on the STAFF lettering
-    **{f"velo_staff_{n}": (OUT_SCALE, 24, False) for n in STAFF_COLOURS},
+    "qrx_staff": (OUT_SCALE, 24, False),   # flat colours: no dither speckle on the STAFF lettering
+    **{f"qrx_staff_{n}": (OUT_SCALE, 24, False) for n in STAFF_COLOURS},
 }
 
 

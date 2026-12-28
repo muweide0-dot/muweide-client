@@ -8,7 +8,7 @@ sources are cross-faded into one), put on the beat of its music (music_sync.py) 
 track and written as a sound - then its effect track, and out go
 
     server/cosmetics-seed/assets/emotes/<id>.vemote.json (remote asset; + emotes.json in the jar, the bundled list)
-    src/client/resources/assets/velo-client/sounds/emote/music/<id>.ogg  (+ sounds.json entries; an .mp3 for the website)
+    src/client/resources/assets/qrx-client/sounds/emote/music/<id>.ogg  (+ sounds.json entries; an .mp3 for the website)
     server/cosmetics-seed/emotes/<id>.vemote.json + the Store items in seed.json (rev bumped when the file changed)
 
 --preview also renders work/pv/emote_<id>.png contact sheets. Needs the Meshy clips (meshy_emotes.py animate), the props
@@ -52,10 +52,10 @@ import music_sync as ms  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
-OUT = ROOT / "src/client/resources/assets/velo-client/emotes"  # emotes.json only (the bundled list)
+OUT = ROOT / "src/client/resources/assets/qrx-client/emotes"  # emotes.json only (the bundled list)
 REMOTE = ROOT / "server/cosmetics-seed/assets/emotes"  # remote asset (tools/assets/remote_assets.py): published to the server, not the jar
-MUSIC_OUT = ROOT / "src/client/resources/assets/velo-client/sounds/emote/music"
-WEB_MUSIC = ROOT / "velo-site/assets/emotes/music"  # the website's Store plays it next to the 3D try-on
+MUSIC_OUT = ROOT / "src/client/resources/assets/qrx-client/sounds/emote/music"
+WEB_MUSIC = ROOT / "qrx-site/assets/emotes/music"  # the website's Store plays it next to the 3D try-on
 SEED = ROOT / "server/cosmetics-seed"
 FPS = 20
 MUSIC_SR = 32000
@@ -279,7 +279,7 @@ def music_entry(emote_id, spec_music, loop_seconds, beats, duration):
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(MUSIC_OUT / f"{emote_id}.ogg"), "-ac", "1", "-b:a", "80k",
                     str(WEB_MUSIC / f"{emote_id}.mp3")], check=True)
     make_sounds.update_sounds_json({f"emote.music.{emote_id}": {"sounds": [
-        {"name": f"velo-client:emote/music/{emote_id}", "stream": False, "attenuation_distance": 32}]}})
+        {"name": f"qrx-client:emote/music/{emote_id}", "stream": False, "attenuation_distance": 32}]}})
     event = {"t": 0, "music": f"emote.music.{emote_id}", "volume": 1.0}
     if every:
         event["every"] = round(every, 4)

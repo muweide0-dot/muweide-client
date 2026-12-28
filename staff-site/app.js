@@ -175,7 +175,7 @@ async function api(path, opts = {}) {
 	if (!res.ok) throw new ApiError(res.status, (data && data.error) || "HTTP " + res.status);
 	return data;
 }
-const velo = (path, opts) => api("/v1/" + path, opts);
+const qrx = (path, opts) => api("/v1/" + path, opts);
 
 function toast(message, kind = "ok") {
 	const el = h("div", { class: "toast " + kind }, h("i"), h("div", {}, message));
@@ -528,11 +528,11 @@ RENDER.clips = async (root) => {
 					(i) => { search = st.topUploaders[i].username; tab = "all"; tabs.querySelectorAll("button").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.t === "all"))); draw(); }))));
 	};
 	async function draw() {
-		const data = await velo("staff/clips?limit=200&q=" + encodeURIComponent(search));
+		const data = await qrx("staff/clips?limit=200&q=" + encodeURIComponent(search));
 		if (!root.isConnected) return;
 		drawStats(data.stats);
 		if (tab === "reports") {
-			const { reports } = await velo("staff/moderation?kind=clip&status=" + status);
+			const { reports } = await qrx("staff/moderation?kind=clip&status=" + status);
 			subtitle(reports.length + (status === "open" ? " open clip reports" : " clip reports"));
 			const filter = seg([["open", "Open"], ["all", "All"]], status, (x) => { status = x; draw(); });
 			body.replaceChildren(card("Reported clips", "Watch it, then remove it or dismiss the report. One decision closes every report on that clip.", filter,
@@ -562,14 +562,14 @@ function openClip(c, report, reload) {
 	const open = report && report.status === "open";
 	remove.onclick = () => busy(remove, async () => {
 		const blockDays = block.value === "" ? null : Number(block.value);
-		if (report) await velo("staff/moderation/resolve", { body: { kind: "clip", target: report.target, action: "remove", note: note.value, blockDays } });
-		else await velo("staff/clips/remove", { body: { id: c.id, note: note.value, blockDays } });
+		if (report) await qrx("staff/moderation/resolve", { body: { kind: "clip", target: report.target, action: "remove", note: note.value, blockDays } });
+		else await qrx("staff/clips/remove", { body: { id: c.id, note: note.value, blockDays } });
 		toast("Clip removed");
 		dlg.close();
 		reload();
 	});
 	dismiss.onclick = () => busy(dismiss, async () => {
-		await velo("staff/moderation/resolve", { body: { kind: "clip", target: report.target, action: "dismiss", note: note.value } });
+		await qrx("staff/moderation/resolve", { body: { kind: "clip", target: report.target, action: "dismiss", note: note.value } });
 		toast("Reports dismissed");
 		dlg.close();
 		reload();
@@ -593,7 +593,7 @@ RENDER.worlds = async (root) => {
 	const body = h("div", { class: "stack" });
 	root.append(body);
 	const draw = async () => {
-		const [{ worlds, relayBytes }, { reports }] = await Promise.all([velo("staff/worlds"), velo("staff/moderation?kind=world&status=open")]);
+		const [{ worlds, relayBytes }, { reports }] = await Promise.all([qrx("staff/worlds"), qrx("staff/moderation?kind=world&status=open")]);
 		if (!root.isConnected) return;
 		setLive(true, `Live · ${worlds.length} worlds open`);
 		subtitle(`${worlds.filter((w) => w.visibility !== "friends").length} public · ${worlds.length} open · ${bytes(relayBytes)} through the relay`);
@@ -622,15 +622,15 @@ function openWorld(w, report, reload) {
 		if (!(await confirmBox("Take this world down?", "The host and every guest are disconnected and it leaves Discover."))) return;
 		await busy(down, async () => {
 			const blockDays = block.value === "" ? null : Number(block.value);
-			if (report) await velo("staff/moderation/resolve", { body: { kind: "world", target: report.target, action: "remove", note: note.value, blockDays } });
-			else await velo("staff/worlds/takedown", { body: { id: w.id, note: note.value, blockDays } });
+			if (report) await qrx("staff/moderation/resolve", { body: { kind: "world", target: report.target, action: "remove", note: note.value, blockDays } });
+			else await qrx("staff/worlds/takedown", { body: { id: w.id, note: note.value, blockDays } });
 			toast("World taken down");
 			dlg.close();
 			reload();
 		});
 	};
 	dismiss.onclick = () => busy(dismiss, async () => {
-		await velo("staff/moderation/resolve", { body: { kind: "world", target: report.target, action: "dismiss", note: note.value } });
+		await qrx("staff/moderation/resolve", { body: { kind: "world", target: report.target, action: "dismiss", note: note.value } });
 		toast("Reports dismissed");
 		dlg.close();
 		reload();
@@ -664,7 +664,7 @@ RENDER.notes = async (root) => {
 	root.append(tabs, body);
 	async function draw() {
 		if (tab === "reports") {
-			const { reports } = await velo("staff/moderation?kind=note&status=" + status);
+			const { reports } = await qrx("staff/moderation?kind=note&status=" + status);
 			if (!root.isConnected) return;
 			subtitle(reports.length + (status === "open" ? " open note reports" : " note reports"));
 			const filter = seg([["open", "Open"], ["all", "All"]], status, (x) => { status = x; draw(); });
@@ -675,7 +675,7 @@ RENDER.notes = async (root) => {
 					fmt(r.reportsOnTarget), h("span", { class: "pill " + (r.status === "open" ? "warn" : r.status === "removed" ? "bad" : "good") }, r.exists || r.status !== "open" ? r.status : "deleted")]),
 					(i) => openNote(reports[i].target, reports[i], draw))));
 		} else {
-			const data = await velo("staff/notes?limit=300&q=" + encodeURIComponent(search) + (kind ? "&kind=" + kind : ""));
+			const data = await qrx("staff/notes?limit=300&q=" + encodeURIComponent(search) + (kind ? "&kind=" + kind : ""));
 			if (!root.isConnected) return;
 			subtitle(`${fmt(data.total)} shared notes · ${fmt(data.openReports)} open reports`);
 			const box = h("input", { type: "search", placeholder: "Search a player, title, text, server or note id", value: search, "aria-label": "Search notes" });
@@ -720,7 +720,7 @@ function boardCanvas(strokes) {
 async function openNote(id, report, reload) {
 	let view = null;
 	try {
-		view = await velo("staff/notes/view?id=" + encodeURIComponent(id));
+		view = await qrx("staff/notes/view?id=" + encodeURIComponent(id));
 	} catch {
 		view = null;
 	}
@@ -734,15 +734,15 @@ async function openNote(id, report, reload) {
 		if (!(await confirmBox("Remove this note?", "It disappears for the owner and everyone it was shared with."))) return;
 		await busy(del, async () => {
 			const blockDays = block.value === "" ? null : Number(block.value);
-			if (report) await velo("staff/moderation/resolve", { body: { kind: "note", target: id, action: "remove", note: reason.value, blockDays } });
-			else await velo("staff/notes/remove", { body: { id, note: reason.value, blockDays } });
+			if (report) await qrx("staff/moderation/resolve", { body: { kind: "note", target: id, action: "remove", note: reason.value, blockDays } });
+			else await qrx("staff/notes/remove", { body: { id, note: reason.value, blockDays } });
 			toast("Note removed");
 			dlg.close();
 			reload();
 		});
 	};
 	dismiss.onclick = () => busy(dismiss, async () => {
-		await velo("staff/moderation/resolve", { body: { kind: "note", target: id, action: "dismiss", note: reason.value } });
+		await qrx("staff/moderation/resolve", { body: { kind: "note", target: id, action: "dismiss", note: reason.value } });
 		toast("Reports dismissed");
 		dlg.close();
 		reload();
@@ -772,7 +772,7 @@ RENDER.cloaks = async (root) => {
 	const body = h("div");
 	root.append(body);
 	const draw = async () => {
-		const data = await velo("staff/capes?filter=" + filter);
+		const data = await qrx("staff/capes?filter=" + filter);
 		if (!root.isConnected) return;
 		subtitle(`${fmt(data.total)} custom cloaks · ${fmt(data.animated)} animated`);
 		const pick = seg([["unreviewed", "To review"], ["animated", "Animated"], ["all", "All"]], filter, (f) => { filter = f; draw(); });
@@ -780,10 +780,10 @@ RENDER.cloaks = async (root) => {
 			h("div", { class: "clip-grid" }, data.capes.length ? data.capes.map((c) => {
 				const keep = h("button", { class: "btn small", type: "button" }, "Keep");
 				const del = h("button", { class: "btn small danger", type: "button" }, "Remove");
-				keep.onclick = () => busy(keep, async () => { await velo("staff/capes/review", { body: { uuid: c.uuid, action: "keep" } }); toast("Marked reviewed"); draw(); });
+				keep.onclick = () => busy(keep, async () => { await qrx("staff/capes/review", { body: { uuid: c.uuid, action: "keep" } }); toast("Marked reviewed"); draw(); });
 				del.onclick = async () => {
 					if (!(await confirmBox("Remove " + c.username + "'s cloak?", "It's taken off and that image can't be uploaded again."))) return;
-					await busy(del, async () => { await velo("staff/capes/review", { body: { uuid: c.uuid, action: "remove" } }); toast("Cloak removed"); draw(); });
+					await busy(del, async () => { await qrx("staff/capes/review", { body: { uuid: c.uuid, action: "remove" } }); toast("Cloak removed"); draw(); });
 				};
 				return h("div", { class: "clip-card cape-card" },
 					h("img", { class: "cape-art", src: "/v1/cape/" + c.hash, alt: "Cloak of " + c.username, loading: "lazy", title: "Click to enlarge",
@@ -822,7 +822,7 @@ function cloakUploadsPage(root, capeBase) {
 		: c.status === "rejected" ? h("span", { class: "pill bad", title: c.reason || "" }, "Rejected")
 		: h("span", { class: "pill warn" }, "In review");
 	const draw = async () => {
-		const data = await velo("staff/cloaks?filter=" + filter);
+		const data = await qrx("staff/cloaks?filter=" + filter);
 		if (!root.isConnected) return;
 		subtitle(`${fmt(data.pending)} to review · ${fmt(data.reported)} reported · ${fmt(data.approved)} approved · ${fmt(data.total)} uploads`);
 		const pick = seg([["pending", "To review"], ["reported", "Reported"], ["approved", "Approved"], ["rejected", "Rejected"], ["animated", "Animated"], ["all", "All"]], filter, (f) => { filter = f; draw(); });
@@ -834,7 +834,7 @@ function cloakUploadsPage(root, capeBase) {
 				const dismiss = h("button", { class: "btn small", type: "button" }, "Dismiss reports");
 				const down = h("button", { class: "btn small danger", type: "button" }, "Take down");
 				const review = (button, action, reason, done) => busy(button, async () => {
-					await velo("staff/cloaks/review", { body: { uuid: c.uuid, hash: c.hash, action, reason } });
+					await qrx("staff/cloaks/review", { body: { uuid: c.uuid, hash: c.hash, action, reason } });
 					toast(done);
 					draw();
 				});
@@ -1306,7 +1306,7 @@ function shell() {
 
 async function refreshBadges() {
 	try {
-		const o = await velo("staff/overview");
+		const o = await qrx("staff/overview");
 		const set = (id, n) => document.querySelectorAll(`[data-badge="${id}"]`).forEach((el) => { el.hidden = !n; el.textContent = n > 99 ? "99+" : n; });
 		set("chat", o.reports.chat);
 		set("clips", o.reports.clips);
@@ -1315,7 +1315,7 @@ async function refreshBadges() {
 		set("cloaks", o.capes.unreviewed);
 		set("uploads", (o.capes.pending || 0) + (o.capes.reported || 0));
 		if (rank() >= 1) set("bugs", o.reports.bugs || 0);
-		const t = await velo("staff/tickets").catch(() => null);
+		const t = await qrx("staff/tickets").catch(() => null);
 		if (t) set("tickets", t.tickets.filter((x) => !x.claimedBy).length);
 	} catch {
 		// Badges are a nicety.
@@ -1354,7 +1354,7 @@ RENDER.overview = async (root) => {
 	const rest = h("div", { class: "stack" });
 	root.append(kpis, rest);
 	const draw = async () => {
-		const [o, t] = await Promise.all([velo("staff/overview"), velo("staff/tickets").catch(() => null)]);
+		const [o, t] = await Promise.all([qrx("staff/overview"), qrx("staff/tickets").catch(() => null)]);
 		if (!root.isConnected) return;
 		setLive(true, `Live · ${o.online.players} online`);
 		subtitle("Hi " + state.me.name + " - here's what's waiting");
@@ -1397,7 +1397,7 @@ RENDER.tickets = async (root) => {
 	let current = new URLSearchParams(location.hash.split("?")[1] || "").get("id");
 	let tickets = [];
 	const drawList = async () => {
-		tickets = (await velo("staff/tickets")).tickets;
+		tickets = (await qrx("staff/tickets")).tickets;
 		if (!root.isConnected) return;
 		setLive(true, `Live · ${tickets.length} open`);
 		subtitle(`${tickets.length} open · ${tickets.filter((t) => !t.claimedBy).length} not claimed`);
@@ -1420,7 +1420,7 @@ RENDER.tickets = async (root) => {
 		if (!current) return;
 		let data;
 		try {
-			data = await velo("staff/tickets/messages?id=" + current);
+			data = await qrx("staff/tickets/messages?id=" + current);
 		} catch (e) {
 			view.replaceChildren(errorBox(e));
 			return;
@@ -1440,20 +1440,20 @@ RENDER.tickets = async (root) => {
 		const send = h("button", { class: "btn primary", type: "button" }, "Send");
 		send.onclick = () => busy(send, async () => {
 			if (!text.value.trim()) return;
-			await velo("staff/tickets/reply", { body: { id: current, text: text.value } });
+			await qrx("staff/tickets/reply", { body: { id: current, text: text.value } });
 			text.value = "";
 			await drawTicket(true);
 		});
 		text.onkeydown = (e) => { if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) send.click(); };
 		const claim = h("button", { class: "btn small", type: "button", hidden: !!t.claimedBy }, "Claim");
-		claim.onclick = () => busy(claim, async () => { await velo("staff/tickets/claim", { body: { id: current } }); toast("You're on it"); drawList(); drawTicket(); });
+		claim.onclick = () => busy(claim, async () => { await qrx("staff/tickets/claim", { body: { id: current } }); toast("You're on it"); drawList(); drawTicket(); });
 		const close = h("button", { class: "btn small danger", type: "button" }, "Close");
 		close.onclick = () => {
 			const reason = h("input", { placeholder: "Reason (optional - the player sees it)", maxlength: 200 });
 			const ok = h("button", { class: "btn danger", type: "button" }, "Close ticket");
 			const dlg = dialog("Close ticket #" + String(t.number).padStart(4, "0") + "?", [h("p", { class: "muted", style: "margin:0" }, "The transcript goes to the ticket log and to the player, then the channel is deleted."), reason], [ok]);
 			ok.onclick = () => busy(ok, async () => {
-				await velo("staff/tickets/close", { body: { id: current, reason: reason.value } });
+				await qrx("staff/tickets/close", { body: { id: current, reason: reason.value } });
 				toast("Ticket closed");
 				dlg.close();
 				current = null;
@@ -1485,7 +1485,7 @@ RENDER.chat = async (root) => {
 	const body = h("div");
 	root.append(body);
 	const draw = async () => {
-		const { reports } = await velo("staff/reports?status=" + status);
+		const { reports } = await qrx("staff/reports?status=" + status);
 		if (!root.isConnected) return;
 		subtitle(reports.length + (status === "open" ? " open chat reports" : " chat reports"));
 		const filter = seg([["open", "Open"], ["all", "All"]], status, (x) => { status = x; draw(); });
@@ -1522,7 +1522,7 @@ function openChatReport(r, reload) {
 	const action = h("button", { class: "btn danger", type: "button" }, voice ? "Ban from voice chat" : "Ban from friends & parties");
 	const player = h("button", { class: "btn ghost", type: "button", hidden: rank() < 1 }, "Open player");
 	const resolve = (btn, ban) => busy(btn, async () => {
-		await velo("staff/reports/resolve", { body: { id: r.id, status: ban ? "actioned" : "dismissed", note: note.value,
+		await qrx("staff/reports/resolve", { body: { id: r.id, status: ban ? "actioned" : "dismissed", note: note.value,
 			ban: ban ? { services: voice ? ["voice"] : ["friends", "parties"], days: Number(days.value),
 				reason: (voice ? "Reported in party voice" : "Reported chat") + (r.category ? " (" + r.category + ")" : "") } : null } });
 		toast(ban ? "Report actioned, player banned" : "Report dismissed");
@@ -1561,7 +1561,7 @@ RENDER.bugs = async (root) => {
 	search.addEventListener("input", () => { q = search.value.trim(); clearTimeout(search._t); search._t = setTimeout(draw, 250); });
 	root.append(body);
 	async function draw() {
-		const { reports } = await velo("staff/bugreports?filter=" + filter + "&q=" + encodeURIComponent(q));
+		const { reports } = await qrx("staff/bugreports?filter=" + filter + "&q=" + encodeURIComponent(q));
 		if (!root.isConnected) return;
 		subtitle(reports.length + (filter === "new" ? " new bug reports" : filter === "asked" ? " reports with questions" : " bug reports"));
 		const seg1 = seg([["new", "New"], ["asked", "Asked"], ["all", "All"]], filter, (x) => { filter = x; draw(); });
@@ -1578,7 +1578,7 @@ RENDER.bugs = async (root) => {
 };
 
 async function openBugReport(id, reload) {
-	const r = await velo("staff/bugreport?id=" + encodeURIComponent(id));
+	const r = await qrx("staff/bugreport?id=" + encodeURIComponent(id));
 	const text = h("textarea", { class: "reply-box", placeholder: r.canAsk ? "Ask " + (r.username || "the player") + " something..." : "Sent without signing in - nobody to ask", disabled: !r.canAsk, "aria-label": "Question" });
 	const chips = h("div", { class: "row", style: "flex-wrap:wrap;gap:6px" }, ASK_TEMPLATES.map(([label, t]) =>
 		h("button", { class: "btn small ghost", type: "button", disabled: !r.canAsk, onclick: () => { text.value = t; text.focus(); } }, label)));
@@ -1592,7 +1592,7 @@ async function openBugReport(id, reload) {
 	drawThread(r.thread, r.unread);
 	send.onclick = () => busy(send, async () => {
 		if (!text.value.trim()) return;
-		const out = await velo("staff/bugreport/ask", { body: { id: r.id, text: text.value } });
+		const out = await qrx("staff/bugreport/ask", { body: { id: r.id, text: text.value } });
 		text.value = "";
 		drawThread(out.thread, out.unread);
 		toast("Sent - " + (r.username || "the player") + " sees it in their game or launcher");
@@ -1632,7 +1632,7 @@ RENDER.players = async (root) => {
 		history.replaceState(null, "", "#/players?q=" + encodeURIComponent(target));
 		out.replaceChildren(h("div", { class: "card skeleton", style: "height:160px" }));
 		try {
-			const p = await velo("staff/lookup", { body: { target } });
+			const p = await qrx("staff/lookup", { body: { target } });
 			out.replaceChildren(playerCard(p, () => lookup(target)));
 		} catch (e) {
 			out.replaceChildren(errorBox(e));
@@ -1649,7 +1649,7 @@ function playerCard(p, refresh) {
 		const censor = h("button", { class: "btn danger", type: "button" }, icon("trash"), "Remove custom cloak");
 		censor.onclick = async () => {
 			if (!(await confirmBox("Remove " + p.username + "'s cloak?", "It's taken off and that exact image can't be uploaded again."))) return;
-			await busy(censor, () => velo("staff/censor-cape", { body: { target: p.uuid } }));
+			await busy(censor, () => qrx("staff/censor-cape", { body: { target: p.uuid } }));
 			toast("Cloak removed");
 			refresh();
 		};
@@ -1660,7 +1660,7 @@ function playerCard(p, refresh) {
 		actions.append(h("button", { class: "btn danger", type: "button", onclick: () => banDialog(p, refresh) }, banActive ? "Change ban" : "Ban"));
 		if (banActive) {
 			const lift = h("button", { class: "btn", type: "button" }, "Lift ban");
-			lift.onclick = () => busy(lift, async () => { await velo("staff/unban", { body: { target: p.uuid } }); toast("Ban lifted"); refresh(); });
+			lift.onclick = () => busy(lift, async () => { await qrx("staff/unban", { body: { target: p.uuid } }); toast("Ban lifted"); refresh(); });
 			actions.append(lift);
 		}
 	}
@@ -1689,7 +1689,7 @@ function banDialog(p, refresh) {
 	ok.onclick = () => busy(ok, async () => {
 		const picked = checks.map((c) => c.querySelector("input")).filter((i) => i.checked).map((i) => i.value);
 		if (!picked.length) throw new Error("Pick at least one thing to ban from");
-		await velo("staff/ban", { body: { target: p.uuid, services: picked, days: Number(days.value), reason: reason.value } });
+		await qrx("staff/ban", { body: { target: p.uuid, services: picked, days: Number(days.value), reason: reason.value } });
 		toast(p.username + " banned");
 		dlg.close();
 		refresh();
@@ -1703,7 +1703,7 @@ function blockDialog(p, refresh) {
 	const reason = h("input", { placeholder: "Reason", maxlength: 200 });
 	const ok = h("button", { class: "btn primary", type: "button" }, "Save");
 	ok.onclick = () => busy(ok, async () => {
-		await velo("staff/blocks/set", { body: { what: what.value, target: p.uuid, days: Number(days.value), reason: reason.value } });
+		await qrx("staff/blocks/set", { body: { what: what.value, target: p.uuid, days: Number(days.value), reason: reason.value } });
 		toast(Number(days.value) < 0 ? "Block lifted" : "Blocked");
 		dlg.close();
 		refresh();
@@ -1714,7 +1714,7 @@ function blockDialog(p, refresh) {
 // ---- Punishments (managers) ----
 
 RENDER.punishments = async (root) => {
-	const d = await velo("staff/punishments");
+	const d = await qrx("staff/punishments");
 	let tab = "bans";
 	const tabs = h("div", { class: "tabs", role: "tablist" });
 	const body = h("div");
@@ -1731,13 +1731,13 @@ RENDER.punishments = async (root) => {
 		if (tab === "bans") {
 			body.replaceChildren(card("Bans", "Online-service bans in force, newest first", null, table(["Player", "From", "Reason", "By", "Since", "Until", ""], d.bans.map((b) => {
 				const lift = h("button", { class: "btn small ghost", type: "button" }, "Lift");
-				lift.onclick = () => busy(lift, async () => { await velo("staff/unban", { body: { target: b.uuid } }); toast("Ban lifted"); reload(); });
+				lift.onclick = () => busy(lift, async () => { await qrx("staff/unban", { body: { target: b.uuid } }); toast("Ban lifted"); reload(); });
 				return [h("div", { class: "player" }, playerHead(b.uuid, b.username), b.username), b.services.join(", "), b.reason, b.by, when(b.at), until(b.until), lift];
 			}))));
 		} else if (tab === "blocks") {
 			body.replaceChildren(card("Blocks", "Players stopped from sharing clips, listing public worlds or using World Notes", null, table(["Player", "From", "Reason", "By", "Since", "Until", ""], d.blocks.map((b) => {
 				const lift = h("button", { class: "btn small ghost", type: "button" }, "Lift");
-				lift.onclick = () => busy(lift, async () => { await velo("staff/blocks/set", { body: { what: b.what, target: b.uuid, days: -1 } }); toast("Block lifted"); reload(); });
+				lift.onclick = () => busy(lift, async () => { await qrx("staff/blocks/set", { body: { what: b.what, target: b.uuid, days: -1 } }); toast("Block lifted"); reload(); });
 				return [h("div", { class: "player" }, playerHead(b.uuid, b.username), b.username), b.what === "clip" ? "Clip sharing" : b.what === "note" ? "World notes" : "Public worlds", b.reason || "–", b.by, when(b.at), until(b.until), lift];
 			}))));
 		} else if (tab === "reports") {
@@ -1754,7 +1754,7 @@ RENDER.punishments = async (root) => {
 // ---- Team (managers) ----
 
 RENDER.team = async (root) => {
-	const [{ team, botOnline }, { log }] = await Promise.all([velo("staff/team"), velo("staff/signins")]);
+	const [{ team, botOnline }, { log }] = await Promise.all([qrx("staff/team"), qrx("staff/signins")]);
 	subtitle(`${team.length} on the team · ${team.filter((m) => m.signedIn).length} signed in now`);
 	const add = h("button", { class: "btn primary", type: "button", onclick: () => levelDialog(null) }, icon("plus"), "Add to the team");
 	const methodsOf = (m) => !m.methods ? "–" : [m.methods.passkeys.length ? m.methods.passkeys.length + " passkey" + (m.methods.passkeys.length > 1 ? "s" : "") : null,
@@ -1775,13 +1775,13 @@ RENDER.team = async (root) => {
 		const reset = h("button", { class: "btn danger", type: "button", disabled: !m.enrolled }, "Reset panel sign-in");
 		reset.onclick = async () => {
 			if (!(await confirmBox("Reset " + m.name + "'s sign-in?", "Their passkeys, password, pattern and authenticator are removed and they're signed out. They set it up again with a launcher code."))) return;
-			await busy(reset, () => velo("staff/team/reset-signin", { body: { uuid: m.uuid } }));
+			await busy(reset, () => qrx("staff/team/reset-signin", { body: { uuid: m.uuid } }));
 			toast("Sign-in reset");
 			dlg.close();
 			reload();
 		};
 		const end = h("button", { class: "btn", type: "button", disabled: !m.signedIn }, "Sign them out");
-		end.onclick = () => busy(end, async () => { await velo("staff/team/end-session", { body: { uuid: m.uuid } }); toast("Signed out"); dlg.close(); reload(); });
+		end.onclick = () => busy(end, async () => { await qrx("staff/team/end-session", { body: { uuid: m.uuid } }); toast("Signed out"); dlg.close(); reload(); });
 		const level = h("button", { class: "btn primary", type: "button" }, "Change level");
 		level.onclick = () => { dlg.close(); levelDialog(m); };
 		const dlg = dialog(m.name, [
@@ -1799,7 +1799,7 @@ RENDER.team = async (root) => {
 			["manager", "Manager - everything + team & punishments"], ...(m ? [["none", "Remove from the team"]] : [])].map(([v, l]) => h("option", { value: v, selected: m && m.level === v }, l)));
 		const ok = h("button", { class: "btn primary", type: "button" }, m ? "Save" : "Add");
 		ok.onclick = () => busy(ok, async () => {
-			const r = await velo("staff/team/level", { body: { target: m ? m.uuid : name.value.trim(), level: pick.value } });
+			const r = await qrx("staff/team/level", { body: { target: m ? m.uuid : name.value.trim(), level: pick.value } });
 			toast(r.note || "Saved");
 			dlg.close();
 			setTimeout(reload, 4000);
@@ -1864,7 +1864,7 @@ RENDER.account = async (root) => {
 // ---- Staff log (admins) ----
 
 RENDER.stafflog = async (root) => {
-	const { log } = await velo("staff/log");
+	const { log } = await qrx("staff/log");
 	subtitle(log.length + " recent staff actions");
 	root.append(card("Staff log", "Every removal, takedown, dismissal, block and ticket action", null,
 		table(["When", "Who", "Did", "What", "Note"], log.map((a) => [when(a.at), h("b", {}, a.by), a.action, a.target, h("span", { class: "muted small" }, a.note || "")]))));

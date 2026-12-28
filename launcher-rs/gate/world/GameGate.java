@@ -1,4 +1,4 @@
-package net.veloclient.launcher.sandbox;
+package net.qrxclient.launcher.sandbox;
 
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
@@ -27,7 +27,7 @@ import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.atomic.AtomicLong;
 
 /**
- * Drives the real Java arcade with a script and prints the whole state after every tick; velo-world's gate_game
+ * Drives the real Java arcade with a script and prints the whole state after every tick; qrx-world's gate_game
  * example does the same with the Rust port. Usage: GameGate script.txt outdir
  */
 public class GameGate {
@@ -350,13 +350,13 @@ public class GameGate {
 		double h = canvas.getHeight();
 		if (shotRoot == null) {
 			for (String f : new String[] {"Geist-Regular", "Geist-Medium", "Geist-SemiBold", "Geist-Bold"}) {
-				javafx.scene.text.Font.loadFont(GameGate.class.getResourceAsStream("/net/veloclient/launcher/fonts/" + f + ".ttf"), 12);
+				javafx.scene.text.Font.loadFont(GameGate.class.getResourceAsStream("/net/qrxclient/launcher/fonts/" + f + ".ttf"), 12);
 			}
 			shotRoot = new javafx.scene.layout.StackPane(arcade);
-			shotRoot.setStyle(net.veloclient.launcher.theme.ThemeTokens.style(net.veloclient.launcher.theme.LauncherThemePresets.VELO_DARK) + " "
-					+ net.veloclient.launcher.theme.ThemeTokens.glass(24, 10, 16, net.veloclient.launcher.data.LauncherSettings.get().glassDarkness));
+			shotRoot.setStyle(net.qrxclient.launcher.theme.ThemeTokens.style(net.qrxclient.launcher.theme.LauncherThemePresets.QRX_DARK) + " "
+					+ net.qrxclient.launcher.theme.ThemeTokens.glass(24, 10, 16, net.qrxclient.launcher.data.LauncherSettings.get().glassDarkness));
 			new javafx.scene.Scene(shotRoot, w, h).getStylesheets()
-					.add(GameGate.class.getResource("/net/veloclient/launcher/launcher.css").toExternalForm());
+					.add(GameGate.class.getResource("/net/qrxclient/launcher/launcher.css").toExternalForm());
 		}
 		shotRoot.resize(w, h);
 		shotRoot.applyCss();
@@ -444,7 +444,7 @@ public class GameGate {
 	}
 
 	static void social(String[] a) throws Exception {
-		Class<?> social = Class.forName("net.veloclient.launcher.social.LauncherSocial");
+		Class<?> social = Class.forName("net.qrxclient.launcher.social.LauncherSocial");
 		JsonObject party = null;
 		Object state = null;
 		if (!a[1].equals("-")) {
@@ -462,8 +462,8 @@ public class GameGate {
 				skins.put(uuid.replace("-", ""), new byte[][] {new byte[0], {0}});
 			}
 			party.add("members", members);
-			var s = new net.veloclient.launcher.social.LauncherSocial.State();
-			s.me = new net.veloclient.launcher.social.LauncherSocial.Me();
+			var s = new net.qrxclient.launcher.social.LauncherSocial.State();
+			s.me = new net.qrxclient.launcher.social.LauncherSocial.Me();
 			s.me.uuid = a[1];
 			s.me.username = a[3];
 			state = s;
@@ -476,7 +476,7 @@ public class GameGate {
 
 	/** A real Coop object whose streams are in memory; then what the connect thread posts back to the UI thread. */
 	static void coopLink(boolean host) throws Exception {
-		var constructor = Class.forName("net.veloclient.launcher.sandbox.Coop").getDeclaredConstructor(boolean.class, String.class);
+		var constructor = Class.forName("net.qrxclient.launcher.sandbox.Coop").getDeclaredConstructor(boolean.class, String.class);
 		constructor.setAccessible(true);
 		link = constructor.newInstance(host, "gate-token");
 		sent.clear();
@@ -504,7 +504,7 @@ public class GameGate {
 				return out;
 			}
 		};
-		var constructor = Class.forName("net.veloclient.launcher.sandbox.Coop$Peer").getDeclaredConstructor(String.class, String.class,
+		var constructor = Class.forName("net.qrxclient.launcher.sandbox.Coop$Peer").getDeclaredConstructor(String.class, String.class,
 				java.net.Socket.class);
 		constructor.setAccessible(true);
 		((Map<String, Object>) get(link, "peers")).put(id, constructor.newInstance(id, name, socket));
@@ -800,7 +800,7 @@ public class GameGate {
 		Platform.startup(() -> {
 			try {
 				for (String f : new String[] {"Monocraft-Regular", "Monocraft-Bold"}) {
-					javafx.scene.text.Font.loadFont(GameGate.class.getResourceAsStream("/net/veloclient/launcher/fonts/" + f + ".ttf"), 12);
+					javafx.scene.text.Font.loadFont(GameGate.class.getResourceAsStream("/net/qrxclient/launcher/fonts/" + f + ".ttf"), 12);
 				}
 				var defaultGen = java.util.SplittableRandom.class.getDeclaredField("defaultGen");
 				defaultGen.setAccessible(true);

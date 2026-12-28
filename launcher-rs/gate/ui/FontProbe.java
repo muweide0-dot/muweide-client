@@ -23,7 +23,7 @@ public class FontProbe {
 
 	static void run() {
 		for (String f : FILES) {
-			Font font = Font.loadFont(FontProbe.class.getResourceAsStream("/net/veloclient/launcher/fonts/" + f + ".ttf"), 12);
+			Font font = Font.loadFont(FontProbe.class.getResourceAsStream("/net/qrxclient/launcher/fonts/" + f + ".ttf"), 12);
 			System.out.println("loaded " + f + " family='" + font.getFamily() + "' name='" + font.getName() + "' style='" + font.getStyle() + "'");
 		}
 		System.out.println("default " + Font.getDefault());

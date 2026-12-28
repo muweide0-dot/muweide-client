@@ -2,8 +2,8 @@
 """String audit: every user-facing Java string literal (launcher/src/main/java) that has no Rust counterpart.
 Usage: strings.py [out.json]   -> per-class list of missing literals (formats split on %s/%d, text blocks included)."""
 import re, sys, json, os, collections
-ROOT = os.path.expanduser('~/Dokumente/VSCode/velo-vk')
-JAVA = ROOT + '/launcher/src/main/java/net/veloclient/launcher'
+ROOT = os.path.expanduser('~/Dokumente/VSCode/qrx-vk')
+JAVA = ROOT + '/launcher/src/main/java/net/qrxclient/launcher'
 RS = ROOT + '/launcher-rs'
 
 def unesc_java(s):
@@ -105,8 +105,8 @@ def user_facing(txt):
     if len(t) < 3: return False
     if not re.search(r'[A-Za-z]{3}', t): return False
     if re.fullmatch(r'[a-z0-9_.\-/:#\[\]*,]+', t): return False       # css class / key / path-ish
-    if re.fullmatch(r'-fx-[^"]*|-velo-[^"]*', t): return False
-    if t.startswith(('-fx-', '-velo-', 'M ', 'm ', 'http', '/v', '.', '#')) and ' ' not in t[:12] and not re.search(r'[A-Z][a-z]+ [a-z]+', t): return False
+    if re.fullmatch(r'-fx-[^"]*|-qrx-[^"]*', t): return False
+    if t.startswith(('-fx-', '-qrx-', 'M ', 'm ', 'http', '/v', '.', '#')) and ' ' not in t[:12] and not re.search(r'[A-Z][a-z]+ [a-z]+', t): return False
     if re.fullmatch(r'[A-Z0-9_]+', t): return False                    # CONSTANT
     if re.fullmatch(r'[a-z][a-zA-Z0-9]*', t): return False             # camelCase key
     if re.fullmatch(r'[a-z0-9\-_]+(\.[a-z0-9]+)+', t): return False    # file names
@@ -136,7 +136,7 @@ def main():
                         ok = False; break
                 if ok: found += 1
                 else: missing.setdefault(rel, []).append((line, txt))
-    out = sys.argv[1] if len(sys.argv) > 1 else os.path.expanduser('~/.cache/velo-rs-gate/audit/strings.json')
+    out = sys.argv[1] if len(sys.argv) > 1 else os.path.expanduser('~/.cache/qrx-rs-gate/audit/strings.json')
     json.dump(missing, open(out, 'w'), ensure_ascii=False, indent=1)
     print(f'{total} user-facing literals, {found} found, {total-found} missing in {len(missing)} classes')
     for k, v in sorted(missing.items(), key=lambda kv: -len(kv[1]))[:70]:

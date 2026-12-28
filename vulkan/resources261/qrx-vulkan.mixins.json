@@ -1,0 +1,29 @@
+{
+	"required": true,
+	"minVersion": "0.8",
+	"package": "net.qrxclient.qrx.vk.mixin",
+	"compatibilityLevel": "JAVA_21",
+	"plugin": "net.qrxclient.qrx.vk.mixin.VkMixinPlugin",
+	"client": [
+		"BackendListMixin",
+		"GlStateSettersMixin",
+		"GnetumGpuTimerMixin",
+		"LowLatencyVkMixin",
+		"RedirectClientMixin",
+		"RedirectRenderSystemMixin",
+		"RedirectTrenderScissorsMixin",
+		"RedirectTrenderScreenMixin",
+		"RedirectWindowMixin",
+		"VertexFormatAlignMixin",
+		"WindowFallbackMixin",
+		"sodium.GlContextInfoMixin",
+		"sodium.MappedStagingBufferMixin",
+		"sodium.RedirectGlBufferMixin",
+		"sodium.RedirectRenderDeviceMixin",
+		"sodium.RedirectSodiumConfigMixin",
+		"sodium.ShaderChunkRendererMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	}
+}

@@ -1,6 +1,6 @@
 {
   "title": "QRX_ Client 0.9.1",
-  "summary": "Import from Lunar, Feather & co, party live locations and voice groups, /velo commands, vanilla-style recoloured hearts, a smarter world map, new Future capes, wings and a Hologram aura - and a long list of fixes.",
+  "summary": "Import from Lunar, Feather & co, party live locations and voice groups, /qrx commands, vanilla-style recoloured hearts, a smarter world map, new Future capes, wings and a Hologram aura - and a long list of fixes.",
   "tag": "Update",
   "version": "0.9.1",
   "accent": "#3ff0ff",
@@ -44,11 +44,11 @@
     },
     {
       "type": "heading",
-      "text": "/velo commands"
+      "text": "/qrx commands"
     },
     {
       "type": "text",
-      "text": "`/velo plus` shows how much QRX_+ you have left, `/velo coins` your coins, `/velo store`, `/velo map`, `/velo friends`, `/velo waypoint <name>` posts a waypoint in chat, plus `/phantom` and `/flyspeed <amount>` (only when the server doesn't have those commands itself). Everything tab-completes."
+      "text": "`/qrx plus` shows how much QRX_+ you have left, `/qrx coins` your coins, `/qrx store`, `/qrx map`, `/qrx friends`, `/qrx waypoint <name>` posts a waypoint in chat, plus `/phantom` and `/flyspeed <amount>` (only when the server doesn't have those commands itself). Everything tab-completes."
     },
     {
       "type": "heading",

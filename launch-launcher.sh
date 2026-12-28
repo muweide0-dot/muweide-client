@@ -4,8 +4,8 @@
 # built from this checkout: Gradle only builds it (--no-daemon, so the ~2.5 GB build JVM exits) and writes the java
 # command line; the launcher then runs as its own process. ("gradlew :launcher:run" kept it inside the Gradle daemon.)
 set -euo pipefail
-INSTALLED="/opt/velo-client-launcher/bin/QRX_ Client Launcher"
-if [[ -x "$INSTALLED" && "${VELO_FROM_SOURCE:-}" != "1" ]]; then
+INSTALLED="/opt/qrx-client-launcher/bin/QRX_ Client Launcher"
+if [[ -x "$INSTALLED" && "${QRX_FROM_SOURCE:-}" != "1" ]]; then
 	exec "$INSTALLED" "$@"
 fi
 cd "$(dirname "${BASH_SOURCE[0]}")"

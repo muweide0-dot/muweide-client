@@ -10,7 +10,7 @@
 • **NPCs** dressed in QRX_ cloaks, wings, auras and pets
 
 **🧑‍💼 For server owners**
-• `/velobridge panel` → live numbers + every setting in your browser
+• `/qrxbridge panel` → live numbers + every setting in your browser
 • Design NPCs like in the Locker
 • https://dev.qrx.invalid
 

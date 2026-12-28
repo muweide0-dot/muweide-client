@@ -33,9 +33,9 @@ labelled "unverified". No speedup is claimed anywhere.
 | Area | State | Evidence |
 |---|---|---|
 | Rust launcher builds | compiles for `aarch64-apple-darwin` and `x86_64-apple-darwin` (`cargo check --workspace --all-targets`), `.app` bundle packaging in CI. **Never run on a Mac.** | `launcher-rs/PLATFORMS.md` sections 1, 4, 5 |
-| Game launch | Mojang's version JSON gives `-XstartOnFirstThread` for `osx` (checked in the 26.2 and 26.3 JSONs); natives `natives-macos(-arm64)`; Java runtime key `mac-os(-arm64)`. The AppKit main thread is the game's "Render thread". | `~/.gradle/caches/fabric-loom/26.3/mojang_minecraft_info.json`, `launcher-rs/velo-core/src/{rules,natives,runtime}.rs` |
+| Game launch | Mojang's version JSON gives `-XstartOnFirstThread` for `osx` (checked in the 26.2 and 26.3 JSONs); natives `natives-macos(-arm64)`; Java runtime key `mac-os(-arm64)`. The AppKit main thread is the game's "Render thread". | `~/.gradle/caches/fabric-loom/26.3/mojang_minecraft_info.json`, `launcher-rs/qrx-core/src/{rules,natives,runtime}.rs` |
 | Window / input | 26.3 uses **SDL3** (LWJGL `lwjgl-sdl`), 26.2 and older GLFW. Vulkan surface: `SDL_Vulkan_LoadLibrary(VK.getFunctionProvider().getPath())`, so SDL and LWJGL share the **MoltenVK that LWJGL bundles** (`libMoltenVK.dylib` inside `lwjgl-vulkan-natives-macos*.jar`). | `VulkanBackend.loadLibrary` (javap), `NativeLibrariesBootstrap` |
-| Which renderer a Mac gets | **OpenGL by default.** `PreferredGraphicsApi.getBackendsToTry` is GL-first for DEFAULT; `AutoVulkan` never switches a Mac; the Rust launcher forces OpenGL on macOS for the own-renderer versions (`graphics.rs`: `cfg!(target_os = "macos") \|\| needs_opengl`). A Mac plays Vulkan only if the player picks it in the options. Whatever helps the Vulkan path therefore reaches opt-in players only. | `PreferredGraphicsApi`, `AutoVulkan.java`, `launcher-rs/velo-core/src/graphics.rs` |
+| Which renderer a Mac gets | **OpenGL by default.** `PreferredGraphicsApi.getBackendsToTry` is GL-first for DEFAULT; `AutoVulkan` never switches a Mac; the Rust launcher forces OpenGL on macOS for the own-renderer versions (`graphics.rs`: `cfg!(target_os = "macos") \|\| needs_opengl`). A Mac plays Vulkan only if the player picks it in the options. Whatever helps the Vulkan path therefore reaches opt-in players only. | `PreferredGraphicsApi`, `AutoVulkan.java`, `launcher-rs/qrx-core/src/graphics.rs` |
 | MoltenVK in LWJGL 3.4.1 and 3.4.3 | Both `libMoltenVK.dylib` report version string 1.4.2 (`strings`); 3.4.3 is what 26.3 ships. The binary advertises `VK_KHR_present_id`, `VK_KHR_present_wait`, `VK_GOOGLE_display_timing`, `VK_EXT_swapchain_maintenance1` among its extension names (whether a given Mac exposes them is unverified). | extracted jars, scratch only |
 | Mojang knows about MoltenVK | `VulkanDevice` has `isIntegratedIntelMoltenVK` (vendor 0x8086) and picks direct buffers for it; `VulkanInstance` enables `VK_KHR_portability_enumeration` on OSX. | javap of 26.3 `VulkanDevice`, `VulkanInstance` |
 | QRX_ present features on Mac | Decoupled present: off (`DecoupledPresent.MAC`). Threaded present: `eligible()` needs decoupled -> off. Frames in flight: stays 2 (auto needs `eligible()`). So the Mac runs vanilla's present exactly. | `DecoupledPresent`, `ThreadedPresent`, `FramesInFlight` |
@@ -164,24 +164,24 @@ but skip blit/present; late acquire before the blit; a worker thread takes the l
 
 | On Linux (done or doable) | Needs a Mac tester |
 |---|---|
-| Rust: the env/JVM-flag decision as a pure function of `Os`, 6 unit tests (`velo-core::mac_present`); whole `velo-core` suite and `velo-app` check pass | Does the launcher setting appear and persist; does the game get the variable (the log header prints every `MVK_*` variable it sees) |
+| Rust: the env/JVM-flag decision as a pure function of `Os`, 6 unit tests (`qrx-core::mac_present`); whole `qrx-core` suite and `qrx-app` check pass | Does the launcher setting appear and persist; does the game get the variable (the log header prints every `MVK_*` variable it sees) |
 | Java: `FrameStats` (1 % / 0.1 % low definition, wait columns, growth, empty) via `tools/macpresent/FrameStatsCheck.java` | Everything about real frame times and where the waits are |
-| Mixins compile on **all** versions (`compileClientJava` 1.21.1 ... 26.3); injection targets checked against the 26.2 and 26.3 jars with `javap` (acquire / submit / present / `awaitSubmitCompletion`); applied only when `-Dvelo.macPresentStats=true` | The mixins actually apply on a Mac (log header exists and has window lines) |
+| Mixins compile on **all** versions (`compileClientJava` 1.21.1 ... 26.3); injection targets checked against the 26.2 and 26.3 jars with `javap` (acquire / submit / present / `awaitSubmitCompletion`); applied only when `-Dqrx.macPresentStats=true` | The mixins actually apply on a Mac (log header exists and has window lines) |
 | D2 state machine (if ever built) as a mock | Whether `present_wait` / display timing exist, whether D0 helps or hurts, tearing, pacing, Intel, ProMotion |
 
 No game was started for this work.
 
 ## 6. What was built (default OFF)
 
-**Launcher (Rust, macOS only; a no-op on Windows/Linux):** two toggles in Settings, shown only on a Mac (`velo-app/src/screens/settings.rs`),
-stored as `macPresentLog` and `macPresentBoost` (both default `false`) in `launcher-rs/velo-core/src/settings.rs`.
-`velo-core/src/mac_present.rs::plan(os, boost, log, vulkan)` returns what the game process gets:
+**Launcher (Rust, macOS only; a no-op on Windows/Linux):** two toggles in Settings, shown only on a Mac (`qrx-app/src/screens/settings.rs`),
+stored as `macPresentLog` and `macPresentBoost` (both default `false`) in `launcher-rs/qrx-core/src/settings.rs`.
+`qrx-core/src/mac_present.rs::plan(os, boost, log, vulkan)` returns what the game process gets:
 
 | Toggles | Environment | JVM properties |
 |---|---|---|
 | both off | - | - |
-| log on, boost off (**arm A, baseline**) | - | `-Dvelo.macPresentStats=true -Dvelo.macPresentArm=baseline` |
-| log on, boost on, Vulkan (**arm B**) | `MVK_CONFIG_SYNCHRONOUS_QUEUE_SUBMITS=0` (only if the user has not set it) | `... -Dvelo.macPresentArm=async-submit` |
+| log on, boost off (**arm A, baseline**) | - | `-Dqrx.macPresentStats=true -Dqrx.macPresentArm=baseline` |
+| log on, boost on, Vulkan (**arm B**) | `MVK_CONFIG_SYNCHRONOUS_QUEUE_SUBMITS=0` (only if the user has not set it) | `... -Dqrx.macPresentArm=async-submit` |
 | boost on, OpenGL | nothing (arm label says `async-submit-ignored-opengl`) | |
 
 Wired into `launch.rs` (`env_defaults` already means "only where the user hasn't set the variable").
@@ -189,9 +189,9 @@ Wired into `launch.rs` (`env_defaults` already means "only where the user hasn't
 **Game (26.2 and 26.3; stubs on older versions):**
 `MacPresentProbeMixin` (wraps `acquireNextTexture`, `CommandEncoder.submit`, `GpuSurface.present` in `Minecraft.renderFrame`,
 marks each frame's start) and `MacPresentThrottleMixin` (wraps `awaitSubmitCompletion` in `VulkanCommandEncoder.submit`).
-`VeloMixinPlugin` applies them **only** with `-Dvelo.macPresentStats=true`, so nothing changes for anyone else. Pure
+`QrxMixinPlugin` applies them **only** with `-Dqrx.macPresentStats=true`, so nothing changes for anyone else. Pure
 measurement: no call is delayed, skipped or reordered. `FrameWaitLog` + `FrameStats` write
-`<profile>/logs/velo-present-wait.log` (previous run kept as `.prev.log`): a header (arm, OS, GPU, VSync, max FPS, every
+`<profile>/logs/qrx-present-wait.log` (previous run kept as `.prev.log`): a header (arm, OS, GPU, VSync, max FPS, every
 `MVK_*` variable seen), a line every 10 s, a whole-run line every minute and `FINAL` at exit.
 
 Line format and definitions:
@@ -215,7 +215,7 @@ t=+070s window frames=2410 span=10.0s fps=241.0 low1=88.5 low01=52.4 frame_ms=4.
    Vulkan (and, separately, the default OpenGL as a reference). Note the display (ProMotion or not, refresh rate) and the Mac model.
 2. Windowed and fullscreen as separate series.
 3. Alternate **A, B, A, B, A, B** (Settings > Frame timing log on; "Async frame submit" off for A, on for B), 3 minutes of the
-   same scripted movement each, then quit normally (the `FINAL` line). Send all `velo-present-wait*.log` files and the game log.
+   same scripted movement each, then quit normally (the `FINAL` line). Send all `qrx-present-wait*.log` files and the game log.
 4. Compare medians of `fps`, `low1`, `low01`, `total` wait and where it sits (`submit`/throttle/`present`). A change in `fps`
    with no change in `total` wait, or the wait just moving from `submit` to throttle, means no real gain.
 5. Optional, with spark (async engine on macOS): `/spark profiler start --thread "Render thread" --timeout 60` in both arms, to

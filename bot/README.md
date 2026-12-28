@@ -41,7 +41,7 @@ What it does:
 - **QRX_ staff** - `/setup staff-role role:@Mod level:helper|mod|admin`. The bot tells the QRX_ server who holds a
   staff role (linked members only) every 5 minutes and a few seconds after someone gains/loses a staff role or
   leaves the server. Everyone on the team gets the **QRX_ Staff cape** and **QRX_+** only while they hold the role;
-  mods also get the in-game `/velostaff` tools (look up players, censor custom capes), admins also service bans and
+  mods also get the in-game `/qrxstaff` tools (look up players, censor custom capes), admins also service bans and
   player reports. **Helpers** get the cape and QRX_+ but no moderation tools. Taking the role away removes it all.
 - **Staff commands** - `/staff` (answers only the staff member sees, deleted after `staffReplySeconds`, default 120):
   `whois` (helper+: which Minecraft account a Discord member is, and back), `profile` / `cosmetics` / `bugreport`
@@ -66,21 +66,21 @@ What it does:
 
 ```bash
 ./gradlew :bot:shadowJar
-DISCORD_TOKEN=... VELO_ADMIN_TOKEN=... VELO_SERVER_URL=https://api.qrx.invalid \
-  DISCORD_GUILD_ID=<your server id> java -jar bot/build/libs/velo-bot.jar
+DISCORD_TOKEN=... QRX_ADMIN_TOKEN=... QRX_SERVER_URL=https://api.qrx.invalid \
+  DISCORD_GUILD_ID=<your server id> java -jar bot/build/libs/qrx-bot.jar
 ```
 
 | Variable | |
 |---|---|
 | `DISCORD_TOKEN` | the bot token |
-| `VELO_ADMIN_TOKEN` | the same value as the QRX_ server's `VELO_ADMIN_TOKEN` |
-| `VELO_SERVER_URL` | the QRX_ server (default `https://api.qrx.invalid`) |
+| `QRX_ADMIN_TOKEN` | the same value as the QRX_ server's `QRX_ADMIN_TOKEN` |
+| `QRX_SERVER_URL` | the QRX_ server (default `https://api.qrx.invalid`) |
 | `DISCORD_GUILD_ID` | your server's id - makes the commands appear at once (otherwise they take up to an hour) |
 | `BOT_DATA_DIR` | where `bot-config.json` lives (default `bot-data`) |
 
 `DISCORD_TOKEN` is the Bot Token from the Discord Developer Portal > your application > **Bot**. It is not
 the Application ID or Client ID. The bot does not use a GitHub token. The QRX_ server's optional
-`VELO_PLUS_GITHUB_TOKEN` is separate and is only for fetching Addons from the private
+`QRX_PLUS_GITHUB_TOKEN` is separate and is only for fetching Addons from the private
 `muweide0-dot/muweide-client-plus` repo.
 
 4. In Discord (needs *Manage Server*):
@@ -105,9 +105,9 @@ the Application ID or Client ID. The bot does not use a GitHub token. The QRX_ s
 ```
 
 5. Put the webhook URLs in the QRX_ **server's** environment and restart it:
-   `VELO_DISCORD_DONATIONS_WEBHOOK`, `VELO_DISCORD_REPORTS_WEBHOOK`, `VELO_DISCORD_PLAYER_REPORTS_WEBHOOK`
-   (keep that channel staff-only - reports can include chat messages), plus `VELO_DISCORD_INVITE`
-   (your invite link, shown in QRX_ Client) and `VELO_PUBLIC_URL` (so purchase embeds can show the wings
+   `QRX_DISCORD_DONATIONS_WEBHOOK`, `QRX_DISCORD_REPORTS_WEBHOOK`, `QRX_DISCORD_PLAYER_REPORTS_WEBHOOK`
+   (keep that channel staff-only - reports can include chat messages), plus `QRX_DISCORD_INVITE`
+   (your invite link, shown in QRX_ Client) and `QRX_PUBLIC_URL` (so purchase embeds can show the wings
    a buyer wears). Each Tebex coin purchase then appears in #donations with the player's skin, what they
    wear and own; every bug / crash report appears in #bug-reports.
 

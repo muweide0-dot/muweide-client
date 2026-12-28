@@ -6,8 +6,8 @@ import javafx.scene.*;
 import javafx.scene.image.*;
 import javafx.scene.layout.StackPane;
 import javafx.scene.paint.Color;
-import net.veloclient.launcher.data.GifFrames;
-import net.veloclient.launcher.ui.PlayerSkin3DView;
+import net.qrxclient.launcher.data.GifFrames;
+import net.qrxclient.launcher.ui.PlayerSkin3DView;
 
 /**
  * The 3D player gate, Java side: the real PlayerSkin3DView on synthetic skins and cloaks, snapshot without any pulse

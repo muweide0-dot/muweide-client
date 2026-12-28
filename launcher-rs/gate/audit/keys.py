@@ -26,7 +26,7 @@ for dp, dn, fn in os.walk(JAVA):
             # substring of any literal or raw source (format strings, concatenations)
             if t in raw: continue
             missing.setdefault(rel, []).append((line, t))
-out = sys.argv[1] if len(sys.argv) > 1 else os.path.expanduser('~/.cache/velo-rs-gate/audit/keys.json')
+out = sys.argv[1] if len(sys.argv) > 1 else os.path.expanduser('~/.cache/qrx-rs-gate/audit/keys.json')
 json.dump(missing, open(out, 'w'), indent=1)
 print(tot, 'key literals;', sum(len(v) for v in missing.values()), 'missing in', len(missing), 'classes')
 for k, v in sorted(missing.items(), key=lambda kv: -len(kv[1]))[:50]: print(f'{len(v):4d} {k}')

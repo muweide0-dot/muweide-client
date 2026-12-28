@@ -11,7 +11,7 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 REPO = Path(sys.argv[1])
 OUT = Path(sys.argv[2])
-FONTS = REPO / "launcher/src/main/resources/net/veloclient/launcher/fonts"
+FONTS = REPO / "launcher/src/main/resources/net/qrxclient/launcher/fonts"
 W, H = 1600, 976
 RED = (224, 38, 46)
 GREEN = (61, 220, 151)
@@ -115,7 +115,7 @@ def node(base, center, r, label, sub, kind):
         glow(base, center, r + 30, RED, 120)
         d = ImageDraw.Draw(base, "RGBA")
         d.ellipse((cx - r, cy - r, cx + r, cy + r), fill=(32, 14, 16, 255), outline=RED + (255,), width=3)
-        logo = Image.open(REPO / "velo-site/assets/logo.png").convert("RGBA").resize((int(r * 1.15), int(r * 1.15)), Image.LANCZOS)
+        logo = Image.open(REPO / "qrx-site/assets/logo.png").convert("RGBA").resize((int(r * 1.15), int(r * 1.15)), Image.LANCZOS)
         base.alpha_composite(logo, (int(cx - logo.width / 2), int(cy - logo.height / 2)))
     else:
         d.ellipse((cx - r, cy - r, cx + r, cy + r), fill=(30, 30, 38, 255), outline=(255, 255, 255, 50), width=2)
@@ -197,7 +197,7 @@ def main():
     box = (700, 440, 1170, 800)
     d = card(img, box)
     d.text((736, 482), "TAB LIST", font=font("Inter-Bold.ttf", 17), fill=TEXT_3, anchor="lm")
-    rows = [("Steve_Builds", 5, None), ("velo", 5, "style"), ("Kat_Miner", 4, None), ("xXSniperXx", 3, None)]
+    rows = [("Steve_Builds", 5, None), ("qrx", 5, "style"), ("Kat_Miner", 4, None), ("xXSniperXx", 3, None)]
     mono = font("Inter-SemiBold.ttf", 25)
     y = 530
     for name, level, style in rows:
@@ -212,7 +212,7 @@ def main():
             sx, sy = 800, y + 25
             star = [(sx, sy - 11), (sx + 3, sy - 3), (sx + 11, sy), (sx + 3, sy + 3), (sx, sy + 11), (sx - 3, sy + 3), (sx - 11, sy), (sx - 3, sy - 3)]
             ImageDraw.Draw(img).polygon(star, fill=(255, 214, 120, 255))
-            horizontal_gradient_text(img, (820, y + 25), "Velo_Player", mono, [(255, 77, 92), (255, 168, 72), (255, 236, 140), (255, 77, 92)])
+            horizontal_gradient_text(img, (820, y + 25), "Qrx_Player", mono, [(255, 77, 92), (255, 168, 72), (255, 236, 140), (255, 77, 92)])
             d = ImageDraw.Draw(img, "RGBA")
         else:
             d.text((792, y + 25), name, font=mono, fill=TEXT_2, anchor="lm")
@@ -246,7 +246,7 @@ def main():
 
     # ---- Left: brand, version, title, what's fixed ----
     d = ImageDraw.Draw(img, "RGBA")
-    logo = Image.open(REPO / "velo-site/assets/logo.png").convert("RGBA").resize((64, 64), Image.LANCZOS)
+    logo = Image.open(REPO / "qrx-site/assets/logo.png").convert("RGBA").resize((64, 64), Image.LANCZOS)
     img.alpha_composite(logo, (84, 82))
     d.text((164, 114), "QRX_ CLIENT", font=font("Sora-Bold.ttf", 30), fill=TEXT, anchor="lm")
 

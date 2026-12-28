@@ -1,6 +1,6 @@
 {
 	"schemaVersion": 1,
-	"id": "velo-client",
+	"id": "qrx-client",
 	"version": "${version}",
 	"name": "QRX_ Client",
 	"description": "QRX_ Client for Minecraft 1.8.9: QRX_ cloaks, badges and QRX_ Network.",
@@ -11,15 +11,15 @@
 		"homepage": "https://qrx.invalid"
 	},
 	"license": "All-Rights-Reserved",
-	"icon": "assets/velo-client/icon.png",
+	"icon": "assets/qrx-client/icon.png",
 	"environment": "client",
 	"entrypoints": {
 		"client-init": [
-			"net.veloclient.legacy.VeloLegacy"
+			"net.qrxclient.legacy.QrxLegacy"
 		]
 	},
 	"mixins": [
-		"velo-legacy.mixins.json"
+		"qrx-legacy.mixins.json"
 	],
 	"depends": {
 		"fabricloader": ">=0.17.3",

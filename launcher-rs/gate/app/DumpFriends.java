@@ -1,5 +1,5 @@
 import javafx.application.Platform;
-import net.veloclient.launcher.social.LauncherSocial;
+import net.qrxclient.launcher.social.LauncherSocial;
 import java.util.ArrayList;
 import java.util.List;
 

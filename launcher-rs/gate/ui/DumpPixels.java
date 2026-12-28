@@ -2,9 +2,9 @@ import java.io.BufferedOutputStream;
 import java.io.DataOutputStream;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import net.veloclient.launcher.ui.glass.PixelScenes;
+import net.qrxclient.launcher.ui.glass.PixelScenes;
 
-/** Every pixel scene's five layers (big-endian ARGB, a 0 byte for a missing layer), for velo-ui's `examples/pixels`. */
+/** Every pixel scene's five layers (big-endian ARGB, a 0 byte for a missing layer), for qrx-ui's `examples/pixels`. */
 public class DumpPixels {
 	public static void main(String[] args) throws Exception {
 		try (DataOutputStream out = new DataOutputStream(new BufferedOutputStream(Files.newOutputStream(Path.of(args[0]))))) {

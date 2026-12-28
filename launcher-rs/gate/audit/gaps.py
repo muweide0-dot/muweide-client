@@ -4,7 +4,7 @@ sorted into dead Java code, dev flags, log text, JVM-only and the rest). Run str
 import json, os, collections, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import deadcode
-A = os.path.expanduser('~/.cache/velo-rs-gate/audit/')
+A = os.path.expanduser('~/.cache/qrx-rs-gate/audit/')
 HERE = os.path.dirname(os.path.abspath(__file__))
 cls = json.load(open(A + 'classified.json'))
 keys = json.load(open(A + 'keys.json'))

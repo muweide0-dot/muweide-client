@@ -10,21 +10,21 @@
 # Status: OK = exit 0 and the result line equals the baseline; CHANGED = exit 0 but the line differs (read it: a better
 # number is fine, then --record); FAIL = a non-zero exit; NEW = no baseline line yet.
 # Lanes: gates that need no window (net, system, doctor, data, ui engine) run side by side with the window lane (app, flows, ui geometry),
-# one window session at a time (the same /tmp/velo-gui.lock as before). Output of every gate: ~/.cache/velo-rs-gate/speed/all/<name>.out
+# one window session at a time (the same /tmp/qrx-gui.lock as before). Output of every gate: ~/.cache/qrx-rs-gate/speed/all/<name>.out
 set -u
 here=$(cd "$(dirname "$0")" && pwd)
 tier=${1:-fast}; shift || true
 record=0; only=
 while [ $# -gt 0 ]; do case "$1" in --record) record=1;; --only) shift; only=$1;; esac; shift; done
-out=$HOME/.cache/velo-rs-gate/speed/all
+out=$HOME/.cache/qrx-rs-gate/speed/all
 mkdir -p "$out"
-APP=${VELO_GATE_APP:-$HOME/.velo-client-dev/launcher-app/1.6.2.2}
-export VELO_GATE_APP=$APP CARGO_BUILD_JOBS=4 CARGO_INCREMENTAL=0
+APP=${QRX_GATE_APP:-$HOME/.qrx-client-dev/launcher-app/1.6.2.2}
+export QRX_GATE_APP=$APP CARGO_BUILD_JOBS=4 CARGO_INCREMENTAL=0
 # all.sh keeps its own work folders, so it never clobbers (or is clobbered by) a gate another agent runs at the same time; the Java cache is shared
-P=$HOME/.cache/velo-rs-gate
-export VELO_GATE_WORK=$P/app-allrun VELO_GATE_FLOWS_WORK=$P/speed/all-flows VELO_GATE_FLOWS_HOMES=$P/app-allflows VELO_GATE_NET_WORK=$P/speed/all-net \
-	VELO_GATE_SYSTEM_CACHE=$P/speed/all-system VELO_GATE_DOCTOR_CACHE=$P/speed/all-doctor VELO_GATE_UI_WORK=$P/speed/all-ui VELO_GATE_DATALAYER_WORK=$P/speed/all-datalayer
-mkdir -p "$VELO_GATE_WORK" "$VELO_GATE_FLOWS_WORK/certs" "$VELO_GATE_UI_WORK"
+P=$HOME/.cache/qrx-rs-gate
+export QRX_GATE_WORK=$P/app-allrun QRX_GATE_FLOWS_WORK=$P/speed/all-flows QRX_GATE_FLOWS_HOMES=$P/app-allflows QRX_GATE_NET_WORK=$P/speed/all-net \
+	QRX_GATE_SYSTEM_CACHE=$P/speed/all-system QRX_GATE_DOCTOR_CACHE=$P/speed/all-doctor QRX_GATE_UI_WORK=$P/speed/all-ui QRX_GATE_DATALAYER_WORK=$P/speed/all-datalayer
+mkdir -p "$QRX_GATE_WORK" "$QRX_GATE_FLOWS_WORK/certs" "$QRX_GATE_UI_WORK"
 
 # name | lane (n = no window, w = window) | tiers | command
 GATES=(

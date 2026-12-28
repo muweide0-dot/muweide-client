@@ -1,4 +1,4 @@
-package net.veloclient.velo.client.modules.qol;
+package net.qrxclient.qrx.client.modules.qol;
 
 public class ParticleBudgetTest {
 	public static void main(String[] args) {

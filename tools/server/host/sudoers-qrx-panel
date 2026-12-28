@@ -1,0 +1,6 @@
+# /etc/sudoers.d/qrx-panel - exactly what the owner panel may run as root, nothing else.
+qrx-panel ALL=(root) NOPASSWD: /usr/bin/systemctl start qrx-server.service, /usr/bin/systemctl stop qrx-server.service, /usr/bin/systemctl restart qrx-server.service
+qrx-panel ALL=(root) NOPASSWD: /usr/bin/systemctl start qrx-bot.service, /usr/bin/systemctl stop qrx-bot.service, /usr/bin/systemctl restart qrx-bot.service
+qrx-panel ALL=(root) NOPASSWD: /usr/bin/systemctl start nginx.service, /usr/bin/systemctl stop nginx.service, /usr/bin/systemctl restart nginx.service
+qrx-panel ALL=(root) NOPASSWD: /usr/bin/systemctl start qrx-backup.service
+qrx-panel ALL=(root) NOPASSWD: /usr/bin/systemctl --no-block restart qrx-panel.service

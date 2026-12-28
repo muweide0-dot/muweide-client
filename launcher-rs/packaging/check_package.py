@@ -9,7 +9,7 @@ usage: check_package.py <folder> --platform <p> --binary-rel <path> [--runtime] 
   --structure-only  no manifest yet (and no signature yet)
   --stand-in        the executables are test stand-ins (size, CPU subtype and the runtime's file kinds are not checked)
   --sealed          the bundle is signed: its _CodeSignature/CodeResources is checked against the files (hashes, nothing added)
-  --probe           velo-system's `layout_probe` example: asks the launcher's own code (app_update::dirs_for / is_packaged) where
+  --probe           qrx-system's `layout_probe` example: asks the launcher's own code (app_update::dirs_for / is_packaged) where
                     it looks for resources/ and runtime/ in this tree, and every answer must exist
 
 The macOS rules are Apple's (TN2206, "Placing Content in a Bundle"): the bundle root holds only Contents; Contents holds
@@ -129,9 +129,9 @@ def check_tree(root, runtime_root):
 
 
 def check_manifest(stage, platform, binary_rel, runtime_prefix=None):
-    path = os.path.join(stage, "velo-launcher-app.json")
+    path = os.path.join(stage, "qrx-launcher-app.json")
     if not os.path.isfile(path):
-        fail("no velo-launcher-app.json")
+        fail("no qrx-launcher-app.json")
         return
     m = json.load(open(path))
     if m.get("kind") != "native" or m.get("platform") != platform:
@@ -145,7 +145,7 @@ def check_manifest(stage, platform, binary_rel, runtime_prefix=None):
     for base, _, names in os.walk(stage):
         for n in names:
             on_disk.add(os.path.relpath(os.path.join(base, n), stage).replace(os.sep, "/"))
-    on_disk.discard("velo-launcher-app.json")
+    on_disk.discard("qrx-launcher-app.json")
     if runtime_prefix:  # the first-install folder adds the game's Java, which no app zip carries
         on_disk = {f for f in on_disk if not f.startswith(runtime_prefix)}
     if not isinstance(m.get("javaFeature"), int):
@@ -166,7 +166,7 @@ def check_data(data, runtime, stand_in, mac):
     for need in ("modconfig", "gamejars"):
         if not os.path.isdir(os.path.join(res, need)):
             fail(f"resources/{need} missing in {data}")
-    # release builds carry at most the small 1.8.9 jar (Play downloads the others per version, velo-system
+    # release builds carry at most the small 1.8.9 jar (Play downloads the others per version, qrx-system
     # game_jars::ensure); whatever is bundled needs its build.properties
     jars = os.path.join(res, "gamejars")
     if os.path.isdir(jars):
@@ -211,7 +211,7 @@ def check_mac(root, args):
     if len(apps) != 1 or apps[0] not in ("QRX_ Client Launcher.app", "QRX_ Client Tester.app"):
         fail(f"expected exactly one QRX_ Client Launcher/Tester .app, found {apps}")
         return
-    extra = [n for n in top if n not in apps and n != "velo-launcher-app.json"]
+    extra = [n for n in top if n not in apps and n != "qrx-launcher-app.json"]
     if extra:
         fail(f"extra entries beside the .app: {extra}")
     app = os.path.join(root, apps[0])
@@ -246,7 +246,7 @@ def check_mac(root, args):
         fail("CFBundleIdentifier is not reverse-DNS")
     if plist.get("NSHighResolutionCapable") is not True:
         fail("NSHighResolutionCapable is not true (the launcher would be drawn blurry on Retina)")
-    exe_name = plist.get("CFBundleExecutable", "velo-launcher")
+    exe_name = plist.get("CFBundleExecutable", "qrx-launcher")
     macos = os.path.join(contents, "MacOS")
     if os.path.isdir(macos):
         if os.listdir(macos) != [exe_name]:

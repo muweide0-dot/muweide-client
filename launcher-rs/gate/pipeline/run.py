@@ -40,7 +40,7 @@ ap.add_argument("--only", default="")
 ap.add_argument("--no-server", action="store_true")
 args = ap.parse_args(_argv)
 
-BASE_DIR = Path(os.environ.get("VELO_PIPELINE_CACHE") or Path.home() / ".cache/velo-rs-gate/pipeline")
+BASE_DIR = Path(os.environ.get("QRX_PIPELINE_CACHE") or Path.home() / ".cache/qrx-rs-gate/pipeline")
 W = BASE_DIR / "dry"
 fails, passes = [], []
 ENV = {**os.environ, "CARGO_BUILD_JOBS": "4", "CARGO_INCREMENTAL": "0", "PATH": f"{Path.home()}/.cargo/bin:{os.environ['PATH']}"}
@@ -116,15 +116,15 @@ def tiny_gamejars():
     d.mkdir(parents=True, exist_ok=True)
     for mc in ["1.8.9", "1.21.1", "1.21.10", "1.21.11", "26.1", "26.2", "26.3"]:
         with zipfile.ZipFile(d / f"{mc}.jar", "w") as z:
-            z.writestr("fabric.mod.json", json.dumps({"id": "velo-client", "version": V}))
+            z.writestr("fabric.mod.json", json.dumps({"id": "qrx-client", "version": V}))
     (d / "build.properties").write_text("builtAt=1\n")
     return d
 
 
 def standins():
-    zig = Path.home() / ".cache/velo-rs-gate/platforms2/zigpkg/ziglang/zig"
+    zig = Path.home() / ".cache/qrx-rs-gate/platforms2/zigpkg/ziglang/zig"
     if not zig.exists():
-        pkg = Path.home() / ".cache/velo-rs-gate/pipeline/zigpkg"
+        pkg = Path.home() / ".cache/qrx-rs-gate/pipeline/zigpkg"
         sh([sys.executable, "-m", "pip", "install", "-q", "--target", str(pkg), "ziglang"])
         zig = pkg / "ziglang/zig"
     STAND.mkdir(parents=True, exist_ok=True)
@@ -139,7 +139,7 @@ def standins():
 def pack(platform, version, out, runtime, tester=False):
     env = {**ENV, "GAMEJARS": str(tiny_gamejars())}
     if tester:
-        env["VELO_LAUNCHER_DEV"] = "true"
+        env["QRX_LAUNCHER_DEV"] = "true"
     cmd = [str(RS / "packaging/package-native.sh"), version, "--platform", platform, "--binary", str(STAND / platform), "--out", str(out), "--java-home", JDK]
     if not runtime:
         cmd.append("--no-runtime")
@@ -158,14 +158,14 @@ def step_package():
         r = pack(p, V, OUT, runtime=(p == "linux-x64"))
         check(f"package-native.sh {p}", r.returncode == 0, r.stdout[-300:] + r.stderr[-500:])
     r = pack("linux-x64", TV, OUT_T, runtime=True, tester=True)
-    check("package-native.sh linux-x64 tester flavour (velo-client-tester-* names)", r.returncode == 0 and (OUT_T / f"velo-client-tester-{TV}-native-linux-x64.zip").exists(), r.stderr[-400:])
+    check("package-native.sh linux-x64 tester flavour (qrx-client-tester-* names)", r.returncode == 0 and (OUT_T / f"qrx-client-tester-{TV}-native-linux-x64.zip").exists(), r.stderr[-400:])
     check("release zips carry the Java build's file prefix", all((OUT / n).exists() for n in RA.zips(V)["native"].values()), str(sorted(os.listdir(OUT))))
-    tar = OUT / f"velo-client-launcher-{V}-linux-x64.tar.gz"
-    check("first-install tarball has one top folder velo-client-launcher/ (AUR)", tar.exists() and subprocess.run(["tar", "-tzf", str(tar)], capture_output=True, text=True).stdout.splitlines()[0].startswith("velo-client-launcher/"))
+    tar = OUT / f"qrx-client-launcher-{V}-linux-x64.tar.gz"
+    check("first-install tarball has one top folder qrx-client-launcher/ (AUR)", tar.exists() and subprocess.run(["tar", "-tzf", str(tar)], capture_output=True, text=True).stdout.splitlines()[0].startswith("qrx-client-launcher/"))
     for out, ver, tester in ((OUT, V, False), (OUT_T, TV, True)):
-        env = {**ENV, **({"VELO_LAUNCHER_DEV": "true"} if tester else {})}
+        env = {**ENV, **({"QRX_LAUNCHER_DEV": "true"} if tester else {})}
         r = sh([str(RS / "packaging/package-native-linux.sh"), ver, "--out", str(out)], env=env)
-        pkg = "velo-client-tester" if tester else "velo-client-launcher"
+        pkg = "qrx-client-tester" if tester else "qrx-client-launcher"
         deb = out / f"{pkg}_{ver}_amd64.deb"
         check(f"package-native-linux.sh{' (tester)' if tester else ''}: .deb built", r.returncode == 0 and deb.exists(), r.stderr[-400:])
         if deb.exists():
@@ -174,9 +174,9 @@ def step_package():
             check(f"  .deb{' (tester)' if tester else ''}: package name {pkg}, version {ver}, amd64 (upgrades the Java package in place)",
                   f"Package: {pkg}" in info and f"Version: {ver}" in info and "Architecture: amd64" in info, info)
             check(f"  .deb{' (tester)' if tester else ''}: launcher, manifest, old bin/ wrapper, desktop entry, icon",
-                  all(x in files for x in (f"./opt/{pkg}/velo-launcher", f"./opt/{pkg}/velo-launcher-app.json", f"./opt/{pkg}/bin/QRX_ Client {'Tester' if tester else 'Launcher'}",
+                  all(x in files for x in (f"./opt/{pkg}/qrx-launcher", f"./opt/{pkg}/qrx-launcher-app.json", f"./opt/{pkg}/bin/QRX_ Client {'Tester' if tester else 'Launcher'}",
                                            f"./usr/share/applications/{pkg}.desktop", f"./usr/share/icons/hicolor/256x256/apps/{pkg}.png", f"./opt/{pkg}/resources/")), files[-600:])
-        check(f"  AppDir{' (tester)' if tester else ''}: AppRun, desktop file, icon", all((out / "AppDir" / x).exists() for x in ("AppRun", f"{pkg}.desktop", f"{pkg}.png", "usr/bin/velo-launcher")))
+        check(f"  AppDir{' (tester)' if tester else ''}: AppRun, desktop file, icon", all((out / "AppDir" / x).exists() for x in ("AppRun", f"{pkg}.desktop", f"{pkg}.png", "usr/bin/qrx-launcher")))
     # the release folder as CI's collect step makes it; installers only CI can build (Inno, hdiutil, appimagetool) are named placeholders
     final = W / "final"
     r = sh([sys.executable, str(REPO / "tools/release/release_assets.py"), "collect", "--version", V, "--src", str(OUT), "--dst", str(final)])
@@ -184,7 +184,7 @@ def step_package():
     check("collect: four zips, the .deb and the tarball under their final names", r.returncode == 0 and all(n in got for n in list(RA.zips(V)["native"].values()) + [RA.native_installers(V)["linux-deb"], RA.native_installers(V)["linux-tar"]]), str(got))
     rt = sh([sys.executable, str(REPO / "tools/release/release_assets.py"), "collect", "--version", TV, "--tester", "--src", str(OUT_T), "--dst", str(W / "final-tester")])
     got_t = sorted(os.listdir(W / "final-tester")) if (W / "final-tester").exists() else []
-    check("collect (tester): -native names for the zip, .deb and tarball", rt.returncode == 0 and f"velo-client-tester-{TV}-native-amd64.deb" in got_t and f"velo-client-tester-{TV}-native-linux-x64.tar.gz" in got_t, str(got_t))
+    check("collect (tester): -native names for the zip, .deb and tarball", rt.returncode == 0 and f"qrx-client-tester-{TV}-native-amd64.deb" in got_t and f"qrx-client-tester-{TV}-native-linux-x64.tar.gz" in got_t, str(got_t))
     r = sh([sys.executable, str(REPO / "tools/release/release_assets.py"), "check", "--version", V, "--dir", str(final), "--manifests-only"])
     check("the zips' manifests agree with their names, versions and contents", r.returncode == 0, r.stdout)
 
@@ -246,7 +246,7 @@ def tree_of(root):
 def step_rust():
     print("== rust: app_update::install_zip on every zip")
     zipcheck = RS / "target/debug/examples/native_zip_check"
-    r = sh([str(RS / "gate/lib/cargo-fast"), "build", "-q", "-p", "velo-system", "--example", "native_zip_check"], cwd=RS)
+    r = sh([str(RS / "gate/lib/cargo-fast"), "build", "-q", "-p", "qrx-system", "--example", "native_zip_check"], cwd=RS)
     if r.returncode != 0:
         check("build native_zip_check", False, r.stderr[-400:])
         return
@@ -264,7 +264,7 @@ def step_rust():
 def java_cmd(home, platform, *tail, props=()):
     jars = G.JARS
     return [G.JAVA, "--enable-native-access=ALL-UNNAMED", f"-Duser.home={home}", f"-Djava.io.tmpdir={home}/tmp", *pretend_props(platform), *props,
-            "-cp", f"{NEW_CLASSES}:{G.GATE_CLASSES}:{jars}", "net.veloclient.launcher.launch.PipelineGate", *tail]
+            "-cp", f"{NEW_CLASSES}:{G.GATE_CLASSES}:{jars}", "net.qrxclient.launcher.launch.PipelineGate", *tail]
 
 
 NEW_CLASSES = W / "javac"
@@ -283,7 +283,7 @@ def compile_java():
 def _compile_java():
     """The Java launcher's changed sources (NativeHop, AppUpdate, UpdateService, TesterUpdate, LauncherApp) over the reference jar + the gate class."""
     NEW_CLASSES.mkdir(parents=True, exist_ok=True)
-    src = REPO / "launcher/src/main/java/net/veloclient/launcher"
+    src = REPO / "launcher/src/main/java/net/qrxclient/launcher"
     files = [src / "launch" / n for n in ("NativeHop.java", "AppUpdate.java", "UpdateService.java", "TesterUpdate.java")] + [src / "LauncherApp.java", HERE / "PipelineGate.java"]
     r = sh([G.JAVAC, "-nowarn", "-d", str(NEW_CLASSES), "-cp", G.JARS, *map(str, files)])
     return check("the Java launcher's changed sources compile over the 1.6.2.2 reference", r.returncode == 0, r.stderr[-800:])
@@ -309,7 +309,7 @@ def step_bridge():
         res = run_java(jhome, p, "install", str(zipfile_), V)
         if not check(f"java NativeHop.installZip takes the {p} zip", res.get("ok") is True, str(res)[:400]):
             continue
-        rroot = W / f"home-rust-{p}/.velo-client/launcher-native"
+        rroot = W / f"home-rust-{p}/.qrx-client/launcher-native"
         jroot = Path(res["root"])
         rt, jt = tree_of(rroot / V), tree_of(jroot / V)
         diff = sorted(set(rt) ^ set(jt)) + [k for k in rt if k in jt and rt[k] != jt[k]]
@@ -318,8 +318,8 @@ def step_bridge():
     # the same unsafe-entry rules as Rust: an evil zip must not leave its folder
     evil = W / "evil.zip"
     with zipfile.ZipFile(evil, "w") as z:
-        z.writestr("velo-launcher-app.json", json.dumps({"version": V, "kind": "native", "platform": "linux-x64", "javaFeature": 25, "binary": "velo-launcher", "files": ["velo-launcher"]}))
-        z.writestr("velo-launcher", "x")
+        z.writestr("qrx-launcher-app.json", json.dumps({"version": V, "kind": "native", "platform": "linux-x64", "javaFeature": 25, "binary": "qrx-launcher", "files": ["qrx-launcher"]}))
+        z.writestr("qrx-launcher", "x")
         for bad in ("../escape.txt", "/abs.txt", "a\\b.txt", "c:evil.txt"):
             z.writestr(bad, "x")
     jhome = W / "home-java-evil"
@@ -328,12 +328,12 @@ def step_bridge():
     res = run_java(jhome, "linux-x64", "install", str(evil), V)
     stray = [p for p in jhome.rglob("*") if p.is_file() and p.name in ("escape.txt", "abs.txt", "evil.txt", "a\\b.txt")]
     check("java NativeHop: ../, absolute, backslash and drive-letter entries are skipped (as Rust)", res.get("ok") is True and not stray, str(stray))
-    for label, change in (("wrong Java", {"javaFeature": 21}), ("wrong platform", {"platform": "windows-x64"}), ("not native", {"kind": "app"}), ("missing file", {"files": ["velo-launcher", "gone.dat"]})):
+    for label, change in (("wrong Java", {"javaFeature": 21}), ("wrong platform", {"platform": "windows-x64"}), ("not native", {"kind": "app"}), ("missing file", {"files": ["qrx-launcher", "gone.dat"]})):
         bad = W / "bad.zip"
-        manifest = {"version": V, "kind": "native", "platform": "linux-x64", "javaFeature": 25, "binary": "velo-launcher", "files": ["velo-launcher"], **change}
+        manifest = {"version": V, "kind": "native", "platform": "linux-x64", "javaFeature": 25, "binary": "qrx-launcher", "files": ["qrx-launcher"], **change}
         with zipfile.ZipFile(bad, "w") as z:
-            z.writestr("velo-launcher-app.json", json.dumps(manifest))
-            z.writestr("velo-launcher", "x")
+            z.writestr("qrx-launcher-app.json", json.dumps(manifest))
+            z.writestr("qrx-launcher", "x")
         jhome = W / "home-java-bad"
         shutil.rmtree(jhome, ignore_errors=True)
         jhome.mkdir(parents=True)
@@ -346,15 +346,15 @@ def step_hop():
     if not compile_java():
         return
     zip_ = W / "hop.zip"
-    manifest = {"version": V, "kind": "native", "platform": "linux-x64", "javaFeature": 25, "binary": "velo-launcher", "files": ["velo-launcher"]}
+    manifest = {"version": V, "kind": "native", "platform": "linux-x64", "javaFeature": 25, "binary": "qrx-launcher", "files": ["qrx-launcher"]}
     with zipfile.ZipFile(zip_, "w") as z:
-        z.writestr("velo-launcher-app.json", json.dumps(manifest))
-        z.writestr("velo-launcher", "#!/bin/sh\nprintf '%s\\n' \"$@\" > \"$HOME/hop-args.txt\"\n")
+        z.writestr("qrx-launcher-app.json", json.dumps(manifest))
+        z.writestr("qrx-launcher", "#!/bin/sh\nprintf '%s\\n' \"$@\" > \"$HOME/hop-args.txt\"\n")
 
     dead = W / "hop-dead.zip"        # a native build that cannot start here: the loader refuses it at once
     with zipfile.ZipFile(dead, "w") as z:
-        z.writestr("velo-launcher-app.json", json.dumps(manifest))
-        z.writestr("velo-launcher", "#!/bin/sh\nexit 127\n")
+        z.writestr("qrx-launcher-app.json", json.dumps(manifest))
+        z.writestr("qrx-launcher", "#!/bin/sh\nexit 127\n")
 
     def fresh(name, engine_file=None, policy=None, stage=True, markers=None, version_shift=None, use=None):
         home = W / f"home-hop-{name}"
@@ -363,7 +363,7 @@ def step_hop():
         res = {}
         if stage:
             shutil.copy2(use or zip_, home / "hop.zip")      # installZip deletes the zip it unpacked
-            res = run_java(home, "linux-x64", "install", str(home / "hop.zip"), V, props=["-Djpackage.app-path=/opt/velo/bin/QRX_ Client Launcher"])
+            res = run_java(home, "linux-x64", "install", str(home / "hop.zip"), V, props=["-Djpackage.app-path=/opt/qrx/bin/QRX_ Client Launcher"])
         root = Path(res["root"]) if res else None
         if root is None:
             root = Path(run_java(home, "linux-x64", "engine")["root"])
@@ -378,7 +378,7 @@ def step_hop():
         return home, root
 
     def hop(home, *a, props=(), env_extra=None):
-        res = run_java(home, "linux-x64", "hop", *a, props=["-Djpackage.app-path=/opt/velo/bin/QRX_ Client Launcher", *props], env_extra=env_extra)
+        res = run_java(home, "linux-x64", "hop", *a, props=["-Djpackage.app-path=/opt/qrx/bin/QRX_ Client Launcher", *props], env_extra=env_extra)
         args_file = home / "hop-args.txt"
         return res, (args_file.read_text().splitlines() if args_file.exists() else None)
 
@@ -387,9 +387,9 @@ def step_hop():
     check("engine unset: no hop (Java is the default)", res.get("hopped") is False and got is None, str(res)[:200])
     home, root = fresh("policy", policy="native")
     res, got = hop(home, "--launch", "pvp")
-    check("server says native (cached policy): hops, child gets the arguments, --app-hop, --installed-exe, -Dvelo.fromJava, -Dvelo.installedJava",
-          res.get("hopped") is True and got is not None and got[:2] == ["--launch", "pvp"] and f"--app-hop={V}" in got and "--installed-exe=/opt/velo/bin/QRX_ Client Launcher" in got
-          and "-Dvelo.fromJava=true" in got and any(x.startswith("-Dvelo.installedJava=") for x in got), f"{res} {got}")
+    check("server says native (cached policy): hops, child gets the arguments, --app-hop, --installed-exe, -Dqrx.fromJava, -Dqrx.installedJava",
+          res.get("hopped") is True and got is not None and got[:2] == ["--launch", "pvp"] and f"--app-hop={V}" in got and "--installed-exe=/opt/qrx/bin/QRX_ Client Launcher" in got
+          and "-Dqrx.fromJava=true" in got and any(x.startswith("-Dqrx.installedJava=") for x in got), f"{res} {got}")
     check("  the boot marker booting-<v> = 1 is written (the native launcher's started() clears it)", (root / f"booting-{V}").read_text() == "1")
     home, root = fresh("file-beats-policy", engine_file="java", policy="native")
     res, got = hop(home)
@@ -398,11 +398,11 @@ def step_hop():
     res, got = hop(home)
     check("player's launcher-engine file (native) beats the server's java", res.get("hopped") is True and got is not None)
     home, root = fresh("flag-beats-file", engine_file="native")
-    res, got = hop(home, props=["-Dvelo.engine=java"])
-    check("-Dvelo.engine=java beats the file", res.get("hopped") is False and got is None)
+    res, got = hop(home, props=["-Dqrx.engine=java"])
+    check("-Dqrx.engine=java beats the file", res.get("hopped") is False and got is None)
     home, root = fresh("env-flag", policy="native")
-    res, got = hop(home, env_extra={"VELO_ENGINE": "java"})
-    check("env VELO_ENGINE=java (what the Rust hand-back sets) beats the policy: no ping-pong", res.get("hopped") is False and got is None)
+    res, got = hop(home, env_extra={"QRX_ENGINE": "java"})
+    check("env QRX_ENGINE=java (what the Rust hand-back sets) beats the policy: no ping-pong", res.get("hopped") is False and got is None)
     home, root = fresh("arg-engine", policy="native")
     res, got = hop(home, "--engine=java")
     check("--engine=java writes the file and stays Java", res.get("hopped") is False and res.get("engineFile", "").strip() == "java" and got is None, str(res)[:200])
@@ -438,12 +438,12 @@ def step_hop():
 
 def step_engine():
     print("== engine: the Rust side (engine.rs, app_update::dirs_with, update policy parsing)")
-    r = sh(["cargo", "test", "-q", "-p", "velo-system", "--lib", "--", "engine", "app_update::tests"], cwd=RS)
+    r = sh(["cargo", "test", "-q", "-p", "qrx-system", "--lib", "--", "engine", "app_update::tests"], cwd=RS)
     check("cargo test: precedence, --engine, hand-back to Java, Java install's runtime path", r.returncode == 0 and "0 failed" in r.stdout, r.stdout[-600:] + r.stderr[-300:])
 
 
 # ---------------------------------------------------------------------------------------------------------- updaters
-LINUX_PROPS = {"jpackage.app-path": "{HOME}/app/bin/velo-launcher", "os.name": "Linux"}
+LINUX_PROPS = {"jpackage.app-path": "{HOME}/app/bin/qrx-launcher", "os.name": "Linux"}
 
 
 def gh_asset(name, body, i, version=V):
@@ -466,7 +466,7 @@ def step_updaters():
     G.GATE_CLASSES.mkdir(parents=True, exist_ok=True)
     if not (G.GATE_CLASSES / "SystemGate.class").exists():
         sh([G.JAVAC, "-nowarn", "-d", str(G.GATE_CLASSES), "-cp", G.JARS, str(G.HERE / "SystemGate.java")])
-    r = sh([str(RS / "gate/lib/cargo-fast"), "build", "-q", "-p", "velo-system", "--example", "system_gate"], cwd=RS)
+    r = sh([str(RS / "gate/lib/cargo-fast"), "build", "-q", "-p", "qrx-system", "--example", "system_gate"], cwd=RS)
     if r.returncode != 0:
         check("build system_gate", False, r.stderr[-300:])
         return
@@ -474,7 +474,7 @@ def step_updaters():
     native_real = (OUT / RA.zips(V)["native"]["linux-x64"]).read_bytes()
     java_name, native_name = RA.zips(V)["java"]["linux-x64"], RA.zips(V)["native"]["linux-x64"]
     bodies = {java_name: java_zip, native_name: native_real}
-    props = {**G.APPPROPS, **LINUX_PROPS, "velo.noAppUpdate": "false"}
+    props = {**G.APPPROPS, **LINUX_PROPS, "qrx.noAppUpdate": "false"}
 
     def both_sides(name, scenario, expect=None):
         res = {side: G.run_side(name, scenario, side) for side in ("java", "rust")}
@@ -488,7 +488,7 @@ def step_updaters():
         mirror = MJ.transform(json.loads(json.dumps(listing)), {V})
         # 1. the installer each OS's updater would take, from GitHub's list
         for label, extra, expect_name in (
-                ("linux", {"jpackage.app-path": "{BIN}/velo-launcher", "os.name": "Linux"}, RA.installer_pick(sorted(RA.expected(V, mode)), "linux-x64")),
+                ("linux", {"jpackage.app-path": "{BIN}/qrx-launcher", "os.name": "Linux"}, RA.installer_pick(sorted(RA.expected(V, mode)), "linux-x64")),
                 ("windows-wix", {"jpackage.app-path": "/p/QRX_/QRX_ Client Launcher.exe", "os.name": "Windows 11"}, RA.installer_pick(sorted(RA.expected(V, mode)), "windows-x64", False)),
                 ("mac-arm", {"jpackage.app-path": "/Applications/QRX_", "os.name": "Mac OS X", "os.arch": "aarch64"}, RA.installer_pick(sorted(RA.expected(V, mode)), "macos-arm64")),
                 ("mac-x64", {"jpackage.app-path": "/Applications/QRX_", "os.name": "Mac OS X", "os.arch": "x86_64"}, RA.installer_pick(sorted(RA.expected(V, mode)), "macos-x64"))):
@@ -499,7 +499,7 @@ def step_updaters():
             check(f"  {name}: the picked installer is {expect_name}", got == expect_name and res["java"].get("installer") == expect_name, f"rust={got} java={res['java'].get('installer')}")
         # 2. through the mirror (GitHub answers 403): releases.json made by mirror_releases_json.py
         name = f"pipeline-{mode}-check-mirror"
-        G.checkS(name, {G.GITHUB: [{"status": 403, "body": "limit"}], G.MIRROR: [{"body": json.dumps(mirror)}]}, {"jpackage.app-path": "{BIN}/velo-launcher", "os.name": "Linux"})
+        G.checkS(name, {G.GITHUB: [{"status": 403, "body": "limit"}], G.MIRROR: [{"body": json.dumps(mirror)}]}, {"jpackage.app-path": "{BIN}/qrx-launcher", "os.name": "Linux"})
         res = both_sides(name, G.S[name])
         check(f"  {name}: all download URLs of the mirror point at qrx.invalid/dl/v{V}/", all(a["browser_download_url"].startswith(f"https://qrx.invalid/dl/v{V}/") for a in mirror[0]["assets"]))
         # 3. the installer-free update: each launcher downloads ITS zip (the real native one for Rust) and unpacks it
@@ -514,24 +514,24 @@ def step_updaters():
         check(f"  {name}: each side downloaded its own zip ({V}) and staged it", all(res[s].get("ready") in (True, None) for s in res) and any(V in str(r.get("requests")) for r in res.values()), str({s: {k: v for k, v in r.items() if k not in ("tree", "programs")} for s, r in res.items()})[:500])
         # (the gate's tree() folds launcher-native/ into launcher-app/ and names the top-level main file / manifest <main> / <manifest>)
         rust_tree, java_tree = res["rust"].get("tree") or {}, res["java"].get("tree") or {}
-        top = f".velo-client-dev/launcher-app/{V}/"
+        top = f".qrx-client-dev/launcher-app/{V}/"
         check(f"  {name}: Rust unpacked the real native zip (main file, manifest, resources/gamejars) and pointed current.txt at {V}",
-              top + "<main>" in rust_tree and top + "<manifest>" in rust_tree and any(k.startswith(top + "resources/gamejars/") for k in rust_tree) and any(k.startswith(".velo-client-dev/launcher-app/current.txt ") for k in rust_tree), str(list(rust_tree)[:6]))
-        check(f"  {name}: Java unpacked its own zip the same way (main file, manifest, current.txt)", top + "<main>" in java_tree and top + "<manifest>" in java_tree and any(k.startswith(".velo-client-dev/launcher-app/current.txt ") for k in java_tree), str(list(java_tree)[:6]))
+              top + "<main>" in rust_tree and top + "<manifest>" in rust_tree and any(k.startswith(top + "resources/gamejars/") for k in rust_tree) and any(k.startswith(".qrx-client-dev/launcher-app/current.txt ") for k in rust_tree), str(list(rust_tree)[:6]))
+        check(f"  {name}: Java unpacked its own zip the same way (main file, manifest, current.txt)", top + "<main>" in java_tree and top + "<manifest>" in java_tree and any(k.startswith(".qrx-client-dev/launcher-app/current.txt ") for k in java_tree), str(list(java_tree)[:6]))
     # tester builds: both families in the list; the Java tester takes -app-, the Rust one -native-
-    tz_java, tz_native = f"velo-client-tester-{V}-app-linux-x64.zip", f"velo-client-tester-{V}-native-linux-x64.zip"
+    tz_java, tz_native = f"qrx-client-tester-{V}-app-linux-x64.zip", f"qrx-client-tester-{V}-native-linux-x64.zip"
 
     def tester_data(side):
         zname = tz_java if side == "java" else tz_native
         zbytes = java_zip if side == "java" else native_real
-        files = [{"name": n, "size": 5} for n in (tz_java, tz_native, f"velo-client-tester-{V}-native-amd64.deb", f"velo-client-tester-{V}-macos-arm64.dmg")]
+        files = [{"name": n, "size": 5} for n in (tz_java, tz_native, f"qrx-client-tester-{V}-native-amd64.deb", f"qrx-client-tester-{V}-macos-arm64.dmg")]
         files = [f if f["name"] != zname else {"name": zname, "size": len(zbytes)} for f in files]
         return {"routes": {f"{G.BASE}/v1/tester/builds": [{"body": json.dumps({"builds": [{"version": V, "notes": "n", "engines": {"java": ["linux-x64"], "native": ["linux-x64"]}, "files": files}]})}],
                            f"{G.BASE}/v1/tester/file?version={V}&name={zname}": [{"base64": G.b64(zbytes)}]},
                 "properties": G.pre_props(**props)}
     G.scenario("pipeline-tester-both-families", "testerupdate", data=tester_data, files={}, tools=[], binary=True)
     res = both_sides("pipeline-tester-both-families", G.S["pipeline-tester-both-families"])
-    top = f".velo-client-dev/launcher-app/{V}/"
+    top = f".qrx-client-dev/launcher-app/{V}/"
     rt, jt = res["rust"].get("tree") or {}, res["java"].get("tree") or {}
     check("  pipeline-tester-both-families: the Rust tester launcher unpacked the -native- zip (with resources/), the Java one its -app- zip",
           top + "<main>" in rt and any(k.startswith(top + "resources/") for k in rt) and top + "<main>" in jt and not any(k.startswith(top + "resources/") for k in jt), str(list(rt)[:5]))

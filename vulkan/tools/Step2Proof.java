@@ -8,7 +8,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.zip.ZipFile;
 
-import net.veloclient.velo.vk.core.*;
+import net.qrxclient.qrx.vk.core.*;
 import org.lwjgl.glfw.GLFW;
 import org.lwjgl.system.MemoryStack;
 import org.lwjgl.system.MemoryUtil;

@@ -13,7 +13,7 @@ java {
 }
 
 application {
-	mainClass = 'net.veloclient.library.LibraryApp'
+	mainClass = 'net.qrxclient.library.LibraryApp'
 }
 
 dependencies {
@@ -27,9 +27,9 @@ test {
 	useJUnitPlatform()
 }
 
-// One runnable jar (Gson inside): copy it, run `java -jar velo-library.jar`.
+// One runnable jar (Gson inside): copy it, run `java -jar qrx-library.jar`.
 tasks.named('shadowJar') {
-	archiveBaseName.set('velo-library')
+	archiveBaseName.set('qrx-library')
 	archiveClassifier.set('')
 	archiveVersion.set('')
 }

@@ -12,7 +12,7 @@ import javafx.geometry.Point3D;
 
 /**
  * 3D engine gate, Java side: builds the scenes of corpus/scene3d.json with the real JavaFX 3D classes and writes one
- * PNG per scene (SubScene snapshot). velo-ui's examples/scene3d_gate.rs builds the same scenes.
+ * PNG per scene (SubScene snapshot). qrx-ui's examples/scene3d_gate.rs builds the same scenes.
  * usage: Dump3D <corpus.json> <out dir>
  */
 public class Dump3D {
