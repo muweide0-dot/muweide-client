@@ -3,10 +3,10 @@ package net.veloclient.velo.client.modules.performance;
 import net.minecraft.client.MinecraftClient;
 
 /**
- * Velo Turbo: decides per setup whether Gnetum's HUD cache helps. Gnetum draws the HUD into its own image at 60 Hz and
+ * QRX_ Turbo: decides per setup whether Gnetum's HUD cache helps. Gnetum draws the HUD into its own image at 60 Hz and
  * lays that image over every frame. With a busy HUD (many modules, chat, a minimap) that saves a lot - +10% on the
  * owner's profile. With a light one the full-screen blend every frame costs more than redrawing the few elements - a fresh
- * profile was 4.5% faster without it (3305 vs 3164 FPS, 2026-11-07), where Velo's own HUD frame cache does the job.
+ * profile was 4.5% faster without it (3305 vs 3164 FPS, 2026-11-07), where QRX_'s own HUD frame cache does the job.
  *
  * <p>So it is measured on the spot: a few seconds after joining a world (uncapped FPS, no VSync, no screen open), the
  * cache is switched off and on in short turns while the FPS counter is read, and the faster setting stays. It runs again
@@ -49,7 +49,7 @@ public final class HudCacheTuner {
 	 * Older Intel graphics on Windows (Intel HD / UHD Graphics - Sodium turns on its INTEL_FRAMEBUFFER_BLIT workaround
 	 * there): their drivers break framebuffer copies after the window loses focus, and Gnetum's HUD is exactly that - a
 	 * framebuffer copied over every frame. After an Alt+Tab the whole HUD flickered on and off (2026-11-22, Intel HD 4600).
-	 * There Gnetum's cache stays off and Velo's own HUD cache (it replays draw calls, no framebuffer) does the job.
+	 * There Gnetum's cache stays off and QRX_'s own HUD cache (it replays draw calls, no framebuffer) does the job.
 	 */
 	private static boolean blitUnsafe() {
 		if (blitUnsafe == null) {
@@ -61,7 +61,7 @@ public final class HudCacheTuner {
 			boolean windows = System.getProperty("os.name", "").toLowerCase(java.util.Locale.ROOT).contains("win");
 			blitUnsafe = windows && g.contains("intel") && (g.contains("hd graphics") || g.contains("uhd graphics"));
 			if (blitUnsafe) {
-				org.slf4j.LoggerFactory.getLogger("velo-client").info("HUD cache: {} - Gnetum's framebuffer cache stays off, Velo's own HUD cache instead", gpu);
+				org.slf4j.LoggerFactory.getLogger("velo-client").info("HUD cache: {} - Gnetum's framebuffer cache stays off, QRX_'s own HUD cache instead", gpu);
 			}
 		}
 		return blitUnsafe;
@@ -190,7 +190,7 @@ public final class HudCacheTuner {
 		return h;
 	}
 
-	/** True while Gnetum is installed and caching the HUD right now (then Velo's whole-HUD cache stays out of its way). */
+	/** True while Gnetum is installed and caching the HUD right now (then QRX_'s whole-HUD cache stays out of its way). */
 	private static java.lang.reflect.Field valueField;
 
 	public static boolean gnetumCaching() {

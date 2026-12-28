@@ -26,7 +26,7 @@ import java.util.regex.Pattern;
 
 /**
  * Fixes the Doctor learned from players. When a crash the Doctor couldn't fix went away after the player changed
- * something themselves, that change is sent to the Velo server as a candidate; once the owner approves it in the owner
+ * something themselves, that change is sent to the QRX_ server as a candidate; once the owner approves it in the owner
  * panel it becomes a rule every launcher downloads, and the same crash gets that fix offered (first) from then on.
  */
 final class LearnedRules {
@@ -115,7 +115,7 @@ final class LearnedRules {
 			String title = str(rule, "title");
 			out.add(new Issue("learned:" + str(rule, "id"), Severity.CRASH, title != null ? title : "A known crash",
 					str(rule, "detail") != null ? str(rule, "detail") : "Other players had this crash - this is what fixed it for them.",
-					List.of(new Fix(str(rule, "fixLabel") != null ? str(rule, "fixLabel") : "Apply the known fix", "Approved by the Velo team", actions)),
+					List.of(new Fix(str(rule, "fixLabel") != null ? str(rule, "fixLabel") : "Apply the known fix", "Approved by the QRX_ team", actions)),
 					List.of()));
 		}
 		return out;

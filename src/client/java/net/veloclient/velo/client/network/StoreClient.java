@@ -17,7 +17,7 @@ import java.util.concurrent.Executors;
 import java.util.function.Consumer;
 
 /**
- * The game's view of the Velo Coins economy, which lives on the Velo server (balances, owned
+ * The game's view of the QRX_ Coins economy, which lives on the QRX_ server (balances, owned
  * cosmetics, coin packs, daily rewards). Everything here is a cache of the server's answer -
  * nothing stored on this computer can create coins or items. Calls run off the render thread and
  * report back on the client thread.
@@ -88,22 +88,22 @@ public final class StoreClient {
 		return owner;
 	}
 
-	/** Whether you're a Velo+ member (Cloud Sync, Clips Pro, Name Styles, animated custom capes, monthly coins, the badge with the plus). */
+	/** Whether you're a QRX_+ member (Cloud Sync, Clips Pro, Name Styles, animated custom capes, monthly coins, the badge with the plus). */
 	public static boolean plus() {
 		return plus;
 	}
 
-	/** What Velo+ costs per month (in the store's currency) and the Velo Coins it includes every month. */
+	/** What QRX_+ costs per month (in the store's currency) and the QRX_ Coins it includes every month. */
 	public static double plusPrice() {
 		return plusPrice;
 	}
 
-	/** Whether this account can still start the free Velo+ trial (it never had Velo+). */
+	/** Whether this account can still start the free QRX_+ trial (it never had QRX_+). */
 	public static boolean plusTrialAvailable() {
 		return plusTrialAvailable;
 	}
 
-	/** The yearly Velo+ price (0 = no yearly plan). */
+	/** The yearly QRX_+ price (0 = no yearly plan). */
 	public static double plusYearlyPrice() {
 		return plusYearlyPrice;
 	}
@@ -116,7 +116,7 @@ public final class StoreClient {
 		return plusMonthlyCoins;
 	}
 
-	/** When your Velo+ ends (epoch millis), 0 if you're not a member. */
+	/** When your QRX_+ ends (epoch millis), 0 if you're not a member. */
 	/** The 1.0 welcome gift: this account may still pick one Store cosmetic for free. */
 	public static boolean welcomeGift() {
 		return welcomeGift;
@@ -192,7 +192,7 @@ public final class StoreClient {
 		lastWalletRefresh = now;
 		Set<String> ownedBefore = owned;
 		async(() -> {
-			// The catalog is public; wallet and rewards need the Velo session.
+			// The catalog is public; wallet and rewards need the QRX_ session.
 			applyCatalog(get("/v1/store/catalog"));
 			if (VeloServerClient.sessionToken() == null) {
 				throw new java.io.IOException("Not connected");
@@ -270,7 +270,7 @@ public final class StoreClient {
 
 	/** The label for a single item's buy button (the welcome gift makes it free). */
 	public static String buyLabel(int price) {
-		return welcomeGift ? "Claim free - welcome gift" : String.format(java.util.Locale.ROOT, "Buy for %,d Velo Coins", price);
+		return welcomeGift ? "Claim free - welcome gift" : String.format(java.util.Locale.ROOT, "Buy for %,d QRX_ Coins", price);
 	}
 
 	/** Takes {@code itemId} as this account's free welcome gift (once). */
@@ -346,7 +346,7 @@ public final class StoreClient {
 		async(() -> post("/v1/admin/store/lookup", body), onOk, onError);
 	}
 
-	/** Owner: gives {@code days} of Velo+ (more than 0) or ends it (0). */
+	/** Owner: gives {@code days} of QRX_+ (more than 0) or ends it (0). */
 	public static void adminPlus(String target, int days, Consumer<JsonObject> onOk, Consumer<String> onError) {
 		JsonObject body = new JsonObject();
 		body.addProperty("target", target);
@@ -354,7 +354,7 @@ public final class StoreClient {
 		async(() -> post("/v1/admin/store/plus", body), onOk, onError);
 	}
 
-	/** Starts the free Velo+ trial; {@code onOk} runs once it's on (the store refreshes). */
+	/** Starts the free QRX_+ trial; {@code onOk} runs once it's on (the store refreshes). */
 	public static void plusTrial(Runnable onOk, Consumer<String> onError) {
 		async(() -> post("/v1/plus/trial", new JsonObject()), r -> {
 			plusTrialAvailable = false;
@@ -362,7 +362,7 @@ public final class StoreClient {
 		}, onError);
 	}
 
-	/** Starts the Velo+ subscription checkout; {@code onUrl} gets the payment page. */
+	/** Starts the QRX_+ subscription checkout; {@code onUrl} gets the payment page. */
 	public static void plusCheckout(Consumer<String> onUrl, Consumer<String> onError) {
 		plusCheckout(false, onUrl, onError);
 	}
@@ -376,7 +376,7 @@ public final class StoreClient {
 		async(() -> post("/v1/plus/checkout", body), r -> onUrl.accept(r.get("checkoutUrl").getAsString()), onError);
 	}
 
-	/** A code to type as {@code /link <code>} in the Velo Discord (unlocks the Velo Neon cape). */
+	/** A code to type as {@code /link <code>} in the QRX_ Discord (unlocks the QRX_ Neon cape). */
 	public static void discordCode(Consumer<JsonObject> onOk, Consumer<String> onError) {
 		async(() -> post("/v1/discord/code", new JsonObject()), onOk, onError);
 	}
@@ -695,9 +695,9 @@ public final class StoreClient {
 			} catch (Exception ignored) {
 				// Not JSON.
 			}
-			return status.status >= 500 ? "The Velo server is unavailable right now" : "Request failed (HTTP " + status.status + ")";
+			return status.status >= 500 ? "The QRX_ server is unavailable right now" : "Request failed (HTTP " + status.status + ")";
 		}
-		return connected() ? "Couldn't reach the Velo server" : "Not connected to the Velo server yet";
+		return connected() ? "Couldn't reach the QRX_ server" : "Not connected to the QRX_ server yet";
 	}
 
 	private static JsonObject get(String path) throws Exception {

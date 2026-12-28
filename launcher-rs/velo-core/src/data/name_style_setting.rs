@@ -1,4 +1,4 @@
-//! `data/NameStyleSetting`: your Velo+ name style in `name-style.json`, watched by a running game.
+//! `data/NameStyleSetting`: your QRX_+ name style in `name-style.json`, watched by a running game.
 
 use crate::data::velo_paths;
 use crate::env::Env;

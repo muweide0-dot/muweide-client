@@ -24,7 +24,7 @@ public final class LobbyCapture {
 	private static final int ROWS_PER_TICK = 20;
 	private static final int HALF = LobbyScene.SIZE / 2;
 	private static final ExecutorService WRITER = Executors.newSingleThreadExecutor(r -> {
-		Thread t = new Thread(r, "Velo lobby scene");
+		Thread t = new Thread(r, "QRX_ lobby scene");
 		t.setDaemon(true);
 		t.setPriority(Thread.MIN_PRIORITY);
 		return t;

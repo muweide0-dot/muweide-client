@@ -10,11 +10,11 @@ import java.util.Map;
 import java.util.Optional;
 
 /**
- * Auras: animated effects around the player ({@link AuraEffects}), Velo Store items {@code aura_<id>}.
+ * Auras: animated effects around the player ({@link AuraEffects}), QRX_ Store items {@code aura_<id>}.
  * The animations are code, so only the known ones exist; the server's catalog says which are
  * for sale and at what price. Which one is equipped and how each is worn ({@link AuraEffects.Settings})
- * is saved in {@code config/cosmetics-aura.json} and goes out with the Velo Network heartbeat, so
- * other Velo Client players see it too.
+ * is saved in {@code config/cosmetics-aura.json} and goes out with the QRX_ Network heartbeat, so
+ * other QRX_ Client players see it too.
  */
 public final class AuraManager {
 
@@ -96,7 +96,7 @@ public final class AuraManager {
 		loaded = false;
 		SETTINGS.clear();
 		load();
-		// changed in the launcher's Locker while playing: other Velo players get the new colour right away too
+		// changed in the launcher's Locker while playing: other QRX_ players get the new colour right away too
 		net.veloclient.velo.client.network.VeloServerClient.syncSoon();
 	}
 

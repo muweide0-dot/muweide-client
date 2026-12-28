@@ -23,7 +23,7 @@ import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
 /**
- * World Invite: play your own singleplayer world with friends. <b>Invite</b> (Velo+) - open it, invite friends or your
+ * World Invite: play your own singleplayer world with friends. <b>Invite</b> (QRX_+) - open it, invite friends or your
  * party, share a join code, manage who's in and the world's rules. <b>Friends' worlds</b> (free) - join what friends
  * opened, or use a code. With {@link #discover} the same window only shows the partner servers.
  *
@@ -152,7 +152,7 @@ public final class WorldHostScreen extends VeloWindow implements net.veloclient.
 		if (joinTab && !discoverOnly) {
 			int w = contentWidth();
 			codeField = new TextFieldWidget(this.textRenderer, contentX() + w - 186, contentY() + 1, 120, 18, Text.literal("Code"));
-			codeField.setPlaceholder(VeloUi.placeholder("VELO-ABC123"));
+			codeField.setPlaceholder(VeloUi.placeholder("QRX_-ABC123"));
 			codeField.setMaxLength(12);
 			codeField.setText(keep);
 			addDrawableChild(codeField);
@@ -407,7 +407,7 @@ public final class WorldHostScreen extends VeloWindow implements net.veloclient.
 
 	/**
 	 * Our own status ping of a partner server: {players online} or {-1} when it doesn't answer, null while asking. The
-	 * Velo server's status isn't enough (owner 2026-11-26): some partners' firewalls block the API host, so it said
+	 * QRX_ server's status isn't enough (owner 2026-11-26): some partners' firewalls block the API host, so it said
 	 * "offline" while you could join. Asked once a minute at most, in the background.
 	 */
 	private static final java.util.Map<String, int[]> LOCAL = new java.util.concurrent.ConcurrentHashMap<>();
@@ -436,7 +436,7 @@ public final class WorldHostScreen extends VeloWindow implements net.veloclient.
 					}
 				}
 				LOCAL.put(address, new int[] {players});
-			}, "Velo partner ping");
+			}, "QRX_ partner ping");
 			thread.setDaemon(true);
 			thread.start();
 		}
@@ -478,7 +478,7 @@ public final class WorldHostScreen extends VeloWindow implements net.veloclient.
 				} catch (Exception ignored) {
 					// the colour card stays
 				}
-			}, "Velo partner picture");
+			}, "QRX_ partner picture");
 			thread.setDaemon(true);
 			thread.start();
 		}
@@ -646,8 +646,8 @@ public final class WorldHostScreen extends VeloWindow implements net.veloclient.
 			MenuKit.icon(context, "globe", mid - 18, top, 36, MenuKit.TEXT);
 			centered(context, MenuKit.display(!plus ? "Invite friends into this world" : "Open a singleplayer world to invite friends"), mid, top + 50, MenuKit.TEXT);
 			if (!plus) {
-				centered(context, MenuKit.ui("Friends join for free with Velo+. No port forwarding."), mid, top + 68, MenuKit.TEXT_2);
-				pill(context, mid - 55, top + 88, 110, 22, "Get Velo+", true, mouseX, mouseY, dt, () -> {
+				centered(context, MenuKit.ui("Friends join for free with QRX_+. No port forwarding."), mid, top + 68, MenuKit.TEXT_2);
+				pill(context, mid - 55, top + 88, 110, 22, "Get QRX_+", true, mouseX, mouseY, dt, () -> {
 					net.veloclient.velo.client.gui.store.StoreScreen.showPlus();
 					this.client.setScreen(new net.veloclient.velo.client.gui.store.StoreScreen(this));
 				});
@@ -665,7 +665,7 @@ public final class WorldHostScreen extends VeloWindow implements net.veloclient.
 		}
 		String title = hosting ? "Friends can join your world" : "Invite friends into this world";
 		MenuKit.text(context, this.textRenderer, MenuKit.display(title), x + 50, y + 16, MenuKit.TEXT);
-		String sub = hosting ? (WorldHosting.status().isEmpty() ? (hosted == null ? "" : hosted.guests() + " connected through Velo · backed up before opening")
+		String sub = hosting ? (WorldHosting.status().isEmpty() ? (hosted == null ? "" : hosted.guests() + " connected through QRX_ · backed up before opening")
 						: WorldHosting.status())
 				: "No port forwarding, no IP to share. Your world is backed up first.";
 		MenuKit.text(context, this.textRenderer, MenuKit.fit(this.textRenderer, MenuKit.ui(sub), w - 190), x + 50, y + 37, MenuKit.TEXT_2);
@@ -679,7 +679,7 @@ public final class WorldHostScreen extends VeloWindow implements net.veloclient.
 				}));
 		y += 74;
 		if (!hosting) {
-			y = toggleRow(context, x, y, w, "All my Velo friends may join", "Off: only the people you invite", friendsCanJoin, mouseX, mouseY, dt,
+			y = toggleRow(context, x, y, w, "All my QRX_ friends may join", "Off: only the people you invite", friendsCanJoin, mouseX, mouseY, dt,
 					() -> friendsCanJoin = !friendsCanJoin);
 			inviteChips(context, x, y + 4, w, mouseX, mouseY, dt, null);
 			return;
@@ -693,7 +693,7 @@ public final class WorldHostScreen extends VeloWindow implements net.veloclient.
 		int sy = y - (int) Math.round(scroll);
 		int start = sy;
 		boolean canJoin = hosted != null && hosted.friendsCanJoin();
-		sy = toggleRow(context, x, sy, w, "All my Velo friends may join", "Off: only people you invite or let in", canJoin, mouseX, mouseY, dt,
+		sy = toggleRow(context, x, sy, w, "All my QRX_ friends may join", "Off: only people you invite or let in", canJoin, mouseX, mouseY, dt,
 				() -> run("Saving...", d -> WorldHosting.setFriendsCanJoin(!canJoin, d)));
 		int max = hosted == null ? 10 : hosted.maxPlayers();
 		sy = segmented(context, x, sy, w, "MAX GUESTS", new String[][] {{"2", "2"}, {"4", "4"}, {"6", "6"}, {"8", "8"}, {"10", "10"}}, String.valueOf(max),
@@ -704,9 +704,9 @@ public final class WorldHostScreen extends VeloWindow implements net.veloclient.
 		String code = hosted == null ? null : hosted.code();
 		heroCard(context, x, sy, w, 40);
 		if (code != null) {
-			MenuKit.text(context, this.textRenderer, MenuKit.displayLg("VELO-" + code), x + 14, sy + 12, MenuKit.TEXT);
+			MenuKit.text(context, this.textRenderer, MenuKit.displayLg("QRX_-" + code), x + 14, sy + 12, MenuKit.TEXT);
 			pill(context, x + w - 214, sy + 10, 66, 20, "Copy", true, mouseX, mouseY, dt, () -> {
-				MinecraftClient.getInstance().keyboard.setClipboard("VELO-" + code);
+				MinecraftClient.getInstance().keyboard.setClipboard("QRX_-" + code);
 				say("Code copied", true);
 			});
 			pill(context, x + w - 142, sy + 10, 62, 20, "New", false, mouseX, mouseY, dt, () -> run("New code...", d -> WorldHosting.code(true, d)));

@@ -24,7 +24,7 @@ import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 
 /**
- * Velo party voice: who is connected, what they're allowed to hear, and the encrypted UDP routing between them
+ * QRX_ party voice: who is connected, what they're allowed to hear, and the encrypted UDP routing between them
  * ({@link VoiceRelay} owns the socket and hands every datagram to {@link #onPacket}).
  *
  * <p>Each member's game (or launcher) joins over HTTPS ({@code /v1/voice/join}, an X25519 exchange - see

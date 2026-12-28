@@ -167,7 +167,7 @@ pub fn loader_for(game_version: &str) -> &'static str {
 }
 
 /// Callers that say "fabric" mean "this profile's loader": on an Ornithe version that is "ornithe" - a "fabric"
-/// build there is made for another loader (VELO-240: ViaFabric "+legacy" crashed an Ornithe 1.8.9 profile).
+/// build there is made for another loader (QRX_-240: ViaFabric "+legacy" crashed an Ornithe 1.8.9 profile).
 fn effective_loader<'a>(loader: &'a str, game_version: Option<&str>) -> &'a str {
     match game_version {
         Some(game) if loader == "fabric" => loader_for(game),

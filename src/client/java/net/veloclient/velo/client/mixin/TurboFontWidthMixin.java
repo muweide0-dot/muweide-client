@@ -12,7 +12,7 @@ import net.veloclient.velo.client.modules.performance.FontStringMemo;
 *///?}
 
 /**
- * Velo Turbo: the width of a plain string is measured once per content (see
+ * QRX_ Turbo: the width of a plain string is measured once per content (see
  * {@link net.veloclient.velo.client.modules.performance.FontStringMemo}) - the F3 overlay measures every line twice
  * per frame. 1.21.11 and 26.1+ (VeloMixinPlugin).
  */

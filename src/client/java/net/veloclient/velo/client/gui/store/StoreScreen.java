@@ -28,19 +28,19 @@ import java.util.List;
 import java.util.Locale;
 
 /**
- * The Velo Store, laid out like the launcher's: the pages are tabs in the window header (Featured,
- * Wings, Capes, Auras, Emotes, Bundles, Velo+), your coins, "My Locker" (and for owners the Owner panel) sit
+ * The QRX_ Store, laid out like the launcher's: the pages are tabs in the window header (Featured,
+ * Wings, Capes, Auras, Emotes, Bundles, QRX_+), your coins, "My Locker" (and for owners the Owner panel) sit
  * top right. Featured opens on the newest collection - its name, what it is, "Shop the collection" /
  * "Try on", you wearing its pairs on a turning 3D model with a thumbnail per pair - and under it, as in
- * the launcher: today's picks, bundles, Velo+ and coin packs, auras and capes (the part under the
- * collection scrolls; the 3D model stays put). Everything is bought with Velo Coins; the server checks
+ * the launcher: today's picks, bundles, QRX_+ and coin packs, auras and capes (the part under the
+ * collection scrolls; the 3D model stays put). Everything is bought with QRX_ Coins; the server checks
  * the price.
  */
 public final class StoreScreen extends VeloWindow {
 
 	private enum Page { FEATURED, WINGS, CAPES, AURAS, EMOTES, KILLFX, HEADWEAR, WEAR, BUNDLES, PLUS }
 
-	private static final String[] TABS = {"Discover", "Wings", "Cloaks", "Auras", "Emotes", "Kill FX", "Headwear", "Bodywear", "Bundles", "Velo+"};
+	private static final String[] TABS = {"Discover", "Wings", "Cloaks", "Auras", "Emotes", "Kill FX", "Headwear", "Bodywear", "Bundles", "QRX_+"};
 
 	/** Cards for a Store tab added from outside the core (dev build: Pets), at the size the grid gives them. */
 	@FunctionalInterface
@@ -63,7 +63,7 @@ public final class StoreScreen extends VeloWindow {
 
 	private static Page page = Page.FEATURED;
 
-	/** Opens on the Velo+ page next time (the screenshot tour). */
+	/** Opens on the QRX_+ page next time (the screenshot tour). */
 	public static void showPlus() {
 		extraPage = -1;
 		page = Page.PLUS;
@@ -262,7 +262,7 @@ public final class StoreScreen extends VeloWindow {
 		}
 	}
 
-	private static final String DISCORD_INVITE = "https://discord.gg/tGwn8RsMpv";
+	private static final String DISCORD_INVITE = "https://qrx.invalid/discord";
 	private static final int CHIP_BACK = 0xE014161C;
 	private int discordX;
 	private int discordW;
@@ -315,7 +315,7 @@ public final class StoreScreen extends VeloWindow {
 			VeloDraw.fillRounded(context, freeX, y, freeW, h, 6, freeHover ? 0x33F7C04A : 0x1AF7C04A);
 			MenuKit.text(context, this.textRenderer, free, freeX + 8, y + (h - 8) / 2, 0xFFFFD56A);
 		}
-		// The Discord on every tab (free Velo Neon cloak, giveaways): its logo, one click explains
+		// The Discord on every tab (free QRX_ Neon cloak, giveaways): its logo, one click explains
 		boolean discordHover = MenuKit.inside(mouseX, mouseY, discordX, y, discordW, h);
 		VeloDraw.fillRounded(context, discordX, y, discordW, h, 6, discordHover ? 0xFF6B77F5 : 0xFF5865F2);
 		DiscordBanner.logo(context, discordX + 6, y + 3, 12);
@@ -470,7 +470,7 @@ public final class StoreScreen extends VeloWindow {
 			return;
 		}
 		if (!StoreClient.connected()) {
-			pickStatus = "Connect to Velo Network first";
+			pickStatus = "Connect to QRX_ Network first";
 			return;
 		}
 		pickStatus = "Buying...";
@@ -624,7 +624,7 @@ public final class StoreScreen extends VeloWindow {
 	}
 
 	/**
-	 * The Discover page, as in the launcher's Featured: Daily picks, Bundles, Velo+ next to the coin
+	 * The Discover page, as in the launcher's Featured: Daily picks, Bundles, QRX_+ next to the coin
 	 * packs, Auras, Capes. Tiles are real cards; banners are {@link DrawnCard}s; headings are drawn at their spot.
 	 */
 	private void layoutFeaturedPage(int cx, int top, int cw) {
@@ -676,7 +676,7 @@ public final class StoreScreen extends VeloWindow {
 			y += (n + per - 1) / per * (bh + GAP) + 12;
 		}
 
-		// Velo+ and coins
+		// QRX_+ and coins
 		boolean coinsFit = usable >= 480;
 		int coinsW = coinsFit ? Math.min(250, usable * 2 / 5) : 0;
 		int plusW = usable - (coinsFit ? coinsW + GAP : 0);
@@ -854,7 +854,7 @@ public final class StoreScreen extends VeloWindow {
 			String until = java.time.LocalDate.ofInstant(java.time.Instant.ofEpochMilli(StoreClient.welcomeGiftUntil()), java.time.ZoneId.systemDefault())
 					.format(java.time.format.DateTimeFormatter.ofPattern("d MMM", java.util.Locale.ENGLISH));
 			int tx = x + 40;
-			MenuKit.text(context, this.textRenderer, MenuKit.display("Welcome to Velo 1.0 - pick one cosmetic, free"), tx, y + h / 2 - 11, MenuKit.TEXT);
+			MenuKit.text(context, this.textRenderer, MenuKit.display("Welcome to QRX_ 1.0 - pick one cosmetic, free"), tx, y + h / 2 - 11, MenuKit.TEXT);
 			MenuKit.text(context, this.textRenderer, MenuKit.ui("Any cloak, wings, aura or kill effect in the Store. Open it and press Claim free. Until " + until + "."),
 					tx, y + h / 2 + 4, MenuKit.TEXT_2);
 		}, () -> {
@@ -864,16 +864,16 @@ public final class StoreScreen extends VeloWindow {
 		});
 	}
 
-	/** The Velo+ pitch, as in the launcher: badge, one line of what you get, "Get Velo+". */
+	/** The QRX_+ pitch, as in the launcher: badge, one line of what you get, "Get QRX_+". */
 	private DrawnCard plusBanner(int width, int height) {
-		return new DrawnCard(width, height, "Velo+", (context, x, y, w, h, hover) -> {
+		return new DrawnCard(width, height, "QRX_+", (context, x, y, w, h, hover) -> {
 			VeloDraw.fillRounded(context, x, y, w, h, 9, VeloAnim.lerpArgb(0xFF18181E, 0xFF202028, hover));
 			int logo = h - 28;
 			MenuKit.logo(context, x + 14, y + (h - logo) / 2, logo);
 			VeloDraw.fillRounded(context, x + 14 + logo - 9, y + (h + logo) / 2 - 11, 12, 12, 4, 0xFFFF2D3C);
 			MenuKit.text(context, this.textRenderer, MenuKit.uiBold("+"), x + 14 + logo - 6, y + (h + logo) / 2 - 9, 0xFFFFFFFF);
 			int tx = x + 14 + logo + 14;
-			Text button = MenuKit.uiBold(StoreClient.plus() ? "You're Velo+" : "Get Velo+");
+			Text button = MenuKit.uiBold(StoreClient.plus() ? "You're QRX_+" : "Get QRX_+");
 			int bw = this.textRenderer.getWidth(button) + 22;
 			int bx = x + w - 12 - bw;
 			int tw = bx - 10 - tx;
@@ -894,14 +894,14 @@ public final class StoreScreen extends VeloWindow {
 		});
 	}
 
-	/** Velo Coins: the first three packs (most bonus highlighted); opens the coin page. */
+	/** QRX_ Coins: the first three packs (most bonus highlighted); opens the coin page. */
 	private DrawnCard coinsCard(int width, int height) {
-		return new DrawnCard(width, height, "Velo Coins", (context, x, y, w, h, hover) -> {
+		return new DrawnCard(width, height, "QRX_ Coins", (context, x, y, w, h, hover) -> {
 			MenuKit.panel(context, x, y, w, h, 9);
 			if (hover > 0.01f) {
 				VeloDraw.strokeRounded(context, x, y, w, h, 9, VeloAnim.lerpArgb(MenuKit.HAIRLINE, 0xA0F7C04A, hover));
 			}
-			MenuKit.text(context, this.textRenderer, MenuKit.uiBold("Velo Coins"), x + 10, y + 8, MenuKit.TEXT);
+			MenuKit.text(context, this.textRenderer, MenuKit.uiBold("QRX_ Coins"), x + 10, y + 8, MenuKit.TEXT);
 			Text free = MenuKit.ui("Free coins  ›");
 			MenuKit.text(context, this.textRenderer, free, x + w - 10 - this.textRenderer.getWidth(free), y + 8, MenuKit.accentText());
 			List<StoreClient.CoinPack> packs = StoreClient.packs();
@@ -1007,21 +1007,21 @@ public final class StoreScreen extends VeloWindow {
 		region.layoutGrid(columns, tileWidth, tileHeight, GAP);
 	}
 
-	/** What Velo+ includes - shown on its page (and in the launcher's Store). */
+	/** What QRX_+ includes - shown on its page (and in the launcher's Store). */
 	private static final String[] PLUS_PERKS = {
 			"World Invite: play your world with friends from anywhere, no port forwarding - invite them or share a code",
 			"Cloud Sync: settings, HUD layouts, profiles, waypoints and keybinds on every PC, with restore points",
 			"Clips Pro: a 2-5 minute replay buffer at 1080p60 with sound, auto clips on kills and wins, share links (60 days) and sending to friends",
 			"Name Styles: animated gradients, rainbow, glitch and more on your name - in chat, tab list and above your head",
-			"Animated custom cloaks: import your own GIF cloak and every Velo player sees it move",
+			"Animated custom cloaks: import your own GIF cloak and every QRX_ player sees it move",
 			"Home background: your own picture or animated GIF on the launcher's Home screen instead of the island",
-			"%,d Velo Coins every month - spend them on wings, cloaks and auras",
-			"The Velo+ badge and the VIP role in the Velo Discord"};
+			"%,d QRX_ Coins every month - spend them on wings, cloaks and auras",
+			"The QRX_+ badge and the VIP role in the QRX_ Discord"};
 
 	private void layoutPlus(int cx, int y, int cw) {
 		boolean member = StoreClient.plus();
 		boolean trial = !member && StoreClient.plusTrialAvailable();
-		Text label = Text.literal(member ? "You're Velo+" : trial ? "Start " + StoreClient.plusTrialDays() + "-day free trial"
+		Text label = Text.literal(member ? "You're QRX_+" : trial ? "Start " + StoreClient.plusTrialDays() + "-day free trial"
 				: String.format(Locale.ROOT, "Subscribe  ·  %.2f %s / month", StoreClient.plusPrice(), StoreClient.currency()));
 		int buttonW = Math.min(cw - 36, this.textRenderer.getWidth(label) + 34);
 		VeloButton plusButton = new VeloButton(cx + 18, contentBottom() - 18 - 22, buttonW, 22, label, b -> {
@@ -1029,7 +1029,7 @@ public final class StoreScreen extends VeloWindow {
 				return;
 			}
 			if (trial) {
-				// Free once per account that never had Velo+ - no payment page.
+				// Free once per account that never had QRX_+ - no payment page.
 				StoreClient.plusTrial(this::layoutContent, error -> {
 					discordError = error;
 					layoutContent();
@@ -1143,7 +1143,7 @@ public final class StoreScreen extends VeloWindow {
 		int tx = cx + 18;
 		int top = y + 18;
 		VeloBadge.draw(context, tx, top + 4, true);
-		MenuKit.text(context, this.textRenderer, MenuKit.displayLg("Velo+"), tx + VeloBadge.width(VeloBadge.PLUS) + 8, top, MenuKit.TEXT);
+		MenuKit.text(context, this.textRenderer, MenuKit.displayLg("QRX_+"), tx + VeloBadge.width(VeloBadge.PLUS) + 8, top, MenuKit.TEXT);
 		String status = StoreClient.plus()
 				? "Active until " + java.time.LocalDate.ofInstant(java.time.Instant.ofEpochMilli(StoreClient.plusUntil()), java.time.ZoneId.systemDefault())
 				: String.format(Locale.ROOT, "Everything below for %.2f %s a month", StoreClient.plusPrice(), StoreClient.currency());

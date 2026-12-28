@@ -1,10 +1,10 @@
 package net.veloclient.velo.client.modules.performance;
 
 /**
- * Velo Turbo frames in flight (Vulkan 26.2): how many frames the CPU may record ahead of the GPU.
+ * QRX_ Turbo frames in flight (Vulkan 26.2): how many frames the CPU may record ahead of the GPU.
  *
  * <p>Vanilla keeps two command pools and, after submitting frame N, waits until the GPU has finished frame N-1
- * before the next frame starts. When CPU and GPU need about the same time per frame - which is where Velo sits at
+ * before the next frame starts. When CPU and GPU need about the same time per frame - which is where QRX_ sits at
  * 3000+ FPS - each side keeps waiting for the other: profiled 2026-11-11, the render thread spent most of its native
  * time in that wait while the GPU was only ~84% busy.
  *

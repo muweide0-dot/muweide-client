@@ -28,6 +28,6 @@ tools/cosmetics/emotes/work/
 __pycache__/
 tools/cosmetics/work/
 
-# Velo Code session output (screenshots, videos, reports): never committed
+# QRX_ Code session output (screenshots, videos, reports): never committed
 .velo/artifacts/
 .velo/uploads/

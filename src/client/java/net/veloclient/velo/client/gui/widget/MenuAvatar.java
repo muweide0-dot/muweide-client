@@ -5,7 +5,7 @@ import net.veloclient.velo.client.skins.SkinTryOn;
 
 /**
  * Your player as a bare render state, for 3D previews where there's no world yet (the title screen's Locker):
- * your skin - or the one the Locker is trying on - with your Velo cape. The wings and aura layers recognise it
+ * your skin - or the one the Locker is trying on - with your QRX_ cape. The wings and aura layers recognise it
  * by its id and draw what you wear, so the preview matches the in-game one.
  */
 public final class MenuAvatar {
@@ -31,7 +31,7 @@ public final class MenuAvatar {
 	}
 
 	//? if <1.21.2 {
-	/*// 1.21.1: Velo's small render-state stand-in (the menu avatar itself isn't drawn there, see EntityPreviewWidget).
+	/*// 1.21.1: QRX_'s small render-state stand-in (the menu avatar itself isn't drawn there, see EntityPreviewWidget).
 	public static net.veloclient.velo.client.compat.PlayerEntityRenderState build() {
 		var state = new net.veloclient.velo.client.compat.PlayerEntityRenderState();
 		state.id = ID;

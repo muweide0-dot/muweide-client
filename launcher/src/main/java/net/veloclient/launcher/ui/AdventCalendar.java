@@ -76,7 +76,7 @@ public final class AdventCalendar {
 		/** Opens the Locker (after a cosmetic came out of a door). */
 		void openLocker();
 
-		/** The wallet / Velo+ changed - refresh what shows them. */
+		/** The wallet / QRX_+ changed - refresh what shows them. */
 		void rewardsChanged();
 	}
 
@@ -613,7 +613,7 @@ public final class AdventCalendar {
 		name.setEffect(new DropShadow(javafx.scene.effect.BlurType.GAUSSIAN, glow.deriveColor(0, 1, 1, 0.55), 22, 0.2, 0, 0));
 		String amountText = switch (type) {
 			case "coins" -> "+" + StoreTiles.format(amount) + " COINS";
-			case "plus" -> "+" + amount + (amount == 1 ? " DAY" : " DAYS") + " OF VELO+";
+			case "plus" -> "+" + amount + (amount == 1 ? " DAY" : " DAYS") + " OF QRX_+";
 			default -> "×1  ·  YOURS FOREVER";
 		};
 		Label amountLabel = new Label(amountText);
@@ -945,7 +945,7 @@ public final class AdventCalendar {
 
 	// ------------------------------------------------------------------ reward art
 
-	/** The reward's picture: the real cosmetic where the launcher knows it, a pixel coin pile, or the Velo+ crown. */
+	/** The reward's picture: the real cosmetic where the launcher knows it, a pixel coin pile, or the QRX_+ crown. */
 	static Node rewardArt(JsonObject reward, double size) {
 		String type = str(reward, "type");
 		if ("coins".equals(type)) {
@@ -979,7 +979,7 @@ public final class AdventCalendar {
 					".yYYYYYYrYYYYYYy.",
 					".yyyyyyyyyyyyyyy.",
 					".oooooooooooooooo"}, unit, 0, 0);
-			Label plus = new Label("VELO+");
+			Label plus = new Label("QRX_+");
 			plus.setStyle(PIXEL + "-fx-font-size: " + Math.max(9, Math.round(size / 6)) + "px; -fx-font-weight: bold; -fx-text-fill: #FFD24A;");
 			VBox box = new VBox(size / 14, crown, plus);
 			box.setAlignment(Pos.CENTER);
@@ -1067,7 +1067,7 @@ public final class AdventCalendar {
 	private static String kindLabel(JsonObject reward) {
 		return switch (str(reward, "type")) {
 			case "coins" -> bool(reward, "mystery") ? "Mystery coins" : "Coins";
-			case "plus" -> "Velo+";
+			case "plus" -> "QRX_+";
 			default -> switch (str(reward, "itemType")) {
 				case "cape" -> "Cloak";
 				case "wings" -> "Wings";
@@ -1084,7 +1084,7 @@ public final class AdventCalendar {
 	private static String shortName(JsonObject reward) {
 		return switch (str(reward, "type")) {
 			case "coins" -> "+" + reward.get("amount").getAsInt();
-			case "plus" -> reward.get("amount").getAsInt() + "D VELO+";
+			case "plus" -> reward.get("amount").getAsInt() + "D QRX_+";
 			default -> {
 				String name = str(reward, "name");
 				yield name.length() > 11 ? name.substring(0, 10) + "." : name;

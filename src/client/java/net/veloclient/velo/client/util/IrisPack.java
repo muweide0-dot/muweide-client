@@ -7,7 +7,7 @@ import java.lang.invoke.MethodHandles;
 import java.lang.invoke.MethodType;
 
 /**
- * Whether Iris is drawing with a shader pack right now. Having Iris installed changes nothing while no pack is on, so Velo's
+ * Whether Iris is drawing with a shader pack right now. Having Iris installed changes nothing while no pack is on, so QRX_'s
  * GPU paths ask this instead (every time: a pack can be switched on mid-game).
  */
 public final class IrisPack {

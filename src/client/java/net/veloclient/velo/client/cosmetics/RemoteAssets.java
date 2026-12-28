@@ -18,7 +18,7 @@ import java.util.concurrent.ConcurrentHashMap;
 
 /**
  * Art that isn't in the mod jar any more (wings, pets, emotes, the title panorama, skyboxes - tools/assets/remote_assets.py):
- * the jar only carries {@code remote-assets.json} (path -> sha256, the store item it belongs to). Files come from the Velo
+ * the jar only carries {@code remote-assets.json} (path -> sha256, the store item it belongs to). Files come from the QRX_
  * server ({@code /v1/assets/file}, see {@link CosmeticsCatalog#file}) into the cache the launcher shares, and stay there:
  * offline, whatever is cached is used. Everything here answers null while a file is still on its way - ask again next frame.
  * Paths are as under {@code assets/velo-client/} ("textures/gui/title/pano_duel.png"); a file still in the jar (dev

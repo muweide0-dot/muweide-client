@@ -39,9 +39,9 @@ class DiscordLinksTest {
 
 	@Test
 	void linkingGivesTheNeonCapeAndItIsNeverForSale() throws Exception {
-		assertFalse(store.cosmetics().buyable("cape_velo_neon"), "Velo Neon is earned, not bought");
+		assertFalse(store.cosmetics().buyable("cape_velo_neon"), "QRX_ Neon is earned, not bought");
 		String code = links.createCode(ME, "Me");
-		assertTrue(code.startsWith("VELO-"));
+		assertTrue(code.startsWith("QRX_-"));
 		var result = links.redeem(code, "111", "someone");
 		assertEquals(ME, result.uuid());
 		assertTrue(db.owns(ME, "cape_velo_neon"));
@@ -68,7 +68,7 @@ class DiscordLinksTest {
 
 	@Test
 	void badCodesAreRefused() {
-		assertThrows(StoreService.StoreException.class, () -> links.redeem("VELO-NOPE00", "1", "x"));
+		assertThrows(StoreService.StoreException.class, () -> links.redeem("QRX_-NOPE00", "1", "x"));
 		assertThrows(StoreService.StoreException.class, () -> links.redeem(null, "1", "x"));
 	}
 }

@@ -1,13 +1,13 @@
 {
-	"title": "Velo Client 1.2: 3x faster cosmetics, more versions, a smoother zoom",
-	"summary": "Wings, bodywear and pets cost a third of the frame time they used to, five more performance mods come built in, Velo runs on 1.21.10, 1.21.1 and 1.8.9 - plus Color Grading, Item Position per item, Hold Up Items and a pile of fixes.",
+	"title": "QRX_ Client 1.2: 3x faster cosmetics, more versions, a smoother zoom",
+	"summary": "Wings, bodywear and pets cost a third of the frame time they used to, five more performance mods come built in, QRX_ runs on 1.21.10, 1.21.1 and 1.8.9 - plus Color Grading, Item Position per item, Hold Up Items and a pile of fixes.",
 	"tag": "Update",
 	"version": "1.2",
 	"accent": "#e0262e",
 	"pinned": true,
 	"cover": "file:images/cover.jpg",
 	"blocks": [
-		{"type": "text", "text": "**Velo Client 1.2** is about speed: your cosmetics, the mods we install for you and the settings that used to forget themselves. And it brings a few new toys for PvP and screenshots."},
+		{"type": "text", "text": "**QRX_ Client 1.2** is about speed: your cosmetics, the mods we install for you and the settings that used to forget themselves. And it brings a few new toys for PvP and screenshots."},
 
 		{"type": "heading", "text": "Cosmetics, 3x faster"},
 		{"type": "image", "image": "file:images/fps.jpg", "caption": "Third person, same PC and spot - wings, aura, cloak and four bodywear items."},
@@ -18,10 +18,10 @@
 		]},
 
 		{"type": "heading", "text": "Five more performance mods, built in"},
-		{"type": "text", "text": "The launcher now also installs **BadOptimizations**, **Better Block Entities**, **Particle Core**, **Krypton** and **Fast IP Ping** - tested next to Velo with no FPS cost, each helping where it counts (chests and signs, particles, the network, the server list)."},
+		{"type": "text", "text": "The launcher now also installs **BadOptimizations**, **Better Block Entities**, **Particle Core**, **Krypton** and **Fast IP Ping** - tested next to QRX_ with no FPS cost, each helping where it counts (chests and signs, particles, the network, the server list)."},
 
 		{"type": "heading", "text": "More Minecraft versions"},
-		{"type": "text", "text": "Velo now runs on **1.21.10** and **1.21.1**, and **1.8.9 / 1.9.4** start on Ornithe with the fast 1.8.9 stack - with Velo cloaks, badges and Velo Network."},
+		{"type": "text", "text": "QRX_ now runs on **1.21.10** and **1.21.1**, and **1.8.9 / 1.9.4** start on Ornithe with the fast 1.8.9 stack - with QRX_ cloaks, badges and QRX_ Network."},
 
 		{"type": "heading", "text": "New"},
 		{"type": "list", "items": [

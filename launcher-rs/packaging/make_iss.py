@@ -10,17 +10,17 @@ writes <out folder>/velo-setup.generated.iss
 """
 import re, sys
 
-TOKENS = {  # as launcher/build.gradle: replace("@APP_NAME@", "Velo Client") ... the player-visible ones must not differ
-    "@APP_NAME@": "Velo Client",
+TOKENS = {  # as launcher/build.gradle: replace("@APP_NAME@", "QRX_ Client") ... the player-visible ones must not differ
+    "@APP_NAME@": "QRX_ Client",
     "@APP_ID@": "6C1E9B4A-2D7F-4F3B-9A61-7E0C5B8D4A21}",
 }
 # the Tester is its own app: its own folder, shortcut and uninstall entry, next to the normal one
-TESTER_TOKENS = {"@APP_NAME@": "Velo Client Tester", "@APP_ID@": "B3F0A7D2-91C4-4E6B-8D15-52A9C0E7F364}"}
+TESTER_TOKENS = {"@APP_NAME@": "QRX_ Client Tester", "@APP_ID@": "B3F0A7D2-91C4-4E6B-8D15-52A9C0E7F364}"}
 
 
 def output_name(version, tester):
     # "-native" is how the tester server tells these from the Java launcher's files
-    return f"velo-client-tester-{version}-native-windows-x64-setup" if tester else "Velo-Client-Setup-" + version
+    return f"velo-client-tester-{version}-native-windows-x64-setup" if tester else "QRX_-Client-Setup-" + version
 
 
 def fill(repo, out, version, source, style="modern dark", exe="velo-launcher.exe", native=True, tester=False):
@@ -43,7 +43,7 @@ def main():
     args = sys.argv[1:]
     java = "--java" in args
     tester = "--tester" in args
-    flags = {"--style": "modern dark", "--exe": "Velo Client Launcher.exe" if java else "velo-launcher.exe"}
+    flags = {"--style": "modern dark", "--exe": "QRX_ Client Launcher.exe" if java else "velo-launcher.exe"}
     rest = []
     i = 0
     while i < len(args):

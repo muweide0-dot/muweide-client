@@ -31,7 +31,7 @@ final class InputSamplerThread extends Thread {
 	private boolean useWasDown;
 
 	InputSamplerThread() {
-		super("Velo Input Sampler");
+		super("QRX_ Input Sampler");
 		setDaemon(true);
 	}
 

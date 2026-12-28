@@ -10,7 +10,7 @@ use crate::ui::{Ui, WindowId};
 const CORNERS: &str = "velo-corners.css";
 
 /// `themeStyle()`: the theme's colours for the older classes (`-velo-*`) and the tokens of the 2026 look (`-v-*`).
-/// Velo Dark is the design itself; every other theme (also the player's own) gives its background, surface, accent
+/// QRX_ Dark is the design itself; every other theme (also the player's own) gives its background, surface, accent
 /// and text to the same roles. `darkness` is the Glass slider (0.15 clear ..= 0.85 dark): see `surfaces`.
 pub fn theme_style(theme: &LauncherTheme, _tint: Rgba, darkness: f64) -> String {
     let t = Palette::of(theme);

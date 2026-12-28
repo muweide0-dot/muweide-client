@@ -225,7 +225,7 @@ public final class LyricsStudioScreen extends Screen {
 			y = toggle(context, textRenderer, "Zoom kick", () -> st.fxZoom, v -> st.fxZoom = v, x, y, w, mouseX, mouseY, top, bottom);
 			y = toggle(context, textRenderer, "Letters bounce on every beat", () -> st.beatBounce, v -> st.beatBounce = v, x, y, w, mouseX, mouseY, top, bottom);
 		}
-		for (String line : VeloUi.wrap("Velo listens to what your PC plays to find the beat. Nothing is recorded or sent anywhere.", w)) {
+		for (String line : VeloUi.wrap("QRX_ listens to what your PC plays to find the beat. Nothing is recorded or sent anywhere.", w)) {
 			MenuKit.text(context, textRenderer, MenuKit.ui(line), x, y + 4, 0xFF6E6E78);
 			y += 11;
 		}

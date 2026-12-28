@@ -177,7 +177,7 @@ public final class StatusBarIcons {
 			fitted.close();
 			Files.deleteIfExists(old);
 		} catch (Exception e) {
-			VeloClient.LOGGER.warn("Velo: couldn't migrate old {} icon", kind, e);
+			VeloClient.LOGGER.warn("QRX_: couldn't migrate old {} icon", kind, e);
 		}
 	}
 
@@ -462,7 +462,7 @@ public final class StatusBarIcons {
 				try (InputStream in = Files.newInputStream(path)) {
 					images.put(state, NativeImage.read(in));
 				} catch (IOException e) {
-					VeloClient.LOGGER.warn("Velo: couldn't read {} {}", kind, state, e);
+					VeloClient.LOGGER.warn("QRX_: couldn't read {} {}", kind, state, e);
 				}
 			}
 		}
@@ -533,7 +533,7 @@ public final class StatusBarIcons {
 				MinecraftClient.getInstance().getTextureManager().registerTexture(id, new NativeImageBackedTexture(() -> key, image));
 			}
 		} catch (Exception e) {
-			VeloClient.LOGGER.warn("Velo: couldn't load status bar icon {}", key, e);
+			VeloClient.LOGGER.warn("QRX_: couldn't load status bar icon {}", key, e);
 		}
 		CACHE.put(key, id);
 		return id;

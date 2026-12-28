@@ -638,7 +638,7 @@ public final class MediaView {
 
 	/**
 	 * A Clips Pro clip: plays here with its sound. Drag the timeline's ends to trim, then Save trimmed (a new clip next
-	 * to it) or Share just that part. Share (Velo+) makes a link to copy or send to a Velo friend, online for 60 days.
+	 * to it) or Share just that part. Share (QRX_+) makes a link to copy or send to a QRX_ friend, online for 60 days.
 	 */
 	private void openProViewer(Item item) {
 		Button back = BackButton.create(null, null);
@@ -661,7 +661,7 @@ public final class MediaView {
 		resetTrim.setManaged(false);
 		resetTrim.setOnAction(e -> player.resetTrim());
 		boolean plus = net.veloclient.launcher.social.StoreApi.isPlusCached();
-		Button share = new Button(plus ? "Share" : "Share · Velo+", Icons.icon("share", 14, javafx.scene.paint.Color.WHITE));
+		Button share = new Button(plus ? "Share" : "Share · QRX_+", Icons.icon("share", 14, javafx.scene.paint.Color.WHITE));
 		share.getStyleClass().add(plus ? "primary-button" : "glass-button");
 		Button export = new Button("Export", Icons.icon("download", 14, javafx.scene.paint.Color.web("#E4E4E8")));
 		export.getStyleClass().add("glass-button");
@@ -745,7 +745,7 @@ public final class MediaView {
 		}
 		share.setOnAction(e -> {
 			if (!plus) {
-				status.setText("Share links are part of Velo+ - get it in the Store. Shared clips stay online for "
+				status.setText("Share links are part of QRX_+ - get it in the Store. Shared clips stay online for "
 						+ net.veloclient.velo.client.clips.core.ClipTools.DEFAULT_RETENTION_DAYS + " days.");
 				return;
 			}
@@ -773,7 +773,7 @@ public final class MediaView {
 				b.setVisible(trimmed);
 				b.setManaged(trimmed);
 			}
-			share.setText(!plus ? "Share · Velo+" : trimmed ? "Share part" : "Share");
+			share.setText(!plus ? "Share · QRX_+" : trimmed ? "Share part" : "Share");
 		});
 		saveTrim.setOnAction(e -> {
 			Path ffmpeg = ClipPlayerView.ffmpeg();

@@ -92,17 +92,17 @@ final class BotConfig {
 	String ticketCategoryId;
 	String ticketLogChannelId;
 	String supportRoleId;
-	/** The channel where players paste one-time Velo Client link codes. */
+	/** The channel where players paste one-time QRX_ Client link codes. */
 	String linkChannelId;
 	/** Given to members who linked their Minecraft account (optional). */
 	String linkedRoleId;
-	/** The VIP role of Velo+ members - kept in step automatically (given, and taken away when Velo+ ends). */
+	/** The VIP role of QRX_+ members - kept in step automatically (given, and taken away when QRX_+ ends). */
 	String vipRoleId;
-	/** Also take the VIP role from anyone holding it without an active Velo+ (false: only from linked members whose Velo+ ended). */
+	/** Also take the VIP role from anyone holding it without an active QRX_+ (false: only from linked members whose QRX_+ ended). */
 	boolean vipStrict = true;
-	/** The OG role: given to linked members who got Velo in its first two weeks (the OG badge); never taken away. */
+	/** The OG role: given to linked members who got QRX_ in its first two weeks (the OG badge); never taken away. */
 	String ogRoleId = "1574026944691830815";
-	/** Testers: holders get the Velo Client Tester launcher builds (server TesterService). */
+	/** Testers: holders get the QRX_ Client Tester launcher builds (server TesterService). */
 	String testerRoleId = "1574119499832234084";
 	int ticketCounter;
 	int maxOpenTicketsPerUser = 2;
@@ -117,10 +117,10 @@ final class BotConfig {
 	Map<String, Ticket> tickets = new LinkedHashMap<>();
 	/** Default ticket types already offered once - a type you delete from the file isn't put back. */
 	List<String> seededTypes = new ArrayList<>();
-	/** Discord roles that make someone Velo staff: role id to "helper", "mod" or "admin" (synced to the Velo server). */
+	/** Discord roles that make someone QRX_ staff: role id to "helper", "mod" or "admin" (synced to the QRX_ server). */
 	Map<String, String> staffRoles = new LinkedHashMap<>();
 	/**
-	 * Discord roles that come with free Velo+ for as long as someone has them: role id to a name ("partner", "creator").
+	 * Discord roles that come with free QRX_+ for as long as someone has them: role id to a name ("partner", "creator").
 	 * Synced with the staff roles; losing the role ends it at the next sync (a few seconds).
 	 */
 	Map<String, String> plusRoles = new LinkedHashMap<>(Map.of("1564223334760185947", "partner", "1567601592562229268", "creator"));
@@ -143,7 +143,7 @@ final class BotConfig {
 	/** Giveaways by id, running and ended (ended ones are kept for /giveaway reroll). */
 	Map<String, Giveaway> giveaways = new LinkedHashMap<>();
 
-	/** A giveaway: a post with an Enter button; the prize goes straight to the winners' Velo accounts. */
+	/** A giveaway: a post with an Enter button; the prize goes straight to the winners' QRX_ accounts. */
 	static final class Giveaway {
 		String id;
 		String guildId;
@@ -256,11 +256,11 @@ final class BotConfig {
 	static List<TicketType> defaultTypes() {
 		TicketType support = type("support", "Support", "🛠", "Something isn't working or you need help.", "primary", "#5865f2",
 				new Question("issue", "What's wrong?", "paragraph", "What happened, and what did you expect?", true, 1500),
-				new Question("versions", "Velo / Minecraft version", "short", "e.g. Velo 0.9.0 on Minecraft 26.2", false, 100));
+				new Question("versions", "QRX_ / Minecraft version", "short", "e.g. QRX_ 0.9.0 on Minecraft 26.2", false, 100));
 		TicketType bug = type("bug", "Bug report", "🐞", "Report a bug - what happened and how to repeat it.", "danger", "#ed4245",
 				new Question("what", "What happened?", "paragraph", "Describe the bug", true, 1200),
 				new Question("steps", "How can we repeat it?", "paragraph", "1. ... 2. ... 3. ...", false, 1000),
-				new Question("versions", "Velo / Minecraft version", "short", "e.g. Velo 0.9.0 on Minecraft 26.2", true, 100),
+				new Question("versions", "QRX_ / Minecraft version", "short", "e.g. QRX_ 0.9.0 on Minecraft 26.2", true, 100),
 				new Question("report", "Bug report id (optional)", "short", "From the in-game / launcher bug report", false, 40));
 		TicketType purchase = type("purchase", "Purchase / coins", "💎", "A problem with a purchase, coins or cosmetics.", "success", "#57f287",
 				new Question("name", "Minecraft username", "short", "The account you bought it on", true, 16),
@@ -273,7 +273,7 @@ final class BotConfig {
 				new Question("why", "Why do you want to join the team?", "paragraph", "What would you bring?", true, 1200),
 				new Question("experience", "Moderation / community experience", "paragraph", "Servers you helped run, what you did there", true, 1200),
 				new Question("time", "How much time can you give?", "short", "e.g. 1-2 hours a day, weekends", true, 100),
-				new Question("mc", "Minecraft username", "short", "Your Velo Client account", true, 16));
+				new Question("mc", "Minecraft username", "short", "Your QRX_ Client account", true, 16));
 		staff.welcome = "Thanks for applying! The team reads every application - please be patient, and don't ping staff about it.";
 		staff.maxOpen = 1;
 		TicketType partner = type("partner", "Partner inquiry", "🤝", "Servers, creators and projects that want to work with us.", "success", "#f5a623",

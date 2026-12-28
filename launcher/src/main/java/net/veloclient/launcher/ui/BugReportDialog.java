@@ -59,7 +59,7 @@ public final class BugReportDialog {
 
 		Label heading = new Label("Report a bug");
 		heading.getStyleClass().add("error-dialog-title");
-		Label sub = new Label("Tell us what went wrong - it goes straight to the Velo team.");
+		Label sub = new Label("Tell us what went wrong - it goes straight to the QRX_ team.");
 		sub.getStyleClass().add("t-muted");
 
 		ToggleGroup areaGroup = new ToggleGroup();
@@ -129,7 +129,7 @@ public final class BugReportDialog {
 			report.addProperty("area", area);
 			if (includeLog.isSelected()) {
 				JsonObject sys = new JsonObject();
-				sys.addProperty("Velo Launcher", AppVersion.VERSION + (AppVersion.DEV ? " (dev)" : ""));
+				sys.addProperty("QRX_ Launcher", AppVersion.VERSION + (AppVersion.DEV ? " (dev)" : ""));
 				sys.addProperty("OS", System.getProperty("os.name") + " " + System.getProperty("os.version") + " (" + System.getProperty("os.arch") + ")");
 				sys.addProperty("Java (launcher)", System.getProperty("java.version"));
 				report.add("system", sys);
@@ -155,7 +155,7 @@ public final class BugReportDialog {
 			send.setDisable(true);
 			status.setText("Sending...");
 			NewsView.run(() -> NewsApi.sendReport(report), id -> {
-				status.setText("Thanks! Report #" + id + " reached the Velo team.");
+				status.setText("Thanks! Report #" + id + " reached the QRX_ team.");
 				send.setText("Sent");
 			}, error -> {
 				send.setDisable(false);
@@ -323,7 +323,7 @@ public final class BugReportDialog {
 				? java.util.regex.Matcher.quoteReplacement(m.group(1) + "<redacted>") : "<redacted>");
 	}
 
-	/** The Velo modules that were on in this profile's last game (the game writes them every 10 s), or null. */
+	/** The QRX_ modules that were on in this profile's last game (the game writes them every 10 s), or null. */
 	public static com.google.gson.JsonArray activeModules(Path gameDir) {
 		try {
 			Path file = gameDir.resolve("config").resolve("velo-client").resolve("active-modules.txt");

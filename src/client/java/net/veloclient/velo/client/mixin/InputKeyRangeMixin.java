@@ -4,7 +4,7 @@ import org.spongepowered.asm.mixin.Mixin;
 
 /**
  * 26.3 reads key states from SDL's scancode table by index; a binding saved with a code outside it (GLFW's -1 for
- * "unbound" - Velo's own before 0.9.93, and other mods') crashed the game when joining a world, as vanilla polls
+ * "unbound" - QRX_'s own before 0.9.93, and other mods') crashed the game when joining a world, as vanilla polls
  * every bound key then. Such a key just reads as not pressed.
  */
 //? if >=26.3 {

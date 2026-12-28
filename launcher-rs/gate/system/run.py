@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Differential gate for velo-system: the Java launcher's real classes and the Rust crate get the same scenario
-(a scripted GitHub / Velo server, a throwaway home, fake pkexec/apt/dpkg programs, no network) and must do the same.
+(a scripted GitHub / QRX_ server, a throwaway home, fake pkexec/apt/dpkg programs, no network) and must do the same.
 
 Usage: gate/system/run.py [scenario name ...]
 Never touches the real installation: HOME / user.home are throwaway folders, programs on PATH are fakes, both
@@ -65,18 +65,18 @@ def b64(data):
 
 
 def asset(name, body, id, updated=BUILT_AT + 3600_000, digest=True, url=None, size=None):
-    return {"name": name, "browser_download_url": url or f"https://github.com/velo345/velo-client/releases/download/v1/{name}",
+    return {"name": name, "browser_download_url": url or f"https://github.com/muweide0-dot/muweide-client/releases/download/v1/{name}",
             "size": len(body) if size is None else size, "digest": f"sha256:{sha(body)}" if digest else None,
             "updated_at": iso(updated), "id": id}
 
 
 def release(tag, assets, draft=False, body="notes", pre=True):
-    return {"tag_name": tag, "draft": draft, "prerelease": pre, "html_url": f"https://github.com/velo345/velo-client/releases/tag/{tag}",
+    return {"tag_name": tag, "draft": draft, "prerelease": pre, "html_url": f"https://github.com/muweide0-dot/muweide-client/releases/tag/{tag}",
             "body": body, "assets": assets}
 
 
-GITHUB = "https://api.github.com/repos/velo345/velo-client/releases?per_page=15"
-MIRROR = "https://velo-client.com/dl/releases.json"
+GITHUB = "https://api.github.com/repos/muweide0-dot/muweide-client/releases?per_page=15"
+MIRROR = "https://qrx.invalid/dl/releases.json"
 MC = ["1.21.1", "1.21.10", "1.21.11", "26.1", "26.2", "26.3"]
 
 
@@ -86,7 +86,7 @@ def jar_assets(version, base_id=100, updated=BUILT_AT + 3600_000):
 
 def installers(version):
     return [asset(f"velo-client-launcher-{version}-linux-x64.tar.gz", b"tar", 1), asset(f"velo-client-launcher_{version}-1_amd64.deb", b"deb" * 10, 2),
-            asset(f"velo-client-launcher-{version}.exe", b"exe", 3), asset(f"Velo-Client-Setup-{version}.exe", b"inno", 4),
+            asset(f"velo-client-launcher-{version}.exe", b"exe", 3), asset(f"QRX_-Client-Setup-{version}.exe", b"inno", 4),
             asset(f"velo-client-launcher-{version}-macos-arm64.dmg", b"dmg", 5), asset(f"velo-client-launcher-{version}-macos-x64.dmg", b"dmgx", 6)]
 
 
@@ -165,12 +165,12 @@ scenario("describe", "describe", data={"cases": [
     [0, 100_000_000, 0, 1], [12_345_678, 98_000_000, 4_404_019, 1], [1_000_000, 500_000_000, 1_000_000, 3], [5_000_000, -1, 2_000_000, 1],
     [100, 100, 100, 1], [10_000_000, 400_000_000, 10_000, 2], [1_572_864, 3_145_728, 524_288, 1]]})
 scenario("scripts", "scripts", data={"cases": [
-    {"installer": "/u/velo-client-launcher-1.6.2.exe", "dir": "/p/Velo", "exe": "/p/Velo/Velo Client Launcher.exe", "elevate": False, "pid": 4242,
+    {"installer": "/u/velo-client-launcher-1.6.2.exe", "dir": "/p/QRX_", "exe": "/p/QRX_/QRX_ Client Launcher.exe", "elevate": False, "pid": 4242,
      "script": "/u/run-update.cmd", "repair": False},
-    {"installer": "/u/velo-client-launcher-1.6.2.exe", "dir": "/p/Velo", "exe": "/p/Velo/Velo Client Launcher.exe", "elevate": True, "pid": 7,
+    {"installer": "/u/velo-client-launcher-1.6.2.exe", "dir": "/p/QRX_", "exe": "/p/QRX_/QRX_ Client Launcher.exe", "elevate": True, "pid": 7,
      "script": "/u/it's/run-update.cmd", "repair": True},
-    {"installer": "/u/Velo-Client-Setup-1.6.2.exe", "dir": "/p/Velo", "exe": "/p/Velo/Velo.exe", "elevate": False, "pid": 99, "script": "/u/r.cmd", "repair": True},
-    {"installer": "/u/Velo-Client-Setup-1.6.2.exe", "elevate": True, "pid": 1, "script": "/u/r.cmd", "repair": False},
+    {"installer": "/u/QRX_-Client-Setup-1.6.2.exe", "dir": "/p/QRX_", "exe": "/p/QRX_/QRX_.exe", "elevate": False, "pid": 99, "script": "/u/r.cmd", "repair": True},
+    {"installer": "/u/QRX_-Client-Setup-1.6.2.exe", "elevate": True, "pid": 1, "script": "/u/r.cmd", "repair": False},
     {"installer": "/u/x.exe", "elevate": False, "pid": 1, "script": "/u/r.cmd", "repair": True},
 ]})
 
@@ -188,9 +188,9 @@ APPPATH = "{BIN}/velo-launcher"
 checkS("check-linux", ok(LATEST), {"jpackage.app-path": APPPATH, "os.name": "Linux"})
 checkS("check-linux-no-dpkg", ok(LATEST), {"jpackage.app-path": APPPATH, "os.name": "Linux"}, tools=())
 checkS("check-source-tree", ok(LATEST), {"os.name": "Linux"})
-checkS("check-windows", ok(LATEST), {"jpackage.app-path": "/p/Velo/Velo Client Launcher.exe", "os.name": "Windows 11"})
-checkS("check-mac-arm", ok(LATEST), {"jpackage.app-path": "/Applications/Velo", "os.name": "Mac OS X", "os.arch": "aarch64"})
-checkS("check-mac-x64", ok(LATEST), {"jpackage.app-path": "/Applications/Velo", "os.name": "Mac OS X", "os.arch": "x86_64"})
+checkS("check-windows", ok(LATEST), {"jpackage.app-path": "/p/QRX_/QRX_ Client Launcher.exe", "os.name": "Windows 11"})
+checkS("check-mac-arm", ok(LATEST), {"jpackage.app-path": "/Applications/QRX_", "os.name": "Mac OS X", "os.arch": "aarch64"})
+checkS("check-mac-x64", ok(LATEST), {"jpackage.app-path": "/Applications/QRX_", "os.name": "Mac OS X", "os.arch": "x86_64"})
 checkS("check-test-channel", ok(LATEST), {"jpackage.app-path": APPPATH, "os.name": "Linux"}, extra={"testChannel": True})
 checkS("check-no-test-release", ok(LATEST[:3]), {"jpackage.app-path": APPPATH, "os.name": "Linux"}, extra={"testChannel": True})
 SAME = [release(f"v{APP_VERSION}", installers(APP_VERSION) + [
@@ -211,7 +211,7 @@ checkS("check-no-releases", ok([release("v1.0", [], draft=True)]), {"jpackage.ap
 checkS("check-newest-wins", ok([release("v1.6.9", installers("1.6.9")), release("v1.6.10", installers("1.6.10")), release("v1.6.3", [])]),
        {"jpackage.app-path": APPPATH, "os.name": "Linux"})
 checkS("modupdate", ok(LATEST), {"jpackage.app-path": APPPATH, "os.name": "Linux"}, command="modupdate",
-       extra={}, routes_extra={f"https://velo-client.com/dl/v1/velo-client-1.6.2+{mc}.jar": [{"body": f"jar 1.6.2 {mc}"}] for mc in MC})
+       extra={}, routes_extra={f"https://qrx.invalid/dl/v1/velo-client-1.6.2+{mc}.jar": [{"body": f"jar 1.6.2 {mc}"}] for mc in MC})
 scenario("policy-required", "policy", data={"routes": {f"{BASE}/v1/update-policy": [{"body": json.dumps({"minimum": "1.7.0", "message": "Please update"})}]},
                                             "properties": pre_props()})
 scenario("policy-none", "policy", data={"routes": {f"{BASE}/v1/update-policy": [{"body": json.dumps({"minimum": None})}]}, "properties": pre_props()})
@@ -220,8 +220,8 @@ scenario("policy-down", "policy", data={"routes": {f"{BASE}/v1/update-policy": [
 
 # ---- downloads
 BODY = bytes(range(256)) * 400
-GH = "https://github.com/velo345/velo-client/releases/download/v1/file.bin"
-MR = "https://velo-client.com/dl/v1/file.bin"
+GH = "https://github.com/muweide0-dot/muweide-client/releases/download/v1/file.bin"
+MR = "https://qrx.invalid/dl/v1/file.bin"
 
 
 def dl(name, routes, partial=None, digest=True, size=None, url=GH, bodyhash=None):
@@ -269,8 +269,8 @@ def inst(name, routes, props, tools, files=None, extra=None, command="install"):
     scenario(name, command, data={"routes": routes, "properties": pre_props(**props), **(extra or {})}, tools=tools, files=files or {})
 
 
-DEB = f"https://github.com/velo345/velo-client/releases/download/v1/velo-client-launcher_1.6.2-1_amd64.deb"
-DEBMIRROR = "https://velo-client.com/dl/v1/velo-client-launcher_1.6.2-1_amd64.deb"
+DEB = f"https://github.com/muweide0-dot/muweide-client/releases/download/v1/velo-client-launcher_1.6.2-1_amd64.deb"
+DEBMIRROR = "https://qrx.invalid/dl/v1/velo-client-launcher_1.6.2-1_amd64.deb"
 LINUX = {"jpackage.app-path": APPPATH, "os.name": "Linux"}
 deb_routes = {**ok(LATEST), DEBMIRROR: [{"body": "deb" * 10}]}
 inst("install-apt", deb_routes, LINUX, ["dpkg", "apt", "pkexec"], extra={"relaunch": True})
@@ -284,14 +284,14 @@ inst("install-nothing-at-all", deb_routes, LINUX, ["dpkg"])
 inst("install-already-downloaded", deb_routes, LINUX, ["dpkg", "apt", "pkexec"],
      files={UP + "velo-client-launcher_1.6.2-1_amd64.deb": "deb" * 10})
 inst("install-no-installer", ok([release("v1.6.2", jar_assets("1.6.2"))]), LINUX, ["dpkg", "apt", "pkexec"])
-inst("install-mac", {**ok(LATEST), "https://velo-client.com/dl/v1/velo-client-launcher-1.6.2-macos-arm64.dmg": [{"body": "dmg"}]},
-     {"jpackage.app-path": "/Applications/Velo", "os.name": "Mac OS X", "os.arch": "aarch64"}, ["open"])
-inst("repair-mods-only", {**ok(LATEST), **{f"https://velo-client.com/dl/v1/velo-client-1.6.2+{mc}.jar": [{"body": f"jar 1.6.2 {mc}"} for _ in [0]] for mc in MC}},
+inst("install-mac", {**ok(LATEST), "https://qrx.invalid/dl/v1/velo-client-launcher-1.6.2-macos-arm64.dmg": [{"body": "dmg"}]},
+     {"jpackage.app-path": "/Applications/QRX_", "os.name": "Mac OS X", "os.arch": "aarch64"}, ["open"])
+inst("repair-mods-only", {**ok(LATEST), **{f"https://qrx.invalid/dl/v1/velo-client-1.6.2+{mc}.jar": [{"body": f"jar 1.6.2 {mc}"} for _ in [0]] for mc in MC}},
      LINUX, ["dpkg", "apt", "pkexec"], extra={"repair": False}, files={})
 inst("repair-with-launcher-newer", deb_routes, LINUX, ["dpkg", "apt", "pkexec"], extra={"repair": True})
-inst("repair-with-launcher-same", {**ok([release("v1.6.1.5", installers("1.6.1.5"))]), "https://api.github.com/repos/velo345/velo-client/releases/tags/v1.6.1.5":
+inst("repair-with-launcher-same", {**ok([release("v1.6.1.5", installers("1.6.1.5"))]), "https://api.github.com/repos/muweide0-dot/muweide-client/releases/tags/v1.6.1.5":
      [{"body": json.dumps(release("v1.6.1.5", installers("1.6.1.5")))}],
-     "https://velo-client.com/dl/v1/velo-client-launcher_1.6.1.5-1_amd64.deb": [{"body": "deb" * 10}]},
+     "https://qrx.invalid/dl/v1/velo-client-launcher_1.6.1.5-1_amd64.deb": [{"body": "deb" * 10}]},
      LINUX, ["dpkg", "apt", "pkexec"], extra={"repair": True})
 
 # ---- Addons
@@ -446,7 +446,7 @@ ip("ip-disabled-setting", [park(), tick()], settings={"instantPlay": False})
 
 
 # ---- logs and native crash check (hs_err fixtures; both sides run with the home as working folder and temp folder)
-OURS = "# A fatal error has been detected by the Java Runtime Environment:\n#  SIGSEGV\n# Problematic frame:\n# C  [libfoo.so+0x1]\nVelo Client Launcher 1.6.1.5\n"
+OURS = "# A fatal error has been detected by the Java Runtime Environment:\n#  SIGSEGV\n# Problematic frame:\n# C  [libfoo.so+0x1]\nQRX_ Client Launcher 1.6.1.5\n"
 THEIRS = "# A fatal error has been detected by the Java Runtime Environment:\n#  SIGSEGV\ncom.other.App main\n"
 H = ".velo-client-dev/"
 
@@ -612,8 +612,8 @@ def prep(name, release_assets, seed=None, props=None, tools=("dpkg",), spec=None
         zname = f"velo-client-launcher-1.6.9.1-{kind}-linux-x64.zip"
         assets = release_assets(side, zname, zipbytes)
         routes = {GITHUB: [{"body": json.dumps([release("v1.6.9.1", assets)])}],
-                  f"https://velo-client.com/dl/v1/{zname}": [{"base64": b64(b"broken zip" if bad_hash else zipbytes)} if status is None else {"status": status}],
-                  "https://velo-client.com/dl/v1/velo-client-launcher_1.6.9.1-1_amd64.deb": [{"body": "deb" * 10}]}
+                  f"https://qrx.invalid/dl/v1/{zname}": [{"base64": b64(b"broken zip" if bad_hash else zipbytes)} if status is None else {"status": status}],
+                  "https://qrx.invalid/dl/v1/velo-client-launcher_1.6.9.1-1_amd64.deb": [{"body": "deb" * 10}]}
         routes.update(extra_routes or {})
         return {"routes": routes, "properties": pre_props(**{**APPPROPS, **(props or {})})}
     scenario(name, "prepare", data=data, files=(lambda side: seed(side)) if seed else {}, tools=list(tools), binary=True)
@@ -670,7 +670,7 @@ tester("tester-last-matching-file-wins", lambda side, z, n: [{"body": json.dumps
     {"name": z.replace("1.6.9.1", "1.6.9.1-first"), "size": 3}, {"name": z, "size": n}]}]})}])
 
 # Steps where Rust differs from the 1.6.2 reference on purpose, with the exact Rust result. VulkanMod is gone (2026-12-01):
-# Vulkan on 1.21.11 is Velo's own renderer, whose window a waiting game hides like OpenGL's; this reference jar has no
+# Vulkan on 1.21.11 is QRX_'s own renderer, whose window a waiting game hides like OpenGL's; this reference jar has no
 # renderer, so the choice there runs OpenGL - no reason to refuse. A VulkanMod jar the player put in still refuses.
 _IP_OK = {"op": "supported", "supported": True, "parked": False, "alive": False, "signal": False, "log": []}
 _IP_NO = dict(_IP_OK, supported=False)

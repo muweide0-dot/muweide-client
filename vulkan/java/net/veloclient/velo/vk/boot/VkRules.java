@@ -16,7 +16,7 @@ final class VkRules implements VkModScan.Rules {
 		}
 		String sodium = loader.getModContainer("sodium").map(m -> m.getMetadata().getVersion().getFriendlyString()).orElse(null);
 		if (sodium != null && !sodiumChecked(sodium)) {
-			return new VkModScan.Blocker("sodium", "Sodium " + sodium + " hasn't been checked with Velo's Vulkan (0.8.14 or a later 0.8 is needed)");
+			return new VkModScan.Blocker("sodium", "Sodium " + sodium + " hasn't been checked with QRX_'s Vulkan (0.8.14 or a later 0.8 is needed)");
 		}
 		return null;
 	}

@@ -10,7 +10,7 @@
 #                                                          Java). Windows and the macOS .dmg are made from the same folder by
 #                                                          the workflow (Inno Setup / hdiutil), see .github/workflows/package-launcher-native.yml.
 #
-# macOS: the folder is a whole app bundle, `<Velo Client Launcher|Tester>.app/Contents/{Info.plist, MacOS/velo-launcher,
+# macOS: the folder is a whole app bundle, `<QRX_ Client Launcher|Tester>.app/Contents/{Info.plist, MacOS/velo-launcher,
 # Resources/{resources/, runtime/, <icon>.icns}}` - Apple only lets code sit in Contents/MacOS, so the data goes to
 # Contents/Resources (velo-system app_update::data_dir looks there). The app zip holds that bundle, so an update hop runs
 # inside a .app too (Dock icon, plist keys). It is signed here (ad hoc unless VELO_CODESIGN_IDENTITY is set) and verified
@@ -25,7 +25,7 @@
 #   --binary       this already built executable - no cargo build. For gate/platforms/package.sh: the Linux PC runs the very
 #                  assembly CI runs, with stand-in executables, and check_package.py inspects the result. Signing is skipped
 #                  unless this runs on macOS.
-# env: VELO_LAUNCHER_DEV=true builds the "Velo Client Tester" launcher; CARGO=<cargo>; GAMEJARS=<folder of <mc>.jar files>
+# env: VELO_LAUNCHER_DEV=true builds the "QRX_ Client Tester" launcher; CARGO=<cargo>; GAMEJARS=<folder of <mc>.jar files>
 #      (default: versions/*/build/libs, legacy/build/libs as the Gradle build of the mod produces them; a release build
 #      bundles only the 0.7 MB 1.8.9 jar - Play downloads each version's jar from the release (velo-system
 #      game_jars::ensure), which keeps the update zip ~40 MB instead of ~400; VELO_BUNDLE_GAMEJARS=all bundles every one,
@@ -72,10 +72,10 @@ case $platform in
 esac
 mac=0; case $platform in macos-*) mac=1 ;; esac
 # macOS: names like the Java build's jpackage .app (launcher/build.gradle), so a new .app replaces the old one
-app_name="Velo Client Launcher"; app_short="Velo Client"; app_id=net.veloclient.launcher; app_icon=Logo.icns
+app_name="QRX_ Client Launcher"; app_short="QRX_ Client"; app_id=net.veloclient.launcher; app_icon=Logo.icns
 # file names of the zip / archive: the Java build's prefix (launcher/build.gradle filePrefix), tester flavour included
 file_prefix=velo-client-launcher; linux_icon=Logo.png
-if [ "${VELO_LAUNCHER_DEV:-}" = true ]; then app_name="Velo Client Tester"; app_short="Velo Tester"; app_id=net.veloclient.tester; app_icon=Logo-dev.icns; file_prefix=velo-client-tester; linux_icon=Logo-dev.png; fi
+if [ "${VELO_LAUNCHER_DEV:-}" = true ]; then app_name="QRX_ Client Tester"; app_short="QRX_ Tester"; app_id=net.veloclient.tester; app_icon=Logo-dev.icns; file_prefix=velo-client-tester; linux_icon=Logo-dev.png; fi
 
 # the Java the game runs on: its feature number is checked by the updater against the installed runtime
 java_feature=25

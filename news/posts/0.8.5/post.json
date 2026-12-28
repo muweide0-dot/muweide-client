@@ -1,5 +1,5 @@
 {
-  "title": "Velo Client 0.8.5: The PvP Update",
+  "title": "QRX_ Client 0.8.5: The PvP Update",
   "summary": "A new PvP tab with 1.8 animations, Hit Color, Cooldowns, enemy health/effects/hunger above heads and more - plus Anti Farm Lag, 26.3 support and big crash & memory fixes.",
   "tag": "Update",
   "version": "0.8.5",
@@ -100,7 +100,7 @@
       "type": "list",
       "items": [
         "**Automatic RAM is rebuilt**: the game no longer grabs all of its memory at startup, uses safe amounts for your PC, learns from your recent sessions and never goes so low that it runs out.",
-        "If memory still gets tight, Velo now **lowers render distance** for you instead of crashing.",
+        "If memory still gets tight, QRX_ now **lowers render distance** for you instead of crashing.",
         "Fixed a crash on launch with mods like **YACL** (newer Fabric Loader).",
         "The launcher now **downloads the right Java** if yours is too old.",
         "Fixed a font crash and several memory leaks (animated capes, store images)."
@@ -115,9 +115,9 @@
       "items": [
         "**Minecraft 26.3** support",
         "**Auto graphics** preset in Performance Boost that adjusts quality to your FPS - new installs start on High Quality",
-        "**Better F3**: a new Vanilla Style, and F3+B / F3+G also toggle Velo's hitboxes and chunk borders",
+        "**Better F3**: a new Vanilla Style, and F3+B / F3+G also toggle QRX_'s hitboxes and chunk borders",
         "**Teleport to waypoints** from the waypoint list or the world map when you're allowed to use /tp",
-        "Server buttons in the pause menu (Server Links, Custom Options) now fit the Velo menu",
+        "Server buttons in the pause menu (Server Links, Custom Options) now fit the QRX_ menu",
         "Fixed waypoints showing when the module was off, and F3 flipping twice in the HUD editor"
       ]
     },

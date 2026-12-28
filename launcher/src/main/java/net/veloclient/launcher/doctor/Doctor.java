@@ -22,7 +22,7 @@ import java.util.Set;
 import java.util.function.BiConsumer;
 
 /**
- * Velo Doctor: finds what will crash (or did crash) a profile, explains it in one sentence, and fixes it - one problem
+ * QRX_ Doctor: finds what will crash (or did crash) a profile, explains it in one sentence, and fixes it - one problem
  * at a time or all at once. Remembers what it tried per problem so it never offers a fix that already failed, learns
  * from what players fix themselves (after the owner approves it), and says "send a report" when it's out of ideas.
  */
@@ -287,7 +287,7 @@ public final class Doctor {
 			return null;
 		}
 		return new Issue("ixeris-hang", Severity.CRASH, "Ixeris froze the game while it started",
-				"Its window thread stopped during loading, so the game stopped responding. Turn Ixeris off - Velo works without it.",
+				"Its window thread stopped during loading, so the game stopped responding. Turn Ixeris off - QRX_ works without it.",
 				List.of(new Fix("Turn Ixeris off", "It can freeze the window while the game starts",
 						List.of(new Action.Disable(mod.file(), mod.displayName())))), List.of());
 	}

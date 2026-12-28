@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Renders the Velo logo cloaks with pixel-art backgrounds.
+"""Renders the QRX_ logo cloaks with pixel-art backgrounds.
 
     python3 tools/cosmetics/scenery/make_logo_cloaks.py [name ...]     (all when none given)
 

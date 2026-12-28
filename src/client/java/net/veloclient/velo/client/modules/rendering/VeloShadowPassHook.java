@@ -1,7 +1,7 @@
 package net.veloclient.velo.client.modules.rendering;
 
 /**
- * Velo Shaders on 26.3: Sodium's world renderer (VeloShadowSodiumMixin) draws the shadow map when asked - 26.3 opens
+ * QRX_ Shaders on 26.3: Sodium's world renderer (VeloShadowSodiumMixin) draws the shadow map when asked - 26.3 opens
  * the frame's terrain pass itself, so the shadow pass runs before that, from VeloShadowTriggerMixin.
  */
 public interface VeloShadowPassHook {

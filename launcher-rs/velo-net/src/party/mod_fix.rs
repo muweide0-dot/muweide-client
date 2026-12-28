@@ -86,7 +86,7 @@ impl ModFixRelaunch {
         let Some(instance) = found else {
             let message = Arc::clone(message);
             self.core
-                .run_later(move || message("Couldn't fix the mods".into(), "That game didn't run from a Velo profile.".into()));
+                .run_later(move || message("Couldn't fix the mods".into(), "That game didn't run from a QRX_ profile.".into()));
             return Ok(());
         };
         let id = instance.id.clone().unwrap_or_default();

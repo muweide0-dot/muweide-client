@@ -181,7 +181,7 @@ class PlusTest {
 	@Test
 	void addonsAreOnlyForPlayersTheOwnerPicked() throws Exception {
 		store.grantPlus(ME, "Me", 30, "owner", null, null);
-		assertFalse(store.hasAddons(ME), "Velo+ alone doesn't give the Addons");
+		assertFalse(store.hasAddons(ME), "QRX_+ alone doesn't give the Addons");
 		assertThrows(StoreService.StoreException.class, () -> store.adminAddons(ME, "Me", ME, true), "only owners");
 		assertTrue(store.adminAddons(OWNER, "Owner", ME, true).addons());
 		assertTrue(store.hasAddons(ME));

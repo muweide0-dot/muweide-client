@@ -1,6 +1,6 @@
 #version 330
 
-// Velo Turbo hidden sections on 1.21.11: two output pixels per 8x8 tile of the depth buffer, each carrying the bits of one
+// QRX_ Turbo hidden sections on 1.21.11: two output pixels per 8x8 tile of the depth buffer, each carrying the bits of one
 // float - the farthest value in the left one, the nearest in the right one, both as reversed depth (smaller is farther,
 // 0 = nothing drawn). The buffer here holds ordinary depth, 1 = nothing drawn.
 

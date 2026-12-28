@@ -802,7 +802,7 @@ impl Core {
         let LevelId::Dungeon(index) = self.level else { return };
         sh.play1("gate");
         self.release_all();
-        sh.travel("VELO WORLD".into(), TravelTo::BackToWorld(index));
+        sh.travel("QRX_ WORLD".into(), TravelTo::BackToWorld(index));
     }
 
     /// The `mid` step of a gate transition: the move itself.

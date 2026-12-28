@@ -162,7 +162,7 @@ public final class PetsLockerScreen extends VeloWindow implements net.veloclient
 	private static final int THUMB = 512;
 
 	private static Identifier thumb(String id) {
-		// from the Velo server (RemoteAssets): null - an empty tile - while it downloads. Sampled smoothly: a rendered
+		// from the QRX_ server (RemoteAssets): null - an empty tile - while it downloads. Sampled smoothly: a rendered
 		// picture drawn far smaller than its 512 px, where nearest sampling skipped most of its pixels.
 		return net.veloclient.velo.client.cosmetics.RemoteAssets.texture("textures/pets/thumb/" + id + ".png", true);
 	}

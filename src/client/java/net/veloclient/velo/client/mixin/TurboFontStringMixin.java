@@ -14,7 +14,7 @@ import org.spongepowered.asm.mixin.injection.At;
 *///?}
 
 /**
- * Velo Turbo: a plain string drawn again with the same content gets the very same character sequence object back, so
+ * QRX_ Turbo: a plain string drawn again with the same content gets the very same character sequence object back, so
  * the prepared-text memo ({@code FontPrepareMemo}) recognises it (see
  * {@link net.veloclient.velo.client.modules.performance.FontStringMemo}). 1.21.11 and 26.1+ (VeloMixinPlugin).
  */

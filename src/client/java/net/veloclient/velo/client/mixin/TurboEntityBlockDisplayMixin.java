@@ -8,7 +8,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 *///?}
 
 /**
- * Velo GPU block displays, the recording side: the display's block state is kept on its render state, and a display
+ * QRX_ GPU block displays, the recording side: the display's block state is kept on its render state, and a display
  * GpuBlockDisplays takes is not submitted to vanilla's block model path this frame. 26.1, 26.2 and 26.3 (VeloMixinPlugin).
  */
 //? if >=26.1 {

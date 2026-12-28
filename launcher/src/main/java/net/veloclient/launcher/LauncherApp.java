@@ -109,7 +109,7 @@ public final class LauncherApp extends Application {
 	 * user - so it's fine to compile it in. Registering your own is free; see
 	 * README.md.
 	 */
-	private static final String MICROSOFT_CLIENT_ID = "6cc50134-1c8d-43dc-9265-e107d0540248";
+	private static final String MICROSOFT_CLIENT_ID = "00000000-0000-0000-0000-000000000000";
 	private LauncherTheme theme;
 	private BorderPane root;
 	/** The scene's root: the window ({@link #root}) with room for cards over it, like the first-start import prompt. */
@@ -331,7 +331,7 @@ public final class LauncherApp extends Application {
 		root.setOpacity(0);
 		layers.getChildren().add(splash);
 		Scene scene = new Scene(layers, 1100, 680);
-		// easter eggs (2026-11-28): Konami code = backflip + confetti; a party hat on the player's Velo birthday
+		// easter eggs (2026-11-28): Konami code = backflip + confetti; a party hat on the player's QRX_ birthday
 		net.veloclient.launcher.ui.PlayerSkin3DView.partyHat = net.veloclient.launcher.ui.EasterEggs.birthday();
 		net.veloclient.launcher.ui.EasterEggs.watchKonami(scene, () -> {
 			if (homePlayerNode != null && homePlayerNode.getScene() != null) {
@@ -339,7 +339,7 @@ public final class LauncherApp extends Application {
 			}
 			net.veloclient.launcher.ui.EasterEggs.confetti(layers);
 		});
-		// the Velo team's questions about this player's bug reports
+		// the QRX_ team's questions about this player's bug reports
 		net.veloclient.launcher.ui.ReportQuestionsDialog.watch(stage);
 		scene.getStylesheets().add(getClass().getResource("/net/veloclient/launcher/launcher.css").toExternalForm());
 		applyTheme();
@@ -374,7 +374,7 @@ public final class LauncherApp extends Application {
 				() -> topBar.openSearch());
 
 		stage.getIcons().add(new Image(getClass().getResourceAsStream(AppVersion.DEV ? "/net/veloclient/launcher/images/logo-dev.png" : "/net/veloclient/launcher/images/logo.png")));
-		stage.setTitle(AppVersion.DEV ? "Velo Client Tester" : "Velo Client Launcher");
+		stage.setTitle(AppVersion.DEV ? "QRX_ Client Tester" : "QRX_ Client Launcher");
 		// Our own window frame: the top bar is the title bar, with minimize / maximize / close on its right.
 		windowChrome = net.veloclient.launcher.ui.WindowChrome.install(stage);
 		windowChrome.dragWith(topBar);
@@ -399,7 +399,7 @@ public final class LauncherApp extends Application {
 		boolean firstStart = ensureDefaultProfile();
 		stage.show();
 		net.veloclient.launcher.launch.AppUpdate.started();
-		// screens.json from an older build: cleaned up now, not only when the Customize page is opened (VELO-202)
+		// screens.json from an older build: cleaned up now, not only when the Customize page is opened (QRX_-202)
 		Thread.ofVirtual().start(net.veloclient.launcher.ui.CustomizeView::migrateAtStart);
 		// Instant Play upkeep: starts and renews the waiting game (does nothing while the setting is off)
 		net.veloclient.launcher.launch.InstantPlay.watch(() -> session);
@@ -435,8 +435,8 @@ public final class LauncherApp extends Application {
 			offerClientImport();
 		} else if (System.getProperty("velo.launcherTour") == null && (!net.veloclient.launcher.ui.ScreenStyleChoice.chosen()
 				|| !net.veloclient.launcher.ui.MenuThemeChoice.chosen())) {
-			// players from before the questions existed: asked once whether they want Velo's or Minecraft's menus, then (one
-			// dialog after the other) whether Velo's menus should be Glass or Classic
+			// players from before the questions existed: asked once whether they want QRX_'s or Minecraft's menus, then (one
+			// dialog after the other) whether QRX_'s menus should be Glass or Classic
 			javafx.animation.PauseTransition later = new javafx.animation.PauseTransition(Duration.seconds(5));
 			later.setOnFinished(e -> net.veloclient.launcher.ui.ScreenStyleChoice.askOnce(stage,
 					() -> net.veloclient.launcher.ui.MenuThemeChoice.askOnce(stage)));
@@ -454,7 +454,7 @@ public final class LauncherApp extends Application {
 		// World Hosting: "Relaunch with matching mods" from the game.
 		net.veloclient.launcher.party.WorldRelaunch.start(instance -> launchWithProgress(instance, null, new Button(), new ProgressBar(), new Label()),
 				(title, text) -> showPlaceholderAlert(title, text));
-		// Velo Bridge mod hints: "Remove/Add & relaunch" from the game.
+		// QRX_ Bridge mod hints: "Remove/Add & relaunch" from the game.
 		net.veloclient.launcher.party.ModFixRelaunch.start((instance, server) -> launchWithProgress(instance, server, new Button(), new ProgressBar(), new Label()),
 				(title, text) -> showPlaceholderAlert(title, text));
 		net.veloclient.launcher.SingleInstance.onLaunch(id -> launchFromCommandLine(id));
@@ -545,9 +545,9 @@ public final class LauncherApp extends Application {
 					launchWithProgress(instance, server, launchBar.playButton(), launchBar.progress(), launchBar.statusLabel());
 				}));
 		partyController.setOnChange(this::refreshPartyStrip);
-		// The Velo+ answer came in (or changed): Home shows the member's own background or the island.
+		// The QRX_+ answer came in (or changed): Home shows the member's own background or the island.
 		net.veloclient.launcher.social.StoreApi.onPlusChange(() -> Platform.runLater(() -> {
-			// only what Velo+ changes on Home: the name tag (badge, Name Style) and a member's own background - rebuilding
+			// only what QRX_+ changes on Home: the name tag (badge, Name Style) and a member's own background - rebuilding
 			// all of Home here was one of the "hard refreshes" a moment after start
 			applyBackdrop();
 			if ("home".equals(activePage)) {
@@ -556,12 +556,12 @@ public final class LauncherApp extends Application {
 		}));
 		net.veloclient.launcher.social.LauncherSocial.addListener(event -> {
 			if ("web_code".equals(event.type())) {
-				// velo-client.com asked for a sign-in code (fromName carries it).
+				// qrx.invalid asked for a sign-in code (fromName carries it).
 				Platform.runLater(() -> net.veloclient.launcher.ui.WebCodeDialog.show(stage, event.fromName()));
 				return;
 			}
 			if ("staff_code".equals(event.type())) {
-				// staff.velo-client.com: the first sign-in of a team member on a new device.
+				// staff.qrx.invalid: the first sign-in of a team member on a new device.
 				Platform.runLater(() -> net.veloclient.launcher.ui.WebCodeDialog.showStaff(stage, event.fromName()));
 				return;
 			}
@@ -975,7 +975,7 @@ public final class LauncherApp extends Application {
 					layers.getChildren().removeIf(n -> n.getStyleClass().contains("update-overlay"));
 					var release = new net.veloclient.launcher.launch.UpdateService.Release(tourVersion, "", "", true, null, java.util.Map.of());
 					net.veloclient.launcher.ui.UpdatePopup.show(layers, net.veloclient.launcher.ui.UpdatePopup.postFor(newsFeed, tourVersion),
-							"UPDATE AVAILABLE", AppVersion.VERSION + "  →  " + tourVersion, "Velo Client " + tourVersion, "",
+							"UPDATE AVAILABLE", AppVersion.VERSION + "  →  " + tourVersion, "QRX_ Client " + tourVersion, "",
 							"Takes about a minute. Your profiles and settings stay as they are.", updateActions(release, false));
 				}
 			}});
@@ -1099,7 +1099,7 @@ public final class LauncherApp extends Application {
 		firstFrame.start();
 	}
 
-	/** Dev-only (launcher tour): a Home background picture shown without Velo+ or saving anything. */
+	/** Dev-only (launcher tour): a Home background picture shown without QRX_+ or saving anything. */
 	private java.nio.file.Path tourHomeBackground;
 
 	/** The tour page being shown (for the dev FPS log). */
@@ -1192,7 +1192,7 @@ public final class LauncherApp extends Application {
 		}
 		net.veloclient.launcher.ui.WindowPlacement.save(stage, windowChrome);
 		net.veloclient.launcher.launch.InstantPlay.shutdown();
-		// Tell the Velo server right away that the launcher went away (friends see it immediately).
+		// Tell the QRX_ server right away that the launcher went away (friends see it immediately).
 		net.veloclient.launcher.social.LauncherSocial.shutdown();
 	}
 
@@ -1248,7 +1248,7 @@ public final class LauncherApp extends Application {
 		later.play();
 	}
 
-	/** The glass launcher's backdrop: the chosen pixel scene, or (Velo+) the member's own picture. */
+	/** The glass launcher's backdrop: the chosen pixel scene, or (QRX_+) the member's own picture. */
 	private void applyBackdrop() {
 		if (backdrop == null) {
 			return;
@@ -1368,7 +1368,7 @@ public final class LauncherApp extends Application {
 		}
 	}
 
-	/** The Velo Client Tester page: builds, what to test, feedback, and (owners) who tests. */
+	/** The QRX_ Client Tester page: builds, what to test, feedback, and (owners) who tests. */
 	/** The Testing nav row: the Tester window (2026-11-24 - replaced the in-launcher Testing page). */
 	private void showTesting() {
 		net.veloclient.launcher.ui.TesterWindow.open(stage, themeStyle());
@@ -1443,18 +1443,18 @@ public final class LauncherApp extends Application {
 				{"Library", "Page · all profiles", "profiles instances", (Runnable) this::showLibrary, "library"},
 				{"Servers", "Page", "multiplayer", (Runnable) this::showServers, "server"},
 				{"Store", "Page · wings, cloaks, auras", "shop buy cosmetics", (Runnable) this::showStore, "store"},
-				{"Velo+", "Store · subscription", "plus membership cloud clips name style", (Runnable) this::showPlus, "crown"},
-				{"Get coins", "Store · Velo Coins", "coins buy balance", (Runnable) this::showCoins, "store"},
+				{"QRX_+", "Store · subscription", "plus membership cloud clips name style", (Runnable) this::showPlus, "crown"},
+				{"Get coins", "Store · QRX_ Coins", "coins buy balance", (Runnable) this::showCoins, "store"},
 				{"Locker", "Page · your cosmetics", "cosmetics cloaks capes wings auras equip", (Runnable) this::showCosmetics, "locker"},
 				{"Skins", "Locker · change your skin", "skin change upload", (Runnable) this::showSkins, "skin"},
 				{"News", "Page", "updates changelog", (Runnable) this::showNews, "news"},
 				{"Clips", "Page · recordings & screenshots", "media video screenshots", (Runnable) this::showMedia, "clips"},
 				{"Friends", "Page · friends & party", "chat party social", (Runnable) this::showFriends, "friends"},
-				{"Invite friends", "Earn Velo Coins", "referral code invite", (Runnable) this::showReferrals, "gift"},
+				{"Invite friends", "Earn QRX_ Coins", "referral code invite", (Runnable) this::showReferrals, "gift"},
 				{"Settings", "Page", "options preferences memory ram", (Runnable) this::showSettings, "settings"},
-				{"Customize", "Page · Velo+", "title screen pause menu escape loading screen background buttons font layout customize",
+				{"Customize", "Page · QRX_+", "title screen pause menu escape loading screen background buttons font layout customize",
 						(Runnable) this::showCustomize, "palette"},
-				{"Report a bug", "Send the Velo team a bug report", "bug report problem broken issue feedback",
+				{"Report a bug", "Send the QRX_ team a bug report", "bug report problem broken issue feedback",
 						(Runnable) () -> net.veloclient.launcher.ui.BugReportDialog.show(stage), "bug"},
 				{"Themes", "Settings · colors", "theme colors appearance custom", (Runnable) this::showThemeEditor, "palette"},
 				{"Switch from another client", "Import keybinds, servers, mods", "lunar dawn feather modrinth curseforge import", (Runnable) this::showClientImport, "swap"},
@@ -1820,7 +1820,7 @@ public final class LauncherApp extends Application {
 					}));
 		} else if (availableUpdate != null) {
 			list.getChildren().add(notificationRow("download", "#3DDC97", "Update ready",
-					"Velo Client " + availableUpdate.version() + " - install now", () -> {
+					"QRX_ Client " + availableUpdate.version() + " - install now", () -> {
 						popup[0].hide();
 						net.veloclient.launcher.ui.UpdateDialog.show(stage, availableUpdate);
 					}));
@@ -1898,7 +1898,7 @@ public final class LauncherApp extends Application {
 		} else {
 			Label name = new Label(session.username());
 			name.getStyleClass().add("t-heading");
-			Label tier = new Label(net.veloclient.launcher.social.StoreApi.isPlusCached() ? "Velo+ member" : "Velo Client player");
+			Label tier = new Label(net.veloclient.launcher.social.StoreApi.isPlusCached() ? "QRX_+ member" : "QRX_ Client player");
 			tier.getStyleClass().add("t-muted");
 			HBox headerRow = new HBox(12, net.veloclient.launcher.ui.Heads.head(session.uuid(), session.username(), 40), new VBox(2, name, tier));
 			headerRow.setAlignment(Pos.CENTER_LEFT);
@@ -2429,9 +2429,9 @@ public final class LauncherApp extends Application {
 		VBox playCard = launchBar.homeCard(below);
 		playCard.setMaxWidth(560);
 		playCard.setPrefWidth(560);
-		Label footer = new Label("VELO " + AppVersion.VERSION.toUpperCase(java.util.Locale.ROOT) + "  ·  " + (session == null ? "SIGNED OUT" : "READY"));
+		Label footer = new Label("QRX_ " + AppVersion.VERSION.toUpperCase(java.util.Locale.ROOT) + "  ·  " + (session == null ? "SIGNED OUT" : "READY"));
 		footer.getStyleClass().add("home-footer");
-		// no version / READY line under the dock (VELO-182); the dock sits a little up, over the player's feet
+		// no version / READY line under the dock (QRX_-182); the dock sits a little up, over the player's feet
 		footer.setVisible(false);
 		footer.setManaged(false);
 		VBox playColumn = new VBox(10, playCard, footer);
@@ -2499,7 +2499,7 @@ public final class LauncherApp extends Application {
 		HBox layout = new HBox(24, center, rightScroll);
 		HBox.setHgrow(center, Priority.ALWAYS);
 		// The player and the Play dock sit in the middle of the WHOLE window, not of what is left beside the right column
-		// (VELO-182): shifted right by half of what the right column and the rail do not share.
+		// (QRX_-182): shifted right by half of what the right column and the rail do not share.
 		Runnable centreOnWindow = () -> {
 			if (hero.getScene() == null || lobby.getScene() == null) {
 				return;
@@ -2585,7 +2585,7 @@ public final class LauncherApp extends Application {
 			return false;
 		}
 		MinecraftSession now = session;
-		homeFooter.setText("VELO " + AppVersion.VERSION.toUpperCase(java.util.Locale.ROOT) + "  ·  " + (now == null ? "SIGNED OUT" : "READY"));
+		homeFooter.setText("QRX_ " + AppVersion.VERSION.toUpperCase(java.util.Locale.ROOT) + "  ·  " + (now == null ? "SIGNED OUT" : "READY"));
 		if (homeTopRow != null) {
 			homeTopRow.getChildren().clear();
 			if (christmasHome() && now != null) {
@@ -3038,7 +3038,7 @@ public final class LauncherApp extends Application {
 		}
 	}
 
-	/** Swaps Home's name tag for a fresh one (Velo+ badge / Name Style changed), cross-faded. */
+	/** Swaps Home's name tag for a fresh one (QRX_+ badge / Name Style changed), cross-faded. */
 	private void refreshHomeTag() {
 		if (homeTagColumn == null || homeTagName == null || homeTagColumn.getChildren().isEmpty()) {
 			return;
@@ -3098,7 +3098,7 @@ public final class LauncherApp extends Application {
 		}
 	}
 
-	/** Velo+ Customize: title screen, pause menu, loading screen and the Home background. */
+	/** QRX_+ Customize: title screen, pause menu, loading screen and the Home background. */
 	private void showCustomize() {
 		currentPage = this::showCustomize;
 		setActivePage("customize");
@@ -3164,11 +3164,11 @@ public final class LauncherApp extends Application {
 		}));
 	}
 
-	/** Settings > Appearance: the launcher background - the pixel scenes, Velo+ Custom, and how dark the glass is. */
+	/** Settings > Appearance: the launcher background - the pixel scenes, QRX_+ Custom, and how dark the glass is. */
 	private Node homeBackgroundRow() {
 		Label title = new Label("Background");
 		title.getStyleClass().add("t-strong");
-		Label hint = new Label("Animated pixel art behind the whole launcher, or your own picture or GIF with Velo+");
+		Label hint = new Label("Animated pixel art behind the whole launcher, or your own picture or GIF with QRX_+");
 		hint.getStyleClass().add("t-muted");
 		VBox box = new VBox(4, title, hint);
 		box.setPadding(new Insets(4, 0, 8, 0));
@@ -3268,7 +3268,7 @@ public final class LauncherApp extends Application {
 		clip.heightProperty().bind(hero.heightProperty());
 		hero.setClip(clip);
 
-		// Velo+: your own picture or GIF fills the whole card instead of the Ridgeline (and the player standing on it).
+		// QRX_+: your own picture or GIF fills the whole card instead of the Ridgeline (and the player standing on it).
 		java.nio.file.Path customBackground = tourHomeBackground != null ? tourHomeBackground
 				: net.veloclient.launcher.social.StoreApi.isPlusCached() ? net.veloclient.launcher.data.HomeBackground.file() : null;
 		if (customBackground != null) {
@@ -3307,7 +3307,7 @@ public final class LauncherApp extends Application {
 		text.setPickOnBounds(false);
 		StackPane.setAlignment(text, Pos.BOTTOM_LEFT);
 		if (target == null) {
-			Label over = new Label("WELCOME TO VELO");
+			Label over = new Label("WELCOME TO QRX_");
 			over.getStyleClass().add("t-overline");
 			Label title = new Label("Create your first profile");
 			title.getStyleClass().add("t-display");
@@ -3353,7 +3353,7 @@ public final class LauncherApp extends Application {
 			Long millis = net.veloclient.launcher.data.PlayTimeStore.get().millisByProfile.get(instance.id());
 			heroStat(stats, "PLAYED", millis == null || millis < 60_000 ? "–" : millis >= 3_600_000 ? millis / 3_600_000 + " h" : millis / 60_000 + " min", false);
 			heroStat(stats, "VERSION", instance.mcVersion(), false);
-			Label onVelo = heroStat(stats, "ON VELO · TODAY", "…", true);
+			Label onVelo = heroStat(stats, "ON QRX_ · TODAY", "…", true);
 			fillVeloLiveStats(onVelo);
 			text.getChildren().addAll(head, stats);
 			Node party = homePartyLine();
@@ -3410,7 +3410,7 @@ public final class LauncherApp extends Application {
 
 	private static volatile long[] veloLive;   // {online, today, fetchedAt}
 
-	/** Home's "ON VELO · TODAY" column: players in game on Velo right now and today's players (server, cached 30 s). */
+	/** Home's "ON QRX_ · TODAY" column: players in game on QRX_ right now and today's players (server, cached 30 s). */
 	private void fillVeloLiveStats(Label shown) {
 		long[] cached = veloLive;
 		if (cached != null) {
@@ -4995,7 +4995,7 @@ public final class LauncherApp extends Application {
 
 	/** "Join" on a friend: the most recently launched profile (else the newest one), straight into their server. */
 	/**
-	 * A world hosted with Velo: leave a note for the game ({@code config/pending-world-join.json}, it joins once signed
+	 * A world hosted with QRX_: leave a note for the game ({@code config/pending-world-join.json}, it joins once signed
 	 * in) and launch a profile of that Minecraft version.
 	 */
 	private net.veloclient.launcher.ui.DiscoverView.Joiner discoverJoiner() {
@@ -5665,10 +5665,10 @@ public final class LauncherApp extends Application {
 			net.veloclient.launcher.data.LauncherSettings.save(d);
 		});
 		net.veloclient.launcher.ui.SettingsUi.row(card, "Allow AI launches (at your own risk)", "AI agents may start their own copy of the game with a local API",
-				"Only games an AI starts itself (\"Velo Client Launcher\" --launch <profile> --ai) open the API - your own Play clicks never do,"
+				"Only games an AI starts itself (\"QRX_ Client Launcher\" --launch <profile> --ai) open the API - your own Play clicks never do,"
 						+ " so you can play normally while an AI runs its own copy. That copy opens an API on 127.0.0.1:"
 						+ net.veloclient.launcher.launch.GameLauncher.AI_PORT + " or the next free port (only this PC, token required):"
-						+ " Velo Rewind replays and video exports, recording, joining worlds and servers, screenshots, Velo modules, resource packs,"
+						+ " QRX_ Rewind replays and video exports, recording, joining worlds and servers, screenshots, QRX_ modules, resource packs,"
 						+ " shaders and mods. Moving, chatting and inventory only work in singleplayer or on servers where you're an operator."
 						+ " Takes effect on the next launch.", on);
 		javafx.scene.control.CheckBox hidden = new javafx.scene.control.CheckBox();
@@ -5687,15 +5687,15 @@ public final class LauncherApp extends Application {
 		Button copy = new Button("Copy prompt");
 		copy.setOnAction(e -> {
 			String url = "<url from ai-launch.json, usually http://127.0.0.1:" + net.veloclient.launcher.launch.GameLauncher.AI_PORT + ">";
-			String prompt = "You can control Velo Client (a Minecraft client) through its local AI API.\n"
+			String prompt = "You can control QRX_ Client (a Minecraft client) through its local AI API.\n"
 					+ "URL: " + url + "  -  send 'Authorization: Bearer " + net.veloclient.launcher.launch.GameLauncher.aiToken()
 					+ "' with every request (JSON bodies).\n"
 					+ "1. First read the full guide: GET " + url + "/ (markdown, every endpoint with examples, recipes, errors).\n"
-					+ "2. Start your own copy of the game from a terminal: \"Velo Client Launcher\" --launch <profile name or id> --ai"
+					+ "2. Start your own copy of the game from a terminal: \"QRX_ Client Launcher\" --launch <profile name or id> --ai"
 					+ " (add --hidden for no window, --visible for a window). Never use the user's own running game. Then read ~/.velo-client/ai-launch.json"
 					+ " (\"url\" - the port can differ from " + net.veloclient.launcher.launch.GameLauncher.AI_PORT + " when another AI copy runs) and wait until GET /status answers.\n"
 					+ "3. Start every session with GET /status and GET /player.\n"
-					+ "4. Replays (Velo Rewind): GET /recordings, POST /open {\"file\": \"<name>\", \"leave\": true}, poll GET /status until replay.ready.\n"
+					+ "4. Replays (QRX_ Rewind): GET /recordings, POST /open {\"file\": \"<name>\", \"leave\": true}, poll GET /status until replay.ready.\n"
 					+ "5. Look before and after every change: GET /sheet?count=12&width=480. Edits save themselves; POST /undo reverts.\n"
 					+ "6. Videos: POST /export {\"format\": \"TikTok\", \"size\": 1, \"fps\": 60, \"audio\": \"voice\"} (frame by frame, exact),"
 					+ " poll GET /export until DONE - output is the MP4.\n"
@@ -5723,7 +5723,7 @@ public final class LauncherApp extends Application {
 			net.veloclient.launcher.data.InterfacePrefs.save(data);
 		});
 		net.veloclient.launcher.ui.SettingsUi.row(card, "Interface sounds", "Soft clicks, switches and swells - here and in the game",
-				"The launcher and the Velo menus in the game play their own quiet sounds. Off: the game uses Minecraft's click again.", sounds);
+				"The launcher and the QRX_ menus in the game play their own quiet sounds. Off: the game uses Minecraft's click again.", sounds);
 		javafx.scene.control.CheckBox music = new javafx.scene.control.CheckBox();
 		music.setSelected(prefs.titleMusic);
 		music.setOnAction(e -> {
@@ -5731,7 +5731,7 @@ public final class LauncherApp extends Application {
 			data.titleMusic = music.isSelected();
 			net.veloclient.launcher.data.InterfacePrefs.save(data);
 		});
-		net.veloclient.launcher.ui.SettingsUi.row(card, "Title screen music", "A calm Velo track on the title screen instead of Minecraft's menu music",
+		net.veloclient.launcher.ui.SettingsUi.row(card, "Title screen music", "A calm QRX_ track on the title screen instead of Minecraft's menu music",
 				"Follows the game's Music volume slider and fades out when you join a world.", music);
 		javafx.scene.control.CheckBox guides = new javafx.scene.control.CheckBox();
 		guides.setSelected(prefs.guides);
@@ -5750,7 +5750,7 @@ public final class LauncherApp extends Application {
 	}
 
 	/**
-	 * First start with no profiles at all: creates a ready-to-play "Velo Client" profile on Minecraft 26.2 (with Velo Client and Fabric
+	 * First start with no profiles at all: creates a ready-to-play "QRX_ Client" profile on Minecraft 26.2 (with QRX_ Client and Fabric
 	 * API installed), so a new player can press Play straight away. Only ever once - deleting every profile later doesn't bring it back.
 	 */
 	private boolean ensureDefaultProfile() {
@@ -5763,7 +5763,7 @@ public final class LauncherApp extends Application {
 				return false;
 			}
 			if (InstanceStore.loadAll().isEmpty()) {
-				Instance instance = InstanceStore.createNew("Velo Client", GameVersion.MC_26_2.id(), InstanceIcon.builtin(BuiltinIcons.DEFAULT));
+				Instance instance = InstanceStore.createNew("QRX_ Client", GameVersion.MC_26_2.id(), InstanceIcon.builtin(BuiltinIcons.DEFAULT));
 				installModLoaderJars(instance);
 				LauncherLog.info("Created the default profile on " + instance.mcVersion());
 			}
@@ -5785,24 +5785,24 @@ public final class LauncherApp extends Application {
 			}
 		};
 		java.util.List<net.veloclient.launcher.ui.glass.LauncherTour.Step> steps = java.util.List.of(
-				new net.veloclient.launcher.ui.glass.LauncherTour.Step("Welcome to Velo",
+				new net.veloclient.launcher.ui.glass.LauncherTour.Step("Welcome to QRX_",
 						"A quick look around - ten seconds a stop. Skip any time, Settings can show it again.", null, home),
 				new net.veloclient.launcher.ui.glass.LauncherTour.Step("Play",
 						"Starts your profile. The chips under it pick where you land: the title screen or straight onto a server.",
 						() -> launchBar == null ? null : launchBar.playButton(), home),
 				new net.veloclient.launcher.ui.glass.LauncherTour.Step("Profiles",
-						"Your Minecraft versions, modpacks and mods. Velo keeps every profile fast and tuned.", nav.apply("library"), home),
+						"Your Minecraft versions, modpacks and mods. QRX_ keeps every profile fast and tuned.", nav.apply("library"), home),
 				new net.veloclient.launcher.ui.glass.LauncherTour.Step("Locker",
 						"Cloaks, wings, auras, emotes and your skin - everything you own, equipped with one click.", nav.apply("locker"), home),
 				new net.veloclient.launcher.ui.glass.LauncherTour.Step("Store",
-						"Cloaks, wings, auras, pets and emotes. Velo Coins come free from playing, daily rewards and quests.", nav.apply("store"), home),
+						"Cloaks, wings, auras, pets and emotes. QRX_ Coins come free from playing, daily rewards and quests.", nav.apply("store"), home),
 				new net.veloclient.launcher.ui.glass.LauncherTour.Step("Friends & party",
 						"Add friends, chat, and start a party - your party stands next to you on Home and joins your server with you.",
 						nav.apply("friends"), home),
 				new net.veloclient.launcher.ui.glass.LauncherTour.Step("Clips",
 						"Your clips and screenshots from the game (F8 saves the last moments). Share them with a link.", nav.apply("clips"), home),
 				new net.veloclient.launcher.ui.glass.LauncherTour.Step("Customize",
-						"Velo+: backgrounds, colours and fonts for your title screen, pause menu and loading screen.", nav.apply("customize"), home),
+						"QRX_+: backgrounds, colours and fonts for your title screen, pause menu and loading screen.", nav.apply("customize"), home),
 				new net.veloclient.launcher.ui.glass.LauncherTour.Step("Settings",
 						"Theme, memory, Java and everything else - and this tour again, if you ever want it.", nav.apply("settings"), home),
 				new net.veloclient.launcher.ui.glass.LauncherTour.Step("Two little secrets",
@@ -5848,7 +5848,7 @@ public final class LauncherApp extends Application {
 		};
 	}
 
-	/** A friend's code entered during setup before signing in: redeemed once the Velo server session is up. */
+	/** A friend's code entered during setup before signing in: redeemed once the QRX_ server session is up. */
 	private void redeemPendingReferralSoon() {
 		Executors.newVirtualThreadPerTaskExecutor().submit(() -> {
 			for (int attempt = 0; attempt < 15 && !net.veloclient.launcher.social.StoreApi.connected(); attempt++) {
@@ -5891,7 +5891,7 @@ public final class LauncherApp extends Application {
 							result.name().isBlank() ? "New Profile" : result.name(), result.mcVersion(), result.icon());
 					applyIconChoice(instance, result);
 					installModLoaderJars(instance);
-					// the new profile is the picked one: never-played profiles sit behind the played ones in the list (VELO-189)
+					// the new profile is the picked one: never-played profiles sit behind the played ones in the list (QRX_-189)
 					List<HomeLaunchTarget> targets = orderedLaunchTargetsForHome();
 					homeProfileIndex = 0;
 					for (int i = 0; i < targets.size(); i++) {
@@ -5971,7 +5971,7 @@ public final class LauncherApp extends Application {
 		FileChooser chooser = new FileChooser();
 		chooser.setTitle("Export \"" + instance.name() + "\"");
 		chooser.setInitialFileName(safeFileName(instance.name()) + ".zip");
-		chooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("Velo profile archive (*.zip)", "*.zip"));
+		chooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("QRX_ profile archive (*.zip)", "*.zip"));
 		java.io.File target = chooser.showSaveDialog(stage);
 		if (target == null) {
 			return;
@@ -5994,7 +5994,7 @@ public final class LauncherApp extends Application {
 	 * this launcher's own export (exact Minecraft version/RAM/JVM args
 	 * restored) or a generic zip of jars from anywhere else (every {@code
 	 * .jar} found becomes a mod, best-effort) - see {@link ProfileArchive#importFrom}.
-	 * Fabric API and Velo Client's own jar are (re)installed afterward
+	 * Fabric API and QRX_ Client's own jar are (re)installed afterward
 	 * regardless, so an archive that never had them still ends up with a
 	 * working profile.
 	 */
@@ -6029,7 +6029,7 @@ public final class LauncherApp extends Application {
 								// auto-installed; editing its version in "Edit" will retry that.
 								showPlaceholderAlert("Imported with a warning",
 										"\"" + imported.mcVersion() + "\" isn't a supported Minecraft version, so "
-												+ "Velo Client/Fabric API weren't installed automatically. Edit the "
+												+ "QRX_ Client/Fabric API weren't installed automatically. Edit the "
 												+ "profile to set a supported version and they'll install then.");
 							}
 							showHome();
@@ -6238,10 +6238,10 @@ public final class LauncherApp extends Application {
 				}
 				GameJars.installInto(modsDir, gameVersion);
 			} catch (RuntimeException e) {
-				LauncherLog.warn("Couldn't refresh the Velo jars - launching anyway", e);
+				LauncherLog.warn("Couldn't refresh the QRX_ jars - launching anyway", e);
 			}
 			if (!tour) {
-				// Velo Doctor: something that would crash the game is offered a fix first - "Fix all & play" starts right after.
+				// QRX_ Doctor: something that would crash the game is offered a fix first - "Fix all & play" starts right after.
 				try {
 					diagnosis = net.veloclient.launcher.doctor.Doctor.check(instance);
 				} catch (RuntimeException e) {
@@ -6394,7 +6394,7 @@ public final class LauncherApp extends Application {
 					LauncherLog.info("[play] " + instance.name() + ": game exited with " + exitCode + " after "
 							+ (System.currentTimeMillis() - startedAt) / 1000 + " s");
 					if (AppVersion.DEV) {
-						// ...and how long they played, with the Velo modules that were on (matched to the "what to test" items)
+						// ...and how long they played, with the QRX_ modules that were on (matched to the "what to test" items)
 						com.google.gson.JsonObject session = net.veloclient.launcher.social.TesterApi.eventOf("session", AppVersion.VERSION);
 						session.addProperty("minutes", (System.currentTimeMillis() - startedAt) / 60000.0);
 						com.google.gson.JsonArray modules = net.veloclient.launcher.ui.BugReportDialog.activeModules(
@@ -6570,7 +6570,7 @@ public final class LauncherApp extends Application {
 		MenuButton importButton = new MenuButton("Import");
 		importButton.setGraphic(net.veloclient.launcher.ui.Icons.icon("download", 15, Color.web("#E4E4E8")));
 		importButton.getStyleClass().add("glass-button");
-		MenuItem fromCode = new MenuItem("From a profile code (VELO-...)");
+		MenuItem fromCode = new MenuItem("From a profile code (QRX_-...)");
 		fromCode.setOnAction(e -> net.veloclient.launcher.ui.ProfileCodeDialog.showJoin(stage, this::showInstanceDetail));
 		MenuItem fromClient = new MenuItem("From another client (Lunar, Modrinth...)");
 		fromClient.setOnAction(e -> showClientImport());
@@ -6724,7 +6724,7 @@ public final class LauncherApp extends Application {
 		return card;
 	}
 
-	/** "Start from a modpack": a new profile on the pack's newest game version Velo supports, then the pack on top. */
+	/** "Start from a modpack": a new profile on the pack's newest game version QRX_ supports, then the pack on top. */
 	private void installModpackProfile(net.veloclient.launcher.modrinth.ModrinthClient.SearchHit hit) {
 		net.veloclient.launcher.ui.Toasts.show(content, "info", "#5aa9ff", "Getting " + hit.title() + "...");
 		java.util.List<String> supported = java.util.Arrays.stream(GameVersion.values()).map(GameVersion::id).toList();
@@ -6746,7 +6746,7 @@ public final class LauncherApp extends Application {
 			return null;
 		}, Executors.newVirtualThreadPerTaskExecutor()).thenAccept(found -> Platform.runLater(() -> {
 			if (found == null) {
-				showPlaceholderAlert("Not available", hit.title() + " has no Fabric version for a Minecraft version Velo runs.");
+				showPlaceholderAlert("Not available", hit.title() + " has no Fabric version for a Minecraft version QRX_ runs.");
 				return;
 			}
 			if (found[0] instanceof Exception error) {
@@ -7020,7 +7020,7 @@ public final class LauncherApp extends Application {
 						updatePopupShownFor = availableUpdate.version();
 						updateCard = layers;
 						net.veloclient.launcher.ui.UpdatePopup.show(layers, net.veloclient.launcher.ui.UpdatePopup.postFor(newsFeed, availableUpdate.version()),
-								"UPDATE AVAILABLE", AppVersion.VERSION + "  →  " + availableUpdate.version(), "Velo Client " + availableUpdate.version(),
+								"UPDATE AVAILABLE", AppVersion.VERSION + "  →  " + availableUpdate.version(), "QRX_ Client " + availableUpdate.version(),
 								availableUpdate.notes(), "Takes about a minute. Your profiles and settings stay as they are.", updateActions(availableUpdate, false));
 					}
 					if (status != null) {
@@ -7051,7 +7051,7 @@ public final class LauncherApp extends Application {
 			return;
 		}
 		if (stage.getScene().getRoot() instanceof javafx.scene.layout.StackPane layers) {
-			net.veloclient.launcher.ui.Toasts.show(layers, "clock", "#9AA3B8", "Switching to the new Velo launcher...");
+			net.veloclient.launcher.ui.Toasts.show(layers, "clock", "#9AA3B8", "Switching to the new QRX_ launcher...");
 		}
 		javafx.animation.PauseTransition pause = new javafx.animation.PauseTransition(javafx.util.Duration.seconds(2));
 		pause.setOnFinished(e -> {
@@ -7128,7 +7128,7 @@ public final class LauncherApp extends Application {
 					if (stage.getScene().getRoot() instanceof javafx.scene.layout.StackPane layers && updateCard == null) {
 						updateCard = layers;
 						net.veloclient.launcher.ui.UpdatePopup.show(layers, net.veloclient.launcher.ui.UpdatePopup.postFor(newsFeed, release.version()),
-								"INSTALLED", "Velo " + release.version(), "Velo Client " + release.version(), release.notes(),
+								"INSTALLED", "QRX_ " + release.version(), "QRX_ Client " + release.version(), release.notes(),
 								"Already installed - your next game start uses it.", List.of(
 										new net.veloclient.launcher.ui.UpdatePopup.Action("Got it", true, h -> {
 											updateCard = null;
@@ -7153,7 +7153,7 @@ public final class LauncherApp extends Application {
 		badge.setMinSize(32, 32);
 		badge.setMaxSize(32, 32);
 		badge.setStyle("-fx-background-color: #3DDC9722; -fx-background-radius: 9;");
-		Label title = new Label("Downloading Velo " + (bgVersion == null ? "" : bgVersion));
+		Label title = new Label("Downloading QRX_ " + (bgVersion == null ? "" : bgVersion));
 		title.getStyleClass().add("t-strong");
 		javafx.scene.control.ProgressBar bar = new javafx.scene.control.ProgressBar();
 		bar.progressProperty().bind(javafx.beans.binding.Bindings.when(bgProgress.lessThan(0))
@@ -7178,7 +7178,7 @@ public final class LauncherApp extends Application {
 		}
 		updateCard = layers;
 		net.veloclient.launcher.ui.UpdatePopup.show(layers, net.veloclient.launcher.ui.UpdatePopup.postFor(newsFeed, release.version()),
-				"UPDATE READY", AppVersion.VERSION + "  →  " + release.version(), "Velo Client " + release.version(), release.notes(),
+				"UPDATE READY", AppVersion.VERSION + "  →  " + release.version(), "QRX_ Client " + release.version(), release.notes(),
 				"Downloaded in the background. Restarting takes a few seconds.", updateActions(release, true));
 	}
 
@@ -7199,7 +7199,7 @@ public final class LauncherApp extends Application {
 					Thread t = new Thread(() -> backgroundUpdate(release), "velo-update-background");
 					t.setDaemon(true);
 					t.start();
-					net.veloclient.launcher.ui.Toasts.show(content, "info", "#3ddc97", "Downloading Velo " + release.version() + " in the background - the bell shows the progress");
+					net.veloclient.launcher.ui.Toasts.show(content, "info", "#3ddc97", "Downloading QRX_ " + release.version() + " in the background - the bell shows the progress");
 				}));
 			}
 			actions.add(new net.veloclient.launcher.ui.UpdatePopup.Action("Install now", true, h -> {
@@ -7231,7 +7231,7 @@ public final class LauncherApp extends Application {
 				return;
 			}
 			h.busy(true);
-			h.status("Updating - Velo Client closes and starts again by itself.");
+			h.status("Updating - QRX_ Client closes and starts again by itself.");
 			Thread t = new Thread(() -> {
 				try {
 					boolean started = net.veloclient.launcher.launch.UpdateService.runInstallerTracked(release,
@@ -7298,13 +7298,13 @@ public final class LauncherApp extends Application {
 				checkForUpdates(updateStatus);
 			}
 		});
-		net.veloclient.launcher.ui.SettingsUi.row(updates, "Velo Client", "Launcher and mod - updated right here, no website needed",
+		net.veloclient.launcher.ui.SettingsUi.row(updates, "QRX_ Client", "Launcher and mod - updated right here, no website needed",
 				"Downloads the latest GitHub release. New mod builds apply to every profile on its next launch;"
 						+ " a new launcher version installs itself and restarts the launcher.", updateStatus, checkButton);
 		Button repairButton = new Button("Repair");
 		repairButton.setOnAction(e -> net.veloclient.launcher.ui.RepairDialog.show(stage));
-		net.veloclient.launcher.ui.SettingsUi.row(updates, "Repair Velo Client", "Something broken? Reinstalls the current mod and launcher",
-				"Puts the current Velo mod back into every profile, clears Fabric's cache and downloads the current build again -"
+		net.veloclient.launcher.ui.SettingsUi.row(updates, "Repair QRX_ Client", "Something broken? Reinstalls the current mod and launcher",
+				"Puts the current QRX_ mod back into every profile, clears Fabric's cache and downloads the current build again -"
 						+ " optionally reinstalls the launcher too. Worlds, settings and other mods stay as they are.", repairButton);
 		javafx.scene.control.CheckBox autoUpdate = new javafx.scene.control.CheckBox();
 		autoUpdate.setSelected(net.veloclient.launcher.data.LauncherSettings.get().autoUpdate);
@@ -7314,7 +7314,7 @@ public final class LauncherApp extends Application {
 			net.veloclient.launcher.data.LauncherSettings.save(data);
 		});
 		net.veloclient.launcher.ui.SettingsUi.row(updates, "Automatic updates", "Downloads updates in the background - you just restart",
-				"New Velo mod builds install right away and apply on each profile's next launch. A new launcher version downloads"
+				"New QRX_ mod builds install right away and apply on each profile's next launch. A new launcher version downloads"
 						+ " in the background; then a small card offers Restart to update. Off: updates wait for the bell.", autoUpdate);
 		javafx.scene.control.CheckBox minimize = new javafx.scene.control.CheckBox();
 		minimize.setSelected(net.veloclient.launcher.data.LauncherSettings.get().minimizeOnLaunch);
@@ -7381,7 +7381,7 @@ public final class LauncherApp extends Application {
 		});
 		net.veloclient.launcher.ui.SettingsUi.row(updates, "Automatic crash reports", "Off by default - helps us find the crashes hitting the most players",
 				"When the game crashes, the crash report, game log, mod list and system info (OS, RAM, GPU, versions) are sent"
-						+ " to the Velo team without you pressing Send. Reports of the same crash are grouped so we fix the biggest ones first."
+						+ " to the QRX_ team without you pressing Send. Reports of the same crash are grouped so we fix the biggest ones first."
 						+ " No worlds, screenshots or chat beyond what's in the log.", telemetry);
 		content.getChildren().add(updates);
 		content.getChildren().addAll(net.veloclient.launcher.ui.PerformanceSettingsView.build(theme));
@@ -7419,7 +7419,7 @@ public final class LauncherApp extends Application {
 			signOutButton.getStyleClass().add("danger-ghost-button");
 			signOutButton.setOnAction(e -> signOut());
 			net.veloclient.launcher.ui.SettingsUi.row(account, session.username(), "Microsoft account", "UUID " + session.uuid(), signOutButton);
-			// velo-client.com: a short code to type on the website signs you in to the web Store.
+			// qrx.invalid: a short code to type on the website signs you in to the web Store.
 			Label webCode = new Label("");
 			webCode.setStyle("-fx-font-family: 'Geist Mono'; -fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: -velo-text;");
 			Button codeButton = new Button("Get a code");
@@ -7454,8 +7454,8 @@ public final class LauncherApp extends Application {
 					return null;
 				});
 			});
-			net.veloclient.launcher.ui.SettingsUi.row(account, "Website sign-in", "Buy in the Store on velo-client.com with this account",
-					"Get a code, then type it on velo-client.com. It works once, for 5 minutes. The website never sees your Microsoft login.",
+			net.veloclient.launcher.ui.SettingsUi.row(account, "Website sign-in", "Buy in the Store on qrx.invalid with this account",
+					"Get a code, then type it on qrx.invalid. It works once, for 5 minutes. The website never sees your Microsoft login.",
 					webCode, codeButton);
 		} else {
 			Button signInButton = new Button("Sign in");
@@ -7476,7 +7476,7 @@ public final class LauncherApp extends Application {
 		VBox about = net.veloclient.launcher.ui.SettingsUi.card("About");
 		Label version = new Label("v" + AppVersion.VERSION);
 		version.getStyleClass().add("settings-value");
-		net.veloclient.launcher.ui.SettingsUi.row(about, "Velo Client Launcher", "Made by players, for players", null, version);
+		net.veloclient.launcher.ui.SettingsUi.row(about, "QRX_ Client Launcher", "Made by players, for players", null, version);
 		content.getChildren().add(about);
 
 		ScrollPane scroll = new ScrollPane(content);

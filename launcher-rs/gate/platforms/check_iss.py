@@ -214,11 +214,11 @@ def main():
     # the Java build's values for comparison: a tree with the Java launcher's exe name
     java_stage = os.path.join(work, "java-tree")
     os.makedirs(java_stage)
-    open(os.path.join(java_stage, "Velo Client Launcher.exe"), "wb").write(b"MZ")
+    open(os.path.join(java_stage, "QRX_ Client Launcher.exe"), "wb").write(b"MZ")
     native_text = make_iss.fill(REPO, work, "1.7.0", stage, "modern dark", "velo-launcher.exe", native=True)
-    java_text = make_iss.fill(REPO, work, "1.7.0", java_stage, "modern dark", "Velo Client Launcher.exe", native=False)
+    java_text = make_iss.fill(REPO, work, "1.7.0", java_stage, "modern dark", "QRX_ Client Launcher.exe", native=False)
     native = check_variant("native", native_text, stage, "velo-launcher.exe", art, True)
-    java = check_variant("java", java_text, java_stage, "Velo Client Launcher.exe", art, False)
+    java = check_variant("java", java_text, java_stage, "QRX_ Client Launcher.exe", art, False)
     # --- same Windows entries as the Java installer's
     for key in ("AppId", "AppName", "AppPublisher", "DefaultDirName", "DefaultGroupName", "PrivilegesRequired", "UsePreviousAppDir",
                 "UninstallDisplayName", "CloseApplications", "DisableDirPage", "SetupLogging"):
@@ -227,7 +227,7 @@ def main():
     names = lambda v: [(i.get("Name"), i.get("Check")) for i in v["icons"]]  # noqa: E731
     if names(native) != names(java):
         fail(f"shortcut names differ from the Java installer: {names(native)} vs {names(java)}")
-    if native["udi"].replace("velo-launcher.exe", "X") != java["udi"].replace("Velo Client Launcher.exe", "X"):
+    if native["udi"].replace("velo-launcher.exe", "X") != java["udi"].replace("QRX_ Client Launcher.exe", "X"):
         fail("UninstallDisplayIcon differs in shape")
     # --- tokens against launcher/build.gradle
     gradle = open(os.path.join(REPO, "launcher", "build.gradle"), encoding="utf-8").read()

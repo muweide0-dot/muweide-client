@@ -45,7 +45,7 @@ import java.util.Locale;
 import java.util.concurrent.CompletableFuture;
 
 /**
- * The Velo Client Tester's own window (owner 2026-11-24, replaces the Testing tab): opens with the Tester launcher,
+ * The QRX_ Client Tester's own window (owner 2026-11-24, replaces the Testing tab): opens with the Tester launcher,
  * behind it.
  * <ul>
  * <li><b>Test plan</b> - the build's test items as a checklist, one after the other: Works / Broken / Skip. Broken opens a
@@ -78,7 +78,7 @@ public final class TesterWindow {
 			return;
 		}
 		stage = new Stage();
-		stage.setTitle("Velo Client Tester - Testing");
+		stage.setTitle("QRX_ Client Tester - Testing");
 		try {
 			stage.getIcons().addAll(launcher.getIcons());
 		} catch (RuntimeException ignored) {
@@ -152,7 +152,7 @@ public final class TesterWindow {
 		VBox nav = new VBox(4);
 		nav.getStyleClass().add("tw-nav");
 		nav.setPrefWidth(214);
-		Label brand = new Label("Velo Tester");
+		Label brand = new Label("QRX_ Tester");
 		brand.getStyleClass().add("tw-brand");
 		Label version = new Label("BUILD " + AppVersion.VERSION);
 		version.getStyleClass().add("tw-build");
@@ -686,10 +686,10 @@ public final class TesterWindow {
 				}
 			});
 		});
-		Button clips = button("Add a Velo clip...", false);
+		Button clips = button("Add a QRX_ clip...", false);
 		clips.setOnAction(e -> {
 			FileChooser chooser = new FileChooser();
-			chooser.setTitle("Your Velo clips");
+			chooser.setTitle("Your QRX_ clips");
 			Path dir = clipsFolder();
 			if (dir != null) {
 				chooser.setInitialDirectory(dir.toFile());
@@ -770,8 +770,8 @@ public final class TesterWindow {
 			"mkv", "txt", "log", "json", "zip", "csv", "md", "toml", "cfg", "properties");
 
 	/** The areas a report can be about (YouTrack's Subsystem values, tools/youtrack/setup.py). */
-	private static final List<String> AREAS = List.of("Launcher", "Game", "Title Screen", "HUD & Modules", "Cosmetics", "Velo+",
-			"Performance", "Clips & Rewind", "Friends & Party", "Store", "Velo World", "Installer & Updates");
+	private static final List<String> AREAS = List.of("Launcher", "Game", "Title Screen", "HUD & Modules", "Cosmetics", "QRX_+",
+			"Performance", "Clips & Rewind", "Friends & Party", "Store", "QRX_ World", "Installer & Updates");
 
 	/** The newest profile's velo-clips folder (where the game saves clips), or null. */
 	private static Path clipsFolder() {
@@ -1326,7 +1326,7 @@ public final class TesterWindow {
 		if (r.has("youtrack") && !r.get("youtrack").isJsonNull()) {
 			String issue = r.get("youtrack").getAsString();
 			Button open = button("Open " + issue + " in YouTrack", false);
-			open.setOnAction(e -> CoinsView.openUrl("https://youtrack.velo-client.com/issue/" + issue));
+			open.setOnAction(e -> CoinsView.openUrl("https://youtrack.qrx.invalid/issue/" + issue));
 			actions.getChildren().add(open);
 		}
 		c.getChildren().add(actions);

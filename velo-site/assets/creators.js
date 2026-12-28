@@ -1,4 +1,4 @@
-// /creators: the list comes live from the Velo server (channel numbers, pictures and latest videos refresh themselves
+// /creators: the list comes live from the QRX_ server (channel numbers, pictures and latest videos refresh themselves
 // every few hours there). The creators already in the HTML stay as they are if the server can't be reached.
 (() => {
 	const list = document.querySelector("[data-creators]");

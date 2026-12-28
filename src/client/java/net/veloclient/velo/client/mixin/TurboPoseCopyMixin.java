@@ -7,7 +7,7 @@ import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 //?}
 
-/** Velo Turbo (1.21.10+): the render queue's pose copies come from {@link net.veloclient.velo.client.util.PosePool}. */
+/** QRX_ Turbo (1.21.10+): the render queue's pose copies come from {@link net.veloclient.velo.client.util.PosePool}. */
 //? if >=26.3 {
 /*@Mixin(net.minecraft.client.renderer.SubmitNodeCollection.class)
 public abstract class TurboPoseCopyMixin {

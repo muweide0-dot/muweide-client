@@ -16,7 +16,7 @@ import java.util.function.BiConsumer;
 /**
  * "What costs FPS" for {@link PerfTelemetry}: a low-priority daemon thread that reads the render thread's stack a few
  * dozen times a second during short windows of play and counts each sample as a bucket (terrain, entities, ..., waiting
- * for the GPU), as the mod whose code it was in, as the Velo part where that mod is Velo, and as one hot method. Only
+ * for the GPU), as the mod whose code it was in, as the QRX_ part where that mod is QRX_, and as one hot method. Only
  * those counts are kept - no stacks, no line numbers. The pause is stretched so that reading stacks never takes more
  * than about 0.5 % of the time, and any failure stops it for the session.
  */
@@ -278,7 +278,7 @@ final class PerfSampler {
 		return "";
 	}
 
-	/** Which Velo part: the module's id, else the Velo class that was working. */
+	/** Which QRX_ part: the module's id, else the QRX_ class that was working. */
 	private String veloPart(StackTraceElement[] stack) {
 		String first = null;
 		for (int i = 0; i < Math.min(OWNER_DEPTH, stack.length); i++) {

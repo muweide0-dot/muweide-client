@@ -7,7 +7,7 @@ import net.minecraft.client.render.vertex.Tesselator;
 import org.lwjgl.opengl.GL11;
 
 /**
- * Velo's shapes on 1.8.9's fixed-function GL: rounded rects, circles and outlines with a soft one-pixel edge (no
+ * QRX_'s shapes on 1.8.9's fixed-function GL: rounded rects, circles and outlines with a soft one-pixel edge (no
  * multisampling on 1.8), all in the caller's units. {@link #dev} = device pixels per unit, set by whoever draws (the
  * menu sets its own scale, the HUD the GUI scale) so the soft edge is always exactly one screen pixel.
  *

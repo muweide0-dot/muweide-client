@@ -1,6 +1,6 @@
 #version 330
 
-// Velo Turbo hidden sections: each output pixel covers 8x8 pixels of the depth buffer and keeps the farthest and the
+// QRX_ Turbo hidden sections: each output pixel covers 8x8 pixels of the depth buffer and keeps the farthest and the
 // nearest value of them (reversed depth: smaller is farther, 0 = nothing drawn).
 
 uniform sampler2D DepthSampler;

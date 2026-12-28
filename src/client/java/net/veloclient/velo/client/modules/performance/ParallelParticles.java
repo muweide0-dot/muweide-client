@@ -1,7 +1,7 @@
 package net.veloclient.velo.client.modules.performance;
 
 /**
- * Velo Turbo - particle math on several cores. Culling stays where it is on the render thread; the particles that are
+ * QRX_ Turbo - particle math on several cores. Culling stays where it is on the render thread; the particles that are
  * to be drawn are only noted there, and when the list is large their {@code render} (position, rotation, size, colour,
  * light) is shared with a few worker threads. Each block of particles fills its own arrays and these are appended in
  * the original order, so the result is the same as the serial one. The render thread takes blocks itself and waits for
@@ -160,7 +160,7 @@ public final class ParallelParticles {
 				reason = by == null ? reason : by + " on " + c.getName();
 			}
 			allowed = reason == null;
-			net.veloclient.velo.VeloClient.LOGGER.info("[Velo] particles on several cores {}",
+			net.veloclient.velo.VeloClient.LOGGER.info("[QRX_] particles on several cores {}",
 					allowed ? "on (" + WORKERS + " helpers)" : "off: " + reason);
 		}
 		return allowed;
@@ -219,7 +219,7 @@ public final class ParallelParticles {
 			if (j.error != null) {
 				// block 0 is already in; the others are done again here, one after another
 				failed = true;
-				net.veloclient.velo.VeloClient.LOGGER.error("[Velo] particles on several cores failed - one core for this session", j.error);
+				net.veloclient.velo.VeloClient.LOGGER.error("[QRX_] particles on several cores failed - one core for this session", j.error);
 				for (int i = BLOCK; i < n; i++) {
 					waiting[i].render(into, camera, tickDelta);
 				}
@@ -261,7 +261,7 @@ public final class ParallelParticles {
 		if (threads == null) {
 			threads = new Thread[WORKERS];
 			for (int i = 0; i < WORKERS; i++) {
-				threads[i] = new Helper(ParallelParticles::work, "Velo particles " + (i + 1));
+				threads[i] = new Helper(ParallelParticles::work, "QRX_ particles " + (i + 1));
 				threads[i].setDaemon(true);
 				threads[i].start();
 			}

@@ -2,7 +2,7 @@ package net.veloclient.velo.config;
 
 import java.nio.file.Path;
 
-/** The Velo folder, for the sources shared with the modern mod. */
+/** The QRX_ folder, for the sources shared with the modern mod. */
 public final class VeloPaths {
 
 	private VeloPaths() {

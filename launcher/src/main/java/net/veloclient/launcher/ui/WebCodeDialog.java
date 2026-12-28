@@ -13,7 +13,7 @@ import javafx.stage.Stage;
 import javafx.util.Duration;
 
 /**
- * velo-client.com asked to sign in ("Send code to my launcher"): the 6-digit code, big, already copied, with a
+ * qrx.invalid asked to sign in ("Send code to my launcher"): the 6-digit code, big, already copied, with a
  * countdown - type it on the website. Shown whether the launcher was already open or opened afterwards.
  */
 public final class WebCodeDialog {
@@ -24,18 +24,18 @@ public final class WebCodeDialog {
 	}
 
 	public static void show(Stage owner, String code) {
-		show(owner, code, "Sign in on velo-client.com", "Your website sign-in code",
-				"Type it on velo-client.com to sign in to the Store. It works once, for 5 minutes.\n"
+		show(owner, code, "Sign in on qrx.invalid", "Your website sign-in code",
+				"Type it on qrx.invalid to sign in to the Store. It works once, for 5 minutes.\n"
 						+ "Didn't ask for it? Just close this - nobody can use it without seeing it here.",
 				"Expired - ask for a new code on the website");
 	}
 
-	/** The staff panel's first sign-in on a new device (staff.velo-client.com). */
+	/** The staff panel's first sign-in on a new device (staff.qrx.invalid). */
 	public static void showStaff(Stage owner, String code) {
-		show(owner, code, "Velo Staff panel", "Staff panel sign-in code",
-				"Type it on staff.velo-client.com, then choose a passkey, or a password or pattern with an authenticator app. "
+		show(owner, code, "QRX_ Staff panel", "Staff panel sign-in code",
+				"Type it on staff.qrx.invalid, then choose a passkey, or a password or pattern with an authenticator app. "
 						+ "It works once, for 5 minutes.\nDidn't ask for it? Close this and tell a manager - nobody can use it without seeing it here.",
-				"Expired - ask for a new code on staff.velo-client.com");
+				"Expired - ask for a new code on staff.qrx.invalid");
 	}
 
 	private static void show(Stage owner, String code, String windowTitle, String heading, String text, String expired) {

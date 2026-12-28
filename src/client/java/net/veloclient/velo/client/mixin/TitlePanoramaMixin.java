@@ -46,7 +46,7 @@ public abstract class TitlePanoramaMixin {
 			return; // the player picked vanilla's screen (Settings > Screens)
 		}
 		// every screen under the title screen (server and world dialogs, create world, options...): the same place behind it.
-		// The server and world lists draw it themselves (SceneColumn), and so do Velo's own pages.
+		// The server and world lists draw it themselves (SceneColumn), and so do QRX_'s own pages.
 		if (net.veloclient.velo.client.gui.window.MenuScene.available()
 				&& !(((Object) this) instanceof TitleScreen || ((Object) this) instanceof ConnectScreen
 						|| ((Object) this) instanceof net.minecraft.client.gui.screen.multiplayer.MultiplayerScreen
@@ -89,7 +89,7 @@ public abstract class TitlePanoramaMixin {
 			return; // the player picked vanilla's screen (Settings > Screens)
 		}
 		// every screen under the title screen (server and world dialogs, create world, options...): the same place behind it.
-		// The server and world lists draw it themselves (SceneColumn), and so do Velo's own pages.
+		// The server and world lists draw it themselves (SceneColumn), and so do QRX_'s own pages.
 		if (net.veloclient.velo.client.gui.window.MenuScene.available()
 				&& !(((Object) this) instanceof TitleScreen || ((Object) this) instanceof ConnectScreen
 						|| ((Object) this) instanceof net.minecraft.client.gui.screens.multiplayer.JoinMultiplayerScreen

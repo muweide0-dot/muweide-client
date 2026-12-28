@@ -11,7 +11,7 @@ import java.util.Map;
  * <ul>
  * <li>{@code GET /v1/discord/status} (signed in) - whether you're linked, the invite link</li>
  * <li>{@code POST /v1/discord/code} (signed in) - a code to paste in the Discord's configured link channel</li>
- * <li>{@code POST /v1/admin/discord/link} - the bot redeems a code ({@code X-Velo-Admin-Token})</li>
+ * <li>{@code POST /v1/admin/discord/link} - the bot redeems a code ({@code X-QRX_-Admin-Token})</li>
  * <li>{@code POST /v1/admin/discord/unlink} - the bot removes a link</li>
  * </ul>
  */
@@ -74,7 +74,7 @@ final class DiscordRoutes {
 	/** Admin token only (these are the bot's calls - owners use the launcher, not these). */
 	private static void admin(HttpServer server, String adminToken, String path, Admin handler) {
 		server.createContext(path, exchange -> VeloServerApp.handle(exchange, "POST", ex -> {
-			String header = ex.getRequestHeaders().getFirst("X-Velo-Admin-Token");
+			String header = ex.getRequestHeaders().getFirst("X-QRX_-Admin-Token");
 			if (adminToken == null || header == null || !java.security.MessageDigest.isEqual(
 					adminToken.getBytes(java.nio.charset.StandardCharsets.UTF_8), header.getBytes(java.nio.charset.StandardCharsets.UTF_8))) {
 				JsonHttp.writeError(ex, 403, "Forbidden");

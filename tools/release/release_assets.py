@@ -2,7 +2,7 @@
 """The one place that knows every file name of a launcher release / tester build, for both engines (Java, native), and what
 the updaters parse. Used by the CI workflows (collect, select), by go.sh (check) and by tools/release/native-dry-run.sh.
 
-Why one place: the two builds produce files with the SAME name (Velo-Client-Setup-<v>.exe, velo-client-launcher-<v>-linux-x64.tar.gz,
+Why one place: the two builds produce files with the SAME name (QRX_-Client-Setup-<v>.exe, velo-client-launcher-<v>-linux-x64.tar.gz,
 ...-macos-<cpu>.dmg), and the updaters pick installers by suffix and keep the LAST match (UpdateService.check / update_service.rs), the
 tester server's newestInstaller the first - so a release that carries both engines' installers would pick one at random, and GitHub's
 --clobber / the tester server's putFile would overwrite one with the other. The rules this enforces (mode = launcher-engine.json):
@@ -40,17 +40,17 @@ def native_installers(v, tester=False, appimage=False):
     if tester:
         return {"windows": f"{p}-{v}-native-windows-x64-setup.exe", "linux-deb": f"{p}-{v}-native-amd64.deb", "linux-tar": f"{p}-{v}-native-linux-x64.tar.gz",
                 "macos-arm64": f"{p}-{v}-native-macos-arm64.dmg", "macos-x64": f"{p}-{v}-native-macos-x64.dmg"}
-    out = {"windows": f"Velo-Client-Setup-{v}.exe", "linux-deb": f"{p}_{v}_amd64.deb", "linux-tar": f"{p}-{v}-linux-x64.tar.gz",
+    out = {"windows": f"QRX_-Client-Setup-{v}.exe", "linux-deb": f"{p}_{v}_amd64.deb", "linux-tar": f"{p}-{v}-linux-x64.tar.gz",
            "macos-arm64": f"{p}-{v}-macos-arm64.dmg", "macos-x64": f"{p}-{v}-macos-x64.dmg"}
     if appimage:
-        out["linux-appimage"] = f"Velo-Client-{v}-x86_64.AppImage"
+        out["linux-appimage"] = f"QRX_-Client-{v}-x86_64.AppImage"
     return out
 
 
 def java_installers(v):
     """What package-launcher.yml attaches today (GitHub turns the spaces of jpackage's .exe into dots)."""
     p = prefix(False)
-    return {"windows-wix": f"Velo.Client.Launcher-{v}.exe", "windows": f"Velo-Client-Setup-{v}.exe", "linux-deb": f"{p}_{v}_amd64.deb",
+    return {"windows-wix": f"QRX_.Client.Launcher-{v}.exe", "windows": f"QRX_-Client-Setup-{v}.exe", "linux-deb": f"{p}_{v}_amd64.deb",
             "linux-tar": f"{p}-{v}-linux-x64.tar.gz", "macos-arm64": f"{p}-{v}-macos-arm64.dmg", "macos-x64": f"{p}-{v}-macos-x64.dmg"}
 
 
@@ -80,7 +80,7 @@ def installer_pick(names, platform, inno=False):
     any other .exe for the WiX one; Linux .deb; Mac -macos-<cpu>.dmg)."""
     pick = None
     for n in names:
-        if platform == "windows-x64" and n.endswith(".exe") and n.startswith("Velo-Client-Setup") == inno:
+        if platform == "windows-x64" and n.endswith(".exe") and n.startswith("QRX_-Client-Setup") == inno:
             pick = n
         elif platform == "linux-x64" and n.endswith(".deb"):
             pick = n
@@ -202,9 +202,9 @@ def main():
                 if n == f"{p}-{v}-native-{pl}.zip":
                     found[n] = n
             ni = native_installers(v, a.tester, True)
-            mapping = {f"Velo-Client-Setup-{v}.exe": "windows", f"{p}_{v}_amd64.deb": "linux-deb", f"{p}-{v}-linux-x64.tar.gz": "linux-tar",
-                       f"Velo-Client-{v}-macos-arm64.dmg": "macos-arm64", f"Velo-Client-{v}-macos-x64.dmg": "macos-x64",
-                       f"Velo-Client-{v}-x86_64.AppImage": "linux-appimage", f"Velo-Tester-{v}-x86_64.AppImage": None,
+            mapping = {f"QRX_-Client-Setup-{v}.exe": "windows", f"{p}_{v}_amd64.deb": "linux-deb", f"{p}-{v}-linux-x64.tar.gz": "linux-tar",
+                       f"QRX_-Client-{v}-macos-arm64.dmg": "macos-arm64", f"QRX_-Client-{v}-macos-x64.dmg": "macos-x64",
+                       f"QRX_-Client-{v}-x86_64.AppImage": "linux-appimage", f"QRX_-Tester-{v}-x86_64.AppImage": None,
                        f"{p}-{v}-macos-arm64.dmg": "macos-arm64", f"{p}-{v}-macos-x64.dmg": "macos-x64",
                        f"{p}-{v}-native-windows-x64-setup.exe": "windows"}
             if n in mapping and mapping[n] in ni:

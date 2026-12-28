@@ -10,7 +10,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Party voice inside the game: hands {@link VoiceChat} the Velo session and the party (from {@link SocialClient}),
+ * Party voice inside the game: hands {@link VoiceChat} the QRX_ session and the party (from {@link SocialClient}),
  * and the world positions of party members for 3D ({@link VoiceWorld}). Started once from the client entrypoint.
  */
 public final class VoiceGame {

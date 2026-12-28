@@ -9,7 +9,7 @@ import java.util.UUID;
 import java.util.function.Consumer;
 
 /**
- * Velo Rewind's audio while recording (plain Java): voice chat from Simple Voice Chat ({@link RewindVoicePlugin} hands it
+ * QRX_ Rewind's audio while recording (plain Java): voice chat from Simple Voice Chat ({@link RewindVoicePlugin} hands it
  * over - each player's voice as its own track), your microphone (opt-in: what Simple Voice Chat sends, or the system's
  * default microphone without it) and system audio such as Discord (opt-in: what your speakers play). Everything goes to
  * {@link #sink}, which the recorder sets while it records. Audio is 48 kHz 16-bit PCM.
@@ -113,7 +113,7 @@ public final class RewindAudio {
 				}
 			}
 		} catch (Exception e) {
-			org.slf4j.LoggerFactory.getLogger("Velo Rewind").warn("Velo Rewind: no microphone to record", e);
+			org.slf4j.LoggerFactory.getLogger("QRX_ Rewind").warn("QRX_ Rewind: no microphone to record", e);
 		}
 	}
 
@@ -280,7 +280,7 @@ public final class RewindAudio {
 				}
 			}
 		} catch (Exception e) {
-			org.slf4j.LoggerFactory.getLogger("Velo Rewind").warn("Velo Rewind: can't capture system audio", e);
+			org.slf4j.LoggerFactory.getLogger("QRX_ Rewind").warn("QRX_ Rewind: can't capture system audio", e);
 		}
 		return null;
 	}

@@ -1,6 +1,6 @@
 {
- "title": "Velo Client 1.4: a whole new Velo",
- "summary": "A new launcher design, new in-game menus with live previews for every module, and Velo World - a game to explore right on your Home page.",
+ "title": "QRX_ Client 1.4: a whole new QRX_",
+ "summary": "A new launcher design, new in-game menus with live previews for every module, and QRX_ World - a game to explore right on your Home page.",
  "tag": "Update",
  "version": "1.4.0",
  "accent": "#d7262d",
@@ -9,7 +9,7 @@
  "blocks": [
   {
    "type": "text",
-   "text": "**Velo Client 1.4** is our biggest redesign yet: the launcher and every in-game menu got a new look, modules show you what they do before you turn them on, and Home has a whole world hidden in it."
+   "text": "**QRX_ Client 1.4** is our biggest redesign yet: the launcher and every in-game menu got a new look, modules show you what they do before you turn them on, and Home has a whole world hidden in it."
   },
   {
    "type": "heading",
@@ -32,7 +32,7 @@
   },
   {
    "type": "heading",
-   "text": "Velo World"
+   "text": "QRX_ World"
   },
   {
    "type": "image",
@@ -104,7 +104,7 @@
   },
   {
    "type": "heading",
-   "text": "Velo Rewind fixes"
+   "text": "QRX_ Rewind fixes"
   },
   {
    "type": "list",

@@ -9,16 +9,16 @@ import java.util.Locale;
 import java.util.Map;
 
 /**
- * The YouTrack projects' field schemes (article VELO-A-1, 2026-12-10). The code speaks the old VELO scheme everywhere
+ * The YouTrack projects' field schemes (article QRX_-A-1, 2026-12-10). The code speaks the old QRX_ scheme everywhere
  * (State New/Confirmed/Testing/Fixed/Won't Fix..., Type Bug/Crash/..., Subsystem, Source In-Game/Crash Telemetry...);
  * this class translates at the edge:
  * <ul>
  * <li>BUG (bugs and crashes): State Open/In Progress/Testing Pending/Failed Testing/Resolved/Needs Info/Duplicate/Not an
  * issue, Type Launcher/Game/Website/Visual/Crash/Performance/Cosmetics &amp; Store/Updates, Source Manual/Launcher/In
- * Game/Crash Report/Discord/Tester Menu, Platform Windows/MacOS/Linux, Minecraft Version (text), Velo Version (build)</li>
+ * Game/Crash Report/Discord/Tester Menu, Platform Windows/MacOS/Linux, Minecraft Version (text), QRX_ Version (build)</li>
  * <li>IDEA (suggestions): State Open/Confirmed/In Progress/Testing Pending/Paused/Denied/Implemented/Already Implemented/Duplicate/Not a Suggestion,
  * its only fields are State, Type, SuggestionType (region) and SuggestionSource</li>
- * <li>VELO (the old project, issues created before the switch): unchanged</li>
+ * <li>QRX_ (the old project, issues created before the switch): unchanged</li>
  * </ul>
  * Kept identical in bot/ (net.veloclient.bot.YouTrackSchema).
  */
@@ -44,7 +44,7 @@ final class YouTrackSchema {
 	private static final Map<String, String> IDEA_STATE_BACK = Map.of("Open", "New", "Confirmed", "Confirmed", "In Progress", "In Progress", "Testing Pending", "Testing", "Paused", "Confirmed",
 			"Denied", "Won't Fix", "Implemented", "Fixed", "Already Implemented", "Duplicate", "Duplicate", "Duplicate", "Not a Suggestion", "Won't Fix");
 
-	/** A Velo-scheme state as the project names it. */
+	/** A QRX_-scheme state as the project names it. */
 	static String stateTo(String project, String state) {
 		if (state == null) {
 			return null;
@@ -56,7 +56,7 @@ final class YouTrackSchema {
 		};
 	}
 
-	/** The project's state in the Velo scheme (what the rest of the code compares against). */
+	/** The project's state in the QRX_ scheme (what the rest of the code compares against). */
 	static String stateFrom(String project, String state) {
 		if (state == null) {
 			return null;
@@ -68,7 +68,7 @@ final class YouTrackSchema {
 		};
 	}
 
-	/** A BUG Type in the Velo scheme (testers' open-issue list). */
+	/** A BUG Type in the QRX_ scheme (testers' open-issue list). */
 	static String typeFrom(String project, String type) {
 		if (!"BUG".equals(project) || type == null) {
 			return type;
@@ -94,7 +94,7 @@ final class YouTrackSchema {
 	}
 
 	/**
-	 * Velo-scheme fields as the project wants them. Fields the project doesn't have are dropped (a BUG issue has no
+	 * QRX_-scheme fields as the project wants them. Fields the project doesn't have are dropped (a BUG issue has no
 	 * Subsystem), values are renamed, and the field types follow the project (BUG's Type/Platform/Source are state fields).
 	 */
 	static List<JsonObject> fieldsTo(String project, List<JsonObject> fields) {
@@ -150,7 +150,7 @@ final class YouTrackSchema {
 			String value = v.get(name);
 			switch (name) {
 				case "State" -> out.add(state("State", value == null ? null : BUG_STATE.getOrDefault(value, value)));
-				case "Priority", "Assignee", "Velo Report", "Player", "Occurrences" -> out.add(f);
+				case "Priority", "Assignee", "QRX_ Report", "Player", "Occurrences" -> out.add(f);
 				case "Platform" -> out.add(state("Platform", "macOS".equals(value) ? "MacOS" : value));
 				case "Source" -> out.add(state("Source", value == null ? null : switch (value) {
 					case "In-Game" -> "In Game";
@@ -170,11 +170,11 @@ final class YouTrackSchema {
 					}
 					out.add(t);
 				}
-				case "Velo Build" -> {
+				case "QRX_ Build" -> {
 					String version = veloVersion(value);
 					if (version != null) {
 						JsonObject b = new JsonObject();
-						b.addProperty("name", "Velo Version");
+						b.addProperty("name", "QRX_ Version");
 						b.addProperty("$type", "SingleBuildIssueCustomField");
 						JsonObject n = new JsonObject();
 						n.addProperty("name", version);
@@ -197,7 +197,7 @@ final class YouTrackSchema {
 				default -> area == null ? "Game" : switch (area) {
 					case "Launcher" -> "Launcher";
 					case "Website" -> "Website";
-					case "Cosmetics", "Store", "Velo+" -> "Cosmetics & Store";
+					case "Cosmetics", "Store", "QRX_+" -> "Cosmetics & Store";
 					case "Installer & Updates" -> "Updates";
 					default -> "Game";
 				};

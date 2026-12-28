@@ -1,4 +1,4 @@
-//! `launch/UpdateService`: updates from the GitHub releases of velo345/velo-client, with Velo's mirror behind.
+//! `launch/UpdateService`: updates from the GitHub releases of muweide0-dot/muweide-client, with QRX_'s mirror behind.
 //!
 //! The Java class's statics are one [`Updater`] value here, so tests can replace the network, the processes and
 //! the operating system.
@@ -22,11 +22,11 @@ use std::time::{Duration, Instant};
 use velo_core::env::EnvRef;
 use velo_core::version;
 
-const RELEASES: &str = "https://api.github.com/repos/velo345/velo-client/releases?per_page=15";
-/// Velo's own copy of the releases (tools/release/mirror_release.sh), used when GitHub doesn't answer.
-pub const MIRROR: &str = "https://velo-client.com/dl/";
-const GITHUB_DOWNLOADS: &str = "https://github.com/velo345/velo-client/releases/download/";
-const RELEASE_BY_TAG: &str = "https://api.github.com/repos/velo345/velo-client/releases/tags/v";
+const RELEASES: &str = "https://api.github.com/repos/muweide0-dot/muweide-client/releases?per_page=15";
+/// QRX_'s own copy of the releases (tools/release/mirror_release.sh), used when GitHub doesn't answer.
+pub const MIRROR: &str = "https://qrx.invalid/dl/";
+const GITHUB_DOWNLOADS: &str = "https://github.com/muweide0-dot/muweide-client/releases/download/";
+const RELEASE_BY_TAG: &str = "https://api.github.com/repos/muweide0-dot/muweide-client/releases/tags/v";
 const TEST_TAG: &str = "updatetest-";
 const ATTEMPTS: u32 = 5;
 
@@ -101,7 +101,7 @@ pub struct Policy {
     pub message: Option<String>,
     /// Which launcher engine the public launcher should run ("java" / "native"): `crate::engine`. None: the server said nothing.
     pub engine: Option<String>,
-    /// The same for the Velo Client Tester launcher.
+    /// The same for the QRX_ Client Tester launcher.
     pub tester_engine: Option<String>,
 }
 
@@ -151,7 +151,7 @@ struct Busy(u16);
 
 impl std::fmt::Display for Busy {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        write!(f, "Velo server answered {}", self.0)
+        write!(f, "QRX_ server answered {}", self.0)
     }
 }
 
@@ -209,7 +209,7 @@ fn is_complete(file: &Path, asset: &Asset) -> bool {
 
 /// Releases carry two Windows installers; each install is updated by the one that made it.
 pub fn windows_installer_fits(name: &str, inno_install: bool) -> bool {
-    name.ends_with(".exe") && name.starts_with("Velo-Client-Setup") == inno_install
+    name.ends_with(".exe") && name.starts_with("QRX_-Client-Setup") == inno_install
 }
 
 /// The update script (cmd) and the PowerShell command that starts it elevated.
@@ -228,7 +228,7 @@ pub fn windows_update_scripts(
     repair: bool,
 ) -> [String; 2] {
     let file_name = installer.rsplit(['/', '\\']).next().unwrap_or(installer);
-    let inno = file_name.starts_with("Velo-Client-Setup");
+    let inno = file_name.starts_with("QRX_-Client-Setup");
     let mut props = format!(" /norestart /l*v \"{msi_log}\"");
     if inno {
         props = format!(" /SUPPRESSMSGBOXES /NORESTART /CLOSEAPPLICATIONS /LOG=\"{msi_log}\"");
@@ -379,17 +379,17 @@ impl Updater {
         })
     }
 
-    /// The Velo server's copy of the release list (same JSON shape, downloads on velo-client.com).
+    /// The QRX_ server's copy of the release list (same JSON shape, downloads on qrx.invalid).
     fn mirror_releases(&self) -> Result<String> {
         let url = format!("{}releases.json", self.urls.mirror);
         let response = self.http.get(&url, &[self.user_agent()], Duration::from_secs(15))?;
         if response.status != 200 {
-            bail!("Neither GitHub nor the Velo server answered (Velo server: {})", response.status);
+            bail!("Neither GitHub nor the QRX_ server answered (QRX_ server: {})", response.status);
         }
         Ok(response.text()?)
     }
 
-    /// The Velo server's copy of a GitHub release download, or None for any other URL.
+    /// The QRX_ server's copy of a GitHub release download, or None for any other URL.
     pub fn mirror_url(&self, url: &str) -> Option<String> {
         url.strip_prefix(&self.urls.github_downloads).map(|rest| format!("{}{rest}", self.urls.mirror))
     }
@@ -399,7 +399,7 @@ impl Updater {
         let body = match self.github_releases() {
             Ok(body) => body,
             Err(e) => {
-                self.log(&format!("GitHub unreachable for the update check ({e}) - asking the Velo server"));
+                self.log(&format!("GitHub unreachable for the update check ({e}) - asking the QRX_ server"));
                 self.mirror_releases()?
             }
         };
@@ -474,7 +474,7 @@ impl Updater {
             let bundled_at = crate::game_jars::bundled_at(&self.env);
             let downloaded: HashSet<String> = self.downloaded_asset_ids().into_iter().collect();
             for game in version::ALL {
-                // the Addons aren't released on GitHub: they're for Velo+ members, from the server
+                // the Addons aren't released on GitHub: they're for QRX_+ members, from the server
                 let name = format!("velo-client-{version}+{}.jar", game.id);
                 let key = game.id.to_string();
                 // no jar here for this version at all (release launchers carry none): Play downloads it when it's played
@@ -575,11 +575,11 @@ impl Updater {
             props.insert("version".into(), version.to_string());
         }
         props.insert("assets".into(), ids.join(","));
-        properties::store(&file, &props, "Velo Client mod jars downloaded by the launcher updater")?;
+        properties::store(&file, &props, "QRX_ Client mod jars downloaded by the launcher updater")?;
         Ok(())
     }
 
-    /// The release list for Play's jar downloads: the Velo server's releases.json first (no GitHub rate limit), GitHub
+    /// The release list for Play's jar downloads: the QRX_ server's releases.json first (no GitHub rate limit), GitHub
     /// when that fails; kept for 10 minutes.
     fn jar_release_list(&self) -> Result<String> {
         let mut cached = self.jar_releases.lock().unwrap_or_else(|e| e.into_inner());
@@ -591,7 +591,7 @@ impl Updater {
         let body = match self.mirror_releases() {
             Ok(body) => body,
             Err(e) => {
-                self.log(&format!("Velo server release list unavailable for a game jar ({e}) - asking GitHub"));
+                self.log(&format!("QRX_ server release list unavailable for a game jar ({e}) - asking GitHub"));
                 self.github_releases()?
             }
         };
@@ -599,7 +599,7 @@ impl Updater {
         Ok(body)
     }
 
-    /// The Velo jar for Minecraft `key` to download: from the newest release at least as new as this launcher, else
+    /// The QRX_ jar for Minecraft `key` to download: from the newest release at least as new as this launcher, else
     /// (a launcher newer than every release) the newest there is. With its release version and whether that is settled:
     /// false when an older jar was taken without GitHub confirming there is no newer one (then the next Play asks again).
     /// None: no release has one.
@@ -619,7 +619,7 @@ impl Updater {
                 Ok(best.map(|(version, asset)| (version, asset, true)))
             }
             Err(e) => {
-                self.log(&format!("GitHub release list unavailable for a game jar ({e}) - taking the newest the Velo server lists"));
+                self.log(&format!("GitHub release list unavailable for a game jar ({e}) - taking the newest the QRX_ server lists"));
                 Ok(older.map(|(version, asset)| (version, asset, false)))
             }
         }
@@ -736,7 +736,7 @@ impl Updater {
         self.log(&format!("==== update requested {} -> {} ({})", self.env.app_version, release.version, self.os_line()));
         if release.launcher_newer && app_update::is_staged(self, &release.version) {
             self.log(&format!("[restart] {} was prepared in the background - restarting into it", release.version));
-            status("Updated - Velo Client starts again");
+            status("Updated - QRX_ Client starts again");
             self.mark_pending(&release.version);
             self.relaunch();
             return Ok(true);
@@ -746,7 +746,7 @@ impl Updater {
             self.log(&format!("Launcher update {} -> {} without installer ({})", self.env.app_version, release.version, zip.name));
             match app_update::install(self, zip, &release.version, status, progress) {
                 Ok(()) => {
-                    status("Updated - Velo Client starts again");
+                    status("Updated - QRX_ Client starts again");
                     self.mark_pending(&release.version);
                     self.relaunch();
                     return Ok(true);
@@ -785,7 +785,7 @@ impl Updater {
                 self.system.spawn(&[path])?;
                 return Ok(true);
             }
-            status("Updating in the background - Velo restarts by itself");
+            status("Updating in the background - QRX_ restarts by itself");
             self.start_windows_install(&file)?;
             return Ok(true);
         }
@@ -816,14 +816,14 @@ impl Updater {
             }
             if self.open_with_package_app(&file) {
                 self.clear_pending();
-                status("Opened the update in your package installer - install it there, then start Velo again");
+                status("Opened the update in your package installer - install it there, then start QRX_ again");
                 return Ok(false);
             }
             self.clear_pending();
             bail!("The update couldn't be installed. Install it by hand: {path}");
         }
         if self.open_with_package_app(&file) {
-            status("Opened the update in your package installer - install it there, then start Velo again");
+            status("Opened the update in your package installer - install it there, then start QRX_ again");
             return Ok(false);
         }
         bail!("No package installer found. Install the update by hand: {path}")
@@ -912,12 +912,12 @@ impl Updater {
         Ok(())
     }
 
-    /// Installed by Velo-Client-Setup (Inno Setup): its uninstaller sits next to the launcher.
+    /// Installed by QRX_-Client-Setup (Inno Setup): its uninstaller sits next to the launcher.
     pub fn inno_install(&self) -> bool {
         self.install.as_ref().is_some_and(|i| i.exe.with_file_name("unins000.exe").exists())
     }
 
-    /// "Repair Velo": drops downloaded mod jars, every idle profile's Velo jar and Fabric's cache, fetches the
+    /// "Repair QRX_": drops downloaded mod jars, every idle profile's QRX_ jar and Fabric's cache, fetches the
     /// current builds again and, with `launcher_too`, reinstalls the launcher. True: the launcher should close.
     pub fn repair(&self, launcher_too: bool, status: Status, progress: Progress) -> Result<bool> {
         self.log(&format!("Repair started (launcher too: {launcher_too}, version {})", self.env.app_version));
@@ -982,16 +982,16 @@ impl Updater {
         for mc in used {
             let Ok(version) = version::GameVersion::by_id(&mc) else { continue };
             if velo_core::mods::needs_download(&self.env, version.id) {
-                status(&format!("Downloading Velo Client for Minecraft {mc}..."));
+                status(&format!("Downloading QRX_ Client for Minecraft {mc}..."));
                 if let Err(e) = crate::game_jars::ensure(self, &version, &|_| {}, progress) {
-                    self.log(&format!("Repair: Velo jar for {mc} not downloaded (Play tries again): {e:#}"));
+                    self.log(&format!("Repair: QRX_ jar for {mc} not downloaded (Play tries again): {e:#}"));
                 }
             }
         }
         // the Tester stops here: what follows installs the release launcher, which is the other app
         if !launcher_too || !self.packaged() || self.env.dev {
             status(&format!(
-                "Repaired {profiles} profile{}{}. The next game launch installs Velo fresh.",
+                "Repaired {profiles} profile{}{}. The next game launch installs QRX_ fresh.",
                 if profiles == 1 { "" } else { "s" },
                 if skipped > 0 { format!(" ({skipped} running - close them and repair again)") } else { String::new() }
             ));
@@ -1003,7 +1003,7 @@ impl Updater {
         }
         let Some(installer) = self.installer_for_version(&self.env.app_version)? else {
             status(&format!(
-                "Mods repaired. No launcher installer for this system in release {} - get it from velo-client.com.",
+                "Mods repaired. No launcher installer for this system in release {} - get it from qrx.invalid.",
                 self.env.app_version
             ));
             return Ok(false);
@@ -1201,7 +1201,7 @@ impl Updater {
     fn download(&self, asset: &Asset, target: &Path, progress: Progress) -> Result<()> {
         let mut last: Option<anyhow::Error> = None;
         let mut restarted_after_bad_hash = false;
-        // the Velo server first (about 2x GitHub's speed), GitHub as the fallback; same bytes on both, so a
+        // the QRX_ server first (about 2x GitHub's speed), GitHub as the fallback; same bytes on both, so a
         // partial file resumes on the other one. A busy/missing answer from ours switches at once
         let on_mirror = asset.url.starts_with(&self.urls.mirror);
         let ours = if on_mirror { Some(asset.url.clone()) } else { self.mirror_url(&asset.url) };
@@ -1218,13 +1218,13 @@ impl Updater {
                 _ => github.clone(),
             };
             if !use_ours && ours.is_some() && (attempt == 3 || ours_down) {
-                self.log(&format!("Velo server download of {} didn't work - switching to GitHub", asset.name));
+                self.log(&format!("QRX_ server download of {} didn't work - switching to GitHub", asset.name));
             }
             let result = match self.download_once(asset, &url, target, progress, attempt) {
                 Err(e) => match e.downcast_ref::<Busy>() {
                     Some(busy) => {
                         ours_down = true;
-                        self.log(&format!("Velo server answered {} for {} - GitHub instead", busy.0, asset.name));
+                        self.log(&format!("QRX_ server answered {} for {} - GitHub instead", busy.0, asset.name));
                         continue; // not a real failed attempt
                     }
                     None => Err(e),
@@ -1355,10 +1355,10 @@ impl Updater {
         write_update_log(&self.updates_dir(), message);
     }
 
-    /// Asks the Velo server whether an update is required; no answer = nothing required.
+    /// Asks the QRX_ server whether an update is required; no answer = nothing required.
     pub fn policy(&self) -> Policy {
         let answer = (|| -> Result<Option<Policy>> {
-            let base = self.server.base_url().context("the Velo Network is off")?;
+            let base = self.server.base_url().context("the QRX_ Network is off")?;
             let response = self.http.get(&format!("{base}/v1/update-policy"), &[self.user_agent()], Duration::from_secs(8))?;
             if response.status != 200 {
                 return Ok(None);

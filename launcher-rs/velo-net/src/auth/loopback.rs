@@ -222,7 +222,7 @@ pub fn page(ok: bool, title: &str, message: &str) -> String {
     let (accent, mark) = if ok { ("#7C5CFF", "&#10003;") } else { ("#FF5C7A", "!") };
     format!(
         r#"<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Velo Client - {title}</title><style>
+<title>QRX_ Client - {title}</title><style>
 html,body{{margin:0;height:100%;background:#0B0B10;color:#ECECF1;font-family:Inter,"Segoe UI",system-ui,-apple-system,sans-serif}}
 body{{display:flex;align-items:center;justify-content:center}}
 .card{{width:min(420px,88vw);padding:36px 32px;border-radius:18px;background:#15151C;border:1px solid rgba(255,255,255,.08);
@@ -232,7 +232,7 @@ font-size:28px;font-weight:700;color:#fff;background:{accent};box-shadow:0 0 32p
 h1{{margin:0 0 10px;font-size:22px;font-weight:650}}p{{margin:0;color:#A3A3B2;font-size:15px;line-height:1.5}}
 .brand{{margin-top:26px;font-size:12px;letter-spacing:.14em;color:#5E5E6E}}
 </style></head><body><div class="card"><div class="mark">{mark}</div><h1>{title}</h1><p>{message}</p>
-<div class="brand">VELO CLIENT</div></div></body></html>"#,
+<div class="brand">QRX_ CLIENT</div></div></body></html>"#,
         title = escape(title),
         message = escape(message),
     )
@@ -318,7 +318,7 @@ mod tests {
         let cancel = Cancel::default();
         let (callback, pending) = server.wait("s1", &cancel, now_millis() + 20_000).unwrap();
         assert_eq!(callback, Callback::Code("M.good".into()));
-        pending.answer(&page(true, "You're signed in", "Go back to Velo."));
+        pending.answer(&page(true, "You're signed in", "Go back to QRX_."));
         let (favicon, wrong, real) = browser.join().unwrap();
         assert!(favicon.starts_with("HTTP/1.1 404"));
         assert!(wrong.starts_with("HTTP/1.1 404"));

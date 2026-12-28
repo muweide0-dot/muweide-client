@@ -1,5 +1,5 @@
 #version 120
-/* Velo test pack - composite: depth fog, warm grade and vignette (#version 120 style). */
+/* QRX_ test pack - composite: depth fog, warm grade and vignette (#version 120 style). */
 
 #include "/lib/settings.glsl"
 

@@ -145,7 +145,7 @@ public final class CapeEquipScreen extends VeloWindow implements net.veloclient.
 	/** The Headwear tab (hats, ears, glasses, masks): the Bodywear tab's screen on the head slots. */
 	public static final int HEADWEAR_TAB = 7;
 
-	/** Opens the Locker on a tab: 0 Skin, 1 Capes, 2 Wings, 3 Auras, 4 Name (Velo+ Name Styles), 5 Emotes, 6 Kill FX, 7 Headwear, 8 Bodywear. */
+	/** Opens the Locker on a tab: 0 Skin, 1 Capes, 2 Wings, 3 Auras, 4 Name (QRX_+ Name Styles), 5 Emotes, 6 Kill FX, 7 Headwear, 8 Bodywear. */
 	public static net.minecraft.client.gui.screen.Screen open(net.minecraft.client.gui.screen.Screen parent, int tab) {
 		if (tab >= BUILT_IN_TABS && tab - BUILT_IN_TABS < EXTRA_TABS.size()) {
 			return EXTRA_TABS.get(tab - BUILT_IN_TABS).open().apply(parent);
@@ -1212,7 +1212,7 @@ public final class CapeEquipScreen extends VeloWindow implements net.veloclient.
 		int showcaseX = showcaseX();
 		addStagePreview(showcaseX);
 
-		// Right: the collection - Velo Cloaks | My Uploads | Community, pill tabs on top.
+		// Right: the collection - QRX_ Cloaks | My Uploads | Community, pill tabs on top.
 		int gridX = rightX();
 		int listWidth = rightW();
 		int gridTop = rightTop() + (cloakTab == 2 ? CLOAK_GRID_TOP_COMMUNITY : CLOAK_GRID_TOP);
@@ -1282,25 +1282,25 @@ public final class CapeEquipScreen extends VeloWindow implements net.veloclient.
 		scrollRegion.layoutGrid(gridColumns, regionTileW, regionTileH, TILE_GAP);
 	}
 
-	// ---- Cloak tabs (2026-12): Velo Cloaks | My Uploads | Community ----
+	// ---- Cloak tabs (2026-12): QRX_ Cloaks | My Uploads | Community ----
 
-	/** 0 Velo Cloaks (bought, event), 1 My Uploads, 2 Community - kept while the game runs. */
+	/** 0 QRX_ Cloaks (bought, event), 1 My Uploads, 2 Community - kept while the game runs. */
 	private static int cloakTab;
 	private static float cloakPillX = -1;
 	private static String communitySort = "new";
 	private static String communityQuery = "";
 	private static final int CLOAK_GRID_TOP = 42;
 	private static final int CLOAK_GRID_TOP_COMMUNITY = 64;
-	private static final String[] CLOAK_TABS = {"Velo Cloaks", "My Uploads", "Community"};
-	private static final String[] CLOAK_TABS_SHORT = {"Velo", "Uploads", "Community"};
+	private static final String[] CLOAK_TABS = {"QRX_ Cloaks", "My Uploads", "Community"};
+	private static final String[] CLOAK_TABS_SHORT = {"QRX_", "Uploads", "Community"};
 	private net.minecraft.client.gui.widget.TextFieldWidget communitySearch;
 	private long seenCloakChanges = -1;
-	/** Velo Cloaks / My Uploads counts for the switch (counted at layout, drawn every frame). */
+	/** QRX_ Cloaks / My Uploads counts for the switch (counted at layout, drawn every frame). */
 	private final int[] cloakCounts = new int[2];
 	private boolean mineRequested;
 	private long searchTypedAt;
 
-	/** The cloaks of a tab from the library: Velo (bought / event) or your own uploads; Community comes from the server. */
+	/** The cloaks of a tab from the library: QRX_ (bought / event) or your own uploads; Community comes from the server. */
 	private static java.util.List<CapeDefinition> cloaksOf(int tab) {
 		java.util.List<CapeDefinition> out = new java.util.ArrayList<>();
 		for (CapeDefinition def : CapeManager.library().values()) {
@@ -1337,7 +1337,7 @@ public final class CapeEquipScreen extends VeloWindow implements net.veloclient.
 			}));
 		}
 		if (definition.animated() && !plus) {
-			entries.add(new net.veloclient.velo.client.gui.widget.VeloContextMenu.Entry("Get Velo+ (animated cloaks)", false, () -> {
+			entries.add(new net.veloclient.velo.client.gui.widget.VeloContextMenu.Entry("Get QRX_+ (animated cloaks)", false, () -> {
 				net.veloclient.velo.client.gui.store.StoreScreen.showPlus();
 				this.client.setScreen(new net.veloclient.velo.client.gui.store.StoreScreen(this));
 			}));
@@ -1376,14 +1376,14 @@ public final class CapeEquipScreen extends VeloWindow implements net.veloclient.
 			addSelectableChild(tile);
 			scrollRegion.addRow(tile);
 			menus.put(tile, () -> java.util.List.of(
-					new net.veloclient.velo.client.gui.widget.VeloContextMenu.Entry(locked ? "Get Velo+ to wear it" : "Wear", false, () -> wearCommunity(cloak, locked)),
+					new net.veloclient.velo.client.gui.widget.VeloContextMenu.Entry(locked ? "Get QRX_+ to wear it" : "Wear", false, () -> wearCommunity(cloak, locked)),
 					new net.veloclient.velo.client.gui.widget.VeloContextMenu.Entry("Report", true, () -> reportCommunity(cloak))));
 		}
 	}
 
 	private void wearCommunity(CloakLibraryClient.Community cloak, boolean locked) {
 		if (locked) {
-			status = Text.literal("Animated Community cloaks are part of Velo+");
+			status = Text.literal("Animated Community cloaks are part of QRX_+");
 			net.veloclient.velo.client.gui.store.StoreScreen.showPlus();
 			this.client.setScreen(new net.veloclient.velo.client.gui.store.StoreScreen(this));
 			return;
@@ -1399,7 +1399,7 @@ public final class CapeEquipScreen extends VeloWindow implements net.veloclient.
 
 	private void reportCommunity(CloakLibraryClient.Community cloak) {
 		this.client.setScreen(new VeloConfirmScreen(this, "Report cloak",
-				"Report \"" + cloak.name() + "\" to the Velo team? Staff look at it again and take it down if it breaks the rules.", "Report",
+				"Report \"" + cloak.name() + "\" to the QRX_ team? Staff look at it again and take it down if it breaks the rules.", "Report",
 				() -> CloakLibraryClient.report(cloak, "Reported from the Locker", error -> status = Text.literal(error == null ? "Reported - thanks" : error))));
 	}
 
@@ -1488,7 +1488,7 @@ public final class CapeEquipScreen extends VeloWindow implements net.veloclient.
 				MenuKit.text(context, this.textRenderer, t, rightX() + (rightW() - this.textRenderer.getWidth(t)) / 2, rightTop() + CLOAK_GRID_TOP_COMMUNITY + 30, MenuKit.TEXT_3);
 			}
 		} else if (cloakTab == 1 && !CloakLibraryClient.signedIn()) {
-			Text t = MenuKit.fit(this.textRenderer, MenuKit.ui("Sign in to Velo Network to see the review state of your uploads"), rightW() - 10);
+			Text t = MenuKit.fit(this.textRenderer, MenuKit.ui("Sign in to QRX_ Network to see the review state of your uploads"), rightW() - 10);
 			MenuKit.text(context, this.textRenderer, t, rightX(), contentBottom() - 12, MenuKit.TEXT_3);
 		}
 	}
@@ -1534,7 +1534,7 @@ public final class CapeEquipScreen extends VeloWindow implements net.veloclient.
 		Executors.newVirtualThreadPerTaskExecutor().submit(() -> {
 			try {
 				// Any picture works: a cloak texture is used as it is, anything else is turned into a cloak.
-				// Velo+ members keep GIFs animated.
+				// QRX_+ members keep GIFs animated.
 				boolean plus = net.veloclient.velo.client.namestyle.NameStyles.plus();
 				Path file = NativeFileDialog.pickPictureFile("Upload your own cloak - a cloak texture or any picture");
 				if (file == null) {

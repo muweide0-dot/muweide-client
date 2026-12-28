@@ -22,10 +22,10 @@ import java.util.Map;
 import java.util.UUID;
 
 /**
- * Server-wide World Notes (opt-in, {@code notes.server-wide.enabled}): any Velo player may pin a note for everyone on
+ * Server-wide World Notes (opt-in, {@code notes.server-wide.enabled}): any QRX_ player may pin a note for everyone on
  * this server, inside the allowed areas. The notes live here on the Minecraft server ({@code server-notes.json}), so
  * the owner has them: remove them in the owner panel, with {@code /velobridge notes}, or staff with
- * {@code velobridge.notes.manage} right in Velo. No pictures (they'd go through the game connection); text, checklists
+ * {@code velobridge.notes.manage} right in QRX_. No pictures (they'd go through the game connection); text, checklists
  * and small whiteboards are fine.
  */
 public final class ServerNotes {

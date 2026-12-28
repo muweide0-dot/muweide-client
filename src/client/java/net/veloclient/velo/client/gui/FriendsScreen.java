@@ -75,7 +75,7 @@ public final class FriendsScreen extends VeloWindow implements net.veloclient.ve
 		super(Text.literal("Friends"), 860, 540);
 	}
 
-	/** Opened from another Velo screen (the R-Shift menu): closing goes back to it. */
+	/** Opened from another QRX_ screen (the R-Shift menu): closing goes back to it. */
 	public FriendsScreen(net.minecraft.client.gui.screen.Screen parent) {
 		this();
 		returnTo(parent);
@@ -297,15 +297,15 @@ public final class FriendsScreen extends VeloWindow implements net.veloclient.ve
 		int y = contentY() + 70;
 		boolean networkOn = ModuleRegistry.get("velo-network").map(m -> m.isEnabled()).orElse(false);
 		boolean signedIn = VeloServerClient.sessionToken() != null;
-		String title = !networkOn ? "Velo Network is turned off" : signedIn ? "Loading your friends..." : "Connecting to Velo Network...";
+		String title = !networkOn ? "QRX_ Network is turned off" : signedIn ? "Loading your friends..." : "Connecting to QRX_ Network...";
 		String socialError = SocialClient.lastError();
-		String detail = !networkOn ? "Friends and messages need Velo Network."
+		String detail = !networkOn ? "Friends and messages need QRX_ Network."
 				: socialError != null ? VeloServerClient.status() + " - friends: " + socialError
 				: VeloServerClient.status();
 		int lineY = net.veloclient.velo.client.gui.title.MenuKit.emptyState(context, this.textRenderer, "friends", title, detail, centerX, y - 20,
 				contentWidth() - 24);
 		if (!networkOn) {
-			hits.add(VeloUi.pill(context, centerX - 60, lineY + 10, 120, 18, "Turn on Velo Network", 1, mouseX, mouseY,
+			hits.add(VeloUi.pill(context, centerX - 60, lineY + 10, 120, 18, "Turn on QRX_ Network", 1, mouseX, mouseY,
 					() -> ModuleRegistry.get("velo-network").ifPresent(m -> m.setEnabled(true))));
 		} else {
 			hits.add(VeloUi.pill(context, centerX - 40, lineY + 10, 80, 18, "Retry now", 0, mouseX, mouseY, VeloServerClient::retryNow));
@@ -457,7 +457,7 @@ public final class FriendsScreen extends VeloWindow implements net.veloclient.ve
 		VeloDraw.fillCircle(context, x + 25, y + 24, 2, FriendStatus.dotColor(friend));
 		int textX = x + 32;
 		int badgeSpace = friend.unread > 0 ? 22 : 0;
-		// A friend who is on Velo right now: their badges behind the name.
+		// A friend who is on QRX_ right now: their badges behind the name.
 		int[] badges = friend.online && net.veloclient.velo.client.network.VeloUserRegistry.isOnlineName(friend.username)
 				? VeloBadge.kindsOf(null, friend.username) : new int[0];
 		int badgesWidth = badges.length == 0 ? 0 : VeloBadge.width(badges) + 3;

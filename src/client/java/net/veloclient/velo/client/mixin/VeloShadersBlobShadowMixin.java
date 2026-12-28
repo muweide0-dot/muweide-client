@@ -11,7 +11,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 *///?}
 
 /**
- * Velo Shaders: vanilla's round blob under each entity steps aside while real entity shadows are
+ * QRX_ Shaders: vanilla's round blob under each entity steps aside while real entity shadows are
  * in the sun shadow map (it showed as a dark disc inside your own shadow).
  */
 //? if >=26.2 {
@@ -28,6 +28,6 @@ public abstract class VeloShadersBlobShadowMixin {
 *///?} else {
 @Mixin(targets = "net.minecraft.client.Minecraft")
 public abstract class VeloShadersBlobShadowMixin {
-	// Velo Shaders: 26.2 only for now (VeloMixinPlugin skips it elsewhere).
+	// QRX_ Shaders: 26.2 only for now (VeloMixinPlugin skips it elsewhere).
 }
 //?}

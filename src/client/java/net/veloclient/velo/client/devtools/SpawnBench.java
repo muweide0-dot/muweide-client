@@ -187,8 +187,8 @@ public final class SpawnBench {
 						count++;
 						types.merge(e.getType().toShortString(), 1, Integer::sum);
 					}
-					net.veloclient.velo.VeloClient.LOGGER.info("Velo spawn bench: entity types {}", types);
-					net.veloclient.velo.VeloClient.LOGGER.info("Velo spawn bench: {} entities in the world", count);
+					net.veloclient.velo.VeloClient.LOGGER.info("QRX_ spawn bench: entity types {}", types);
+					net.veloclient.velo.VeloClient.LOGGER.info("QRX_ spawn bench: {} entities in the world", count);
 				});
 			}
 			*///?} else if >=1.21.10 && <26.1 {
@@ -298,8 +298,8 @@ public final class SpawnBench {
 						count++;
 						types.merge(net.minecraft.entity.EntityType.getId(e.getType()).getPath(), 1, Integer::sum);
 					}
-					net.veloclient.velo.VeloClient.LOGGER.info("Velo spawn bench: entity types {}", types);
-					net.veloclient.velo.VeloClient.LOGGER.info("Velo spawn bench: {} entities in the world", count);
+					net.veloclient.velo.VeloClient.LOGGER.info("QRX_ spawn bench: entity types {}", types);
+					net.veloclient.velo.VeloClient.LOGGER.info("QRX_ spawn bench: {} entities in the world", count);
 				});
 			}
 			//?}
@@ -347,7 +347,7 @@ public final class SpawnBench {
 			} catch (java.io.IOException e) {
 				net.veloclient.velo.VeloClient.LOGGER.warn("spawn bench file failed", e);
 			}
-			net.veloclient.velo.VeloClient.LOGGER.info("Velo spawn bench: {} commands from {}", done, file);
+			net.veloclient.velo.VeloClient.LOGGER.info("QRX_ spawn bench: {} commands from {}", done, file);
 			return;
 		}
 		// hologram stacks: 12 stacks of 5 lines, 3 of them animated
@@ -418,6 +418,6 @@ public final class SpawnBench {
 		}
 		run(server, "bossbar add velo_bar {text:\"Welcome to the server - season 5\",color:\"aqua\"}");
 		run(server, "bossbar set velo_bar players @a");
-		net.veloclient.velo.VeloClient.LOGGER.info("Velo spawn bench: built around {} {} {}", px, py, pz);
+		net.veloclient.velo.VeloClient.LOGGER.info("QRX_ spawn bench: built around {} {} {}", px, py, pz);
 	}
 }

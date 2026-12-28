@@ -6,7 +6,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-/** A vanilla list that lies on Velo's card (Essential's Friends / Discover tabs) draws no background of its own. */
+/** A vanilla list that lies on QRX_'s card (Essential's Friends / Discover tabs) draws no background of its own. */
 //? if <26.1 {
 @Mixin(net.minecraft.client.gui.widget.EntryListWidget.class)
 public abstract class PlainServerListMixin {

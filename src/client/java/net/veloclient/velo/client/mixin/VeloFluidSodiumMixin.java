@@ -30,7 +30,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 //?}
 
 /**
- * Velo Shaders: marks fluid vertices for the chunk shader (colour alpha, like the plant codes):
+ * QRX_ Shaders: marks fluid vertices for the chunk shader (colour alpha, like the plant codes):
  * 250 = still water, 249 = lava, 239..224 = flowing water in one of 16 directions - so water and
  * lava get their own procedural look, and flowing water streams the way Minecraft says it flows.
  */
@@ -119,6 +119,6 @@ public abstract class VeloFluidSodiumMixin {
 //?} else {
 /*@Mixin(targets = "net.minecraft.client.Minecraft")
 public abstract class VeloFluidSodiumMixin {
-	// Velo Shaders' fluid marks: 26.2 with Sodium only (VeloMixinPlugin skips it elsewhere).
+	// QRX_ Shaders' fluid marks: 26.2 with Sodium only (VeloMixinPlugin skips it elsewhere).
 }
 *///?}

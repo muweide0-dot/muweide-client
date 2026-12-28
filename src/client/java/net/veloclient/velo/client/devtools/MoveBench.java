@@ -86,7 +86,7 @@ public final class MoveBench {
 				angle = 0;
 				moving = true;
 				windowStart = System.nanoTime();
-				net.veloclient.velo.VeloClient.LOGGER.info("Velo move bench: flying a {}-block circle at {} blocks/s", (int) RADIUS, SPEED);
+				net.veloclient.velo.VeloClient.LOGGER.info("QRX_ move bench: flying a {}-block circle at {} blocks/s", (int) RADIUS, SPEED);
 			}
 			if (!moving) {
 				return;
@@ -116,7 +116,7 @@ public final class MoveBench {
 				angle = 0;
 				moving = true;
 				windowStart = System.nanoTime();
-				net.veloclient.velo.VeloClient.LOGGER.info("Velo move bench: flying a {}-block circle at {} blocks/s", (int) RADIUS, SPEED);
+				net.veloclient.velo.VeloClient.LOGGER.info("QRX_ move bench: flying a {}-block circle at {} blocks/s", (int) RADIUS, SPEED);
 			}
 			if (!moving) {
 				return;
@@ -138,7 +138,7 @@ public final class MoveBench {
 
 	/** JFR marker for frames over 2 ms while moving: profiles can then look at just the slow frames. */
 	@jdk.jfr.Name("velo.SlowFrame")
-	@jdk.jfr.Label("Velo slow frame")
+	@jdk.jfr.Label("QRX_ slow frame")
 	static final class SlowFrame extends jdk.jfr.Event {
 		@jdk.jfr.Label("Frame ms")
 		float ms;
@@ -197,7 +197,7 @@ public final class MoveBench {
 		}
 		lastFrame = now;
 		if (now - windowStart >= 10_000_000_000L) {
-			net.veloclient.velo.VeloClient.LOGGER.info("Velo move bench window: " + stats(window, windowCount));
+			net.veloclient.velo.VeloClient.LOGGER.info("QRX_ move bench window: " + stats(window, windowCount));
 			windowCount = 0;
 			windowStart = now;
 		}
@@ -210,10 +210,10 @@ public final class MoveBench {
 	/** Logs the run's total; called when the profile run exits. */
 	public static void finish() {
 		if ((moving || recording) && totalCount > 0) {
-			net.veloclient.velo.VeloClient.LOGGER.info("Velo move bench TOTAL: " + stats(total, totalCount));
+			net.veloclient.velo.VeloClient.LOGGER.info("QRX_ move bench TOTAL: " + stats(total, totalCount));
 			for (int i = 0; i < 2; i++) {
 				if (abFrames[i] > 0) {
-					net.veloclient.velo.VeloClient.LOGGER.info("Velo move bench A/B state {}: avg {} FPS over {} frames", i, Math.round(abFrames[i] * 1e9 / abTime[i]), abFrames[i]);
+					net.veloclient.velo.VeloClient.LOGGER.info("QRX_ move bench A/B state {}: avg {} FPS over {} frames", i, Math.round(abFrames[i] * 1e9 / abTime[i]), abFrames[i]);
 				}
 			}
 		}

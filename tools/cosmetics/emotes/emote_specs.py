@@ -1,6 +1,6 @@
 """What every emote is: where its animation comes from, its music, its effect track and its Store page.
 
-build_emotes.py turns these into .vemote.json files. Effects are Velo's own (EmoteFx, no vanilla particles):
+build_emotes.py turns these into .vemote.json files. Effects are QRX_'s own (EmoteFx, no vanilla particles):
 
     fx(t, type, at, shape, color, ...)   type: burst fountain confetti ring flash text bolt (at once) |
                                                trail spiral rain orbit fog stream (for `dur` seconds)

@@ -73,7 +73,7 @@ pub fn show(app: &Rc<App>, ui: &mut Ui) {
     let files = files_card(app, ui);
     let about = card(ui, "About");
     let version = widgets::label(ui, &format!("v{}", app.env.app_version), &["settings-value"]);
-    row(ui, about, "Velo Client Launcher", Some("Made by players, for players"), None, &[version]);
+    row(ui, about, "QRX_ Client Launcher", Some("Made by players, for players"), None, &[version]);
     let cards = [updates, appearance, sound, voice, memory, controls, ai, account, files, about];
 
     // which tab each card belongs to, in the order of `cards`
@@ -229,7 +229,7 @@ fn updates_card(app: &Rc<App>, ui: &mut Ui, settings: &Settings) -> NodeId {
     row(
         ui,
         updates,
-        "Velo Client",
+        "QRX_ Client",
         Some("Launcher and mod - updated right here, no website needed"),
         Some("Downloads the latest GitHub release. New mod builds apply to every profile on its next launch; a new launcher version installs itself and restarts the launcher."),
         &[status, check],
@@ -239,9 +239,9 @@ fn updates_card(app: &Rc<App>, ui: &mut Ui, settings: &Settings) -> NodeId {
     row(
         ui,
         updates,
-        "Repair Velo Client",
+        "Repair QRX_ Client",
         Some("Something broken? Reinstalls the current mod and launcher"),
-        Some("Puts the current Velo mod back into every profile, clears Fabric's cache and downloads the current build again - optionally reinstalls the launcher too. Worlds, settings and other mods stay as they are."),
+        Some("Puts the current QRX_ mod back into every profile, clears Fabric's cache and downloads the current build again - optionally reinstalls the launcher too. Worlds, settings and other mods stay as they are."),
         &[repair],
     );
     let auto_update = toggle(ui, settings.auto_update, |_, on| save(|s| s.auto_update = on));
@@ -250,7 +250,7 @@ fn updates_card(app: &Rc<App>, ui: &mut Ui, settings: &Settings) -> NodeId {
         updates,
         "Automatic updates",
         Some("Downloads updates in the background - you just restart"),
-        Some("New Velo mod builds install right away and apply on each profile's next launch. A new launcher version downloads in the background; then a small card offers Restart to update. Off: updates wait for the bell."),
+        Some("New QRX_ mod builds install right away and apply on each profile's next launch. A new launcher version downloads in the background; then a small card offers Restart to update. Off: updates wait for the bell."),
         &[auto_update],
     );
     let minimize = toggle(ui, settings.minimize_on_launch, |_, on| save(|s| s.minimize_on_launch = on));
@@ -338,7 +338,7 @@ fn updates_card(app: &Rc<App>, ui: &mut Ui, settings: &Settings) -> NodeId {
         updates,
         "Automatic crash reports",
         Some("Off by default - helps us find the crashes hitting the most players"),
-        Some("When the game crashes, the crash report, game log, mod list and system info (OS, RAM, GPU, versions) are sent to the Velo team without you pressing Send. Reports of the same crash are grouped so we fix the biggest ones first. No worlds, screenshots or chat beyond what's in the log."),
+        Some("When the game crashes, the crash report, game log, mod list and system info (OS, RAM, GPU, versions) are sent to the QRX_ team without you pressing Send. Reports of the same crash are grouped so we fix the biggest ones first. No worlds, screenshots or chat beyond what's in the log."),
         &[telemetry],
     );
     updates
@@ -428,7 +428,7 @@ fn theme_picker(app: &Rc<App>, ui: &mut Ui) -> NodeId {
 
 fn background_row(app: &Rc<App>, ui: &mut Ui, settings: &Settings) -> NodeId {
     let title = widgets::label(ui, "Background", &["t-strong"]);
-    let hint = widgets::label(ui, "The place behind Home, or your own picture or GIF with Velo+", &["t-muted"]);
+    let hint = widgets::label(ui, "The place behind Home, or your own picture or GIF with QRX_+", &["t-muted"]);
     let boxed = ui.vbox(4.0, &[title, hint]);
     ui.set_padding(boxed, (4.0, 0.0, 8.0, 0.0));
     let current = match crate::shell::world::picked(&settings.backdrop).filter(|_| settings.backdrop_picked) {
@@ -545,9 +545,9 @@ fn sound_card(app: &Rc<App>, ui: &mut Ui) -> NodeId {
         })
     };
     let sounds = pref(ui, prefs.sounds, |p, on| p.sounds = on);
-    row(ui, boxed, "Interface sounds", Some("Soft clicks, switches and swells - here and in the game"), Some("The launcher and the Velo menus in the game play their own quiet sounds. Off: the game uses Minecraft's click again."), &[sounds]);
+    row(ui, boxed, "Interface sounds", Some("Soft clicks, switches and swells - here and in the game"), Some("The launcher and the QRX_ menus in the game play their own quiet sounds. Off: the game uses Minecraft's click again."), &[sounds]);
     let music = pref(ui, prefs.title_music, |p, on| p.title_music = on);
-    row(ui, boxed, "Title screen music", Some("A calm Velo track on the title screen instead of Minecraft's menu music"), Some("Follows the game's Music volume slider and fades out when you join a world."), &[music]);
+    row(ui, boxed, "Title screen music", Some("A calm QRX_ track on the title screen instead of Minecraft's menu music"), Some("Follows the game's Music volume slider and fades out when you join a world."), &[music]);
     let guides = pref(ui, prefs.guides, |p, on| p.guides = on);
     row(ui, boxed, "First-start guide", Some("New profiles walk you through the main settings once"), Some("Shows on a new profile's first title screen, with live previews - and can always be skipped. Off: no profile shows it."), &[guides]);
     let tour = widgets::button(ui, "Show me around", &["v-btn", "v-btn-small"]);
@@ -808,11 +808,11 @@ fn controls_card(app: &Rc<App>, ui: &mut Ui) -> NodeId {
             Err(e) => ui.set_text(saved, &format!("Couldn't save: {e}")),
         }
     });
-    let key_choice = parts::choice(ui, "Open Velo menu", key);
+    let key_choice = parts::choice(ui, "Open QRX_ menu", key);
     row(
         ui,
         boxed,
-        "Open Velo menu",
+        "Open QRX_ menu",
         Some("In game - also changeable there"),
         Some("Default is Right Shift. Takes effect the next time the game starts."),
         &[saved, key_choice],
@@ -831,7 +831,7 @@ fn ai_card(app: &Rc<App>, ui: &mut Ui, settings: &Settings) -> NodeId {
         boxed,
         "Allow AI launches (at your own risk)",
         Some("AI agents may start their own copy of the game with a local API"),
-        Some(&format!("Only games an AI starts itself (\"Velo Client Launcher\" --launch <profile> --ai) open the API - your own Play clicks never do, so you can play normally while an AI runs its own copy. That copy opens an API on 127.0.0.1:{port} or the next free port (only this PC, token required): Velo Rewind replays and video exports, recording, joining worlds and servers, screenshots, Velo modules, resource packs, shaders and mods. Moving, chatting and inventory only work in singleplayer or on servers where you're an operator. Takes effect on the next launch.")),
+        Some(&format!("Only games an AI starts itself (\"QRX_ Client Launcher\" --launch <profile> --ai) open the API - your own Play clicks never do, so you can play normally while an AI runs its own copy. That copy opens an API on 127.0.0.1:{port} or the next free port (only this PC, token required): QRX_ Rewind replays and video exports, recording, joining worlds and servers, screenshots, QRX_ modules, resource packs, shaders and mods. Moving, chatting and inventory only work in singleplayer or on servers where you're an operator. Takes effect on the next launch.")),
         &[on],
     );
     let hidden = toggle(ui, settings.ai_hidden, |_, on| save(|s| s.ai_hidden = on));
@@ -855,12 +855,12 @@ fn ai_card(app: &Rc<App>, ui: &mut Ui, settings: &Settings) -> NodeId {
         };
         let url = format!("<url from ai-launch.json, usually http://127.0.0.1:{port}>");
         let prompt = format!(
-            "You can control Velo Client (a Minecraft client) through its local AI API.\n\
+            "You can control QRX_ Client (a Minecraft client) through its local AI API.\n\
              URL: {url}  -  send 'Authorization: Bearer {token}' with every request (JSON bodies).\n\
              1. First read the full guide: GET {url}/ (markdown, every endpoint with examples, recipes, errors).\n\
-             2. Start your own copy of the game from a terminal: \"Velo Client Launcher\" --launch <profile name or id> --ai (add --hidden for no window, --visible for a window). Never use the user's own running game. Then read ~/.velo-client/ai-launch.json (\"url\" - the port can differ from {port} when another AI copy runs) and wait until GET /status answers.\n\
+             2. Start your own copy of the game from a terminal: \"QRX_ Client Launcher\" --launch <profile name or id> --ai (add --hidden for no window, --visible for a window). Never use the user's own running game. Then read ~/.velo-client/ai-launch.json (\"url\" - the port can differ from {port} when another AI copy runs) and wait until GET /status answers.\n\
              3. Start every session with GET /status and GET /player.\n\
-             4. Replays (Velo Rewind): GET /recordings, POST /open {{\"file\": \"<name>\", \"leave\": true}}, poll GET /status until replay.ready.\n\
+             4. Replays (QRX_ Rewind): GET /recordings, POST /open {{\"file\": \"<name>\", \"leave\": true}}, poll GET /status until replay.ready.\n\
              5. Look before and after every change: GET /sheet?count=12&width=480. Edits save themselves; POST /undo reverts.\n\
              6. Videos: POST /export {{\"format\": \"TikTok\", \"size\": 1, \"fps\": 60, \"audio\": \"voice\"}} (frame by frame, exact), poll GET /export until DONE - output is the MP4.\n\
              Rules: 20 ticks = 1 second; the recording player is the target \"self\"; hide all names with POST /clip {{\"hideNames\": true}}; moving, chat and building only work in singleplayer or as an operator."
@@ -893,7 +893,7 @@ fn account_card(app: &Rc<App>, ui: &mut Ui) -> NodeId {
     let sign_out = widgets::button(ui, "Sign out", &["v-btn", "v-btn-small", "v-danger"]);
     ui.on_action(sign_out, |ui, _| crate::app::app().sign_out(ui));
     row(ui, boxed, &session.username, Some("Microsoft account"), Some(&format!("UUID {}", session.uuid)), &[sign_out]);
-    // velo-client.com: a short code to type on the website signs you in to the web Store
+    // qrx.invalid: a short code to type on the website signs you in to the web Store
     let web_code = ui.label("");
     ui.set_style(web_code, "-fx-font-family: 'Geist Mono'; -fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: -velo-text;");
     let get = widgets::button(ui, "Get a code", &["v-btn", "v-btn-small"]);
@@ -929,8 +929,8 @@ fn account_card(app: &Rc<App>, ui: &mut Ui) -> NodeId {
         ui,
         boxed,
         "Website sign-in",
-        Some("Buy in the Store on velo-client.com with this account"),
-        Some("Get a code, then type it on velo-client.com. It works once, for 5 minutes. The website never sees your Microsoft login."),
+        Some("Buy in the Store on qrx.invalid with this account"),
+        Some("Get a code, then type it on qrx.invalid. It works once, for 5 minutes. The website never sees your Microsoft login."),
         &[web_code, get],
     );
     boxed

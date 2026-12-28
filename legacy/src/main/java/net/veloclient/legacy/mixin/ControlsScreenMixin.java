@@ -8,7 +8,7 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.ModifyVariable;
 
-/** Opening vanilla's Controls screen opens Velo's instead. */
+/** Opening vanilla's Controls screen opens QRX_'s instead. */
 @Mixin(Minecraft.class)
 public class ControlsScreenMixin {
 

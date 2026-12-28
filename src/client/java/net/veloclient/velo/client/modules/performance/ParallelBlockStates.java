@@ -24,7 +24,7 @@ public final class ParallelBlockStates {
 	public static final Object FERRITE_LOCK = new Object();
 	private static final boolean OFF = Boolean.getBoolean("velo.noParallelBlockStates");
 	private static final List<String> SAFE_MIXIN_PREFIXES = List.of("malte0811.ferritecore.", "net.veloclient.", "net.fabricmc.fabric.",
-			// Lithium (installed with Velo on 1.21.x), read 2026-11-24: block tracking flags (lazy, AtomicBoolean + static
+			// Lithium (installed with QRX_ on 1.21.x), read 2026-11-24: block tracking flags (lazy, AtomicBoolean + static
 			// arrays) and path node types (its own view per state, vanilla's static node checks)
 			"net.caffeinemc.mods.lithium.mixin.util.block_tracking.", "net.caffeinemc.mods.lithium.mixin.ai.pathing.");
 
@@ -67,7 +67,7 @@ public final class ParallelBlockStates {
 		if (unsafe == null) {
 			// Some states' caches ask their block for its item: Items must initialise here on the main thread (vanilla's
 			// next Bootstrap step does so anyway). On a worker it ran Items' class initialiser and every item mixin there;
-			// one failure left Items unusable for good and the start crashed (VELO-248, NoClassDefFoundError: Items).
+			// one failure left Items unusable for good and the start crashed (QRX_-248, NoClassDefFoundError: Items).
 			//? if >=26.1 {
 			/*java.util.Objects.requireNonNull(net.minecraft.world.item.Items.AIR);
 			*///?} else {
@@ -84,7 +84,7 @@ public final class ParallelBlockStates {
 				pool.submit(() -> states.parallelStream().forEach(ParallelBlockStates::init)).get(60, TimeUnit.SECONDS);
 				how = "on " + threads + " threads";
 			} catch (Throwable t) {
-				net.veloclient.velo.VeloClient.LOGGER.warn("[Velo] parallel block state caches failed - computing them one by one", t);
+				net.veloclient.velo.VeloClient.LOGGER.warn("[QRX_] parallel block state caches failed - computing them one by one", t);
 				states.forEach(ParallelBlockStates::init);
 				how = "one by one after an error";
 			} finally {
@@ -94,7 +94,7 @@ public final class ParallelBlockStates {
 			states.forEach(ParallelBlockStates::init);
 			how = "one by one (" + unsafe + ")";
 		}
-		net.veloclient.velo.VeloClient.LOGGER.info("[Velo] block state caches: {} states in {} ms, {}", states.size(),
+		net.veloclient.velo.VeloClient.LOGGER.info("[QRX_] block state caches: {} states in {} ms, {}", states.size(),
 				(System.nanoTime() - start) / 1_000_000, how);
 	}
 

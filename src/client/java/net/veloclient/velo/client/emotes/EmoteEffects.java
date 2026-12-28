@@ -9,7 +9,7 @@ import java.util.UUID;
 import java.util.function.Consumer;
 
 /**
- * Plays the emotes' tracks every client tick, for your emotes and other Velo players' alike: sounds and music at the
+ * Plays the emotes' tracks every client tick, for your emotes and other QRX_ players' alike: sounds and music at the
  * player ({@link EmoteSounds}), effects and props into that player's {@link EmoteFx.Emitter}, which
  * {@code EmoteFxRenderer} draws around them. A preview (Store, Locker, title screen) gets its own emitter and flat
  * sounds. All on the client thread, like the rendering.

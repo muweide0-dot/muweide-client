@@ -99,7 +99,7 @@ tasks.register("bundleGameJars") {
 	doLast {
 		def outDir = gameJarsOutputDir.get().asFile
 		outDir.mkdirs()
-		// never ship leftovers: an older build step put the private Velo+ Addons here (*-addons.jar) - they come from the
+		// never ship leftovers: an older build step put the private QRX_+ Addons here (*-addons.jar) - they come from the
 		// server only, and a tester launcher goes out to many people
 		outDir.listFiles()?.each { if (it.name.endsWith("-addons.jar")) it.delete() }
 		if (!bundleAllGameJars) {
@@ -117,7 +117,7 @@ tasks.register("bundleGameJars") {
 			def newest = { File[] files -> files.max { it.lastModified() } }
 			new File(outDir, "${v}.jar").bytes = newest(matches).bytes
 		}
-		// marks the jars that carry Velo's own Vulkan renderer (GameJars.hasOwnVulkan)
+		// marks the jars that carry QRX_'s own Vulkan renderer (GameJars.hasOwnVulkan)
 		(bundleAllGameJars ? gameVersions : []).each { v ->
 			def marker = new File(outDir, "${v}.vulkan")
 			boolean own = new java.util.zip.ZipFile(new File(outDir, "${v}.jar")).withCloseable { it.getEntry("velo-vulkan.mixins.json") != null }
@@ -181,8 +181,8 @@ def launcherAppVersion = (project.findProperty("launcherVersion") ?: "1.6.3").to
 // for a newer version did nothing visible because Windows had no way to
 // tell it apart from "already installed". MUST NEVER CHANGE, or every
 // future version breaks upgrading again the exact same way.
-// The Tester build is its own app: with the release's upgrade UUID, installing "Velo Client Tester" on Windows
-// uninstalled the normal Velo Client (2026-12-06 report). Data folders were always separate (VeloClient / VeloClientDev).
+// The Tester build is its own app: with the release's upgrade UUID, installing "QRX_ Client Tester" on Windows
+// uninstalled the normal QRX_ Client (2026-12-06 report). Data folders were always separate (VeloClient / VeloClientDev).
 def launcherWindowsUpgradeUuid = veloDev ? "7E1D9C42-5B3A-4F8E-9C61-3A2B8D4E0F17" : "2AC3F105-4C66-4B28-8ABE-B8FF7CCD58EF"
 def launcherVersionResourceRoot = layout.buildDirectory.dir("generated/launcherversion")
 
@@ -360,11 +360,11 @@ tasks.register("jpackageDist") {
 		boolean isWindows = osName.contains("win")
 		boolean isMac = osName.contains("mac")
 		String installerType = isWindows ? "exe" : (isMac ? "dmg" : "deb")
-		// The tester flavour (-PveloDev=true): "Velo Client Tester" - its own app name, so it installs next to the normal
+		// The tester flavour (-PveloDev=true): "QRX_ Client Tester" - its own app name, so it installs next to the normal
 		// launcher (own folder, start menu entry, Windows product id), its own icon and file names.
 		String logo = veloDev ? "Logo-dev" : "Logo"
 		File iconFile = isWindows ? new File(rootDir, logo + ".ico") : (isMac ? new File(rootDir, logo + ".icns") : new File(rootDir, logo + ".png"))
-		String appName = veloDev ? "Velo Client Tester" : "Velo Client Launcher"
+		String appName = veloDev ? "QRX_ Client Tester" : "QRX_ Client Launcher"
 		String filePrefix = veloDev ? "velo-client-tester" : "velo-client-launcher"
 		// installers take at most three numbers; tester builds are 1.5.1.4 - the full one lives in version.properties
 		// ...except deb/rpm, which take the full number: a tester build 1.6.0.7 is then a different (newer) package than
@@ -393,8 +393,8 @@ tasks.register("jpackageDist") {
 				"--dest", dist.absolutePath,
 				"--name", appName,
 				"--app-version", packageVersion,
-				"--vendor", "Velo Client",
-				"--description", "Launch Minecraft with your Velo Client mod profiles",
+				"--vendor", "QRX_ Client",
+				"--description", "Launch Minecraft with your QRX_ Client mod profiles",
 				"--main-jar", jarFile.get().asFile.name,
 				"--main-class", "net.veloclient.launcher.LauncherApp",
 				"--icon", iconFile.absolutePath,
@@ -481,7 +481,7 @@ tasks.register("jpackageDist") {
 			command += ["--win-shortcut", "--win-menu", "--win-dir-chooser", "--win-upgrade-uuid", launcherWindowsUpgradeUuid]
 		}
 		if (isMac) {
-			command += ["--mac-package-identifier", veloDev ? "net.veloclient.tester" : "net.veloclient.launcher", "--mac-package-name", veloDev ? "Velo Tester" : "Velo Client"]
+			command += ["--mac-package-identifier", veloDev ? "net.veloclient.tester" : "net.veloclient.launcher", "--mac-package-name", veloDev ? "QRX_ Tester" : "QRX_ Client"]
 		}
 		List<String> appImage = new ArrayList<>(command)
 		if (!isWindows && !isMac) {
@@ -548,7 +548,7 @@ void relaxDebDependencies(File dist) {
 	}
 }
 
-// Windows: "Velo-Client-Setup-<version>.exe" - the branded installer for new players (packaging/windows/velo-setup.iss,
+// Windows: "QRX_-Client-Setup-<version>.exe" - the branded installer for new players (packaging/windows/velo-setup.iss,
 // Inno Setup 6.6+ for its dark wizard; built with the plain modern one on an older Inno). Per-user, no admin prompt.
 // Built from jpackage's app image of the same files. Skipped (with a note) where Inno Setup isn't installed - the
 // jpackage .exe is built either way, the updater's fallback keeps using that one for its installs.
@@ -556,7 +556,7 @@ void buildInnoSetup(List<String> appImageCommand, File dist, String version, Str
 	File iscc = [System.getenv("INNO_ISCC"), "C:/Program Files (x86)/Inno Setup 6/ISCC.exe", "C:/Program Files/Inno Setup 6/ISCC.exe"]
 			.findAll { it != null }.collect { new File(it) }.find { it.isFile() }
 	if (iscc == null) {
-		println("Inno Setup not found - skipping Velo-Client-Setup.exe")
+		println("Inno Setup not found - skipping QRX_-Client-Setup.exe")
 		return
 	}
 	File imageDir = new File(dist, "inno-image")
@@ -584,13 +584,13 @@ void buildInnoSetup(List<String> appImageCommand, File dist, String version, Str
 	String numeric = (packageVersion.tokenize(".") + ["0", "0", "0"]).take(4).join(".")
 	for (String style : ["modern dark", "modern"]) {
 		String iss = template
-				.replace("@APP_NAME@", "Velo Client")
+				.replace("@APP_NAME@", "QRX_ Client")
 				.replace("@VERSION@", version)
 				.replace("@NUMERIC_VERSION@", numeric)
 				.replace("@EXE_NAME@", appName + ".exe")
 				.replace("@APP_ID@", "6C1E9B4A-2D7F-4F3B-9A61-7E0C5B8D4A21}")
 				.replace("@OUTPUT_DIR@", dist.absolutePath)
-				.replace("@OUTPUT_NAME@", "Velo-Client-Setup-" + version)
+				.replace("@OUTPUT_NAME@", "QRX_-Client-Setup-" + version)
 				.replace("@ICON@", new File(rootDir, "Logo.ico").absolutePath)
 				.replace("@IMAGES@", new File(rootDir, "packaging/windows").absolutePath)
 				.replace("@SOURCE_DIR@", app.absolutePath)
@@ -600,7 +600,7 @@ void buildInnoSetup(List<String> appImageCommand, File dist, String version, Str
 		Process p = new ProcessBuilder(iscc.absolutePath, "/Q", script.absolutePath).redirectErrorStream(true).start()
 		String out = p.inputStream.getText("UTF-8")
 		if (p.waitFor() == 0) {
-			println("Built Velo-Client-Setup-" + version + ".exe (" + style + ")")
+			println("Built QRX_-Client-Setup-" + version + ".exe (" + style + ")")
 			script.delete()
 			imageDir.deleteDir()
 			return
@@ -608,7 +608,7 @@ void buildInnoSetup(List<String> appImageCommand, File dist, String version, Str
 		println("Inno Setup failed with WizardStyle=" + style + ": " + out)
 	}
 	// never fails the build: the jpackage installer and the app zips (what updates use) are what a release needs
-	println("WARNING: Inno Setup couldn't build Velo-Client-Setup - releasing without it")
+	println("WARNING: Inno Setup couldn't build QRX_-Client-Setup - releasing without it")
 	imageDir.deleteDir()
 }
 
@@ -637,7 +637,7 @@ void buildMacDmg(List<String> appImageCommand, File dist, String version, String
 	runTool(["codesign", "--verify", "--deep", "--strict", app.absolutePath])
 	String jpackageBin = new File(new File(System.getProperty("java.home"), "bin"), "jpackage").absolutePath
 	runJpackage([jpackageBin, "--type", "dmg", "--app-image", app.absolutePath, "--dest", dist.absolutePath,
-			"--name", appName, "--app-version", packageVersion, "--vendor", "Velo Client",
+			"--name", appName, "--app-version", packageVersion, "--vendor", "QRX_ Client",
 			"--mac-package-identifier", tester ? "net.veloclient.tester" : "net.veloclient.launcher"])
 	File dmg = dist.listFiles().find { it.name.endsWith(".dmg") }
 	if (dmg == null) {

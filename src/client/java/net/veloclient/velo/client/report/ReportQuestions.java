@@ -18,14 +18,14 @@ import java.util.Set;
 import java.util.function.Consumer;
 
 /**
- * Questions the Velo team asked about the player's bug reports (staff panel, or a YouTrack comment starting with
+ * Questions the QRX_ team asked about the player's bug reports (staff panel, or a YouTrack comment starting with
  * "@player"). Checked shortly after the start and then every few minutes while signed in; a new question shows a toast
  * that opens {@link net.veloclient.velo.client.gui.ReportQuestionsScreen}, where the player answers. The answer goes
  * back to the report (and its YouTrack issue as a comment).
  */
 public final class ReportQuestions {
 
-	/** One message of a conversation: {@code team} true = the Velo team asked. */
+	/** One message of a conversation: {@code team} true = the QRX_ team asked. */
 	public record Message(boolean team, String name, String text, long at) {
 	}
 
@@ -85,7 +85,7 @@ public final class ReportQuestions {
 			if (q.unread() && TOASTED.add(q.id() + ":" + q.thread().size())) {
 				Message ask = lastTeam(q);
 				MinecraftClient.getInstance().execute(() -> net.veloclient.velo.client.social.NotificationOverlay.show(
-						new net.veloclient.velo.client.social.NotificationOverlay.Toast(null, null, "The Velo team replied to your report",
+						new net.veloclient.velo.client.social.NotificationOverlay.Toast(null, null, "The QRX_ team replied to your report",
 								"About your report \"" + shorten(q.title(), 40) + "\"" + (ask == null ? "" : ": " + shorten(ask.text(), 70)),
 								15_000, () -> open(q.id()), null, null)));
 			}
@@ -135,14 +135,14 @@ public final class ReportQuestions {
 				JsonObject body = call(HttpRequest.newBuilder(uri("/v1/reports/reply")).header("Content-Type", "application/json")
 						.POST(HttpRequest.BodyPublishers.ofString(req.toString())));
 				if (body == null) {
-					error = "Sign in to the Velo Network first";
+					error = "Sign in to the QRX_ Network first";
 				} else {
 					last = parse(body);
 				}
 			} catch (IllegalStateException e) {
 				error = e.getMessage();
 			} catch (Exception e) {
-				error = "Couldn't reach the Velo server";
+				error = "Couldn't reach the QRX_ server";
 			}
 			String result = error;
 			MinecraftClient.getInstance().execute(() -> onDone.accept(result));
@@ -152,7 +152,7 @@ public final class ReportQuestions {
 	private static URI uri(String path) {
 		String base = VeloServerClient.serverBaseUrl();
 		if (base == null) {
-			throw new IllegalStateException("The Velo server is turned off (Velo Network module settings)");
+			throw new IllegalStateException("The QRX_ server is turned off (QRX_ Network module settings)");
 		}
 		return URI.create(base + path);
 	}

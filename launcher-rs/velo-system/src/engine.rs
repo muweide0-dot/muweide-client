@@ -196,7 +196,7 @@ mod tests {
     fn hand_back_only_from_a_java_hop_that_wants_java() {
         let dir = root("handback");
         flags::set(FROM_JAVA, "true");
-        let args: Vec<String> = ["--launch", "pvp", "--app-hop=1.7.0", "--installed-exe=/opt/velo/bin/Velo Client Launcher", "-Dvelo.fromJava=true", "-Dvelo.installedJava=/opt/velo/lib/runtime"]
+        let args: Vec<String> = ["--launch", "pvp", "--app-hop=1.7.0", "--installed-exe=/opt/velo/bin/QRX_ Client Launcher", "-Dvelo.fromJava=true", "-Dvelo.installedJava=/opt/velo/lib/runtime"]
             .iter()
             .map(|s| s.to_string())
             .collect();
@@ -205,7 +205,7 @@ mod tests {
         assert_eq!(hand_back(&dir, &args), None, "the server says native: stay");
         set_override(&dir, Some(Engine::Java)).unwrap();
         let back = hand_back(&dir, &args).expect("java wanted");
-        assert_eq!(back.exe, PathBuf::from("/opt/velo/bin/Velo Client Launcher"));
+        assert_eq!(back.exe, PathBuf::from("/opt/velo/bin/QRX_ Client Launcher"));
         assert_eq!(back.args, vec!["--launch".to_string(), "pvp".to_string()], "the hop's own arguments are dropped");
         flags::set(FROM_JAVA, "false");
         assert_eq!(hand_back(&dir, &args), None, "a natively installed launcher has no Java to go back to");

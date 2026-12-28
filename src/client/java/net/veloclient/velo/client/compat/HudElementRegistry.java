@@ -7,7 +7,7 @@ import net.minecraft.util.Identifier;
 
 /^*
  * 1.21.1 has no HUD element registry (Fabric's came later): attached elements are drawn from HudRenderCallback, after the
- * vanilla HUD; replacing a vanilla element isn't possible there (VanillaHudGateMixin covers the ones Velo replaces).
+ * vanilla HUD; replacing a vanilla element isn't possible there (VanillaHudGateMixin covers the ones QRX_ replaces).
  ^/
 public final class HudElementRegistry {
 

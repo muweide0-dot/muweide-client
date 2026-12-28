@@ -28,7 +28,7 @@ class NewsServiceTest {
 		assertNull(news.image("../news.json"));
 
 		NewsService.Post post = new NewsService.Post();
-		post.title = "Velo 0.8.4";
+		post.title = "QRX_ 0.8.4";
 		post.cover = stored.id();
 		NewsService.Post saved = news.savePost(post, "owner");
 		assertEquals(0, news.feed(null, false).posts().size());

@@ -121,7 +121,7 @@ public final class StoreItemDetailScreen extends net.veloclient.velo.client.gui.
 				status = Text.literal("Purchased \"" + item.name() + "\" - it's in your cloak library!");
 				layoutContent();
 			} else if (error.startsWith("Not enough")) {
-				status = Text.literal(error + " - get more under Velo Coins.");
+				status = Text.literal(error + " - get more under QRX_ Coins.");
 			} else {
 				status = Text.literal(error);
 			}

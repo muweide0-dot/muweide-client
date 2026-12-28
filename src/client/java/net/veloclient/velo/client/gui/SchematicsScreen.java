@@ -99,7 +99,7 @@ public final class SchematicsScreen extends VeloWindow implements net.veloclient
 
 		int toggleY = contentY();
 		int tabX = contentX();
-		for (SchematicFormat f : new SchematicFormat[] {SchematicFormat.LITEMATICA, SchematicFormat.WORLDEDIT, SchematicFormat.VELO}) {
+		for (SchematicFormat f : new SchematicFormat[] {SchematicFormat.LITEMATICA, SchematicFormat.WORLDEDIT, SchematicFormat.QRX_}) {
 			int tabW = net.veloclient.velo.client.gui.widget.VeloUi.chipWidth(f.displayName());
 			addDrawableChild(new VeloButton(tabX, toggleY + 1, tabW, TOGGLE_ROW_HEIGHT - 2, Text.literal(f.displayName()),
 					b -> selectFormat(f)).tab(format == f));
@@ -168,7 +168,7 @@ public final class SchematicsScreen extends VeloWindow implements net.veloclient
 						});
 				addSelectableChild(tile);
 				scrollRegion.addRow(tile);
-				if (match == null && format != SchematicFormat.VELO && identifyAttempted.add(fileName)) {
+				if (match == null && format != SchematicFormat.QRX_ && identifyAttempted.add(fileName)) {
 					identifyAsync(folder, fileName);
 				}
 			}
@@ -208,7 +208,7 @@ public final class SchematicsScreen extends VeloWindow implements net.veloclient
 		panelName = displayName(file, match);
 		panelFile = format.displayName() + "  \u00b7  " + sizeOf(file);
 
-		boolean loadable = format == SchematicFormat.VELO || format == SchematicFormat.LITEMATICA;
+		boolean loadable = format == SchematicFormat.QRX_ || format == SchematicFormat.LITEMATICA;
 		boolean matched = match != null && match.found();
 
 		int x = box[0] + 6;
@@ -222,7 +222,7 @@ public final class SchematicsScreen extends VeloWindow implements net.veloclient
 		int ax = x;
 		if (loadable) {
 			addDrawableChild(new VeloButton(ax, y, actionWidth, 18,
-					Text.literal(format == SchematicFormat.VELO ? "To Litematic" : "To Velo"), b -> convert(file, name)));
+					Text.literal(format == SchematicFormat.QRX_ ? "To Litematic" : "To QRX_"), b -> convert(file, name)));
 			ax += actionWidth + 4;
 		}
 		if (matched) {
@@ -311,8 +311,8 @@ public final class SchematicsScreen extends VeloWindow implements net.veloclient
 	private void convert(Path file, String name) {
 		status = Text.literal("Converting \"" + name + "\"...");
 		net.veloclient.velo.client.redstone.SchematicIO.convert(file, out -> {
-			status = Text.literal(out != null ? "Saved " + out.getFileName() + (format == SchematicFormat.VELO
-					? " in schematics/ - send it to friends using Litematica" : " under Velo") : "Couldn't convert \"" + name + "\"");
+			status = Text.literal(out != null ? "Saved " + out.getFileName() + (format == SchematicFormat.QRX_
+					? " in schematics/ - send it to friends using Litematica" : " under QRX_") : "Couldn't convert \"" + name + "\"");
 			layoutContent();
 		});
 	}

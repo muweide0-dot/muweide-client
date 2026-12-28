@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Builds velo-client.com from src/*.html + site.config.json + ../news/posts into dist/. No dependencies - Node only.
+ * Builds qrx.invalid from src/*.html + site.config.json + ../news/posts into dist/. No dependencies - Node only.
  *
  * - Every page starts with <!--page {...}--> (title, description, path, active, schema, priority, noindex, lastmod,
  *   ogImage, bodyClass). Its body is placed into src/_layout.html ({{page.body}}), which carries the <head> (title,
@@ -225,11 +225,11 @@ function main() {
 	tokens["asset.skin3d"] = `/assets/skin3d.js?v=${hashOf(path.join(ROOT, "assets", "skin3d.js"))}`;
 	tokens["asset.schem3d"] = `/assets/schem3d.js?v=${hashOf(path.join(ROOT, "assets", "schem3d.js"))}`;
 	const rel = config.release;
-	// downloadMirror: our own copy of the release files (velo-client.com/dl/v<version>/, uploaded next to the site and kept
+	// downloadMirror: our own copy of the release files (qrx.invalid/dl/v<version>/, uploaded next to the site and kept
 	// by deploy.sh) - GitHub's release downloads time out for signed-out users now and then. Empty = straight from GitHub.
 	const dl = (file) => config.links.downloadMirror ? `${config.links.downloadMirror}/v${rel.version}/${file}` : `${config.links.releases}/download/v${rel.version}/${file}`;
 	tokens["download.exe"] = dl(rel.launcherExe);
-	// The Windows installer (Velo-Client-Setup) is what most people should get; the bare launcher exe stays for /download.
+	// The Windows installer (QRX_-Client-Setup) is what most people should get; the bare launcher exe stays for /download.
 	tokens["download.setup"] = rel.installerExe ? dl(rel.installerExe) : tokens["download.exe"];
 	tokens["download.deb"] = dl(rel.launcherDeb);
 	tokens["download.tar"] = dl(rel.launcherTar);
@@ -309,7 +309,7 @@ function main() {
 		const schema = {
 			"@context": "https://schema.org", "@type": "BlogPosting", headline: post.title, description: post.summary || "",
 			datePublished: post.date, dateModified: post.date, image: cover ? [siteUrl + cover] : undefined,
-			author: { "@type": "Organization", name: "Velo Client", url: siteUrl },
+			author: { "@type": "Organization", name: "QRX_ Client", url: siteUrl },
 			publisher: { "@id": `${siteUrl}/#org` },
 			mainEntityOfPage: `${siteUrl}/news/${post.slug}`,
 			inLanguage: "en",
@@ -333,7 +333,7 @@ function main() {
 			.replace(/\{\{post\.cover\}\}/g, cover ? esc(cover) : "/assets/og-image.jpg")
 			.replace("{{post.more}}", [newer, older].filter(Boolean).map(postCard).join("\n"));
 		writePage(path.join("news", `${post.slug}.html`), {
-			title: `${post.title} · Velo Client`, description: (post.summary || post.title).slice(0, 158),
+			title: `${post.title} · QRX_ Client`, description: (post.summary || post.title).slice(0, 158),
 			path: `/news/${post.slug}`, ogImage: cover || undefined, ogType: "article", schema: [schema, crumbs],
 			lastmod: post.date, priority: "0.5", active: "news", images: cover ? [cover] : [], published: post.date,
 		}, body, `news/${post.slug}`);
@@ -352,7 +352,7 @@ function main() {
 		+ "\n</urlset>\n");
 	fs.writeFileSync(path.join(DIST, "robots.txt"), `User-agent: *\nAllow: /\nDisallow: /v1/\nDisallow: /auth/\nDisallow: /store/done\nDisallow: /rewards/\n\nSitemap: ${siteUrl}/sitemap.xml\n`);
 	fs.writeFileSync(path.join(DIST, "site.webmanifest"), JSON.stringify({
-		name: "Velo Client", short_name: "Velo", description: config.site.description, start_url: "/", scope: "/", display: "standalone",
+		name: "QRX_ Client", short_name: "QRX_", description: config.site.description, start_url: "/", scope: "/", display: "standalone",
 		background_color: "#0b0b0e", theme_color: config.site.themeColor, categories: ["games", "utilities"],
 		icons: [
 			{ src: "/assets/icon-192.png", sizes: "192x192", type: "image/png" },
@@ -361,13 +361,13 @@ function main() {
 		],
 	}, null, 2));
 	fs.writeFileSync(path.join(DIST, "llms.txt"), [
-		"# Velo Client", "",
+		"# QRX_ Client", "",
 		`> ${config.site.description}`, "",
-		`Velo Client is free. Current version ${rel.version} for Minecraft Java ${config.minecraft.version} (Fabric). Windows and Linux launcher; the mod also runs in any Fabric launcher.`, "",
+		`QRX_ Client is free. Current version ${rel.version} for Minecraft Java ${config.minecraft.version} (Fabric). Windows and Linux launcher; the mod also runs in any Fabric launcher.`, "",
 		"## Pages", "",
-		`- [Features](${siteUrl}/features): ${config.counts.modules} free modules (HUD, PvP, performance, quality of life, server tools) and Velo+`,
+		`- [Features](${siteUrl}/features): ${config.counts.modules} free modules (HUD, PvP, performance, quality of life, server tools) and QRX_+`,
 		`- [Download](${siteUrl}/download): launcher for Windows (.exe) and Linux (.deb), mod jars for every version`,
-		`- [Store](${siteUrl}/store): cosmetic wings, cloaks and auras bought with Velo Coins`,
+		`- [Store](${siteUrl}/store): cosmetic wings, cloaks and auras bought with QRX_ Coins`,
 		`- [News](${siteUrl}/news): release notes`,
 		`- [FAQ](${siteUrl}/#faq)`, "",
 		"## Legal", "",

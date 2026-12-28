@@ -1,4 +1,4 @@
-//! `ui/ScreenStyleChoice`: Velo's menus or Minecraft's in the game (`config/velo-screens.json`), asked once.
+//! `ui/ScreenStyleChoice`: QRX_'s menus or Minecraft's in the game (`config/velo-screens.json`), asked once.
 
 use crate::{res, widgets};
 use serde_json::{Map, Value};
@@ -42,7 +42,7 @@ pub fn chosen() -> bool {
     read().get("chosen").and_then(Value::as_bool) == Some(true)
 }
 
-/// Every screen Velo (true) or vanilla (false); marks the question answered.
+/// Every screen QRX_ (true) or vanilla (false); marks the question answered.
 pub fn save(velo: bool) {
     let mut o = read();
     for key in KEYS {
@@ -100,7 +100,7 @@ fn card(ui: &mut Ui, velo: bool, title: &str, text: &str, selected: bool) -> Nod
 /// The two picture cards; `on_pick` gets the choice (already saved).
 pub fn cards(ui: &mut Ui, on_pick: Rc<dyn Fn(&mut Ui, bool)>) -> NodeId {
     let current = read().get("servers").and_then(Value::as_bool).unwrap_or(true);
-    let velo = card(ui, true, "Velo menus", "Glass cards, partner servers, favourites", current);
+    let velo = card(ui, true, "QRX_ menus", "Glass cards, partner servers, favourites", current);
     let vanilla = card(ui, false, "Minecraft menus", "The screens you know from vanilla", !current);
     let row = ui.hbox(14.0, &[velo, vanilla]);
     for (node, choice) in [(velo, true), (vanilla, false)] {
@@ -116,7 +116,7 @@ pub fn cards(ui: &mut Ui, on_pick: Rc<dyn Fn(&mut Ui, bool)>) -> NodeId {
     row
 }
 
-/// Once, for players who had Velo before the question existed. Closing it keeps Velo's menus.
+/// Once, for players who had QRX_ before the question existed. Closing it keeps QRX_'s menus.
 pub fn ask_once(ui: &mut Ui) {
     ask_once_then(ui, |_| {});
 }
@@ -130,14 +130,14 @@ pub fn ask_once_then(ui: &mut Ui, then: impl FnOnce(&mut Ui) + 'static) {
     }
     let sub = crate::screens::parts::mute(
         ui,
-        "The server list, world selection and every screen around them now come in Velo's look. Prefer Minecraft's own? Pick it here - you can switch any time in the game (R-Shift > Settings > Velo screens).",
+        "The server list, world selection and every screen around them now come in QRX_'s look. Prefer Minecraft's own? Pick it here - you can switch any time in the game (R-Shift > Settings > QRX_ screens).",
     );
     ui.set_wrap_text(sub, true);
     let cards = cards(ui, Rc::new(|_, _| {}));
     let done = crate::screens::parts::button(ui, "Done", crate::screens::parts::Kind::Primary, |_| {});
     let actions = crate::screens::parts::actions(ui, &[done]);
     let body = ui.vbox(16.0, &[sub, cards, actions]);
-    let sheet = crate::screens::parts::dialog(ui, "New: Velo menus everywhere", body, 640.0);
+    let sheet = crate::screens::parts::dialog(ui, "New: QRX_ menus everywhere", body, 640.0);
     let s = sheet.clone();
     ui.on_action(done, move |ui, _| s.close(ui));
     sheet.on_close(move |ui| {

@@ -16,7 +16,7 @@ import java.util.List;
 
 /**
  * Report a party member from voice: what it is, an optional note and - ticked by default, untick to leave it out -
- * the last 60 seconds of party voice the Velo relay holds in memory, so staff can hear what happened. Also offers to
+ * the last 60 seconds of party voice the QRX_ relay holds in memory, so staff can hear what happened. Also offers to
  * mute them right away.
  */
 public final class VoiceReportScreen extends VeloWindow {
@@ -72,7 +72,7 @@ public final class VoiceReportScreen extends VeloWindow {
 		int y = contentY();
 		int width = contentWidth();
 		if (sent) {
-			context.drawTextWithShadow(this.textRenderer, "Thanks - the Velo Client team will look at it.", x, y + 10, ThemeManager.active().text());
+			context.drawTextWithShadow(this.textRenderer, "Thanks - the QRX_ Client team will look at it.", x, y + 10, ThemeManager.active().text());
 			if (muteToo) {
 				context.drawTextWithShadow(this.textRenderer, "You won't hear " + name + " any more (Voice Chat > Players).", x, y + 24, VeloUi.muted());
 			}

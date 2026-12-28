@@ -1,5 +1,5 @@
 {
-  "title": "Velo Client 0.8.6: The Redstone Update",
+  "title": "QRX_ Client 0.8.6: The Redstone Update",
   "summary": "A full redstone editor in the game - holograms, wiring, stacking, a timeline and community schematics - plus Clips, Parties, Fly Speed, Phantom, server overlays and a much lighter launcher.",
   "tag": "Update",
   "version": "0.8.6",
@@ -51,7 +51,7 @@
     {
       "type": "callout",
       "style": "info",
-      "text": "**Community schematics** - share your builds with every Velo player: pick one of your schematics, it gets a preview picture automatically, add a title and tags, done. Browse **Recommended**, **New** and **Top**, upvote the good ones, and one click puts a schematic in your folder - ready for Velo or Litematica."
+      "text": "**Community schematics** - share your builds with every QRX_ player: pick one of your schematics, it gets a preview picture automatically, add a title and tags, done. Browse **Recommended**, **New** and **Top**, upvote the good ones, and one click puts a schematic in your folder - ready for QRX_ or Litematica."
     },
     {
       "type": "heading",
@@ -100,7 +100,7 @@
       "items": [
         "**Server Overlays** - Bed Wars teams and beds, generator timers, kills/finals and your session stats on 20 servers like Hypixel, Minemen, BlocksMC and CubeCraft.",
         "**Player Levels** - everyone in your game ranked by stars or level.",
-        "**Game Mode Presets** - a different Velo profile per game mode, switched automatically.",
+        "**Game Mode Presets** - a different QRX_ profile per game mode, switched automatically.",
         "**Chat** - stacked repeats, timestamps, your name highlighted with a ping, hidden keywords and longer history."
       ]
     },

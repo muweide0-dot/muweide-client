@@ -7,7 +7,7 @@ import org.spongepowered.asm.mixin.Mixin;
 /*import org.spongepowered.asm.mixin.gen.Accessor;
 *///?}
 
-/** Velo Turbo (26.2+): the vertex format a BufferBuilder writes, for the bulk glyph path ({@link TurboGlyphBulkMixin}). */
+/** QRX_ Turbo (26.2+): the vertex format a BufferBuilder writes, for the bulk glyph path ({@link TurboGlyphBulkMixin}). */
 //? if >=26.3 {
 /*@Mixin(com.mojang.blaze3d.vertex.BufferBuilder.class)
 public interface TurboGlyphFormatAccessor {

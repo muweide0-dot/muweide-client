@@ -79,7 +79,7 @@ public final class LocalCape {
 			equippedId = id;
 			lastEquipRead = System.currentTimeMillis();
 		} catch (IOException e) {
-			VeloLegacy.LOGGER.warn("Velo: couldn't save the cloak choice", e);
+			VeloLegacy.LOGGER.warn("QRX_: couldn't save the cloak choice", e);
 		}
 	}
 
@@ -218,7 +218,7 @@ public final class LocalCape {
 
 	/**
 	 * What the heartbeat publishes: a store cloak's item id, or {@code custom:<hash>} of your own picture (uploaded once;
-	 * the server refuses what you may not show, e.g. an animated one without Velo+). Background thread only.
+	 * the server refuses what you may not show, e.g. an animated one without QRX_+). Background thread only.
 	 */
 	public static String publishedId(String base, String token, String uuid) {
 		Bundle bundle = equipped(uuid);
@@ -257,7 +257,7 @@ public final class LocalCape {
 			}
 			if (status != 401 && status != 429 && status < 500) {
 				refused.add(key);
-				VeloLegacy.LOGGER.warn("Velo Network refused your cloak ({}): {}", status, response.body());
+				VeloLegacy.LOGGER.warn("QRX_ Network refused your cloak ({}): {}", status, response.body());
 			}
 		} catch (Exception e) {
 			VeloLegacy.LOGGER.debug("Cloak upload failed", e);

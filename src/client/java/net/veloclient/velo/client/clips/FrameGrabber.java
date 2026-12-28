@@ -47,7 +47,7 @@ final class FrameGrabber {
 			int format = image.getClass().getField("format").getInt(image);
 			if (format != loggedFormat) {
 				loggedFormat = format;
-				net.veloclient.velo.VeloClient.LOGGER.info("[Velo] clip frames from VulkanMod: image format {}", format);
+				net.veloclient.velo.VeloClient.LOGGER.info("[QRX_] clip frames from VulkanMod: image format {}", format);
 			}
 			return format == 44 || format == 50;
 		} catch (Throwable t) {
@@ -146,7 +146,7 @@ final class FrameGrabber {
 			return GPU_FREE.pop();
 		}
 		// 9 = USAGE_MAP_READ | USAGE_COPY_DST, exactly what vanilla's screenshot uses.
-		return com.mojang.blaze3d.systems.RenderSystem.getDevice().createBuffer(() -> "Velo clip frame", 9, (int) bytes); // int: 1.21.10's size is an int, widens on newer
+		return com.mojang.blaze3d.systems.RenderSystem.getDevice().createBuffer(() -> "QRX_ clip frame", 9, (int) bytes); // int: 1.21.10's size is an int, widens on newer
 		//?}
 	}
 
@@ -252,16 +252,16 @@ final class FrameGrabber {
 					scaled.close();
 				}
 				// 10 = USAGE_COPY_SRC | USAGE_RENDER_ATTACHMENT, like vanilla's Tracy frame capture target.
-				scaled = device.createTexture("Velo clip frame (scaled)", 10, texture.getFormat(), outW, outH, 1, 1);
+				scaled = device.createTexture("QRX_ clip frame (scaled)", 10, texture.getFormat(), outW, outH, 1, 1);
 				scaledView = device.createTextureView(scaled);
 			}
 			//? if >=26.4 {
-			/^try (var pass = encoder.createRenderPass(() -> "Velo clip downscale", net.minecraft.client.renderer.RenderPassLayouts.COLOR_ONLY, scaledView, java.util.Optional.empty())) {
+			/^try (var pass = encoder.createRenderPass(() -> "QRX_ clip downscale", net.minecraft.client.renderer.RenderPassLayouts.COLOR_ONLY, scaledView, java.util.Optional.empty())) {
 				com.mojang.blaze3d.systems.RenderSystem.bindDefaultUniforms(pass);
 				pass.setPipeline(com.mojang.blaze3d.systems.RenderSystem.getCompiledPipeline(net.minecraft.client.renderer.RenderPipelines.TRACY_BLIT,
 						net.minecraft.client.renderer.RenderPassLayouts.COLOR_ONLY.subpass(0)));
 			^///?} else {
-			try (var pass = encoder.createRenderPass(() -> "Velo clip downscale", scaledView, java.util.Optional.empty())) {
+			try (var pass = encoder.createRenderPass(() -> "QRX_ clip downscale", scaledView, java.util.Optional.empty())) {
 				com.mojang.blaze3d.systems.RenderSystem.bindDefaultUniforms(pass);
 				pass.setPipeline(com.mojang.blaze3d.systems.RenderSystem.getCompiledPipeline(net.minecraft.client.renderer.RenderPipelines.TRACY_BLIT));
 			//?}
@@ -283,10 +283,10 @@ final class FrameGrabber {
 					scaled.close();
 				}
 				// 10 = USAGE_COPY_SRC | USAGE_RENDER_ATTACHMENT, like vanilla's Tracy frame capture target.
-				scaled = device.createTexture("Velo clip frame (scaled)", 10, texture.getFormat(), outW, outH, 1, 1);
+				scaled = device.createTexture("QRX_ clip frame (scaled)", 10, texture.getFormat(), outW, outH, 1, 1);
 				scaledView = device.createTextureView(scaled);
 			}
-			try (var pass = encoder.createRenderPass(() -> "Velo clip downscale", scaledView, java.util.Optional.empty())) {
+			try (var pass = encoder.createRenderPass(() -> "QRX_ clip downscale", scaledView, java.util.Optional.empty())) {
 				pass.setPipeline(net.minecraft.client.renderer.RenderPipelines.TRACY_BLIT);
 				pass.bindTexture("InSampler", client.gameRenderer.mainRenderTarget().getColorTextureView(),
 						com.mojang.blaze3d.systems.RenderSystem.getSamplerCache().getClampToEdge(com.mojang.blaze3d.textures.FilterMode.LINEAR));
@@ -392,7 +392,7 @@ final class FrameGrabber {
 	*///?}
 
 	private static final java.util.concurrent.ExecutorService COPIER = java.util.concurrent.Executors.newSingleThreadExecutor(r -> {
-		Thread thread = new Thread(r, "Velo clip frame copy");
+		Thread thread = new Thread(r, "QRX_ clip frame copy");
 		thread.setDaemon(true);
 		return thread;
 	});

@@ -27,7 +27,7 @@ import java.util.concurrent.Executors;
 import java.util.function.Consumer;
 
 /**
- * "Share as code" (a profile becomes VELO-7XK2Q9 - big, copied, ready to post) and "Add from code" (paste a code, see
+ * "Share as code" (a profile becomes QRX_-7XK2Q9 - big, copied, ready to post) and "Add from code" (paste a code, see
  * what's in it, get the same profile).
  */
 public final class ProfileCodeDialog {
@@ -117,7 +117,7 @@ public final class ProfileCodeDialog {
 		Label title = new Label("Add a profile from a code");
 		title.getStyleClass().add("error-dialog-title");
 		TextField field = new TextField();
-		field.setPromptText("VELO-7XK2Q9");
+		field.setPromptText("QRX_-7XK2Q9");
 		field.getStyleClass().add("share-code-field");
 		Button look = new Button("Look up");
 		look.getStyleClass().add("primary-button");

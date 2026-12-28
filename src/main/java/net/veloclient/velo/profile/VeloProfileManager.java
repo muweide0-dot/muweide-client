@@ -37,7 +37,7 @@ public final class VeloProfileManager {
 
 	/**
 	 * Which saved profile this game uses. A launcher profile made since 1.1.1 has its own marker in its folder
-	 * ({@code velo/active-profile.json}, written by the Velo launcher), so a new profile starts with Velo's defaults
+	 * ({@code velo/active-profile.json}, written by the QRX_ launcher), so a new profile starts with QRX_'s defaults
 	 * instead of taking over another profile's modules (recoloured hearts, 1.8 animations...). Older profiles have
 	 * none and keep sharing the global one, as before.
 	 */
@@ -154,7 +154,7 @@ public final class VeloProfileManager {
 		try {
 			save(profile);
 		} catch (RuntimeException e) {
-			org.slf4j.LoggerFactory.getLogger("velo-client").warn("Couldn't save the Velo profile", e);
+			org.slf4j.LoggerFactory.getLogger("velo-client").warn("Couldn't save the QRX_ profile", e);
 		}
 	}
 

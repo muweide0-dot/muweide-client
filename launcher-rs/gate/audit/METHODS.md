@@ -55,10 +55,10 @@ Every Java method the name audit (`methods.py`) found without a snake_case twin,
 | `homeNewsCard`@2862 | 11 | same | home/news.rs home_lead_card |  |
 | `homePlayerStage`@2879 | 138 | same | home/mod.rs player_stage, home_player::attach | 700 ms first-time delay, key cache, tour skin/name all present |
 | `playHomeEmote`@3023 | 9 | same | home_player::play_emote |  |
-| `refreshHomeTag`@3034 | 15 | fixed | home/mod.rs refresh_tag, app.rs on_plus_change | was missing: a Velo+ change (badge, Name Style) now swaps the Home name tag, cross-faded 260 ms |
+| `refreshHomeTag`@3034 | 15 | fixed | home/mod.rs refresh_tag, app.rs on_plus_change | was missing: a QRX_+ change (badge, Name Style) now swaps the Home name tag, cross-faded 260 ms |
 | `refreshHomePlayer`@3051 | 31 | same | home_player::refresh |  |
 | `showCustomize`@3094 | 64 | same | screens/customize.rs show | host: theme editor, glass darkness (v - 0.15) / 0.7, Plus gate |
-| `homeBackgroundRow`@3160 | 90 | same | screens/settings.rs background_row | pick saves backdrop + backdropPicked, applies, re-runs the page; custom needs Velo+ (else the Plus page), file filter, cancel keeps an existing custom picture, error toast |
+| `homeBackgroundRow`@3160 | 90 | same | screens/settings.rs background_row | pick saves backdrop + backdropPicked, applies, re-runs the page; custom needs QRX_+ (else the Plus page), file filter, cancel keeps an existing custom picture, error toast |
 | `buildHomeHero`@3252 | 121 | dead |  | deadcode.py: nothing calls it |
 | `heroStat`@3375 | 18 | dead |  | deadcode.py: nothing calls it |
 | `fillVeloLiveStats`@3406 | 26 | dead |  | deadcode.py: nothing calls it |
@@ -160,7 +160,7 @@ Every Java method the name audit (`methods.py`) found without a snake_case twin,
 | Java | lines | verdict | Rust | note |
 |---|---|---|---|---|
 | `openCoins`@38 | 2 | same | item_pages.rs | Host default; LauncherApp.showCoins |
-| `settingsPanel`@92 | 89 | same | screens/store/item_pages.rs aura_settings_panel, colour_swatches | read: slider text + live update, settings written on mouse / key release, swatch border, Velo colour picker as custom colour |
+| `settingsPanel`@92 | 89 | same | screens/store/item_pages.rs aura_settings_panel, colour_swatches | read: slider text + live update, settings written on mouse / key release, swatch border, QRX_ colour picker as custom colour |
 
 ## ui/AuraFx.java
 

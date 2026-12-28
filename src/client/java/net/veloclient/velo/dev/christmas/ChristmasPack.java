@@ -3,7 +3,7 @@ package net.veloclient.velo.dev.christmas;
 import net.veloclient.velo.VeloClient;
 
 /**
- * The Christmas texture pack ("Velo Christmas", built from tools/christmas_pack): snowy grass, dirt, leaves, flowers and
+ * The Christmas texture pack ("QRX_ Christmas", built from tools/christmas_pack): snowy grass, dirt, leaves, flowers and
  * water, present chests, candy and food, lights on tools and weapons, festive armor and paintings. It ships inside the
  * mod as a built-in pack; Christmas Mode selects it while it is on (and its "Texture Pack" toggle is), and the player can
  * still turn the pack off in the module.
@@ -23,17 +23,17 @@ public final class ChristmasPack {
 			/*net.fabricmc.loader.api.FabricLoader.getInstance().getModContainer("velo-client").ifPresent(container ->
 					net.fabricmc.fabric.api.resource.v1.ResourceLoader.registerBuiltinPack(
 							net.minecraft.resources.Identifier.fromNamespaceAndPath("velo-client", NAME), container,
-							net.minecraft.network.chat.Component.literal("Velo Christmas"),
+							net.minecraft.network.chat.Component.literal("QRX_ Christmas"),
 							net.fabricmc.fabric.api.resource.v1.pack.PackActivationType.NORMAL));
 			*///?} else {
 			net.fabricmc.loader.api.FabricLoader.getInstance().getModContainer("velo-client").ifPresent(container ->
 					net.fabricmc.fabric.api.resource.ResourceManagerHelper.registerBuiltinResourcePack(
 							net.minecraft.util.Identifier.of("velo-client", NAME), container,
-							net.minecraft.text.Text.literal("Velo Christmas"),
+							net.minecraft.text.Text.literal("QRX_ Christmas"),
 							net.fabricmc.fabric.api.resource.ResourcePackActivationType.NORMAL));
 			//?}
 		} catch (RuntimeException | LinkageError e) {
-			VeloClient.LOGGER.warn("Velo Christmas: the built-in texture pack can't be registered ({})", e.toString());
+			VeloClient.LOGGER.warn("QRX_ Christmas: the built-in texture pack can't be registered ({})", e.toString());
 			return;
 		}
 		net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents.END_CLIENT_TICK.register(client -> tick());
@@ -96,7 +96,7 @@ public final class ChristmasPack {
 			//?}
 			return true;
 		} catch (RuntimeException e) {
-			VeloClient.LOGGER.error("Velo Christmas: couldn't switch the texture pack", e);
+			VeloClient.LOGGER.error("QRX_ Christmas: couldn't switch the texture pack", e);
 			return true;
 		}
 	}

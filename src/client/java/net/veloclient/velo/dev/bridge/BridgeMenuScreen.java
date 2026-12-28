@@ -23,10 +23,10 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * A server menu (Velo Bridge) as a real Velo window: text, dividers, buttons, list entries with an item icon and a
+ * A server menu (QRX_ Bridge) as a real QRX_ window: text, dividers, buttons, list entries with an item icon and a
  * detail line, input fields, toggles and sliders. Clicking a button or entry sends {@code menu_action} with every
  * field's value; the server decides what happens (often it closes or swaps the menu). The window says which server it
- * comes from, so it can't pass for Velo's own.
+ * comes from, so it can't pass for QRX_'s own.
  */
 final class BridgeMenuScreen extends VeloWindow {
 
@@ -192,7 +192,7 @@ final class BridgeMenuScreen extends VeloWindow {
 
 	private DrawContext currentContext;
 
-	/** Server menus in Velo's UI font (the glass windows' look), not Minecraft's pixel font. */
+	/** Server menus in QRX_'s UI font (the glass windows' look), not Minecraft's pixel font. */
 	private void drawText(String s, int x, int y, int color) {
 		MenuKit.text(currentContext, this.textRenderer, MenuKit.ui(s), x, y, color);
 	}
@@ -215,7 +215,7 @@ final class BridgeMenuScreen extends VeloWindow {
 		}
 	}
 
-	/** Server text may carry &-colour codes; Velo windows use their own colours. */
+	/** Server text may carry &-colour codes; QRX_ windows use their own colours. */
 	private static String plain(String s) {
 		return s == null ? "" : s.replaceAll("[&§][0-9a-fk-orA-FK-OR]", "");
 	}

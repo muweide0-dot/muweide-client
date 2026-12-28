@@ -86,18 +86,18 @@ public final class VkGpuDevice implements GpuDeviceBackend {
 		int max = getMaxTextureSize();
 		GLFW.glfwSetWindowSizeLimits(window, -1, -1, max, max);
 
-		GpuBuffer zeros = createBuffer(() -> "Velo zero uniform", GpuBuffer.USAGE_UNIFORM | GpuBuffer.USAGE_MAP_WRITE, 1L << 16);
+		GpuBuffer zeros = createBuffer(() -> "QRX_ zero uniform", GpuBuffer.USAGE_UNIFORM | GpuBuffer.USAGE_MAP_WRITE, 1L << 16);
 		MemoryUtil.memSet(((VkGpuBuffer) zeros).homeAddress(), 0, 1L << 16);
 		zeroUniform = zeros.slice();
 		VkGpuSampler sampler = (VkGpuSampler) createSampler(AddressMode.CLAMP_TO_EDGE, AddressMode.CLAMP_TO_EDGE, FilterMode.NEAREST,
 				FilterMode.NEAREST, 1, OptionalDouble.empty());
-		blank = new VkRenderPassImpl.Texture(whole(createTexture("Velo blank", GpuTexture.USAGE_TEXTURE_BINDING, TextureFormat.RGBA8,
+		blank = new VkRenderPassImpl.Texture(whole(createTexture("QRX_ blank", GpuTexture.USAGE_TEXTURE_BINDING, TextureFormat.RGBA8,
 				1, 1, 1, 1)), sampler);
-		blankCube = new VkRenderPassImpl.Texture(whole(createTexture("Velo blank cube",
+		blankCube = new VkRenderPassImpl.Texture(whole(createTexture("QRX_ blank cube",
 				GpuTexture.USAGE_TEXTURE_BINDING | GpuTexture.USAGE_CUBEMAP_COMPATIBLE, TextureFormat.RGBA8, 1, 1, 6, 1)), sampler);
-		blankVolume = new VkRenderPassImpl.Texture(whole(createTexture("Velo blank volume", GpuTexture.USAGE_TEXTURE_BINDING, TextureFormat.RGBA8,
+		blankVolume = new VkRenderPassImpl.Texture(whole(createTexture("QRX_ blank volume", GpuTexture.USAGE_TEXTURE_BINDING, TextureFormat.RGBA8,
 				VK_FORMAT_R8G8B8A8_UNORM, 4, 1, 1, 2, 1, 1, false)), sampler);
-		blankStorage = whole(createTexture("Velo blank storage", GpuTexture.USAGE_TEXTURE_BINDING, TextureFormat.RGBA8,
+		blankStorage = whole(createTexture("QRX_ blank storage", GpuTexture.USAGE_TEXTURE_BINDING, TextureFormat.RGBA8,
 				VK_FORMAT_R8G8B8A8_UNORM, 4, 1, 1, 1, 1, 1, true));
 	}
 
@@ -193,7 +193,7 @@ public final class VkGpuDevice implements GpuDeviceBackend {
 
 	/**
 	 * A texture in any Vulkan format: the game sees {@code nominal} as its format, {@code vkFormat} is what the image
-	 * really holds (Velo's own float and multi-channel targets, see {@link VeloVkExtras}).
+	 * really holds (QRX_'s own float and multi-channel targets, see {@link VeloVkExtras}).
 	 */
 	VkGpuTexture createTexture(String label, int usage, TextureFormat format, int vkFormat, int texelSize, int width, int height,
 			int depthOrLayers, int mipLevels) {

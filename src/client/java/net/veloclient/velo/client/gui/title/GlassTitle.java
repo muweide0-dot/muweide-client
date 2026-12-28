@@ -184,7 +184,7 @@ final class GlassTitle {
 		int lx = left - Math.round(travel * (1 - enter));
 		PAINT.add(() -> {
 			MenuKit.logo(context, lx, Math.round(logoCy - logo / 2f), logo);
-			TitleMenu.d1Text(context, renderer, font("VELO", "velo"), lx + logo + m(19), logoCy, 43, white, 7);
+			TitleMenu.d1Text(context, renderer, font("QRX_", "velo"), lx + logo + m(19), logoCy, 43, white, 7);
 		});
 		TitleMenu.placeLogoSpot(left, Math.round(logoCy - logo / 2f), logo);
 
@@ -377,7 +377,7 @@ final class GlassTitle {
 
 		// ---- versions ----
 		String mc = FabricLoader.getInstance().getModContainer("minecraft").map(c -> c.getMetadata().getVersion().getFriendlyString()).orElse("");
-		Text versions = font("Minecraft " + mc + " · Velo", "small");
+		Text versions = font("Minecraft " + mc + " · QRX_", "small");
 		PAINT.add(() -> text(context, renderer, versions, left, height - m(32) - m(7), 14, 0x80FFFFFF));
 
 		if (TitleMenu.copyright != null && !essential) {

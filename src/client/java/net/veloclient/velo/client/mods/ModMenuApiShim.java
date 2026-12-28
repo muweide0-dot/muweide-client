@@ -12,10 +12,10 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 
 /**
- * Velo replaces Mod Menu: mods hand their settings screens to Mod Menu through its small API (a {@code "modmenu"}
+ * QRX_ replaces Mod Menu: mods hand their settings screens to Mod Menu through its small API (a {@code "modmenu"}
  * entrypoint implementing {@code com.terraformersmc.modmenu.api.ModMenuApi}). Without Mod Menu installed those classes
  * don't exist, so the entrypoints can't even load. This writes the same API - interfaces only, with Mod Menu's default
- * methods - into a folder and adds it to the game's class path, so Velo's Mods page can open every mod's settings.
+ * methods - into a folder and adds it to the game's class path, so QRX_'s Mods page can open every mod's settings.
  *
  * <p>The classes are generated at start (ASM) with the game's runtime class names for Screen and Text, so the same
  * code works on every Minecraft version. With the real Mod Menu installed this does nothing at all.
@@ -50,9 +50,9 @@ public final class ModMenuApiShim {
 			net.fabricmc.loader.impl.launch.FabricLauncherBase.getLauncher().addToClassPath(dir);
 			installed = true;
 			net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientLifecycleEvents.CLIENT_STARTED.register(client ->
-					VeloClient.LOGGER.info("Velo Mods: Mod Menu API served by Velo - {} mods bring a settings screen", ModConfigs.settingsCount()));
+					VeloClient.LOGGER.info("QRX_ Mods: Mod Menu API served by QRX_ - {} mods bring a settings screen", ModConfigs.settingsCount()));
 		} catch (Throwable e) {
-			VeloClient.LOGGER.warn("Velo: couldn't provide the Mod Menu API - mods' settings buttons stay hidden", e);
+			VeloClient.LOGGER.warn("QRX_: couldn't provide the Mod Menu API - mods' settings buttons stay hidden", e);
 		}
 	}
 
@@ -124,7 +124,7 @@ public final class ModMenuApiShim {
 	}
 
 	/**
-	 * {@code interface ModMenuApi} with Mod Menu's defaults; its static helpers open Velo's Mods page instead
+	 * {@code interface ModMenuApi} with Mod Menu's defaults; its static helpers open QRX_'s Mods page instead
 	 * ({@link ModConfigs#openModsScreen}).
 	 */
 	private static byte[] api(String sd, String td) {

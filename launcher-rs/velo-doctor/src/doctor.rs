@@ -322,7 +322,7 @@ pub fn changes_since_good(ctx: &Context, instance: &Instance) -> Option<String> 
 fn sudden_exit(ctx: &Context, snapshot: &Snapshot, exit_code: i32) -> Issue {
     let mut fixes = Vec::new();
     let other = if snapshot.graphics_api == graphics::OPENGL { graphics::VULKAN } else { graphics::OPENGL };
-    // (1.21.11 has Vulkan only with Velo's own renderer in its jar)
+    // (1.21.11 has Vulkan only with QRX_'s own renderer in its jar)
     if graphics::supported(mc(&snapshot.instance)) && (other == graphics::OPENGL || graphics::available(&ctx.env, mc(&snapshot.instance))) {
         fixes.push(Fix::new(
             format!("Switch to {}", if other == graphics::OPENGL { "OpenGL" } else { "Vulkan" }),

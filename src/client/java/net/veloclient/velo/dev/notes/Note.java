@@ -6,7 +6,7 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * One World Note, as the client keeps it - the same fields the Velo server stores for shared notes. Private notes
+ * One World Note, as the client keeps it - the same fields the QRX_ server stores for shared notes. Private notes
  * ({@link #local}) never leave this PC; they carry their picture inline ({@link #png}).
  */
 public final class Note {
@@ -65,7 +65,7 @@ public final class Note {
 	/** "owner", "everyone" or "picked" ({@link #editors} may edit and draw too). */
 	public String edit = "owner";
 	public List<String> editors = new ArrayList<>();
-	/** "note" (text, checklist, extras), "image" (only a picture) or "board" (only a whiteboard). Picture and board are Velo+. */
+	/** "note" (text, checklist, extras), "image" (only a picture) or "board" (only a whiteboard). Picture and board are QRX_+. */
 	public String kind = "note";
 	public List<String> mentions = new ArrayList<>();
 
@@ -77,12 +77,12 @@ public final class Note {
 		return "board".equals(kind);
 	}
 
-	/** Pictures, picture notes and whiteboards are Velo+ (people a note is shared with can still draw on it). */
+	/** Pictures, picture notes and whiteboards are QRX_+ (people a note is shared with can still draw on it). */
 	public static boolean plus() {
 		return net.veloclient.velo.client.network.StoreClient.plus();
 	}
 
-	/** Whether the server you're on lets pictures / whiteboards show (Velo Bridge plugin settings). */
+	/** Whether the server you're on lets pictures / whiteboards show (QRX_ Bridge plugin settings). */
 	public static boolean imagesHere() {
 		return net.veloclient.velo.dev.bridge.VeloBridgeClient.notesImages();
 	}
@@ -111,7 +111,7 @@ public final class Note {
 		return (int) checks.stream().filter(c -> c.done).count();
 	}
 
-	/** Shared with anyone (lives on the Velo server). */
+	/** Shared with anyone (lives on the QRX_ server). */
 	public boolean shared() {
 		return !local;
 	}

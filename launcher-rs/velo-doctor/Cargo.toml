@@ -2,7 +2,7 @@
 name = "velo-doctor"
 version = "0.1.0"
 edition = "2021"
-description = "Velo Doctor: finds, explains and fixes crashes, with the same findings as the Java launcher"
+description = "QRX_ Doctor: finds, explains and fixes crashes, with the same findings as the Java launcher"
 
 [dependencies]
 velo-core = { path = "../velo-core" }

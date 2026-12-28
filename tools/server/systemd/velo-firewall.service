@@ -1,5 +1,5 @@
 [Unit]
-Description=Velo host firewall (inbound to this machine only; Docker's own rules are untouched)
+Description=QRX_ host firewall (inbound to this machine only; Docker's own rules are untouched)
 After=network-pre.target docker.service
 Wants=network-pre.target
 

@@ -1,5 +1,5 @@
 {
-  "title": "Velo Client 0.9.1",
+  "title": "QRX_ Client 0.9.1",
   "summary": "Import from Lunar, Feather & co, party live locations and voice groups, /velo commands, vanilla-style recoloured hearts, a smarter world map, new Future capes, wings and a Hologram aura - and a long list of fixes.",
   "tag": "Update",
   "version": "0.9.1",
@@ -17,7 +17,7 @@
     },
     {
       "type": "text",
-      "text": "Press **Switch from another client** at the top of Home: pick where you're coming from - Lunar, Feather, NoRisk, the Modrinth App, Prism / MultiMC, CurseForge or the vanilla launcher (the ones on your PC light up), tick what to bring - **keybinds and settings**, **servers**, **Fabric mods** (fetched from Modrinth in the right version), **configs**, **resource packs**, **shaders** and **worlds** - and press **Bring it over**. New to Velo? The launcher offers it on your very first start."
+      "text": "Press **Switch from another client** at the top of Home: pick where you're coming from - Lunar, Feather, NoRisk, the Modrinth App, Prism / MultiMC, CurseForge or the vanilla launcher (the ones on your PC light up), tick what to bring - **keybinds and settings**, **servers**, **Fabric mods** (fetched from Modrinth in the right version), **configs**, **resource packs**, **shaders** and **worlds** - and press **Bring it over**. New to QRX_? The launcher offers it on your very first start."
     },
     {
       "type": "image",
@@ -48,7 +48,7 @@
     },
     {
       "type": "text",
-      "text": "`/velo plus` shows how much Velo+ you have left, `/velo coins` your coins, `/velo store`, `/velo map`, `/velo friends`, `/velo waypoint <name>` posts a waypoint in chat, plus `/phantom` and `/flyspeed <amount>` (only when the server doesn't have those commands itself). Everything tab-completes."
+      "text": "`/velo plus` shows how much QRX_+ you have left, `/velo coins` your coins, `/velo store`, `/velo map`, `/velo friends`, `/velo waypoint <name>` posts a waypoint in chat, plus `/phantom` and `/flyspeed <amount>` (only when the server doesn't have those commands itself). Everything tab-completes."
     },
     {
       "type": "heading",
@@ -70,7 +70,7 @@
     },
     {
       "type": "text",
-      "text": "The custom bars now default to **Vanilla Recolored** - the real vanilla icons in your colour (the old look is still there as *Velo Style*). Hearts update instantly again, and **AppleSkin**'s food preview shows with custom bars. Enemy hunger estimates reset when a server heals and feeds everyone between rounds."
+      "text": "The custom bars now default to **Vanilla Recolored** - the real vanilla icons in your colour (the old look is still there as *QRX_ Style*). Hearts update instantly again, and **AppleSkin**'s food preview shows with custom bars. Enemy hunger estimates reset when a server heals and feeds everyone between rounds."
     },
     {
       "type": "heading",
@@ -78,7 +78,7 @@
     },
     {
       "type": "text",
-      "text": "The Neon collection is now the **Future** collection, with new **Sci-Fi Circuit Wings**, two new capes - **Circuit** and **Holo Grid** - and the **Hologram** aura. **Pearl**, **Kintsugi** and **Heaven** were redrawn so they're no longer washed-out white, and every Velo cape now shows crisply on your **elytra**."
+      "text": "The Neon collection is now the **Future** collection, with new **Sci-Fi Circuit Wings**, two new capes - **Circuit** and **Holo Grid** - and the **Hologram** aura. **Pearl**, **Kintsugi** and **Heaven** were redrawn so they're no longer washed-out white, and every QRX_ cape now shows crisply on your **elytra**."
     },
     {
       "type": "image",
@@ -106,7 +106,7 @@
       "type": "list",
       "items": [
         "**Report** someone from a friend chat or party chat - pick what happened (spam, scam, insults...), add a note and, only if you tick the box, the recent messages. Chats aren't watched by anyone, so chat at your own risk - but the team reads every report.",
-        "The Velo team (with the new **Velo Staff** cape) can hide inappropriate custom capes and ban players from friends, custom capes or parties."
+        "The QRX_ team (with the new **QRX_ Staff** cape) can hide inappropriate custom capes and ban players from friends, custom capes or parties."
       ]
     },
     {
@@ -126,7 +126,7 @@
       "items": [
         "**Search** profiles and servers right on the Home screen.",
         "Your profile page shows your player wearing your cosmetics; 3D skin layers now load for every skin (legacy and HD skins too).",
-        "Velo+ members can choose whether the **+** shows on their badge.",
+        "QRX_+ members can choose whether the **+** shows on their badge.",
         "New installs get a ready-to-play **26.2 profile**, and new profiles get **Wavey Capes** for nicer cape physics.",
         "Servers on another port: typing `host:port` in the address now just works, and SRV records are followed.",
         "You no longer show as online when the launcher sits in the background while you play another client.",

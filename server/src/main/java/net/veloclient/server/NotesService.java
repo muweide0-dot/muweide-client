@@ -51,7 +51,7 @@ final class NotesService {
 	static final int BOARD_W = 256;
 	static final int BOARD_H = 160;
 	static final Set<String> STYLES = Set.of("paper", "sticky", "glass", "sign", "neon");
-	/** "note" (text, checklist, extras), "image" (only a picture) or "board" (only a whiteboard). The last two are Velo+. */
+	/** "note" (text, checklist, extras), "image" (only a picture) or "board" (only a whiteboard). The last two are QRX_+. */
 	static final Set<String> KINDS = Set.of("note", "image", "board");
 
 	private static final RateLimiter.Window[] CREATE_LIMIT = {new RateLimiter.Window(15, 600_000), new RateLimiter.Window(60, 86_400_000)};
@@ -136,7 +136,7 @@ final class NotesService {
 	private final Map<String, Long> lastMention = new HashMap<>();
 	private volatile boolean dirty;
 
-	/** Whether a player has Velo+ (pictures and picture / whiteboard notes are Velo+). */
+	/** Whether a player has QRX_+ (pictures and picture / whiteboard notes are QRX_+). */
 	private final java.util.function.Predicate<String> plus;
 
 	NotesService(Path dataDir, SocialService social, PartyService parties, ModerationService moderation, java.util.function.Predicate<String> plus) {
@@ -326,7 +326,7 @@ final class NotesService {
 		boolean owner = note.owner.equals(me);
 		if (in.kind != null && (created || owner) && KINDS.contains(in.kind) && !in.kind.equals(note.kind)) {
 			if (!"note".equals(in.kind) && !plus.test(me)) {
-				throw new ApiError(403, "Picture and whiteboard notes are part of Velo+");
+				throw new ApiError(403, "Picture and whiteboard notes are part of QRX_+");
 			}
 			note.kind = in.kind;
 		}
@@ -481,8 +481,8 @@ final class NotesService {
 			throw new ApiError(403, "Only " + note.ownerName + " can draw on this note");
 		}
 		if (!plus.test(note.owner)) {
-			// The owner's Velo+ carries the board - people it's shared with draw along for free.
-			throw new ApiError(403, "Whiteboards are part of Velo+");
+			// The owner's QRX_+ carries the board - people it's shared with draw along for free.
+			throw new ApiError(403, "Whiteboards are part of QRX_+");
 		}
 		limit(me, "notes-board", BOARD_LIMIT);
 		if (clear) {
@@ -568,7 +568,7 @@ final class NotesService {
 			throw new ApiError(403, "Only " + note.ownerName + " can change the picture");
 		}
 		if (png != null && !plus.test(me)) {
-			throw new ApiError(403, "Pictures on notes are part of Velo+");
+			throw new ApiError(403, "Pictures on notes are part of QRX_+");
 		}
 		limit(me, "notes-image", IMAGE_LIMIT);
 		Path path = images.resolve(note.id + ".png");

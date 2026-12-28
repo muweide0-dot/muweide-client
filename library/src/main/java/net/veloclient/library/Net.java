@@ -17,7 +17,7 @@ import java.util.concurrent.ConcurrentHashMap;
  */
 final class Net {
 
-	static final String UA = "VeloLibrary/1.0 (+https://velo-client.com/library)";
+	static final String UA = "VeloLibrary/1.0 (+https://qrx.invalid/library)";
 	private static final HttpClient HTTP = HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(5))
 			.followRedirects(HttpClient.Redirect.NORMAL).build();
 

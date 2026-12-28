@@ -31,7 +31,7 @@ fn update(ui: &mut Ui, card: &Rc<Card>) {
         State::NotInstalled => "Not in this profile - Addons are opt-in: add them with one click (then kept up to date automatically).",
         State::Enabled => "In this profile and switched on.",
         State::Disabled => "In this profile, switched off.",
-        State::Mismatch => "Waiting for Addons that fit this profile's Velo Client - they switch on by themselves once they're out.",
+        State::Mismatch => "Waiting for Addons that fit this profile's QRX_ Client - they switch on by themselves once they're out.",
     }
     .to_string();
     if let Some(p) = card.problem.borrow().as_ref() {
@@ -46,7 +46,7 @@ fn update(ui: &mut Ui, card: &Rc<Card>) {
                 if ui.exists(c.detail) && plus_addons::state(&c.mods) == State::Mismatch {
                     ui.set_text(
                         c.detail,
-                        &format!("Waiting: the newest Addons are built for Velo Client {wants}, this profile has {has}. They switch on by themselves once matching Addons are out."),
+                        &format!("Waiting: the newest Addons are built for QRX_ Client {wants}, this profile has {has}. They switch on by themselves once matching Addons are out."),
                     );
                 }
             }

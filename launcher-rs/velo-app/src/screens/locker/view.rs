@@ -73,7 +73,7 @@ struct State {
     wheel_slot: usize,
     selected_skin: Option<String>,
     cape_filter: usize,
-    /// 0 Velo Cloaks, 1 My Uploads, 2 Community.
+    /// 0 QRX_ Cloaks, 1 My Uploads, 2 Community.
     cape_tab: usize,
     /// Your uploads from the server (None = load them), and Community for "sort|query".
     uploads: Option<Vec<cloak_uploads::Upload>>,
@@ -1006,7 +1006,7 @@ fn slots_grid(ui: &mut Ui, page: NodeId) -> NodeId {
                 s.pending_slide = if target > s.slot { 1 } else { -1 };
                 s.slot = target;
             }
-            // the groups sort the Velo cloaks
+            // the groups sort the QRX_ cloaks
             if sub.is_some() && target == Slot::Cape {
                 s.cape_tab = 0;
             }
@@ -1298,7 +1298,7 @@ fn stage(ui: &mut Ui, page: NodeId) -> NodeId {
         let sign_in = muted(ui, "Sign in to see everything on your own skin");
         ui.add(viewer_box, sign_in);
     } else {
-        let synced = widgets::label(ui, "Synced \u{b7} other Velo players see this", &["v-small", "v-synced"]);
+        let synced = widgets::label(ui, "Synced \u{b7} other QRX_ players see this", &["v-small", "v-synced"]);
         ui.set_min_width(synced, USE_PREF_SIZE);
         // on a narrow stage the look toggle needs the room
         ui.set_visible(synced, false);
@@ -1726,7 +1726,7 @@ fn wings_viewer(ui: &mut Ui, boxed: NodeId, bottom: NodeId) {
 
 fn badge_title(badge: &str) -> &'static str {
     match badge {
-        "plus" => "Velo+",
+        "plus" => "QRX_+",
         "og" => "OG",
         "creator" => "Creator",
         "owner" => "Owner",
@@ -1736,7 +1736,7 @@ fn badge_title(badge: &str) -> &'static str {
         "tester" => "Tester",
         "luckysmp" => "LuckySMP",
         "mythicempire" => "MythicEmpire",
-        _ => "Velo",
+        _ => "QRX_",
     }
 }
 
@@ -1762,7 +1762,7 @@ fn number_chip(ui: &mut Ui, number: usize) -> NodeId {
     chip
 }
 
-/// A third pick takes the second slot; a worn one comes off (never the last: plain Velo stays).
+/// A third pick takes the second slot; a worn one comes off (never the last: plain QRX_ stays).
 fn toggle_badge(badge: &'static str, plus: bool) {
     let mut worn = widgets::worn_badges(plus);
     let mut fresh = None;
@@ -1795,14 +1795,14 @@ fn badge_panel(ui: &mut Ui, page: NodeId) -> NodeId {
     // the team card stands for whichever place on the team you have
     let team = staff.filter(|level| *level != "tester");
     let cards: [(&'static str, &str, &str); 8] = [
-        ("velo", "Velo", "Everyone on Velo"),
-        ("plus", "Velo+", if plus { "Your membership" } else { "With Velo+" }),
+        ("velo", "QRX_", "Everyone on QRX_"),
+        ("plus", "QRX_+", if plus { "Your membership" } else { "With QRX_+" }),
         ("og", "OG", if may("og") { "First two weeks" } else { "For the first players" }),
-        ("creator", "Creator", if may("creator") { "Velo creator" } else { "For Velo creators" }),
-        (team.unwrap_or("helper"), team.map_or("Team", badge_title), if team.is_some() { "Velo team" } else { "For the Velo team" }),
-        ("tester", "Tester", if may("tester") { "You test Velo" } else { "For Velo testers" }),
-        ("luckysmp", "LuckySMP", if may("luckysmp") { "Velo partner" } else { "Play 10 min on luckysmp.net" }),
-        ("mythicempire", "MythicEmpire", if may("mythicempire") { "Velo partner" } else { "Play 10 min on mythicempire.de" }),
+        ("creator", "Creator", if may("creator") { "QRX_ creator" } else { "For QRX_ creators" }),
+        (team.unwrap_or("helper"), team.map_or("Team", badge_title), if team.is_some() { "QRX_ team" } else { "For the QRX_ team" }),
+        ("tester", "Tester", if may("tester") { "You test QRX_" } else { "For QRX_ testers" }),
+        ("luckysmp", "LuckySMP", if may("luckysmp") { "QRX_ partner" } else { "Play 10 min on luckysmp.net" }),
+        ("mythicempire", "MythicEmpire", if may("mythicempire") { "QRX_ partner" } else { "Play 10 min on mythicempire.de" }),
     ];
     let owned = cards.iter().filter(|c| may(c.0)).count();
     let panel = panel_shell(ui, "Badges", owned, &[]);
@@ -2124,7 +2124,7 @@ fn upload_cape(ui: &mut Ui, page: NodeId) {
     });
 }
 
-const CAPE_TABS: [&str; 3] = ["Velo Cloaks", "My Uploads", "Community"];
+const CAPE_TABS: [&str; 3] = ["QRX_ Cloaks", "My Uploads", "Community"];
 
 /// Loads (and syncs) your uploads once per Locker visit; the page redraws when they're in.
 fn ensure_uploads(ui: &mut Ui, page: NodeId) {
@@ -2180,7 +2180,7 @@ fn ensure_community(ui: &mut Ui, page: NodeId) {
     });
 }
 
-/// The segmented switch under the title: Velo Cloaks N | My Uploads N | Community.
+/// The segmented switch under the title: QRX_ Cloaks N | My Uploads N | Community.
 fn cape_switch(ui: &mut Ui, page: NodeId, tab: usize, counts: [usize; 2]) -> NodeId {
     let labels: Vec<String> = CAPE_TABS.into_iter().enumerate().map(|(i, name)| if i < 2 { format!("{name}  {}", counts[i]) } else { name.to_string() }).collect();
     let ids: Vec<String> = (0..labels.len()).map(|i| i.to_string()).collect();
@@ -2213,11 +2213,11 @@ fn pill(ui: &mut Ui, text: &str, color: &str) -> NodeId {
 }
 
 /// Puts the marks on a cell's picture: status top left, ✦ top right, and for a locked animated cloak a veil with a
-/// lock and "Velo+ shows animated cloaks".
+/// lock and "QRX_+ shows animated cloaks".
 fn mark(ui: &mut Ui, art: NodeId, status: Option<(&str, &str)>, animated: bool, locked: bool) {
     if locked {
         let lock = icons::icon(ui, "lock", 18.0, Rgba::web("#E4E4EA"));
-        let text = ui.label("Velo+ shows animated cloaks");
+        let text = ui.label("QRX_+ shows animated cloaks");
         ui.set_style(text, "-fx-font-size: 10px; -fx-text-fill: #E4E4EA;");
         ui.set_wrap_text(text, true);
         ui.set_text_alignment(text, TextAlignment::Center);
@@ -2289,7 +2289,7 @@ fn rename_dialog(ui: &mut Ui, page: NodeId, cape: cape_library::CapeEntry, uploa
 /// Wears a Community cloak: downloads it into the library once, then it's an ordinary equip.
 fn wear_community(ui: &mut Ui, page: NodeId, cloak: cloak_uploads::Community) {
     if cloak.animated && !app().net.store.is_plus_cached() {
-        toasts::show(ui, page, "info", "#E9C65A", "Animated Community cloaks are part of Velo+");
+        toasts::show(ui, page, "info", "#E9C65A", "Animated Community cloaks are part of QRX_+");
         app().navigate(ui, "plus");
         return;
     }
@@ -2315,7 +2315,7 @@ fn wear_community(ui: &mut Ui, page: NodeId, cloak: cloak_uploads::Community) {
 }
 
 fn report_community(ui: &mut Ui, page: NodeId, cloak: cloak_uploads::Community) {
-    let text = format!("Report \"{}\" to the Velo team? Staff look at it again and take it down if it breaks the rules.", cloak.name);
+    let text = format!("Report \"{}\" to the QRX_ team? Staff look at it again and take it down if it breaks the rules.", cloak.name);
     kit::confirm(ui, "Report cloak", &text, move |ui| {
         let env = app().env.clone();
         let hash = cloak.hash.clone();
@@ -2342,7 +2342,7 @@ fn community_cell(ui: &mut Ui, page: NodeId, cloak: &cloak_uploads::Community, w
                 with(|s| s.equip_requested = false);
                 let c = click.clone();
                 let r = right.clone();
-                let mut items = vec![MenuItem::new(if locked { "Get Velo+ to wear it" } else { "Wear" }).action(move |ui| wear_community(ui, page, c.clone()))];
+                let mut items = vec![MenuItem::new(if locked { "Get QRX_+ to wear it" } else { "Wear" }).action(move |ui| wear_community(ui, page, c.clone()))];
                 items.push(MenuItem::separator());
                 let mut report = MenuItem::new("Report").action(move |ui| report_community(ui, page, r.clone()));
                 report.style_classes.push("menu-item-danger".into());
@@ -2536,7 +2536,7 @@ fn capes_panel(ui: &mut Ui, page: NodeId) -> NodeId {
         ui.add(controls, search_box);
     }
     ui.add_all(panel, &[switch, controls, list]);
-    // the selected cloak's actions (wear / take off, menu) - own and Velo cloaks
+    // the selected cloak's actions (wear / take off, menu) - own and QRX_ cloaks
     let pool: Vec<cape_library::CapeEntry> = match tab {
         0 => velo.clone(),
         1 => own.clone(),
@@ -2600,7 +2600,7 @@ fn capes_panel(ui: &mut Ui, page: NodeId) -> NodeId {
                 }));
             }
             if chosen.animated && !plus {
-                extra.push(MenuItem::new("Get Velo+ (animated cloaks)").action(|ui| app().navigate(ui, "plus")));
+                extra.push(MenuItem::new("Get QRX_+ (animated cloaks)").action(|ui| app().navigate(ui, "plus")));
             }
             extra
         } else {
@@ -2723,7 +2723,7 @@ fn wings_panel(ui: &mut Ui, page: NodeId) -> NodeId {
     }
     let content = ui.vbox(16.0, &[grid]);
     if owned.is_empty() {
-        let empty = empty_state(ui, "No wings yet", "Every pair is animated and everyone with Velo sees them.", "Browse wings");
+        let empty = empty_state(ui, "No wings yet", "Every pair is animated and everyone with QRX_ sees them.", "Browse wings");
         ui.rebuild(content, &[empty]);
     }
     let chosen = owned.iter().find(|w| w.id == selected).cloned();
@@ -3083,7 +3083,7 @@ fn pets_panel(ui: &mut Ui, page: NodeId) -> NodeId {
         "Your pet follows you in game. Tricks, size and when it reacts to hits are the Pets module's settings in game.".to_string()
     } else {
         let price = pets::store_pet(&env, &selected)
-            .map(|p| format!("{} Velo Coins", tiles::format(i64::from(app().net.store.price(&p.item_id, p.price)))))
+            .map(|p| format!("{} QRX_ Coins", tiles::format(i64::from(app().net.store.price(&p.item_id, p.price)))))
             .unwrap_or_else(|| "open the Store".into());
         format!("{} is in the Store - {price}. Buy it there and it's yours to take out here.", pets::name(Some(&selected)))
     };
@@ -3171,10 +3171,10 @@ fn shields_panel(ui: &mut Ui, page: NodeId) -> NodeId {
     let chosen = all.iter().find(|s| s.id == selected);
     let selected_owned = selected.is_empty() || shields::owns(&selected);
     let words = if selected_owned {
-        "Your shield skin shows on the shield you hold and block with - for you and every Velo player around you. A shield with a banner on it keeps its banner.".to_string()
+        "Your shield skin shows on the shield you hold and block with - for you and every QRX_ player around you. A shield with a banner on it keeps its banner.".to_string()
     } else {
         let price = chosen
-            .map(|s| format!("{} Velo Coins", tiles::format(i64::from(app().net.store.price(&s.item_id(), s.price)))))
+            .map(|s| format!("{} QRX_ Coins", tiles::format(i64::from(app().net.store.price(&s.item_id(), s.price)))))
             .unwrap_or_else(|| "open the Store".into());
         format!("{} is in the Store - {price}. Buy it there and it's yours to equip here.", shields::name(&env, Some(&selected)))
     };
@@ -3439,7 +3439,7 @@ fn wear_panel(ui: &mut Ui, page: NodeId, head: bool) -> NodeId {
     }
     if let Some(kind) = selected_type.filter(|_| !selected_owned) {
         let price = tiles::format(i64::from(app().net.store.price(&kind.item_id(), kind.price)));
-        let line = muted(ui, &format!("{} isn't yours yet - {price} Velo Coins in the Store.", kind.name));
+        let line = muted(ui, &format!("{} isn't yours yet - {price} QRX_ Coins in the Store.", kind.name));
         ui.set_wrap_text(line, true);
         ui.add(content, line);
     }

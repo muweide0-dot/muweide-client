@@ -190,7 +190,7 @@ public final class UpdatePopup {
 		return handle[0];
 	}
 
-	/** The post's section headings ("Exact export", "Servers in Velo's own style"...), up to four. */
+	/** The post's section headings ("Exact export", "Servers in QRX_'s own style"...), up to four. */
 	private static List<String> highlights(JsonObject post) {
 		List<String> out = new ArrayList<>();
 		if (post == null || !post.has("blocks") || !post.get("blocks").isJsonArray()) {

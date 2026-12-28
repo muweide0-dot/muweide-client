@@ -35,7 +35,7 @@ public final class HudSample {
 
 	/**
 	 * True while an element is drawn away from its real spot (a settings-page preview, one dragged out of the drawer):
-	 * vanilla parts that Velo only moves (hotbar, chat) draw a stand-in there - on screen the real one is already visible.
+	 * vanilla parts that QRX_ only moves (hotbar, chat) draw a stand-in there - on screen the real one is already visible.
 	 */
 	public static boolean offScreen() {
 		return offScreen > 0;

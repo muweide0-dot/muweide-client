@@ -1,6 +1,6 @@
 #version 330
 
-// Velo Shaders, light buffer at half resolution: ambient occlusion, sun visibility (shadow map,
+// QRX_ Shaders, light buffer at half resolution: ambient occlusion, sun visibility (shadow map,
 // entity shadows, screen-space rays outside the map) and sky exposure, with the view depth in
 // alpha (8-bit, non-linear: velo_encode_depth) for the light pass's depth-aware upsampling.
 

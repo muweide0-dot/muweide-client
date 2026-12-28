@@ -25,7 +25,7 @@ import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
 /**
- * Tester reports in YouTrack (youtrack.velo-client.com: bugs and crashes in project VELO, suggestions and feature
+ * Tester reports in YouTrack (youtrack.qrx.invalid: bugs and crashes in project QRX_, suggestions and feature
  * requests in IDEA - both set up by tools/youtrack/setup.py): every report
  * from the Tester window becomes an issue with its screenshots, videos and logs attached; its state and public comments
  * come back to the tester's window, and their replies go in as comments. The token (YOUTRACK_TOKEN) stays on this
@@ -39,9 +39,9 @@ final class YouTrack {
 	private static final String PUBLIC = envOr("YOUTRACK_PUBLIC_URL", BASE).replaceAll("/+$", "");
 	private static final String PROJECT = envOr("YOUTRACK_PROJECT", "BUG");
 	/** Where bugs went before BUG existed (2026-12-10): its open issues are still followed, nothing new goes there. */
-	private static final String LEGACY = envOr("YOUTRACK_LEGACY_PROJECT", "VELO");
+	private static final String LEGACY = envOr("YOUTRACK_LEGACY_PROJECT", "QRX_");
 	/**
-	 * Suggestions and feature requests go to their own project (IDEA, same Velo fields - tools/youtrack/setup.py); bugs
+	 * Suggestions and feature requests go to their own project (IDEA, same QRX_ fields - tools/youtrack/setup.py); bugs
 	 * and crashes stay in {@link #PROJECT}. Set YOUTRACK_IDEA_PROJECT to the bug project to keep everything in one.
 	 */
 	private static final String IDEAS = envOr("YOUTRACK_IDEA_PROJECT", "IDEA");
@@ -83,7 +83,7 @@ final class YouTrack {
 	}
 
 	/**
-	 * Creates the issue for a report; returns its readable id ("VELO-12"). {@code fields}: Type, Platform, Minecraft,
+	 * Creates the issue for a report; returns its readable id ("QRX_-12"). {@code fields}: Type, Platform, Minecraft,
 	 * Subsystem (area) - anything unknown is left out instead of failing the whole report.
 	 */
 	static String create(String summary, String description, Map<String, String> enums, Map<String, String> texts, List<String> tags)
@@ -256,7 +256,7 @@ final class YouTrack {
 	}
 
 	/**
-	 * The only tags left (cleanup 2026-12-10): everything else is already a field (Source, State, Velo Version) or an
+	 * The only tags left (cleanup 2026-12-10): everything else is already a field (Source, State, QRX_ Version) or an
 	 * attachment. "discord" is how the bot finds its issues. Any other name is ignored.
 	 */
 	private static final java.util.Set<String> KEPT_TAGS = java.util.Set.of("discord", "vulkan", "release-blocker");
@@ -348,14 +348,14 @@ final class YouTrack {
 
 	private static final Map<String, Boolean> VELO_VERSIONS = new ConcurrentHashMap<>();
 
-	/** BUG's Velo Version is a build field: a version it doesn't know yet is added to its list first (VELO-A-1). */
+	/** BUG's QRX_ Version is a build field: a version it doesn't know yet is added to its list first (QRX_-A-1). */
 	private static void ensureVeloVersion(String target, List<JsonObject> canonical) {
 		if (!"BUG".equals(target)) {
 			return;
 		}
 		String version = null;
 		for (JsonObject f : canonical) {
-			if ("Velo Build".equals(f.get("name").getAsString()) && f.has("value") && f.get("value").isJsonPrimitive()) {
+			if ("QRX_ Build".equals(f.get("name").getAsString()) && f.has("value") && f.get("value").isJsonPrimitive()) {
 				version = YouTrackSchema.veloVersion(f.get("value").getAsString());
 			}
 		}
@@ -367,7 +367,7 @@ final class YouTrack {
 			for (JsonElement f : call("GET", "admin/projects/" + projectId(target) + "/customFields?fields=field(name),bundle(id)&$top=100", null)
 					.getAsJsonArray()) {
 				JsonObject o = f.getAsJsonObject();
-				if ("Velo Version".equals(o.getAsJsonObject("field").get("name").getAsString()) && o.has("bundle")) {
+				if ("QRX_ Version".equals(o.getAsJsonObject("field").get("name").getAsString()) && o.has("bundle")) {
 					bundle = o.getAsJsonObject("bundle").get("id").getAsString();
 				}
 			}
@@ -385,7 +385,7 @@ final class YouTrack {
 			}
 			VELO_VERSIONS.put(version, true);
 		} catch (IOException e) {
-			System.out.println("[youtrack] Velo Version " + version + ": " + e.getMessage());
+			System.out.println("[youtrack] QRX_ Version " + version + ": " + e.getMessage());
 		}
 	}
 
@@ -416,9 +416,9 @@ final class YouTrack {
 				String text = comment.has("text") && !comment.get("text").isJsonNull() ? comment.get("text").getAsString() : "";
 				boolean fromTester = text.startsWith(TESTER_MARK);
 				String author = fromTester ? "You" : comment.getAsJsonObject("author").has("fullName")
-						? comment.getAsJsonObject("author").get("fullName").getAsString() : "Velo team";
+						? comment.getAsJsonObject("author").get("fullName").getAsString() : "QRX_ team";
 				if ("admin".equalsIgnoreCase(author)) {
-					author = "Velo team";
+					author = "QRX_ team";
 				}
 				comments.add(new Comment(comment.get("id").getAsString(), author, fromTester ? text.substring(text.indexOf('\n') + 1) : text,
 						comment.get("created").getAsLong(), fromTester));
@@ -473,7 +473,7 @@ final class YouTrack {
 	/** First line of a tester's comment (so it reads as theirs in YouTrack and can be told apart here). */
 	static final String TESTER_MARK = "🧪 ";
 
-	/** The project a new issue of this Type goes to: suggestions / feature requests to IDEA, everything else to VELO. */
+	/** The project a new issue of this Type goes to: suggestions / feature requests to IDEA, everything else to QRX_. */
 	static String projectFor(String type) {
 		return "Suggestion".equals(type) || "Feature Request".equals(type) ? IDEAS : PROJECT;
 	}

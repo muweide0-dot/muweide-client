@@ -83,7 +83,7 @@ final class VideoOptions {
 	*///?}
 
 	/**
-	 * 26.2+ has the game's own selectable graphics API; 1.21.11 has Velo's Vulkan renderer (automatic, or OpenGL for
+	 * 26.2+ has the game's own selectable graphics API; 1.21.11 has QRX_'s Vulkan renderer (automatic, or OpenGL for
 	 * good); elsewhere this reports "Default" and ignores changes.
 	 */
 	static java.util.List<String> graphicsBackends() {

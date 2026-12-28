@@ -33,7 +33,7 @@ import java.util.zip.GZIPInputStream;
  * <p>What's accepted, and why it's safe to hand to other players:
  * <ul>
  * <li>Only those two formats, checked by content, not by name: both are gzip; a .veloschem must
- * start with Velo's own header, a .litematic must be an NBT compound with regions. Decompression is
+ * start with QRX_'s own header, a .litematic must be an NBT compound with regions. Decompression is
  * capped, so a gzip bomb can't eat the server. Nothing else (no jars, zips, scripts) gets through,
  * and the file is served back byte for byte under a name the server picks.</li>
  * <li>The preview must decode as an image; it's re-encoded as a fresh PNG (max 512 px wide), so

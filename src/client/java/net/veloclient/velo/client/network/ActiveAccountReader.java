@@ -13,7 +13,7 @@ import java.nio.file.Path;
 import java.util.Optional;
 
 /**
- * Reads the currently-signed-in Velo account straight out of
+ * Reads the currently-signed-in QRX_ account straight out of
  * {@code account.json} - the same file {@code VeloAccountAuth} and the
  * launcher's {@code MicrosoftAuth} maintain - without triggering a refresh.
  * {@link VeloServerClient} only needs to fall back to {@code

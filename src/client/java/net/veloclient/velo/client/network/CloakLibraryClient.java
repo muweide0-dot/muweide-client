@@ -25,7 +25,7 @@ import java.util.concurrent.Executors;
 import java.util.function.Consumer;
 
 /**
- * The Locker's cloak tabs on the Velo server: your uploads with their review state ("My Uploads") and the Community
+ * The Locker's cloak tabs on the QRX_ server: your uploads with their review state ("My Uploads") and the Community
  * gallery (server {@code CloakRoutes}). Everything runs on one background thread; callers get the result back on the
  * render thread and the screen redraws from the cached lists.
  *
@@ -219,7 +219,7 @@ public final class CloakLibraryClient {
 			try {
 				String base = VeloServerClient.serverBaseUrl();
 				if (base == null) {
-					communityError = "Turn on Velo Network to see Community cloaks";
+					communityError = "Turn on QRX_ Network to see Community cloaks";
 					return;
 				}
 				String url = base + "/v1/cloaks/community?limit=96&sort=" + enc(sort) + (query == null || query.isBlank() ? "" : "&q=" + enc(query.strip()));
@@ -239,7 +239,7 @@ public final class CloakLibraryClient {
 				community = List.copyOf(out);
 				communityError = null;
 			} catch (Exception e) {
-				communityError = "Can't reach the Velo server";
+				communityError = "Can't reach the QRX_ server";
 			} finally {
 				communityLoading = false;
 				changes++;
@@ -268,7 +268,7 @@ public final class CloakLibraryClient {
 			try {
 				String base = VeloServerClient.serverBaseUrl();
 				if (base == null) {
-					throw new java.io.IOException("Turn on Velo Network first");
+					throw new java.io.IOException("Turn on QRX_ Network first");
 				}
 				HttpResponse<byte[]> response = VeloServerClient.HTTP.send(HttpRequest.newBuilder(URI.create(base + "/v1/cape/" + cloak.hash()))
 						.timeout(Duration.ofSeconds(60)).GET().build(), HttpResponse.BodyHandlers.ofByteArray());
@@ -284,7 +284,7 @@ public final class CloakLibraryClient {
 					}
 				});
 			} catch (Exception e) {
-				onRenderThread(() -> failed.accept(e.getMessage() == null ? "Can't reach the Velo server" : e.getMessage()));
+				onRenderThread(() -> failed.accept(e.getMessage() == null ? "Can't reach the QRX_ server" : e.getMessage()));
 			}
 		});
 	}
@@ -324,7 +324,7 @@ public final class CloakLibraryClient {
 		String base = VeloServerClient.serverBaseUrl();
 		String token = VeloServerClient.sessionToken();
 		if (base == null || token == null || definition.animated() && !net.veloclient.velo.client.namestyle.NameStyles.plus()) {
-			return false;   // animated uploads are a Velo+ perk (the server says so too)
+			return false;   // animated uploads are a QRX_+ perk (the server says so too)
 		}
 		try {
 			byte[] bytes = CapeManager.readBundleEntryBytes(definition, definition.animated() ? "frames.gif" : "texture.png");
@@ -350,7 +350,7 @@ public final class CloakLibraryClient {
 		String base = VeloServerClient.serverBaseUrl();
 		String token = VeloServerClient.sessionToken();
 		if (base == null || token == null) {
-			return "Not connected to Velo Network";
+			return "Not connected to QRX_ Network";
 		}
 		try {
 			HttpResponse<String> response = VeloServerClient.HTTP.send(HttpRequest.newBuilder(URI.create(base + path))
@@ -366,7 +366,7 @@ public final class CloakLibraryClient {
 				return "Request failed (HTTP " + response.statusCode() + ")";
 			}
 		} catch (Exception e) {
-			return "Can't reach the Velo server";
+			return "Can't reach the QRX_ server";
 		}
 	}
 

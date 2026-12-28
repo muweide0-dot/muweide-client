@@ -19,7 +19,7 @@ import java.util.concurrent.TimeUnit;
 
 /**
  * A decoded sound: interleaved 16-bit PCM. Ogg Vorbis (what the game uses) decodes through LWJGL's stb_vorbis,
- * which every supported version ships; other formats and every save go through FFmpeg (Velo's own download, see
+ * which every supported version ships; other formats and every save go through FFmpeg (QRX_'s own download, see
  * {@link FfmpegTool}). Edits (trim, gain, fades, speed, reverse, normalize) work on the samples.
  */
 public final class AudioData {

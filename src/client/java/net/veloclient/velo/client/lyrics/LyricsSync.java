@@ -25,7 +25,7 @@ final class LyricsSync {
 
 	/** Made-up lines the Lyrics Studio shows when nothing plays, so every setting can be seen at once. */
 	private static final List<LyricsFetcher.Line> DEMO = List.of(
-			new LyricsFetcher.Line(0, "Velo Lyrics"),
+			new LyricsFetcher.Line(0, "QRX_ Lyrics"),
 			new LyricsFetcher.Line(2600, "Your song, right in the sky"),
 			new LyricsFetcher.Line(5600, "Every word in time with the beat"),
 			new LyricsFetcher.Line(8800, "Play something on Spotify"),

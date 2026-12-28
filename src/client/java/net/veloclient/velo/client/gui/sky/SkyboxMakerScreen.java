@@ -1882,7 +1882,7 @@ public final class SkyboxMakerScreen extends VeloWindow {
 		try {
 			BufferedImage src = javax.imageio.ImageIO.read(file.toFile());
 			if (src == null) {
-				client.execute(() -> setStatus("That file isn't a picture Velo can read (PNG / JPG)"));
+				client.execute(() -> setStatus("That file isn't a picture QRX_ can read (PNG / JPG)"));
 				return;
 			}
 			if (cube) {

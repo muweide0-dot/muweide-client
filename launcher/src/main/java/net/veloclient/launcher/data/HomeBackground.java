@@ -7,9 +7,9 @@ import java.nio.file.StandardCopyOption;
 import java.util.Locale;
 
 /**
- * Velo+: your own picture or animated GIF behind the Home screen's big card, instead of the 3D island. The file is
+ * QRX_+: your own picture or animated GIF behind the Home screen's big card, instead of the 3D island. The file is
  * copied into {@code <velo root>/backgrounds/home.<ext>} (so moving or deleting the original doesn't break it).
- * Members only - without Velo+ the island comes back, the file stays for when they rejoin.
+ * Members only - without QRX_+ the island comes back, the file stays for when they rejoin.
  */
 public final class HomeBackground {
 

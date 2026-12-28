@@ -69,7 +69,7 @@ public final class HudPosition {
 		/** Just below-right of the crosshair (fight info you read while aiming); stacks downward. Explicit opt-in only. */
 		CROSSHAIR,
 		/**
-		 * A vanilla part Velo only moves and scales (hotbar, chat): never stacked by {@link HudAutoLayout} - until it's
+		 * A vanilla part QRX_ only moves and scales (hotbar, chat): never stacked by {@link HudAutoLayout} - until it's
 		 * dragged, its module sets the spot itself ({@link #setAuto}) from vanilla's own anchor.
 		 */
 		ANCHORED }

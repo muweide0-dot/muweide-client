@@ -24,7 +24,7 @@ import java.util.HashSet;
 import java.util.Set;
 
 /**
- * The Velo team's questions about the player's bug reports (asked from the staff panel or the tracker): checked a little
+ * The QRX_ team's questions about the player's bug reports (asked from the staff panel or the tracker): checked a little
  * after the start and then every few minutes while signed in. A new question opens this dialog (only while the launcher
  * window is in use - never on top of a running game); the answer goes back to the report.
  */
@@ -98,7 +98,7 @@ public final class ReportQuestionsDialog {
 		// an extra handler: DialogStyling's own onHidden removes the dimmed backdrop and must not be replaced
 		dialog.addEventHandler(javafx.scene.control.DialogEvent.DIALOG_HIDDEN, e -> open = false);
 
-		Label heading = new Label("The Velo team has a question");
+		Label heading = new Label("The QRX_ team has a question");
 		heading.getStyleClass().add("error-dialog-title");
 		Label sub = new Label("About your report \"" + question.get("title").getAsString() + "\"");
 		sub.getStyleClass().add("t-muted");
@@ -174,7 +174,7 @@ public final class ReportQuestionsDialog {
 			JsonObject m = e.getAsJsonObject();
 			boolean team = "team".equals(m.get("from").getAsString());
 			String name = m.has("name") ? m.get("name").getAsString() : "";
-			Label who = new Label(team ? (name.isBlank() ? "Velo team" : name + " · Velo team") : "You");
+			Label who = new Label(team ? (name.isBlank() ? "QRX_ team" : name + " · QRX_ team") : "You");
 			who.getStyleClass().add("t-muted");
 			who.setStyle("-fx-font-size: 11px;");
 			Label text = new Label(m.get("text").getAsString());

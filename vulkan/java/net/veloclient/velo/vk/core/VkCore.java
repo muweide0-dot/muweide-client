@@ -84,7 +84,7 @@ public final class VkCore implements AutoCloseable {
 				throw new IllegalStateException("no Vulkan loader / surface support on this system");
 			}
 			VkApplicationInfo app = VkApplicationInfo.calloc(stack).sType$Default()
-					.pApplicationName(stack.UTF8("Velo Client"))
+					.pApplicationName(stack.UTF8("QRX_ Client"))
 					.apiVersion(VK13.VK_API_VERSION_1_3);
 			VkInstanceCreateInfo info = VkInstanceCreateInfo.calloc(stack).sType$Default()
 					.pApplicationInfo(app);
@@ -339,7 +339,7 @@ public final class VkCore implements AutoCloseable {
 					return props.deviceNameString() + ": integrated graphics stay on OpenGL";
 				}
 				if (!goodGpu.test(props.deviceNameString())) {
-					return props.deviceNameString() + ": not a graphics card Velo's Vulkan is turned on for";
+					return props.deviceNameString() + ": not a graphics card QRX_'s Vulkan is turned on for";
 				}
 			}
 			if (props.apiVersion() < VK13.VK_API_VERSION_1_3) {

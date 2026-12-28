@@ -7,7 +7,7 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 /**
- * Velo Bridge camera shake: only the rendered view moves, after the camera is set up - the player's real rotation
+ * QRX_ Bridge camera shake: only the rendered view moves, after the camera is set up - the player's real rotation
  * (and so their aim) is never touched.
  */
 //? if <26.1 {

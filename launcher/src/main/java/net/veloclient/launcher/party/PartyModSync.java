@@ -38,7 +38,7 @@ import java.util.stream.Stream;
  * <em>temporarily</em>. Applying moves the member's own mods to {@code party-backup/} inside that
  * profile, installs the leader's (from a shared download cache), and switches the profile's
  * Minecraft version if the leader plays another one; restoring puts everything back exactly. The
- * launcher's own jars (Velo Client, Velo Addons, Fabric API) are never touched - they're installed
+ * launcher's own jars (QRX_ Client, QRX_ Addons, Fabric API) are never touched - they're installed
  * per version at every launch anyway.
  */
 public final class PartyModSync {

@@ -108,7 +108,7 @@ final class PerfContext {
 
 	static JsonObject settings(MinecraftClient client) {
 		JsonObject s = new JsonObject();
-		// options.txt: the same keys on every version (what Velo or the player changes in between is read live below)
+		// options.txt: the same keys on every version (what QRX_ or the player changes in between is read live below)
 		try {
 			Map<String, String> file = new HashMap<>();
 			for (String line : Files.readAllLines(FabricLoader.getInstance().getGameDir().resolve("options.txt"), StandardCharsets.UTF_8)) {

@@ -122,7 +122,7 @@ void main() {
 #endif
 
     if (((VeloPack.w >> 24u) & 16u) != 0u) {
-        fragColor = color; // Velo Shaders' sun shadow pass: only the depth matters
+        fragColor = color; // QRX_ Shaders' sun shadow pass: only the depth matters
         return;
     }
 
@@ -136,7 +136,7 @@ void main() {
             // lit per vertex (axis-aligned faces; the tint already has vanilla's face shade divided out)
             shaded = vec4(texel.rgb * v_VeloTint.rgb * v_VeloShade.rgb, v_VeloShade.a);
         } else {
-            // Velo's own light model on the albedo (texture x biome tint x vanilla face shade/AO)
+            // QRX_'s own light model on the albedo (texture x biome tint x vanilla face shade/AO)
             float veloNdl = dot(faceNormal, velo_light_dir());
             if (v_VeloEmissive > 3.5) {
                 veloNdl = velo_foliage_ndl(veloNdl, v_VeloPos, v_VeloEmissive > 4.5 ? 0.75 : 1.0);

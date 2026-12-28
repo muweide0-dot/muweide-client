@@ -14,7 +14,7 @@ import java.util.HashSet;
 import java.util.Set;
 
 /**
- * The launcher's client for the Velo Coins economy on the Velo server (wallet, store purchases,
+ * The launcher's client for the QRX_ Coins economy on the QRX_ server (wallet, store purchases,
  * coin packs, daily rewards, owner tools). Calls block - run them off the FX thread. The last
  * wallet answer is cached for quick display ({@link #balance()}, {@link #owns}).
  */
@@ -64,7 +64,7 @@ public final class StoreApi {
 
 	/**
 	 * Another Minecraft account is signed in: forget everything the last one owned (coins, items, owner, gift,
-	 * wishlist, Velo+) so nothing shows as unlocked until this account's wallet has answered.
+	 * wishlist, QRX_+) so nothing shows as unlocked until this account's wallet has answered.
 	 */
 	public static void resetForAccount() {
 		balance = -1;
@@ -104,7 +104,7 @@ public final class StoreApi {
 	public static JsonObject catalog() throws StoreError {
 		JsonObject catalog = get("/v1/store/catalog");
 		if (DEMO && Boolean.getBoolean("velo.tourSale")) {
-			// Tour-only: a running 50% sale on the demo packs and Velo+ (the sale strip, pop-up and crossed-out prices).
+			// Tour-only: a running 50% sale on the demo packs and QRX_+ (the sale strip, pop-up and crossed-out prices).
 			catalog = catalog.deepCopy();
 			long now = System.currentTimeMillis();
 			JsonObject sale = com.google.gson.JsonParser.parseString("{\"id\":\"tour_sale\",\"name\":\"Black Friday\",\"percent\":50,\"active\":true,"
@@ -256,7 +256,7 @@ public final class StoreApi {
 		int today = Integer.getInteger("velo.adventDay", 21);
 		String[] rewards = {"{\"type\":\"coins\",\"amount\":150,\"name\":\"150 Coins\"}",
 				"{\"type\":\"item\",\"id\":\"wear_santa_hat\",\"itemType\":\"wear\",\"name\":\"Santa Hat\",\"amount\":1}",
-				"{\"type\":\"plus\",\"amount\":3,\"name\":\"3 days of Velo+\"}"};
+				"{\"type\":\"plus\",\"amount\":3,\"name\":\"3 days of QRX_+\"}"};
 		JsonObject out = new JsonObject();
 		out.addProperty("running", true);
 		out.addProperty("preview", true);
@@ -329,7 +329,7 @@ public final class StoreApi {
 		return post("/v1/admin/store/item", body);
 	}
 
-	/** Velo+: {@code plus}, {@code until}, {@code price}, {@code currency}, {@code monthlyCoins}, {@code periodDays}, {@code checkoutEnabled}. */
+	/** QRX_+: {@code plus}, {@code until}, {@code price}, {@code currency}, {@code monthlyCoins}, {@code periodDays}, {@code checkoutEnabled}. */
 	public static JsonObject plusStatus() throws StoreError {
 		JsonObject status = get("/v1/plus/status");
 		setPlusMember(status.has("plus") && status.get("plus").getAsBoolean());
@@ -366,7 +366,7 @@ public final class StoreApi {
 		PLUS_LISTENERS.forEach(Runnable::run);
 	}
 
-	/** Called (on any thread) when the Velo+ answer changes. */
+	/** Called (on any thread) when the QRX_+ answer changes. */
 	public static void onPlusChange(Runnable listener) {
 		PLUS_LISTENERS.add(listener);
 	}
@@ -384,22 +384,22 @@ public final class StoreApi {
 		thread.start();
 	}
 
-	/** Whether the last {@link #plusStatus()} answer said Velo+ is active (the last known one, kept across starts). */
+	/** Whether the last {@link #plusStatus()} answer said QRX_+ is active (the last known one, kept across starts). */
 	public static boolean isPlusCached() {
 		return plusMember;
 	}
 
-	/** Starts the free Velo+ trial (once per account that never had Velo+): {@code plus}, {@code until}. */
+	/** Starts the free QRX_+ trial (once per account that never had QRX_+): {@code plus}, {@code until}. */
 	public static JsonObject plusTrial() throws StoreError {
 		return post("/v1/plus/trial", new JsonObject());
 	}
 
-	/** Starts the Velo+ subscription: {@code checkoutUrl}. */
+	/** Starts the QRX_+ subscription: {@code checkoutUrl}. */
 	public static JsonObject plusCheckout() throws StoreError {
 		return plusCheckout(false);
 	}
 
-	/** Starts the monthly or (with {@code yearly}) the yearly Velo+ subscription: {@code checkoutUrl}. */
+	/** Starts the monthly or (with {@code yearly}) the yearly QRX_+ subscription: {@code checkoutUrl}. */
 	public static JsonObject plusCheckout(boolean yearly) throws StoreError {
 		JsonObject body = new JsonObject();
 		if (yearly) {
@@ -408,7 +408,7 @@ public final class StoreApi {
 		return post("/v1/plus/checkout", body);
 	}
 
-	/** A signed proof ({@code token}) the game checks offline - Velo+ members and players with Addons access. */
+	/** A signed proof ({@code token}) the game checks offline - QRX_+ members and players with Addons access. */
 	public static JsonObject plusToken() throws StoreError {
 		return get("/v1/plus/token");
 	}
@@ -433,11 +433,11 @@ public final class StoreApi {
 			Thread.currentThread().interrupt();
 			throw new StoreError(0, "Interrupted");
 		} catch (Exception e) {
-			throw new StoreError(0, "Couldn't reach the Velo server");
+			throw new StoreError(0, "Couldn't reach the QRX_ server");
 		}
 	}
 
-	/** Reports a player's chat ({@code context} "dm" or "party") to the Velo Client team. */
+	/** Reports a player's chat ({@code context} "dm" or "party") to the QRX_ Client team. */
 	public static JsonObject reportPlayer(String target, String category, String reason, String context, boolean includeHistory) throws StoreError {
 		JsonObject body = new JsonObject();
 		body.addProperty("target", target);
@@ -471,7 +471,7 @@ public final class StoreApi {
 		return post("/v1/staff/reports/resolve", body);
 	}
 
-	/** Owner: gives {@code days} of Velo+ (more than 0) or ends it (0). */
+	/** Owner: gives {@code days} of QRX_+ (more than 0) or ends it (0). */
 	public static JsonObject adminPlus(String target, int days) throws StoreError {
 		JsonObject body = new JsonObject();
 		body.addProperty("target", target);
@@ -479,7 +479,7 @@ public final class StoreApi {
 		return post("/v1/admin/store/plus", body);
 	}
 
-	/** Owner: Velo+ that never runs out (until ended). */
+	/** Owner: QRX_+ that never runs out (until ended). */
 	public static JsonObject adminPlusForever(String target) throws StoreError {
 		JsonObject body = new JsonObject();
 		body.addProperty("target", target);
@@ -507,7 +507,7 @@ public final class StoreApi {
 	}
 
 	/** Partner servers: {@code partners: [{id, name, address, description, versions, accent}]}. */
-	/** Reports a public world (Discover) to the Velo staff. */
+	/** Reports a public world (Discover) to the QRX_ staff. */
 	public static void reportWorld(String worldId, String category) throws StoreError {
 		JsonObject body = new JsonObject();
 		body.addProperty("world", worldId);
@@ -539,7 +539,7 @@ public final class StoreApi {
 		return post("/v1/admin/store/addons", body);
 	}
 
-	/** Public live numbers: {@code online} (in game on Velo right now) and {@code today} (distinct players today, UTC). */
+	/** Public live numbers: {@code online} (in game on QRX_ right now) and {@code today} (distinct players today, UTC). */
 	public static JsonObject liveStats() throws StoreError {
 		return get("/v1/stats/live");
 	}
@@ -549,7 +549,7 @@ public final class StoreApi {
 		return get("/v1/discord/status");
 	}
 
-	/** A code to paste in the Velo Discord's configured link channel ({@code code}, {@code expiresInSeconds}, {@code inviteUrl}). */
+	/** A code to paste in the QRX_ Discord's configured link channel ({@code code}, {@code expiresInSeconds}, {@code inviteUrl}). */
 	public static JsonObject discordCode() throws StoreError {
 		return post("/v1/discord/code", new JsonObject());
 	}
@@ -642,7 +642,7 @@ public final class StoreApi {
 		}
 	}
 
-	/** Buys {@code itemId} for the player called {@code toUsername} (they must have used Velo Client). */
+	/** Buys {@code itemId} for the player called {@code toUsername} (they must have used QRX_ Client). */
 	public static JsonObject gift(String itemId, String toUsername, String note) throws StoreError {
 		JsonObject body = new JsonObject();
 		body.addProperty("itemId", itemId);
@@ -715,7 +715,7 @@ public final class StoreApi {
 		}
 	}
 
-	/** A 6-digit code for signing in on velo-client.com ({@code code}, {@code expiresInSeconds}). */
+	/** A 6-digit code for signing in on qrx.invalid ({@code code}, {@code expiresInSeconds}). */
 	public static JsonObject webCode() throws StoreError {
 		return post("/v1/web/code", new JsonObject());
 	}
@@ -828,7 +828,7 @@ public final class StoreApi {
 	private static JsonObject get(String path) throws StoreError {
 		if (DEMO && path.startsWith("/v1/admin/") && System.getProperty("velo.adminToken") != null) {
 			// Dev-only tour against a test server (-Dvelo.serverUrl + -Dvelo.adminToken): real owner data.
-			return send(request(path).header("X-Velo-Admin-Token", System.getProperty("velo.adminToken")).GET().build());
+			return send(request(path).header("X-QRX_-Admin-Token", System.getProperty("velo.adminToken")).GET().build());
 		}
 		if (DEMO && path.equals("/v1/partners")) {
 			return send(request(path).GET().build());   // public anyway: the tour shows the real partner cards
@@ -847,7 +847,7 @@ public final class StoreApi {
 	private static HttpRequest.Builder request(String path) throws StoreError {
 		String base = LauncherSocial.baseUrl();
 		if (base == null) {
-			throw new StoreError(0, "The Velo server is turned off in the launcher settings");
+			throw new StoreError(0, "The QRX_ server is turned off in the launcher settings");
 		}
 		HttpRequest.Builder builder = HttpRequest.newBuilder(URI.create(base + path)).header("Accept", "application/json")
 				.timeout(Duration.ofSeconds(20));
@@ -872,7 +872,7 @@ public final class StoreApi {
 					// Not JSON.
 				}
 				if (response.statusCode() == 401) {
-					message = "Sign in to use Velo Coins";
+					message = "Sign in to use QRX_ Coins";
 				}
 				throw new StoreError(response.statusCode(), message);
 			}
@@ -883,7 +883,7 @@ public final class StoreApi {
 			Thread.currentThread().interrupt();
 			throw new StoreError(0, "Interrupted");
 		} catch (Exception e) {
-			throw new StoreError(0, "Couldn't reach the Velo server");
+			throw new StoreError(0, "Couldn't reach the QRX_ server");
 		}
 	}
 }

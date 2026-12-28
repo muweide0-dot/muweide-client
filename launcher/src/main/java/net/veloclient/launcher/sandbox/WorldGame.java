@@ -25,7 +25,7 @@ import java.util.Map;
 import java.util.SplittableRandom;
 
 /**
- * Velo World: the side-scroller under the Home card. Your own skin, biomes, ores in layers, crafting up to Aetherite,
+ * QRX_ World: the side-scroller under the Home card. Your own skin, biomes, ores in layers, crafting up to Aetherite,
  * three dungeons with puzzles, traps and bosses, the map trader, and party co-op hosted by the party leader
  * (with friendly fire the host can switch on).
  */
@@ -1704,7 +1704,7 @@ final class WorldGame implements MiniGame {
 		}
 		Dungeon d = (Dungeon) level;
 		arcade.audio.play("gate");
-		arcade.travel("VELO WORLD", () -> {
+		arcade.travel("QRX_ WORLD", () -> {
 			level = world;
 			px = returnX;
 			py = returnY;

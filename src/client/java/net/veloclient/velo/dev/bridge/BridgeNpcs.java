@@ -12,9 +12,9 @@ import java.util.Map;
 import java.util.UUID;
 
 /**
- * The server's NPCs in Velo cosmetics (Velo Bridge "npc_cosmetics"): the plugin names each NPC by its entity id (the
+ * The server's NPCs in QRX_ cosmetics (QRX_ Bridge "npc_cosmetics"): the plugin names each NPC by its entity id (the
  * NPC plugins make up their UUIDs), so the entity is looked up here and its look handed to {@link VeloUserRegistry}
- * under that entity's UUID - from there cloak, wings, aura and bodywear render like on any Velo player.
+ * under that entity's UUID - from there cloak, wings, aura and bodywear render like on any QRX_ player.
  */
 final class BridgeNpcs {
 

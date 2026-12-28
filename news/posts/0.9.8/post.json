@@ -1,6 +1,6 @@
 {
- "title": "Velo Client 0.9.8: velo-client.com, Emoji Chat & more",
- "summary": "Velo moves to its new home at velo-client.com with a brand new website and web Store you can try everything on in 3D. Plus Emoji Chat, Hide Foliage, Container Animations, Turbo Block Entities and smoother capes in the launcher. Please update now.",
+ "title": "QRX_ Client 0.9.8: qrx.invalid, Emoji Chat & more",
+ "summary": "QRX_ moves to its new home at qrx.invalid with a brand new website and web Store you can try everything on in 3D. Plus Emoji Chat, Hide Foliage, Container Animations, Turbo Block Entities and smoother capes in the launcher. Please update now.",
  "tag": "Update",
  "version": "0.9.8",
  "accent": "#ff3b44",
@@ -10,11 +10,11 @@
   {
    "type": "callout",
    "style": "warning",
-   "text": "**Please update to 0.9.8 now.** Velo moved to new servers. The old server shuts down in about a week - after that, older versions can't reach friends, parties, cosmetics, the Store or rewards anymore. Updating keeps everything you own: your coins, cosmetics and friends moved over with you."
+   "text": "**Please update to 0.9.8 now.** QRX_ moved to new servers. The old server shuts down in about a week - after that, older versions can't reach friends, parties, cosmetics, the Store or rewards anymore. Updating keeps everything you own: your coins, cosmetics and friends moved over with you."
   },
   {
    "type": "text",
-   "text": "0.9.8 is mostly about our new home: **velo-client.com**. New servers, a new website and a Store you can use from any browser - plus a few things for the game itself."
+   "text": "0.9.8 is mostly about our new home: **qrx.invalid**. New servers, a new website and a Store you can use from any browser - plus a few things for the game itself."
   },
   {
    "type": "heading",
@@ -23,11 +23,11 @@
   {
    "type": "image",
    "image": "file:images/site-home.jpg",
-   "caption": "velo-client.com"
+   "caption": "qrx.invalid"
   },
   {
    "type": "text",
-   "text": "**velo-client.com** shows off everything Velo can do, has every download in one place, and all news and update notes. It's fast, has no trackers and no cookies, and our servers are in Germany."
+   "text": "**qrx.invalid** shows off everything QRX_ can do, has every download in one place, and all news and update notes. It's fast, has no trackers and no cookies, and our servers are in Germany."
   },
   {
    "type": "heading",
@@ -43,7 +43,7 @@
    "items": [
     "**Try it on in 3D** - every pair of wings, cape and aura on *your own skin*, animated like in game. Turn the model by dragging it, or try things on any other player's skin.",
     "**Real 3D skins** - your skin's second layer is shown in 3D, pixel by pixel, just like in the launcher.",
-    "Buy items and bundles with your Velo Coins, send gifts, and see your daily picks - everything goes straight to your Locker."
+    "Buy items and bundles with your QRX_ Coins, send gifts, and see your daily picks - everything goes straight to your Locker."
    ]
   },
   {
@@ -77,9 +77,9 @@
    "type": "list",
    "items": [
     "Emoji show up as real colour pictures in chat, like on Discord.",
-    "Type **:fire:**, **:skull:** or any of 1,400 shortcodes - they turn into real emoji when you send them, so players without Velo see them too.",
+    "Type **:fire:**, **:skull:** or any of 1,400 shortcodes - they turn into real emoji when you send them, so players without QRX_ see them too.",
     "Start typing **:sm** and a list pops up - **Tab** puts the emoji in, Up/Down picks another.",
-    "On by default - turn it off in the Velo menu under **Quality of Life › Emoji Chat**."
+    "On by default - turn it off in the QRX_ menu under **Quality of Life › Emoji Chat**."
    ]
   },
   {
@@ -97,7 +97,7 @@
   {
    "type": "image",
    "image": "file:images/rshift.jpg",
-   "caption": "The new modules live in the Velo menu (Right Shift)"
+   "caption": "The new modules live in the QRX_ menu (Right Shift)"
   },
   {
    "type": "heading",
@@ -107,7 +107,7 @@
    "type": "list",
    "items": [
     "Animated capes in the Store and Locker no longer slow the launcher down - their previews use a fraction of the memory they did.",
-    "The launcher, the game and the website all talk to the new servers at **velo-client.com**."
+    "The launcher, the game and the website all talk to the new servers at **qrx.invalid**."
    ]
   },
   {
@@ -116,7 +116,7 @@
   {
    "type": "callout",
    "style": "warning",
-   "text": "**Don't wait with the update:** versions before 0.9.8 stop working online when the old server shuts down in about a week. The launcher updates itself - just restart it. Using only the mod? Grab 0.9.8 from **velo-client.com/download**."
+   "text": "**Don't wait with the update:** versions before 0.9.8 stop working online when the old server shuts down in about a week. The launcher updates itself - just restart it. Using only the mod? Grab 0.9.8 from **qrx.invalid/download**."
   }
  ]
 }

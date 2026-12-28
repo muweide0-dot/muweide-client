@@ -9,7 +9,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.Unique;
 *///?}
 
-/** Velo static displays: a display's freeze record - see {@link net.veloclient.velo.client.modules.performance.StaticDisplays}. 26.2+. */
+/** QRX_ static displays: a display's freeze record - see {@link net.veloclient.velo.client.modules.performance.StaticDisplays}. 26.2+. */
 //? if >=26.2 {
 /*@Mixin(net.minecraft.world.entity.Display.class)
 public abstract class TurboStaticDisplayMixin implements net.veloclient.velo.client.modules.performance.StaticDisplays.Holder {

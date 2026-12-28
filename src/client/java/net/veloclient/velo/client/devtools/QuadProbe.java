@@ -29,7 +29,7 @@ public final class QuadProbe {
 		long t = System.nanoTime();
 		if (t - lastLog > 5_000_000_000L) {
 			lastLog = t;
-			StringBuilder sb = new StringBuilder("Velo quad probe per frame:");
+			StringBuilder sb = new StringBuilder("QRX_ quad probe per frame:");
 			for (var e : STATS.entrySet()) {
 				long[] v = e.getValue();
 				double f = Math.max(1, frames);

@@ -8,10 +8,10 @@ import net.veloclient.velo.client.gui.VeloScreens;
 import java.util.List;
 
 /**
- * Hooks the Velo look into vanilla's multiplayer screen and the screens around it, right after vanilla built them
+ * Hooks the QRX_ look into vanilla's multiplayer screen and the screens around it, right after vanilla built them
  * (Fabric's AFTER_INIT): the server list is swapped for {@link VeloServerList} (vanilla's stays alive, unseen, for its
  * logic), and the buttons / text boxes of the multiplayer, add / edit server, direct connect, world and confirmation
- * screens get {@link VeloSkin}. Off in Settings > Velo screens.
+ * screens get {@link VeloSkin}. Off in Settings > QRX_ screens.
  */
 public final class VeloServers {
 
@@ -47,12 +47,12 @@ public final class VeloServers {
 				}
 			}
 		} catch (RuntimeException | LinkageError e) {
-			net.veloclient.velo.VeloClient.LOGGER.warn("Velo server list couldn't hook into {} - vanilla's stays", screen.getClass().getName(), e);
+			net.veloclient.velo.VeloClient.LOGGER.warn("QRX_ server list couldn't hook into {} - vanilla's stays", screen.getClass().getName(), e);
 		}
 	}
 
 	/**
-	 * Essential puts tabs on the multiplayer screen: 0 is the player's own servers (Velo's list), friends' worlds and its
+	 * Essential puts tabs on the multiplayer screen: 0 is the player's own servers (QRX_'s list), friends' worlds and its
 	 * discover tab are entries it puts into vanilla's list, which stays for those. A tab switch builds a new screen.
 	 */
 	private static boolean essentialsTab() {

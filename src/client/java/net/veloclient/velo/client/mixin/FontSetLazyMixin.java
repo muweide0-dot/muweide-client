@@ -22,7 +22,7 @@ import java.util.Set;
  * provider supports - with a reference to minecraft:default that includes Unifont, ~60,000 of them,
  * each looked up in every provider - for each font, on the main thread during every resource load.
  * It does that only to (1) drop providers whose glyphs are all hidden behind earlier ones and (2)
- * build the glyphs-by-width table that obfuscated (§k) text picks random glyphs from. Velo ships
+ * build the glyphs-by-width table that obfuscated (§k) text picks random glyphs from. QRX_ ships
  * ~110 fonts (each UI size is its own font), so that walk took ~3 s of every launch.
  *
  * <p>Here the providers are only filtered by their options, in order. Keeping a fully hidden

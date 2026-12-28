@@ -3,7 +3,7 @@ package net.veloclient.velo.devbuild.mixin;
 import org.spongepowered.asm.mixin.Mixin;
 
 /**
- * Velo Rewind: while a clip's camera keyframes drive the view, the camera's position and angles come from them every frame
+ * QRX_ Rewind: while a clip's camera keyframes drive the view, the camera's position and angles come from them every frame
  * (interpolated between ticks - smooth at any frame rate), with roll, and the FOV track overrides the field of view.
  */
 //? if >=1.21.11 && <26.1 {

@@ -149,7 +149,7 @@ public final class ClipRecorder {
 		return FabricLoader.getInstance().getGameDir().resolve("velo-clips");
 	}
 
-	/** Another frame consumer (Velo Rewind's video export): runs first, every rendered frame. */
+	/** Another frame consumer (QRX_ Rewind's video export): runs first, every rendered frame. */
 	public static volatile Runnable frameHook;
 
 	/** Called at the end of every rendered frame (GameRenderer#render). */

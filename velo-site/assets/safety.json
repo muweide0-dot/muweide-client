@@ -2,7 +2,7 @@
   "_comment": "VirusTotal results per release file (home Safety section + checksums on /download). Fill sha256 + url (VirusTotal report) + malicious/total after each release, then rebuild. 'note' explains any detection. Scanned: 2026-12-03 (v1.6.2).",
   "files": [
     {
-      "name": "Velo-Client-Setup-1.6.2.exe",
+      "name": "QRX_-Client-Setup-1.6.2.exe",
       "label": "Windows installer",
       "sha256": "56ce58ccdf5e21df6ca8dcdbca90c850739ec4bbdcd20b1051f0e32e99508ef7",
       "url": "https://www.virustotal.com/gui/file/56ce58ccdf5e21df6ca8dcdbca90c850739ec4bbdcd20b1051f0e32e99508ef7",
@@ -34,7 +34,7 @@
       "total": 65
     },
     {
-      "name": "Velo.Client.Launcher-1.6.2.exe",
+      "name": "QRX_.Client.Launcher-1.6.2.exe",
       "label": "Windows launcher (standalone)",
       "sha256": "aa3fd553b8d202c3ddae08f1dc08c8ee0b1dd6645bf05371431992b86b54b41e",
       "url": "https://www.virustotal.com/gui/file/aa3fd553b8d202c3ddae08f1dc08c8ee0b1dd6645bf05371431992b86b54b41e",

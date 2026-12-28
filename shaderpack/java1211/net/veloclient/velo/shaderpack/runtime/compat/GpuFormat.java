@@ -2,7 +2,7 @@ package net.veloclient.velo.shaderpack.runtime.compat;
 
 /**
  * 26.2's texture formats for the shader pack runtime on 1.21.11 (whose own API only knows RGBA8, RED8, RED8I, DEPTH32):
- * Velo's Vulkan device makes them (VeloVkExtras, by their OpenGL name).
+ * QRX_'s Vulkan device makes them (VeloVkExtras, by their OpenGL name).
  */
 public enum GpuFormat {
 	RGBA8_UNORM("RGBA8"),

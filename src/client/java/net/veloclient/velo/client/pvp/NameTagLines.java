@@ -59,7 +59,7 @@ public final class NameTagLines {
 		return BRIGHT.contains(line);
 	}
 
-	/** Entities whose lines must not show (Velo Rewind: name tags hidden in a replay). */
+	/** Entities whose lines must not show (QRX_ Rewind: name tags hidden in a replay). */
 	public static volatile java.util.function.IntPredicate hidden = id -> false;
 
 	public static synchronized List<Object> lines(int entityId, boolean hasScoreLine) {

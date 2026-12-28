@@ -1,4 +1,4 @@
-# 🎶 Velo Client 1.4.1 is out!
+# 🎶 QRX_ Client 1.4.1 is out!
 
 **Lyrics in the sky and a brand-new Video Player.**
 
@@ -24,5 +24,5 @@
 • Report a bug can record your lag spikes
 • Crash fixes when changing worlds / closing the game
 
-🌐 New: **velo-client.com/creators** and every module on **velo-client.com/features**
-📥 **Download:** https://velo-client.com/download
+🌐 New: **qrx.invalid/creators** and every module on **qrx.invalid/features**
+📥 **Download:** https://qrx.invalid/download

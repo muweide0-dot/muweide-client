@@ -14,7 +14,7 @@ use velo_system::update_service::{Install, Updater};
 use velo_system::app_update;
 
 const ARM: Os = Os::Mac { arm: true };
-const APP: &str = "Velo Client Launcher.app";
+const APP: &str = "QRX_ Client Launcher.app";
 
 fn temp(name: &str) -> PathBuf {
     let dir = Path::new(env!("CARGO_TARGET_TMPDIR")).join(format!("velo-macos-layout-{}-{name}", std::process::id()));
@@ -59,12 +59,12 @@ fn manifest_json(binary: &str, files: &[&str]) -> String {
 
 #[test]
 fn data_lives_in_contents_resources_only_in_a_mac_bundle() {
-    let exe = Path::new("/Applications/Velo Client Launcher.app/Contents/MacOS/velo-launcher");
-    assert_eq!(app_update::data_dir(ARM, exe).unwrap(), Path::new("/Applications/Velo Client Launcher.app/Contents/Resources"));
-    assert_eq!(app_update::data_dir(Os::Mac { arm: false }, exe).unwrap(), Path::new("/Applications/Velo Client Launcher.app/Contents/Resources"));
+    let exe = Path::new("/Applications/QRX_ Client Launcher.app/Contents/MacOS/velo-launcher");
+    assert_eq!(app_update::data_dir(ARM, exe).unwrap(), Path::new("/Applications/QRX_ Client Launcher.app/Contents/Resources"));
+    assert_eq!(app_update::data_dir(Os::Mac { arm: false }, exe).unwrap(), Path::new("/Applications/QRX_ Client Launcher.app/Contents/Resources"));
     // the same path on any other system, and a Mac executable outside a bundle: beside the executable, as before
     for os in [Os::Windows, Os::Linux { arm: false }] {
-        assert_eq!(app_update::data_dir(os, exe).unwrap(), Path::new("/Applications/Velo Client Launcher.app/Contents/MacOS"));
+        assert_eq!(app_update::data_dir(os, exe).unwrap(), Path::new("/Applications/QRX_ Client Launcher.app/Contents/MacOS"));
     }
     let loose = Path::new("/Users/p/.velo-client/launcher-native/1.7/velo-launcher");
     assert_eq!(app_update::data_dir(ARM, loose).unwrap(), loose.parent().unwrap());
@@ -93,11 +93,11 @@ fn installed_means_info_plist_in_a_bundle_and_manifest_elsewhere() {
 
 #[test]
 fn a_hopped_mac_version_uses_its_own_resources_and_the_installed_bundles_java() {
-    let installed = Install { exe: "/Applications/Velo Client Launcher.app/Contents/MacOS/velo-launcher".into(), hop: Some("1.7.0".into()) };
-    let running = Path::new("/Users/p/.velo-client/launcher-native/1.7.0/Velo Client Launcher.app/Contents/MacOS/velo-launcher");
+    let installed = Install { exe: "/Applications/QRX_ Client Launcher.app/Contents/MacOS/velo-launcher".into(), hop: Some("1.7.0".into()) };
+    let running = Path::new("/Users/p/.velo-client/launcher-native/1.7.0/QRX_ Client Launcher.app/Contents/MacOS/velo-launcher");
     let dirs = app_update::dirs_for(ARM, &installed, running).unwrap();
-    assert_eq!(dirs.resources, Path::new("/Users/p/.velo-client/launcher-native/1.7.0/Velo Client Launcher.app/Contents/Resources/resources"));
-    assert_eq!(dirs.java_home, Path::new("/Applications/Velo Client Launcher.app/Contents/Resources/runtime"));
+    assert_eq!(dirs.resources, Path::new("/Users/p/.velo-client/launcher-native/1.7.0/QRX_ Client Launcher.app/Contents/Resources/resources"));
+    assert_eq!(dirs.java_home, Path::new("/Applications/QRX_ Client Launcher.app/Contents/Resources/runtime"));
     // the arguments a hop passes
     let args: Vec<String> = vec!["--app-hop=1.7.0".into(), format!("--installed-exe={}", installed.exe.display())];
     let found = app_update::detect_install_for(ARM, &args).unwrap();

@@ -1,7 +1,7 @@
 package net.veloclient.velo.client.modules.rendering;
 
 /**
- * Velo Shaders Low's grade without a post chain: the chain cost a frame graph per frame plus two full-screen draws
+ * QRX_ Shaders Low's grade without a post chain: the chain cost a frame graph per frame plus two full-screen draws
  * (grade into a swap target, blit back). Here: one copy of the frame (a transfer, no draw) and the same grade shader
  * ({@code post/velo_composite}) drawn straight into the main target. Any problem: the chain again
  * ({@code -Dvelo.gradeChain=true} forces it for A/B).
@@ -33,7 +33,7 @@ package net.veloclient.velo.client.modules.rendering;
 						.withBindGroupLayout(com.mojang.blaze3d.pipeline.BindGroupLayout.builder().withSampler("InSampler").withSampler("BloomSampler")
 								.withUniform("SamplerInfo", com.mojang.blaze3d.shaders.UniformType.UNIFORM_BUFFER).build())
 						.build();
-				info = new net.minecraft.client.renderer.MappableRingBuffer(() -> "Velo direct grade info",
+				info = new net.minecraft.client.renderer.MappableRingBuffer(() -> "QRX_ direct grade info",
 						com.mojang.blaze3d.buffers.GpuBuffer.USAGE_UNIFORM | com.mojang.blaze3d.buffers.GpuBuffer.USAGE_MAP_WRITE, 32);
 			}
 			// after a resource reload the cache is empty again: a map lookup when present
@@ -43,7 +43,7 @@ package net.veloclient.velo.client.modules.rendering;
 			int w = main.width, h = main.height;
 			if (copy == null || copy.getWidth(0) != w || copy.getHeight(0) != h || copy.getFormat() != main.getColorTexture().getFormat()) {
 				close();
-				copy = device.createTexture("Velo direct grade input", com.mojang.blaze3d.textures.GpuTexture.USAGE_TEXTURE_BINDING
+				copy = device.createTexture("QRX_ direct grade input", com.mojang.blaze3d.textures.GpuTexture.USAGE_TEXTURE_BINDING
 						| com.mojang.blaze3d.textures.GpuTexture.USAGE_COPY_DST, main.getColorTexture().getFormat(), w, h, 1, 1);
 				copyView = device.createTextureView(copy);
 			}
@@ -55,7 +55,7 @@ package net.veloclient.velo.client.modules.rendering;
 				data.putFloat(0, w).putFloat(4, h).putFloat(8, w).putFloat(12, h).putFloat(16, 16f).putFloat(20, 9f);
 			}
 			var nearest = com.mojang.blaze3d.systems.RenderSystem.getSamplerCache().getClampToEdge(com.mojang.blaze3d.textures.FilterMode.NEAREST);
-			try (var pass = encoder.createRenderPass(() -> "Velo direct grade", main.getColorTextureView(), java.util.Optional.empty())) {
+			try (var pass = encoder.createRenderPass(() -> "QRX_ direct grade", main.getColorTextureView(), java.util.Optional.empty())) {
 				pass.setPipeline(pipeline);
 				com.mojang.blaze3d.systems.RenderSystem.bindDefaultUniforms(pass);
 				pass.setUniform("SamplerInfo", info.currentBuffer());
@@ -67,7 +67,7 @@ package net.veloclient.velo.client.modules.rendering;
 			return true;
 		} catch (Throwable t) {
 			failed = true;
-			net.veloclient.velo.VeloClient.LOGGER.warn("Velo Shaders: direct grade failed - back to the grade chain", t);
+			net.veloclient.velo.VeloClient.LOGGER.warn("QRX_ Shaders: direct grade failed - back to the grade chain", t);
 			return false;
 		}
 	}

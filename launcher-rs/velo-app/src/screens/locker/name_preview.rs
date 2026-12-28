@@ -193,7 +193,7 @@ pub fn create(ui: &mut Ui, name: &str, style: StyleSource, size: f64, w: f64, ho
     node
 }
 
-/// `NameTag.create(name, plus)`: your real badge and your name in your Velo+ Name Style; plain white otherwise.
+/// `NameTag.create(name, plus)`: your real badge and your name in your QRX_+ Name Style; plain white otherwise.
 pub fn name_tag(ui: &mut Ui, name: &str, plus: bool) -> NodeId {
     let badges = widgets::worn_badges(plus);
     let env = app().env.clone();

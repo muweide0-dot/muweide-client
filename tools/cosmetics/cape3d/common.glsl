@@ -7,7 +7,7 @@ uniform vec2 uRes;        // size of the face being rendered, in pixels
 uniform vec2 uFaceSize;   // its size in cape units (10x16, 1x16, 10x1)
 uniform int uFace;        // 0 outside, 1 inside, 2 left edge, 3 right edge, 4 top edge, 5 bottom edge
 uniform float uPhase;
-uniform sampler2D uLogo;  // r: signed distance to the Velo logo, in logo widths (negative inside)
+uniform sampler2D uLogo;  // r: signed distance to the QRX_ logo, in logo widths (negative inside)
 uniform float uLogoMargin;
 uniform sampler2D uLogoArt; // the logo's own colours, same mapping as uLogo (rgba, row 0 = top)
 out vec4 fragColor;
@@ -78,7 +78,7 @@ float sdLink(vec3 p, float le, float r1, float r2) {
 
 float sdOcta(vec3 p, float s) { p = abs(p); return (p.x + p.y + p.z - s) * 0.57735027; }
 
-// The Velo logo's 2D signed distance, q in logo space (-0.5..0.5, y up), result in logo widths.
+// The QRX_ logo's 2D signed distance, q in logo space (-0.5..0.5, y up), result in logo widths.
 float logo2(vec2 q) {
 	vec2 uv = (vec2(q.x, -q.y) + 0.5 + uLogoMargin) / (1.0 + 2.0 * uLogoMargin);
 	vec2 c = clamp(uv, 0.0, 1.0);
@@ -87,7 +87,7 @@ float logo2(vec2 q) {
 	return d + length((uv - c) * (1.0 + 2.0 * uLogoMargin));
 }
 
-// The "VELO CLIENT" wordmark (2048x256 SDF): q in units of the wordmark's box width, x -0.5..0.5, y up.
+// The "QRX_ CLIENT" wordmark (2048x256 SDF): q in units of the wordmark's box width, x -0.5..0.5, y up.
 uniform sampler2D uText;
 float text2(vec2 q) {
 	vec2 uv = vec2(q.x + 0.5, 0.5 - q.y * 8.0);

@@ -54,7 +54,7 @@ public abstract class TurboTerrainOrderMixin {
 			}
 		} catch (Throwable t) {
 			velo$orderFailed = true;
-			net.veloclient.velo.VeloClient.LOGGER.warn("Velo Turbo: terrain quad order switched off", t);
+			net.veloclient.velo.VeloClient.LOGGER.warn("QRX_ Turbo: terrain quad order switched off", t);
 		}
 	}
 }

@@ -125,7 +125,7 @@ public final class AutoReconnectModule extends AbstractModule {
 			}
 			return;
 		}
-		// A Velo-initiated disconnect (e.g. the Background Queue module demoting/promoting a
+		// A QRX_-initiated disconnect (e.g. the Background Queue module demoting/promoting a
 		// session) isn't an unexpected kick - don't reconnect right back.
 		if (net.veloclient.velo.client.modules.queue.BackgroundQueueManager.consumeAutoReconnectSuppression()) {
 			return;

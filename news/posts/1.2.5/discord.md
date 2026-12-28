@@ -1,24 +1,24 @@
-# 🚀 Velo Client 1.2.5 is out!
+# 🚀 QRX_ Client 1.2.5 is out!
 
 **Packs, repairs and a launcher that just works.** Plus another big FPS jump on Vulkan.
 
 **🎨 Pack Library**
 Browse and install **Modrinth resource packs right in the game**: Resource Packs → **Get packs**. Search, sort, one click on Install, done.
 
-**🛠️ Repair Velo**
+**🛠️ Repair QRX_**
 Something broken? **Settings → Repair** (also in the crash window) puts the current mod back into every profile, clears the cache and can reinstall the launcher. Worlds and settings stay untouched.
 
 **⚡ +17% FPS on Vulkan**
-Minecraft drew two invisible full-screen layers every single frame. Velo now skips them: **2690 → 3160 FPS** in our 26.2 benchmark, smoother lows too.
+Minecraft drew two invisible full-screen layers every single frame. QRX_ now skips them: **2690 → 3160 FPS** in our 26.2 benchmark, smoother lows too.
 
-**📦 Switching to Velo**
+**📦 Switching to QRX_**
 • **Import from OneClient**: mods, worlds, settings, servers
 • Imports now bring your **worlds** by default
 • CurseForge on other drives is found
 
 **🔄 Better updates**
 • Broken downloads continue and retry by themselves
-• Windows: **no more clicking through the installer**, Velo restarts on its own
+• Windows: **no more clicking through the installer**, QRX_ restarts on its own
 • Live progress with speed & time left, plus a log if anything goes wrong
 
 **🔧 Fixed**
@@ -29,5 +29,5 @@ Minecraft drew two invisible full-screen layers every single frame. Velo now ski
 • Crash with old Lunar library files
 • Lots more from your bug reports 💙
 
-📥 **Download:** https://velo-client.com/download
+📥 **Download:** https://qrx.invalid/download
 The launcher updates itself, so just open it!

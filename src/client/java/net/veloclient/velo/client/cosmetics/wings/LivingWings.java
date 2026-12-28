@@ -65,7 +65,7 @@ public final class LivingWings {
 		}
 		Data data = LOADED.get(id);
 		if (data == null) {
-			// the files come from the Velo server (RemoteAssets): not here yet = still for now, not failed
+			// the files come from the QRX_ server (RemoteAssets): not here yet = still for now, not failed
 			for (String part : new String[] {"_living.bin", "_energy.png", "_crown.png"}) {
 				String path = DIR + id + part;
 				if (net.veloclient.velo.client.cosmetics.RemoteAssets.remote(path) && net.veloclient.velo.client.cosmetics.RemoteAssets.file(path) == null) {

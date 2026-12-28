@@ -3,7 +3,7 @@ package net.veloclient.velo.client.modules.performance;
 import it.unimi.dsi.fastutil.longs.Long2ObjectOpenHashMap;
 
 /**
- * Velo Turbo texel view cache (Vulkan 26.2): vanilla binds a uniform texel buffer by creating a fresh VkBufferView in
+ * QRX_ Turbo texel view cache (Vulkan 26.2): vanilla binds a uniform texel buffer by creating a fresh VkBufferView in
  * every descriptor push and queueing it for destruction right away - a driver create + destroy per draw that uses one
  * (profiled 2026-11-11: ~3% of the render thread's native time). Vanilla only allows views over a whole buffer, so a
  * view is fully described by (buffer, format, offset, range): it's made once, reused for every later push and

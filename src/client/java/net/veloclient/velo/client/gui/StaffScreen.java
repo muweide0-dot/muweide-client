@@ -23,7 +23,7 @@ import java.util.Locale;
 import java.util.Set;
 
 /**
- * {@code /velostaff [player]}: the Velo Client team's tools. Mods and up see a player's info and can censor their custom cape;
+ * {@code /velostaff [player]}: the QRX_ Client team's tools. Mods and up see a player's info and can censor their custom cape;
  * admins can also ban them from online services (friends &amp; messages, custom capes, parties) and work through player reports.
  * The server checks every action against your staff level.
  */
@@ -46,7 +46,7 @@ public final class StaffScreen extends VeloWindow {
 	private final String initialTarget;
 
 	public StaffScreen(Screen parent, String target) {
-		super(Text.literal("Velo Staff"), 560, 400);
+		super(Text.literal("QRX_ Staff"), 560, 400);
 		returnTo(parent);
 		initialTarget = target;
 		if (target != null && !target.isBlank()) {

@@ -1,6 +1,6 @@
 #version 330
 
-// Velo Turbo GPU item meshes on 26.1 (GpuHeldMeshes): vanilla's core/item vertex shader, except that the mesh is stored
+// QRX_ Turbo GPU item meshes on 26.1 (GpuHeldMeshes): vanilla's core/item vertex shader, except that the mesh is stored
 // once in the model's own space:
 //   ModelViewMat = view * pose, TextureMat = pose (for normals and fog), ModelOffset = (block light, sky light, -)
 

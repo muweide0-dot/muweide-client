@@ -40,7 +40,7 @@ public final class ParkedGame {
 	public static void windowCreated(long handle) {
 		window = handle;
 		if (PARKED) {
-			System.out.println("[Velo] Instant Play: window created" + visibility(handle));
+			System.out.println("[QRX_] Instant Play: window created" + visibility(handle));
 		}
 	}
 
@@ -50,7 +50,7 @@ public final class ParkedGame {
 			return false;
 		}
 		pendingMonitor = new long[] {handle, monitor, x, y, width, height, refresh};
-		System.out.println("[Velo] Instant Play: window mode kept for the reveal");
+		System.out.println("[QRX_] Instant Play: window mode kept for the reveal");
 		return true;
 	}
 
@@ -69,7 +69,7 @@ public final class ParkedGame {
 		}
 		if (!atTitle && titleOpen()) {
 			atTitle = true;
-			System.out.println("[Velo] Instant Play: waiting at the title screen" + visibility(window));
+			System.out.println("[QRX_] Instant Play: waiting at the title screen" + visibility(window));
 		}
 		return atTitle ? Math.min(limit, WAITING_FPS) : limit;
 	}
@@ -95,7 +95,7 @@ public final class ParkedGame {
 					return;
 				}
 			}
-		}, "Velo Instant Play");
+		}, "QRX_ Instant Play");
 		watcher.setDaemon(true);
 		watcher.start();
 	}
@@ -129,7 +129,7 @@ public final class ParkedGame {
 				org.lwjgl.glfw.GLFW.glfwFocusWindow(handle);
 			}
 			//?}
-			System.out.println("[Velo] Instant Play: window shown");
+			System.out.println("[QRX_] Instant Play: window shown");
 		});
 	}
 

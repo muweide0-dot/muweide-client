@@ -10,13 +10,13 @@ import net.veloclient.velo.module.SafetyTag;
 import java.util.List;
 
 /**
- * "Voice Chat" in the Velo menu: on = party voice (join a party and you're in voice). Quick settings here; the full
+ * "Voice Chat" in the QRX_ menu: on = party voice (join a party and you're in voice). Quick settings here; the full
  * Discord-like settings (devices, sensitivity meter, mic test, per-player volume) open from it.
  */
 public final class VoiceChatModule extends AbstractModule implements Configurable {
 
 	public VoiceChatModule() {
-		super("voice-chat", "Voice Chat", "Party voice: join a party and you're in voice - 3D proximity or the whole party, encrypted through Velo.",
+		super("voice-chat", "Voice Chat", "Party voice: join a party and you're in voice - 3D proximity or the whole party, encrypted through QRX_.",
 				ModuleCategory.QOL, SafetyTag.ALWAYS_SAFE, true);
 	}
 

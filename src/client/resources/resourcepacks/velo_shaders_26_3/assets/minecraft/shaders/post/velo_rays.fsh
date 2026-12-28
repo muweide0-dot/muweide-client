@@ -1,7 +1,7 @@
 #version 330
 #extension GL_ARB_separate_shader_objects : require
 
-// Velo Shaders, god rays at quarter resolution: march from each pixel towards the sun on screen and
+// QRX_ Shaders, god rays at quarter resolution: march from each pixel towards the sun on screen and
 // count how much open sky lies on the way.
 
 #include <minecraft:globals.glsl>

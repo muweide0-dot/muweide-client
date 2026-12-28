@@ -447,7 +447,7 @@ final class StudioPass {
 		} catch (Throwable t) {
 			failures++;
 			problem = String.valueOf(t.getMessage());
-			org.slf4j.LoggerFactory.getLogger("Velo Rewind").warn("Rewind Studio: the pass {} failed", name, t);
+			org.slf4j.LoggerFactory.getLogger("QRX_ Rewind").warn("Rewind Studio: the pass {} failed", name, t);
 		}
 	}
 

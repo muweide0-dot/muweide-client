@@ -57,15 +57,15 @@ public final class GameJars {
 		try {
 			installClientJar(modsDir, version);
 		} finally {
-			// After the client jar is in place: Addons built for another Velo Client version are switched off, not crashed on.
+			// After the client jar is in place: Addons built for another QRX_ Client version are switched off, not crashed on.
 			PlusAddons.disableMismatched(modsDir);
 		}
 	}
 
 	/**
-	 * Brings every profile that already has a Velo jar up to this launcher's one. Play does that for the profile it
+	 * Brings every profile that already has a QRX_ jar up to this launcher's one. Play does that for the profile it
 	 * starts; without this, a profile not started since an update (a fresh copy, say) kept showing the old version
-	 * (VELO-181, 2026-11-26). Running profiles are left alone. Background thread.
+	 * (QRX_-181, 2026-11-26). Running profiles are left alone. Background thread.
 	 */
 	public static void refreshProfiles() {
 		java.util.Map<String, byte[]> jars = new java.util.HashMap<>();
@@ -81,7 +81,7 @@ public final class GameJars {
 					installed = files.filter(GameJars::isVeloJar).toList();
 				}
 				if (installed.isEmpty()) {
-					continue; // no Velo in it (yet): Play decides
+					continue; // no QRX_ in it (yet): Play decides
 				}
 				if (!jars.containsKey(version.id())) {
 					jars.put(version.id(), currentBytes(version.id()));
@@ -91,7 +91,7 @@ public final class GameJars {
 				if (current == null || installed.equals(List.of(dest)) && Arrays.equals(current, Files.readAllBytes(dest))) {
 					continue;
 				}
-				// the new one first, complete, then the old ones go: never a profile without Velo or with half a jar
+				// the new one first, complete, then the old ones go: never a profile without QRX_ or with half a jar
 				Path partial = modsDir.resolve(dest.getFileName() + ".part");
 				Files.write(partial, current);
 				Files.move(partial, dest, java.nio.file.StandardCopyOption.REPLACE_EXISTING);
@@ -101,9 +101,9 @@ public final class GameJars {
 					}
 				}
 				PlusAddons.disableMismatched(modsDir); // as after Play: an Addons jar for the old build is off, not a crash
-				LauncherLog.info("Updated the Velo jar of profile " + instance.name());
+				LauncherLog.info("Updated the QRX_ jar of profile " + instance.name());
 			} catch (IOException | RuntimeException e) {
-				LauncherLog.warn("Couldn't update the Velo jar of profile " + instance.name() + " - Play will", e);
+				LauncherLog.warn("Couldn't update the QRX_ jar of profile " + instance.name() + " - Play will", e);
 			}
 		}
 	}
@@ -114,7 +114,7 @@ public final class GameJars {
 			byte[] bundled = currentBytes(version.id());
 			if (bundled == null) {
 				if (version.ordinal() < GameVersion.MC_1_21_11.ordinal()) {
-					// Velo isn't built for this version yet: the profile plays with the player's own mods.
+					// QRX_ isn't built for this version yet: the profile plays with the player's own mods.
 					LauncherLog.info("No velo-client jar for Minecraft " + version.id() + " yet - launching without it");
 					return;
 				}
@@ -163,7 +163,7 @@ public final class GameJars {
 	}
 
 	/**
-	 * True when the Velo jar this launcher bundles for {@code mcVersion} brings Velo's own Vulkan renderer (1.21.11 dev
+	 * True when the QRX_ jar this launcher bundles for {@code mcVersion} brings QRX_'s own Vulkan renderer (1.21.11 dev
 	 * builds so far; bundleGameJars writes the marker).
 	 */
 	public static boolean hasOwnVulkan(String mcVersion) {
@@ -198,7 +198,7 @@ public final class GameJars {
 		}
 	}
 
-	/** The Velo Client Addons are Velo+ only and come from the server - see {@link PlusAddons}. */
+	/** The QRX_ Client Addons are QRX_+ only and come from the server - see {@link PlusAddons}. */
 	private static void installAddons(Path modsDir, GameVersion version) {
 		PlusAddons.sync(modsDir, version);
 	}
@@ -209,8 +209,8 @@ public final class GameJars {
 	}
 
 	/**
-	 * Whether {@link #installInto} would leave this profile's mods folder exactly as it is: the Velo jar there is the one
-	 * that would be installed, no older Velo jar sits beside it and there are no Addons (those can be switched on, off or
+	 * Whether {@link #installInto} would leave this profile's mods folder exactly as it is: the QRX_ jar there is the one
+	 * that would be installed, no older QRX_ jar sits beside it and there are no Addons (those can be switched on, off or
 	 * replaced). Play asks this before ending an Instant Play game that waits for the profile - it is only in the way
 	 * when its files change (and Windows can't replace a jar a running game has open).
 	 */

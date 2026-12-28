@@ -12,7 +12,7 @@ import net.veloclient.velo.client.modules.performance.DisplayCulling;
 *///?}
 
 /**
- * Velo Turbo: display entities the server left without a culling size get a generous one, so the ones that can't be
+ * QRX_ Turbo: display entities the server left without a culling size get a generous one, so the ones that can't be
  * seen aren't drawn (see {@link net.veloclient.velo.client.modules.performance.DisplayCulling}). Only ever turns a
  * "draw" into "skip" for displays vanilla wouldn't have tested at all. 26.2+ (VeloMixinPlugin).
  */

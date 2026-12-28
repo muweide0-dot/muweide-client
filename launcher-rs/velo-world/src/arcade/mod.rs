@@ -112,7 +112,7 @@ fn game_title(game: usize) -> &'static str {
     match game {
         SNAKE => "SNAKE",
         BLOCKS => "BLOCKFALL",
-        _ => "VELO WORLD",
+        _ => "QRX_ WORLD",
     }
 }
 
@@ -764,7 +764,7 @@ impl Arcade {
 
     // ------------------------------------------------------------------ games
 
-    /// Velo World's window for the map trader and merchants.
+    /// QRX_ World's window for the map trader and merchants.
     pub fn open_trade(&mut self) {
         self.world.release_all();
         self.ui.open_trade(&self.world);

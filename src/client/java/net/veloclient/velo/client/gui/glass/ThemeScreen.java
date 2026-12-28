@@ -14,7 +14,7 @@ import java.util.function.IntConsumer;
 import java.util.function.IntSupplier;
 
 /**
- * Settings > Theme (2026-11-25): four things that each visibly change every Velo menu right away - the accent colour,
+ * Settings > Theme (2026-11-25): four things that each visibly change every QRX_ menu right away - the accent colour,
  * how dark the glass is, how strong the blur behind it is, and how round the corners are. See {@link GlassPrefs}.
  */
 public final class ThemeScreen extends VeloWindow {

@@ -5,15 +5,15 @@ import java.util.Locale;
 import java.util.Map;
 
 /**
- * Popular mods whose feature Velo Client already has built in - the mod browser shows a small
- * hint on them ("Built into Velo: World Map") so players don't install the same thing twice.
+ * Popular mods whose feature QRX_ Client already has built in - the mod browser shows a small
+ * hint on them ("Built into QRX_: World Map") so players don't install the same thing twice.
  * Matched by Modrinth slug, or by a distinctive word in the title for installed files.
  */
 public final class VeloBuiltins {
 
-	/** Modrinth slug -> Velo feature. */
+	/** Modrinth slug -> QRX_ feature. */
 	private static final Map<String, String> BY_SLUG = new LinkedHashMap<>();
-	/** Lower-case title fragment -> Velo feature (fallback when there's no slug). */
+	/** Lower-case title fragment -> QRX_ feature (fallback when there's no slug). */
 	private static final Map<String, String> BY_TITLE = new LinkedHashMap<>();
 
 	static {
@@ -38,9 +38,9 @@ public final class VeloBuiltins {
 		title("Better F3", "betterf3", "better f3");
 		title("Zoom", "zoomify", "ok zoomer");
 		title("Free Look", "freelook", "free look");
-		// 2026-11-24: every popular mod Velo already covers
-		slug("Velo Rewind (replays)", "replaymod", "flashback");
-		title("Velo Rewind (replays)", "replay mod", "flashback");
+		// 2026-11-24: every popular mod QRX_ already covers
+		slug("QRX_ Rewind (replays)", "replaymod", "flashback");
+		title("QRX_ Rewind (replays)", "replay mod", "flashback");
 		slug("Chat Heads", "chat-heads");
 		title("Chat Heads", "chat heads");
 		slug("Dynamic FPS (Performance Boost)", "dynamic-fps");
@@ -85,7 +85,7 @@ public final class VeloBuiltins {
 	private VeloBuiltins() {
 	}
 
-	/** The Velo feature that already does what this mod does, or null. */
+	/** The QRX_ feature that already does what this mod does, or null. */
 	public static String featureFor(String slug, String title) {
 		if (slug != null) {
 			String feature = BY_SLUG.get(slug.toLowerCase(Locale.ROOT));

@@ -34,7 +34,7 @@ public final class CapeThumbnails {
 	private static final Set<String> LOADING = ConcurrentHashMap.newKeySet();
 	private static final Map<String, Long> FAILED_AT = new ConcurrentHashMap<>();
 	private static final java.util.concurrent.ExecutorService LOADER = java.util.concurrent.Executors.newSingleThreadExecutor(r -> {
-		Thread thread = new Thread(r, "Velo cloak thumbnails");
+		Thread thread = new Thread(r, "QRX_ cloak thumbnails");
 		thread.setDaemon(true);
 		thread.setPriority(Thread.MIN_PRIORITY);
 		return thread;

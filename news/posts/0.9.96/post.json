@@ -1,5 +1,5 @@
 {
- "title": "Velo Client 0.9.96: Build your own resource pack in game",
+ "title": "QRX_ Client 0.9.96: Build your own resource pack in game",
  "summary": "A brand-new resource pack menu and a full pack editor inside Minecraft: paint textures with a 3D preview, animate them, recolour anything GIMP-style, replace sounds and music, and edit every JSON and shader file - then reload and see it in your world.",
  "tag": "Update",
  "version": "0.9.96",
@@ -13,7 +13,7 @@
   },
   {
    "type": "text",
-   "text": "**Options > Resource Packs** looks like the rest of Velo now - and does everything the old menu did: available and selected packs side by side with their icons and descriptions, search, and ordering by dragging. Incompatible packs still ask first, and you can drop .zip files or folders onto the window to add them."
+   "text": "**Options > Resource Packs** looks like the rest of QRX_ now - and does everything the old menu did: available and selected packs side by side with their icons and descriptions, search, and ordering by dragging. Incompatible packs still ask first, and you can drop .zip files or folders onto the window to add them."
   },
   {
    "type": "image",
@@ -26,7 +26,7 @@
     "**New pack** creates an empty pack for this game version, with its own icon.",
     "**Reload** applies your packs and reloads everything - no more F3+T.",
     "**Make editable copy** unpacks a .zip pack into a folder you can change.",
-    "Prefer the old screen? **Classic screen** is one click away, or switch it back under Settings > Velo screens."
+    "Prefer the old screen? **Classic screen** is one click away, or switch it back under Settings > QRX_ screens."
    ]
   },
   {
@@ -107,7 +107,7 @@
   {
    "type": "list",
    "items": [
-    "**Velo Shaders**: the sun is much softer - a smaller glow, gentler light rays and less haze when you look towards it.",
+    "**QRX_ Shaders**: the sun is much softer - a smaller glow, gentler light rays and less haze when you look towards it.",
     "**Title screen**: partner servers moved to **Discover**, so the title screen is calmer.",
     "**Pack covers**: set any picture as a pack's icon, or draw one yourself."
    ]

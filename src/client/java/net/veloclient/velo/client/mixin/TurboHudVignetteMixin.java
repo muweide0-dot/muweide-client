@@ -24,7 +24,7 @@ import org.spongepowered.asm.mixin.injection.At;
 *///?}
 
 /**
- * Velo Turbo: no vignette draw when it can't change a pixel. The vignette is a full-screen quad blended as
+ * QRX_ Turbo: no vignette draw when it can't change a pixel. The vignette is a full-screen quad blended as
  * dst * (1 - texture * color); its color follows how dark it is where you stand, and in daylight it fades to black -
  * then the quad multiplies every pixel by one and still costs a full-screen pass (19 us/frame on the bench, more than
  * the sky). With a pure black color (and no world-border warning, which tints it) the draw is skipped: the picture is

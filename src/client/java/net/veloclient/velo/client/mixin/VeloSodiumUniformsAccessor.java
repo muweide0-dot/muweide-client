@@ -6,7 +6,7 @@ import org.spongepowered.asm.mixin.Pseudo;
 /*import org.spongepowered.asm.mixin.gen.Accessor;
 *///?}
 
-/** Lets Velo Shaders' shadow pass write Sodium's per-frame globals a second time. */
+/** Lets QRX_ Shaders' shadow pass write Sodium's per-frame globals a second time. */
 @Pseudo
 //? if >=26.2 {
 /*@Mixin(value = net.caffeinemc.mods.sodium.client.render.chunk.UniformBufferManager.class, remap = false)

@@ -138,13 +138,13 @@ def rules():
 
 
 def download():
-    img = header("download", "GET VELO CLIENT", "Free · Windows · Linux", (40, 8, 10), (14, 10, 12), (255, 80, 60), 2)
-    pill(img, (256, 296), "velo-client.com", font("Inter-Bold.ttf", 24), (255, 77, 77, 210))
+    img = header("download", "GET QRX_ CLIENT", "Free · Windows · Linux", (40, 8, 10), (14, 10, 12), (255, 80, 60), 2)
+    pill(img, (256, 296), "qrx.invalid", font("Inter-Bold.ttf", 24), (255, 77, 77, 210))
     finish(img, "download.png")
 
 
 def free_cape():
-    # Velo Neon is red since the HD redesign (1.0)
+    # QRX_ Neon is red since the HD redesign (1.0)
     img = gradient((38, 6, 10), (12, 8, 12))
     grid(img, (255, 90, 90), 14)
     glow(img, (900, 200), 260, (255, 40, 50), 120)
@@ -153,7 +153,7 @@ def free_cape():
     for i, (frame, x, y, sc) in enumerate([(12, 880, 50, 2), (0, 720, 20, 2)]):
         face = framed(cape_front("velo_neon", frame, sc))
         img.alpha_composite(face, (x, y))
-    text(img, (70, 104), "VELO NEON", font("Audiowide-Regular.ttf", 84), fill=(255, 120, 120))
+    text(img, (70, 104), "QRX_ NEON", font("Audiowide-Regular.ttf", 84), fill=(255, 120, 120))
     text(img, (74, 212), "The animated cloak - free for", font("Inter-SemiBold.ttf", 32))
     text(img, (74, 254), "everyone who links their Discord.", font("Inter-SemiBold.ttf", 32))
     pill(img, (78, 322), "FREE  ·  NOT SOLD ANYWHERE", font("Inter-ExtraBold.ttf", 22), (255, 77, 77, 235), (38, 6, 10))
@@ -171,7 +171,7 @@ def boosters():
     text(img, (70, 96), "BOOSTER PERKS", font("Audiowide-Regular.ttf", 72), fill=(255, 200, 255))
     text(img, (74, 196), "Boost the server, get rewarded:", font("Inter-SemiBold.ttf", 32))
     f = font("Inter-ExtraBold.ttf", 24)
-    pill(img, (78, 268), "14 DAYS VELO+", f, (244, 127, 255, 235), (40, 8, 46))
+    pill(img, (78, 268), "14 DAYS QRX_+", f, (244, 127, 255, 235), (40, 8, 46))
     pill(img, (330, 268), "BOOSTER CLOAK", f, (255, 255, 255, 40))
     pill(img, (78, 330), "BOOSTER ROLE", f, (255, 255, 255, 40))
     finish(img, "boosters.png")

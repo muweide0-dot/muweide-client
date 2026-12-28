@@ -92,7 +92,7 @@ final class OcclusionGpu {
 		resize(tilesX, tilesY);
 		var depth = Minecraft.getInstance().gameRenderer.mainRenderTarget().getDepthTextureView();
 		var encoder = RenderSystem.getDevice().createCommandEncoder();
-		try (var pass = encoder.createRenderPass(() -> "Velo occlusion tiles", tilesView, java.util.Optional.empty())) {
+		try (var pass = encoder.createRenderPass(() -> "QRX_ occlusion tiles", tilesView, java.util.Optional.empty())) {
 			bind(pass, depth);
 			pass.draw(3, 1, 0, 0);
 		}
@@ -126,10 +126,10 @@ final class OcclusionGpu {
 			readback.close();
 		}
 		var device = RenderSystem.getDevice();
-		tiles = device.createTexture("Velo occlusion tiles", GpuTexture.USAGE_RENDER_ATTACHMENT | GpuTexture.USAGE_COPY_SRC,
+		tiles = device.createTexture("QRX_ occlusion tiles", GpuTexture.USAGE_RENDER_ATTACHMENT | GpuTexture.USAGE_COPY_SRC,
 				GpuFormat.RG32_FLOAT, width, height, 1, 1);
 		tilesView = device.createTextureView(tiles);
-		readback = device.createBuffer(() -> "Velo occlusion readback", GpuBuffer.USAGE_MAP_READ | GpuBuffer.USAGE_COPY_DST,
+		readback = device.createBuffer(() -> "QRX_ occlusion readback", GpuBuffer.USAGE_MAP_READ | GpuBuffer.USAGE_COPY_DST,
 				width * height * 8L);
 	}
 	*///?} else if >=26.1 {
@@ -138,7 +138,7 @@ final class OcclusionGpu {
 	private static GpuTextureView tilesView;
 	private static GpuBuffer readback;
 
-	// Velo's own Vulkan for 26.1 keeps OpenGL's depth range and image layout, so one way of reading serves both.
+	// QRX_'s own Vulkan for 26.1 keeps OpenGL's depth range and image layout, so one way of reading serves both.
 	static boolean supported() {
 		return true;
 	}
@@ -172,7 +172,7 @@ final class OcclusionGpu {
 		resize(tilesX * 2, tilesY);
 		var depth = Minecraft.getInstance().getMainRenderTarget().getDepthTextureView();
 		var encoder = RenderSystem.getDevice().createCommandEncoder();
-		try (var pass = encoder.createRenderPass(() -> "Velo occlusion tiles", tilesView, java.util.OptionalInt.empty())) {
+		try (var pass = encoder.createRenderPass(() -> "QRX_ occlusion tiles", tilesView, java.util.OptionalInt.empty())) {
 			pass.setPipeline(pipeline);
 			pass.bindTexture("DepthSampler", depth, RenderSystem.getSamplerCache().getClampToEdge(FilterMode.NEAREST));
 			pass.draw(0, 3);
@@ -207,10 +207,10 @@ final class OcclusionGpu {
 			readback.close();
 		}
 		var device = RenderSystem.getDevice();
-		tiles = device.createTexture("Velo occlusion tiles", GpuTexture.USAGE_RENDER_ATTACHMENT | GpuTexture.USAGE_COPY_SRC,
+		tiles = device.createTexture("QRX_ occlusion tiles", GpuTexture.USAGE_RENDER_ATTACHMENT | GpuTexture.USAGE_COPY_SRC,
 				TextureFormat.RGBA8, width, height, 1, 1);
 		tilesView = device.createTextureView(tiles);
-		readback = device.createBuffer(() -> "Velo occlusion readback", GpuBuffer.USAGE_MAP_READ | GpuBuffer.USAGE_COPY_DST,
+		readback = device.createBuffer(() -> "QRX_ occlusion readback", GpuBuffer.USAGE_MAP_READ | GpuBuffer.USAGE_COPY_DST,
 				width * height * 4L);
 	}
 	*///?} else if >=1.21.11 {
@@ -251,7 +251,7 @@ final class OcclusionGpu {
 		resize(tilesX * 2, tilesY);
 		var depth = MinecraftClient.getInstance().getFramebuffer().getDepthAttachmentView();
 		var encoder = RenderSystem.getDevice().createCommandEncoder();
-		try (var pass = encoder.createRenderPass(() -> "Velo occlusion tiles", tilesView, java.util.OptionalInt.empty())) {
+		try (var pass = encoder.createRenderPass(() -> "QRX_ occlusion tiles", tilesView, java.util.OptionalInt.empty())) {
 			pass.setPipeline(pipeline);
 			pass.bindTexture("DepthSampler", depth, RenderSystem.getSamplerCache().get(FilterMode.NEAREST));
 			pass.draw(0, 3);
@@ -287,10 +287,10 @@ final class OcclusionGpu {
 			readback.close();
 		}
 		var device = RenderSystem.getDevice();
-		tiles = device.createTexture("Velo occlusion tiles", GpuTexture.USAGE_RENDER_ATTACHMENT | GpuTexture.USAGE_COPY_SRC,
+		tiles = device.createTexture("QRX_ occlusion tiles", GpuTexture.USAGE_RENDER_ATTACHMENT | GpuTexture.USAGE_COPY_SRC,
 				TextureFormat.RGBA8, width, height, 1, 1);
 		tilesView = device.createTextureView(tiles);
-		readback = device.createBuffer(() -> "Velo occlusion readback", GpuBuffer.USAGE_MAP_READ | GpuBuffer.USAGE_COPY_DST,
+		readback = device.createBuffer(() -> "QRX_ occlusion readback", GpuBuffer.USAGE_MAP_READ | GpuBuffer.USAGE_COPY_DST,
 				width * height * 4L);
 	}
 	//?}

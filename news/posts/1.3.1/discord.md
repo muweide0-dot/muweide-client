@@ -1,6 +1,6 @@
-# 🎬 Velo Client 1.3.1 is out!
+# 🎬 QRX_ Client 1.3.1 is out!
 
-**Velo Rewind is now ready for real videos.**
+**QRX_ Rewind is now ready for real videos.**
 
 **🎞️ Exact export**
 • Renders **frame by frame**: no lost frames, exact timing, voice chat in sync
@@ -22,5 +22,5 @@
 • Start a profile from the command line: `--launch <profile>`
 • Hidden game no longer captures the mouse on Windows
 
-📥 **Download:** https://velo-client.com/download
+📥 **Download:** https://qrx.invalid/download
 The launcher updates itself, just open it!

@@ -1,7 +1,7 @@
 package net.veloclient.velo.client.modules.performance;
 
 /**
- * Velo Turbo - mob data once per tick. Every frame the game asks each visible entity again for things that only change
+ * QRX_ Turbo - mob data once per tick. Every frame the game asks each visible entity again for things that only change
  * with the game's tick, 20 times a second: the light it stands in, whether its name tag shows, its size, who holds its
  * leash, and the models of the items in its hands. Here those answers are kept until the next client tick. Position,
  * rotation and animation are read every frame as before, so movement is as smooth as it was.
@@ -48,7 +48,7 @@ public final class MobTickCache {
 		tick++;
 	}
 
-	/** The client tick count Velo Turbo's per-tick answers are stamped with. */
+	/** The client tick count QRX_ Turbo's per-tick answers are stamped with. */
 	public static int currentTick() {
 		return tick;
 	}

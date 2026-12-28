@@ -21,7 +21,7 @@ import java.util.concurrent.Executors;
 import java.util.function.Consumer;
 
 /**
- * Emotes in the launcher: Velo Store items {@code emote_<id>} from the server's catalog (never free), whether you own
+ * Emotes in the launcher: QRX_ Store items {@code emote_<id>} from the server's catalog (never free), whether you own
  * them, your emote wheel (eight slots in the same {@code config/cosmetics-emotes.json} the game reads) and the
  * animations themselves - downloaded from the catalog and parsed in the background, kept for the session.
  */

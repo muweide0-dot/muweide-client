@@ -1,6 +1,6 @@
 #version 330
 
-// Velo Turbo GPU item meshes (GpuHeldMeshes): vanilla's core/item vertex shader, except that the mesh is stored once in
+// QRX_ Turbo GPU item meshes (GpuHeldMeshes): vanilla's core/item vertex shader, except that the mesh is stored once in
 // the model's own space instead of being re-posed and re-written on the CPU every frame:
 //   ModelViewMat = view * pose   (positions)
 //   TextureMat   = pose          (camera-relative world space, what vanilla's CPU-posed vertices carried: normals for the

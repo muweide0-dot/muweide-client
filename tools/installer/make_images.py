@@ -1,4 +1,4 @@
-"""Velo Client Setup art: the whole installer window is drawn here, the .iss only places a few labels and click areas on it.
+"""QRX_ Client Setup art: the whole installer window is drawn here, the .iss only places a few labels and click areas on it.
 
 Writes 24-bit BMPs at 100% and 200% into packaging/windows/ (Inno's [Code] picks the one for the screen's scaling).
 Run: python3 tools/installer/make_images.py
@@ -33,7 +33,7 @@ def font(name: str, size: float) -> ImageFont.FreeTypeFont:
 def background(s: int) -> Image.Image:
     w, h = W * s, H * s
     img = Image.new("RGBA", (w, h), BG + (255,))
-    # hero: the player with the Velo cloak, cropped so they stand in the left part
+    # hero: the player with the QRX_ cloak, cropped so they stand in the left part
     hero_w = 540 * s
     hw, hh = HERO.size
     crop_h = hh
@@ -74,7 +74,7 @@ def background(s: int) -> Image.Image:
     ls = 46 * s
     logo = LOGO.resize((ls, ls), Image.LANCZOS)
     img.alpha_composite(logo, (PANEL_X * s, 52 * s))
-    d.text(((PANEL_X + 58) * s, 52 * s), "Velo Client", font=font("ExtraBold", 31 * s), fill=TEXT)
+    d.text(((PANEL_X + 58) * s, 52 * s), "QRX_ Client", font=font("ExtraBold", 31 * s), fill=TEXT)
     d.text(((PANEL_X + 60) * s, 89 * s), "MINECRAFT, FASTER.", font=font("SemiBold", 10.5 * s), fill=ACCENT_HOVER)
     # a thin divider under the header
     line = Image.new("RGBA", (w, h), (0, 0, 0, 0))
@@ -151,7 +151,7 @@ if __name__ == "__main__":
         old.unlink()
     for s in (1, 2):
         background(s).save(OUT / f"setup-bg-{s}x.bmp")
-        for name, label in (("install", "Install"), ("launch", "Launch Velo Client")):
+        for name, label in (("install", "Install"), ("launch", "Launch QRX_ Client")):
             button(label, s, False).save(OUT / f"setup-{name}-{s}x.bmp")
             button(label, s, True).save(OUT / f"setup-{name}-hover-{s}x.bmp")
         button("Installing...", s, False, disabled=True).save(OUT / f"setup-busy-{s}x.bmp")

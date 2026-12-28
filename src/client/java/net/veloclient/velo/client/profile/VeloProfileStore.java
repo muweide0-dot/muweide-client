@@ -102,7 +102,7 @@ public final class VeloProfileStore {
 	/** Every module and HUD element as it ships (captured at startup, before the saved profile was applied). */
 	private static VeloProfile defaults;
 
-	/** Puts every module, setting and HUD position of the active profile back to how Velo ships; false if not ready yet. */
+	/** Puts every module, setting and HUD position of the active profile back to how QRX_ ships; false if not ready yet. */
 	public static boolean resetActiveToDefaults() {
 		if (defaults == null) {
 			return false;

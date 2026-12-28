@@ -17,10 +17,10 @@ import java.util.Set;
 import java.util.WeakHashMap;
 
 /**
- * Velo's look on vanilla's own widgets, for the screens around the server list and world selection (add / edit
+ * QRX_'s look on vanilla's own widgets, for the screens around the server list and world selection (add / edit
  * server, direct connect, create / edit world, confirmations): the vanilla buttons and text boxes stay - their logic,
  * other mods' hooks, keyboard focus - and only their drawing changes. Buttons become glass pills like the title
- * screen's, text boxes get Velo's field. {@link net.veloclient.velo.client.mixin.MenuWidgetDrawMixin} asks
+ * screen's, text boxes get QRX_'s field. {@link net.veloclient.velo.client.mixin.MenuWidgetDrawMixin} asks
  * {@link #paint} before vanilla draws a widget.
  */
 public final class VeloSkin {
@@ -36,7 +36,7 @@ public final class VeloSkin {
 	private static final Map<ClickableWidget, List<ClickableWidget>> TABS = new WeakHashMap<>();
 
 	/**
-	 * The options screens opened from the title screen: all their buttons and sliders are Velo's, also the ones inside
+	 * The options screens opened from the title screen: all their buttons and sliders are QRX_'s, also the ones inside
 	 * their lists (which are not the screen's own children).
 	 */
 	public static boolean titleOptions(Screen screen) {
@@ -57,7 +57,7 @@ public final class VeloSkin {
 		*///?}
 	}
 
-	/** Screens whose widgets are Velo's whenever they are drawn, also ones added later (a tab's page). */
+	/** Screens whose widgets are QRX_'s whenever they are drawn, also ones added later (a tab's page). */
 	private static boolean autoSkin(Screen screen) {
 		if (titleOptions(screen)) {
 			return true;
@@ -126,7 +126,7 @@ public final class VeloSkin {
 	private static float pillW;
 	private static long pillNanos;
 
-	/** One tab of a vanilla tab row, as Velo's sliding pill switch; the first one draws the track and the pill. */
+	/** One tab of a vanilla tab row, as QRX_'s sliding pill switch; the first one draws the track and the pill. */
 	private static void paintTab(ClickableWidget tab, DrawContext context, int mouseX, int mouseY) {
 		List<ClickableWidget> row = TABS.get(tab);
 		var textRenderer = MinecraftClient.getInstance().textRenderer;
@@ -196,7 +196,7 @@ public final class VeloSkin {
 		*///?}
 	}
 
-	/** Every button and text box of {@code screen} gets the Velo look (call after the screen built its widgets). */
+	/** Every button and text box of {@code screen} gets the QRX_ look (call after the screen built its widgets). */
 	public static void skin(Screen screen) {
 		SKINNED_SCREENS.add(screen);
 		for (var child : screen.children()) {
@@ -216,7 +216,7 @@ public final class VeloSkin {
 					continue;
 				}
 				// without vanilla's background the text sits at the box's very edge: move the box inward by vanilla's
-				// own padding, Velo's field is drawn around it (where vanilla's box was)
+				// own padding, QRX_'s field is drawn around it (where vanilla's box was)
 				field.setDrawsBackground(false);
 				field.setX(field.getX() + 7);
 				field.setY(field.getY() + 6);
@@ -289,7 +289,7 @@ public final class VeloSkin {
 		PRIMARY.add(widget);
 	}
 
-	/** Puts a skinned text field so that Velo's field around it fills {@code x, y, w, 20} (call after {@link #skin(Screen)}). */
+	/** Puts a skinned text field so that QRX_'s field around it fills {@code x, y, w, 20} (call after {@link #skin(Screen)}). */
 	public static void place(TextFieldWidget field, int x, int y, int w) {
 		field.setX(x + 7);
 		field.setY(y + 6);
@@ -298,7 +298,7 @@ public final class VeloSkin {
 		FIELDS.put(field, new int[] {field.getX(), field.getY()});
 	}
 
-	/** True when Velo drew {@code widget} itself (vanilla must not); text boxes get their field drawn and vanilla draws the text. */
+	/** True when QRX_ drew {@code widget} itself (vanilla must not); text boxes get their field drawn and vanilla draws the text. */
 	public static boolean paint(Object widget, DrawContext context, int mouseX, int mouseY) {
 		if (!(widget instanceof ClickableWidget w) || !w.visible) {
 			return false;
@@ -391,7 +391,7 @@ public final class VeloSkin {
 					: net.veloclient.velo.client.gui.widget.VeloAnim.lerpArgb(0x26FFFFFF, (MenuKit.accent() & 0x00FFFFFF) | 0xCC000000, t));
 		}
 		var textRenderer = MinecraftClient.getInstance().textRenderer;
-		// Velo's UI font like every other Velo menu (the label's own colours / formatting don't carry over)
+		// QRX_'s UI font like every other QRX_ menu (the label's own colours / formatting don't carry over)
 		Text label = MenuKit.fit(textRenderer, primary ? MenuKit.uiBold(MenuKit.plainLabel(w.getMessage().getString(), ""))
 				: MenuKit.ui(MenuKit.plainLabel(w.getMessage().getString(), "")), width - 10);
 		int color = !w.active ? MenuKit.TEXT_3 : primary ? MenuKit.onAccent() | 0xFF000000 : MenuKit.TEXT;

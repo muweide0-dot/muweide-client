@@ -5,7 +5,7 @@ import org.spongepowered.asm.mixin.Mixin;
 /*import org.spongepowered.asm.mixin.injection.At;
 *///?}
 
-/** Velo Turbo: world text from baked vertex runs - see {@link net.veloclient.velo.client.modules.performance.GlyphBake}. */
+/** QRX_ Turbo: world text from baked vertex runs - see {@link net.veloclient.velo.client.modules.performance.GlyphBake}. */
 //? if >=26.2 && <26.3 {
 /*@Mixin(net.minecraft.client.renderer.feature.TextFeatureRenderer.class)
 public abstract class GlyphBakeMixin extends net.minecraft.client.renderer.feature.RenderTypeFeatureRenderer<net.minecraft.client.renderer.feature.TextFeatureRenderer.Submit> {

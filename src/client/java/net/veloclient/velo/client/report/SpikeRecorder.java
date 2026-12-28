@@ -142,7 +142,7 @@ public final class SpikeRecorder {
 		lastFrameNano = 0;
 		try {
 			Recording r = new Recording(Configuration.getConfiguration("profile"));
-			r.setName("Velo lag spikes");
+			r.setName("QRX_ lag spikes");
 			r.enable("jdk.ExecutionSample").withPeriod(Duration.ofMillis(5));
 			r.enable("jdk.NativeMethodSample").withPeriod(Duration.ofMillis(10));
 			r.enable("jdk.JavaMonitorEnter").withThreshold(Duration.ofMillis(4)).withStackTrace();
@@ -156,7 +156,7 @@ public final class SpikeRecorder {
 			jfr = r;
 		} catch (Throwable t) {
 			// a Java without Flight Recorder: frame times only
-			VeloClient.LOGGER.warn("Velo: Flight Recorder isn't available - recording frame times only", t);
+			VeloClient.LOGGER.warn("QRX_: Flight Recorder isn't available - recording frame times only", t);
 			jfr = null;
 		}
 		endsAtMillis = System.currentTimeMillis() + seconds * 1000L;
@@ -165,7 +165,7 @@ public final class SpikeRecorder {
 		frameStartNano = System.nanoTime();
 		recording = true;
 		watch(Thread.currentThread());
-		toast("Recording lag spikes", "Keep playing like when it lags - " + seconds + " seconds. Velo tells you when it's done.");
+		toast("Recording lag spikes", "Keep playing like when it lags - " + seconds + " seconds. QRX_ tells you when it's done.");
 	}
 
 	/** Every rendered frame (end of GameRenderer#render). */
@@ -271,7 +271,7 @@ public final class SpikeRecorder {
 				summary = a.text;
 				spikes = a.spikes;
 			} catch (Throwable t) {
-				VeloClient.LOGGER.warn("Velo: lag spike analysis failed", t);
+				VeloClient.LOGGER.warn("QRX_: lag spike analysis failed", t);
 				summary = "Lag spike analysis failed: " + t;
 			} finally {
 				if (r != null) {
@@ -316,7 +316,7 @@ public final class SpikeRecorder {
 
 	static Analysis analyse(float[] ms, long[] ends, Path file) throws Exception {
 		StringBuilder out = new StringBuilder(32_000);
-		out.append("==== Velo lag spike report (").append(Math.round(sum(ms) / 1000)).append(" s, ").append(ms.length).append(" frames) ====\n");
+		out.append("==== QRX_ lag spike report (").append(Math.round(sum(ms) / 1000)).append(" s, ").append(ms.length).append(" frames) ====\n");
 		if (ms.length < 10) {
 			out.append("Too few frames were drawn (game minimised or in a menu without rendering).\n");
 			return new Analysis(out.toString(), 0);

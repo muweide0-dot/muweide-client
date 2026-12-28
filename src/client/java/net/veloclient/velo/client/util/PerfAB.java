@@ -29,7 +29,7 @@ public final class PerfAB {
 						return;
 					}
 				}
-			}, "Velo perf A/B");
+			}, "QRX_ perf A/B");
 			t.setDaemon(true);
 			t.start();
 		}

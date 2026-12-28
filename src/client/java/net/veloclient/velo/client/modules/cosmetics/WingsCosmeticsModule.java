@@ -54,7 +54,7 @@ public final class WingsCosmeticsModule extends AbstractModule implements Config
 		return instance == null || instance.flap;
 	}
 
-	/** A Velo window (Locker, Store) is open: its previews always show your cosmetics. */
+	/** A QRX_ window (Locker, Store) is open: its previews always show your cosmetics. */
 	static boolean previewing() {
 		return net.veloclient.velo.client.util.ClientCompat.currentScreen() instanceof net.veloclient.velo.client.gui.window.VeloWindow;
 	}

@@ -46,7 +46,7 @@ public final class VeloCommunitySchematicTile extends ClickableWidget {
 			context.drawTexture(RenderPipelines.GUI_TEXTURED, preview, getX(), getY(), 0f, 0f, getWidth(), imageHeight, getWidth(), imageHeight,
 					getWidth(), imageHeight);
 		}
-		String badge = "litematic".equals(item.format()) ? "Litematica" : "Velo";
+		String badge = "litematic".equals(item.format()) ? "Litematica" : "QRX_";
 		int bw = textRenderer.getWidth(badge) + 8;
 		VeloDraw.fillRounded(context, getX() + 4, getY() + 4, bw, 12, 3, 0xC0101016);
 		context.drawTextWithShadow(textRenderer, badge, getX() + 8, getY() + 6, 0xFFCFCFE0);

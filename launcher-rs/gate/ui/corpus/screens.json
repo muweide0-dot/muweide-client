@@ -377,7 +377,7 @@
             "c": [
              "sidebar-brand"
             ],
-            "text": "VELO"
+            "text": "QRX_"
            }
           ],
           "spacing": 10,
@@ -464,7 +464,7 @@
                "t-overline",
                "sidebar-plus-label"
               ],
-              "text": "VELO+"
+              "text": "QRX_+"
              },
              {
               "t": "Label",
@@ -534,7 +534,7 @@
         "c": [
          "t-muted"
         ],
-        "text": "Fabric profile with Sodium, Iris and every Velo module switched on, played today for two hours and a bit more.",
+        "text": "Fabric profile with Sodium, Iris and every QRX_ module switched on, played today for two hours and a bit more.",
         "wrap": true
        }
       ],
@@ -1063,7 +1063,7 @@
            "c": [
             "badge"
            ],
-           "text": "Velo+"
+           "text": "QRX_+"
           }
          ],
          "spacing": 8
@@ -1660,7 +1660,7 @@
             "c": [
              "settings-row-hint"
             ],
-            "text": "How much memory Minecraft may use. Fabric profile with Sodium, Iris and every Velo module switched on, played today for two hours and a bit more.",
+            "text": "How much memory Minecraft may use. Fabric profile with Sodium, Iris and every QRX_ module switched on, played today for two hours and a bit more.",
             "wrap": true
            }
           ],
@@ -1945,7 +1945,7 @@
             "c": [
              "settings-row-hint"
             ],
-            "text": "How much memory Minecraft may use. Fabric profile with Sodium, Iris and every Velo module switched on, played today for two hours and a bit more.",
+            "text": "How much memory Minecraft may use. Fabric profile with Sodium, Iris and every QRX_ module switched on, played today for two hours and a bit more.",
             "wrap": true
            }
           ],
@@ -3280,17 +3280,17 @@
     "children": [
      {
       "t": "Label",
-      "text": "Velo Client \u2014 1.6.1 \u00c4gq"
+      "text": "QRX_ Client \u2014 1.6.1 \u00c4gq"
      },
      {
       "t": "Label",
-      "text": "Fabric profile with Sodium, Iris and every Velo module switched on, played today for two hours and a bit more.",
+      "text": "Fabric profile with Sodium, Iris and every QRX_ module switched on, played today for two hours and a bit more.",
       "wrap": true,
       "maxW": 330
      },
      {
       "t": "Label",
-      "text": "Fabric profile with Sodium, Iris and every Velo module switched on, played today for two hours and a bit more.",
+      "text": "Fabric profile with Sodium, Iris and every QRX_ module switched on, played today for two hours and a bit more.",
       "maxW": 170
      },
      {
@@ -3298,14 +3298,14 @@
       "c": [
        "page-title"
       ],
-      "text": "Velo Client \u2014 1.6.1 \u00c4gq"
+      "text": "QRX_ Client \u2014 1.6.1 \u00c4gq"
      },
      {
       "t": "Label",
       "c": [
        "page-title"
       ],
-      "text": "Fabric profile with Sodium, Iris and every Velo module switched on, played today for two hours and a bit more.",
+      "text": "Fabric profile with Sodium, Iris and every QRX_ module switched on, played today for two hours and a bit more.",
       "wrap": true,
       "maxW": 330
      },
@@ -3314,7 +3314,7 @@
       "c": [
        "page-title"
       ],
-      "text": "Fabric profile with Sodium, Iris and every Velo module switched on, played today for two hours and a bit more.",
+      "text": "Fabric profile with Sodium, Iris and every QRX_ module switched on, played today for two hours and a bit more.",
       "maxW": 170
      },
      {
@@ -3322,14 +3322,14 @@
       "c": [
        "panel-title"
       ],
-      "text": "Velo Client \u2014 1.6.1 \u00c4gq"
+      "text": "QRX_ Client \u2014 1.6.1 \u00c4gq"
      },
      {
       "t": "Label",
       "c": [
        "panel-title"
       ],
-      "text": "Fabric profile with Sodium, Iris and every Velo module switched on, played today for two hours and a bit more.",
+      "text": "Fabric profile with Sodium, Iris and every QRX_ module switched on, played today for two hours and a bit more.",
       "wrap": true,
       "maxW": 330
      },
@@ -3338,7 +3338,7 @@
       "c": [
        "panel-title"
       ],
-      "text": "Fabric profile with Sodium, Iris and every Velo module switched on, played today for two hours and a bit more.",
+      "text": "Fabric profile with Sodium, Iris and every QRX_ module switched on, played today for two hours and a bit more.",
       "maxW": 170
      },
      {
@@ -3346,14 +3346,14 @@
       "c": [
        "t-title"
       ],
-      "text": "Velo Client \u2014 1.6.1 \u00c4gq"
+      "text": "QRX_ Client \u2014 1.6.1 \u00c4gq"
      },
      {
       "t": "Label",
       "c": [
        "t-title"
       ],
-      "text": "Fabric profile with Sodium, Iris and every Velo module switched on, played today for two hours and a bit more.",
+      "text": "Fabric profile with Sodium, Iris and every QRX_ module switched on, played today for two hours and a bit more.",
       "wrap": true,
       "maxW": 330
      },
@@ -3362,7 +3362,7 @@
       "c": [
        "t-title"
       ],
-      "text": "Fabric profile with Sodium, Iris and every Velo module switched on, played today for two hours and a bit more.",
+      "text": "Fabric profile with Sodium, Iris and every QRX_ module switched on, played today for two hours and a bit more.",
       "maxW": 170
      },
      {
@@ -3370,14 +3370,14 @@
       "c": [
        "t-strong"
       ],
-      "text": "Velo Client \u2014 1.6.1 \u00c4gq"
+      "text": "QRX_ Client \u2014 1.6.1 \u00c4gq"
      },
      {
       "t": "Label",
       "c": [
        "t-strong"
       ],
-      "text": "Fabric profile with Sodium, Iris and every Velo module switched on, played today for two hours and a bit more.",
+      "text": "Fabric profile with Sodium, Iris and every QRX_ module switched on, played today for two hours and a bit more.",
       "wrap": true,
       "maxW": 330
      },
@@ -3386,7 +3386,7 @@
       "c": [
        "t-strong"
       ],
-      "text": "Fabric profile with Sodium, Iris and every Velo module switched on, played today for two hours and a bit more.",
+      "text": "Fabric profile with Sodium, Iris and every QRX_ module switched on, played today for two hours and a bit more.",
       "maxW": 170
      },
      {
@@ -3394,14 +3394,14 @@
       "c": [
        "t-muted"
       ],
-      "text": "Velo Client \u2014 1.6.1 \u00c4gq"
+      "text": "QRX_ Client \u2014 1.6.1 \u00c4gq"
      },
      {
       "t": "Label",
       "c": [
        "t-muted"
       ],
-      "text": "Fabric profile with Sodium, Iris and every Velo module switched on, played today for two hours and a bit more.",
+      "text": "Fabric profile with Sodium, Iris and every QRX_ module switched on, played today for two hours and a bit more.",
       "wrap": true,
       "maxW": 330
      },
@@ -3410,7 +3410,7 @@
       "c": [
        "t-muted"
       ],
-      "text": "Fabric profile with Sodium, Iris and every Velo module switched on, played today for two hours and a bit more.",
+      "text": "Fabric profile with Sodium, Iris and every QRX_ module switched on, played today for two hours and a bit more.",
       "maxW": 170
      },
      {
@@ -3418,14 +3418,14 @@
       "c": [
        "t-overline"
       ],
-      "text": "Velo Client \u2014 1.6.1 \u00c4gq"
+      "text": "QRX_ Client \u2014 1.6.1 \u00c4gq"
      },
      {
       "t": "Label",
       "c": [
        "t-overline"
       ],
-      "text": "Fabric profile with Sodium, Iris and every Velo module switched on, played today for two hours and a bit more.",
+      "text": "Fabric profile with Sodium, Iris and every QRX_ module switched on, played today for two hours and a bit more.",
       "wrap": true,
       "maxW": 330
      },
@@ -3434,7 +3434,7 @@
       "c": [
        "t-overline"
       ],
-      "text": "Fabric profile with Sodium, Iris and every Velo module switched on, played today for two hours and a bit more.",
+      "text": "Fabric profile with Sodium, Iris and every QRX_ module switched on, played today for two hours and a bit more.",
       "maxW": 170
      },
      {
@@ -3442,14 +3442,14 @@
       "c": [
        "t-mono"
       ],
-      "text": "Velo Client \u2014 1.6.1 \u00c4gq"
+      "text": "QRX_ Client \u2014 1.6.1 \u00c4gq"
      },
      {
       "t": "Label",
       "c": [
        "t-mono"
       ],
-      "text": "Fabric profile with Sodium, Iris and every Velo module switched on, played today for two hours and a bit more.",
+      "text": "Fabric profile with Sodium, Iris and every QRX_ module switched on, played today for two hours and a bit more.",
       "wrap": true,
       "maxW": 330
      },
@@ -3458,7 +3458,7 @@
       "c": [
        "t-mono"
       ],
-      "text": "Fabric profile with Sodium, Iris and every Velo module switched on, played today for two hours and a bit more.",
+      "text": "Fabric profile with Sodium, Iris and every QRX_ module switched on, played today for two hours and a bit more.",
       "maxW": 170
      },
      {
@@ -3466,14 +3466,14 @@
       "c": [
        "settings-card-title"
       ],
-      "text": "Velo Client \u2014 1.6.1 \u00c4gq"
+      "text": "QRX_ Client \u2014 1.6.1 \u00c4gq"
      },
      {
       "t": "Label",
       "c": [
        "settings-card-title"
       ],
-      "text": "Fabric profile with Sodium, Iris and every Velo module switched on, played today for two hours and a bit more.",
+      "text": "Fabric profile with Sodium, Iris and every QRX_ module switched on, played today for two hours and a bit more.",
       "wrap": true,
       "maxW": 330
      },
@@ -3482,7 +3482,7 @@
       "c": [
        "settings-card-title"
       ],
-      "text": "Fabric profile with Sodium, Iris and every Velo module switched on, played today for two hours and a bit more.",
+      "text": "Fabric profile with Sodium, Iris and every QRX_ module switched on, played today for two hours and a bit more.",
       "maxW": 170
      },
      {
@@ -3490,14 +3490,14 @@
       "c": [
        "settings-row-label"
       ],
-      "text": "Velo Client \u2014 1.6.1 \u00c4gq"
+      "text": "QRX_ Client \u2014 1.6.1 \u00c4gq"
      },
      {
       "t": "Label",
       "c": [
        "settings-row-label"
       ],
-      "text": "Fabric profile with Sodium, Iris and every Velo module switched on, played today for two hours and a bit more.",
+      "text": "Fabric profile with Sodium, Iris and every QRX_ module switched on, played today for two hours and a bit more.",
       "wrap": true,
       "maxW": 330
      },
@@ -3506,7 +3506,7 @@
       "c": [
        "settings-row-label"
       ],
-      "text": "Fabric profile with Sodium, Iris and every Velo module switched on, played today for two hours and a bit more.",
+      "text": "Fabric profile with Sodium, Iris and every QRX_ module switched on, played today for two hours and a bit more.",
       "maxW": 170
      },
      {
@@ -3514,14 +3514,14 @@
       "c": [
        "settings-row-hint"
       ],
-      "text": "Velo Client \u2014 1.6.1 \u00c4gq"
+      "text": "QRX_ Client \u2014 1.6.1 \u00c4gq"
      },
      {
       "t": "Label",
       "c": [
        "settings-row-hint"
       ],
-      "text": "Fabric profile with Sodium, Iris and every Velo module switched on, played today for two hours and a bit more.",
+      "text": "Fabric profile with Sodium, Iris and every QRX_ module switched on, played today for two hours and a bit more.",
       "wrap": true,
       "maxW": 330
      },
@@ -3530,7 +3530,7 @@
       "c": [
        "settings-row-hint"
       ],
-      "text": "Fabric profile with Sodium, Iris and every Velo module switched on, played today for two hours and a bit more.",
+      "text": "Fabric profile with Sodium, Iris and every QRX_ module switched on, played today for two hours and a bit more.",
       "maxW": 170
      },
      {
@@ -3538,14 +3538,14 @@
       "c": [
        "field-label"
       ],
-      "text": "Velo Client \u2014 1.6.1 \u00c4gq"
+      "text": "QRX_ Client \u2014 1.6.1 \u00c4gq"
      },
      {
       "t": "Label",
       "c": [
        "field-label"
       ],
-      "text": "Fabric profile with Sodium, Iris and every Velo module switched on, played today for two hours and a bit more.",
+      "text": "Fabric profile with Sodium, Iris and every QRX_ module switched on, played today for two hours and a bit more.",
       "wrap": true,
       "maxW": 330
      },
@@ -3554,7 +3554,7 @@
       "c": [
        "field-label"
       ],
-      "text": "Fabric profile with Sodium, Iris and every Velo module switched on, played today for two hours and a bit more.",
+      "text": "Fabric profile with Sodium, Iris and every QRX_ module switched on, played today for two hours and a bit more.",
       "maxW": 170
      },
      {
@@ -3562,14 +3562,14 @@
       "c": [
        "home-greet-name"
       ],
-      "text": "Velo Client \u2014 1.6.1 \u00c4gq"
+      "text": "QRX_ Client \u2014 1.6.1 \u00c4gq"
      },
      {
       "t": "Label",
       "c": [
        "home-greet-name"
       ],
-      "text": "Fabric profile with Sodium, Iris and every Velo module switched on, played today for two hours and a bit more.",
+      "text": "Fabric profile with Sodium, Iris and every QRX_ module switched on, played today for two hours and a bit more.",
       "wrap": true,
       "maxW": 330
      },
@@ -3578,7 +3578,7 @@
       "c": [
        "home-greet-name"
       ],
-      "text": "Fabric profile with Sodium, Iris and every Velo module switched on, played today for two hours and a bit more.",
+      "text": "Fabric profile with Sodium, Iris and every QRX_ module switched on, played today for two hours and a bit more.",
       "maxW": 170
      },
      {
@@ -3586,14 +3586,14 @@
       "c": [
        "home-greet-over"
       ],
-      "text": "Velo Client \u2014 1.6.1 \u00c4gq"
+      "text": "QRX_ Client \u2014 1.6.1 \u00c4gq"
      },
      {
       "t": "Label",
       "c": [
        "home-greet-over"
       ],
-      "text": "Fabric profile with Sodium, Iris and every Velo module switched on, played today for two hours and a bit more.",
+      "text": "Fabric profile with Sodium, Iris and every QRX_ module switched on, played today for two hours and a bit more.",
       "wrap": true,
       "maxW": 330
      },
@@ -3602,7 +3602,7 @@
       "c": [
        "home-greet-over"
       ],
-      "text": "Fabric profile with Sodium, Iris and every Velo module switched on, played today for two hours and a bit more.",
+      "text": "Fabric profile with Sodium, Iris and every QRX_ module switched on, played today for two hours and a bit more.",
       "maxW": 170
      },
      {
@@ -3610,14 +3610,14 @@
       "c": [
        "badge"
       ],
-      "text": "Velo Client \u2014 1.6.1 \u00c4gq"
+      "text": "QRX_ Client \u2014 1.6.1 \u00c4gq"
      },
      {
       "t": "Label",
       "c": [
        "badge"
       ],
-      "text": "Fabric profile with Sodium, Iris and every Velo module switched on, played today for two hours and a bit more.",
+      "text": "Fabric profile with Sodium, Iris and every QRX_ module switched on, played today for two hours and a bit more.",
       "wrap": true,
       "maxW": 330
      },
@@ -3626,7 +3626,7 @@
       "c": [
        "badge"
       ],
-      "text": "Fabric profile with Sodium, Iris and every Velo module switched on, played today for two hours and a bit more.",
+      "text": "Fabric profile with Sodium, Iris and every QRX_ module switched on, played today for two hours and a bit more.",
       "maxW": 170
      },
      {
@@ -3634,14 +3634,14 @@
       "c": [
        "kbd"
       ],
-      "text": "Velo Client \u2014 1.6.1 \u00c4gq"
+      "text": "QRX_ Client \u2014 1.6.1 \u00c4gq"
      },
      {
       "t": "Label",
       "c": [
        "kbd"
       ],
-      "text": "Fabric profile with Sodium, Iris and every Velo module switched on, played today for two hours and a bit more.",
+      "text": "Fabric profile with Sodium, Iris and every QRX_ module switched on, played today for two hours and a bit more.",
       "wrap": true,
       "maxW": 330
      },
@@ -3650,7 +3650,7 @@
       "c": [
        "kbd"
       ],
-      "text": "Fabric profile with Sodium, Iris and every Velo module switched on, played today for two hours and a bit more.",
+      "text": "Fabric profile with Sodium, Iris and every QRX_ module switched on, played today for two hours and a bit more.",
       "maxW": 170
      },
      {
@@ -3658,14 +3658,14 @@
       "c": [
        "section-title"
       ],
-      "text": "Velo Client \u2014 1.6.1 \u00c4gq"
+      "text": "QRX_ Client \u2014 1.6.1 \u00c4gq"
      },
      {
       "t": "Label",
       "c": [
        "section-title"
       ],
-      "text": "Fabric profile with Sodium, Iris and every Velo module switched on, played today for two hours and a bit more.",
+      "text": "Fabric profile with Sodium, Iris and every QRX_ module switched on, played today for two hours and a bit more.",
       "wrap": true,
       "maxW": 330
      },
@@ -3674,7 +3674,7 @@
       "c": [
        "section-title"
       ],
-      "text": "Fabric profile with Sodium, Iris and every Velo module switched on, played today for two hours and a bit more.",
+      "text": "Fabric profile with Sodium, Iris and every QRX_ module switched on, played today for two hours and a bit more.",
       "maxW": 170
      },
      {
@@ -3682,14 +3682,14 @@
       "c": [
        "stat-value"
       ],
-      "text": "Velo Client \u2014 1.6.1 \u00c4gq"
+      "text": "QRX_ Client \u2014 1.6.1 \u00c4gq"
      },
      {
       "t": "Label",
       "c": [
        "stat-value"
       ],
-      "text": "Fabric profile with Sodium, Iris and every Velo module switched on, played today for two hours and a bit more.",
+      "text": "Fabric profile with Sodium, Iris and every QRX_ module switched on, played today for two hours and a bit more.",
       "wrap": true,
       "maxW": 330
      },
@@ -3698,7 +3698,7 @@
       "c": [
        "stat-value"
       ],
-      "text": "Fabric profile with Sodium, Iris and every Velo module switched on, played today for two hours and a bit more.",
+      "text": "Fabric profile with Sodium, Iris and every QRX_ module switched on, played today for two hours and a bit more.",
       "maxW": 170
      },
      {
@@ -3706,14 +3706,14 @@
       "c": [
        "coins-pill-text"
       ],
-      "text": "Velo Client \u2014 1.6.1 \u00c4gq"
+      "text": "QRX_ Client \u2014 1.6.1 \u00c4gq"
      },
      {
       "t": "Label",
       "c": [
        "coins-pill-text"
       ],
-      "text": "Fabric profile with Sodium, Iris and every Velo module switched on, played today for two hours and a bit more.",
+      "text": "Fabric profile with Sodium, Iris and every QRX_ module switched on, played today for two hours and a bit more.",
       "wrap": true,
       "maxW": 330
      },
@@ -3722,7 +3722,7 @@
       "c": [
        "coins-pill-text"
       ],
-      "text": "Fabric profile with Sodium, Iris and every Velo module switched on, played today for two hours and a bit more.",
+      "text": "Fabric profile with Sodium, Iris and every QRX_ module switched on, played today for two hours and a bit more.",
       "maxW": 170
      }
     ],
@@ -3994,7 +3994,7 @@
        },
        {
         "t": "Label",
-        "text": "Fabric profile with Sodium, Iris and every Velo module switched on, played today for two hours and a bit more.",
+        "text": "Fabric profile with Sodium, Iris and every QRX_ module switched on, played today for two hours and a bit more.",
         "col": 0,
         "row": 2,
         "cspan": 2,
@@ -4031,7 +4031,7 @@
           "c": [
            "t-muted"
           ],
-          "text": "Fabric profile with Sodium, Iris and every Velo module switched on, played today for two hours and a bit more.",
+          "text": "Fabric profile with Sodium, Iris and every QRX_ module switched on, played today for two hours and a bit more.",
           "wrap": true
          },
          {
@@ -4327,7 +4327,7 @@
              "c": [
               "t-muted"
              ],
-             "text": "Fabric profile with Sodium, Iris and every Velo module switched on, played today for two hours and a bit more."
+             "text": "Fabric profile with Sodium, Iris and every QRX_ module switched on, played today for two hours and a bit more."
             }
            ],
            "spacing": 2,
@@ -4372,7 +4372,7 @@
              "c": [
               "t-muted"
              ],
-             "text": "Fabric profile with Sodium, Iris and every Velo module switched on, played today for two hours and a bit more."
+             "text": "Fabric profile with Sodium, Iris and every QRX_ module switched on, played today for two hours and a bit more."
             }
            ],
            "spacing": 2,
@@ -4417,7 +4417,7 @@
              "c": [
               "t-muted"
              ],
-             "text": "Fabric profile with Sodium, Iris and every Velo module switched on, played today for two hours and a bit more."
+             "text": "Fabric profile with Sodium, Iris and every QRX_ module switched on, played today for two hours and a bit more."
             }
            ],
            "spacing": 2,
@@ -4462,7 +4462,7 @@
              "c": [
               "t-muted"
              ],
-             "text": "Fabric profile with Sodium, Iris and every Velo module switched on, played today for two hours and a bit more."
+             "text": "Fabric profile with Sodium, Iris and every QRX_ module switched on, played today for two hours and a bit more."
             }
            ],
            "spacing": 2,
@@ -4507,7 +4507,7 @@
              "c": [
               "t-muted"
              ],
-             "text": "Fabric profile with Sodium, Iris and every Velo module switched on, played today for two hours and a bit more."
+             "text": "Fabric profile with Sodium, Iris and every QRX_ module switched on, played today for two hours and a bit more."
             }
            ],
            "spacing": 2,
@@ -4552,7 +4552,7 @@
              "c": [
               "t-muted"
              ],
-             "text": "Fabric profile with Sodium, Iris and every Velo module switched on, played today for two hours and a bit more."
+             "text": "Fabric profile with Sodium, Iris and every QRX_ module switched on, played today for two hours and a bit more."
             }
            ],
            "spacing": 2,
@@ -4597,7 +4597,7 @@
              "c": [
               "t-muted"
              ],
-             "text": "Fabric profile with Sodium, Iris and every Velo module switched on, played today for two hours and a bit more."
+             "text": "Fabric profile with Sodium, Iris and every QRX_ module switched on, played today for two hours and a bit more."
             }
            ],
            "spacing": 2,
@@ -4642,7 +4642,7 @@
              "c": [
               "t-muted"
              ],
-             "text": "Fabric profile with Sodium, Iris and every Velo module switched on, played today for two hours and a bit more."
+             "text": "Fabric profile with Sodium, Iris and every QRX_ module switched on, played today for two hours and a bit more."
             }
            ],
            "spacing": 2,
@@ -4699,7 +4699,7 @@
              "c": [
               "t-muted"
              ],
-             "text": "Fabric profile with Sodium, Iris and every Velo module switched on, played today for two hours and a bit more."
+             "text": "Fabric profile with Sodium, Iris and every QRX_ module switched on, played today for two hours and a bit more."
             }
            ],
            "spacing": 2,
@@ -4924,7 +4924,7 @@
        "velo-dialog"
       ],
       "header": "A very long dialog heading that has to wrap onto a second line to fit",
-      "contentText": "Fabric profile with Sodium, Iris and every Velo module switched on, played today for two hours and a bit more. Fabric profile with Sodium, Iris and every Velo module switched on, played today for two hours and a bit more.",
+      "contentText": "Fabric profile with Sodium, Iris and every QRX_ module switched on, played today for two hours and a bit more. Fabric profile with Sodium, Iris and every QRX_ module switched on, played today for two hours and a bit more.",
       "buttons": [
        "YES",
        "NO",

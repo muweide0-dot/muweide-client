@@ -1,5 +1,5 @@
 //! One pack section of `ui/InstanceDetailView` (Mods / Resource packs / Shaders): the installed list with its rows, update
-//! checks and `VersionDropdown`, the "Add" panel with Modrinth search and a drop zone, and the Velo+ Addons card.
+//! checks and `VersionDropdown`, the "Add" panel with Modrinth search and a drop zone, and the QRX_+ Addons card.
 
 use super::install::{self, InstallPlan, Refresh};
 use super::selection::PackSelection;
@@ -78,7 +78,7 @@ pub fn enabled_name(name: &str) -> String {
     name.strip_suffix(DISABLED_SUFFIX).unwrap_or(name).to_string()
 }
 
-/// Velo Client, Fabric API and the Addons jar are kept up to date by the launcher: never picked, toggled or deleted by hand.
+/// QRX_ Client, Fabric API and the Addons jar are kept up to date by the launcher: never picked, toggled or deleted by hand.
 fn is_managed_file(kind: Kind, name: &str) -> bool {
     kind == Kind::Mod && (name.starts_with("velo-client-") || name.starts_with("fabric-api-") || name.starts_with("velo-addons-"))
 }
@@ -161,7 +161,7 @@ pub fn icon_view(ui: &mut Ui, url: Option<&str>, size: f64) -> NodeId {
     holder
 }
 
-/// The small "BUILT IN" chip with the Velo logo; hovering says what Velo has instead.
+/// The small "BUILT IN" chip with the QRX_ logo; hovering says what QRX_ has instead.
 pub fn builtin_badge(ui: &mut Ui, feature: Option<&str>) -> Option<NodeId> {
     let feature = feature?;
     let logo = ui.image_view(res::resource("logo.png", 12.0, 12.0));
@@ -169,7 +169,7 @@ pub fn builtin_badge(ui: &mut Ui, feature: Option<&str>) -> Option<NodeId> {
     ui.set_graphic(badge, Some(logo));
     ui.set_graphic_text_gap(badge, 5.0);
     ui.add_class(badge, "builtin-badge");
-    let tip = Tooltip::new(&format!("Velo already has {feature} - turn it on in game with Right Shift, no extra mod needed.")).show_delay(150);
+    let tip = Tooltip::new(&format!("QRX_ already has {feature} - turn it on in game with Right Shift, no extra mod needed.")).show_delay(150);
     ui.install_tooltip(badge, tip);
     Some(badge)
 }
@@ -1256,7 +1256,7 @@ fn known_row(ui: &mut Ui, pack: &Rc<Pack>, file: &Path, disabled: bool, asset: &
     let author = author_label(ui, file, asset.project_id.as_deref());
     ui.set_min_width(title, 0.0);
     ui.set_text_overrun(title, Overrun::Ellipsis);
-    // under the name and version: what Velo already brings, and the server's rules
+    // under the name and version: what QRX_ already brings, and the server's rules
     let mut notes = Vec::new();
     if let Some(b) = builtin_hint(ui, None, &title_text) {
         ui.set_min_width(b, USE_PREF_SIZE);
@@ -1357,7 +1357,7 @@ fn unknown_row(ui: &mut Ui, pack: &Rc<Pack>, file: &Path, disabled: bool, refres
     let protected = kind == Kind::Mod && (is_velo || is_api || is_addons);
     let icon = icon_view(ui, None, if grid { 56.0 } else { 44.0 });
     let suffix = if is_velo {
-        "  (Velo Client)"
+        "  (QRX_ Client)"
     } else if is_api {
         "  (Fabric API - required)"
     } else if is_addons {
@@ -1395,7 +1395,7 @@ fn unknown_row(ui: &mut Ui, pack: &Rc<Pack>, file: &Path, disabled: bool, refres
         ui.set_min_width(weight, USE_PREF_SIZE);
         let version = widgets::label(ui, "", &["mod-stat"]);
         ui.set_shown(version, false);
-        let source = widgets::label(ui, if protected { "Part of Velo" } else { "Not on Modrinth" }, &["mod-tag"]);
+        let source = widgets::label(ui, if protected { "Part of QRX_" } else { "Not on Modrinth" }, &["mod-tag"]);
         ui.set_min_width(source, USE_PREF_SIZE);
         let meta = ui.hbox(10.0, &[weight, source]);
         let right: Vec<NodeId> = [managed, remove].into_iter().flatten().collect();

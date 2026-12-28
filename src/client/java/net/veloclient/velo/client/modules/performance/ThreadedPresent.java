@@ -5,7 +5,7 @@ import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.locks.LockSupport;
 
 /**
- * Velo Turbo threaded present (Vulkan 26.2+, only together with {@link DecoupledPresent}).
+ * QRX_ Turbo threaded present (Vulkan 26.2+, only together with {@link DecoupledPresent}).
  *
  * <p>At the end of every frame vanilla submits the frame's command buffers and then calls vkQueuePresentKHR on the
  * render thread. Both are driver calls that can take a while (the present also talks to the compositor), and the
@@ -27,7 +27,7 @@ import java.util.concurrent.locks.LockSupport;
 public final class ThreadedPresent {
 
 	/**
-	 * On by default since 2026-11-11 (static bench +1.2% FPS, +4% 1% lows once Velo was CPU-bound; 2026-11-07 it was
+	 * On by default since 2026-11-11 (static bench +1.2% FPS, +4% 1% lows once QRX_ was CPU-bound; 2026-11-07 it was
 	 * GPU-bound and gained nothing). {@code -Dvelo.threadedPresent=false} turns it off, {@code =true} skips the
 	 * adaptive gate below (A/B runs).
 	 */
@@ -207,7 +207,7 @@ public final class ThreadedPresent {
 			if (t instanceof Error e) {
 				throw e;
 			}
-			throw new IllegalStateException("Velo present thread failed", t);
+			throw new IllegalStateException("QRX_ present thread failed", t);
 		}
 	}
 
@@ -216,7 +216,7 @@ public final class ThreadedPresent {
 		if (w != null && w.isAlive()) {
 			return w;
 		}
-		w = new Thread(ThreadedPresent::work, "Velo Present");
+		w = new Thread(ThreadedPresent::work, "QRX_ Present");
 		w.setDaemon(true);
 		w.setPriority(Thread.MAX_PRIORITY);
 		worker = w;

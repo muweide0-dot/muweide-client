@@ -65,7 +65,7 @@ pub fn loader_list(ui: &mut Ui, instance: &Instance, anchor: NodeId, close: Rc<d
     ui.add(list, loading);
     let mc = data::version_of(instance).to_string();
     let header = widgets::label(ui, &format!("Fabric Loader for Minecraft {mc}"), &["version-menu-header"]);
-    let note = widgets::label(ui, &format!("Applies on the next start. Velo is tested with {}.", version.fabric_loader), &["t-muted"]);
+    let note = widgets::label(ui, &format!("Applies on the next start. QRX_ is tested with {}.", version.fabric_loader), &["t-muted"]);
     ui.set_wrap_text(note, true);
     // Fabric API below the loader: the version in this profile, newer and older builds to switch to
     let api_header = widgets::label(ui, "FABRIC API", &["version-menu-header"]);
@@ -208,7 +208,7 @@ fn change_fabric_api(env: &velo_core::env::Env, v: &velo_core::modrinth::Project
 pub fn graphics_toggle(ui: &mut Ui, instance: &Instance) -> Option<NodeId> {
     let app = crate::app::app();
     let mc = data::version_of(instance).to_string();
-    // 1.21.11 only where the installed Velo jar brings Velo's own renderer (no VulkanMod fallback any more)
+    // 1.21.11 only where the installed QRX_ jar brings QRX_'s own renderer (no VulkanMod fallback any more)
     if !velo_core::graphics::available(&app.env, &mc) {
         return None;
     }
@@ -306,7 +306,7 @@ pub fn sandbox_toggle(ui: &mut Ui, instance: &Instance) -> NodeId {
         switch,
         Tooltip::new(
             "Sandbox - try unknown mods safely. The game can only change files in this profile's folder and cannot see your \
-             documents, browser or other apps. The internet stays on. Velo's cosmetics, cloud sync and other profiles are not \
+             documents, browser or other apps. The internet stays on. QRX_'s cosmetics, cloud sync and other profiles are not \
              available inside it, and some links and folder buttons may not open. Applies on the next start.",
         ),
     );
@@ -330,7 +330,7 @@ fn segment(ui: &mut Ui, text: &str) -> NodeId {
 fn vulkan_note(env: &velo_core::env::Env, mc: &str) -> Option<String> {
     velo_core::graphics::own_renderer(env, mc).then(|| {
         format!(
-            "Vulkan on {mc} is Velo's own renderer (new), with Sodium, and the default. Shader packs (Iris) need OpenGL: profiles with Iris or another OpenGL-only mod start on OpenGL."
+            "Vulkan on {mc} is QRX_'s own renderer (new), with Sodium, and the default. Shader packs (Iris) need OpenGL: profiles with Iris or another OpenGL-only mod start on OpenGL."
         )
     })
 }

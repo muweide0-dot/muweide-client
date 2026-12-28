@@ -15,7 +15,7 @@ import net.veloclient.velo.client.network.StoreClient;
 import java.util.List;
 
 /**
- * One bodywear item: you wearing it in 3D (tried on while this is open), the price and Buy (Velo Coins) or Wear, and
+ * One bodywear item: you wearing it in 3D (tried on while this is open), the price and Buy (QRX_ Coins) or Wear, and
  * its colour for recolourable items - saved right away, so you can pick it before buying.
  */
 public final class WearDetailScreen extends net.veloclient.velo.client.gui.window.VeloPopup {
@@ -81,12 +81,12 @@ public final class WearDetailScreen extends net.veloclient.velo.client.gui.windo
 		}
 		if (owned) {
 			WearManager.equip(type.slot(), type.id());
-			status = "Wearing it - other Velo Client players see it too";
+			status = "Wearing it - other QRX_ Client players see it too";
 			layoutContent();
 			return;
 		}
 		if (!StoreClient.connected()) {
-			status = "Connect to Velo Network first (in a world with a Microsoft account)";
+			status = "Connect to QRX_ Network first (in a world with a Microsoft account)";
 			return;
 		}
 		busy = true;

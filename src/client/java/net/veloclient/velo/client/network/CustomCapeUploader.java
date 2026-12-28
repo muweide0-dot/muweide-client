@@ -19,7 +19,7 @@ import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 
 /**
- * Uploads the player's own imported (non-Store) cape - a PNG, or for Velo+ members an animated GIF - to the Velo server so everyone else on it
+ * Uploads the player's own imported (non-Store) cape - a PNG, or for QRX_+ members an animated GIF - to the QRX_ server so everyone else on it
  * can see it - the server stores it content-addressed and hands back a {@code custom:<hash>} id,
  * which is what the heartbeat then publishes (see {@code server/CapeStore.java}).
  *
@@ -53,7 +53,7 @@ final class CustomCapeUploader {
 	/** The published id for {@code definition}, uploading it first if this server hasn't got it yet; null if it can't be shared. */
 	static String publishedIdFor(String base, String sessionToken, CapeDefinition definition) {
 		if (definition.animated() && !net.veloclient.velo.client.namestyle.NameStyles.plus()) {
-			return null; // animated custom capes are a Velo+ perk (the server checks too)
+			return null; // animated custom capes are a QRX_+ perk (the server checks too)
 		}
 		try {
 			String entry = definition.animated() ? "frames.gif" : "texture.png";
@@ -119,7 +119,7 @@ final class CustomCapeUploader {
 		// all worth retrying later. Anything else is the server saying "not this image".
 		if (status != 401 && status != 429 && status < 500) {
 			refused.add(key);
-			VeloClient.LOGGER.warn("Velo Network refused your custom cloak ({}): {}", status, response.body());
+			VeloClient.LOGGER.warn("QRX_ Network refused your custom cloak ({}): {}", status, response.body());
 		}
 		return null;
 	}

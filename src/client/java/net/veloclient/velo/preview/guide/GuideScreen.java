@@ -79,7 +79,7 @@ public final class GuideScreen extends Screen {
 	}
 
 	public GuideScreen(Screen parent) {
-		super(Text.literal("Welcome to Velo Client"));
+		super(Text.literal("Welcome to QRX_ Client"));
 		this.parent = parent;
 	}
 
@@ -163,7 +163,7 @@ public final class GuideScreen extends Screen {
 			open = 1f - ease(t);
 			if (t >= 1f) {
 				// a fresh title screen, like vanilla after a disconnect: the one the guide opened over can still be uninitialised
-				// (opened while the loading screen was up) - going back to it crashed 1.21.1 (VELO-220)
+				// (opened while the loading screen was up) - going back to it crashed 1.21.1 (QRX_-220)
 				MinecraftClient.getInstance().setScreen(parent instanceof net.minecraft.client.gui.screen.TitleScreen
 						? new net.minecraft.client.gui.screen.TitleScreen() : parent);
 				return;
@@ -341,7 +341,7 @@ public final class GuideScreen extends Screen {
 			VeloDraw.fillCircle(p.c, lx + logo / 2f, ly + logo / 2f, r, VeloUi.withAlpha(0xFFE0262E, Math.round(0x05 * p.alpha * pop)));
 		}
 		MenuKit.logo(p.c, lx, ly, logo);
-		Text title = MenuKit.hero("Welcome to Velo");
+		Text title = MenuKit.hero("Welcome to QRX_");
 		int tw = GuideScreen.this.textRenderer.getWidth(title);
 		float tp = ease(Math.min(1f, Math.max(0f, (t - 0.25f) / 0.6f)));
 		MenuKit.text(p.c, GuideScreen.this.textRenderer, title, p.x + (p.w - tw) / 2, ly + logo + 22 + Math.round((1f - tp) * 10f),
@@ -467,7 +467,7 @@ public final class GuideScreen extends Screen {
 		card(p, x0, top, cw, chh, "HUD font", null);
 		boolean on = GuideSettings.enabled("hud-style");
 		String font = on ? GuideSettings.choice("hud-style", "Font", "Inter") : "Minecraft";
-		String bg = on ? GuideSettings.choice("hud-style", "Look", "Velo") : "None";
+		String bg = on ? GuideSettings.choice("hud-style", "Look", "QRX_") : "None";
 		previewBox(p, x0 + 8, top + 26, cw - 16, 74);
 		drawFontPreview(p, x0 + 8, top + 26, cw - 16, 74, font, bg);
 		int cy = top + 26 + 74 + 8;
@@ -500,7 +500,7 @@ public final class GuideScreen extends Screen {
 			case "Wavey Capes" -> "Your Wavey Capes mod animates every cloak.";
 			default -> "Real cloth that flows as you move. Tiny FPS cost.";
 		});
-		Text ex = MenuKit.small("EXAMPLE: VELO NEON - FREE WHEN YOU LINK DISCORD");
+		Text ex = MenuKit.small("EXAMPLE: QRX_ NEON - FREE WHEN YOU LINK DISCORD");
 		MenuKit.text(p.c, GuideScreen.this.textRenderer, MenuKit.fit(GuideScreen.this.textRenderer, ex, cw - 20), x1 + 10, top + chh - 14, p.a(MenuKit.TEXT_3));
 	}
 
@@ -767,7 +767,7 @@ public final class GuideScreen extends Screen {
 		boolean on = GuideSettings.enabled("clips");
 		toggleRow(p, "clips_on", x, top + 14, w, "Record clips", on, v -> GuideSettings.setEnabled("clips", v));
 		perfBadge(p, x, top + 44, "Small FPS cost while it records");
-		note(p, x, top + 66, w, "Velo keeps the last moments in memory and saves them when you press F8 - no recording running all the time on disk.");
+		note(p, x, top + 66, w, "QRX_ keeps the last moments in memory and saves them when you press F8 - no recording running all the time on disk.");
 		note(p, x, top + 104, w, "Watch, trim and share them in Right Shift > Clips & Screenshots.");
 		keycap(p, x, top + chh - 40, "F8", on);
 		MenuKit.text(p.c, GuideScreen.this.textRenderer, MenuKit.ui("Save a clip"), x + 34, top + chh - 32, p.a(MenuKit.TEXT_2));
@@ -822,7 +822,7 @@ public final class GuideScreen extends Screen {
 		boolean ind = GuideSettings.enabled("attack-indicator");
 		String style = GuideSettings.choice("attack-indicator", "Style", "Bar");
 		drawAttackPreview(p, x1 + 8, top + 26, cw - 16, 84, ind ? style : "Vanilla");
-		toggleRow(p, "ai_on", x1 + 10, ry, cw - 20, "Velo indicator", ind, v -> GuideSettings.setEnabled("attack-indicator", v));
+		toggleRow(p, "ai_on", x1 + 10, ry, cw - 20, "QRX_ indicator", ind, v -> GuideSettings.setEnabled("attack-indicator", v));
 		chips(p, "ai", x1 + 10, ry + 28, cw - 20, GuideSettings.choices("attack-indicator", "Style"), style, v -> {
 			GuideSettings.setEnabled("attack-indicator", true);
 			GuideSettings.setChoice("attack-indicator", "Style", v);
@@ -943,7 +943,7 @@ public final class GuideScreen extends Screen {
 		p.c.disableScissor();
 	}
 
-	/** Velo's minimap the way it shows in the top right corner (a real shot), square or round. */
+	/** QRX_'s minimap the way it shows in the top right corner (a real shot), square or round. */
 	private void drawMinimapPreview(Page p, int x, int y, int w, int h, boolean on, String shape) {
 		p.c.enableScissor(x + 1, y + 1, x + w - 1, y + h - 1);
 		sky(p, x, y, w, h);
@@ -975,7 +975,7 @@ public final class GuideScreen extends Screen {
 	}
 
 	private String hudBackground() {
-		return GuideSettings.enabled("hud-style") ? GuideSettings.choice("hud-style", "Look", "Velo") : "None";
+		return GuideSettings.enabled("hud-style") ? GuideSettings.choice("hud-style", "Look", "QRX_") : "None";
 	}
 
 	/** A HUD readout ("1182 FPS"): bold value, muted unit, on the picked background. Returns its width. */
@@ -986,7 +986,7 @@ public final class GuideScreen extends Screen {
 		int uw = u == null ? 0 : GuideScreen.this.textRenderer.getWidth(u) + 3;
 		int w = vw + uw + 12;
 		if (!bg.equals("None")) {
-			VeloDraw.fillRounded(p.c, x, y, w, 16, 5, p.a(bg.equals("Velo") ? 0xD80E0F14 : bg.equals("Solid") ? 0xF0141418 : 0xA00C0C10));
+			VeloDraw.fillRounded(p.c, x, y, w, 16, 5, p.a(bg.equals("QRX_") ? 0xD80E0F14 : bg.equals("Solid") ? 0xF0141418 : 0xA00C0C10));
 		}
 		MenuKit.text(p.c, GuideScreen.this.textRenderer, v, x + 6, y + 4, p.a(0xFFFFFFFF));
 		if (u != null) {
@@ -1092,7 +1092,7 @@ public final class GuideScreen extends Screen {
 	}
 
 	/**
-	 * A player seen from behind, walking, with the Velo Neon cloak on - moving like the picked animation really does in game:
+	 * A player seen from behind, walking, with the QRX_ Neon cloak on - moving like the picked animation really does in game:
 	 * Classic is vanilla's stiff plate swinging back with each step, Cloth bends (the bottom lifts most, a wave runs down it,
 	 * the hem flutters), Wavey Capes ripples in even waves. Each strip of the cloak is projected by its own angle and shaded
 	 * by how far it tilts, so it reads as a real surface.
@@ -1198,12 +1198,12 @@ public final class GuideScreen extends Screen {
 			default -> xpBar(p, on);
 		}
 		p.c.getMatrices().popMatrix();
-		Text tag = MenuKit.small(on ? "VELO" : "VANILLA");
+		Text tag = MenuKit.small(on ? "QRX_" : "VANILLA");
 		MenuKit.text(p.c, GuideScreen.this.textRenderer, tag, x + 8, y + 8, p.a(on ? MenuKit.accentText() : MenuKit.TEXT_3));
 		p.c.disableScissor();
 	}
 
-	/** Ten icons the way the HUD module draws them: vanilla, vanilla recoloured, or Velo's own shapes. */
+	/** Ten icons the way the HUD module draws them: vanilla, vanilla recoloured, or QRX_'s own shapes. */
 	private void statusRow(Page p, String id, boolean on, String styleLabel, String colorLabel, Identifier fill, Identifier outline, Identifier detail,
 			String vanillaFull, String vanillaEmpty, int filled) {
 		String style = on ? GuideSettings.choice(id, styleLabel, "Vanilla") : "Vanilla";
@@ -1211,7 +1211,7 @@ public final class GuideScreen extends Screen {
 		for (int i = 0; i < 10; i++) {
 			int ix = i * 8;
 			boolean full = i < filled;
-			if (style.startsWith("Velo")) {
+			if (style.startsWith("QRX_")) {
 				p.c.drawTexture(RenderPipelines.GUI_TEXTURED, fill, ix, 0, 0f, 0f, 9, 9, 9, 9, 9, 9, p.a(full ? color : 0xFF2B2323));
 				p.c.drawTexture(RenderPipelines.GUI_TEXTURED, full ? detail : outline, ix, 0, 0f, 0f, 9, 9, 9, 9, 9, 9, p.a(full ? 0xFFFFFFFF : 0xFF000000));
 			} else if (style.startsWith("Vanilla") && !style.equals("Vanilla")) {

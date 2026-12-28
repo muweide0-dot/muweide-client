@@ -16,7 +16,7 @@ import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
 /**
- * Plays the party: one OpenAL streaming source per speaker on Velo's own device/context (current only on this
+ * Plays the party: one OpenAL streaming source per speaker on QRX_'s own device/context (current only on this
  * thread), kept ~60 ms ahead. In 3D a speaker sits where their player is, relative to the camera, fading out
  * linearly to {@link VoiceConfig#range}; a speaker whose player isn't in your world (other server/world, or talking
  * from the launcher in 3D) is silent - except launcher speakers, who are always heard flat (2D). Everything queued is
@@ -155,7 +155,7 @@ final class VoicePlayback {
 			}
 		} catch (Throwable t) {
 			failure = "Audio output failed: " + t.getClass().getSimpleName();
-			VoiceChat.LOG.warn("Velo voice: playback stopped", t);
+			VoiceChat.LOG.warn("QRX_ voice: playback stopped", t);
 		} finally {
 			for (Source s : sources.values()) {
 				release(s);

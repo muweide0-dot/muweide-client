@@ -24,7 +24,7 @@ import java.util.Optional;
 import java.util.concurrent.ConcurrentHashMap;
 
 /**
- * Velo+ Name Styles in the game: whose name looks how, and drawing it.
+ * QRX_+ Name Styles in the game: whose name looks how, and drawing it.
  *
  * <p><b>Tagging.</b> Where a name appears (a chat line when it arrives, a tab list row, a name tag) each of its letters
  * gets a marker "font" {@code velo-client:ns/<place>/<font>/<letter>/<length>} and the player name as insertion (vanilla
@@ -36,8 +36,8 @@ import java.util.concurrent.ConcurrentHashMap;
  *
  * <p><b>Your own style</b> lives in {@code config/name-style.json}, shared with the launcher's Locker: the game rereads
  * it when it changes, so editing it in the launcher shows up in game straight away (and goes out with the next
- * heartbeat). Other players' styles come from the Velo Network online list; what of them you see is up to you
- * (Velo Network settings).
+ * heartbeat). Other players' styles come from the QRX_ Network online list; what of them you see is up to you
+ * (QRX_ Network settings).
  */
 public final class NameStyles {
 
@@ -141,10 +141,10 @@ public final class NameStyles {
 		net.veloclient.velo.client.cosmetics.Loadouts.changed();
 	}
 
-	/** Whether you're a Velo+ member (online answer, else the signed proof on disk); rechecked every 30 seconds. */
+	/** Whether you're a QRX_+ member (online answer, else the signed proof on disk); rechecked every 30 seconds. */
 	public static boolean plus() {
 		if (System.getProperty("velo.screenshotTour") != null) {
-			return true; // dev-only screenshot tour: show the Velo+ screens as a member sees them
+			return true; // dev-only screenshot tour: show the QRX_+ screens as a member sees them
 		}
 		long now = System.currentTimeMillis();
 		if (now >= nextPlusCheck) {
@@ -154,7 +154,7 @@ public final class NameStyles {
 		return plusCached;
 	}
 
-	/** What the heartbeat sends: your style if it's on and you're Velo+, else null. */
+	/** What the heartbeat sends: your style if it's on and you're QRX_+, else null. */
 	public static String networkValue() {
 		return ownEnabled() && plus() ? own().encode() : null;
 	}
@@ -218,7 +218,7 @@ public final class NameStyles {
 		return place == CHAT ? style.chat() : place == TAB ? style.tab() : style.nameTag();
 	}
 
-	/** Every name that has a style in chat right now (yours and online Velo+ players'). */
+	/** Every name that has a style in chat right now (yours and online QRX_+ players'). */
 	private static List<String> chatNames() {
 		List<String> names = new ArrayList<>();
 		String self = selfName();

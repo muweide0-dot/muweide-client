@@ -2,7 +2,7 @@
 name = "velo-net"
 version = "0.1.0"
 edition = "2021"
-description = "Velo launcher: sign-in, the Velo server APIs, parties and server pings, as the Java launcher does them"
+description = "QRX_ launcher: sign-in, the QRX_ server APIs, parties and server pings, as the Java launcher does them"
 
 [dependencies]
 velo-core = { path = "../velo-core" }

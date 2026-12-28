@@ -1,5 +1,5 @@
 {
- "title": "Velo Client 1.2.5: Pack Library, one-click Repair, and a launcher that updates itself properly",
+ "title": "QRX_ Client 1.2.5: Pack Library, one-click Repair, and a launcher that updates itself properly",
  "summary": "Browse and install resource packs right in the game, fix a broken install with one button, import from OneClient with your worlds - plus +17% FPS on Vulkan and an updater that no longer gives up.",
  "tag": "Update",
  "version": "1.2.5",
@@ -9,7 +9,7 @@
  "blocks": [
   {
    "type": "text",
-   "text": "**Velo Client 1.2.5** is about the things that should just work: getting packs, fixing a broken install, moving over from another client and updating - plus another big FPS step on Vulkan."
+   "text": "**QRX_ Client 1.2.5** is about the things that should just work: getting packs, fixing a broken install, moving over from another client and updating - plus another big FPS step on Vulkan."
   },
   {
    "type": "heading",
@@ -30,7 +30,7 @@
   },
   {
    "type": "heading",
-   "text": "Repair Velo"
+   "text": "Repair QRX_"
   },
   {
    "type": "image",
@@ -39,7 +39,7 @@
   },
   {
    "type": "text",
-   "text": "Something broken and no idea why? **Repair** puts the current Velo mod back into every profile, clears Fabric's cache and downloads the current build again. **Repair everything** also reinstalls the launcher. Your worlds, settings and other mods stay exactly as they are."
+   "text": "Something broken and no idea why? **Repair** puts the current QRX_ mod back into every profile, clears Fabric's cache and downloads the current build again. **Repair everything** also reinstalls the launcher. Your worlds, settings and other mods stay exactly as they are."
   },
   {
    "type": "heading",
@@ -49,12 +49,12 @@
    "type": "list",
    "items": [
     "**+17% FPS** in our benchmark scene on 26.2 (2690 → 3160 FPS), 1% lows up too",
-    "Minecraft drew two invisible full-screen passes every frame - the entity-outline layer with nothing glowing and the vignette in daylight. Velo skips them when they can't change a pixel."
+    "Minecraft drew two invisible full-screen passes every frame - the entity-outline layer with nothing glowing and the vignette in daylight. QRX_ skips them when they can't change a pixel."
    ]
   },
   {
    "type": "heading",
-   "text": "Moving to Velo"
+   "text": "Moving to QRX_"
   },
   {
    "type": "list",
@@ -93,7 +93,7 @@
   },
   {
    "type": "callout",
-   "text": "The launcher updates itself - just open it. New download: velo-client.com/download"
+   "text": "The launcher updates itself - just open it. New download: qrx.invalid/download"
   }
  ]
 }

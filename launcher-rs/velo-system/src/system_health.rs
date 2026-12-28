@@ -96,9 +96,9 @@ pub fn findings(i: &Inputs) -> Vec<Finding> {
     let (ours, others) = (i.ours, i.others);
     if ours + others > 0 {
         let who = if ours > 0 && others > 0 {
-            format!("{ours} from Velo and {others} from other launchers")
+            format!("{ours} from QRX_ and {others} from other launchers")
         } else if ours > 0 {
-            format!("{ours} from Velo")
+            format!("{ours} from QRX_")
         } else {
             format!("{others} from another launcher")
         };

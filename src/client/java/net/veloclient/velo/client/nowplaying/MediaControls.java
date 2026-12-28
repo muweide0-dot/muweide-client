@@ -15,7 +15,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * The playback controls in the Velo menu: a pill (cover, song, play/pause, next) that opens a panel with the big cover,
+ * The playback controls in the QRX_ menu: a pill (cover, song, play/pause, next) that opens a panel with the big cover,
  * a seek bar, previous/play/next and a volume slider. Everything reads {@link NowPlaying#state()} every frame, so a
  * pause in Spotify, a media key or another device shows up here within a poll. One instance per screen.
  */

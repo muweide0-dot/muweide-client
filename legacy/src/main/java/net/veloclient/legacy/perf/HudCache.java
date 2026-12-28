@@ -10,14 +10,14 @@ import net.minecraft.client.render.vertex.Tesselator;
 import org.lwjgl.opengl.GL11;
 
 /**
- * Velo's HUD drawn at most {@link #HZ} times a second into its own texture, and that texture laid over every frame -
+ * QRX_'s HUD drawn at most {@link #HZ} times a second into its own texture, and that texture laid over every frame -
  * at several hundred FPS the HUD elements (text atlases, panels, item icons: a hundred-odd draw calls) were redrawn
  * every single frame although they change far less often. Input (CPS clicks, keys) is still read every frame; only the
  * picture is reused, at most 1000/HZ ms old. Below {@link #MIN_FPS} it draws directly (a cache would only add the copy).
  * {@code -Dvelo.hudCache=false} turns it off.
  *
  * <p>The texture holds premultiplied colour: every blend while drawing into it uses ONE / ONE_MINUS_SRC_ALPHA for the
- * alpha channel (Velo's drawing does already), and it is laid over with ONE / ONE_MINUS_SRC_ALPHA.
+ * alpha channel (QRX_'s drawing does already), and it is laid over with ONE / ONE_MINUS_SRC_ALPHA.
  */
 public final class HudCache {
 

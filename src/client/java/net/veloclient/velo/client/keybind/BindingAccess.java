@@ -7,7 +7,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Version-neutral access to Minecraft's key bindings for the Velo Controls screen: names,
+ * Version-neutral access to Minecraft's key bindings for the QRX_ Controls screen: names,
  * categories, the bound key, conflicts, rebinding and resetting (saved to options.txt right away,
  * exactly like vanilla's screen does).
  */

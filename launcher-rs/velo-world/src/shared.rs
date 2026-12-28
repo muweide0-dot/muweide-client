@@ -89,7 +89,7 @@ pub enum Request {
 /// What runs when the pixel wave covers the screen.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum TransitionMid {
-    /// Velo World going through a gate.
+    /// QRX_ World going through a gate.
     Travel(TravelTo),
     /// Another mini game takes over: 0 world, 1 Snake, 2 Blockfall.
     Switch(usize),
@@ -158,7 +158,7 @@ impl Shared {
         self.transition.seed = self.random.next_long();
     }
 
-    /// `travel(title, mid)`: Velo World going through a gate (the caller has released its keys).
+    /// `travel(title, mid)`: QRX_ World going through a gate (the caller has released its keys).
     pub fn travel(&mut self, title: String, to: TravelTo) {
         self.play1("whoosh");
         self.start_transition(Some(title), Some(TransitionMid::Travel(to)));

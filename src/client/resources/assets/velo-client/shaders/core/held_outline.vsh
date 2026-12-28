@@ -1,6 +1,6 @@
 #version 330
 
-// Velo Turbo GPU item meshes (GpuHeldMeshes), glowing outlines: vanilla's core/rendertype_outline vertex shader on the
+// QRX_ Turbo GPU item meshes (GpuHeldMeshes), glowing outlines: vanilla's core/rendertype_outline vertex shader on the
 // item's own mesh (ENTITY vertices in the model's space):
 //   ModelViewMat   = view * pose
 //   ColorModulator = the outline colour (vanilla wrote it into every vertex)

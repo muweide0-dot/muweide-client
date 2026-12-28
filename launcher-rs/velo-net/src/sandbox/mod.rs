@@ -1,4 +1,4 @@
-//! What the `sandbox/` mini game (Velo World) needs from the launcher: `velo_world::coop::Social`. The relay link
+//! What the `sandbox/` mini game (QRX_ World) needs from the launcher: `velo_world::coop::Social`. The relay link
 //! itself is velo-world's `TcpCoop`; the party members' skins are fetched here (`RemoteSkins`).
 
 pub mod remote_skins;

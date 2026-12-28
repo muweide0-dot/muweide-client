@@ -9,7 +9,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-/** Draws a dense Velo window (and its tooltips) at its finer scale (see {@link DenseGui}). */
+/** Draws a dense QRX_ window (and its tooltips) at its finer scale (see {@link DenseGui}). */
 @Mixin(Screen.class)
 public abstract class DenseGuiScreenMixin {
 

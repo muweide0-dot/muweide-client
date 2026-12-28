@@ -24,7 +24,7 @@ import java.util.EnumMap;
 import java.util.Map;
 
 /**
- * {@code /velo import <code>}: a crosshair or heart / food / armor icon designed on velo-client.com/library/hud (or a
+ * {@code /velo import <code>}: a crosshair or heart / food / armor icon designed on qrx.invalid/library/hud (or a
  * community preset from there) - downloaded, saved like the in-game editors save, switched on.
  */
 public final class DesignImport {
@@ -42,13 +42,13 @@ public final class DesignImport {
 		} else if (c.matches("[0-9a-z]{6,10}")) {
 			path = "designs/" + c;
 		} else {
-			VeloChat.error("That isn't an import code - copy it from velo-client.com/library/hud");
+			VeloChat.error("That isn't an import code - copy it from qrx.invalid/library/hud");
 			return;
 		}
 		VeloChat.info("Getting design " + c + "...");
 		Thread.ofVirtual().name("velo-design-import").start(() -> {
 			try {
-				HttpResponse<String> r = HTTP.send(HttpRequest.newBuilder(URI.create("https://velo-client.com/v2/" + path)).header("User-Agent", "VeloClient")
+				HttpResponse<String> r = HTTP.send(HttpRequest.newBuilder(URI.create("https://qrx.invalid/v2/" + path)).header("User-Agent", "VeloClient")
 						.timeout(Duration.ofSeconds(10)).GET().build(), HttpResponse.BodyHandlers.ofString());
 				if (r.statusCode() != 200) {
 					MinecraftClient.getInstance().execute(() -> VeloChat.error(r.statusCode() == 404 ? "No design with that code." : "The Library didn't answer - try again soon."));
@@ -64,17 +64,17 @@ public final class DesignImport {
 		});
 	}
 
-	/** {@code /velo schem <id>}: a community schematic from velo-client.com/library/schematics, saved and loaded straight away. */
+	/** {@code /velo schem <id>}: a community schematic from qrx.invalid/library/schematics, saved and loaded straight away. */
 	public static void runSchematic(String id) {
 		String c = id.trim().toLowerCase(java.util.Locale.ROOT);
 		// 16 hex = a community schematic (velo-server), 6-10 letters = one made on the website (map art, pixel art)
 		String url;
 		if (c.matches("[0-9a-f]{16}")) {
-			url = "https://velo-client.com/v1/schematics/" + c + "/file";
+			url = "https://qrx.invalid/v1/schematics/" + c + "/file";
 		} else if (c.matches("[a-z0-9]{6,10}")) {
-			url = "https://velo-client.com/v2/schem/" + c;
+			url = "https://qrx.invalid/v2/schem/" + c;
 		} else {
-			VeloChat.error("That isn't a schematic code - use the button on velo-client.com/library/schematics");
+			VeloChat.error("That isn't a schematic code - use the button on qrx.invalid/library/schematics");
 			return;
 		}
 		VeloChat.info("Downloading schematic...");
@@ -86,7 +86,7 @@ public final class DesignImport {
 					MinecraftClient.getInstance().execute(() -> VeloChat.error(r.statusCode() == 404 ? "No schematic with that code." : "Download failed (HTTP " + r.statusCode() + ")."));
 					return;
 				}
-				String served = r.headers().firstValue("X-Velo-File-Name").orElse("schematic.veloschem");
+				String served = r.headers().firstValue("X-QRX_-File-Name").orElse("schematic.veloschem");
 				boolean litematic = served.toLowerCase(java.util.Locale.ROOT).endsWith(".litematic");
 				String base = served.replaceAll("\\.(litematic|veloschem)$", "").replaceAll("[^A-Za-z0-9 _.-]", "_").replace("..", "_").strip();
 				Path folder = litematic ? net.veloclient.velo.client.redstone.SchematicIO.litematicFolder() : net.veloclient.velo.client.redstone.SchematicIO.veloFolder();

@@ -23,7 +23,7 @@ import org.spongepowered.asm.mixin.injection.At;
 @Mixin(net.minecraft.client.render.WorldRenderer.class)
 public abstract class TurboEntityVisibilityMixin {
 
-	// Velo static displays: the dispatcher that draws this frame's level entities (frozen text displays go with it)
+	// QRX_ static displays: the dispatcher that draws this frame's level entities (frozen text displays go with it)
 	@org.spongepowered.asm.mixin.Shadow
 	@org.spongepowered.asm.mixin.Final
 	private net.minecraft.client.render.command.RenderDispatcher entityRenderDispatcher;
@@ -75,7 +75,7 @@ public abstract class TurboEntityVisibilityMixin {
 			target = "Lnet/minecraft/client/render/entity/EntityRenderManager;shouldRender(Lnet/minecraft/entity/Entity;Lnet/minecraft/client/render/Frustum;DDD)Z"))
 	private boolean velo$reuseVisibility(net.minecraft.client.render.entity.EntityRenderManager dispatcher, net.minecraft.entity.Entity entity,
 			net.minecraft.client.render.Frustum frustum, double camX, double camY, double camZ, Operation<Boolean> original) {
-		// Velo static displays: a frozen text display vanilla finds visible (and its section ready - vanilla's next test)
+		// QRX_ static displays: a frozen text display vanilla finds visible (and its section ready - vanilla's next test)
 		// is drawn from GPU text meshes, and vanilla skips it
 		if (net.veloclient.velo.client.modules.performance.StaticDisplays.frozen(entity)) {
 			if (!velo$visible(dispatcher, entity, frustum, camX, camY, camZ, original)) {
@@ -207,7 +207,7 @@ public abstract class TurboEntityVisibilityMixin {
 		return net.veloclient.velo.client.modules.performance.StaticDisplays.loopEntities(original.call(level));
 	}
 
-	// Velo static displays: a frozen display gets a kept visibility test and is drawn by Velo, not extracted.
+	// QRX_ static displays: a frozen display gets a kept visibility test and is drawn by QRX_, not extracted.
 	@org.spongepowered.asm.mixin.injection.Redirect(method = "extractVisibleEntities", require = 0, at = @At(value = "INVOKE",
 			target = "Lnet/minecraft/client/renderer/extract/LevelExtractor;isEntityVisible(Lnet/minecraft/world/entity/Entity;Lnet/minecraft/client/renderer/culling/Frustum;DDDFJ)Z"))
 	private boolean velo$staticDisplays(net.minecraft.client.renderer.extract.LevelExtractor extractor, net.minecraft.world.entity.Entity entity,
@@ -343,7 +343,7 @@ public abstract class TurboEntityVisibilityMixin {
 		return net.veloclient.velo.client.modules.performance.StaticDisplays.loopEntities(original.call(level));
 	}
 
-	// Velo static displays: a frozen display gets a kept visibility test and is drawn by Velo, not extracted.
+	// QRX_ static displays: a frozen display gets a kept visibility test and is drawn by QRX_, not extracted.
 	@org.spongepowered.asm.mixin.injection.Redirect(method = "extractVisibleEntities", require = 0, at = @At(value = "INVOKE",
 			target = "Lnet/minecraft/client/renderer/extract/LevelExtractor;isEntityVisible(Lnet/minecraft/world/entity/Entity;Lnet/minecraft/client/renderer/culling/Frustum;DDD)Z"))
 	private boolean velo$staticDisplays(net.minecraft.client.renderer.extract.LevelExtractor extractor, net.minecraft.world.entity.Entity entity,

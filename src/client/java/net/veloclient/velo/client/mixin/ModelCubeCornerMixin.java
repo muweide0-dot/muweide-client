@@ -57,13 +57,13 @@ public abstract class ModelCubeCornerMixin {
 	// frame any more - those were ~18% of everything the 26.2 render thread allocated with a crowd in view. Any other
 	// thread allocates its own, exactly as before. -Dvelo.noCubeScratch=true always allocates.
 	@Unique
-	private static final boolean VELO$SCRATCH = !Boolean.getBoolean("velo.noCubeScratch");
+	private static final boolean QRX_$SCRATCH = !Boolean.getBoolean("velo.noCubeScratch");
 	@Unique
 	private static volatile Thread velo$scratchOwner;
 	@Unique
 	private static float[] velo$scratchCorners = new float[24];
 	@Unique
-	private static final Vector3f VELO$SCRATCH_VEC = new Vector3f();
+	private static final Vector3f QRX_$SCRATCH_VEC = new Vector3f();
 
 	@Inject(method = "compile", at = @At("HEAD"), cancellable = true, require = 0)
 	private void velo$compileSharedCorners(PoseStack.Pose pose, VertexConsumer builder, int lightCoords, int overlayCoords,
@@ -83,8 +83,8 @@ public abstract class ModelCubeCornerMixin {
 		Vector3f scratch;
 		float[] transformed;
 		Thread me = Thread.currentThread();
-		if (VELO$SCRATCH && (velo$scratchOwner == me || velo$scratchOwner == null && velo$claimScratch(me))) {
-			scratch = VELO$SCRATCH_VEC;
+		if (QRX_$SCRATCH && (velo$scratchOwner == me || velo$scratchOwner == null && velo$claimScratch(me))) {
+			scratch = QRX_$SCRATCH_VEC;
 			transformed = velo$scratchCorners;
 			if (transformed.length < corners.length) {
 				transformed = velo$scratchCorners = new float[corners.length];
@@ -139,7 +139,7 @@ public abstract class ModelCubeCornerMixin {
 	private void velo$writeDirect(long pointer, PoseStack.Pose pose, float[] transformed, int[] cornerOf, int color,
 			int overlayCoords, int lightCoords, Vector3f scratch) {
 		int abgr = ARGB.toABGR(color);
-		if (!VELO$FLAT_WRITE) {
+		if (!QRX_$FLAT_WRITE) {
 			velo$writeDirectRecords(pointer, pose, transformed, cornerOf, abgr, overlayCoords, lightCoords, scratch);
 			return;
 		}
@@ -151,7 +151,7 @@ public abstract class ModelCubeCornerMixin {
 			Vector3f normal = pose.transformNormal(polys[p].normal(), scratch);
 			int packedNormal = (velo$normalByte(normal.x()) & 0xFF) | (velo$normalByte(normal.y()) & 0xFF) << 8
 					| (velo$normalByte(normal.z()) & 0xFF) << 16;
-			if (!VELO$LITTLE_ENDIAN) {
+			if (!QRX_$LITTLE_ENDIAN) {
 				packedNormal = Integer.reverseBytes(packedNormal);
 			}
 			for (int end = k + polySize[p]; k < end; k++) {
@@ -172,7 +172,7 @@ public abstract class ModelCubeCornerMixin {
 
 	// The pre-2026-12-01 writer (per polygon / vertex record, three normal bytes): -Dvelo.noCubeFlatWrite=true.
 	@Unique
-	private static final boolean VELO$FLAT_WRITE = !Boolean.getBoolean("velo.noCubeFlatWrite");
+	private static final boolean QRX_$FLAT_WRITE = !Boolean.getBoolean("velo.noCubeFlatWrite");
 
 	@Unique
 	private void velo$writeDirectRecords(long pointer, PoseStack.Pose pose, float[] transformed, int[] cornerOf, int abgr,
@@ -202,7 +202,7 @@ public abstract class ModelCubeCornerMixin {
 	}
 
 	@Unique
-	private static final boolean VELO$LITTLE_ENDIAN = java.nio.ByteOrder.nativeOrder() == java.nio.ByteOrder.LITTLE_ENDIAN;
+	private static final boolean QRX_$LITTLE_ENDIAN = java.nio.ByteOrder.nativeOrder() == java.nio.ByteOrder.LITTLE_ENDIAN;
 
 	@Unique
 	private static byte velo$normalByte(float c) {

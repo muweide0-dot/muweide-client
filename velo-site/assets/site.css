@@ -1,4 +1,4 @@
-/* velo-client.com "Monolith": pure black, white and glass, Archivo expanded headings, Inter text. Red only on Download and active markers. */
+/* qrx.invalid "Monolith": pure black, white and glass, Archivo expanded headings, Inter text. Red only on Download and active markers. */
 @font-face { font-family: Inter; font-weight: 400; font-display: swap; src: url(/assets/fonts/inter-regular.woff2) format("woff2"); }
 @font-face { font-family: Inter; font-weight: 500; font-display: swap; src: url(/assets/fonts/inter-medium.woff2) format("woff2"); }
 @font-face { font-family: Inter; font-weight: 600; font-display: swap; src: url(/assets/fonts/inter-semibold.woff2) format("woff2"); }
@@ -278,7 +278,7 @@ body.home main { padding-top: 0; }
 .cape3d .b { background-position: calc(var(--k) * -11) 0; transform: rotateX(-90deg) translateZ(calc(var(--k) * 8)); filter: brightness(.6); }
 .cape3d.drag .rig { animation: none; }
 
-/* ---- Velo+ ---- */
+/* ---- QRX_+ ---- */
 .plus-card { position: relative; border-radius: 30px; padding: clamp(28px, 5vw, 60px); overflow: hidden; isolation: isolate;
 	background: radial-gradient(800px 420px at 90% 0%, rgba(224, 38, 46, .35), transparent 70%), linear-gradient(160deg, #1b0b0e, #0f0e12 58%); }
 .plus-card::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; padding: 1.5px;

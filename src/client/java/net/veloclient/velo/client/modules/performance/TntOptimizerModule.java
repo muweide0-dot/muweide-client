@@ -9,7 +9,7 @@ import net.veloclient.velo.module.SafetyTag;
 import java.util.List;
 
 /**
- * TNT Optimizer (26.2+, default off): the two TNT-farm optimizations, kept out of Velo Turbo so nobody gets them without
+ * TNT Optimizer (26.2+, default off): the two TNT-farm optimizations, kept out of QRX_ Turbo so nobody gets them without
  * choosing to.
  * <ul>
  * <li>Merge Explosion Effects ({@link ExplosionMerge}): where dozens of TNT go off in the same few blocks every second,

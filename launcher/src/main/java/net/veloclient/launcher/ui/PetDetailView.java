@@ -6,7 +6,7 @@ import net.veloclient.launcher.auth.MinecraftSession;
 import net.veloclient.launcher.data.PetsSetting;
 import net.veloclient.launcher.social.StoreApi;
 
-/** One pet in the launcher's Store: its turntable, the price and Buy (Velo Coins) - or take it out / put it away. */
+/** One pet in the launcher's Store: its turntable, the price and Buy (QRX_ Coins) - or take it out / put it away. */
 public final class PetDetailView {
 
 	public interface Host {
@@ -42,6 +42,6 @@ public final class PetDetailView {
 		return ItemPage.build(host::goBack, host::openCoins, stage, null, "Follows you in every game", pet.pet().accent(), "Pets",
 				StoreTiles.Rarity.of(pet.itemId(), price), pet.pet().name(), pet.description(),
 				java.util.List.of("Walks and flies with you, does tricks when you stand still", "Rides on your shoulder, celebrates your kills",
-						"Every Velo player around you sees it"), null, purchase);
+						"Every QRX_ player around you sees it"), null, purchase);
 	}
 }

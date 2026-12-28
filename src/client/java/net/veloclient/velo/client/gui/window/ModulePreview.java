@@ -88,7 +88,7 @@ public final class ModulePreview {
 			return;
 		}
 		float scale = Math.min(1.5f, Math.min((w - 24) / (float) ew, (h - 24) / (float) eh));
-		// whole screen pixels per GUI pixel (crisp letters), counted in the finer scale a dense Velo window draws at
+		// whole screen pixels per GUI pixel (crisp letters), counted in the finer scale a dense QRX_ window draws at
 		int gui = Math.max(1, net.veloclient.velo.client.util.ClientCompat.guiScale());
 		int drawn = DenseGui.active() ? DenseGui.effectiveScale() : gui;
 		scale = Math.max(1, (int) Math.floor(drawn * scale)) / (float) drawn;

@@ -25,7 +25,7 @@ import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.TimeUnit;
 
 /**
- * The website's Creators page (velo-client.com/creators): who's listed lives in {@code <data>/creators.json} (owner
+ * The website's Creators page (qrx.invalid/creators): who's listed lives in {@code <data>/creators.json} (owner
  * edits it through /v1/admin/creators), and everything else updates itself - channel name, subscribers, avatar, banner
  * and the latest videos come from yt-dlp every few hours. Pictures are kept on disk ({@code <data>/creator-art}) and
  * served from our own origin, so the page needs no third-party images.
@@ -99,7 +99,7 @@ final class CreatorService {
 		return creators;
 	}
 
-	/** The creators' channel links (the home page's video feed lists their Velo videos). */
+	/** The creators' channel links (the home page's video feed lists their QRX_ videos). */
 	List<String> channels() {
 		return creators.stream().map(Creator::channel).toList();
 	}

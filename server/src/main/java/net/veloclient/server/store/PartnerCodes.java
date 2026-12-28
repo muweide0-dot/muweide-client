@@ -14,13 +14,13 @@ import java.util.List;
 import java.util.Locale;
 
 /**
- * Partner codes: a player enters one in the Store, and the purchase counts for the partner. Never for Velo+.
+ * Partner codes: a player enters one in the Store, and the purchase counts for the partner. Never for QRX_+.
  *
  * <p>The codes are ours (owner panel: add, change, delete) and kept in {@code <data>/partner-codes.json}. Each matches a
  * code of the same name made in the Tebex panel, which the server puts on the basket at checkout - and finds out by
  * itself which kind it is:
  * <ul>
- * <li>a Tebex coupon: the player pays less (e.g. 10% on the Velo Coins category);</li>
+ * <li>a Tebex coupon: the player pays less (e.g. 10% on the QRX_ Coins category);</li>
  * <li>a Tebex creator code: the player pays less and Tebex pays the partner a share.</li>
  * </ul>
  * When a code is saved the server tries it on a throwaway Tebex basket - as a coupon, else as a creator code - and keeps

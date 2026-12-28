@@ -13,7 +13,7 @@ import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.TimeUnit;
 
 /**
- * Velo World co-op (the launcher's Home mini-game): the party leader's launcher hosts the game, the members connect to
+ * QRX_ World co-op (the launcher's Home mini-game): the party leader's launcher hosts the game, the members connect to
  * it through this relay - the same port as World Hosting, lines starting with {@code ARCADE}. The relay only checks the
  * session and that both are in the same party, then copies bytes; the game itself runs on the leader's PC.
  * <ul>

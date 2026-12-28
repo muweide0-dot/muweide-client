@@ -39,7 +39,7 @@ public abstract class TitleScreenLobbyMixin extends Screen {
 		if (!LobbyView.draw(this.minecraft, this.width, this.height)) {
 			this.fillGradient(0, 0, this.width, this.height, 0xFF17171C, 0xFF0B0B0E);
 		}
-		VeloStyle.heading("VELO", this.width, this.height);
+		VeloStyle.heading("QRX_", this.width, this.height);
 		for (ButtonWidget button : this.buttons) {
 			button.render(this.minecraft, mouseX, mouseY);
 		}

@@ -110,7 +110,7 @@ public final class YouTubeScreen extends Screen {
 	@Override
 	public void render(DrawContext context, int mouseX, int mouseY, float delta) {
 		YouTubeOverlay.render(context, this.width, this.height, mouseX, mouseY, true);
-		// the text field only takes the keys - it sits off screen, the player draws the box and the text in the Velo font
+		// the text field only takes the keys - it sits off screen, the player draws the box and the text in the QRX_ font
 		if (searchField != null) {
 			searchField.visible = true;
 			searchField.setX(-5000);

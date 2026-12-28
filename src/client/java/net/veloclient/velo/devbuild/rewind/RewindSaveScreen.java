@@ -22,7 +22,7 @@ public final class RewindSaveScreen extends Screen {
 	private net.minecraft.client.gui.widget.TextFieldWidget name;
 
 	private RewindSaveScreen(Path file, Screen parent, boolean renaming) {
-		super(Text.literal("Save Velo Rewind"));
+		super(Text.literal("Save QRX_ Rewind"));
 		this.file = file;
 		this.parent = parent;
 		this.renaming = renaming;
@@ -186,7 +186,7 @@ public final class RewindSaveScreen extends Screen {
 				target = file;
 			}
 		}
-		say("Velo Rewind saved: " + target.getFileName());
+		say("QRX_ Rewind saved: " + target.getFileName());
 		close();
 	}
 
@@ -195,7 +195,7 @@ public final class RewindSaveScreen extends Screen {
 			Files.deleteIfExists(file);
 		} catch (Exception ignored) {
 		}
-		say("Velo Rewind recording deleted");
+		say("QRX_ Rewind recording deleted");
 		close();
 	}
 
@@ -239,7 +239,7 @@ public final class RewindSaveScreen extends Screen {
 	private net.minecraft.client.gui.components.EditBox name;
 
 	private RewindSaveScreen(Path file, Screen parent, boolean renaming) {
-		super(Component.literal("Save Velo Rewind"));
+		super(Component.literal("Save QRX_ Rewind"));
 		this.file = file;
 		this.parent = parent;
 		this.renaming = renaming;
@@ -403,7 +403,7 @@ public final class RewindSaveScreen extends Screen {
 				target = file;
 			}
 		}
-		say("Velo Rewind saved: " + target.getFileName());
+		say("QRX_ Rewind saved: " + target.getFileName());
 		onClose();
 	}
 
@@ -412,7 +412,7 @@ public final class RewindSaveScreen extends Screen {
 			Files.deleteIfExists(file);
 		} catch (Exception ignored) {
 		}
-		say("Velo Rewind recording deleted");
+		say("QRX_ Rewind recording deleted");
 		onClose();
 	}
 

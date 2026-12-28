@@ -63,7 +63,7 @@ public final class LastServer {
 					save(new Entry(current.serverName(), current.address(), fav, current.joinedAt()));
 				}
 				checking = false;
-			}, "Velo last-server check");
+			}, "QRX_ last-server check");
 			thread.setDaemon(true);
 			thread.start();
 		}
@@ -193,7 +193,7 @@ public final class LastServer {
 				if (icon != null && validPng(icon) && current != null && address.equals(current.address())) {
 					save(new Entry(current.serverName(), current.address(), icon, current.joinedAt()));
 				}
-			}, "Velo server icon");
+			}, "QRX_ server icon");
 			thread.setDaemon(true);
 			thread.start();
 		}
@@ -298,7 +298,7 @@ public final class LastServer {
 		}
 	}
 
-	/** The last server - or, before you've joined one with Velo, the first one in your server list - or null. */
+	/** The last server - or, before you've joined one with QRX_, the first one in your server list - or null. */
 	public static Entry get() {
 		if (!loaded) {
 			loaded = true;

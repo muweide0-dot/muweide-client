@@ -6,7 +6,7 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.UUID;
 
-/** Who's online with Velo right now (from {@code /v1/online}) and what cloak they wear - read by every render hook. */
+/** Who's online with QRX_ right now (from {@code /v1/online}) and what cloak they wear - read by every render hook. */
 public final class VeloUsers {
 
 	public record Entry(String username, String capeId, boolean plus, String wings, String aura, String wear) {

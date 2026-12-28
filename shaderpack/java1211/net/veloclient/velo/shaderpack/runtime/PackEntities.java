@@ -41,7 +41,7 @@ import net.veloclient.velo.shaderpack.runtime.compat.RenderSystem;
 import net.veloclient.velo.vk.mc.VeloVkExtras;
 
 /**
- * 1.21.11's pack entity programs (twin of shaderpack/java/.../PackEntities, 26.2) on Velo's Vulkan device: the game's
+ * 1.21.11's pack entity programs (twin of shaderpack/java/.../PackEntities, 26.2) on QRX_'s Vulkan device: the game's
  * own passes into the main target (entities, block entities, items, armor, particles, weather, the hand, the sky) are
  * seen through {@link VeloVkExtras#passHook}; a pipeline known here is drawn with a pipeline of ours instead - the
  * pack's program wrapped for the game's vertex format ({@link EntityWrapper}), the original's blend/depth/cull, the main
@@ -129,7 +129,7 @@ final class PackEntities implements ShaderPackTerrain.EntityHook, VeloVkExtras.P
 		Program(TranslatedProgram tp, int stage) {
 			this.tp = tp;
 			this.stage = stage;
-			this.ubo = tp.uniformBlockSize() > 0 ? new MappableRingBuffer(() -> "Velo shader pack entities " + tp.name(),
+			this.ubo = tp.uniformBlockSize() > 0 ? new MappableRingBuffer(() -> "QRX_ shader pack entities " + tp.name(),
 					GpuBuffer.USAGE_UNIFORM | GpuBuffer.USAGE_MAP_WRITE, Math.max(16, Std140.roundUp(tp.uniformBlockSize(), 16))) : null;
 		}
 	}
@@ -156,7 +156,7 @@ final class PackEntities implements ShaderPackTerrain.EntityHook, VeloVkExtras.P
 	PackEntities(PackRenderer renderer, LoadedPack pack, PackTerrain terrain) {
 		this.renderer = renderer;
 		this.terrain = terrain;
-		this.extra = new MappableRingBuffer(() -> "Velo shader pack entities extra", GpuBuffer.USAGE_UNIFORM | GpuBuffer.USAGE_MAP_WRITE, 80);
+		this.extra = new MappableRingBuffer(() -> "QRX_ shader pack entities extra", GpuBuffer.USAGE_UNIFORM | GpuBuffer.USAGE_MAP_WRITE, 80);
 		if (!VeloVkExtras.active()) {
 			return;
 		}
@@ -346,7 +346,7 @@ final class PackEntities implements ShaderPackTerrain.EntityHook, VeloVkExtras.P
 		return false;
 	}
 
-	// ---- the game's passes (Velo's Vulkan device) ------------------------------------------------------------------
+	// ---- the game's passes (QRX_'s Vulkan device) ------------------------------------------------------------------
 
 	private Entry pendingSky;
 	private Object skyPass;
@@ -463,7 +463,7 @@ final class PackEntities implements ShaderPackTerrain.EntityHook, VeloVkExtras.P
 				same = colors[i] == (e.outputs[i] == 0 ? color : renderer.writeViewForGeometry(e.outputs[i]));
 			}
 			if (!same) {
-				// a new array only when a target changed: Velo's Vulkan keeps rendering across passes with the same one
+				// a new array only when a target changed: QRX_'s Vulkan keeps rendering across passes with the same one
 				colors = new GpuTextureView[e.outputs.length];
 				for (int i = 0; i < colors.length; i++) {
 					colors[i] = e.outputs[i] == 0 ? color : renderer.writeViewForGeometry(e.outputs[i]);

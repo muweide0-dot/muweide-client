@@ -1,7 +1,7 @@
 package net.veloclient.velo.client.modules.performance;
 
 /**
- * Velo Turbo - plain-string memo. Screens built from plain strings (the F3 overlay's 50+ lines, HUD counters, signs
+ * QRX_ Turbo - plain-string memo. Screens built from plain strings (the F3 overlay's 50+ lines, HUD counters, signs
  * of numbers) hand the game a brand-new string every frame, and the game does two jobs with each: measure it
  * (character by character, a glyph lookup for every character, twice per F3 line) and turn it into a "visual order"
  * character sequence whose glyph list the text memo ({@link FontPrepareMemo}) can only recognise by object identity -

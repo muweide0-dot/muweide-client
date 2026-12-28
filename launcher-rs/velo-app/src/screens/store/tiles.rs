@@ -83,7 +83,7 @@ pub fn format(coins: i64) -> String {
     out
 }
 
-/// The Velo Coin as a Label (`StoreTiles.coin`).
+/// The QRX_ Coin as a Label (`StoreTiles.coin`).
 pub fn coin(ui: &mut Ui, size: f64) -> NodeId {
     let coin = ui.label("");
     let image = kit::coin_image(ui, size);

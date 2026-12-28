@@ -1,4 +1,4 @@
-//! What the Java Doctor reaches through static classes: the data folders, this PC, Modrinth, the Velo server, and the
+//! What the Java Doctor reaches through static classes: the data folders, this PC, Modrinth, the QRX_ server, and the
 //! two process-wide caches (`ClashResolver.CACHE`, `LearnedRules.rules`).
 
 use crate::diagnosis::Fix;
@@ -16,9 +16,9 @@ pub struct Server {
     pub session_token: Option<String>,
 }
 
-const DEFAULT_SERVER_URL: &str = "https://api.velo-client.com";
+const DEFAULT_SERVER_URL: &str = "https://api.qrx.invalid";
 
-/// `LauncherSocial.baseUrl`: `config/network.json`, else Velo's server; an empty address turns the network off.
+/// `LauncherSocial.baseUrl`: `config/network.json`, else QRX_'s server; an empty address turns the network off.
 pub fn base_url(env: &Env) -> Option<String> {
     let json = std::fs::read_to_string(env.config().join("network.json")).ok().and_then(|t| velo_core::modinfo::lenient_json(&t));
     let Some(url) = json.as_ref().and_then(|j| j.get("serverUrl")).and_then(crate::java::primitive_string) else {
@@ -39,7 +39,7 @@ pub struct Context {
     /// Asked each time: free memory changes.
     pub machine: Arc<dyn Fn() -> Machine + Send + Sync>,
     pub modrinth: Arc<dyn Modrinth>,
-    /// The Velo server and the signed-in launcher's session token (from `velo_core::services`); without one nothing
+    /// The QRX_ server and the signed-in launcher's session token (from `velo_core::services`); without one nothing
     /// is ever sent.
     pub server: Arc<dyn Fn() -> Server + Send + Sync>,
     pub(crate) clashes: Arc<Mutex<HashMap<String, Vec<Fix>>>>,

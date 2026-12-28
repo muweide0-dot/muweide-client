@@ -107,7 +107,7 @@ public final class ErrorDialog {
 
 		String message = crashedEarly
 				? instance.name() + " crashed shortly after starting (exit code " + exitCode + "). This is usually an "
-						+ "incompatibility between installed mods/shaders rather than a Velo Client bug - check the "
+						+ "incompatibility between installed mods/shaders rather than a QRX_ Client bug - check the "
 						+ "details below for the actual cause."
 				: instance.name() + " exited unexpectedly with code " + exitCode + ".";
 

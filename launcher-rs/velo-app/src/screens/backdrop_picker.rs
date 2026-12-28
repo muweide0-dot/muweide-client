@@ -1,4 +1,4 @@
-//! The background of Home as tiles: a world of its own for every profile, one world for all, or Velo+'s own picture.
+//! The background of Home as tiles: a world of its own for every profile, one world for all, or QRX_+'s own picture.
 
 use crate::widgets;
 use std::cell::{Cell, RefCell};
@@ -21,7 +21,7 @@ pub struct Host {
     pub current: String,
     pub plus: bool,
     pub pick: Rc<dyn Fn(&mut Ui, &str)>,
-    /// Custom: choose a picture (Velo+), or explain Velo+ to non-members.
+    /// Custom: choose a picture (QRX_+), or explain QRX_+ to non-members.
     pub custom: Rc<dyn Fn(&mut Ui)>,
     pub glass_darkness: f64,
     pub set_glass_darkness: Rc<dyn Fn(&mut Ui, f64)>,

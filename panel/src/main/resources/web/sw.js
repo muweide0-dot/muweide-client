@@ -1,4 +1,4 @@
-// Velo Panel service worker: makes the panel installable ("Add to Home Screen") and keeps the app shell for a
+// QRX_ Panel service worker: makes the panel installable ("Add to Home Screen") and keeps the app shell for a
 // faster start. The API is never cached - every /api/ request goes straight to the network.
 const SHELL = "velo-panel-v2";
 const FILES = ["/", "/app.css", "/app.js", "/logo.png", "/favicon.png", "/fonts/inter-regular.woff2"];

@@ -189,7 +189,7 @@ public final class CoordScrambler {
 		if (!glued.isEmpty()) {
 			numbers.sort(java.util.Comparator.comparingInt(n -> n[0]));
 			// a glued number can also be found as a plain one: overlapping ranges are dropped (an overlap made the text
-			// between two numbers a negative range - "Range [21, 17)", a crash while drawing the screen, VELO-227)
+			// between two numbers a negative range - "Range [21, 17)", a crash while drawing the screen, QRX_-227)
 			List<int[]> kept = new ArrayList<>();
 			for (int[] n : numbers) {
 				if (kept.isEmpty() || n[0] >= kept.get(kept.size() - 1)[1]) {

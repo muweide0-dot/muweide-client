@@ -493,7 +493,7 @@ public final class AuraEffects {
 		};
 	}
 
-	/** The aura's middle colour (RGB) for Velo Shaders' aura light, or -1 for an unknown id. */
+	/** The aura's middle colour (RGB) for QRX_ Shaders' aura light, or -1 for an unknown id. */
 	public static int glowColor(String auraId, Settings s, float time) {
 		Kind k = auraId == null ? null : kind(auraId);
 		return k == null ? -1 : color(k, s == null ? Settings.DEFAULT : s, 0.5f, 0.3f, time);

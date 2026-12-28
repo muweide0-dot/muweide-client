@@ -1,14 +1,14 @@
-# 🎨 Velo Client 1.4.2 is out!
+# 🎨 QRX_ Client 1.4.2 is out!
 
-**Make it yours: Customize, the Velo Browser and smoother frames.**
+**Make it yours: Customize, the QRX_ Browser and smoother frames.**
 
-**🎨 Customize** (Velo+)
+**🎨 Customize** (QRX_+)
 • New launcher page for your title screen, R-Shift menu, pause menu, loading screen, theme and launcher
-• **6 R-Shift menu styles**: Velo, Glass, Minimal, Glow, Neon, Solid
+• **6 R-Shift menu styles**: QRX_, Glass, Minimal, Glow, Neon, Solid
 • Open/close/page animations (fade, zoom, pop, slide, drop & bounce, unfold...), speed, see-through, corners
 • Theme editor with live preview - the game updates instantly
 
-**🌐 Velo Browser** (replaces the Video Player)
+**🌐 QRX_ Browser** (replaces the Video Player)
 • A real browser over your game: **YouTube, TikTok, Twitch, Instagram, Spotify** and any site - open with **U**
 • Keeps playing in a small corner window or hidden (audio only)
 • Private: no history, cookies, logins or cache saved
@@ -31,5 +31,5 @@
 • Launcher Doctor finds mods that hide your cloak
 • Chain Wings removed
 
-🤝 Partners & creators get Velo+ while they hold their Discord role
-📥 **Download:** https://velo-client.com/download
+🤝 Partners & creators get QRX_+ while they hold their Discord role
+📥 **Download:** https://qrx.invalid/download

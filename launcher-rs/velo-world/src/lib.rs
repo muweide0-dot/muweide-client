@@ -1,4 +1,4 @@
-//! Velo World, Snake and Blockfall: the Home arcade of the launcher, independent of any window.
+//! QRX_ World, Snake and Blockfall: the Home arcade of the launcher, independent of any window.
 
 pub mod actors;
 pub mod arcade;

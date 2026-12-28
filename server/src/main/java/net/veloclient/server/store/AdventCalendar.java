@@ -14,7 +14,7 @@ import java.util.concurrent.ThreadLocalRandom;
 /**
  * The Advent calendar (December 1-24): one door a day, and only today's door can be opened - the server decides what
  * "today" is ({@link StoreConfig.Advent#zone}), so a client can't open day 24 early. What's behind a door stays secret
- * until it's opened. Rewards go through the normal grant paths (ledger coins, owned items, Velo+ days).
+ * until it's opened. Rewards go through the normal grant paths (ledger coins, owned items, QRX_+ days).
  *
  * <p>Owners get a test calendar outside December: the day of the month (or {@code ?day=}) picks the door, nothing is
  * granted, and the opened doors live in year 0 so {@code POST /v1/advent/reset} can close them again.
@@ -236,7 +236,7 @@ public final class AdventCalendar {
 			case "plus" -> {
 				reward.addProperty("type", "plus");
 				reward.addProperty("amount", door.amount());
-				reward.addProperty("name", door.amount() + " days of Velo+");
+				reward.addProperty("name", door.amount() + " days of QRX_+");
 			}
 			case "mystery" -> {
 				int max = Math.max(door.amount(), door.max());

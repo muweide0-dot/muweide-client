@@ -7,7 +7,7 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 /**
- * Essential's side menu on the title and pause screens ({@code RightSideBarNew}) shows little "flags" next to Velo's
+ * Essential's side menu on the title and pause screens ({@code RightSideBarNew}) shows little "flags" next to QRX_'s
  * menu - the beta gem, the news/messages badge and the update badge - which in Essential's minimal layout were all that
  * was left of it: two odd icons floating beside the menu (owner, 1.5.1: "useless, remove it"). Their builders just
  * don't add anything; Essential's real buttons, account menu and modals are untouched. Only applied with Essential

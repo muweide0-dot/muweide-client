@@ -195,7 +195,7 @@ public final class InstantPlay {
 		if (version.ornithe() || !VERSIONS.contains(version.id())) {
 			return "Minecraft " + version.id() + " can't run as a waiting game";
 		}
-		// VulkanMod replaces the window code the hidden window hooks into (VELO-211): the game would open its window
+		// VulkanMod replaces the window code the hidden window hooks into (QRX_-211): the game would open its window
 		// right away, so a "waiting" game would be a visible one - again at every restart.
 		// (where the launcher manages VulkanMod itself, 1.21.11, its choice decides - a left-over jar goes when the game starts)
 		boolean managed = GraphicsApi.viaVulkanMod(version.id());

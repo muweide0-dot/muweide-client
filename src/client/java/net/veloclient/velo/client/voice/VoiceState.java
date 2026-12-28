@@ -23,7 +23,7 @@ public final class VoiceState {
 		DEAFENED,
 		/** In voice without a working microphone. */
 		NO_MIC,
-		/** Talking from the Velo launcher (always heard in 2D). */
+		/** Talking from the QRX_ launcher (always heard in 2D). */
 		LAUNCHER
 	}
 

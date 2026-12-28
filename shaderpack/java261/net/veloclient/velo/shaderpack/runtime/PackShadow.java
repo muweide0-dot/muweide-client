@@ -27,8 +27,8 @@ import org.joml.Matrix4f;
 /**
  * 26.1's pack shadow map (twin of shaderpack/java/.../PackShadow, 26.2): VeloShadowSodiumMixin's 26.1 branch has Sodium
  * draw its solid and cut-out meshes once more with the pack's shadow matrices while {@code SodiumTerrain.shadowPass} is
- * set; Velo's Vulkan terrain then draws them with the pack's shadow program into {@code shadowtex0} (depth, 0 near .. 1
- * far - the same convention as Velo's Vulkan) and {@code shadowcolor0/1}.
+ * set; QRX_'s Vulkan terrain then draws them with the pack's shadow program into {@code shadowtex0} (depth, 0 near .. 1
+ * far - the same convention as QRX_'s Vulkan) and {@code shadowcolor0/1}.
  */
 final class PackShadow {
 
@@ -96,10 +96,10 @@ final class PackShadow {
 		}
 		GpuDevice device = RenderSystem.getDevice();
 		int usage = GpuTexture.USAGE_TEXTURE_BINDING | GpuTexture.USAGE_RENDER_ATTACHMENT | GpuTexture.USAGE_COPY_DST;
-		depth = device.createTexture("Velo shader pack shadowtex", usage, GpuFormat.D32_FLOAT, size, size, 1, 1);
+		depth = device.createTexture("QRX_ shader pack shadowtex", usage, GpuFormat.D32_FLOAT, size, size, 1, 1);
 		depthView = device.createTextureView(depth);
 		for (int i = 0; i < 2; i++) {
-			color[i] = device.createTexture("Velo shader pack shadowcolor" + i, usage, colorFormats[i], size, size, 1, 1);
+			color[i] = device.createTexture("QRX_ shader pack shadowcolor" + i, usage, colorFormats[i], size, size, 1, 1);
 			colorView[i] = device.createTextureView(color[i]);
 		}
 	}
@@ -128,10 +128,10 @@ final class PackShadow {
 
 	/** {vertex, fragment} for Sodium 0.8's solid or cut-out layer. */
 	String[] sources(String wrappedVertex, boolean cutout) {
-		// the pack's clip position is GL's: Velo's Vulkan maps GL depth itself, so the wrapper's own remap goes
+		// the pack's clip position is GL's: QRX_'s Vulkan maps GL depth itself, so the wrapper's own remap goes
 		String vertex = PackTerrain.loosePush(wrappedVertex).replace("    gl_Position.z = (gl_Position.z + gl_Position.w) * 0.5;\n", "");
 		String fragment = cutout ? TerrainWrapper.wrapFragmentAlphaTest(program.fragment()) : program.fragment();
-		// a geometry stage (.gsh) between them: Velo's Vulkan terrain runs all three
+		// a geometry stage (.gsh) between them: QRX_'s Vulkan terrain runs all three
 		return program.geometry() == null ? new String[] {vertex, fragment} : new String[] {vertex, fragment, program.geometry()};
 	}
 
@@ -139,7 +139,7 @@ final class PackShadow {
 		return program;
 	}
 
-	/** The targets for Velo's Vulkan terrain: the shadow colours the program writes (at least shadowcolor0), then the depth. */
+	/** The targets for QRX_'s Vulkan terrain: the shadow colours the program writes (at least shadowcolor0), then the depth. */
 	GpuTextureView[] targets() {
 		int[] outs = program.drawBuffers();
 		java.util.List<GpuTextureView> t = new java.util.ArrayList<>();
@@ -155,12 +155,12 @@ final class PackShadow {
 		return t.toArray(new GpuTextureView[0]);
 	}
 
-	/** The program's samplers and blocks, recorded by name (Velo's Vulkan terrain asks for them while it draws). */
+	/** The program's samplers and blocks, recorded by name (QRX_'s Vulkan terrain asks for them while it draws). */
 	void record(RenderPass recorder) {
 		if (ubo == null) {
 			int sizeBytes = Math.max(16, Std140.roundUp(program.uniformBlockSize(), 16));
-			ubo = new MappableRingBuffer(() -> "Velo shader pack shadow", GpuBuffer.USAGE_UNIFORM | GpuBuffer.USAGE_MAP_WRITE, sizeBytes);
-			extra = new MappableRingBuffer(() -> "Velo shader pack shadow extra", GpuBuffer.USAGE_UNIFORM | GpuBuffer.USAGE_MAP_WRITE, 80);
+			ubo = new MappableRingBuffer(() -> "QRX_ shader pack shadow", GpuBuffer.USAGE_UNIFORM | GpuBuffer.USAGE_MAP_WRITE, sizeBytes);
+			extra = new MappableRingBuffer(() -> "QRX_ shader pack shadow extra", GpuBuffer.USAGE_UNIFORM | GpuBuffer.USAGE_MAP_WRITE, 80);
 		}
 		if (writtenFrame != renderer.frameIndex()) {
 			ubo.rotate();

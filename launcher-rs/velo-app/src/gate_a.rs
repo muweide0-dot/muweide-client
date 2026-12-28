@@ -81,7 +81,7 @@ pub fn step(app: &Rc<App>, ui: &mut Ui, name: &str) -> bool {
                 post.as_ref(),
                 "UPDATE AVAILABLE",
                 &format!("{}  \u{2192}  {}", app.env.app_version, release.version),
-                &format!("Velo Client {}", release.version),
+                &format!("QRX_ Client {}", release.version),
                 "",
                 "Takes about a minute. Your profiles and settings stay as they are.",
                 actions,

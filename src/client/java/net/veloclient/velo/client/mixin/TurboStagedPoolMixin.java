@@ -26,7 +26,7 @@ import org.spongepowered.asm.mixin.injection.At;
 *///?}
 
 /**
- * Velo Turbo staged buffer pool (26.2+): vanilla's StagedVertexBuffer pool gets a used buffer back once the GPU is done
+ * QRX_ Turbo staged buffer pool (26.2+): vanilla's StagedVertexBuffer pool gets a used buffer back once the GPU is done
  * with it, but at the end of every frame destroys every recycled buffer that wasn't reused in that same frame. At high
  * FPS (and with a third frame in flight) recycled buffers often come back one frame too late, so the pool keeps
  * destroying buffers and allocating fresh ones (vmaCreateBuffer + a destroy every frame). Here an idle buffer stays in

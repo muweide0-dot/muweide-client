@@ -1,7 +1,7 @@
 package net.veloclient.velo.devbuild.rewind;
 
 /**
- * Velo Rewind's AI access: a small HTTP API on 127.0.0.1 so an AI agent (or any script) can make videos from replays
+ * QRX_ Rewind's AI access: a small HTTP API on 127.0.0.1 so an AI agent (or any script) can make videos from replays
  * without clicking - open a recording, read and change the timeline (clips, keyframes, clip values, interpolation),
  * jump around, grab single frames or a contact sheet of many (far faster than exporting), undo, and export.
  *
@@ -54,7 +54,7 @@ import java.util.stream.Stream;
 
 public final class RewindApi {
 
-	private static final org.slf4j.Logger LOG = org.slf4j.LoggerFactory.getLogger("Velo Rewind API");
+	private static final org.slf4j.Logger LOG = org.slf4j.LoggerFactory.getLogger("QRX_ Rewind API");
 	private static final Gson GSON = new GsonBuilder().setPrettyPrinting().serializeNulls().create();
 	private static final int DEFAULT_PORT = 25620;
 	private static final String FORCED = System.getProperty("velo.aiApi", System.getProperty("velo.rewindApi"));
@@ -119,15 +119,15 @@ public final class RewindApi {
 	private static void hideWindow(long handle) {
 		try {
 			Class.forName("org.lwjgl.sdl.SDLVideo").getMethod("SDL_HideWindow", long.class).invoke(null, handle);
-			LOG.info("Velo AI access: window hidden (SDL)");
+			LOG.info("QRX_ AI access: window hidden (SDL)");
 			return;
 		} catch (ReflectiveOperationException | LinkageError ignored) {
 		}
 		try {
 			Class.forName("org.lwjgl.glfw.GLFW").getMethod("glfwHideWindow", long.class).invoke(null, handle);
-			LOG.info("Velo AI access: window hidden (GLFW)");
+			LOG.info("QRX_ AI access: window hidden (GLFW)");
 		} catch (ReflectiveOperationException | LinkageError e) {
-			LOG.warn("Velo AI access: couldn't hide the window", e);
+			LOG.warn("QRX_ AI access: couldn't hide the window", e);
 		}
 	}
 
@@ -138,7 +138,7 @@ public final class RewindApi {
 		if (!on) {
 			server.stop(0);
 			server = null;
-			LOG.info("Velo Rewind AI access off");
+			LOG.info("QRX_ Rewind AI access off");
 			return;
 		}
 		try {
@@ -157,9 +157,9 @@ public final class RewindApi {
 			s.start();
 			server = s;
 			writeInfo(s.getAddress().getPort());
-			LOG.info("Velo Rewind AI access on http://127.0.0.1:{} (token in velo-rewind/api.json)", s.getAddress().getPort());
+			LOG.info("QRX_ Rewind AI access on http://127.0.0.1:{} (token in velo-rewind/api.json)", s.getAddress().getPort());
 		} catch (IOException e) {
-			LOG.warn("Velo Rewind AI access couldn't start", e);
+			LOG.warn("QRX_ Rewind AI access couldn't start", e);
 		}
 	}
 
@@ -171,7 +171,7 @@ public final class RewindApi {
 	// What to paste into an AI chat (Claude Code, Codex, ...) so it knows how to use this.
 	static String prompt() {
 		Path dir = folder();
-		return "You can control Velo Client (a Minecraft client) through its local AI API.\n"
+		return "You can control QRX_ Client (a Minecraft client) through its local AI API.\n"
 				+ "1. Read the full guide first: " + dir.resolve("AI.md") + " (also GET / on the API). It lists every endpoint with examples.\n"
 				+ "2. URL and token are in " + dir.resolve("api.json") + ". Send 'Authorization: Bearer <token>' with every request, JSON bodies.\n"
 				+ "3. Start with GET /status and GET /player. Replays: GET /recordings, POST /open {\"file\", \"leave\": true}, poll /status until replay.ready.\n"
@@ -249,7 +249,7 @@ public final class RewindApi {
 		} catch (com.google.gson.JsonParseException e) {
 			send(ex, 400, error("the body isn't valid JSON: " + e.getMessage()));
 		} catch (Exception e) {
-			LOG.warn("Velo Rewind API request failed", e);
+			LOG.warn("QRX_ Rewind API request failed", e);
 			send(ex, 500, error(e.toString()));
 		} finally {
 			ex.close();
@@ -756,7 +756,7 @@ public final class RewindApi {
 	private static JsonObject record(JsonObject b) {
 		String action = str(b, "action").toLowerCase(java.util.Locale.ROOT);
 		if (!RewindModule.available()) {
-			throw new ApiError(409, "the Velo Rewind module is off - POST /module {\"id\": \"velo-rewind\", \"enabled\": true}");
+			throw new ApiError(409, "the QRX_ Rewind module is off - POST /module {\"id\": \"velo-rewind\", \"enabled\": true}");
 		}
 		switch (action) {
 			case "start" -> {
@@ -792,7 +792,7 @@ public final class RewindApi {
 	}
 
 	// Playing through the API (moving, chatting, inventory) - at your own risk, and only where it can't be abuse on someone
-	// else's server: singleplayer / your LAN world, a server where you're an operator, or a Velo Rewind replay. Watching,
+	// else's server: singleplayer / your LAN world, a server where you're an operator, or a QRX_ Rewind replay. Watching,
 	// recording, screenshots and client settings work everywhere.
 	static boolean playAllowed() {
 		MinecraftClient mc = MinecraftClient.getInstance();
@@ -837,7 +837,7 @@ public final class RewindApi {
 		}
 		if (!filmLogged) {
 			filmLogged = true;
-			net.veloclient.velo.VeloClient.LOGGER.warn("Velo AI API: dev-only filming override active for server {}", FILM_SERVER);
+			net.veloclient.velo.VeloClient.LOGGER.warn("QRX_ AI API: dev-only filming override active for server {}", FILM_SERVER);
 		}
 		return true;
 	}
@@ -1397,7 +1397,7 @@ public final class RewindApi {
 		return s.getCount() + "x " + s.getName().getString();
 	}
 
-	// Iris shader packs (when Iris is installed), by reflection; Velo Shaders are a module (POST /module).
+	// Iris shader packs (when Iris is installed), by reflection; QRX_ Shaders are a module (POST /module).
 	private static JsonObject shaders(String pack, Boolean enabled) throws Exception {
 		JsonObject o = new JsonObject();
 		o.addProperty("iris", net.fabricmc.loader.api.FabricLoader.getInstance().isModLoaded("iris"));
@@ -1407,7 +1407,7 @@ public final class RewindApi {
 		o.add("veloShaderModules", vs);
 		if (!o.get("iris").getAsBoolean()) {
 			if (pack != null || enabled != null) {
-				throw new ApiError(409, "Iris isn't installed - Velo's own shaders are modules: POST /module");
+				throw new ApiError(409, "Iris isn't installed - QRX_'s own shaders are modules: POST /module");
 			}
 			return o;
 		}
@@ -2016,14 +2016,14 @@ public final class RewindApi {
 	// ---- AI.md: what an agent reads first ----
 
 	private static final String DOCS = """
-			# Velo Client - AI access: the complete guide
+			# QRX_ Client - AI access: the complete guide
 
 			Read this once, top to bottom. Everything you need is here; nothing else has to be guessed.
 
 			## 0. Connection
 			- Base URL: http://127.0.0.1:{PORT} (only this PC can connect).
 			- Every request needs the header `Authorization: Bearer <token>`. The token and URL are in
-			  `velo-rewind/api.json` in the game folder (the Velo launcher's Settings > AI Access > Copy prompt shows them too).
+			  `velo-rewind/api.json` in the game folder (the QRX_ launcher's Settings > AI Access > Copy prompt shows them too).
 			- Send and receive JSON (`Content-Type: application/json`). Images come back as PNG/JPEG bytes.
 			- Errors always look like `{"ok": false, "error": "<what is wrong and what to do>"}` with an HTTP status:
 			  400 = your request is wrong, 401 = token missing/wrong, 403 = not allowed here, 404 = not found,
@@ -2116,7 +2116,7 @@ public final class RewindApi {
 			| `GET /player` | | inWorld, server, controlAllowed, position, rotation, health, food, gameMode, dimension, holding, screen |
 			| `GET /worlds` / `POST /join` | `{"world": "<folder>"}` or `{"server": "host:port"}` | poll `/player` until `inWorld` |
 			| `POST /leave` | | leaves the world / replay |
-			| `POST /record` | `{"action": "start"|"pause"|"resume"|"stop", "name"?}` | Velo Rewind recording (module must be on: `POST /module {"id": "velo-rewind", "enabled": true}`) |
+			| `POST /record` | `{"action": "start"|"pause"|"resume"|"stop", "name"?}` | QRX_ Rewind recording (module must be on: `POST /module {"id": "velo-rewind", "enabled": true}`) |
 			| `POST /chat` | `{"message": "hi" or "/command"}` | controlAllowed only |
 			| `GET /chat` | `?lines=30` | last chat lines |
 			| `POST /input` | `{"hold": ["forward","sprint"], "ms": 800, "tap": ["jump"], "release": [...], "slot": 0-8}` | keys: forward back left right jump sneak sprint attack use drop inventory swap |
@@ -2127,7 +2127,7 @@ public final class RewindApi {
 			| `POST /build` | `{"x","y","z", "blocks"?: [{"x","y","z","block"}], "fill"?: [{"from":[..],"to":[..],"block","mode"?}], "schematic"?: "file.nbt|.schem|.litematic", "includeAir"?}` | needs command rights; `GET /build` = queue |
 			| `POST /screenshot` | `{"hud"?: true}` | into screenshots/ |
 			| `POST /video` | `{"seconds": 10, "format"?: "TikTok", "fps"?: 30, "hud"?: false, "audio"?: "none"}` | first-person MP4 of what happens now; poll `GET /export` |
-			| `GET /modules` / `POST /module` | `{"id", "enabled"?, "settings"?: {"<label>": value}}` | Velo modules |
+			| `GET /modules` / `POST /module` | `{"id", "enabled"?, "settings"?: {"<label>": value}}` | QRX_ modules |
 			| `GET /resourcepacks` / `POST /resourcepacks` | `{"enabled": ["vanilla", "file/<pack>.zip"]}` | |
 			| `GET /shaders` / `POST /shaders` | `{"pack"?, "enabled"?}` | Iris |
 			| `GET /mods` / `POST /mods` | `{"file": "<jar>", "enabled": bool}` | after a restart |
@@ -2151,8 +2151,8 @@ public final class RewindApi {
 			{"action": "start"}`, ..., `POST /record {"action": "stop", "name": "my-take"}` - it's then in `GET /recordings`.
 
 			## 8. Running without a window
-			- The Velo launcher can start a profile hidden (Settings > AI Access > Start the game hidden) and from the command line:
-			  `"Velo Client Launcher" --launch <profile id or name>` (a running launcher takes it over).
+			- The QRX_ launcher can start a profile hidden (Settings > AI Access > Start the game hidden) and from the command line:
+			  `"QRX_ Client Launcher" --launch <profile id or name>` (a running launcher takes it over).
 			- Or start Java with `-Dvelo.aiApi=<port> -Dvelo.hiddenWindow=true` and optionally `-Dvelo.rewindOpen=<file>`.
 			- A hidden game never grabs the mouse. `POST /quit` closes it cleanly.
 
@@ -2230,7 +2230,7 @@ import java.util.stream.Stream;
 
 public final class RewindApi {
 
-	private static final org.slf4j.Logger LOG = org.slf4j.LoggerFactory.getLogger("Velo Rewind API");
+	private static final org.slf4j.Logger LOG = org.slf4j.LoggerFactory.getLogger("QRX_ Rewind API");
 	private static final Gson GSON = new GsonBuilder().setPrettyPrinting().serializeNulls().create();
 	private static final int DEFAULT_PORT = 25620;
 	private static final String FORCED = System.getProperty("velo.aiApi", System.getProperty("velo.rewindApi"));
@@ -2295,15 +2295,15 @@ public final class RewindApi {
 	private static void hideWindow(long handle) {
 		try {
 			Class.forName("org.lwjgl.sdl.SDLVideo").getMethod("SDL_HideWindow", long.class).invoke(null, handle);
-			LOG.info("Velo AI access: window hidden (SDL)");
+			LOG.info("QRX_ AI access: window hidden (SDL)");
 			return;
 		} catch (ReflectiveOperationException | LinkageError ignored) {
 		}
 		try {
 			Class.forName("org.lwjgl.glfw.GLFW").getMethod("glfwHideWindow", long.class).invoke(null, handle);
-			LOG.info("Velo AI access: window hidden (GLFW)");
+			LOG.info("QRX_ AI access: window hidden (GLFW)");
 		} catch (ReflectiveOperationException | LinkageError e) {
-			LOG.warn("Velo AI access: couldn't hide the window", e);
+			LOG.warn("QRX_ AI access: couldn't hide the window", e);
 		}
 	}
 
@@ -2314,7 +2314,7 @@ public final class RewindApi {
 		if (!on) {
 			server.stop(0);
 			server = null;
-			LOG.info("Velo Rewind AI access off");
+			LOG.info("QRX_ Rewind AI access off");
 			return;
 		}
 		try {
@@ -2333,9 +2333,9 @@ public final class RewindApi {
 			s.start();
 			server = s;
 			writeInfo(s.getAddress().getPort());
-			LOG.info("Velo Rewind AI access on http://127.0.0.1:{} (token in velo-rewind/api.json)", s.getAddress().getPort());
+			LOG.info("QRX_ Rewind AI access on http://127.0.0.1:{} (token in velo-rewind/api.json)", s.getAddress().getPort());
 		} catch (IOException e) {
-			LOG.warn("Velo Rewind AI access couldn't start", e);
+			LOG.warn("QRX_ Rewind AI access couldn't start", e);
 		}
 	}
 
@@ -2347,7 +2347,7 @@ public final class RewindApi {
 	// What to paste into an AI chat (Claude Code, Codex, ...) so it knows how to use this.
 	static String prompt() {
 		Path dir = folder();
-		return "You can control Velo Client (a Minecraft client) through its local AI API.\n"
+		return "You can control QRX_ Client (a Minecraft client) through its local AI API.\n"
 				+ "1. Read the full guide first: " + dir.resolve("AI.md") + " (also GET / on the API). It lists every endpoint with examples.\n"
 				+ "2. URL and token are in " + dir.resolve("api.json") + ". Send 'Authorization: Bearer <token>' with every request, JSON bodies.\n"
 				+ "3. Start with GET /status and GET /player. Replays: GET /recordings, POST /open {\"file\", \"leave\": true}, poll /status until replay.ready.\n"
@@ -2425,7 +2425,7 @@ public final class RewindApi {
 		} catch (com.google.gson.JsonParseException e) {
 			send(ex, 400, error("the body isn't valid JSON: " + e.getMessage()));
 		} catch (Exception e) {
-			LOG.warn("Velo Rewind API request failed", e);
+			LOG.warn("QRX_ Rewind API request failed", e);
 			send(ex, 500, error(e.toString()));
 		} finally {
 			ex.close();
@@ -2932,7 +2932,7 @@ public final class RewindApi {
 	private static JsonObject record(JsonObject b) {
 		String action = str(b, "action").toLowerCase(java.util.Locale.ROOT);
 		if (!RewindModule.available()) {
-			throw new ApiError(409, "the Velo Rewind module is off - POST /module {\"id\": \"velo-rewind\", \"enabled\": true}");
+			throw new ApiError(409, "the QRX_ Rewind module is off - POST /module {\"id\": \"velo-rewind\", \"enabled\": true}");
 		}
 		switch (action) {
 			case "start" -> {
@@ -2968,7 +2968,7 @@ public final class RewindApi {
 	}
 
 	// Playing through the API (moving, chatting, inventory) - at your own risk, and only where it can't be abuse on someone
-	// else's server: singleplayer / your LAN world, a server where you're an operator, or a Velo Rewind replay. Watching,
+	// else's server: singleplayer / your LAN world, a server where you're an operator, or a QRX_ Rewind replay. Watching,
 	// recording, screenshots and client settings work everywhere.
 	static boolean playAllowed() {
 		Minecraft mc = Minecraft.getInstance();
@@ -3013,7 +3013,7 @@ public final class RewindApi {
 		}
 		if (!filmLogged) {
 			filmLogged = true;
-			net.veloclient.velo.VeloClient.LOGGER.warn("Velo AI API: dev-only filming override active for server {}", FILM_SERVER);
+			net.veloclient.velo.VeloClient.LOGGER.warn("QRX_ AI API: dev-only filming override active for server {}", FILM_SERVER);
 		}
 		return true;
 	}
@@ -3575,7 +3575,7 @@ public final class RewindApi {
 		return s.getCount() + "x " + s.getHoverName().getString();
 	}
 
-	// Iris shader packs (when Iris is installed), by reflection; Velo Shaders are a module (POST /module).
+	// Iris shader packs (when Iris is installed), by reflection; QRX_ Shaders are a module (POST /module).
 	private static JsonObject shaders(String pack, Boolean enabled) throws Exception {
 		JsonObject o = new JsonObject();
 		o.addProperty("iris", net.fabricmc.loader.api.FabricLoader.getInstance().isModLoaded("iris"));
@@ -3585,7 +3585,7 @@ public final class RewindApi {
 		o.add("veloShaderModules", vs);
 		if (!o.get("iris").getAsBoolean()) {
 			if (pack != null || enabled != null) {
-				throw new ApiError(409, "Iris isn't installed - Velo's own shaders are modules: POST /module");
+				throw new ApiError(409, "Iris isn't installed - QRX_'s own shaders are modules: POST /module");
 			}
 			return o;
 		}
@@ -4194,14 +4194,14 @@ public final class RewindApi {
 	// ---- AI.md: what an agent reads first ----
 
 	private static final String DOCS = """
-			# Velo Client - AI access: the complete guide
+			# QRX_ Client - AI access: the complete guide
 
 			Read this once, top to bottom. Everything you need is here; nothing else has to be guessed.
 
 			## 0. Connection
 			- Base URL: http://127.0.0.1:{PORT} (only this PC can connect).
 			- Every request needs the header `Authorization: Bearer <token>`. The token and URL are in
-			  `velo-rewind/api.json` in the game folder (the Velo launcher's Settings > AI Access > Copy prompt shows them too).
+			  `velo-rewind/api.json` in the game folder (the QRX_ launcher's Settings > AI Access > Copy prompt shows them too).
 			- Send and receive JSON (`Content-Type: application/json`). Images come back as PNG/JPEG bytes.
 			- Errors always look like `{"ok": false, "error": "<what is wrong and what to do>"}` with an HTTP status:
 			  400 = your request is wrong, 401 = token missing/wrong, 403 = not allowed here, 404 = not found,
@@ -4294,7 +4294,7 @@ public final class RewindApi {
 			| `GET /player` | | inWorld, server, controlAllowed, position, rotation, health, food, gameMode, dimension, holding, screen |
 			| `GET /worlds` / `POST /join` | `{"world": "<folder>"}` or `{"server": "host:port"}` | poll `/player` until `inWorld` |
 			| `POST /leave` | | leaves the world / replay |
-			| `POST /record` | `{"action": "start"|"pause"|"resume"|"stop", "name"?}` | Velo Rewind recording (module must be on: `POST /module {"id": "velo-rewind", "enabled": true}`) |
+			| `POST /record` | `{"action": "start"|"pause"|"resume"|"stop", "name"?}` | QRX_ Rewind recording (module must be on: `POST /module {"id": "velo-rewind", "enabled": true}`) |
 			| `POST /chat` | `{"message": "hi" or "/command"}` | controlAllowed only |
 			| `GET /chat` | `?lines=30` | last chat lines |
 			| `POST /input` | `{"hold": ["forward","sprint"], "ms": 800, "tap": ["jump"], "release": [...], "slot": 0-8}` | keys: forward back left right jump sneak sprint attack use drop inventory swap |
@@ -4305,7 +4305,7 @@ public final class RewindApi {
 			| `POST /build` | `{"x","y","z", "blocks"?: [{"x","y","z","block"}], "fill"?: [{"from":[..],"to":[..],"block","mode"?}], "schematic"?: "file.nbt|.schem|.litematic", "includeAir"?}` | needs command rights; `GET /build` = queue |
 			| `POST /screenshot` | `{"hud"?: true}` | into screenshots/ |
 			| `POST /video` | `{"seconds": 10, "format"?: "TikTok", "fps"?: 30, "hud"?: false, "audio"?: "none"}` | first-person MP4 of what happens now; poll `GET /export` |
-			| `GET /modules` / `POST /module` | `{"id", "enabled"?, "settings"?: {"<label>": value}}` | Velo modules |
+			| `GET /modules` / `POST /module` | `{"id", "enabled"?, "settings"?: {"<label>": value}}` | QRX_ modules |
 			| `GET /resourcepacks` / `POST /resourcepacks` | `{"enabled": ["vanilla", "file/<pack>.zip"]}` | |
 			| `GET /shaders` / `POST /shaders` | `{"pack"?, "enabled"?}` | Iris |
 			| `GET /mods` / `POST /mods` | `{"file": "<jar>", "enabled": bool}` | after a restart |
@@ -4329,8 +4329,8 @@ public final class RewindApi {
 			{"action": "start"}`, ..., `POST /record {"action": "stop", "name": "my-take"}` - it's then in `GET /recordings`.
 
 			## 8. Running without a window
-			- The Velo launcher can start a profile hidden (Settings > AI Access > Start the game hidden) and from the command line:
-			  `"Velo Client Launcher" --launch <profile id or name>` (a running launcher takes it over).
+			- The QRX_ launcher can start a profile hidden (Settings > AI Access > Start the game hidden) and from the command line:
+			  `"QRX_ Client Launcher" --launch <profile id or name>` (a running launcher takes it over).
 			- Or start Java with `-Dvelo.aiApi=<port> -Dvelo.hiddenWindow=true` and optionally `-Dvelo.rewindOpen=<file>`.
 			- A hidden game never grabs the mouse. `POST /quit` closes it cleanly.
 

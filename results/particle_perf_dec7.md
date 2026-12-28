@@ -3,7 +3,7 @@
 Scene (`devtools/ParticleBench`, `-Dvelo.benchParticles=1`): the 60-player crowd of the GPU-entities bench (`-Dvelo.benchCrowd=60 -Dvelo.benchCrowdPlain=true`),
 120 NoAI mobs, plus a seeded particle storm around it: campfire smoke, flames, end rods, enchant glyphs, redstone dust, firework sparks, clouds, crits,
 villager sparkles, an explosion emitter and a 240-spark firework burst every second. Steady state 9.3-9.4k live particles (below the 16384 group cap),
-verified by the "Velo particle bench: N particles" log line. 1920x1080, RD16, G1 3 GB, headless nested KWin, audio off, RTX 3060, 12 threads.
+verified by the "QRX_ particle bench: N particles" log line. 1920x1080, RD16, G1 3 GB, headless nested KWin, audio off, RTX 3060, 12 threads.
 Rig: `~/.cache/velo-bench/particles-dec7` (`multi.sh`, `abn.sh`, `combo.sh`, `tools/Prof.java`). Machine was shared with two other agents (load 3-7), so
 every number is an **in-run A/B** (`-Dvelo.perfAB=names`: optimisation on in even seconds, off in odd ones, first 100 ms after a switch skipped).
 Mods: 26.3 = Particle Core + BadOptimizations + Gnetum + ImmediatelyFast + Ixeris + C2ME + Alternate Current (the owner's Main profile minus Sodium), **no Sodium** (his Sodium is disabled);
@@ -16,9 +16,9 @@ Particles were 22% of the render thread (9.4k particles, 210 FPS):
   This is the `cullParticles` hotspot named in the task: a pass-through wrapper, not culling logic.
 - Vertex building `QuadParticleRenderState.buildLayer`: 6.5% (vanilla builder: 4 x new Vector3f + 4 full quaternion rotations + 4 x 4 builder calls per quad).
 - `SingleQuadParticle.extract`: 5.1%.
-26.2 with Sodium: particle extract 25% (Particle Core wrapper 6.2%, Velo section cull 7.6% in JFR, Velo's Sodium direct write 8.1%).
+26.2 with Sodium: particle extract 25% (Particle Core wrapper 6.2%, QRX_ section cull 7.6% in JFR, QRX_'s Sodium direct write 8.1%).
 
-The other two named hotspots are **not** hot on Velo's render thread: `HashMap.getNode` 1.1% total before / 0.65% after (Velo's layer-cache mixin already
+The other two named hotspots are **not** hot on QRX_'s render thread: `HashMap.getNode` 1.1% total before / 0.65% after (QRX_'s layer-cache mixin already
 removes the per-particle `Layer` hash lookup; the rest are per-player `getPlayerInfo`/model lookups, 0.04%) and `PalettedContainer.get` 0.4% / 0.1%
 (biome sampling, block-entity ticks, light; particle collision runs on Particle Core's worker threads, not the render thread). Nothing there reaches the
 3% bar, so nothing was changed for them. Entity extract/submit is the GPU-entities / name-tag work of the other rounds.
@@ -26,7 +26,7 @@ removes the per-particle `Layer` hash lookup; the rest are per-player `getPlayer
 ## Changes (all with kill switch + PerfAB name)
 1. **Particle Core pass-through bypass** (`TurboParticleCullFastMixin` + `ParticleCoreBridge`, 26.1-26.3, only loaded when `particle_core` is present).
    A wrapper outside the mod's own asks the frustum directly (plus the mod's one other rule, blacklisted particles stay visible) while the mod's culling
-   setting is "aggressive". Reflection-only access, once-per-frame config read, and it backs off to the mod's wrapper if any mod other than Particle Core/Velo
+   setting is "aggressive". Reflection-only access, once-per-frame config read, and it backs off to the mod's wrapper if any mod other than Particle Core/QRX_
    hooks the group, the mod's setting changes, or anything throws. `-Dvelo.noParticleCoreBypass=true`, A/B name `pcore`.
    Live check `-Dvelo.particleCullVerify=true`: 124M (26.2) and 114M (26.3) real particles, 0 different answers than the mod's own chain.
 2. **Bulk particle quad write on the vanilla builder** (`TurboParticleBulkMixin`, 26.2+, i.e. without Sodium): 4 vertices reserved at once, written in the builder's

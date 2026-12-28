@@ -1,7 +1,7 @@
 #ifndef VELO_VELO_DEPTH_GLSL
 #define VELO_VELO_DEPTH_GLSL
 
-// Velo Shaders - depth-buffer helpers for post passes; import after declaring InDepthSampler and InDepthSize.
+// QRX_ Shaders - depth-buffer helpers for post passes; import after declaring InDepthSampler and InDepthSize.
 
 vec3 view_at(vec2 uv) {
     return view_pos(uv, texture(InDepthSampler, uv).r);

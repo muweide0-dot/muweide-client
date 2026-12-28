@@ -11,8 +11,8 @@ import java.nio.file.Path;
 import java.nio.file.StandardCopyOption;
 
 /**
- * Your Velo+ name style, in {@code config/name-style.json} - the same file the game's Locker writes and watches, so a
- * change here shows on your name in a running game within a second (and goes out to other Velo players with its next
+ * Your QRX_+ name style, in {@code config/name-style.json} - the same file the game's Locker writes and watches, so a
+ * change here shows on your name in a running game within a second (and goes out to other QRX_ players with its next
  * heartbeat). {@code {"enabled": true, "style": "1|wave|10|bg|ff2d3c,ff7a7e|1|ctn"}}.
  */
 public final class NameStyleSetting {

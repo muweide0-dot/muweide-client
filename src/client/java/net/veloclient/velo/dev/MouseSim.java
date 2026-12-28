@@ -7,7 +7,7 @@ import java.lang.reflect.RecordComponent;
 /**
  * Dev-only (screenshot tour): real mouse input through the game's own GLFW callbacks (cursor, buttons, wheel), so a
  * scripted drag goes the same way as the player's hand - every mixin, the dense-window mapping and the screen's handlers.
- * Coordinates are in the current screen's units (a dense Velo window's own).
+ * Coordinates are in the current screen's units (a dense QRX_ window's own).
  */
 public final class MouseSim {
 

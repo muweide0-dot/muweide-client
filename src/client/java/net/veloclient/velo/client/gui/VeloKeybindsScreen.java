@@ -22,7 +22,7 @@ import java.util.Locale;
 import java.util.Map;
 
 /**
- * Velo's Key Binds screen, shown instead of vanilla's (Options > Controls > Key Binds): every
+ * QRX_'s Key Binds screen, shown instead of vanilla's (Options > Controls > Key Binds): every
  * binding grouped by category with icons, one search box (finds actions *and* keys - type "G" to
  * see what G does), a filter for conflicts, and rebinding right in the row. Conflicting bindings
  * are marked red and name what they clash with. The list is a tree of collapsible categories (searching
@@ -221,7 +221,7 @@ public final class VeloKeybindsScreen extends VeloWindow {
 		}
 		hits.add(VeloUi.pill(context, x + width - 76, y, 76, 24, "Vanilla view", 0, mouseX, mouseY, this::openVanilla));
 		hits.add(VeloUi.pill(context, x + width - 76 - 6 - 70, y, 70, 24, "Reset all", 0, mouseX, mouseY, () ->
-				this.client.setScreen(new VeloConfirmScreen(this, "Reset every key bind?", "All keys go back to Minecraft's and Velo's defaults.",
+				this.client.setScreen(new VeloConfirmScreen(this, "Reset every key bind?", "All keys go back to Minecraft's and QRX_'s defaults.",
 						"Reset all", () -> {
 							for (KeyBinding binding : BindingAccess.all()) {
 								BindingAccess.reset(binding);

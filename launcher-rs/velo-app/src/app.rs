@@ -298,7 +298,7 @@ impl App {
         velo_ui::theme::apply_radii(ui, self.theme().corner_radius);
     }
 
-    /// The player's own picture behind Home (Velo+), when one is picked.
+    /// The player's own picture behind Home (QRX_+), when one is picked.
     fn own_background(&self) -> Option<std::path::PathBuf> {
         let settings = data::settings(&self.env);
         (settings.backdrop_picked && settings.backdrop == "custom" && self.net.store.is_plus_cached())
@@ -795,7 +795,7 @@ impl App {
         let targets = data::ordered_launch_targets(&self.env);
         let mut s = self.state.borrow_mut();
         // The list reorders whenever something is launched (the last launch goes first), a profile is added or deleted:
-        // the picked profile stays picked instead of whatever moved into its old place (VELO-188, "switches on its own").
+        // the picked profile stays picked instead of whatever moved into its old place (QRX_-188, "switches on its own").
         if !s.home_index_picked {
             if let Some(prev) = s.home_target.as_ref() {
                 let same = |t: &data::Target| data::id_of(&t.instance) == data::id_of(&prev.instance) && t.server_address == prev.server_address;
@@ -1153,7 +1153,7 @@ impl App {
             post.as_ref(),
             "UPDATE AVAILABLE",
             &format!("{}  \u{2192}  {}", self.env.app_version, release.version),
-            &format!("Velo Client {}", release.version),
+            &format!("QRX_ Client {}", release.version),
             &release.notes,
             "Takes about a minute. Your profiles and settings stay as they are.",
             actions,
@@ -1212,8 +1212,8 @@ impl App {
                                 ui,
                                 post.as_ref(),
                                 "INSTALLED",
-                                &format!("Velo {}", shown.version),
-                                &format!("Velo Client {}", shown.version),
+                                &format!("QRX_ {}", shown.version),
+                                &format!("QRX_ Client {}", shown.version),
                                 &shown.notes,
                                 "Already installed - your next game start uses it.",
                                 vec![got_it],
@@ -1236,7 +1236,7 @@ impl App {
         let session = self.session();
         let name = session.as_ref().map_or_else(|| "Sign in".to_string(), |s| s.username.clone());
         let plan = match &session {
-            Some(_) if self.net.store.is_plus_cached() => "Velo+",
+            Some(_) if self.net.store.is_plus_cached() => "QRX_+",
             Some(_) => "",
             None => "Microsoft account",
         };
@@ -1293,7 +1293,7 @@ impl App {
         let had = self.session().is_some();
         self.net.accounts.save(&session);
         self.set_session(Some(session));
-        // a friend's code entered during setup: redeemed once the Velo server session is up
+        // a friend's code entered during setup: redeemed once the QRX_ server session is up
         let store = self.net.store.clone();
         widgets::background(
             ui,
@@ -1600,7 +1600,7 @@ pub fn build_shell(app: &Rc<App>, ui: &mut Ui, offscreen: Option<(f64, f64)>) ->
     ui.set_min_size(content, 0.0, 0.0);
     ui.set_alignment(content, Pos::TopLeft);
 
-    let title = if app.env.dev { "Velo Client Tester" } else { "Velo Client Launcher" };
+    let title = if app.env.dev { "QRX_ Client Tester" } else { "QRX_ Client Launcher" };
     let logo = if app.env.dev { "logo-dev.png" } else { "logo.png" };
     let win = match offscreen {
         Some((w, h)) => ui.offscreen(layers, w, h),
@@ -1711,7 +1711,7 @@ pub fn dress_window(app: &Rc<App>, ui: &mut Ui, splash: NodeId) {
     app.apply_theme(ui);
     ui_motion::install(ui, shell.win);
     velo_ui::render_gate::install(ui, shell.win);
-    // easter eggs (2026-11-28): Konami code = backflip + confetti; a party hat on the player's Velo birthday
+    // easter eggs (2026-11-28): Konami code = backflip + confetti; a party hat on the player's QRX_ birthday
     velo_ui::skin3d::set_party_hat(crate::easter_eggs::birthday(&app.env));
     crate::easter_eggs::watch_konami(ui, shell.layers, move |ui| {
         screens::home_player::backflip(ui);
@@ -1789,11 +1789,11 @@ pub fn stop() {
     screens::home::arcade::save();
 }
 
-/// `Application.stop`, last line: `LauncherSocial.shutdown()` tells the Velo server at once that the launcher went away
+/// `Application.stop`, last line: `LauncherSocial.shutdown()` tells the QRX_ server at once that the launcher went away
 /// (friends see it offline immediately). Blocking, so it comes after everything that must not be lost.
 pub fn stop_social() {
     let social = APP.with(|a| a.get().map(|app| app.net.social.clone()));
-    // a slow or unreachable server must not hold the closing launcher for the request's 15 s (VELO-287): at most 3 s,
+    // a slow or unreachable server must not hold the closing launcher for the request's 15 s (QRX_-287): at most 3 s,
     // the session expires on its own otherwise
     let (done, wait) = std::sync::mpsc::channel();
     let worker = std::thread::spawn(move || {
@@ -1935,7 +1935,7 @@ pub fn create(ui: &mut Ui, boot: Boot, tour: bool) -> Rc<App> {
     let Boot { env, net, updater, instance_lock, safe_graphics: _, cli_launch } = boot;
     let games = Games::new(env.clone(), net.server());
     if let Err(e) = velo_core::data::velo_paths::ensure_directories(&env) {
-        velo_system::log::info(format!("Failed to create the Velo Client folders: {e}"));
+        velo_system::log::info(format!("Failed to create the QRX_ Client folders: {e}"));
     }
     let state = State { theme: Some(velo_core::theme::store::load(&env)), active_page: "home".into(), ..Default::default() };
     let app = Rc::new(App {
@@ -1977,7 +1977,7 @@ fn install_listeners(app: &Rc<App>, ui: &mut Ui) {
         // what you own decides which bodywear is shown on the 3D players
         velo_core::data::wear::LISTENERS.run();
     }));
-    // only what Velo+ changes on Home: the name tag (badge, Name Style) and a member's own background
+    // only what QRX_+ changes on Home: the name tag (badge, Name Style) and a member's own background
     app.net.store.on_plus_change(post(ui, |a, ui| {
         a.apply_backdrop(ui);
         a.refresh_account_badge(ui);
@@ -2031,8 +2031,8 @@ fn finish_startup(app: &Rc<App>, ui: &mut Ui, splash: Splash, first_start: bool)
         FIRST_SESSION.store(true, std::sync::atomic::Ordering::Relaxed);
         screens::onboarding::offer(ui);
     }
-    // no menu-style questions at start any more: Velo's menus are the default, switchable in Settings > Velo screens
-    // screens.json from an older build: cleaned up now, not only when the Customize page is opened (VELO-202)
+    // no menu-style questions at start any more: QRX_'s menus are the default, switchable in Settings > QRX_ screens
+    // screens.json from an older build: cleaned up now, not only when the Customize page is opened (QRX_-202)
     screens::customize_file::migrate_at_start(&app.env);
     app.install_idle_mode(ui);
     install_relaunchers(app, ui);
@@ -2088,7 +2088,7 @@ fn install_token_refresher(app: &Rc<App>, ui: &mut Ui) {
             Some(fresh)
         }
         Err(e) => {
-            velo_core::log::info(format!("Velo social: token refresh failed: {e}"));
+            velo_core::log::info(format!("QRX_ social: token refresh failed: {e}"));
             None
         }
     });

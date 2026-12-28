@@ -9,7 +9,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 
 /**
- * The look of Velo's glass menus (Settings > Theme, 2026-11-25): the accent colour (white by default), how dark the
+ * The look of QRX_'s glass menus (Settings > Theme, 2026-11-25): the accent colour (white by default), how dark the
  * glass is, how strong the blur behind it is and how round the corners are. Every menu reads these live.
  * Saved in {@code glass.json}.
  */

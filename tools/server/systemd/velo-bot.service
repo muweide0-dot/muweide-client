@@ -1,5 +1,5 @@
 [Unit]
-Description=Velo Client Discord bot
+Description=QRX_ Client Discord bot
 After=network-online.target velo-server.service
 Wants=network-online.target
 

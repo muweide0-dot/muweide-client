@@ -1,7 +1,7 @@
 package net.veloclient.velo.module;
 
 /**
- * Velo Client is for Minecraft accounts that own the game. When the game runs on an offline ("cracked") session every
+ * QRX_ Client is for Minecraft accounts that own the game. When the game runs on an offline ("cracked") session every
  * module is off and stays off; the game itself keeps running as plain Minecraft. The client decides (AccountCheck) and
  * calls {@link #set}; modules ask {@link #blocked()} before they switch on.
  */

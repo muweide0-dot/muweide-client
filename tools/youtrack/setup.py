@@ -1,14 +1,14 @@
 """
-Sets up the VELO project (bugs and crashes) and the IDEA project (suggestions and feature requests) for tester / player
-reports (safe to run again: it only adds what is missing). Both use the same Velo fields and lists, so the server, the
+Sets up the QRX_ project (bugs and crashes) and the IDEA project (suggestions and feature requests) for tester / player
+reports (safe to run again: it only adds what is missing). Both use the same QRX_ fields and lists, so the server, the
 Discord bot and the Tester window treat them alike. Everything in English.
 
   python3 tools/youtrack/setup.py
 """
 import yt
 
-PROJECT = "VELO"
-# Suggestions / feature requests (the project exists - made by staff - and gets the Velo fields here)
+PROJECT = "QRX_"
+# Suggestions / feature requests (the project exists - made by staff - and gets the QRX_ fields here)
 IDEAS = "IDEA"
 IDEA_TYPES = ("Suggestion", "Feature Request")
 ADMIN = None   # the token's own user (looked up)
@@ -23,8 +23,8 @@ STATES = [("New", False, "2"), ("Confirmed", False, "13"), ("In Progress", False
 COLUMNS = [["New"], ["Confirmed"], ["In Progress"], ["Needs Info"], ["Testing"], ["Fixed"], ["Verified"]]
 # suggestions: Confirmed = planned
 IDEA_COLUMNS = [["New"], ["Confirmed"], ["In Progress"], ["Testing"], ["Fixed"]]
-AREAS = ["Launcher", "Game", "Title Screen", "HUD & Modules", "Cosmetics", "Velo+", "Performance", "Clips & Rewind",
-         "Friends & Party", "Store", "Velo World", "Installer & Updates", "Server", "Website"]
+AREAS = ["Launcher", "Game", "Title Screen", "HUD & Modules", "Cosmetics", "QRX_+", "Performance", "Clips & Rewind",
+         "Friends & Party", "Store", "QRX_ World", "Installer & Updates", "Server", "Website"]
 PLATFORMS = ["Windows", "macOS", "Linux"]
 MINECRAFT = ["1.8.9", "1.21.1", "1.21.4", "1.21.10", "1.21.11", "26.1", "26.2", "26.3"]
 SOURCES = ["Tester Window", "Test Plan", "In-Game", "Launcher", "Crash Telemetry", "Discord"]
@@ -40,7 +40,7 @@ def project():
     for p in yt.get("admin/projects", "id,shortName", "$top=100"):
         if p["shortName"] == PROJECT:
             return p["id"]
-    return yt.post("admin/projects", {"name": "Velo Client", "shortName": PROJECT, "leader": {"id": ADMIN}}, "id")["id"]
+    return yt.post("admin/projects", {"name": "QRX_ Client", "shortName": PROJECT, "leader": {"id": ADMIN}}, "id")["id"]
 
 
 def bundle(kind, name, values, extra=None):
@@ -67,7 +67,7 @@ def bundle(kind, name, values, extra=None):
 
 def prototypes():
     """Field prototypes by name. Staff made a second "Type" / "Platform" / "Source" (state fields) for their own
-    projects - the oldest one of a name is Velo's."""
+    projects - the oldest one of a name is QRX_'s."""
     out = {}
     for f in sorted(yt.get("admin/customFieldSettings/customFields", "id,name", "$top=200"),
                     key=lambda f: int(f["id"].split("-")[1])):
@@ -100,30 +100,30 @@ def attach(pid, field_id, ptype, bundle_id=None, empty="Unknown", can_be_empty=T
 
 
 def shared_fields(pid, proto, type_bundle, state_bundle):
-    """The Velo fields of a report project (VELO and IDEA alike)."""
+    """The QRX_ fields of a report project (QRX_ and IDEA alike)."""
     bug = [v for v in yt.get(f"admin/customFieldSettings/bundles/enum/{type_bundle}/values", "id,name") if v["name"] == "Bug"][0]
     attach(pid, proto["Type"], "EnumProjectCustomField", type_bundle, can_be_empty=False, default=[{"id": bug["id"]}])
     new = [v for v in yt.get(f"admin/customFieldSettings/bundles/state/{state_bundle}/values", "id,name") if v["name"] == "New"][0]
     attach(pid, proto["State"], "StateProjectCustomField", state_bundle, can_be_empty=False, default=[{"id": new["id"]}])
     # extra fields the Tester window fills in
-    platform_bundle = bundle("enum", "Velo: Platform", PLATFORMS)
-    minecraft_bundle = bundle("enum", "Velo: Minecraft", MINECRAFT)
-    source_bundle = bundle("enum", "Velo: Source", SOURCES)
+    platform_bundle = bundle("enum", "QRX_: Platform", PLATFORMS)
+    minecraft_bundle = bundle("enum", "QRX_: Minecraft", MINECRAFT)
+    source_bundle = bundle("enum", "QRX_: Source", SOURCES)
     attach(pid, prototype("Tester", "string"), "SimpleProjectCustomField", empty="Nobody")
     attach(pid, prototype("Tester UUID", "string"), "SimpleProjectCustomField", empty="-")
     attach(pid, prototype("Platform", "enum[1]"), "EnumProjectCustomField", platform_bundle)
     attach(pid, prototype("Minecraft", "enum[1]"), "EnumProjectCustomField", minecraft_bundle)
     attach(pid, prototype("Source", "enum[1]"), "EnumProjectCustomField", source_bundle)
     attach(pid, prototype("Test Item", "string"), "SimpleProjectCustomField", empty="-")
-    attach(pid, prototype("Velo Build", "string"), "SimpleProjectCustomField", empty="-")
-    attach(pid, prototype("Velo Report", "string"), "SimpleProjectCustomField", empty="-")
+    attach(pid, prototype("QRX_ Build", "string"), "SimpleProjectCustomField", empty="-")
+    attach(pid, prototype("QRX_ Report", "string"), "SimpleProjectCustomField", empty="-")
     attach(pid, prototype("Player", "string"), "SimpleProjectCustomField", empty="-")
     attach(pid, prototype("Occurrences", "integer"), "SimpleProjectCustomField", empty="1")
 
 
 
 def ideas_project(proto, type_bundle, state_bundle):
-    """IDEA (suggestions): the same Velo fields as VELO - Priority, Area, Assignee (the VELO team list) and the report
+    """IDEA (suggestions): the same QRX_ fields as QRX_ - Priority, Area, Assignee (the QRX_ team list) and the report
     fields - so moved issues keep their values and the server / bot read and write both the same way. Staff-made
     extra fields (SuggestionType, SuggestionSource) stay."""
     found = [p["id"] for p in yt.get("admin/projects", "id,shortName", "$top=100") if p["shortName"] == IDEAS]
@@ -162,18 +162,18 @@ def main():
             yt.post(f"admin/projects/{pid}/customFields/{f['id']}", {"$type": f["$type"], "defaultValues": [{"id": ADMIN}],
                                                                     "canBeEmpty": True, "emptyFieldText": "Unassigned"}, "id")
     yt.post(f"admin/projects/{pid}", {
-        "name": "Velo Client",
-        "description": "Bugs and crashes from Velo Client testers and players (suggestions and feature requests live in "
+        "name": "QRX_ Client",
+        "description": "Bugs and crashes from QRX_ Client testers and players (suggestions and feature requests live in "
                        "IDEA). Reports from the Tester window arrive here automatically with screenshots, videos and logs; "
                        "status and public comments go back to the reporter's Tester window.",
     }, "id")
     proto = prototypes()
 
     # Type, State: own English lists for this project
-    type_bundle = bundle("enum", "Velo: Type", TYPES)
+    type_bundle = bundle("enum", "QRX_: Type", TYPES)
     bug = [v for v in yt.get(f"admin/customFieldSettings/bundles/enum/{type_bundle}/values", "id,name") if v["name"] == "Bug"][0]
     attach(pid, proto["Type"], "EnumProjectCustomField", type_bundle, can_be_empty=False, default=[{"id": bug["id"]}])
-    state_bundle = bundle("state", "Velo: State", STATES)
+    state_bundle = bundle("state", "QRX_: State", STATES)
     new = [v for v in yt.get(f"admin/customFieldSettings/bundles/state/{state_bundle}/values", "id,name") if v["name"] == "New"][0]
     attach(pid, proto["State"], "StateProjectCustomField", state_bundle, can_be_empty=False, default=[{"id": new["id"]}])
 
@@ -184,12 +184,12 @@ def main():
             continue
         field = f["field"]["name"]
         kind = {"OwnedBundle": "ownedField", "VersionBundle": "version", "BuildBundle": "build", "UserBundle": "user"}.get(b["$type"])
-        names = {"Subsystem": "Velo: Area", "Fix versions": "Velo: Versions", "Affected versions": "Velo: Versions",
-                 "Fixed in build": "Velo: Builds", "Assignee": "Velo: Team"}
+        names = {"Subsystem": "QRX_: Area", "Fix versions": "QRX_: Versions", "Affected versions": "QRX_: Versions",
+                 "Fixed in build": "QRX_: Builds", "Assignee": "QRX_: Team"}
         if kind and field in names:
             yt.post(f"admin/customFieldSettings/bundles/{kind}/{b['id']}", {"name": names[field]}, "id")
         if field == "Subsystem":
-            bundle("ownedField", "Velo: Area", AREAS)
+            bundle("ownedField", "QRX_: Area", AREAS)
 
     shared_fields(pid, proto, type_bundle, state_bundle)
     # IDEA keeps only State, Type, SuggestionType, SuggestionSource (2026-12-10): not rebuilt here
@@ -197,7 +197,7 @@ def main():
 
     # tags: shared with everyone on the instance, editable by the project team
     everyone = [g for g in yt.get("groups", "id,name", "$top=50") if g["name"] == "All Users"][0]["id"]
-    team = [g for g in yt.get("groups", "id,name", "$top=50") if g["name"] == "Velo Client Team"][0]["id"]
+    team = [g for g in yt.get("groups", "id,name", "$top=50") if g["name"] == "QRX_ Client Team"][0]["id"]
     tags = {t["name"]: t["id"] for t in yt.get("tags", "id,name", "$top=200")}
     for old, new in RENAMED_TAGS.items():
         if old in tags and new not in tags:
@@ -228,40 +228,40 @@ def main():
             yt.post(f"savedQueries/{have[name]}", {"query": query}, "id")
         else:
             yt.post("savedQueries", {"name": name, "query": query}, "id")
-    # the Velo Testing board: card colour = Type, swimlanes = Priority
+    # the QRX_ Testing board: card colour = Type, swimlanes = Priority
     boards = {b["name"]: b["id"] for b in yt.get("agiles", "id,name", "$top=50")}
-    if "Velo Testing" in boards:
+    if "QRX_ Testing" in boards:
         # a board made before a state existed: add its column (existing ones keep their id - they can't be deleted)
-        columns = yt.get(f"agiles/{boards['Velo Testing']}", "columnSettings(columns(id,fieldValues(name)))")["columnSettings"]["columns"]
+        columns = yt.get(f"agiles/{boards['QRX_ Testing']}", "columnSettings(columns(id,fieldValues(name)))")["columnSettings"]["columns"]
         have = {v["name"]: c["id"] for c in columns for v in c["fieldValues"]}
         if any(c[0] not in have for c in COLUMNS):
-            yt.post(f"agiles/{boards['Velo Testing']}", {"columnSettings": {"columns": [
+            yt.post(f"agiles/{boards['QRX_ Testing']}", {"columnSettings": {"columns": [
                 {**({"id": have[c[0]]} if c[0] in have else {}), "ordinal": i, "fieldValues": [{"name": n} for n in c]}
                 for i, c in enumerate(COLUMNS)]}}, "id")
-    if "Velo Testing" not in boards:
+    if "QRX_ Testing" not in boards:
         columns = COLUMNS
-        boards["Velo Testing"] = yt.post("agiles", {
-            "name": "Velo Testing", "projects": [{"id": pid}], "sprintsSettings": {"disableSprints": True},
+        boards["QRX_ Testing"] = yt.post("agiles", {
+            "name": "QRX_ Testing", "projects": [{"id": pid}], "sprintsSettings": {"disableSprints": True},
             "columnSettings": {"field": {"id": proto["State"]}, "columns": [
                 {"fieldValues": [{"name": n} for n in c], "isResolved": c[0] in ("Fixed", "Verified")} for c in columns]},
         }, "id", query="template=kanban")["id"]
-    if "Velo Testing" in boards:
-        yt.post(f"agiles/{boards['Velo Testing']}", {
+    if "QRX_ Testing" in boards:
+        yt.post(f"agiles/{boards['QRX_ Testing']}", {
             "colorCoding": {"$type": "FieldBasedColorCoding", "prototype": {"id": proto["Type"]}},
             "swimlaneSettings": {"$type": "AttributeBasedSwimlaneSettings", "enabled": True,
                                  "field": {"$type": "CustomFilterField", "id": proto["Priority"]},
                                  "values": [{"name": n} for n in ["Show-stopper", "Critical", "Major", "Normal", "Minor"]]},
         }, "id")
 
-    # the Velo Ideas board: suggestions by state, card colour = Type
-    if "Velo Ideas" not in boards and ideas:
-        boards["Velo Ideas"] = yt.post("agiles", {
-            "name": "Velo Ideas", "projects": [{"id": ideas}], "sprintsSettings": {"disableSprints": True},
+    # the QRX_ Ideas board: suggestions by state, card colour = Type
+    if "QRX_ Ideas" not in boards and ideas:
+        boards["QRX_ Ideas"] = yt.post("agiles", {
+            "name": "QRX_ Ideas", "projects": [{"id": ideas}], "sprintsSettings": {"disableSprints": True},
             "columnSettings": {"field": {"id": proto["State"]}, "columns": [
                 {"fieldValues": [{"name": n} for n in c], "isResolved": c[0] == "Fixed"} for c in IDEA_COLUMNS]},
         }, "id", query="template=kanban")["id"]
-    if "Velo Ideas" in boards:
-        yt.post(f"agiles/{boards['Velo Ideas']}", {
+    if "QRX_ Ideas" in boards:
+        yt.post(f"agiles/{boards['QRX_ Ideas']}", {
             "colorCoding": {"$type": "FieldBasedColorCoding", "prototype": {"id": proto["Type"]}}}, "id")
 
     print("project", pid, "ideas", ideas, "types", type_bundle, "states", state_bundle)

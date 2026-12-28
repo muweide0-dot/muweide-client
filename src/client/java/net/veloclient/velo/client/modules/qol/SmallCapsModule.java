@@ -10,7 +10,7 @@ import net.veloclient.velo.module.SafetyTag;
 import java.util.List;
 
 /**
- * Renders chat, action bar and Velo's own HUD text in small capitals (see
+ * Renders chat, action bar and QRX_'s own HUD text in small capitals (see
  * {@link SmallCapsConverter}) instead of normal case, each independently
  * toggleable. Read by {@code SmallCapsChatMixin}/{@code
  * SmallCapsActionBarMixin}/{@code HudSmallCapsMixin} rather than doing any
@@ -27,7 +27,7 @@ public final class SmallCapsModule extends AbstractModule implements Configurabl
 
 	public SmallCapsModule() {
 		super("small-caps", "Small Caps",
-				"Renders chat, action bar and Velo's own HUD text in small capitals instead of normal case, "
+				"Renders chat, action bar and QRX_'s own HUD text in small capitals instead of normal case, "
 						+ "each toggleable separately.",
 				ModuleCategory.QOL, SafetyTag.COSMETIC_ONLY, false);
 		instance = this;
@@ -44,9 +44,9 @@ public final class SmallCapsModule extends AbstractModule implements Configurabl
 	}
 
 	/**
-	 * Set by {@code HudManager} around each Velo HUD module's own {@code
+	 * Set by {@code HudManager} around each QRX_ HUD module's own {@code
 	 * render(...)} call - {@code true} for that exact duration only, so
-	 * {@code HudSmallCapsMixin} can tell "text Velo's own HUD is drawing
+	 * {@code HudSmallCapsMixin} can tell "text QRX_'s own HUD is drawing
 	 * right now" apart from the constant stream of unrelated {@code
 	 * drawText}/{@code text} calls the rest of the game makes (menus,
 	 * tooltips, chat, every other mod's HUD/GUI, ...), which must never be
@@ -62,7 +62,7 @@ public final class SmallCapsModule extends AbstractModule implements Configurabl
 
 	/**
 	 * Same setting as {@link #isHudRenderActive()}, without the render-active
-	 * gate - for Velo HUD-ish elements that aren't drawn through {@code
+	 * gate - for QRX_ HUD-ish elements that aren't drawn through {@code
 	 * HudManager}'s {@code DrawContext}-based loop at all and so can't rely
 	 * on that flag, namely world-space label text drawn via {@code
 	 * GizmoDrawing} ({@code TntTimerModule}'s countdown, {@code
@@ -82,6 +82,6 @@ public final class SmallCapsModule extends AbstractModule implements Configurabl
 		return List.of(
 				new ConfigField.ToggleField("Small Caps in Chat", () -> chatEnabled, v -> chatEnabled = v),
 				new ConfigField.ToggleField("Small Caps in Action Bar", () -> actionBarEnabled, v -> actionBarEnabled = v),
-				new ConfigField.ToggleField("Small Caps in Velo HUD", () -> hudEnabled, v -> hudEnabled = v));
+				new ConfigField.ToggleField("Small Caps in QRX_ HUD", () -> hudEnabled, v -> hudEnabled = v));
 	}
 }

@@ -26,7 +26,7 @@ import java.util.Objects;
 import java.util.concurrent.Callable;
 
 /**
- * The text Velo adds to every bug report by itself: the player's movement state, the held item, how the game is being
+ * The text QRX_ adds to every bug report by itself: the player's movement state, the held item, how the game is being
  * drawn, frame times and the session's events. Everything goes through {@link ReportScrubber}.
  */
 public final class ReportDetails {
@@ -40,7 +40,7 @@ public final class ReportDetails {
 
 	/** Call on the render thread. */
 	public static String collect() {
-		StringBuilder b = new StringBuilder("==== Velo diagnostics ====\n");
+		StringBuilder b = new StringBuilder("==== QRX_ diagnostics ====\n");
 		section(b, "Player", ReportDetails::player);
 		section(b, "Held item", ReportDetails::heldItem);
 		section(b, "Frame times", ReportDetails::frames);
@@ -181,18 +181,18 @@ public final class ReportDetails {
 
 	private static String shaderPack() {
 		if (VeloShadersModule.active()) {
-			return "Velo Shaders";
+			return "QRX_ Shaders";
 		}
 		if (IrisPack.inUse()) {
 			return IrisPack.name() == null ? "on" : "on: " + SessionEvents.packName(IrisPack.name());
 		}
-		return ShaderPackTerrain.entities != null ? "on (Velo's Vulkan pack support)"
+		return ShaderPackTerrain.entities != null ? "on (QRX_'s Vulkan pack support)"
 				: IrisPack.name() != null ? SessionEvents.packName(IrisPack.name()) + " (chosen, not drawing)" : "none";
 	}
 
 	private static String gpuPaths() {
 		boolean turbo = PerformanceBoostModule.turbo;
-		return "Velo Turbo " + (turbo ? "on" : "off")
+		return "QRX_ Turbo " + (turbo ? "on" : "off")
 				+ "\nitem meshes: " + (GpuHeldMeshes.supported() ? path("item meshes", "GpuHeldMeshes", GpuMeshesModule.active) : "not on this Minecraft version")
 				+ "\nentities: " + path("entities", "GpuModelMeshes", PerformanceBoostModule.gpuEntities)
 				+ "\nblock displays: " + path("block displays", "GpuBlockDisplays", PerformanceBoostModule.gpuBlockDisplays)
@@ -219,7 +219,7 @@ public final class ReportDetails {
 		if (IrisPack.inUse() || ShaderPackTerrain.entities != null) {
 			return "off (shader pack)";
 		}
-		// Velo's own classes keep their names, so this is safe on every version; a missing field just says nothing
+		// QRX_'s own classes keep their names, so this is safe on every version; a missing field just says nothing
 		if (Boolean.TRUE.equals(read(type, "KILL")) || Boolean.FALSE.equals(read(type, "ON"))) {
 			return "off (default or start option)";
 		}

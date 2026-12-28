@@ -71,7 +71,7 @@ import java.util.function.Consumer;
  * Singleplayer can't stay open in the background (it's a whole embedded server), so leaving it saves
  * and keeps a "resume point" that reopens the world.
  *
- * <p>Auto Reconnect: {@link #consumeAutoReconnectSuppression()} keeps a Velo-initiated disconnect
+ * <p>Auto Reconnect: {@link #consumeAutoReconnectSuppression()} keeps a QRX_-initiated disconnect
  * from looking like a kick.
  */
 public final class BackgroundQueueManager {
@@ -385,7 +385,7 @@ public final class BackgroundQueueManager {
 				case TRANSFER -> {
 					session.endedReason = "The server moved you to another server";
 					addLine(session, "system", session.endedReason);
-					closeQuietly(session, "Velo: background session can't follow a transfer");
+					closeQuietly(session, "QRX_: background session can't follow a transfer");
 					return true;
 				}
 				default -> {
@@ -471,7 +471,7 @@ public final class BackgroundQueueManager {
 	}
 
 	/** Every client tick: notice background connections that dropped. */
-	/** True while Background Queue must stay out of the way (a Velo Rewind replay is open): no demote, no switching. */
+	/** True while Background Queue must stay out of the way (a QRX_ Rewind replay is open): no demote, no switching. */
 	public static volatile java.util.function.BooleanSupplier suspended = () -> false;
 
 	public static void tick() {
@@ -503,7 +503,7 @@ public final class BackgroundQueueManager {
 	/** Sends what you're playing to the background. Returns the session key, or null if there's nothing to capture. */
 	public static String demote() {
 		if (suspended.getAsBoolean()) {
-			return null; // a Velo Rewind replay isn't a server to keep in the background
+			return null; // a QRX_ Rewind replay isn't a server to keep in the background
 		}
 		MinecraftClient client = MinecraftClient.getInstance();
 		if (client.getNetworkHandler() == null) {
@@ -566,9 +566,9 @@ public final class BackgroundQueueManager {
 			SESSIONS.put(session.key, session);
 			markSuppressAutoReconnect();
 			//? if <26.1 {
-			client.disconnect(Text.literal("Velo: moved to background"));
+			client.disconnect(Text.literal("QRX_: moved to background"));
 			//?} else {
-			/*client.disconnectFromWorld(Component.literal("Velo: moved to background"));
+			/*client.disconnectFromWorld(Component.literal("QRX_: moved to background"));
 			*///?}
 			return session.key;
 		}
@@ -590,7 +590,7 @@ public final class BackgroundQueueManager {
 			client.clearClientLevel(new JoinMultiplayerScreen(new TitleScreen()));
 			*///?}
 		} catch (Exception e) {
-			VeloClient.LOGGER.error("Velo background queue: detaching from the world failed", e);
+			VeloClient.LOGGER.error("QRX_ background queue: detaching from the world failed", e);
 			lastNotice = "Couldn't move this server to the background - " + e.getMessage();
 			terminate(session.key);
 			return null;
@@ -658,7 +658,7 @@ public final class BackgroundQueueManager {
 		removeSession(key);
 		if (replay == null) {
 			markSuppressAutoReconnect();
-			closeQuietly(session, "Velo: rejoining");
+			closeQuietly(session, "QRX_: rejoining");
 			reconnect(client, session, "Rejoining \"" + session.displayName + "\" - too much happened there to switch back seamlessly.");
 			return;
 		}
@@ -674,15 +674,15 @@ public final class BackgroundQueueManager {
 				} catch (RuntimeException e) {
 					// Same as vanilla would for one bad packet, minus the disconnect: log and carry on.
 					failed++;
-					VeloClient.LOGGER.warn("Velo background queue: a buffered packet failed to replay ({})", packet.getClass().getSimpleName(), e);
+					VeloClient.LOGGER.warn("QRX_ background queue: a buffered packet failed to replay ({})", packet.getClass().getSimpleName(), e);
 				}
 			}
 			lastNotice = failed == 0 ? "Back on \"" + session.displayName + "\" - you never left."
 					: "Back on \"" + session.displayName + "\" (" + failed + " update(s) couldn't be replayed).";
 		} catch (Exception e) {
-			VeloClient.LOGGER.error("Velo background queue: switching back failed, reconnecting instead", e);
+			VeloClient.LOGGER.error("QRX_ background queue: switching back failed, reconnecting instead", e);
 			markSuppressAutoReconnect();
-			closeQuietly(session, "Velo: rejoining");
+			closeQuietly(session, "QRX_: rejoining");
 			reconnect(client, session, "Couldn't switch back seamlessly - rejoining instead.");
 		}
 	}
@@ -719,7 +719,7 @@ public final class BackgroundQueueManager {
 			/*client.createWorldOpenFlows().openWorld(session.spFolder, () -> client.setScreen(new TitleScreen()));
 			*///?}
 		} catch (Exception e) {
-			VeloClient.LOGGER.error("Velo background queue: reopening world '{}' failed", session.spFolder, e);
+			VeloClient.LOGGER.error("QRX_ background queue: reopening world '{}' failed", session.spFolder, e);
 			lastNotice = "Couldn't reopen \"" + session.displayName + "\" - open it from the Singleplayer menu.";
 		}
 	}
@@ -752,7 +752,7 @@ public final class BackgroundQueueManager {
 		}
 		BY_CONNECTION.remove(session.connection);
 		markSuppressAutoReconnect();
-		closeQuietly(session, "Velo: background session ended");
+		closeQuietly(session, "QRX_: background session ended");
 	}
 
 	private static void closeQuietly(Session session, String reason) {

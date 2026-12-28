@@ -226,7 +226,7 @@ pub fn actions(release: &Release, ready: bool) -> Vec<Action> {
                     closed(ui, h);
                     let app = crate::app::app();
                     app.background_update(ui, release.clone());
-                    toasts::show(ui, app.content(), "info", "#3ddc97", &format!("Downloading Velo {} in the background - the bell shows the progress", release.version));
+                    toasts::show(ui, app.content(), "info", "#3ddc97", &format!("Downloading QRX_ {} in the background - the bell shows the progress", release.version));
                 }),
             });
         }
@@ -263,7 +263,7 @@ pub fn actions(release: &Release, ready: bool) -> Vec<Action> {
                 return;
             }
             h.busy(ui, true);
-            h.status(ui, "Updating - Velo Client closes and starts again by itself.");
+            h.status(ui, "Updating - QRX_ Client closes and starts again by itself.");
             let ui_handle = std::sync::Mutex::new(ui.handle());
             let (release, h) = (release.clone(), h.clone());
             let status = h.status;
@@ -316,7 +316,7 @@ pub fn show_ready(ui: &mut Ui, release: &Release) {
         post.as_ref(),
         "UPDATE READY",
         &format!("{}  \u{2192}  {}", app.env.app_version, release.version),
-        &format!("Velo Client {}", release.version),
+        &format!("QRX_ Client {}", release.version),
         &release.notes,
         "Downloaded in the background. Restarting takes a few seconds.",
         list,

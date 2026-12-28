@@ -5,7 +5,7 @@ import net.minecraft.client.Minecraft;
 import java.util.ArrayList;
 import java.util.List;
 
-/** A Velo module on 1.8.9: switched on/off in the R-Shift menu, optionally a HUD element you can drag. */
+/** A QRX_ module on 1.8.9: switched on/off in the R-Shift menu, optionally a HUD element you can drag. */
 public abstract class LegacyModule {
 
 	public final String id;

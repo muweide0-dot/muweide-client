@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Turns a Meshy (or any single-mesh glTF) pair-of-wings .glb into Velo Client's wing assets.
+"""Turns a Meshy (or any single-mesh glTF) pair-of-wings .glb into QRX_ Client's wing assets.
 
     python3 tools/cosmetics/import_wings.py <wings.glb> <id> "<Display Name>" [--style feathered|bat|crystal|tentacle] [--scale 0.9]
         [--dest server|client] [--collection <id>] [--accent #rrggbb] [--price 2500] [--description "..."]
 
---dest server (the default): the pair lives on the Velo server only - clients download it, no client
+--dest server (the default): the pair lives on the QRX_ server only - clients download it, no client
 update needed. Writes server/cosmetics-seed/wings/<id>.vmesh, <id>.png (512x512) and <id>_preview.png
 and adds the item to server/cosmetics-seed/seed.json with status "testing" (only the owner can give it
 out; release it in the launcher's Owner panel). The next server build ships it; to add it to a running

@@ -1,4 +1,4 @@
-/* dev.velo-client.com - the "For servers" page of velo-client.com, in the same Monolith system: pure black, a calm dot
+/* dev.qrx.invalid - the "For servers" page of qrx.invalid, in the same Monolith system: pure black, a calm dot
    grid, glass panels, Archivo expanded headings, Inter text, mono for code. Red only on what you press and on markers.
    Real captures, no drawn mock-ups. The CSP here has no 'unsafe-inline' for styles: no style="" attributes in the HTML. */
 @font-face { font-family: Inter; font-weight: 400; font-display: swap; src: url(/fonts/inter-regular.woff2) format("woff2"); }
@@ -57,7 +57,7 @@ p { text-wrap: pretty; }
 .btn-sm { min-height: 36px; padding: 0 14px; font-size: 14px; border-radius: 10px; }
 .btn-lg { min-height: 56px; padding: 0 26px; font-size: 16px; border-radius: 15px; }
 
-/* Nav: velo-client.com's floating glass pill, "For servers" current */
+/* Nav: qrx.invalid's floating glass pill, "For servers" current */
 .nav { position: fixed; z-index: 50; top: calc(14px + env(safe-area-inset-top, 0px)); left: 0; right: 0; display: flex; justify-content: center; pointer-events: none; }
 .nav-in { pointer-events: auto; position: relative; display: flex; align-items: center; gap: 4px; padding: 6px; max-width: calc(100vw - 32px); border-radius: 16px; background: rgba(18, 18, 20, .55);
 	border: 1px solid var(--line-2); -webkit-backdrop-filter: blur(20px) saturate(1.4); backdrop-filter: blur(20px) saturate(1.4); }
@@ -270,7 +270,7 @@ input::placeholder { color: var(--text-4); }
 .partner p { margin: 10px 0 0; color: var(--text-2); max-width: 520px; }
 .partner .cta { margin-top: 0; }
 
-/* Footer: velo-client.com's */
+/* Footer: qrx.invalid's */
 .footer { margin-top: clamp(96px, 11vw, 150px); border-top: 1px solid var(--line); padding-top: 64px; overflow: hidden; color: var(--text-3); font-size: 14px; }
 .footer-grid { display: grid; grid-template-columns: minmax(0, 1.4fr) repeat(4, minmax(0, 1fr)); gap: 32px; }
 .footer-brand .brand { padding: 0; }

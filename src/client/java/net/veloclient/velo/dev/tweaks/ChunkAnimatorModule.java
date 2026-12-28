@@ -96,7 +96,7 @@ public final class ChunkAnimatorModule extends AbstractModule implements Configu
 		float offset = (float) (m.style.equals("From Above") ? m.distance : -m.distance);
 		String code = String.format(Locale.ROOT, """
 
-				    // Velo Chunk Animator: sections Sodium fades in glide into place
+				    // QRX_ Chunk Animator: sections Sodium fades in glide into place
 				    {
 				        %s
 				        if (veloBuilt >= 0) {

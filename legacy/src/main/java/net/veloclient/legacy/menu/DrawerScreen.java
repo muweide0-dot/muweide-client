@@ -700,8 +700,8 @@ public final class DrawerScreen extends Screen {
 	private void renderPanel(float x, float y, float h, float a) {
 		float hy = y + 14f;
 		logo(x + PAD, hy - 4f, 20f, a);
-		text(B(), "Velo", x + PAD + 26f, hy + 6f, WHITE, a);
-		text(Mo(), "1.8.9", x + PAD + 30f + B().width("Velo"), hy + 6.5f, TEXT_3, a);
+		text(B(), "QRX_", x + PAD + 26f, hy + 6f, WHITE, a);
+		text(Mo(), "1.8.9", x + PAD + 30f + B().width("QRX_"), hy + 6.5f, TEXT_3, a);
 		float bx = x + DW - PAD - 22f;
 		roundButton("d_collapse", bx, hy - 5f, 22f, a, () -> {
 			open = false;

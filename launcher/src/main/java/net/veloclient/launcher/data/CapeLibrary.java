@@ -181,7 +181,7 @@ public final class CapeLibrary {
 		return new CapeEntry(id, name, bundleFile, preset, false);
 	}
 
-	/** Imports an animated GIF (a Store cape's bundled art, or a Velo+ member's own GIF when {@code storeItemId} is null) as a new library cape - the animated counterpart of {@link #importPng}. */
+	/** Imports an animated GIF (a Store cape's bundled art, or a QRX_+ member's own GIF when {@code storeItemId} is null) as a new library cape - the animated counterpart of {@link #importPng}. */
 	public static CapeEntry importAnimatedGif(String name, InputStream gifBytes, CapePhysicsPresetData preset, String storeItemId)
 			throws IOException {
 		VeloPaths.ensureDirectories();
@@ -197,7 +197,7 @@ public final class CapeLibrary {
 			zip.closeEntry();
 
 			zip.putNextEntry(new ZipEntry("meta.json"));
-			// sourceItemId marks a Store cape; without one it's a Velo+ member's own GIF ("custom").
+			// sourceItemId marks a Store cape; without one it's a QRX_+ member's own GIF ("custom").
 			Meta meta = new Meta(id, name, storeItemId);
 			meta.custom = storeItemId == null;
 			zip.write(GSON.toJson(meta).getBytes(StandardCharsets.UTF_8));
@@ -269,7 +269,7 @@ public final class CapeLibrary {
 
 	public static void exportBundle(CapeEntry entry, Path destination) throws IOException {
 		if (entry.animated()) {
-			throw new IOException("Animated cloaks are Velo Store items and can't be exported");
+			throw new IOException("Animated cloaks are QRX_ Store items and can't be exported");
 		}
 		Files.copy(entry.bundleFile(), destination, StandardCopyOption.REPLACE_EXISTING);
 	}
@@ -382,7 +382,7 @@ public final class CapeLibrary {
 			return Optional.empty();
 		}
 		if (meta == null || (animated && meta.sourceItemId == null && !meta.custom)) {
-			// Animated capes come from the Velo Store (it records the item id) or a Velo+ member's own GIF import.
+			// Animated capes come from the QRX_ Store (it records the item id) or a QRX_+ member's own GIF import.
 			return Optional.empty();
 		}
 		SOURCE_ITEMS.put(bundleFile, meta.sourceItemId == null ? "" : meta.sourceItemId);

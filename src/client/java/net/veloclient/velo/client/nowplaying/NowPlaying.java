@@ -59,7 +59,7 @@ public final class NowPlaying {
 			return;
 		}
 		running = true;
-		worker = new Thread(NowPlaying::loop, "Velo Now Playing");
+		worker = new Thread(NowPlaying::loop, "QRX_ Now Playing");
 		worker.setDaemon(true);
 		worker.setPriority(Thread.MIN_PRIORITY);
 		worker.start();

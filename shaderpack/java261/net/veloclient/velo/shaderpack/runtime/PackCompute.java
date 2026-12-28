@@ -12,7 +12,7 @@ import net.veloclient.velo.shaderpack.runtime.compat.MappableRingBuffer;
 import net.veloclient.velo.vk.mc.VeloVkExtras;
 
 /**
- * 26.1 and 1.21.11 (Velo's Vulkan): one compute program of a pack, compiled and bound by Velo-VK (push descriptors by name),
+ * 26.1 and 1.21.11 (QRX_'s Vulkan): one compute program of a pack, compiled and bound by QRX_-VK (push descriptors by name),
  * dispatched between the screen passes, in order with the game's commands.
  */
 final class PackCompute implements AutoCloseable {
@@ -29,7 +29,7 @@ final class PackCompute implements AutoCloseable {
 	/** Compiles and creates the pipeline; throws with the compiler's message. */
 	static PackCompute create(String name, TranslatedProgram program, LoadedPack.Compute dispatch) {
 		if (!VeloVkExtras.active()) {
-			throw new UnsupportedOperationException("compute programs need Velo's Vulkan (" + name + ")");
+			throw new UnsupportedOperationException("compute programs need QRX_'s Vulkan (" + name + ")");
 		}
 		return new PackCompute(name, dispatch, VeloVkExtras.compute(program.fragment(), name));
 	}

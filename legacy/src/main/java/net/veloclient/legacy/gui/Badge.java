@@ -9,7 +9,7 @@ import net.veloclient.legacy.net.VeloUsers;
 
 import java.util.UUID;
 
-/** The Velo logo in front of Velo users' names (the Velo+ one has the red plus); you always get yours. */
+/** The QRX_ logo in front of QRX_ users' names (the QRX_+ one has the red plus); you always get yours. */
 public final class Badge {
 
 	private static final Identifier LOGO = new Identifier("velo-client", "textures/gui/badge.png");
@@ -19,7 +19,7 @@ public final class Badge {
 	private Badge() {
 	}
 
-	/** 0 = no badge, 1 = Velo, 2 = Velo+. */
+	/** 0 = no badge, 1 = QRX_, 2 = QRX_+. */
 	public static int kind(UUID uuid, String name) {
 		VeloUsers.Entry entry = VeloUsers.get(uuid, name);
 		if (entry != null) {

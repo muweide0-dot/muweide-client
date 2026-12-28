@@ -204,7 +204,7 @@ public final class ClipPlayerView extends VBox {
 		}
 	}
 
-	/** The FFmpeg the launcher uses (Velo's own download, else the PATH), or null. */
+	/** The FFmpeg the launcher uses (QRX_'s own download, else the PATH), or null. */
 	public static Path ffmpeg() {
 		return ClipTools.findFfmpeg(VeloPaths.root().resolve("tools").resolve("ffmpeg"));
 	}

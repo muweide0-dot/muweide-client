@@ -1,6 +1,6 @@
 #version 330
 
-// Velo Rewind studio: one step of the soft backdrop behind the glass editor. Run from a big picture into a small one it
+// QRX_ Rewind studio: one step of the soft backdrop behind the glass editor. Run from a big picture into a small one it
 // shrinks, the other way round it grows; a few of each make a wide, smooth blur for almost nothing.
 
 uniform sampler2D InSampler;

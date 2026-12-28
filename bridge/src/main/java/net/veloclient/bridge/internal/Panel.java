@@ -26,14 +26,14 @@ import java.util.Set;
 import java.util.concurrent.ConcurrentLinkedQueue;
 
 /**
- * The owner panel link: syncs live numbers and the config to the Velo server (dev.velo-client.com/panel shows them)
+ * The owner panel link: syncs live numbers and the config to the QRX_ server (dev.qrx.invalid/panel shows them)
  * and applies config changes made there. Full sync every minute; while someone has the panel open, a quick check
  * every 5 seconds so a saved change lands almost at once.
  */
 public final class Panel {
 
 	private static final HttpClient HTTP = HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(8)).build();
-	private static final String API = "https://api.velo-client.com";
+	private static final String API = "https://api.qrx.invalid";
 	/** Settings the panel may never change (only the file on the server can). */
 	private static final Set<String> LOCAL_ONLY = Set.of("menus.allow-console-actions");
 
@@ -123,7 +123,7 @@ public final class Panel {
 					HttpResponse.BodyHandlers.ofString());
 			if (r.statusCode() != 200) {
 				if (r.statusCode() == 403) {
-					plugin.getLogger().warning("Velo panel: " + r.body());
+					plugin.getLogger().warning("QRX_ panel: " + r.body());
 				}
 				return;
 			}
@@ -134,7 +134,7 @@ public final class Panel {
 				res.getAsJsonArray("removeNotes").forEach(e -> ids.add(e.getAsString()));
 				int n = ServerNotes.remove(ids);
 				if (n > 0) {
-					plugin.getLogger().info("Velo panel: removed " + n + " server note" + (n == 1 ? "" : "s"));
+					plugin.getLogger().info("QRX_ panel: removed " + n + " server note" + (n == 1 ? "" : "s"));
 					lastFull = 0;
 				}
 			}
@@ -170,11 +170,11 @@ public final class Panel {
 			applied = version;
 			applyError = null;
 			onApplied.run();
-			plugin.getLogger().info("Velo panel: settings changed (version " + version + ")");
+			plugin.getLogger().info("QRX_ panel: settings changed (version " + version + ")");
 		} catch (Exception e) {
 			applied = version;
 			applyError = e.getMessage();
-			plugin.getLogger().warning("Velo panel: couldn't apply settings - " + e.getMessage());
+			plugin.getLogger().warning("QRX_ panel: couldn't apply settings - " + e.getMessage());
 		}
 	}
 
@@ -193,7 +193,7 @@ public final class Panel {
 			lastFull = 0; // make sure the panel has fresh numbers
 			return new CompletableLink(o.get("url").getAsString(), null);
 		} catch (Exception e) {
-			return new CompletableLink(null, "Can't reach api.velo-client.com (" + e.getMessage() + ")");
+			return new CompletableLink(null, "Can't reach api.qrx.invalid (" + e.getMessage() + ")");
 		}
 	}
 

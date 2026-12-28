@@ -170,7 +170,7 @@ pub fn identify(file_name: &str) -> Result<SchematicMatch> {
     Ok(SchematicMatch::default())
 }
 
-// ---- Velo's community schematics (`/v1/schematics` on the Velo server) ----
+// ---- QRX_'s community schematics (`/v1/schematics` on the QRX_ server) ----
 
 /// One shared schematic.
 #[derive(Clone, Debug, Default, Deserialize)]
@@ -187,10 +187,10 @@ pub struct Shared {
 }
 
 fn community_get(url: &str) -> Result<ureq::http::Response<ureq::Body>> {
-    let response = download::agent(Duration::from_secs(20)).get(url).header("User-Agent", USER_AGENT).call().context("Couldn't reach Velo")?;
+    let response = download::agent(Duration::from_secs(20)).get(url).header("User-Agent", USER_AGENT).call().context("Couldn't reach QRX_")?;
     let status = response.status().as_u16();
     if status >= 400 {
-        bail!("HTTP {status} from Velo");
+        bail!("HTTP {status} from QRX_");
     }
     Ok(response)
 }
@@ -210,7 +210,7 @@ pub fn community_preview(base: &str, id: &str) -> Option<Vec<u8>> {
 pub fn community_download(base: &str, shared: &Shared, folder: &Path) -> Result<()> {
     let mut response = community_get(&format!("{base}/v1/schematics/{}/file", modrinth::encode(&shared.id)))?;
     let extension = if shared.format == "litematic" { ".litematic" } else { ".veloschem" };
-    let given = response.headers().get("X-Velo-File-Name").and_then(|v| v.to_str().ok()).unwrap_or(&shared.title).to_string();
+    let given = response.headers().get("X-QRX_-File-Name").and_then(|v| v.to_str().ok()).unwrap_or(&shared.title).to_string();
     let stem: String = given.trim_end_matches(extension).chars().map(|c| if c.is_alphanumeric() || " ._-()".contains(c) { c } else { '_' }).take(80).collect();
     let stem = stem.trim_matches([' ', '.']);
     let name = format!("{}{extension}", if stem.is_empty() { &shared.id } else { stem });

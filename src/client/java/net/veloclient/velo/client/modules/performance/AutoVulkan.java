@@ -167,7 +167,7 @@ public final class AutoVulkan {
 		if (!net.veloclient.velo.client.util.ParkedGame.waiting()) {
 			mark();
 		}
-		Runtime.getRuntime().addShutdownHook(new Thread(AutoVulkan::closed, "Velo Vulkan state"));
+		Runtime.getRuntime().addShutdownHook(new Thread(AutoVulkan::closed, "QRX_ Vulkan state"));
 		return net.minecraft.client.PreferredGraphicsApi.VULKAN;
 	}
 

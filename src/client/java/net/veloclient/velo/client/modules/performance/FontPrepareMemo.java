@@ -1,7 +1,7 @@
 package net.veloclient.velo.client.modules.performance;
 
 /**
- * Velo Turbo - prepared text memo. Every frame the game "prepares" each piece of text again before drawing it: walks
+ * QRX_ Turbo - prepared text memo. Every frame the game "prepares" each piece of text again before drawing it: walks
  * it character by character, resolves every glyph in the font set, applies styles and builds a glyph list
  * ({@code Font.prepareText}). Text in the world - holograms, NPC names, signs - is the same frame after frame, so on a
  * server spawn this was 13% of the render thread (LuckySMP /spawn, 71 text displays, 2026-11-21), with Anti Coords
@@ -14,7 +14,7 @@ package net.veloclient.velo.client.modules.performance;
  * atlas is ever drawn. Off with {@code -Dvelo.textMemo=false} or Turbo off. 26.2+.
  *
  * <p>Text that changes by itself between frames is never replayed either: obfuscated (§k) letters, and the letters of
- * a Name Style (Velo+) - their colour is worked out per glyph while the text is prepared ({@code NameStyleGlyphMixin}),
+ * a Name Style (QRX_+) - their colour is worked out per glyph while the text is prepared ({@code NameStyleGlyphMixin}),
  * so a kept list froze the animation (chat and tab list names stepped every few seconds). Such a line is remembered
  * as "volatile" and prepared normally every frame; every other line still comes from the memo.
  */
@@ -58,7 +58,7 @@ public final class FontPrepareMemo {
 		int b = a ^ 1;
 		long now = ++clock;
 		if (PROFILE && (now & 0x3FFFF) == 0) {
-			net.veloclient.velo.VeloClient.LOGGER.info("Velo text memo: {} hits, {} misses", hits, misses);
+			net.veloclient.velo.VeloClient.LOGGER.info("QRX_ text memo: {} hits, {} misses", hits, misses);
 			hits = 0;
 			misses = 0;
 		}
@@ -142,7 +142,7 @@ public final class FontPrepareMemo {
 		int b = a ^ 1;
 		long now = ++clock;
 		if (PROFILE && (now & 0x3FFFF) == 0) {
-			net.veloclient.velo.VeloClient.LOGGER.info("Velo text memo: {} hits, {} misses", hits, misses);
+			net.veloclient.velo.VeloClient.LOGGER.info("QRX_ text memo: {} hits, {} misses", hits, misses);
 			hits = 0;
 			misses = 0;
 		}

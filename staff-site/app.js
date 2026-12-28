@@ -1,4 +1,4 @@
-/* Velo Staff panel (staff.velo-client.com). Plain JS, no dependencies. Every value from the server goes into the page as text (never innerHTML). */
+/* QRX_ Staff panel (staff.qrx.invalid). Plain JS, no dependencies. Every value from the server goes into the page as text (never innerHTML). */
 "use strict";
 
 const state = { me: null, csrf: null, timers: [], route: "", catalog: null };
@@ -481,7 +481,7 @@ function table(headers, rows, onRow) {
 
 const kindPill = (kind) => h("span", { class: "pill " + (kind === "game" ? "red" : kind === "launcher" ? "blue" : "aqua") }, kind === "game" ? "In game" : kind === "launcher" ? "Launcher" : "Website");
 const initials = (name) => h("span", { class: "avatar", style: "width:28px;height:28px;font-size:12px;border-radius:8px", "aria-hidden": "true" }, (name || "?").slice(0, 1).toUpperCase());
-/** The player's face from their skin (the Velo server fetches and caches it); their initial if that fails. */
+/** The player's face from their skin (the QRX_ server fetches and caches it); their initial if that fails. */
 const playerHead = (uuid, name, size = 28) => /^[0-9a-f]{32}$/.test(uuid || "")
 	? h("img", { class: "head", src: `/v1/skins/${uuid}/head.png`, alt: "", width: size, height: size, style: `width:${size}px;height:${size}px`, loading: "lazy",
 		onerror: (e) => e.target.replaceWith(initials(name)) })
@@ -776,7 +776,7 @@ RENDER.cloaks = async (root) => {
 		if (!root.isConnected) return;
 		subtitle(`${fmt(data.total)} custom cloaks · ${fmt(data.animated)} animated`);
 		const pick = seg([["unreviewed", "To review"], ["animated", "Animated"], ["all", "All"]], filter, (f) => { filter = f; draw(); });
-		body.replaceChildren(card("Custom cloaks", "Uploaded by players (animated ones are Velo+). Keep marks one reviewed; Remove also bans that exact image.", pick,
+		body.replaceChildren(card("Custom cloaks", "Uploaded by players (animated ones are QRX_+). Keep marks one reviewed; Remove also bans that exact image.", pick,
 			h("div", { class: "clip-grid" }, data.capes.length ? data.capes.map((c) => {
 				const keep = h("button", { class: "btn small", type: "button" }, "Keep");
 				const del = h("button", { class: "btn small danger", type: "button" }, "Remove");
@@ -855,7 +855,7 @@ function cloakUploadsPage(root, capeBase) {
 						h("img", { class: "upload-front", src: capeBase + "thumb/" + c.hash, alt: "Front of " + c.name, loading: "lazy", title: "Click to enlarge", onclick: zoom }),
 						h("img", { class: "upload-sheet", src: art, alt: "Texture of " + c.name, loading: "lazy", title: "Click to enlarge", onclick: zoom })),
 					h("div", { class: "clip-meta" },
-						h("div", { class: "row", style: "gap:6px;align-items:center" }, h("b", {}, c.name), c.animated ? h("span", { class: "pill aqua", title: "Animated (Velo+)" }, "✦ Animated") : null, statusPill(c)),
+						h("div", { class: "row", style: "gap:6px;align-items:center" }, h("b", {}, c.name), c.animated ? h("span", { class: "pill aqua", title: "Animated (QRX_+)" }, "✦ Animated") : null, statusPill(c)),
 						h("span", { class: "muted small" }, "by " + c.username + " · " + ago(c.at) + " · " + bytes(c.size) + (c.shared ? " · shared" : " · not shared") + (c.worn ? " · worn by " + fmt(c.worn) : "")),
 						c.status === "rejected" && c.reason ? h("span", { class: "muted small" }, "Reason: " + c.reason) : null,
 						c.reports ? h("div", { class: "notice" }, c.reports + (c.reports === 1 ? " report" : " reports") + (c.reportReasons.filter(Boolean).length ? ": " + c.reportReasons.filter(Boolean).slice(-3).join(" · ") : "")) : null,
@@ -869,7 +869,7 @@ function cloakUploadsPage(root, capeBase) {
 RENDER.uploads = (root) => cloakUploadsPage(root, "/v1/cape/");
 
 
-// ---- Velo Staff: sign-in, setup, pages ----
+// ---- QRX_ Staff: sign-in, setup, pages ----
 
 const RANKS = { helper: 0, mod: 1, admin: 2, manager: 3 };
 const ROLE_NAMES = { helper: "Helper", mod: "Moderator", admin: "Admin", manager: "Manager" };
@@ -1026,9 +1026,9 @@ function qrSvg(text) {
 function authFrame(title, sub, ...body) {
 	state.timers.forEach(clearInterval);
 	state.timers = [];
-	document.title = "Velo Staff";
+	document.title = "QRX_ Staff";
 	$app.replaceChildren(h("main", { class: "login" }, h("div", { class: "login-card" },
-		h("div", { class: "login-brand" }, h("img", { src: "/logo.png", alt: "" }), h("div", {}, h("b", {}, "VELO STAFF"), h("span", {}, "staff.velo-client.com"))),
+		h("div", { class: "login-brand" }, h("img", { src: "/logo.png", alt: "" }), h("div", {}, h("b", {}, "QRX_ STAFF"), h("span", {}, "staff.qrx.invalid"))),
 		title ? h("h1", { class: "auth-title" }, title) : null, sub ? h("p", { class: "auth-sub" }, sub) : null, body)));
 }
 
@@ -1104,10 +1104,10 @@ function renderFirstSignIn(prefill) {
 			err.hidden = false;
 		}
 	});
-	authFrame("Set up your sign-in", "Your Velo launcher proves who you are once. Then you pick a passkey, a password or a pattern for next time.",
+	authFrame("Set up your sign-in", "Your QRX_ launcher proves who you are once. Then you pick a passkey, a password or a pattern for next time.",
 		err, form,
 		h("ol", { class: "steps" },
-			h("li", {}, "Open the Velo launcher and sign in with the account that's on the team."),
+			h("li", {}, "Open the QRX_ launcher and sign in with the account that's on the team."),
 			h("li", {}, "Ask for a code here - it pops up at the top of your launcher."),
 			h("li", {}, "Type it in and choose how you want to sign in.")),
 		h("p", { class: "hint" }, "Already set up somewhere else? Sign out of the staff panel in your launcher first (Profile → Connections → Staff panel). One device per account, so nobody can share a sign-in."),
@@ -1253,7 +1253,7 @@ async function totpDialog(then) {
 function installHint() {
 	if (window.matchMedia("(display-mode: standalone)").matches || navigator.standalone) return null;
 	const ios = /iPhone|iPad/.test(navigator.userAgent);
-	return h("p", { class: "hint install" }, icon("phone"), ios ? "On your iPhone: Share → \"Add to Home Screen\" for a Velo Staff app." : "On your phone: browser menu → \"Install app\" / \"Add to Home screen\" for a Velo Staff app.");
+	return h("p", { class: "hint install" }, icon("phone"), ios ? "On your iPhone: Share → \"Add to Home Screen\" for a QRX_ Staff app." : "On your phone: browser menu → \"Install app\" / \"Add to Home screen\" for a QRX_ Staff app.");
 }
 
 // ---- Shell ----
@@ -1278,7 +1278,7 @@ async function boot() {
 		shell();
 	} catch (e) {
 		if (e.status === 401) renderLogin();
-		else authFrame("Velo Staff", null, errorBox(new Error("The staff panel isn't answering: " + e.message)), h("button", { class: "btn block", onclick: () => boot() }, "Try again"));
+		else authFrame("QRX_ Staff", null, errorBox(new Error("The staff panel isn't answering: " + e.message)), h("button", { class: "btn block", onclick: () => boot() }, "Try again"));
 	}
 }
 
@@ -1291,7 +1291,7 @@ function shell() {
 		for (const [id, label] of visible) nav.append(h("a", { href: "#/" + id, "data-id": id }, icon(id), label, h("span", { class: "nav-badge", "data-badge": id, hidden: true })));
 	}
 	const side = h("aside", { class: "side" },
-		h("div", { class: "brand" }, h("img", { src: "/logo.png", alt: "" }), h("div", {}, h("b", {}, "VELO"), h("small", {}, "Staff panel"))),
+		h("div", { class: "brand" }, h("img", { src: "/logo.png", alt: "" }), h("div", {}, h("b", {}, "QRX_"), h("small", {}, "Staff panel"))),
 		nav,
 		h("div", { class: "side-foot" },
 			h("div", { class: "me" }, playerHead(state.me.uuid, state.me.name, 30), h("div", {}, h("div", {}, state.me.name), rolePill(state.me.role))),
@@ -1334,7 +1334,7 @@ function route(side, main) {
 	const live = h("span", { class: "live", id: "live" }, h("i"), "Live");
 	const body = h("div", { class: "page" });
 	main.replaceChildren(h("header", { class: "top" }, h("div", { style: "display:flex;gap:12px;align-items:center" }, menu, h("div", {}, h("h1", {}, TITLES[page]), h("p", { id: "subtitle" }, ""))), live), body);
-	document.title = TITLES[page] + " · Velo Staff";
+	document.title = TITLES[page] + " · QRX_ Staff";
 	Promise.resolve(RENDER[page](body)).catch((e) => { if (e.status !== 401) body.replaceChildren(errorBox(e)); });
 }
 
@@ -1378,7 +1378,7 @@ RENDER.overview = async (root) => {
 		rest.replaceChildren(h("div", { class: "grid cols-2" },
 			card("Needs a look", "Tap one to start", null, h("div", { class: "todo" }, todo.map(([href, label, n]) =>
 				h("a", { class: "todo-row", href }, h("span", {}, label), h("span", { class: "pill " + (n ? "warn" : "good") }, n ? fmt(n) + " open" : "All clear"))))),
-			card("Latest tickets", t ? "From the Velo Discord" : "The Discord bot isn't answering", h("a", { class: "btn small", href: "#/tickets" }, "Open"),
+			card("Latest tickets", t ? "From the QRX_ Discord" : "The Discord bot isn't answering", h("a", { class: "btn small", href: "#/tickets" }, "Open"),
 				tickets.length ? h("div", { class: "todo" }, tickets.slice(0, 5).map((x) => h("a", { class: "todo-row", href: "#/tickets?id=" + x.id },
 					h("span", {}, (x.emoji ? x.emoji + " " : "") + "#" + String(x.number).padStart(4, "0") + " · " + x.subject),
 					h("span", { class: "muted small" }, ago(x.lastMessageAt))))) : h("p", { class: "muted" }, "No open tickets"))));
@@ -1585,7 +1585,7 @@ async function openBugReport(id, reload) {
 	const send = h("button", { class: "btn primary", type: "button", disabled: !r.canAsk }, "Ask the player");
 	const thread = h("div", { class: "msgs flat" });
 	const drawThread = (list, unread) => thread.replaceChildren(...(list.length ? list.map((m) => h("div", { class: "msg" + (m.from === "player" ? " flagged" : "") },
-		h("div", { class: "msg-body" }, h("div", { class: "msg-head" }, h("b", {}, m.from === "player" ? (m.name || r.username || "Player") : (m.name || "Velo team")),
+		h("div", { class: "msg-body" }, h("div", { class: "msg-head" }, h("b", {}, m.from === "player" ? (m.name || r.username || "Player") : (m.name || "QRX_ team")),
 			h("span", { class: "muted small" }, when(m.at))), h("div", { class: "msg-text" }, m.text))))
 		: [h("p", { class: "muted" }, "No questions yet.")]),
 		unread ? h("p", { class: "muted small" }, "Not opened by the player yet.") : "");
@@ -1626,7 +1626,7 @@ RENDER.players = async (root) => {
 	const out = h("div", { class: "stack" });
 	const form = h("form", { class: "row search-row" }, input, go);
 	form.addEventListener("submit", (e) => { e.preventDefault(); if (input.value.trim()) lookup(input.value.trim()); });
-	root.append(card("Look up a player", "Anyone who ever used Velo Client", null, form), out);
+	root.append(card("Look up a player", "Anyone who ever used QRX_ Client", null, form), out);
 	subtitle(rank() >= 2 ? "Look up, censor cloaks, ban and block" : "Look up, censor cloaks and block");
 	async function lookup(target) {
 		history.replaceState(null, "", "#/players?q=" + encodeURIComponent(target));
@@ -1681,7 +1681,7 @@ function playerCard(p, refresh) {
 }
 
 function banDialog(p, refresh) {
-	const services = [["friends", "Friends & messages"], ["parties", "Parties"], ["voice", "Party voice chat"], ["capes", "Custom cloaks"], ["network", "Whole Velo Network (sign-in refused)"]];
+	const services = [["friends", "Friends & messages"], ["parties", "Parties"], ["voice", "Party voice chat"], ["capes", "Custom cloaks"], ["network", "Whole QRX_ Network (sign-in refused)"]];
 	const checks = services.map(([v, l]) => h("label", { class: "check" }, h("input", { type: "checkbox", value: v, checked: v !== "network" && v !== "capes" }), l));
 	const days = h("select", {}, [[1, "1 day"], [3, "3 days"], [7, "7 days"], [30, "30 days"], [0, "Permanent"]].map(([d, l]) => h("option", { value: d, selected: d === 7 }, l)));
 	const reason = h("input", { placeholder: "Reason (the player sees it)", maxlength: 200 });
@@ -1806,7 +1806,7 @@ RENDER.team = async (root) => {
 		});
 		const dlg = dialog(m ? "Level of " + m.name : "Add to the team", [
 			m ? null : name, pick,
-			h("p", { class: "muted small", style: "margin:0" }, "They need their Minecraft account linked on the Velo Discord. Managers can be given or taken only by the owner."),
+			h("p", { class: "muted small", style: "margin:0" }, "They need their Minecraft account linked on the QRX_ Discord. Managers can be given or taken only by the owner."),
 		], [ok]);
 	}
 };
@@ -1832,7 +1832,7 @@ RENDER.account = async (root) => {
 	}));
 	const addKey = h("button", { class: "btn primary", type: "button", hidden: !window.PublicKeyCredential }, icon("key"), "Add passkey on this device");
 	addKey.onclick = async () => {
-		try { await busy(addKey, passkeyAdd); toast("Passkey added"); reload(); } catch (x) { if (x.name === "InvalidStateError") toast("This device already has a passkey for Velo Staff", "err"); }
+		try { await busy(addKey, passkeyAdd); toast("Passkey added"); reload(); } catch (x) { if (x.name === "InvalidStateError") toast("This device already has a passkey for QRX_ Staff", "err"); }
 	};
 	const method = (label, on, setLabel, set, kind) => {
 		const remove = h("button", { class: "btn small ghost", type: "button", hidden: !on }, "Remove");

@@ -24,7 +24,7 @@ final class MapEngine {
 
 	private static final ThreadPoolExecutor WORKER = new ThreadPoolExecutor(1, 1, 0L, TimeUnit.MILLISECONDS,
 			new LinkedBlockingQueue<>(), r -> {
-				Thread t = new Thread(r, "Velo map");
+				Thread t = new Thread(r, "QRX_ map");
 				t.setDaemon(true);
 				t.setPriority(Thread.MIN_PRIORITY + 1);
 				return t;
@@ -72,7 +72,7 @@ final class MapEngine {
 				try {
 					job.run();
 				} catch (RuntimeException e) {
-					VeloLegacy.LOGGER.warn("Velo: a map job failed", e);
+					VeloLegacy.LOGGER.warn("QRX_: a map job failed", e);
 				}
 			});
 		}

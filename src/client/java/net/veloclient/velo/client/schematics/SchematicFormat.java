@@ -26,7 +26,7 @@ public enum SchematicFormat {
 		}
 	},
 	/** Redstone Mode's own format (Save in Redstone Mode) - always available, it's built in. */
-	VELO("Velo", "velo-client", ".veloschem") {
+	QRX_("QRX_", "velo-client", ".veloschem") {
 		@Override
 		public Path folder() {
 			return FabricLoader.getInstance().getGameDir().resolve("schematics").resolve("velo");

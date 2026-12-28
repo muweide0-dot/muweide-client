@@ -14,7 +14,7 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 /**
- * Velo+ Customize: the pause menu's own blur strength - only while the pause menu is open, never written to the
+ * QRX_+ Customize: the pause menu's own blur strength - only while the pause menu is open, never written to the
  * player's options (their menu blur everywhere else stays what they set).
  */
 //? if <26.1 {

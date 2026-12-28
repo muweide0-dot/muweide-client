@@ -345,7 +345,7 @@ final class StudioWorld {
 			} finally {
 				picking = false;
 			}
-		}, "Velo Studio file window");
+		}, "QRX_ Studio file window");
 		t.setDaemon(true);
 		t.start();
 	}

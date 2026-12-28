@@ -591,7 +591,7 @@ pub fn jvm_args(plan: &Plan, java_feature: u32) -> Vec<String> {
         }
         add("-XX:+ExplicitGCInvokesConcurrent");
         // Looking for classes to unload stops the game in every marking cycle (a cycle a second on a tight heap): 5.9 ms on
-        // average and 17 ms at worst with Velo alone, 20-30 ms in big packs (BUG-197, BUG-198); 0.5 ms without it. The game
+        // average and 17 ms at worst with QRX_ alone, 20-30 ms in big packs (BUG-197, BUG-198); 0.5 ms without it. The game
         // hardly ever drops classes. A full metaspace would now mean a full collection, hence the 512 MB above.
         add("-XX:-ClassUnloadingWithConcurrentMark");
     }

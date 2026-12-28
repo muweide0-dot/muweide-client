@@ -22,12 +22,12 @@ const AREAS: [&str; 12] = [
     "Title Screen",
     "HUD & Modules",
     "Cosmetics",
-    "Velo+",
+    "QRX_+",
     "Performance",
     "Clips & Rewind",
     "Friends & Party",
     "Store",
-    "Velo World",
+    "QRX_ World",
     "Installer & Updates",
 ];
 
@@ -263,11 +263,11 @@ pub fn page(ui: &mut Ui, item: Option<(&str, &str)>, on_sent: Rc<dyn Fn(&mut Ui)
             let _ = handle;
         });
     }
-    let clips = window::button(ui, "Add a Velo clip", false);
+    let clips = window::button(ui, "Add a QRX_ clip", false);
     {
         let (files, changed) = (files.clone(), chips_changed.clone());
         ui.on_action(clips, move |ui, _| {
-            let mut chooser = FileChooser::new("Your Velo clips");
+            let mut chooser = FileChooser::new("Your QRX_ clips");
             if let Some(dir) = window::clips_folder() {
                 chooser = chooser.initial_directory(dir);
             }

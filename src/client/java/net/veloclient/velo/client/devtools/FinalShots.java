@@ -49,7 +49,7 @@ final class FinalShots {
 		shot(client, "confirm");
 		add(1, () -> {
 			String unknown = net.veloclient.velo.client.gui.store.PurchaseConfirm.message(false, 500, -1);
-			log("unknown balance says only the price: " + unknown, unknown.equals("This costs 500 Velo Coins."));
+			log("unknown balance says only the price: " + unknown, unknown.equals("This costs 500 QRX_ Coins."));
 			log("confirm is a popup", client.currentScreen instanceof net.veloclient.velo.client.gui.window.VeloPopup);
 		});
 		add(5, () -> client.setScreen(null));

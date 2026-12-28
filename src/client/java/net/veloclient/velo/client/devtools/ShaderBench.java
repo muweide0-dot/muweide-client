@@ -3,7 +3,7 @@ package net.veloclient.velo.client.devtools;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 
 /**
- * Dev-only Velo Shaders look and cost check ({@code -Dvelo.shaderBench=true}, singleplayer, on a COPY of a world):
+ * Dev-only QRX_ Shaders look and cost check ({@code -Dvelo.shaderBench=true}, singleplayer, on a COPY of a world):
  * <ul>
  * <li>{@code -Dvelo.sbScenes=name:x,y,z,yaw,pitch,time;...} - fixed camera spots (spectator, HUD hidden, FOV 70);</li>
  * <li>{@code -Dvelo.sbSceneCmds.<scene>=cmd|cmd} - commands run at the camera after the scene's teleport (relative/local coordinates;
@@ -107,7 +107,7 @@ public final class ShaderBench {
 							continue;
 						}
 						if (c.trim().startsWith("!waypoint:")) {
-							// !waypoint:<dx>:<dz> - a Velo waypoint (beam drawn through walls = the always-on-top pass, VELO-253)
+							// !waypoint:<dx>:<dz> - a QRX_ waypoint (beam drawn through walls = the always-on-top pass, QRX_-253)
 							String[] a = c.trim().split(":");
 							var p = client.player;
 							String world = net.veloclient.velo.client.waypoints.WaypointManager.currentWorldKey();
@@ -241,7 +241,7 @@ public final class ShaderBench {
 			}
 			config = config.substring(0, bang);
 		}
-		// "<config>#n": a fixed Velo Shaders A/B phase (cost split), see VeloShadersModule.forceAbPhase
+		// "<config>#n": a fixed QRX_ Shaders A/B phase (cost split), see VeloShadersModule.forceAbPhase
 		int hash = config.indexOf('#');
 		net.veloclient.velo.client.modules.rendering.VeloShadersModule.forceAbPhase(hash < 0 ? -1 : Integer.parseInt(config.substring(hash + 1)));
 		if (hash >= 0) {
@@ -267,7 +267,7 @@ public final class ShaderBench {
 				net.veloclient.velo.client.modules.rendering.ShaderPackTerrain.packState = "loading";
 			}
 			lastPack = packName + partial;
-			// pack=<folder or zip in shaderpacks/>[+partial]: the experimental Shader Packs module instead of Velo Shaders
+			// pack=<folder or zip in shaderpacks/>[+partial]: the experimental Shader Packs module instead of QRX_ Shaders
 			var packs = net.veloclient.velo.module.ModuleRegistry.get("shader-packs");
 			if (packs.isEmpty()) {
 				log("no shader-packs module (not a dev build?)");
@@ -299,7 +299,7 @@ public final class ShaderBench {
 			}
 			choice(packs.get(), "Pack", p[0]);
 			packs.get().setEnabled(true);
-			// on[0] = Velo Shaders on: a Velo config after a pack turns them on again (which turns the pack off)
+			// on[0] = QRX_ Shaders on: a QRX_ config after a pack turns them on again (which turns the pack off)
 			on[0] = false;
 			return;
 		}

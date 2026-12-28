@@ -9,7 +9,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 *///?}
 
 /**
- * Velo Turbo (26.1+): lookup half of the per-player skin memo ({@link net.veloclient.velo.client.util.PlayerSkinMemo}).
+ * QRX_ Turbo (26.1+): lookup half of the per-player skin memo ({@link net.veloclient.velo.client.util.PlayerSkinMemo}).
  * Priority 500: runs before every other mod's getSkin hook, and a hit skips them all. The store half is
  * {@link TurboSkinMemoStoreMixin} (priority 5000: sees the answer after all of them).
  */

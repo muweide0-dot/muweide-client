@@ -16,7 +16,7 @@ import java.util.Map;
 import java.util.WeakHashMap;
 
 /**
- * The 0.9.7 menu look shared by the title screen and the pause menu (and the redesigned Velo screens): Sora for
+ * The 0.9.7 menu look shared by the title screen and the pause menu (and the redesigned QRX_ screens): Sora for
  * headings, Inter for text, JetBrains Mono for numbers and keys; graphite glass panels with a hairline edge; the
  * theme accent only for what's primary or active. Same tokens as the launcher.
  */
@@ -56,7 +56,7 @@ public final class MenuKit {
 
 	// ---- Colours ----
 
-	/** Velo+ Customize: an accent for the screen being drawn (0xRRGGBB), -1 for the theme's. Set and cleared around one render. */
+	/** QRX_+ Customize: an accent for the screen being drawn (0xRRGGBB), -1 for the theme's. Set and cleared around one render. */
 	public static int accentOverride = -1;
 
 	public static int accent() {
@@ -111,7 +111,7 @@ public final class MenuKit {
 		return font(s, Identifier.of("velo-client", "menu_title"));
 	}
 
-	/** {@code s} in any Velo font by its id path (e.g. {@code dr_r_5}). */
+	/** {@code s} in any QRX_ font by its id path (e.g. {@code dr_r_5}). */
 	public static Text inFont(String s, String fontPath) {
 		return font(s, Identifier.of("velo-client", fontPath));
 	}
@@ -124,15 +124,15 @@ public final class MenuKit {
 		return font(s, UI_BOLD);
 	}
 
-	/** {@code text} (a vanilla button label, any language) in the given Velo font, keeping its words. */
+	/** {@code text} (a vanilla button label, any language) in the given QRX_ font, keeping its words. */
 	public static Text restyle(Text text, boolean bold) {
 		return font(plainLabel(text.getString(), ""), bold ? UI_BOLD : UI);
 	}
 
 	/**
-	 * A vanilla button label as plain words for Velo's own menus. Server resource packs re-word vanilla's buttons with
+	 * A vanilla button label as plain words for QRX_'s own menus. Server resource packs re-word vanilla's buttons with
 	 * private-use characters that their pack draws as pictures (a logo above "Back to Game", info boxes under
-	 * "Disconnect"), placed for vanilla's layout - in Velo's menus they landed in the wrong places (VELO-185). Those
+	 * "Disconnect"), placed for vanilla's layout - in QRX_'s menus they landed in the wrong places (QRX_-185). Those
 	 * characters are dropped; when no words are left, {@code fallback} is used instead.
 	 */
 	public static String plainLabel(String label, String fallback) {
@@ -173,7 +173,7 @@ public final class MenuKit {
 	}
 	*///?}
 
-	/** {@code s} / {@code text} in one of Velo's fonts by name ("hud_sora", "ui_bold"...), keeping the text's own styling. */
+	/** {@code s} / {@code text} in one of QRX_'s fonts by name ("hud_sora", "ui_bold"...), keeping the text's own styling. */
 	public static Text inNamedFont(String s, String fontPath) {
 		return font(s, Identifier.of("velo-client", fontPath));
 	}
@@ -365,7 +365,7 @@ public final class MenuKit {
 	/** A glass card: dark translucent fill and a hairline edge (no drop shadow: it read as dirt over the world). */
 	/** When set (the pause menu, while it draws), every panel's rect is collected here - the blur goes behind them. */
 	public static java.util.List<int[]> panelSink;
-	/** The pause menu's slide-in offset while it draws a column: the blur behind a panel follows the panel (VELO-183). */
+	/** The pause menu's slide-in offset while it draws a column: the blur behind a panel follows the panel (QRX_-183). */
 	public static int sinkOffsetX;
 
 	/** A navigation row in the title screen's glass: a faint fill and a light along its top edge. */
@@ -388,7 +388,7 @@ public final class MenuKit {
 	}
 
 	public static void panel(DrawContext context, int x, int y, int w, int h, int radius) {
-		// only while the pause menu is the open screen: the sink stays set after it, and every Velo screen opened from it
+		// only while the pause menu is the open screen: the sink stays set after it, and every QRX_ screen opened from it
 		// (the Locker...) kept adding its panels every frame - back in the menu thousands were frosted at once and the
 		// game froze (reported 2026-11-28)
 		if (panelSink != null && panelSink.size() < 64 && net.veloclient.velo.client.util.ClientCompat.currentScreen()

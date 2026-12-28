@@ -2,11 +2,11 @@ package net.veloclient.velo.devbuild.mixin;
 
 import org.spongepowered.asm.mixin.Mixin;
 
-// Velo Rewind backgrounds: no chests, signs, beds ... when the terrain is hidden (green screen).
+// QRX_ Rewind backgrounds: no chests, signs, beds ... when the terrain is hidden (green screen).
 //? if >=1.21.11 && <26.1 {
 import org.spongepowered.asm.mixin.Mixin;
 
-// Velo Rewind backgrounds: no chests, signs, beds ... when the terrain is hidden (green screen).
+// QRX_ Rewind backgrounds: no chests, signs, beds ... when the terrain is hidden (green screen).
 @Mixin(net.minecraft.client.render.block.entity.BlockEntityRenderManager.class)
 public abstract class RewindBlockEntityMixin {
 

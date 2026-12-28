@@ -2,7 +2,7 @@ package net.veloclient.velo.client.devtools;
 
 /**
  * Dev tool ({@code -Dvelo.hudCensus=true}, 26.2+): counts, right before the GUI pass of every frame, how many crosshair and
- * vignette elements the frame's GUI state holds and which HUD path built it (live / Velo replay / Velo record, Gnetum
+ * vignette elements the frame's GUI state holds and which HUD path built it (live / QRX_ replay / QRX_ record, Gnetum
  * caching or not). A crosshair drawn 0 or 2 times (2 = the inverting blend cancels itself out) or a vignette drawn 0 or
  * 2 times is exactly a one-frame flicker - this finds it without pixel readbacks, at any frame rate. Logs a summary
  * every two seconds and the first odd frames.

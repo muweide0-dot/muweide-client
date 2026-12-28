@@ -95,7 +95,7 @@ public final class StorageRecipes {
 			} finally {
 				loading = false;
 			}
-		}, "Velo storage recipes");
+		}, "QRX_ storage recipes");
 		thread.setDaemon(true);
 		thread.start();
 	}

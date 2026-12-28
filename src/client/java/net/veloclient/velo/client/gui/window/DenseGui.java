@@ -5,8 +5,8 @@ import net.minecraft.client.gui.screen.Screen;
 import net.veloclient.velo.client.util.ClientCompat;
 
 /**
- * Velo windows render one or two GUI scales finer than the rest of the game when the GUI scale is
- * big (Auto on 1440p is 4: a Velo window would get only 640x360 units and look like chunky
+ * QRX_ windows render one or two GUI scales finer than the rest of the game when the GUI scale is
+ * big (Auto on 1440p is 4: a QRX_ window would get only 640x360 units and look like chunky
  * buttons) - the launcher's density instead. Everything stays integer-crisp: the window is drawn
  * at an effective scale {@code e < guiScale} (fonts pick their {@code _e} atlas), the screen gets
  * the matching larger size in {@link VeloWindow#init()}, mouse positions are divided by
@@ -15,7 +15,7 @@ import net.veloclient.velo.client.util.ClientCompat;
  */
 public final class DenseGui {
 
-	/** The smallest virtual size a Velo window space should still have. */
+	/** The smallest virtual size a QRX_ window space should still have. */
 	private static final int MIN_WIDTH = 1000;
 	private static final int MIN_HEIGHT = 560;
 	/** Below this (at scale 2) a window would get cramped: then no dense mode at all. */
@@ -28,7 +28,7 @@ public final class DenseGui {
 	private DenseGui() {
 	}
 
-	/** The scale Velo windows render at: the largest one below the GUI scale that still leaves room, else the GUI scale. */
+	/** The scale QRX_ windows render at: the largest one below the GUI scale that still leaves room, else the GUI scale. */
 	public static int effectiveScale() {
 		int scale = ClientCompat.guiScale();
 		//? if <1.21.5 {
@@ -55,7 +55,7 @@ public final class DenseGui {
 		return ClientCompat.guiScale() / (float) effectiveScale();
 	}
 
-	/** True while a Velo window is open and drawn denser than the GUI scale. */
+	/** True while a QRX_ window is open and drawn denser than the GUI scale. */
 	public static boolean active() {
 		Screen screen = ClientCompat.currentScreen();
 		return screen instanceof VeloWindow && effectiveScale() < ClientCompat.guiScale();

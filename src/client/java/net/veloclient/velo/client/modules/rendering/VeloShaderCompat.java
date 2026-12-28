@@ -1,7 +1,7 @@
 package net.veloclient.velo.client.modules.rendering;
 
 /**
- * Velo Shaders: what differs between Minecraft 26.2 and 26.3 - 26.3 draws through render passes the caller opens
+ * QRX_ Shaders: what differs between Minecraft 26.2 and 26.3 - 26.3 draws through render passes the caller opens
  * (no more output overrides), takes explicit target formats, keeps the sky colour as a vector and can say itself
  * whether a post chain is loaded. Everything else in the shader code is the same on both.
  */
@@ -44,11 +44,11 @@ package net.veloclient.velo.client.modules.rendering;
 				return;
 			}
 			//? if >=26.4 {
-			/^var pass = com.mojang.blaze3d.systems.RenderSystem.getDevice().createCommandEncoder().createRenderPass(() -> "Velo shadow entities",
+			/^var pass = com.mojang.blaze3d.systems.RenderSystem.getDevice().createCommandEncoder().createRenderPass(() -> "QRX_ shadow entities",
 					net.minecraft.client.renderer.RenderPassLayouts.COLOR_DEPTH, target.getColorTextureView(), java.util.Optional.empty(),
 					target.getDepthTextureView(), java.util.OptionalDouble.empty());
 			^///?} else {
-			var pass = com.mojang.blaze3d.systems.RenderSystem.getDevice().createCommandEncoder().createRenderPass(() -> "Velo shadow entities",
+			var pass = com.mojang.blaze3d.systems.RenderSystem.getDevice().createCommandEncoder().createRenderPass(() -> "QRX_ shadow entities",
 					target.getColorTextureView(), java.util.Optional.empty(), target.getDepthTextureView(), java.util.OptionalDouble.empty());
 			//?}
 			try {
@@ -101,7 +101,7 @@ package net.veloclient.velo.client.modules.rendering;
 			return configs != null && configs.postChains().containsKey(id);
 		} catch (ReflectiveOperationException | RuntimeException e) {
 			reflectionFailed = true;
-			net.veloclient.velo.VeloClient.LOGGER.warn("Velo Shaders: can't read the shader manager's state", e);
+			net.veloclient.velo.VeloClient.LOGGER.warn("QRX_ Shaders: can't read the shader manager's state", e);
 			return true;
 		}
 	}
@@ -121,7 +121,7 @@ package net.veloclient.velo.client.modules.rendering;
 	}
 }
 *///?} else if >=26.1 {
-/*// 26.1: Velo Shaders' screen passes (VeloShaderPasses) ask whether a chain is loaded, as on 26.2
+/*// 26.1: QRX_ Shaders' screen passes (VeloShaderPasses) ask whether a chain is loaded, as on 26.2
 public final class VeloShaderCompat {
 
 	private VeloShaderCompat() {
@@ -153,13 +153,13 @@ public final class VeloShaderCompat {
 			return configs != null && configs.postChains().containsKey(id);
 		} catch (ReflectiveOperationException | RuntimeException e) {
 			reflectionFailed = true;
-			net.veloclient.velo.VeloClient.LOGGER.warn("Velo Shaders: can't read the shader manager's state", e);
+			net.veloclient.velo.VeloClient.LOGGER.warn("QRX_ Shaders: can't read the shader manager's state", e);
 			return !net.veloclient.velo.client.util.ClientCompat.reloadingResources();
 		}
 	}
 }
 *///?} else if >=1.21.11 {
-// 1.21.11: the shader loader's names are obfuscated at runtime - a chain counts as loaded when Velo Shaders' pack is
+// 1.21.11: the shader loader's names are obfuscated at runtime - a chain counts as loaded when QRX_ Shaders' pack is
 // selected and no reload runs (the pack's chains load with it)
 public final class VeloShaderCompat {
 

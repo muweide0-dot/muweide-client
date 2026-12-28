@@ -1,5 +1,5 @@
 {
-  "title": "Velo Client 0.8.4: World Map, Skins & a lot more",
+  "title": "QRX_ Client 0.8.4: World Map, Skins & a lot more",
   "summary": "A full world map, a skin changer with 3D previews, Shulker Preview, Better F3, spawn & simulation radius spheres, news and polls in the launcher, and one-click bug reports.",
   "tag": "Update",
   "version": "0.8.4",
@@ -40,7 +40,7 @@
     },
     {
       "type": "text",
-      "text": "Save skins by **username, UUID or PNG** and switch with one click - in the launcher (profile page) or in game under *Options > Skin Customization > Velo Skins*. Every skin is shown in 3D, and your current skin is always the first card."
+      "text": "Save skins by **username, UUID or PNG** and switch with one click - in the launcher (profile page) or in game under *Options > Skin Customization > QRX_ Skins*. Every skin is shown in 3D, and your current skin is always the first card."
     },
     {
       "type": "image",
@@ -99,9 +99,9 @@
         "**Hitbox Visualizer** - separate colors for players, hostile mobs, passive mobs, projectiles and items",
         "**New R-Shift menu** - every feature in one tidy menu, with Edit HUD Layout right next to search",
         "**Custom advancements screen** - tree and list view, search and progress per tab",
-        "**Velo screens** - switch the Velo Advancements, Controls or Statistics screens back to vanilla in Settings",
+        "**QRX_ screens** - switch the QRX_ Advancements, Controls or Statistics screens back to vanilla in Settings",
         "**Mouse Buttons** - the mouse style now shows middle clicks, with your CPS right inside each button",
-        "**Mod browser hints** - mods whose feature Velo already has (world maps, auto reconnect, shulker tooltips, zoom...) are marked \"Built into Velo\""
+        "**Mod browser hints** - mods whose feature QRX_ already has (world maps, auto reconnect, shulker tooltips, zoom...) are marked \"Built into QRX_\""
       ]
     },
     {
@@ -151,7 +151,7 @@
     {
       "type": "callout",
       "style": "success",
-      "text": "Update through the Velo launcher - your settings and HUD layout carry over."
+      "text": "Update through the QRX_ launcher - your settings and HUD layout carry over."
     }
   ]
 }

@@ -1,4 +1,4 @@
-/* The web Store: sign in with Microsoft (or a code from the launcher), buy with Velo Coins, coin packs and Velo+ through Tebex. */
+/* The web Store: sign in with Microsoft (or a code from the launcher), buy with QRX_ Coins, coin packs and QRX_+ through Tebex. */
 "use strict";
 (() => {
 	const { el, $, $$, cosmeticArt, observeReveals } = window.velo;
@@ -129,13 +129,13 @@
 		const codeForm = el("form", { style: "display:grid;gap:12px" }, el("label", { class: "field" }, "The 6-digit code from your launcher", input), submit);
 		const launcherBox = el("div", { class: "signin-launcher", hidden: true },
 			el("div", { class: "signin-step" }, el("b", {}, "1 · Get a code"),
-				el("p", { class: "small" }, "Open the Velo launcher (or keep it open) and send the code there - it pops up right away."),
+				el("p", { class: "small" }, "Open the QRX_ launcher (or keep it open) and send the code there - it pops up right away."),
 				sendForm, sent,
 				el("p", { class: "mono", style: "font-size:12px" }, "Or in the launcher: Settings › Account › Website sign-in › Get a code.")),
 			el("div", { class: "signin-step" }, el("b", {}, "2 · Type it here"), codeForm));
 		const msButton = el("button", { class: "btn btn-lg ms-btn", type: "button" }, msLogo(), "Sign in with Microsoft");
 		const msBox = el("div", { class: "signin-ms" }, msButton,
-			el("p", { class: "small" }, "Use the Microsoft account you play Minecraft with. You sign in on Microsoft's own page - Velo never sees your password."));
+			el("p", { class: "small" }, "Use the Microsoft account you play Minecraft with. You sign in on Microsoft's own page - QRX_ never sees your password."));
 		const toLauncher = el("button", { class: "link-btn", type: "button" }, "Sign in with the launcher instead");
 		const showLauncher = () => {
 			launcherBox.hidden = false;
@@ -243,7 +243,7 @@
 			store.wallet = null;
 		}
 		try {
-			// Velo+ status says whether this account can still start the free trial (never had Velo+).
+			// QRX_+ status says whether this account can still start the free trial (never had QRX_+).
 			store.plusStatus = await api("/v1/plus/status");
 		} catch (e) {
 			store.plusStatus = null;
@@ -260,7 +260,7 @@
 		}
 		const w = store.wallet;
 		box.replaceChildren(
-			el("span", { class: "coins", title: "Your Velo Coins" }, coins(w.balance)),
+			el("span", { class: "coins", title: "Your QRX_ Coins" }, coins(w.balance)),
 			el("button", { class: "who", type: "button", title: "Account", onclick: openAccount },
 				head(store.uuid || store.username, 32),
 				store.username, w.plus ? el("span", { class: "plus-badge", style: "padding:2px 6px;font-size:10px" }, "+") : null));
@@ -274,7 +274,7 @@
 		const out = el("button", { class: "btn", type: "button" }, "Sign out");
 		const d = dialog(el("div", { class: "dlg-pad" },
 			el("div", { style: "display:flex;gap:14px;align-items:center" }, head(store.uuid || store.username, 56), el("h2", {}, store.username)),
-			el("p", {}, `${coins(w.balance)} Velo Coins · ${owned.length} items` + (w.plus ? ` · Velo+ until ${new Date(w.plusUntil).toLocaleDateString()}` : "")),
+			el("p", {}, `${coins(w.balance)} QRX_ Coins · ${owned.length} items` + (w.plus ? ` · QRX_+ until ${new Date(w.plusUntil).toLocaleDateString()}` : "")),
 			owned.length ? el("div", { class: "items", style: "grid-template-columns:repeat(auto-fill,minmax(130px,1fr))" }, owned.map((i) => itemCard(i, 7))) : el("p", {}, "Nothing yet - everything you buy shows up in the Locker in game and in the launcher."),
 			el("div", { class: "detail-actions" }, out)), false);
 		out.addEventListener("click", () => { signOut(); d.close(); toast("Signed out"); });
@@ -430,9 +430,9 @@
 			item.availableUntil ? el("p", { class: "mono" }, "Leaves the Store " + new Date(item.availableUntil).toLocaleDateString()) : null,
 			el("div", { class: "detail-actions" }, buy, gift),
 			el("p", { class: "mono", style: "font-size:12px" }, killFx ? "Plays where your kills fall, with its own sound. Cosmetic only - no gameplay advantage."
-				: pet ? "Follows you, does tricks, sits on your shoulder - and you can ride it. Every Velo player sees it. Cosmetic only - no gameplay advantage."
-				: shield ? "A skin for the shield you hold and block with. Every Velo player sees it. Cosmetic only - no gameplay advantage."
-				: "Every Velo player sees it on you. Cosmetic only - no gameplay advantage."), credit)));
+				: pet ? "Follows you, does tricks, sits on your shoulder - and you can ride it. Every QRX_ player sees it. Cosmetic only - no gameplay advantage."
+				: shield ? "A skin for the shield you hold and block with. Every QRX_ player sees it. Cosmetic only - no gameplay advantage."
+				: "Every QRX_ player sees it on you. Cosmetic only - no gameplay advantage."), credit)));
 		d.addEventListener("close", () => {
 			if (viewer) viewer.dispose();
 			if (music) music.pause();
@@ -474,7 +474,7 @@
 		let t = 0;
 		to.addEventListener("input", () => { clearTimeout(t); t = setTimeout(() => { if (/^[A-Za-z0-9_]{3,16}$/.test(to.value.trim())) face.replaceChildren(head(to.value.trim(), 36)); }, 450); });
 		const form = el("form", { class: "dlg-pad" }, el("h2", {}, "Gift " + item.name),
-			el("p", {}, "It goes straight to their Locker. They need to have used Velo Client before."),
+			el("p", {}, "It goes straight to their Locker. They need to have used QRX_ Client before."),
 			el("label", { class: "field" }, "Minecraft name", el("span", { class: "send-row", style: "grid-template-columns:auto 1fr" }, face, to)), err, send);
 		const d = dialog(form, true);
 		form.addEventListener("submit", async (e) => {
@@ -587,7 +587,7 @@
 				buy));
 	}
 
-	// Partner codes: ?code=XYZ links or typed in; a valid one takes a few percent off every coin pack (never Velo+).
+	// Partner codes: ?code=XYZ links or typed in; a valid one takes a few percent off every coin pack (never QRX_+).
 	const CODE_KEY = "velo.partnerCode";
 	function storedCode() {
 		try { return localStorage.getItem(CODE_KEY); } catch { return null; }
@@ -668,7 +668,7 @@
 				i === 2 ? el("span", { class: "plus-badge", style: "font-size:11px;padding:4px 8px" }, "MOST POPULAR") : null,
 				el("i", { class: "coin-dot", style: "width:34px;height:34px" }),
 				el("span", { class: "big" }, coins(pack.coins + (pack.bonus || 0))),
-				pack.bonus ? el("span", { class: "bonus" }, "+" + coins(pack.bonus) + " bonus") : el("span", { class: "kind" }, "Velo Coins"),
+				pack.bonus ? el("span", { class: "bonus" }, "+" + coins(pack.bonus) + " bonus") : el("span", { class: "kind" }, "QRX_ Coins"),
 				sale && pack.fullPrice ? el("span", { class: "sale-ribbon" }, "-" + sale.percent + "%") : null,
 				el("span", { class: "kind" }, sale && pack.fullPrice ? [el("s", { class: "sale-was" }, money.format(pack.fullPrice)), el("span", { class: "sale-now" }, money.format(pack.price))]
 					: percent ? [el("s", {}, money.format(pack.price)), " ", el("span", { class: "code-price" }, money.format(priceOf(pack)))] : money.format(pack.price)), b);
@@ -705,7 +705,7 @@
 		const trialDays = (plus && plus.trialDays) || 0;
 		const trial = store.plusStatus && store.plusStatus.trialAvailable;
 		if (w && w.plus) {
-			btn.textContent = "You have Velo+";
+			btn.textContent = "You have QRX_+";
 			btn.disabled = true;
 			state.textContent = "Active until " + new Date(w.plusUntil).toLocaleDateString();
 		} else if (trial || (!store.token && trialDays > 0)) {
@@ -715,9 +715,9 @@
 		} else if (!store.catalog.checkoutEnabled) {
 			btn.textContent = "Opens soon";
 			btn.disabled = true;
-			state.textContent = "Velo+ checkout opens here soon. Cancel any time once it's live.";
+			state.textContent = "QRX_+ checkout opens here soon. Cancel any time once it's live.";
 		} else {
-			btn.textContent = store.token ? "Get Velo+" : "Sign in to get Velo+";
+			btn.textContent = store.token ? "Get QRX_+" : "Sign in to get QRX_+";
 			btn.disabled = false;
 			state.textContent = "Billed monthly by Tebex · cancel any time";
 		}
@@ -728,7 +728,7 @@
 		try {
 			if (store.plusStatus && store.plusStatus.trialAvailable && !(store.wallet && store.wallet.plus)) {
 				await busy(b, async () => { await api("/v1/plus/trial", { body: {} }); });
-				toast("Velo+ is on - restart the game to use it everywhere");
+				toast("QRX_+ is on - restart the game to use it everywhere");
 				await loadWallet();
 				return;
 			}

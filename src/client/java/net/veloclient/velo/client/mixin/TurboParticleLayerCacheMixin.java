@@ -11,7 +11,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 *///?}
 
 /**
- * Velo Turbo - particle layer cache: every particle added to the frame's particle state looked its layer's storage up in a
+ * QRX_ Turbo - particle layer cache: every particle added to the frame's particle state looked its layer's storage up in a
  * HashMap (hash + equals per particle). Particles of one group come in long runs of the same layer, so the last layer and
  * its storage are kept and the map is only asked when the layer changes; cleared with the state each frame. Off with -Dvelo.particleReuse=false.
  */

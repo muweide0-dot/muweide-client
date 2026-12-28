@@ -733,7 +733,7 @@ def work_boots():
     return m
 
 
-# ============================================================ the Velo backpack
+# ============================================================ the QRX_ backpack
 # The logo as a pixel patch (from Logo.png, 18 x 14): two strokes on the left, the arrow, the right stroke.
 VELO_LOGO = ["######.......#.###",
              ".######...####.###",
@@ -753,8 +753,8 @@ VELO_LOGO = ["######.......#.###",
 
 def velo_backpack():
     BODYM, TRIM, PATCH, BASE = 0, 1, 2, 3
-    m = WearModel("velo_backpack", "Velo Backpack", "back", "body", mats(BLACK, RED, IRON, IRON), tint=[BODYM, BASE], price=1100, accent="#d83a34",
-                  description="A sturdy backpack with the Velo logo on a dark patch - recolour the bag, the logo stays.")
+    m = WearModel("velo_backpack", "QRX_ Backpack", "back", "body", mats(BLACK, RED, IRON, IRON), tint=[BODYM, BASE], price=1100, accent="#d83a34",
+                  description="A sturdy backpack with the QRX_ logo on a dark patch - recolour the bag, the logo stays.")
 
     def logo(c):
         c.put(c.rect(0, 0, c.w, c.h), PATCH, 0.12)                              # a plain dark patch, no light slab and no border

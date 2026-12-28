@@ -22,7 +22,7 @@ import java.util.Set;
 import java.util.function.Function;
 
 /**
- * Everything Velo's Mods page knows about the installed mods: name, version, authors, icon, whether they're a library,
+ * Everything QRX_'s Mods page knows about the installed mods: name, version, authors, icon, whether they're a library,
  * their settings screen (from their Mod Menu integration, read by reflection so it works with the real Mod Menu or
  * {@link ModMenuApiShim}) and whether they can be switched off (a jar in the mods folder: renamed to .disabled,
  * applies on the next start).
@@ -34,7 +34,7 @@ public final class ModConfigs {
 			Path jar, boolean library, boolean core) {
 	}
 
-	/** Never offered as "turn off": the game and Velo itself need them. */
+	/** Never offered as "turn off": the game and QRX_ itself need them. */
 	private static final Set<String> CORE = Set.of("minecraft", "java", "fabricloader", "fabric-api", "velo-client", "mixinextras", "osl", "pylon");
 
 	private static Map<String, Function<Screen, Screen>> factories;
@@ -44,7 +44,7 @@ public final class ModConfigs {
 	private ModConfigs() {
 	}
 
-	/** Every top-level mod (nested libraries folded into their parent), sorted by name, Velo first. */
+	/** Every top-level mod (nested libraries folded into their parent), sorted by name, QRX_ first. */
 	public static List<Mod> mods() {
 		List<Mod> out = new ArrayList<>();
 		Path modsDir = FabricLoader.getInstance().getGameDir().resolve("mods").toAbsolutePath().normalize();
@@ -127,7 +127,7 @@ public final class ModConfigs {
 					}
 				}
 			} catch (Throwable e) {
-				VeloClient.LOGGER.debug("Velo Mods: no settings screen from {}", owner, e);
+				VeloClient.LOGGER.debug("QRX_ Mods: no settings screen from {}", owner, e);
 			}
 		}
 		return factories;
@@ -149,7 +149,7 @@ public final class ModConfigs {
 					}
 				}
 			} catch (Throwable e) {
-				VeloClient.LOGGER.warn("Velo Mods: a mod's settings screen failed to open", e);
+				VeloClient.LOGGER.warn("QRX_ Mods: a mod's settings screen failed to open", e);
 			}
 			return null;
 		};
@@ -193,7 +193,7 @@ public final class ModConfigs {
 
 	// ---- What the Mod Menu API's static helpers do here ----
 
-	/** The mod list to open: the player's own Mod Menu when they installed it, else Velo's Mods page. */
+	/** The mod list to open: the player's own Mod Menu when they installed it, else QRX_'s Mods page. */
 	public static Screen modList(Screen parent) {
 		if (LiveSwitchBridge.usable()) {
 			return new net.veloclient.velo.client.gui.VeloSwitchboardScreen(parent);
@@ -207,13 +207,13 @@ public final class ModConfigs {
 					return s;
 				}
 			} catch (Throwable e) {
-				VeloClient.LOGGER.debug("Velo Mods: Mod Menu's list didn't open, showing Velo's", e);
+				VeloClient.LOGGER.debug("QRX_ Mods: Mod Menu's list didn't open, showing QRX_'s", e);
 			}
 		}
 		return new net.veloclient.velo.client.gui.VeloModsScreen(parent);
 	}
 
-	/** {@code ModMenuApi.createModsScreen(parent)}: Velo's Mods page. */
+	/** {@code ModMenuApi.createModsScreen(parent)}: QRX_'s Mods page. */
 	public static Screen openModsScreen(Screen parent) {
 		if (LiveSwitchBridge.usable()) {
 			return new net.veloclient.velo.client.gui.VeloSwitchboardScreen(parent);

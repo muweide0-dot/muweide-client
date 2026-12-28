@@ -11,7 +11,7 @@
   <circle cx="256" cy="256" r="236" fill="url(#g)" stroke="#A86A10" stroke-width="28"/>
   <!-- inner ring, struck into the coin -->
   <circle cx="256" cy="256" r="198" fill="none" stroke="#A86A10" stroke-opacity="0.35" stroke-width="5"/>
-  <!-- the Velo logo, engraved: light edge below, dark mark on top -->
+  <!-- the QRX_ logo, engraved: light edge below, dark mark on top -->
   <use href="#logo" transform="translate(0 4)" fill="#FFF1B8" fill-opacity="0.55"/>
   <use href="#logo" fill="#7A4A06"/>
 </svg>

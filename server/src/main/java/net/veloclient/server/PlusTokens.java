@@ -10,9 +10,9 @@ import java.security.spec.PKCS8EncodedKeySpec;
 import java.util.Base64;
 
 /**
- * Signed proof of Velo+ ("this uuid is a member until then"), made with the server's Ed25519 key
+ * Signed proof of QRX_+ ("this uuid is a member until then"), made with the server's Ed25519 key
  * ({@code VELO_PLUS_SIGNING_KEY}, PKCS#8 base64); the game checks it against the public key built into
- * the mod before it unlocks Velo+ features. Format: {@code v1.<payload>.<signature>} (both base64url,
+ * the mod before it unlocks QRX_+ features. Format: {@code v1.<payload>.<signature>} (both base64url,
  * payload = JSON {uuid, until, iat, plus, addons}). {@code addons} is only there for players the owner gave
  * the Addons to; the Addons jar checks it. A token is valid for a week at most, so a lapsed membership (or
  * taken-away access) stops working even for someone offline.
@@ -91,7 +91,7 @@ final class PlusTokens {
 		if (!addons) {
 			return Math.min(membershipUntil, week);
 		}
-		// Addons proofs: three days, or as long as the Velo+ membership on the same proof runs (at most a week),
+		// Addons proofs: three days, or as long as the QRX_+ membership on the same proof runs (at most a week),
 		// so a member's other perks never expire sooner than before.
 		return Math.max(now + ADDONS_VALID_MILLIS, Math.min(membershipUntil, week));
 	}

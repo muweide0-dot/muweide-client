@@ -2,12 +2,12 @@ package net.veloclient.velo.devbuild.mixin;
 
 import org.spongepowered.asm.mixin.Mixin;
 
-// Velo Rewind export: frames are taken right before the GUI is drawn - the video has the world only, while the editor
+// QRX_ Rewind export: frames are taken right before the GUI is drawn - the video has the world only, while the editor
 // (with the export window and its progress bar) stays on screen.
 //? if >=1.21.11 && <26.1 {
 import org.spongepowered.asm.mixin.Mixin;
 
-// Velo Rewind export: frames are taken right before the GUI is drawn - the video has the world only, while the editor
+// QRX_ Rewind export: frames are taken right before the GUI is drawn - the video has the world only, while the editor
 // (with the export window and its progress bar) stays on screen.
 @Mixin(net.minecraft.client.render.GameRenderer.class)
 public abstract class RewindPreGuiMixin {

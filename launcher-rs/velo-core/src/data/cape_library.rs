@@ -228,7 +228,7 @@ fn import_texture_as(
     Ok(CapeEntry { id, name: name.to_string(), bundle_file: bundle, physics_preset: preset, animated: false })
 }
 
-/// Imports an animated GIF (a Store cape's art, or a Velo+ member's own GIF when `store_item_id` is None).
+/// Imports an animated GIF (a Store cape's art, or a QRX_+ member's own GIF when `store_item_id` is None).
 pub fn import_animated_gif(
     env: &Env,
     name: &str,
@@ -334,7 +334,7 @@ pub fn rename(entry: &CapeEntry, name: &str) -> Result<()> {
 
 pub fn export_bundle(entry: &CapeEntry, destination: &Path) -> Result<()> {
     if entry.animated {
-        bail!("Animated cloaks are Velo Store items and can't be exported");
+        bail!("Animated cloaks are QRX_ Store items and can't be exported");
     }
     files::copy_replace(&entry.bundle_file, destination)?;
     Ok(())
@@ -426,7 +426,7 @@ fn read_metadata(bundle: &Path) -> Option<CapeEntry> {
         None => CapePhysicsPresetData::default(),
     };
     let animated = zip.index_for_name("frames.gif").is_some();
-    // animated capes come from the Velo Store (it records the item id) or a Velo+ member's own GIF import
+    // animated capes come from the QRX_ Store (it records the item id) or a QRX_+ member's own GIF import
     if animated && meta.source_item_id.is_none() && !meta.custom {
         return None;
     }

@@ -33,19 +33,19 @@ import java.util.concurrent.TimeUnit;
 import java.util.regex.Pattern;
 
 /**
- * "Videos about Velo Client" on the website's home page (GET /v1/videos). Nothing is hand-maintained: every few hours
- * yt-dlp lists Velo's own channel (videos + Shorts) and the allowlisted channels - the Creators page's creators plus any
+ * "Videos about QRX_ Client" on the website's home page (GET /v1/videos). Nothing is hand-maintained: every few hours
+ * yt-dlp lists QRX_'s own channel (videos + Shorts) and the allowlisted channels - the Creators page's creators plus any
  * in {@code <data>/videos-channels.json} - and each new video is looked up once in full and kept only if it really is
- * about Velo Client ({@link #accepts}). There is deliberately no open YouTube search: "velo client" finds mostly cheat
+ * about QRX_ Client ({@link #accepts}). There is deliberately no open YouTube search: "velo client" finds mostly cheat
  * clients and loader bait. Thumbnails are re-encoded to JPEG in {@code <data>/video-art} (Shorts 9:16) and served from
  * our own origin. The owner can hide single videos or whole channels in {@code <data>/videos-hidden.json} (or /v1/admin/videos).
  */
 final class VideoService {
 
-	/** Velo's own YouTube channel (@velo.client) - everything it uploads is shown. */
+	/** QRX_'s own YouTube channel (@velo.client) - everything it uploads is shown. */
 	static final String OWN_CHANNEL_ID = "UC3FlPcKZOFDQLl08Cg4LE8A";
 	static final String OWN_CHANNEL = "https://www.youtube.com/@velo.client";
-	/** Velo went public on 2026-08-02; a video from before can't be about it (there's an older cheat client of the same name). */
+	/** QRX_ went public on 2026-08-02; a video from before can't be about it (there's an older cheat client of the same name). */
 	static final long VELO_PUBLIC_SINCE = 1785542400L; // 2026-08-01T00:00Z, epoch seconds
 	static final int MAX_SHOWN = 24;
 	private static final int MAX_KEPT = 40;
@@ -197,9 +197,9 @@ final class VideoService {
 	}
 
 	/**
-	 * Is this video about Velo Client? Velo's own channel: always. An allowlisted channel's video needs a published date
-	 * after Velo went public, no cheat/hack/loader/free-download wording, and a real mention in title or description:
-	 * "Velo Client", "veloclient" or velo-client.com (not every upload of a creator is about Velo).
+	 * Is this video about QRX_ Client? QRX_'s own channel: always. An allowlisted channel's video needs a published date
+	 * after QRX_ went public, no cheat/hack/loader/free-download wording, and a real mention in title or description:
+	 * "QRX_ Client", "veloclient" or qrx.invalid (not every upload of a creator is about QRX_).
 	 */
 	static boolean accepts(String channelId, String title, String description, long published) {
 		if (OWN_CHANNEL_ID.equals(channelId)) {

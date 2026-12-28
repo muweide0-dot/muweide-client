@@ -144,7 +144,7 @@ public final class Modules {
 					}
 				}
 			} catch (RuntimeException ex) {
-				VeloLegacy.LOGGER.warn("Velo: settings of {} couldn't be read - defaults kept", m.id, ex);
+				VeloLegacy.LOGGER.warn("QRX_: settings of {} couldn't be read - defaults kept", m.id, ex);
 			}
 			boolean on = o.has("enabled") && o.get("enabled").getAsBoolean();
 			if (on != m.enabled) {
@@ -200,7 +200,7 @@ public final class Modules {
 			Files.createDirectories(file().getParent());
 			Files.writeString(file(), GSON.toJson(root), StandardCharsets.UTF_8);
 		} catch (Exception e) {
-			VeloLegacy.LOGGER.warn("Velo: couldn't save the 1.8.9 module settings", e);
+			VeloLegacy.LOGGER.warn("QRX_: couldn't save the 1.8.9 module settings", e);
 		}
 	}
 
@@ -214,14 +214,14 @@ public final class Modules {
 		try {
 			Combat.tick(mc);
 		} catch (RuntimeException e) {
-			VeloLegacy.LOGGER.warn("Velo: fight tracking failed", e);
+			VeloLegacy.LOGGER.warn("QRX_: fight tracking failed", e);
 		}
 		for (LegacyModule m : ALL) {
 			if (m.enabled) {
 				try {
 					m.tick(mc);
 				} catch (RuntimeException e) {
-					VeloLegacy.LOGGER.warn("Velo module {} failed - turned off", m.id, e);
+					VeloLegacy.LOGGER.warn("QRX_ module {} failed - turned off", m.id, e);
 					m.setEnabled(false);
 				}
 			}
@@ -249,7 +249,7 @@ public final class Modules {
 			try {
 				m.frame(mc);
 			} catch (RuntimeException e) {
-				VeloLegacy.LOGGER.warn("Velo module {} failed - turned off", m.id, e);
+				VeloLegacy.LOGGER.warn("QRX_ module {} failed - turned off", m.id, e);
 				m.setEnabled(false);
 			}
 		}
@@ -272,7 +272,7 @@ public final class Modules {
 				try {
 					drawAt(mc, m, window.getWidth(), window.getHeight(), false);
 				} catch (RuntimeException e) {
-					VeloLegacy.LOGGER.warn("Velo module {} failed while drawing - turned off", m.id, e);
+					VeloLegacy.LOGGER.warn("QRX_ module {} failed while drawing - turned off", m.id, e);
 					m.setEnabled(false);
 				}
 			}

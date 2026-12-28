@@ -201,7 +201,7 @@ public final class TimeWeatherFogModule extends AbstractModule implements Config
 		return module != null ? module.fogColor : 0xFFFFFFFF;
 	}
 
-	/** Velo Rewind's fog track while watching a recording (null = none) - wins over this module's own value. */
+	/** QRX_ Rewind's fog track while watching a recording (null = none) - wins over this module's own value. */
 	public static volatile Double externalFogThickness;
 
 	/** Read from {@code AtmosphericFogMixin} - whether to rescale the atmospheric fog start/end distances this frame. */

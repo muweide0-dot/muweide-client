@@ -11,7 +11,7 @@ use std::time::Duration;
 use velo_core::modrinth::encode;
 
 /// `LauncherApp.MICROSOFT_CLIENT_ID`.
-pub const MICROSOFT_CLIENT_ID: &str = "6cc50134-1c8d-43dc-9265-e107d0540248";
+pub const MICROSOFT_CLIENT_ID: &str = "00000000-0000-0000-0000-000000000000";
 
 const DEVICE_CODE_URL: &str = "https://login.microsoftonline.com/consumers/oauth2/v2.0/devicecode";
 const TOKEN_URL: &str = "https://login.microsoftonline.com/consumers/oauth2/v2.0/token";
@@ -115,10 +115,10 @@ impl MicrosoftAuth {
             Ok(session) => loopback::page(
                 true,
                 "You're signed in",
-                &format!("Signed in as {}. You can close this tab and go back to Velo.", session.username),
+                &format!("Signed in as {}. You can close this tab and go back to QRX_.", session.username),
             ),
-            Err(e) if e.cancelled => loopback::page(false, "Sign-in cancelled", "Nothing was changed. You can close this tab and try again in Velo."),
-            Err(e) => loopback::page(false, "Sign-in failed", &format!("{} You can close this tab - Velo shows the same.", e.message)),
+            Err(e) if e.cancelled => loopback::page(false, "Sign-in cancelled", "Nothing was changed. You can close this tab and try again in QRX_."),
+            Err(e) => loopback::page(false, "Sign-in failed", &format!("{} You can close this tab - QRX_ shows the same.", e.message)),
         });
         result
     }

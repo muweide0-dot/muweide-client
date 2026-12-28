@@ -8,7 +8,7 @@ use anyhow::{anyhow, Result};
 use serde_json::Value;
 
 const MANIFEST: &str = "https://piston-meta.mojang.com/mc/game/version_manifest_v2.json";
-/// Velo Client's own fabric.mod.json needs at least this.
+/// QRX_ Client's own fabric.mod.json needs at least this.
 pub const MINIMUM_LOADER: &str = "0.19.3";
 
 /// Metadata that never changes once published: fetched once, then served from disk (so a profile launches offline).
@@ -117,7 +117,7 @@ pub struct Build {
     pub stable: bool,
 }
 
-/// Every loader offered for the version that Velo runs on, newest first.
+/// Every loader offered for the version that QRX_ runs on, newest first.
 pub fn available_loaders(mc: &str) -> Result<Vec<Build>> {
     let url = version::ALL
         .iter()
@@ -137,7 +137,7 @@ pub fn available_loaders(mc: &str) -> Result<Vec<Build>> {
         .collect())
 }
 
-/// The profile's own pick; else Velo's tested build, unless a mod needs a newer one.
+/// The profile's own pick; else QRX_'s tested build, unless a mod needs a newer one.
 pub fn resolve_loader(env: &Env, id: &str, version: &GameVersion, mods_dir: &std::path::Path) -> String {
     let chosen = loader_for_instance(env, id, version);
     if loader_file(env, id).exists() || modinfo::accepts_loader(mods_dir, &chosen) {

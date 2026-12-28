@@ -106,7 +106,7 @@ public final class ModStats {
 	private static HttpRequest.Builder request(String url) {
 		return HttpRequest.newBuilder(URI.create(url)).timeout(Duration.ofSeconds(20)).header("User-Agent", "VeloClient/"
 				+ FabricLoader.getInstance().getModContainer("velo-client").map(m -> m.getMetadata().getVersion().getFriendlyString()).orElse("dev")
-				+ " (velo-client.com)");
+				+ " (qrx.invalid)");
 	}
 
 	private static String send(HttpClient http, HttpRequest request) throws Exception {

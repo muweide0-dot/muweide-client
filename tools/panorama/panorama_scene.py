@@ -1,5 +1,5 @@
 """
-Builds and renders the Velo title-screen panorama in Blender (Cycles, path traced).
+Builds and renders the QRX_ title-screen panorama in Blender (Cycles, path traced).
 
 Everything is procedural - pixel textures, voxel terrain, the two fighters - so nothing
 from the Minecraft jar is shipped. Run through render_panorama.sh, which caps memory.
@@ -968,7 +968,7 @@ def voxel_part(name, size, offset, painter, mats, parent=None, origin=(0, 0, 0))
 def make_skin(kind):
 	"""Returns per-part painters for a fighter look."""
 	g = np.random.default_rng(hash(kind) % 1000)
-	if kind == "knight":  # netherite armor, red Velo cape, diamond sword
+	if kind == "knight":  # netherite armor, red QRX_ cape, diamond sword
 		armor = (0.24, 0.22, 0.25)
 		armor_hi = (0.38, 0.35, 0.40)
 		trim = (0.86, 0.22, 0.25)

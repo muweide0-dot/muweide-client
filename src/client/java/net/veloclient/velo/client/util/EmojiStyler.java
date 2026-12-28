@@ -17,7 +17,7 @@ import net.minecraft.network.chat.Style;
 *///?}
 
 /**
- * Emoji in chat: every emoji the font has (and every {@code :shortcode:} typed by players without Velo) is drawn
+ * Emoji in chat: every emoji the font has (and every {@code :shortcode:} typed by players without QRX_) is drawn
  * from the emoji font at its own colours, like Discord - the rest of the line keeps its style.
  */
 public final class EmojiStyler {

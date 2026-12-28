@@ -110,7 +110,7 @@ network network.
 sound client.sound.
 sound client.sounds.
 
-# Velo's own parts
+# QRX_'s own parts
 hud net.veloclient.velo.client.hud.
 hud net.veloclient.velo.client.gui.
 cosmetics net.veloclient.velo.client.cosmetics.

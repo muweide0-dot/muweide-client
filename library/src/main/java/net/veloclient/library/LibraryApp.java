@@ -26,7 +26,7 @@ import java.util.concurrent.Executors;
 import java.util.concurrent.TimeUnit;
 
 /**
- * The Velo Library API (velo-client.com/library, /v2/...): player lookups and renders, item icons, server status,
+ * The QRX_ Library API (qrx.invalid/library, /v2/...): player lookups and renders, item icons, server status,
  * banners, MOTDs, spark analysis, plugin updates, pack hosting, seed maps, community presets and API keys.
  *
  * <p>Runs as its own process next to velo-server and must never hurt it: see {@link Guard} (kill switch, limits, load
@@ -57,7 +57,7 @@ public final class LibraryApp {
 	private final Packs packs;
 	private final Presets presets;
 	private final Seeds seeds;
-	private final Mappings mappings = new Mappings(env("LIBRARY_MAPPINGS_REPO", "velo345/server-mappings"));
+	private final Mappings mappings = new Mappings(env("LIBRARY_MAPPINGS_REPO", "muweide0-dot/server-mappings"));
 	private final Submissions submissions;
 	private final Designs designs;
 	private final GeneratedSchems generated;
@@ -78,13 +78,13 @@ public final class LibraryApp {
 		accounts = new Accounts(data, env("LIBRARY_VELO_SERVER", "http://127.0.0.1:8787"), owners);
 		players = new Players(data);
 		assets = new Assets(data);
-		packs = new Packs(data, env("LIBRARY_PUBLIC", "https://velo-client.com"));
+		packs = new Packs(data, env("LIBRARY_PUBLIC", "https://qrx.invalid"));
 		presets = new Presets(data);
 		seeds = new Seeds(data);
 		adminToken = env("LIBRARY_ADMIN_TOKEN", null);
 		designs = new Designs(data);
 		generated = new GeneratedSchems(data);
-		submissions = new Submissions(data, env("LIBRARY_MAPPINGS_REPO", "velo345/server-mappings"), env("LIBRARY_GITHUB_TOKEN", null),
+		submissions = new Submissions(data, env("LIBRARY_MAPPINGS_REPO", "muweide0-dot/server-mappings"), env("LIBRARY_GITHUB_TOKEN", null),
 				env("LIBRARY_GIT_DEPLOY_KEY", null));
 		inter = font("/fonts/Inter-SemiBold.ttf");
 		interBold = font("/fonts/Inter-ExtraBold.ttf");
@@ -127,7 +127,7 @@ public final class LibraryApp {
 			app.players.saveNow();
 		}, "library-save"));
 		server.start();
-		System.out.println("Velo Library listening on " + port + " (data " + data.toAbsolutePath() + ", seed map " + (app.seeds.available() ? "on" : "off") + ")");
+		System.out.println("QRX_ Library listening on " + port + " (data " + data.toAbsolutePath() + ", seed map " + (app.seeds.available() ? "on" : "off") + ")");
 	}
 
 	private void refreshAssets() {
@@ -333,7 +333,7 @@ public final class LibraryApp {
 				if (f == null) {
 					throw new Http.Fail(404, "No schematic with that code");
 				}
-				h.ex.getResponseHeaders().set("X-Velo-File-Name", (String) f[1]);
+				h.ex.getResponseHeaders().set("X-QRX_-File-Name", (String) f[1]);
 				h.ex.getResponseHeaders().set("Content-Disposition", "attachment; filename=\"" + f[1] + "\"");
 				yield new Out(200, "application/octet-stream", (byte[]) f[0], 3600);
 			}
@@ -356,7 +356,7 @@ public final class LibraryApp {
 			case "keys" -> keyRoutes(h);
 			case "me" -> me(h);
 			case "admin" -> admin(h);
-			default -> throw new Http.Fail(404, "No such endpoint - see velo-client.com/library/api");
+			default -> throw new Http.Fail(404, "No such endpoint - see qrx.invalid/library/api");
 		};
 	}
 
@@ -614,11 +614,11 @@ public final class LibraryApp {
 			return Out.json(submissions.submit(u, h.json(JsonObject.class, 4 << 20), ping, mappings), 0);
 		}
 		if (id == null) {
-			return Out.json(Http.map("servers", mappings.list(), "source", mappings.source(), "repo", "https://github.com/velo345/server-mappings"), 600);
+			return Out.json(Http.map("servers", mappings.list(), "source", mappings.source(), "repo", "https://github.com/muweide0-dot/server-mappings"), 600);
 		}
 		Mappings.Server s = id.equals("lookup") ? mappings.lookup(h.q("address", null)) : mappings.get(id.replace(".json", ""));
 		if (s == null) {
-			throw new Http.Fail(404, id.equals("lookup") ? "No mapping for that address - add it at github.com/velo345/server-mappings" : "No such server");
+			throw new Http.Fail(404, id.equals("lookup") ? "No mapping for that address - add it at github.com/muweide0-dot/server-mappings" : "No such server");
 		}
 		String file = h.part(2);
 		if ("logo.png".equals(file)) {
@@ -725,7 +725,7 @@ public final class LibraryApp {
 	}
 
 	private Out gradient(Http h) {
-		String text = h.q("text", "Velo");
+		String text = h.q("text", "QRX_");
 		String[] cs = h.q("colors", "ff6b73,f4b82e").split(",");
 		int[] stops = new int[Math.min(8, cs.length)];
 		for (int i = 0; i < stops.length; i++) {

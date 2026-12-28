@@ -7,7 +7,7 @@ import net.minecraft.client.gl.GpuSampler;
 import com.mojang.blaze3d.textures.GpuTextureView;
 
 /**
- * A 1.21.11 render pass with 26.2's calls the shader pack runtime makes - or a recorder of its bindings (Velo's Vulkan
+ * A 1.21.11 render pass with 26.2's calls the shader pack runtime makes - or a recorder of its bindings (QRX_'s Vulkan
  * terrain asks for them by name while it draws Sodium's chunks with the pack's program).
  */
 public final class RenderPass implements AutoCloseable {

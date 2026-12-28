@@ -92,7 +92,7 @@ final class WindowsSmtc implements MediaBackend {
 		commands = new java.io.OutputStreamWriter(stdin, StandardCharsets.UTF_8);
 		lineAt = 0;
 		Process mine = process;
-		Thread reader = new Thread(() -> read(mine), "Velo Now Playing (Windows)");
+		Thread reader = new Thread(() -> read(mine), "QRX_ Now Playing (Windows)");
 		reader.setDaemon(true);
 		reader.start();
 	}

@@ -31,7 +31,7 @@ import java.util.List;
 import java.util.concurrent.CompletableFuture;
 
 /**
- * Welcome messages: when someone joins, the bot posts a card in the welcome channel - the Velo banner art with their avatar,
+ * Welcome messages: when someone joins, the bot posts a card in the welcome channel - the QRX_ banner art with their avatar,
  * their name and which member they are - plus a short embed pointing them to the rules, the download and account linking.
  * The card's background is made by tools/discord/make_brand.py (resources/welcome/background.png, 1100 x 360, the avatar ring
  * at (180, 180) with radius 112).
@@ -82,16 +82,16 @@ final class Welcomer {
 		if (config.welcomeRulesChannelId != null) {
 			text.append("Have a quick look at <#").append(config.welcomeRulesChannelId).append(">, then ");
 		}
-		text.append("grab Velo Client and say hi.");
+		text.append("grab QRX_ Client and say hi.");
 		if (config.linkChannelId != null) {
-			text.append("\nLink your Minecraft account in <#").append(config.linkChannelId).append("> for the free **Velo Neon** cloak.");
+			text.append("\nLink your Minecraft account in <#").append(config.linkChannelId).append("> for the free **QRX_ Neon** cloak.");
 		}
 		var embed = new EmbedBuilder().setColor(0xFF3440).setDescription(text);
 		if (card != null) {
 			embed.setImage("attachment://welcome.png");
 		}
 		var action = channel.sendMessage("<@" + user.getId() + ">").setEmbeds(embed.build())
-				.setComponents(ActionRow.of(Button.link(InfoPosts.SITE, "Download Velo Client")))
+				.setComponents(ActionRow.of(Button.link(InfoPosts.SITE, "Download QRX_ Client")))
 				.setAllowedMentions(List.of(Message.MentionType.USER));
 		if (card != null) {
 			action = action.addFiles(FileUpload.fromData(card, "welcome.png"));
@@ -139,7 +139,7 @@ final class Welcomer {
 		g.drawString(display, x, 200);
 		g.setFont(small);
 		g.setColor(new Color(255, 255, 255, 190));
-		g.drawString("Member #" + String.format(java.util.Locale.ROOT, "%,d", memberNumber) + "  ·  Velo Client community", x, 268);
+		g.drawString("Member #" + String.format(java.util.Locale.ROOT, "%,d", memberNumber) + "  ·  QRX_ Client community", x, 268);
 		g.dispose();
 		ByteArrayOutputStream out = new ByteArrayOutputStream();
 		ImageIO.write(card, "png", out);

@@ -1,8 +1,8 @@
 package net.veloclient.velo.devbuild.rewind;
 
 /**
- * Velo Rewind's library (title screen > Velo Rewind): every recording in {@code velo-rewind/} as a card - its picture, name,
- * date and length - newest first, in Velo's own look (MenuKit panels, Inter type). Click a card to watch it; right-click
+ * QRX_ Rewind's library (title screen > QRX_ Rewind): every recording in {@code velo-rewind/} as a card - its picture, name,
+ * date and length - newest first, in QRX_'s own look (MenuKit panels, Inter type). Click a card to watch it; right-click
  * for rename / show in folder / delete.
  */
 //? if >=1.21.11 && <26.1 {
@@ -65,7 +65,7 @@ public final class RewindLibraryScreen extends Screen {
 	private long totalBytes;
 
 	public RewindLibraryScreen(Screen parent) {
-		super(Text.literal("Velo Rewind"));
+		super(Text.literal("QRX_ Rewind"));
 		this.parent = parent;
 	}
 
@@ -138,7 +138,7 @@ public final class RewindLibraryScreen extends Screen {
 
 		// ---- header ----
 		MenuKit.logo(g, x0, 18, 22);
-		MenuKit.text(g, font, MenuKit.displayLg("Velo Rewind"), x0 + 30, 19, MenuKit.TEXT);
+		MenuKit.text(g, font, MenuKit.displayLg("QRX_ Rewind"), x0 + 30, 19, MenuKit.TEXT);
 		String sub = entries.size() + (entries.size() == 1 ? " recording" : " recordings") + "  ·  " + mb(totalBytes);
 		MenuKit.text(g, font, MenuKit.mono(sub), x0 + 30, 40, MenuKit.TEXT_2);
 		int bx = pill(g, font, x0 + contentW, 20, "Back", "close", mouseX, mouseY, this::close);
@@ -291,7 +291,7 @@ public final class RewindLibraryScreen extends Screen {
 				});
 			} catch (Exception ignored) {
 			}
-		}, "Velo Rewind thumbs");
+		}, "QRX_ Rewind thumbs");
 		t.setDaemon(true);
 		t.start();
 		return null;
@@ -446,7 +446,7 @@ public final class RewindLibraryScreen extends Screen {
 	private long totalBytes;
 
 	public RewindLibraryScreen(Screen parent) {
-		super(Component.literal("Velo Rewind"));
+		super(Component.literal("QRX_ Rewind"));
 		this.parent = parent;
 	}
 
@@ -519,7 +519,7 @@ public final class RewindLibraryScreen extends Screen {
 
 		// ---- header ----
 		MenuKit.logo(g, x0, 18, 22);
-		MenuKit.text(g, font, MenuKit.displayLg("Velo Rewind"), x0 + 30, 19, MenuKit.TEXT);
+		MenuKit.text(g, font, MenuKit.displayLg("QRX_ Rewind"), x0 + 30, 19, MenuKit.TEXT);
 		String sub = entries.size() + (entries.size() == 1 ? " recording" : " recordings") + "  ·  " + mb(totalBytes);
 		MenuKit.text(g, font, MenuKit.mono(sub), x0 + 30, 40, MenuKit.TEXT_2);
 		int bx = pill(g, font, x0 + contentW, 20, "Back", "close", mouseX, mouseY, this::onClose);
@@ -672,7 +672,7 @@ public final class RewindLibraryScreen extends Screen {
 				});
 			} catch (Exception ignored) {
 			}
-		}, "Velo Rewind thumbs");
+		}, "QRX_ Rewind thumbs");
 		t.setDaemon(true);
 		t.start();
 		return null;

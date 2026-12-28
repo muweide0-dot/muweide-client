@@ -12,7 +12,7 @@ import org.spongepowered.asm.mixin.injection.At;
 *///?}
 
 /**
- * Velo Turbo - particle section culling: vanilla only frustum-tests each particle, so smoke, rain splashes and torch
+ * QRX_ Turbo - particle section culling: vanilla only frustum-tests each particle, so smoke, rain splashes and torch
  * flames behind walls are still rotated, lit and written as vertices every frame. Sodium already knows which chunk
  * sections are occluded; a particle whose section it culled is skipped as if it were off screen.
  * Only with Sodium on 26.2+ (VeloMixinPlugin), switchable via PerformanceBoostModule.turboParticleCull.

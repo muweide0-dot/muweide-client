@@ -1,4 +1,4 @@
-//! `ui/TesterWindow` (the Velo Client Tester's own window) and `ui/TestingView`'s start-up cards (what's new, update
+//! `ui/TesterWindow` (the QRX_ Client Tester's own window) and `ui/TestingView`'s start-up cards (what's new, update
 //! ready). The in-launcher Testing page of Java is not reached any more: the nav row opens the window.
 
 use serde_json::Value;

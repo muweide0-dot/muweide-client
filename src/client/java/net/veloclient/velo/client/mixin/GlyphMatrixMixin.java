@@ -3,7 +3,7 @@ package net.veloclient.velo.client.mixin;
 import org.spongepowered.asm.mixin.Mixin;
 
 /**
- * Velo Turbo - no matrix object per GUI glyph per frame. Every letter on screen (HUD, chat, menus) builds its vertices
+ * QRX_ Turbo - no matrix object per GUI glyph per frame. Every letter on screen (HUD, chat, menus) builds its vertices
  * with {@code new Matrix4f().mul(pose)} - a 64-byte object per glyph per frame that is only read while the four corners
  * are written. The render thread reuses one matrix instead (set to identity first, exactly what the constructor gives);
  * any other thread keeps vanilla's fresh one. Off with {@code -Dvelo.noGlyphMatrixReuse=true}. 1.21.10+.
@@ -18,9 +18,9 @@ import org.spongepowered.asm.mixin.Mixin;
 public abstract class GlyphMatrixMixin {
 	//? if >=1.21.10 {
 	@org.spongepowered.asm.mixin.Unique
-	private static final boolean VELO$ON = !Boolean.getBoolean("velo.noGlyphMatrixReuse");
+	private static final boolean QRX_$ON = !Boolean.getBoolean("velo.noGlyphMatrixReuse");
 	@org.spongepowered.asm.mixin.Unique
-	private static final org.joml.Matrix4f VELO$MATRIX = new org.joml.Matrix4f();
+	private static final org.joml.Matrix4f QRX_$MATRIX = new org.joml.Matrix4f();
 	@org.spongepowered.asm.mixin.Unique
 	private static volatile Thread velo$owner;
 
@@ -34,8 +34,8 @@ public abstract class GlyphMatrixMixin {
 	private org.joml.Matrix4f velo$scratchMatrix(com.llamalad7.mixinextras.injector.wrapoperation.Operation<org.joml.Matrix4f> original) {
 		Thread me = Thread.currentThread();
 		Thread owner = velo$owner;
-		if (VELO$ON && (owner == me || owner == null && velo$claim(me))) {
-			return VELO$MATRIX.identity();
+		if (QRX_$ON && (owner == me || owner == null && velo$claim(me))) {
+			return QRX_$MATRIX.identity();
 		}
 		return original.call();
 	}

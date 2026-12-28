@@ -22,7 +22,7 @@ import java.util.function.Supplier;
 
 /**
  * "Report a bug" (pause menu) and "Minecraft crashed last time" (title screen, after a crash):
- * the player describes what happened, and the report goes to the Velo team together with the
+ * the player describes what happened, and the report goes to the QRX_ team together with the
  * technical details - versions, system and GPU, where they were, mods, enabled modules, the end
  * of the game log and the crash report. Everything that's sent is listed under "What gets sent".
  */
@@ -187,7 +187,7 @@ public final class BugReportScreen extends VeloWindow {
 		List<String> lines = new ArrayList<>();
 		system.forEach((k, v) -> lines.add(k + ": " + v));
 		lines.add("This session and the one before: screens, worlds and settings changed, graphics state, held item, movement");
-		lines.add("Mods: " + BugReporter.mods().size() + ", Velo modules on: " + BugReporter.enabledModules().size());
+		lines.add("Mods: " + BugReporter.mods().size() + ", QRX_ modules on: " + BugReporter.enabledModules().size());
 		if (includeLogs) {
 			lines.add("The end of your game log" + (crashFile != null ? " + the crash report" : ""));
 		}
@@ -220,7 +220,7 @@ public final class BugReportScreen extends VeloWindow {
 		int y = contentY() + 50;
 		VeloDraw.fillRounded(context, cx - 18, y, 36, 36, 18, 0xFF34B273);
 		context.drawCenteredTextWithShadow(this.textRenderer, "✔", cx, y + 14, 0xFFFFFFFF);
-		context.drawCenteredTextWithShadow(this.textRenderer, "Thanks - your report reached the Velo team!", cx, y + 52, VeloStyle.text());
+		context.drawCenteredTextWithShadow(this.textRenderer, "Thanks - your report reached the QRX_ team!", cx, y + 52, VeloStyle.text());
 		context.drawCenteredTextWithShadow(this.textRenderer, "Report #" + sentId + ". We read every one of them.", cx, y + 66, VeloStyle.textMuted());
 		hits.add(VeloUi.pill(context, cx - 50, contentBottom() - 18, 100, 18, "Close", 1, mouseX, mouseY, this::requestClose));
 	}

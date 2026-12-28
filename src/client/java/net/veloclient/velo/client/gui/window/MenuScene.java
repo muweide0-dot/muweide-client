@@ -20,7 +20,7 @@ public final class MenuScene {
 	private MenuScene() {
 	}
 
-	/** No world to show, and the title screen is Velo's own with a background that isn't Minecraft's. */
+	/** No world to show, and the title screen is QRX_'s own with a background that isn't Minecraft's. */
 	public static boolean available() {
 		//? if <26.1 {
 		boolean inWorld = MinecraftClient.getInstance().world != null;

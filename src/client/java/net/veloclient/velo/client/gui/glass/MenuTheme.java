@@ -9,7 +9,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 
 /**
- * Which look Velo's menus wear (2026-12-03): {@code classic} (solid warm-black panels, red
+ * Which look QRX_'s menus wear (2026-12-03): {@code classic} (solid warm-black panels, red
  * accent, no blur, the default) or {@code glass} (frosted glass over the blurred game). Same
  * layout either way. Saved in {@code menu-theme.json}, which the launcher writes too (first-start setup):
  * {@code {"theme": "glass", "chosen": true}}. No file = classic.

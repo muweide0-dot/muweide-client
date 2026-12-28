@@ -199,7 +199,7 @@ fn render_groups(ui: &mut Ui, inbox: &Rc<Inbox>) {
             "{open} open  \u{b7}  {} {}{}",
             players.len(),
             if players.len() == 1 { "player" } else { "players" },
-            if versions.is_empty() { String::new() } else { format!("  \u{b7}  Velo {}", versions.join(", ")) }
+            if versions.is_empty() { String::new() } else { format!("  \u{b7}  QRX_ {}", versions.join(", ")) }
         );
         let meta = widgets::label(ui, &line, &["news-card-date"]);
         let card = ui.vbox(6.0, &[top, title, meta]);
@@ -297,7 +297,7 @@ fn row(ui: &mut Ui, r: &Value, on_open: impl Fn(&mut Ui) + 'static) -> NodeId {
         "{}  \u{b7}  {}{}{}{}",
         text(r, "username").unwrap_or("Anonymous"),
         text(r, "source").unwrap_or("null"),
-        text(r, "version").map(|v| format!("  \u{b7}  Velo {v}")).unwrap_or_default(),
+        text(r, "version").map(|v| format!("  \u{b7}  QRX_ {v}")).unwrap_or_default(),
         text(r, "minecraft").map(|v| format!("  \u{b7}  MC {v}")).unwrap_or_default(),
         if flag(r, "auto") { "  \u{b7}  auto" } else { "" }
     );
@@ -419,7 +419,7 @@ fn details(ui: &mut Ui, inbox: &Rc<Inbox>, r: &Value) -> NodeId {
         let boxed = ui.vbox(8.0, &[head, grid]);
         ui.add(content, boxed);
     }
-    add_list(ui, content, r, "modules", "Enabled Velo modules");
+    add_list(ui, content, r, "modules", "Enabled QRX_ modules");
     add_list(ui, content, r, "mods", "Mods");
     add_text(ui, content, text(r, "crash"), "Crash report", true);
     add_text(ui, content, text(r, "log"), "Log (end)", false);

@@ -38,7 +38,7 @@ import java.util.function.Consumer;
  * day in the store and collection; which collection the Store features.</li>
  * <li><b>Bundles</b> - several items for one price, live or off, optionally until a day.</li>
  * <li><b>Collections</b> - name, tag and description of each drop, and new ones.</li>
- * <li><b>Players</b> - look a player up; coins, Velo+ days, give or remove cosmetics.</li>
+ * <li><b>Players</b> - look a player up; coins, QRX_+ days, give or remove cosmetics.</li>
  * <li><b>Reports</b> - player chat reports: dismiss or ban from friends and parties.</li>
  * </ul>
  * Lists on the left, the picked entry's editor on the right; counts on top.
@@ -725,7 +725,7 @@ public final class OwnerScreen extends VeloWindow {
 		int width = contentWidth();
 		hits.add(VeloUi.pill(context, x + width - 84, y, 84, 16, busy ? "Working..." : "Look up", 1, mouseX, mouseY, () -> lookup(text("p.name"))));
 		if (view == null) {
-			MenuKit.text(context, this.textRenderer, MenuKit.ui("Look a player up to see their coins, Velo+ and cosmetics - and manage them here. "
+			MenuKit.text(context, this.textRenderer, MenuKit.ui("Look a player up to see their coins, QRX_+ and cosmetics - and manage them here. "
 					+ "Several names at once (comma separated) for giveaways."), x, y + 30, MenuKit.TEXT_2);
 			return;
 		}
@@ -740,7 +740,7 @@ public final class OwnerScreen extends VeloWindow {
 		MenuKit.text(context, this.textRenderer, MenuKit.mono(uuid()), x + 36, y + 18, MenuKit.TEXT_3);
 		int tileW = (width - 12) / 3;
 		stat(context, x, y + 34, tileW, "Coins", String.format(Locale.ROOT, "%,d", balance), 0xFFFFD56A);
-		stat(context, x + tileW + 6, y + 34, tileW, "Velo+", plus ? remaining(plusUntil) : "Not subscribed", plus ? 0xFFFF6B6B : MenuKit.TEXT_2);
+		stat(context, x + tileW + 6, y + 34, tileW, "QRX_+", plus ? remaining(plusUntil) : "Not subscribed", plus ? 0xFFFF6B6B : MenuKit.TEXT_2);
 		stat(context, x + (tileW + 6) * 2, y + 34, tileW, "Cosmetics", String.valueOf(owned.size()), MenuKit.TEXT);
 
 		int leftWidth = (width - 14) * 46 / 100;
@@ -768,19 +768,19 @@ public final class OwnerScreen extends VeloWindow {
 			}
 		}));
 		int vy = y + 160;
-		MenuKit.text(context, this.textRenderer, MenuKit.uiBold("Velo+"), x, vy, MenuKit.TEXT);
+		MenuKit.text(context, this.textRenderer, MenuKit.uiBold("QRX_+"), x, vy, MenuKit.TEXT);
 		px = x;
 		py = vy + 12;
 		for (int days : new int[] {1, 7, 14, 30, 90, 365}) {
 			String label = "+" + days + "d";
 			int w = this.textRenderer.getWidth(label) + 12;
 			hits.add(VeloUi.pill(context, px, py, w, 14, label, 0, mouseX, mouseY,
-					() -> playerCall("Giving Velo+...", uuid(), (t, ok, err) -> StoreClient.adminPlus(t, days, ok, err))));
+					() -> playerCall("Giving QRX_+...", uuid(), (t, ok, err) -> StoreClient.adminPlus(t, days, ok, err))));
 			px += w + 4;
 		}
 		if (plus) {
-			hits.add(VeloUi.pill(context, px, py, 62, 14, "End Velo+", 3, mouseX, mouseY,
-					() -> playerCall("Ending Velo+...", uuid(), (t, ok, err) -> StoreClient.adminPlus(t, 0, ok, err))));
+			hits.add(VeloUi.pill(context, px, py, 62, 14, "End QRX_+", 3, mouseX, mouseY,
+					() -> playerCall("Ending QRX_+...", uuid(), (t, ok, err) -> StoreClient.adminPlus(t, 0, ok, err))));
 		}
 		MenuKit.text(context, this.textRenderer, MenuKit.ui("Days add to what they have."), x, py + 20, MenuKit.TEXT_3);
 
@@ -1100,7 +1100,7 @@ public final class OwnerScreen extends VeloWindow {
 		return o != null && o.has(key) && !o.get(key).isJsonNull() ? o.get(key).getAsString() : fallback;
 	}
 
-	/** "12 days left" for a Velo+ end time. */
+	/** "12 days left" for a QRX_+ end time. */
 	public static String remaining(long until) {
 		Duration left = Duration.between(Instant.now(), Instant.ofEpochMilli(until));
 		long days = left.toDays();

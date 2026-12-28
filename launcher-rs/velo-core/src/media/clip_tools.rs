@@ -97,7 +97,7 @@ fn works(program: &Path) -> bool {
         .is_ok_and(|(status, _)| status.is_some_and(|s| s.success()))
 }
 
-/// The FFmpeg in `tools_dir` (Velo's own download) or on the PATH, or None.
+/// The FFmpeg in `tools_dir` (QRX_'s own download) or on the PATH, or None.
 pub fn find_ffmpeg(tools_dir: &Path) -> Option<PathBuf> {
     let own = tools_dir.join(binary());
     if executable(&own) && works(&own) {
@@ -312,7 +312,7 @@ fn error_of(body: &str, status: u16) -> String {
     field(body, "error").unwrap_or_else(|| format!("HTTP {status}"))
 }
 
-/// Uploads an already compressed MP4 (`POST /v1/clips/upload`, Velo+ only) with its thumbnail; the error is the
+/// Uploads an already compressed MP4 (`POST /v1/clips/upload`, QRX_+ only) with its thumbnail; the error is the
 /// server's message. `meta`: query values in order.
 pub fn upload(base_url: &str, token: &str, mp4: &Path, thumbnail: &Path, meta: &[(String, String)]) -> Result<Shared> {
     let query: String = meta
@@ -363,8 +363,8 @@ pub fn report(base_url: &str, token: Option<&str>, clip_id: &str, category: &str
     Ok(())
 }
 
-/// The clip id in a share link (`https://velo-client.com/c/<id>`), or None.
+/// The clip id in a share link (`https://qrx.invalid/c/<id>`), or None.
 pub fn share_id(url: &str) -> Option<String> {
-    let found = Regex::new(r"velo-client\.com/c/([0-9A-Za-z]{10})(?-u:\b)").ok()?;
+    let found = Regex::new(r"qrx\.invalid/c/([0-9A-Za-z]{10})(?-u:\b)").ok()?;
     Some(found.captures(url)?[1].to_string())
 }

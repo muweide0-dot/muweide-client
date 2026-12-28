@@ -1,6 +1,6 @@
 #version 330
 
-// Velo Rewind studio, mixing: puts one layer (a picture, a text, another video) over the frame, or runs a transition
+// QRX_ Rewind studio, mixing: puts one layer (a picture, a text, another video) over the frame, or runs a transition
 // between two pictures. Values come from ParamsSampler, one per pixel (StudioPass.put): 24 bits, -2048..2048.
 
 uniform sampler2D InSampler;

@@ -21,7 +21,7 @@ import java.util.Map;
 /**
  * Anonymous performance reports from the game (PerfTelemetry: one per install after every update) and the
  * owner panel's "did this update make things better or worse" view: median start-up time, FPS, slowest-5% FPS and
- * heap per Velo version, filterable by Minecraft version, OS and render backend. Since 2026-12-07 reports also carry
+ * heap per QRX_ version, filterable by Minecraft version, OS and render backend. Since 2026-12-07 reports also carry
  * what the time went into, smoothness, why a game is on OpenGL and the video settings ({@link PerfInsights} sums them
  * up); older reports stay and simply lack those parts.
  */
@@ -89,7 +89,7 @@ final class PerfService {
 	}
 
 	private static boolean admin(com.sun.net.httpserver.HttpExchange ex, String adminToken) throws java.io.IOException {
-		String header = ex.getRequestHeaders().getFirst("X-Velo-Admin-Token");
+		String header = ex.getRequestHeaders().getFirst("X-QRX_-Admin-Token");
 		if (adminToken == null || header == null || !java.security.MessageDigest.isEqual(adminToken.getBytes(StandardCharsets.UTF_8),
 				header.getBytes(StandardCharsets.UTF_8))) {
 			JsonHttp.writeError(ex, 403, "Forbidden");
@@ -318,7 +318,7 @@ final class PerfService {
 	}
 
 	/**
-	 * Per Velo version (newest first): reports, installs and the medians, plus the filters' choices. FPS medians leave out
+	 * Per QRX_ version (newest first): reports, installs and the medians, plus the filters' choices. FPS medians leave out
 	 * sessions marked as capped (VSync, a reached FPS limit) unless asked; older reports don't say and count.
 	 */
 	synchronized Map<String, Object> overview(int days, String mc, String os, String backend, String gpu, boolean withCapped) {

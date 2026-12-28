@@ -1,4 +1,4 @@
-; Velo Client Setup - the installer new players download. Built by launcher/build.gradle (jpackageDist, Windows) from
+; QRX_ Client Setup - the installer new players download. Built by launcher/build.gradle (jpackageDist, Windows) from
 ; jpackage's app image; @TOKENS@ are filled in there. Installs for the current user only (no admin prompt) into
 ; %LOCALAPPDATA%\Programs; updates later come through the launcher itself (launcher-app hop), this installer is only for the
 ; first install and as the update fallback for installs it made (UpdateService picks it by the uninstaller next to the
@@ -18,10 +18,10 @@ AppId={{@APP_ID@}
 AppName={#AppName}
 AppVersion={#AppVersion}
 AppVerName={#AppName} {#AppVersion}
-AppPublisher=Velo Client
-AppPublisherURL=https://velo-client.com
-AppSupportURL=https://velo-client.com/discord
-AppUpdatesURL=https://velo-client.com/download
+AppPublisher=QRX_ Client
+AppPublisherURL=https://qrx.invalid
+AppSupportURL=https://qrx.invalid/discord
+AppUpdatesURL=https://qrx.invalid/download
 VersionInfoVersion=@NUMERIC_VERSION@
 DefaultDirName={localappdata}\Programs\{#AppName}
 DefaultGroupName={#AppName}
@@ -59,10 +59,10 @@ ExitSetupMessage={#AppName} isn't installed yet. Cancel anyway?
 Source: "{#Art}\setup-*.bmp"; Flags: dontcopy
 Source: "@SOURCE_DIR@\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
 #ifdef Native
-; The Java launcher's update script (any launcher up to 1.6.x, already running on the player's PC) restarts Velo after a quiet install
-; through the path it started from: "Velo Client Launcher.exe" in this folder. RemoveJavaLauncher deletes that file, so the native
+; The Java launcher's update script (any launcher up to 1.6.x, already running on the player's PC) restarts QRX_ after a quiet install
+; through the path it started from: "QRX_ Client Launcher.exe" in this folder. RemoveJavaLauncher deletes that file, so the native
 ; launcher is installed under that name too (same bytes, an installer stores a repeated file once): the restart then opens it.
-Source: "@SOURCE_DIR@\{#ExeName}"; DestDir: "{app}"; DestName: "Velo Client Launcher.exe"; Flags: ignoreversion
+Source: "@SOURCE_DIR@\{#ExeName}"; DestDir: "{app}"; DestName: "QRX_ Client Launcher.exe"; Flags: ignoreversion
 #endif
 
 [Icons]
@@ -299,7 +299,7 @@ begin
   BtnHit.OnClick := @ButtonClick;
   BtnHit.OnMouseMove := @ButtonMove;
 
-  Footer := MakeLabel(PANEL_X, 470, 300, 18, 'Version {#AppVersion}   |   velo-client.com', 8, CLR_TEXT3, False);
+  Footer := MakeLabel(PANEL_X, 470, 300, 18, 'Version {#AppVersion}   |   qrx.invalid', 8, CLR_TEXT3, False);
 
   CloseHit := MakeLabel(WIN_W - 52, 20, 28, 28, '', 10, CLR_TEXT, False);
   CloseHit.Cursor := crHand;
@@ -363,8 +363,8 @@ begin
   if not FileExists(App + '\app\launcher.jar') then
     Exit;
   Log('Removing the Java launcher files in ' + App);
-  DeleteFile(App + '\Velo Client Launcher.exe');
-  DeleteFile(App + '\Velo Client Launcher.ico');
+  DeleteFile(App + '\QRX_ Client Launcher.exe');
+  DeleteFile(App + '\QRX_ Client Launcher.ico');
   DelTree(App + '\app', True, True, True);
   DelTree(App + '\runtime', True, True, True);
 end;

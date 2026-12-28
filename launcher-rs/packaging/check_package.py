@@ -208,8 +208,8 @@ def probe(binary, platform, exe, data, runtime, manifest_expected):
 def check_mac(root, args):
     top = sorted(os.listdir(root))
     apps = [n for n in top if n.endswith(".app")]
-    if len(apps) != 1 or apps[0] not in ("Velo Client Launcher.app", "Velo Client Tester.app"):
-        fail(f"expected exactly one Velo Client Launcher/Tester .app, found {apps}")
+    if len(apps) != 1 or apps[0] not in ("QRX_ Client Launcher.app", "QRX_ Client Tester.app"):
+        fail(f"expected exactly one QRX_ Client Launcher/Tester .app, found {apps}")
         return
     extra = [n for n in top if n not in apps and n != "velo-launcher-app.json"]
     if extra:

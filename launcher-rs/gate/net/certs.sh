@@ -5,7 +5,7 @@ dir=$1; java=$2
 mkdir -p "$dir"; cd "$dir"
 [ -f truststore.p12 ] && grep -q '::1' hosts && exit 0
 rm -f truststore.p12
-hosts="localhost api.velo-client.com login.microsoftonline.com user.auth.xboxlive.com xsts.auth.xboxlive.com api.minecraftservices.com sessionserver.mojang.com textures.minecraft.net cdn.modrinth.com api.modrinth.com velo.test other.velo.test market.phantom-node.com"
+hosts="localhost api.qrx.invalid login.microsoftonline.com user.auth.xboxlive.com xsts.auth.xboxlive.com api.minecraftservices.com sessionserver.mojang.com textures.minecraft.net cdn.modrinth.com api.modrinth.com velo.test other.velo.test market.phantom-node.com"
 san=$(for h in $hosts; do printf 'DNS:%s,' "$h"; done); san=${san%,}
 openssl req -x509 -newkey rsa:2048 -nodes -days 30 -subj '/CN=gate CA' -keyout ca.key -out ca.pem \
 	-addext 'basicConstraints=critical,CA:TRUE' -addext 'keyUsage=critical,keyCertSign' 2>/dev/null

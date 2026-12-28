@@ -21,11 +21,11 @@ import java.time.Duration;
 import java.util.Base64;
 
 /**
- * Whether this player has Velo+ (and whether the owner gave them the Addons), even offline. The server
+ * Whether this player has QRX_+ (and whether the owner gave them the Addons), even offline. The server
  * hands a signed proof ({@code v1.<payload>.<signature>}, Ed25519, valid for a week at most) to members and
  * to the players the owner picked; it's saved in {@code config/velo-plus.json} and checked here against the
  * public key built into the mod: right signature, this account's UUID, not expired. {@link #allowed()} is
- * Velo+ itself (Clips Pro and the other local perks), {@link #addonsAllowed()} the separate Addons claim.
+ * QRX_+ itself (Clips Pro and the other local perks), {@link #addonsAllowed()} the separate Addons claim.
  * The proof is fetched each time you start the game (and by the launcher), so a membership that ends stops
  * unlocking anything within a week even if you never go online.
  */
@@ -40,12 +40,12 @@ public final class PlusAccess {
 		return VeloPaths.config().resolve("velo-plus.json");
 	}
 
-	/** True if a valid Velo+ proof for the account the game runs as is on disk. */
+	/** True if a valid QRX_+ proof for the account the game runs as is on disk. */
 	public static boolean allowed() {
 		JsonObject payload = payload();
 		// Proofs from before the Addons became invite-only carry no "plus" field - they were all members.
 		if (payload != null && payload.has("plus") && !payload.get("plus").getAsBoolean()) {
-			reason = "No Velo+ membership.";
+			reason = "No QRX_+ membership.";
 			return false;
 		}
 		return payload != null;
@@ -66,37 +66,37 @@ public final class PlusAccess {
 		try {
 			Path file = file();
 			if (!Files.exists(file)) {
-				reason = "No Velo+ proof yet - open Velo Client once while signed in with Velo+.";
+				reason = "No QRX_+ proof yet - open QRX_ Client once while signed in with QRX_+.";
 				return null;
 			}
 			JsonObject saved = JsonParser.parseString(Files.readString(file, StandardCharsets.UTF_8)).getAsJsonObject();
 			String token = saved.get("token").getAsString();
 			String[] parts = token.split("\\.");
 			if (parts.length != 3 || !parts[0].equals("v1")) {
-				reason = "Unreadable Velo+ proof.";
+				reason = "Unreadable QRX_+ proof.";
 				return null;
 			}
 			Signature verify = Signature.getInstance("Ed25519");
 			verify.initVerify(publicKey());
 			verify.update((parts[0] + "." + parts[1]).getBytes(StandardCharsets.UTF_8));
 			if (!verify.verify(Base64.getUrlDecoder().decode(parts[2]))) {
-				reason = "The Velo+ proof isn't genuine.";
+				reason = "The QRX_+ proof isn't genuine.";
 				return null;
 			}
 			JsonObject payload = JsonParser.parseString(new String(Base64.getUrlDecoder().decode(parts[1]), StandardCharsets.UTF_8)).getAsJsonObject();
 			String me = VeloServerClient.sessionUuid();
 			if (me == null || !me.equalsIgnoreCase(payload.get("uuid").getAsString().replace("-", ""))) {
-				reason = "The Velo+ proof is for another account.";
+				reason = "The QRX_+ proof is for another account.";
 				return null;
 			}
 			if (payload.get("until").getAsLong() < System.currentTimeMillis()) {
-				reason = "Your Velo+ proof has expired - go online with Velo Client to renew it (or subscribe again).";
+				reason = "Your QRX_+ proof has expired - go online with QRX_ Client to renew it (or subscribe again).";
 				return null;
 			}
 			reason = "";
 			return payload;
 		} catch (Exception e) {
-			reason = "Couldn't check Velo+: " + e.getMessage();
+			reason = "Couldn't check QRX_+: " + e.getMessage();
 			return null;
 		}
 	}
@@ -139,7 +139,7 @@ public final class PlusAccess {
 				Files.createDirectories(file().getParent());
 				Files.writeString(file(), out.toString(), StandardCharsets.UTF_8);
 			} catch (Exception e) {
-				VeloClient.LOGGER.debug("Couldn't refresh the Velo+ proof: {}", e.toString());
+				VeloClient.LOGGER.debug("Couldn't refresh the QRX_+ proof: {}", e.toString());
 			}
 		});
 	}

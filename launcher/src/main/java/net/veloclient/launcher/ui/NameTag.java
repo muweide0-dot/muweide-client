@@ -12,8 +12,8 @@ import net.veloclient.launcher.data.OgBadgeSetting;
 import net.veloclient.launcher.data.PlusBadgeSetting;
 
 /**
- * The name tag over Home's player (2026-11-25 glass launcher): your real badge (OG, Velo+ or Velo - the one others see),
- * then your name in your Velo+ Name Style, animated like in game; plain white for everyone else.
+ * The name tag over Home's player (2026-11-25 glass launcher): your real badge (OG, QRX_+ or QRX_ - the one others see),
+ * then your name in your QRX_+ Name Style, animated like in game; plain white for everyone else.
  */
 public final class NameTag {
 
@@ -28,7 +28,7 @@ public final class NameTag {
 		return plus && PlusBadgeSetting.show() ? "plus" : "velo";
 	}
 
-	/** The badge picture, {@code height} px tall (width follows its shape: Velo+ 1.5:1, the rest 1:1). */
+	/** The badge picture, {@code height} px tall (width follows its shape: QRX_+ 1.5:1, the rest 1:1). */
 	public static ImageView badgeImage(String badge, double height) {
 		double ratio = badge.equals("plus") ? 1.5 : 1;
 		ImageView view = new ImageView(UiImages.resource("/net/veloclient/launcher/images/badges/" + badge + ".png",
@@ -43,7 +43,7 @@ public final class NameTag {
 		return create(name, badge(plus), plus && NameStyleSetting.enabled());
 	}
 
-	/** Someone else's tag (the party on Home): the plain Velo badge - never your own OG / Velo+ badge or Name Style. */
+	/** Someone else's tag (the party on Home): the plain QRX_ badge - never your own OG / QRX_+ badge or Name Style. */
 	public static Node other(String name) {
 		return create(name, "velo", false);
 	}

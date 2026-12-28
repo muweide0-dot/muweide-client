@@ -65,7 +65,7 @@ pub fn picked(ui: &mut Ui, file: &Path, plus: bool, done: impl FnOnce(&mut Ui, C
         error_dialog::show(ui, "Can't read that picture", &format!("\"{file_name}\" isn't a PNG, GIF or JPG we can open."), None, None);
         return;
     };
-    // Animated cloaks are Velo+: everyone else gets the first frame.
+    // Animated cloaks are QRX_+: everyone else gets the first frame.
     let animated = frames.len() > 1 && plus;
     let first = frames[0].clone();
     let detection = cape_art::detect(&first);
@@ -105,12 +105,12 @@ impl Flow {
     fn note(&self) -> String {
         if self.animated {
             return format!(
-                " Animated: {} frames - every Velo player sees it move. Animated cloaks go up to 1024 x 512 (still ones up to 2K).",
+                " Animated: {} frames - every QRX_ player sees it move. Animated cloaks go up to 1024 x 512 (still ones up to 2K).",
                 self.frames.len()
             );
         }
         if self.first_frame_only {
-            return " Animated cloaks are part of Velo+, so the first frame is used.".into();
+            return " Animated cloaks are part of QRX_+, so the first frame is used.".into();
         }
         String::new()
     }

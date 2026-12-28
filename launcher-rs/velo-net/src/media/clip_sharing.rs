@@ -52,7 +52,7 @@ impl ClipSharing {
             let trimmed = from >= 0.0 && to > from;
             let shared = (|| -> Result<Shared, String> {
                 let (Some(token), Some(server)) = (core.session_token(), core.base_url()) else {
-                    return Err("Sign in to the Velo Network first (Friends, top right)".into());
+                    return Err("Sign in to the QRX_ Network first (Friends, top right)".into());
                 };
                 let ffmpeg = clip_tools::find_ffmpeg(&ffmpeg)
                     .ok_or("FFmpeg isn't ready yet - open the clip once so the launcher can get it")?;

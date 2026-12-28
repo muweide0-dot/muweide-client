@@ -18,7 +18,7 @@ import java.util.stream.Stream;
 
 /**
  * "Share profile": a launcher uploads a profile's recipe - Minecraft version, the Modrinth versions of its mods /
- * resource packs / shaders, optionally its options.txt - and gets a short code (VELO-7XK2Q9). Anyone with the code
+ * resource packs / shaders, optionally its options.txt - and gets a short code (QRX_-7XK2Q9). Anyone with the code
  * gets the same setup; no jar ever passes through here, only Modrinth ids. Codes live 180 days
  * ({@code data/shared-profiles/<code>.json}).
  */
@@ -119,7 +119,7 @@ final class ProfileShareService {
 		server.createContext("/v1/profiles/share", exchange -> VeloServerApp.handle(exchange, "POST", ex -> {
 			SessionRegistry.Session session = registry.session(JsonHttp.bearerToken(ex));
 			if (session == null || SessionRegistry.KIND_WEB.equals(session.kind())) {
-				throw new ApiError(401, "Sign in to the Velo launcher first");
+				throw new ApiError(401, "Sign in to the QRX_ launcher first");
 			}
 			if (limiter.tryAcquire(session.uuid(), "profile-share", new RateLimiter.Window(10, 3600_000), new RateLimiter.Window(40, 24 * 3600_000L)) > 0) {
 				throw new ApiError(429, "You shared a lot of profiles - try again later");
@@ -130,7 +130,7 @@ final class ProfileShareService {
 			Path tmp = dir.resolve(code + ".json.tmp");
 			Files.writeString(tmp, GSON.toJson(profile), StandardCharsets.UTF_8);
 			Files.move(tmp, dir.resolve(code + ".json"), StandardCopyOption.ATOMIC_MOVE);
-			JsonHttp.writeJson(ex, 200, Map.of("code", "VELO-" + code, "expiresInDays", TTL_MILLIS / 86_400_000L));
+			JsonHttp.writeJson(ex, 200, Map.of("code", "QRX_-" + code, "expiresInDays", TTL_MILLIS / 86_400_000L));
 		}));
 		server.createContext("/v1/profiles/shared/", exchange -> VeloServerApp.handle(exchange, "GET", ex -> {
 			String ip = WebRoutes.clientIp(ex);
@@ -138,7 +138,7 @@ final class ProfileShareService {
 				throw new ApiError(429, "Slow down");
 			}
 			String code = ex.getRequestURI().getPath().substring("/v1/profiles/shared/".length()).toUpperCase(java.util.Locale.ROOT)
-					.replaceFirst("^VELO-?", "").replaceAll("[^A-Z0-9]", "");
+					.replaceFirst("^QRX_-?", "").replaceAll("[^A-Z0-9]", "");
 			Path file = dir.resolve(code + ".json");
 			if (code.length() != 6 || !Files.exists(file)) {
 				throw new ApiError(404, "No profile with that code - check it, or ask for a new one");

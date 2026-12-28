@@ -21,7 +21,7 @@ public final class DoctorDialog {
 	public static boolean confirmLaunch(Stage owner, Instance instance, Diagnosis diagnosis) {
 		Dialog<Boolean> dialog = new Dialog<>();
 		dialog.initOwner(owner);
-		dialog.setTitle("Velo Doctor");
+		dialog.setTitle("QRX_ Doctor");
 		DialogStyling.apply(dialog);
 		ButtonType play = new ButtonType("Play anyway", ButtonBar.ButtonData.OTHER);
 		dialog.getDialogPane().getButtonTypes().addAll(ButtonType.CANCEL, play);

@@ -16,7 +16,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 *///?}
 
 /**
- * Velo Turbo: a chunk arriving from the server runs fillFrom on the render thread - for each of its 256 columns a walk
+ * QRX_ Turbo: a chunk arriving from the server runs fillFrom on the render thread - for each of its 256 columns a walk
  * down through every block state until something blocks sky light (8.7% of the slow frames while moving, the biggest
  * single piece of chunk packet handling). The columns don't depend on each other, so they're computed on all cores and
  * written in one go afterwards (the packed storage isn't thread-safe). Same result as vanilla, column by column; only

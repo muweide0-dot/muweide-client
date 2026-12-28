@@ -1,7 +1,7 @@
 #version 330
 #extension GL_ARB_separate_shader_objects : require
 
-// Velo Shaders bloom, step 2: separable 9-tap Gaussian (5 bilinear fetches).
+// QRX_ Shaders bloom, step 2: separable 9-tap Gaussian (5 bilinear fetches).
 
 uniform sampler2D InSampler;
 

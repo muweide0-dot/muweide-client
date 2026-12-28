@@ -4,14 +4,14 @@ import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 
 /**
  * Dev-only ({@code -Dvelo.benchCrowd=N}): once in a world, N fake players (client-side only) stand in rings around you,
- * every one wearing wings, an aura, an animated cloak and bodywear (as other Velo users) - a crowded lobby for comparing
+ * every one wearing wings, an aura, an animated cloak and bodywear (as other QRX_ users) - a crowded lobby for comparing
  * Cosmetics Quality levels ({@code -Dvelo.cosmeticsQuality=High|Medium|Low}). 1.21.11 and 26.2+.
  */
 public final class CrowdBench {
 
 	private static int ticks;
 
-	// -Dvelo.benchCrowdPlain=true: the GPU entities bench - plain players (no Velo cosmetics) walking in circles in front of
+	// -Dvelo.benchCrowdPlain=true: the GPU entities bench - plain players (no QRX_ cosmetics) walking in circles in front of
 	// the camera, a third in diamond armour with a sword, a third in iron armour with an enchanted (glint) chestplate.
 	private static final boolean PLAIN = Boolean.getBoolean("velo.benchCrowdPlain");
 	private static final boolean FREEZE = Boolean.getBoolean("velo.benchCrowdFreeze");
@@ -337,7 +337,7 @@ public final class CrowdBench {
 			}
 			benchShot(client);
 			if (ticks >= 60 && ticks % 40 == 0) {
-				// keep them listed as Velo users (a poll from the network would replace the registry)
+				// keep them listed as QRX_ users (a poll from the network would replace the registry)
 				java.util.Map<String, net.veloclient.velo.client.network.VeloUserRegistry.Entry> entries = new java.util.HashMap<>();
 				for (int i = 0; i < n; i++) {
 					java.util.UUID id = new java.util.UUID(0x7e10c0de00000000L | i, i * 31L + 7);

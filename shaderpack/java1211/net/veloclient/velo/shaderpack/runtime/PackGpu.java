@@ -21,26 +21,26 @@ import net.veloclient.velo.vk.mc.VeloVkExtras;
 
 /**
  * 1.21.11's twin of shaderpack/java261's PackGpu (Yarn names). 1.21.11 has no Vulkan of its own: the runtime runs on
- * Velo's Vulkan device (VeloVkExtras: float targets, several targets per pass), compiled against 26.2-API stand-ins
+ * QRX_'s Vulkan device (VeloVkExtras: float targets, several targets per pass), compiled against 26.2-API stand-ins
  * (shaderpack/java1211/.../compat, renames-1.21.11.txt).
  */
 public final class PackGpu {
 
-	/** Terrain, water and shadow programs on Velo's Vulkan terrain (SodiumTerrain.PackPrograms), entity/hand/weather/particle/sky programs through VeloVkExtras.passHook (PackEntities). */
+	/** Terrain, water and shadow programs on QRX_'s Vulkan terrain (SodiumTerrain.PackPrograms), entity/hand/weather/particle/sky programs through VeloVkExtras.passHook (PackEntities). */
 	public static final boolean GEOMETRY = true;
-	/** Velo's Vulkan device compiles (and caches) the pipelines itself. */
+	/** QRX_'s Vulkan device compiles (and caches) the pipelines itself. */
 	public static final boolean SPIRV_CACHE = false;
 	public static final String LIMITS = "";
 
 	private PackGpu() {
 	}
 
-	/** Whether this start can run shader packs at all: only with Velo's Vulkan renderer. */
+	/** Whether this start can run shader packs at all: only with QRX_'s Vulkan renderer. */
 	public static boolean available() {
 		return VeloVkExtras.active();
 	}
 
-	public static final String UNAVAILABLE = "shader packs on 1.21.11 need Velo's Vulkan renderer (Vulkan in the launcher's version settings; not VulkanMod)";
+	public static final String UNAVAILABLE = "shader packs on 1.21.11 need QRX_'s Vulkan renderer (Vulkan in the launcher's version settings; not VulkanMod)";
 
 	static ShaderSourceGetter source(Function<Identifier, String> sources) {
 		return (id, type) -> sources.apply(id);
@@ -84,7 +84,7 @@ public final class PackGpu {
 		return new Desc();
 	}
 
-	/** A pass: colour targets in order (Velo's Vulkan device draws into all at once), optional depth. */
+	/** A pass: colour targets in order (QRX_'s Vulkan device draws into all at once), optional depth. */
 	static final class Desc {
 		private final List<GpuTextureView> colors = new ArrayList<>();
 		private GpuTextureView depth;
@@ -99,7 +99,7 @@ public final class PackGpu {
 			return this;
 		}
 
-		/** Velo's Vulkan passes cover their whole targets (the runtime's areas are whole targets too). */
+		/** QRX_'s Vulkan passes cover their whole targets (the runtime's areas are whole targets too). */
 		Desc withRenderArea(RenderPass.RenderArea area) {
 			return this;
 		}

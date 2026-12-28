@@ -5,8 +5,8 @@ import java.util.List;
 import java.util.Locale;
 
 /**
- * A Velo+ member's name style: an animated effect over 1-6 colours, how fast it runs, a few flags, an
- * optional icon in front and where it shows. Travels to other Velo players in the heartbeat as
+ * A QRX_+ member's name style: an animated effect over 1-6 colours, how fast it runs, a few flags, an
+ * optional icon in front and where it shows. Travels to other QRX_ players in the heartbeat as
  * {@code 1|effect|speed|flags|colors|icon|where} (see the server's {@code SessionRegistry#normalizeNameStyle}); the spread
  * rides along as a digit flag ({@code 1}-{@code 9}, 5 = normal), the font as a capital letter ({@code B} = {@link #FONTS}[1]...).
  *
@@ -78,7 +78,7 @@ public record NameStyle(Effect effect, int speed, int spread, int font, boolean 
 	public static final String[] ICONS = {"", "✦", "★", "♛", "⚡", "❤", "☠", "⚔", "✿", "♦",
 			"☾", "❄", "♪", "☀", "✪", "❁", "♨", "☘", "⚜", "☢", "☯"};
 
-	/** Fonts a name can be drawn in: {label, font id} - all bundled with every Velo Client, so every viewer has them. */
+	/** Fonts a name can be drawn in: {label, font id} - all bundled with every QRX_ Client, so every viewer has them. */
 	public static final String[][] FONTS = {{"Minecraft", "velo-client:mc"}, {"Sora", "velo-client:hud_sora"},
 			{"Space Grotesk", "velo-client:hud_space_grotesk"}, {"Poppins", "velo-client:hud_poppins"}, {"IBM Plex", "velo-client:hud_plex"},
 			{"JetBrains Mono", "velo-client:hud_mono"}, {"Audiowide", "velo-client:hud_audiowide"}, {"Inter", "velo-client:ui"},
@@ -238,7 +238,7 @@ public record NameStyle(Effect effect, int speed, int spread, int font, boolean 
 	}
 
 	public static final List<Preset> PRESETS = List.of(
-			new Preset("Velo", make(Effect.WAVE, 10, "bg", 1, 0xFF2D3C, 0xFF7A7E, 0xFFD1D3)),
+			new Preset("QRX_", make(Effect.WAVE, 10, "bg", 1, 0xFF2D3C, 0xFF7A7E, 0xFFD1D3)),
 			new Preset("Inferno", make(Effect.FIRE, 14, "bg", 15, 0xFF2A00, 0xFF8A00, 0xFFE14D)),
 			new Preset("Aurora", make(Effect.AURORA, 6, "g", 10, 0x3DDC97, 0x2DD4BF, 0x5AA9FF, 0xB46CFF)),
 			new Preset("Rainbow", make(Effect.RAINBOW, 10, "b", 0)),

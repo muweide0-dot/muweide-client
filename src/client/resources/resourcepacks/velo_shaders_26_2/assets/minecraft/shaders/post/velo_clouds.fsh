@@ -1,6 +1,6 @@
 #version 330
 
-// Velo Shaders, volumetric clouds: a cumulus layer at 192-232 blocks, ray-marched at reduced
+// QRX_ Shaders, volumetric clouds: a cumulus layer at 192-232 blocks, ray-marched at reduced
 // resolution (its own target) and composited by the light pass. Puff shapes come from a
 // precomputed 3D noise atlas instead of per-sample Worley noise.
 

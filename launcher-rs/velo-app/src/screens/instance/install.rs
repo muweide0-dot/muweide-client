@@ -79,7 +79,7 @@ pub fn init(ui: &mut Ui) {
     *ASK.lock().unwrap_or_else(|e| e.into_inner()) = Some(ui.handle());
 }
 
-/// `askForAccess`: asks (on the UI thread, waiting for the answer) whether Velo may get write access to `folder`. Blocks the
+/// `askForAccess`: asks (on the UI thread, waiting for the answer) whether QRX_ may get write access to `folder`. Blocks the
 /// calling worker thread: `download_and_record` must never run on the UI thread (every caller is a `widgets::background` job).
 fn ask_for_access(folder: &Path, name: &str) -> bool {
     let Some(handle) = ASK.lock().unwrap_or_else(|e| e.into_inner()).clone() else { return false };
@@ -89,9 +89,9 @@ fn ask_for_access(folder: &Path, name: &str) -> bool {
         let give = ButtonType::new("Give access", 'O');
         let mut dialog = crate::screens::dialogs::alert(ui, AlertType::Confirmation);
         dialog.title = "Permission needed".into();
-        dialog.header_text = Some(format!("Velo needs permission to install {name}"));
+        dialog.header_text = Some(format!("QRX_ needs permission to install {name}"));
         dialog.content_text = Some(format!(
-            "Windows (or another program) doesn't let Velo write to\n{folder}\n\nGive access? Your system asks once to confirm, then the install runs again."
+            "Windows (or another program) doesn't let QRX_ write to\n{folder}\n\nGive access? Your system asks once to confirm, then the install runs again."
         ));
         dialog.buttons = vec![give.clone(), ButtonType::cancel()];
         ui.show_alert(crate::app::app().shell().win, dialog, move |_, result| {
@@ -126,7 +126,7 @@ pub fn download_and_record(
                     std::thread::sleep(std::time::Duration::from_millis(1500));
                     continue;
                 }
-                return Err(if permission { format!("Velo isn't allowed to write to {}.", folder.display()) } else { e.to_string() });
+                return Err(if permission { format!("QRX_ isn't allowed to write to {}.", folder.display()) } else { e.to_string() });
             }
         }
     }

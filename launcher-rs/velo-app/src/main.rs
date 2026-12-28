@@ -1,4 +1,4 @@
-//! The Velo Client launcher. `main` mirrors `LauncherApp.main` / `start`: the order of a start is
+//! The QRX_ Client launcher. `main` mirrors `LauncherApp.main` / `start`: the order of a start is
 //! velo-system's (see the top of `velo_system::startup`), the window is `app.rs`.
 
 // Windows: a window-less (GUI subsystem) program, so a start from Explorer or the installer's shortcut does not open a
@@ -49,7 +49,7 @@ pub const VERSION: &str = match option_env!("VELO_LAUNCHER_VERSION") {
     None => "1.6.1.5",
 };
 
-/// `AppVersion.DEV`: the "Velo Client Tester" build.
+/// `AppVersion.DEV`: the "QRX_ Client Tester" build.
 pub fn dev() -> bool {
     option_env!("VELO_LAUNCHER_DEV").is_some_and(|v| v == "true") || flags::get("velo.dev").is_some_and(|v| v == "true")
 }
@@ -94,11 +94,11 @@ fn fatal_dialog(text: &str) {
         let wide = |s: &str| s.encode_utf16().chain(Some(0)).collect::<Vec<u16>>();
         // MB_OK | MB_ICONERROR
         // SAFETY: both strings are zero terminated and outlive the call
-        unsafe { MessageBoxW(std::ptr::null_mut(), wide(text).as_ptr(), wide("Velo Client Launcher").as_ptr(), 0x10) };
+        unsafe { MessageBoxW(std::ptr::null_mut(), wide(text).as_ptr(), wide("QRX_ Client Launcher").as_ptr(), 0x10) };
     }
     #[cfg(target_os = "macos")]
     {
-        let script = format!("display dialog \"{}\" buttons {{\"OK\"}} default button 1 with icon stop with title \"Velo Client Launcher\"", text.replace('\\', "\\\\").replace('"', "\\\"").replace('\n', "\" & return & \""));
+        let script = format!("display dialog \"{}\" buttons {{\"OK\"}} default button 1 with icon stop with title \"QRX_ Client Launcher\"", text.replace('\\', "\\\\").replace('"', "\\\"").replace('\n', "\" & return & \""));
         let _ = std::process::Command::new("osascript").args(["-e", &script]).status();
     }
 }
@@ -178,7 +178,7 @@ fn main() {
         widgets::later(ui, 2500.0, |ui| {
             if let Some(note) = velo_ui::app::graphics_fallback() {
                 velo_system::log::info(note);
-                shell::toasts::show(ui, app::app().content(), "info", "#ffb454", "Velo Client runs in a compatibility graphics mode. Updating your graphics driver gives the best look and speed.");
+                shell::toasts::show(ui, app::app().content(), "info", "#ffb454", "QRX_ Client runs in a compatibility graphics mode. Updating your graphics driver gives the best look and speed.");
             }
         });
         // dev only (gate/flows/panic.sh): a handler that panics on the UI thread, N ms after the start
@@ -190,7 +190,7 @@ fn main() {
     velo_ui::perf::mark("loop_ended");
     if let Err(e) = result {
         velo_system::log::info(format!("The window could not open: {e}"));
-        fatal_dialog(&format!("Velo Client could not open its window.\n\n{e}\n\nVelo Client tried OpenGL 3.3, the graphics driver\u{27}s default OpenGL and OpenGL ES, with and without software renderers, and then drawing on the CPU. Update the graphics driver, then start the launcher again."));
+        fatal_dialog(&format!("QRX_ Client could not open its window.\n\n{e}\n\nQRX_ Client tried OpenGL 3.3, the graphics driver\u{27}s default OpenGL and OpenGL ES, with and without software renderers, and then drawing on the CPU. Update the graphics driver, then start the launcher again."));
         std::process::exit(1);
     }
     velo_ui::app::run_exit_hook();

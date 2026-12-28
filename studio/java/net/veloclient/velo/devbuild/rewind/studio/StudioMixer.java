@@ -90,7 +90,7 @@ public final class StudioMixer {
 	private final Map<String, String> failed = new ConcurrentHashMap<>();
 	private final Map<String, Boolean> running = new ConcurrentHashMap<>();
 	private final ExecutorService pool = Executors.newFixedThreadPool(2, r -> {
-		Thread t = new Thread(r, "Velo Studio sound");
+		Thread t = new Thread(r, "QRX_ Studio sound");
 		t.setDaemon(true);
 		return t;
 	});

@@ -26,7 +26,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 *///?}
 
 /**
- * Velo Shaders' shadow pass: right before Sodium draws the frame's solid terrain, the solid and
+ * QRX_ Shaders' shadow pass: right before Sodium draws the frame's solid terrain, the solid and
  * cutout layers are drawn once more from the sun into {@link VeloShadowMap} - same meshes, same
  * draw batches, same pipeline, only the matrices (Sodium's globals) and the target change
  * ({@code VeloShadowTargetMixin}). Sodium writes its globals once per frame, so its "already
@@ -107,7 +107,7 @@ public abstract class VeloShadowSodiumMixin implements net.veloclient.velo.clien
 			renderer.prepare(net.veloclient.velo.client.modules.rendering.VeloShadowLists.INSTANCE, camera, useTranslucencySorting);
 			var sampler = com.mojang.blaze3d.systems.RenderSystem.getSamplerCache()
 					.getClampToEdge(com.mojang.renderpearl.api.textures.FilterMode.NEAREST);
-			var pass = device.createCommandEncoder().createRenderPass(() -> "Velo shadow map", target.getColorTextureView(),
+			var pass = device.createCommandEncoder().createRenderPass(() -> "QRX_ shadow map", target.getColorTextureView(),
 					java.util.Optional.empty(), target.getDepthTextureView(), java.util.OptionalDouble.empty());
 			try {
 				for (var layer : new net.caffeinemc.mods.sodium.client.render.chunk.terrain.TerrainRenderPass[] {
@@ -121,7 +121,7 @@ public abstract class VeloShadowSodiumMixin implements net.veloclient.velo.clien
 			}
 		} catch (Throwable t) {
 			velo$failed = true;
-			net.veloclient.velo.VeloClient.LOGGER.error("Velo Shaders: shadow pass failed - shadow map off for this session", t);
+			net.veloclient.velo.VeloClient.LOGGER.error("QRX_ Shaders: shadow pass failed - shadow map off for this session", t);
 		} finally {
 			net.veloclient.velo.client.modules.rendering.VeloShadowMap.rendering = false;
 			((VeloSodiumUniformsAccessor) uniformBufferManager).velo$setUpdatedThisFrame(false);
@@ -146,7 +146,7 @@ public abstract class VeloShadowSodiumMixin implements net.veloclient.velo.clien
 	private static boolean velo$packShadowFailed;
 
 	// The pack's shadow program (26.3): the same meshes once more, with the pack's shadow matrices and pipeline, into the
-	// pack's own shadow map - before the frame graph runs, like Velo Shaders' shadow map above.
+	// pack's own shadow map - before the frame graph runs, like QRX_ Shaders' shadow map above.
 	@Override
 	public void velo$packShadowPass(double x, double y, double z) {
 		var hook = net.veloclient.velo.client.modules.rendering.ShaderPackTerrain.hook;
@@ -246,7 +246,7 @@ public abstract class VeloShadowSodiumMixin {
 			}
 		} catch (Throwable t) {
 			velo$failed = true;
-			VeloClient.LOGGER.error("Velo Shaders: shadow pass failed - shadow map off for this session", t);
+			VeloClient.LOGGER.error("QRX_ Shaders: shadow pass failed - shadow map off for this session", t);
 		} finally {
 			VeloShadowMap.rendering = false;
 			((VeloSodiumUniformsAccessor) uniformBufferManager).velo$setUpdatedThisFrame(false);
@@ -307,8 +307,8 @@ public abstract class VeloShadowSodiumMixin {
 	@org.spongepowered.asm.mixin.Unique
 	private static boolean velo$packShadowFailed;
 
-	// 26.1 (Sodium 0.8 on Velo's Vulkan): before the solid layer, the pack's shadow program - Sodium's meshes once more with
-	// the pack's shadow matrices; Velo's Vulkan terrain (SodiumTerrain.shadowPass) draws them into the pack's shadow map.
+	// 26.1 (Sodium 0.8 on QRX_'s Vulkan): before the solid layer, the pack's shadow program - Sodium's meshes once more with
+	// the pack's shadow matrices; QRX_'s Vulkan terrain (SodiumTerrain.shadowPass) draws them into the pack's shadow map.
 	@org.spongepowered.asm.mixin.injection.Inject(method = "renderLayer", at = @org.spongepowered.asm.mixin.injection.At("HEAD"), require = 0)
 	private void velo$packShadowPass(net.caffeinemc.mods.sodium.client.render.chunk.ChunkRenderMatrices matrices,
 			net.caffeinemc.mods.sodium.client.render.chunk.terrain.TerrainRenderPass pass, double x, double y, double z,
@@ -364,8 +364,8 @@ public abstract class VeloShadowSodiumMixin {
 	@org.spongepowered.asm.mixin.Unique
 	private static boolean velo$packShadowFailed;
 
-	// 26.1 (Sodium 0.8 on Velo's Vulkan): before the solid layer, the pack's shadow program - Sodium's meshes once more with
-	// the pack's shadow matrices; Velo's Vulkan terrain (SodiumTerrain.shadowPass) draws them into the pack's shadow map.
+	// 26.1 (Sodium 0.8 on QRX_'s Vulkan): before the solid layer, the pack's shadow program - Sodium's meshes once more with
+	// the pack's shadow matrices; QRX_'s Vulkan terrain (SodiumTerrain.shadowPass) draws them into the pack's shadow map.
 	@org.spongepowered.asm.mixin.injection.Inject(method = "renderLayer", at = @org.spongepowered.asm.mixin.injection.At("HEAD"), require = 0)
 	private void velo$packShadowPass(net.caffeinemc.mods.sodium.client.render.chunk.ChunkRenderMatrices matrices,
 			net.caffeinemc.mods.sodium.client.render.chunk.terrain.TerrainRenderPass pass, double x, double y, double z,
@@ -410,6 +410,6 @@ public abstract class VeloShadowSodiumMixin {
 //?} else {
 /*@Mixin(targets = "net.minecraft.client.Minecraft")
 public abstract class VeloShadowSodiumMixin {
-	// Velo Shaders' shadow pass: 26.2 with Sodium only (VeloMixinPlugin skips it elsewhere).
+	// QRX_ Shaders' shadow pass: 26.2 with Sodium only (VeloMixinPlugin skips it elsewhere).
 }
 *///?}

@@ -15,7 +15,7 @@ import net.veloclient.velo.client.cosmetics.killfx.KillFxEffects;
 
 /**
  * One kill effect in the launcher's Store: it plays over and over (the same animation the game runs, with its sound
- * on Replay), the price and Buy (Velo Coins) or Equip, and its colour - saved for the game.
+ * on Replay), the price and Buy (QRX_ Coins) or Equip, and its colour - saved for the game.
  */
 public final class KillFxDetailView {
 
@@ -122,7 +122,7 @@ public final class KillFxDetailView {
 			cells[i] = cell;
 			swatches.getChildren().add(cell);
 		}
-		// any colour: the picker after the swatches (stored as AuraEffects.custom(rgb) - other Velo players see it too)
+		// any colour: the picker after the swatches (stored as AuraEffects.custom(rgb) - other QRX_ players see it too)
 		javafx.scene.control.ColorPicker picker = new VeloColorPicker();
 		picker.getStyleClass().add("button");
 		picker.setPrefWidth(110);

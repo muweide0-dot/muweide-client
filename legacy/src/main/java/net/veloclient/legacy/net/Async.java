@@ -9,7 +9,7 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.function.Consumer;
 
-/** Velo server calls off the render thread; what comes back runs on the client thread at the next tick. */
+/** QRX_ server calls off the render thread; what comes back runs on the client thread at the next tick. */
 public final class Async {
 
 	private static final Queue<Runnable> DONE = new ConcurrentLinkedQueue<>();
@@ -46,7 +46,7 @@ public final class Async {
 			try {
 				task.run();
 			} catch (Exception e) {
-				VeloLegacy.LOGGER.warn("Velo: a server reply could not be handled", e);
+				VeloLegacy.LOGGER.warn("QRX_: a server reply could not be handled", e);
 			}
 		}
 	}
@@ -57,7 +57,7 @@ public final class Async {
 			return h.reason();
 		}
 		String text = e.getMessage();
-		return e instanceof NotConnected && text != null ? text : "Can't reach the Velo server";
+		return e instanceof NotConnected && text != null ? text : "Can't reach the QRX_ server";
 	}
 
 	static final class NotConnected extends java.io.IOException {

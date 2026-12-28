@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Draws the Velo+ badge: the Velo logo with a red plus behind it, 192 x 128 (the logo cell plus a
+"""Draws the QRX_+ badge: the QRX_ logo with a red plus behind it, 192 x 128 (the logo cell plus a
 64 px plus cell) -> textures/font/badge_plus_glyph.png (a chat / nametag font glyph, and drawn directly in
 the tab list)."""
 from pathlib import Path

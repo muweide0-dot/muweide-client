@@ -7,9 +7,9 @@ import net.veloclient.velo.client.Preview;
 import net.veloclient.velo.client.emotes.EmoteSounds;
 
 /**
- * Velo's own interface sounds (assets/velo-client/sounds/ui, made by tools/sounds/make_ui_sounds.py) and the calm title
- * track. Every Velo widget plays its click through here: in a dev build ({@link Preview#ON}) with the interface sounds
- * switched on that's Velo's soft click / toggle / swish, otherwise vanilla's click exactly as before.
+ * QRX_'s own interface sounds (assets/velo-client/sounds/ui, made by tools/sounds/make_ui_sounds.py) and the calm title
+ * track. Every QRX_ widget plays its click through here: in a dev build ({@link Preview#ON}) with the interface sounds
+ * switched on that's QRX_'s soft click / toggle / swish, otherwise vanilla's click exactly as before.
  *
  * <p>The files carry their own relative loudness (levelled against vanilla's click), so they all play at {@link #VOLUME}.
  */
@@ -75,7 +75,7 @@ public final class VeloUiSounds {
 		}
 	}
 
-	/** Something under the mouse lit up (any hover in Velo's menus) - barely there, never twice within 70 ms. */
+	/** Something under the mouse lit up (any hover in QRX_'s menus) - barely there, never twice within 70 ms. */
 	public static void hoverSoft() {
 		long now = System.nanoTime();
 		if (velo() && now - lastHover > 70_000_000L) {
@@ -137,7 +137,7 @@ public final class VeloUiSounds {
 		}
 	}
 
-	/** The Velo menu opening from gameplay / closing back to it. */
+	/** The QRX_ menu opening from gameplay / closing back to it. */
 	public static void menuOpen() {
 		if (velo()) {
 			play("menu_open", 1f);
@@ -164,7 +164,7 @@ public final class VeloUiSounds {
 		}
 	}
 
-	/** Whether a Velo sound started in the last {@code millis} ms (so a press that already sounded doesn't click twice). */
+	/** Whether a QRX_ sound started in the last {@code millis} ms (so a press that already sounded doesn't click twice). */
 	public static boolean playedWithin(long millis) {
 		return System.nanoTime() - lastPlayNanos < millis * 1_000_000L;
 	}
@@ -252,7 +252,7 @@ public final class VeloUiSounds {
 
 	/**
 	 * The Escape menu gets its own small sounds: one when it opens over the game, one when you go back to the game.
-	 * Coming back to it from Options, Advancements, the Velo menu... plays nothing - you never left the menus.
+	 * Coming back to it from Options, Advancements, the QRX_ menu... plays nothing - you never left the menus.
 	 */
 	private static void hookPauseMenu() {
 		net.fabricmc.fabric.api.client.screen.v1.ScreenEvents.AFTER_INIT.register((client, screen, width, height) -> {

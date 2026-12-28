@@ -69,7 +69,7 @@ public abstract class TurboTerrainOcclusionPassMixin {
 		TerrainOcclusion.forgetDrawn();
 		var main = (com.mojang.blaze3d.pipeline.RenderTarget) targets.main.get();
 		var atlas = textureManager.getTexture(net.minecraft.client.renderer.texture.TextureAtlas.LOCATION_BLOCKS).getTextureView();
-		try (var pass = RenderSystem.getDevice().createCommandEncoder().createRenderPass(() -> "Velo terrain first",
+		try (var pass = RenderSystem.getDevice().createCommandEncoder().createRenderPass(() -> "QRX_ terrain first",
 				main.getColorTextureView(), java.util.Optional.empty(), main.getDepthTextureView(), java.util.OptionalDouble.empty())) {
 			RenderSystem.bindDefaultUniforms(pass);
 			chunks.renderGroup(ChunkSectionLayerGroup.OPAQUE, pass, chunkLayerSampler, atlas, levelRenderState.renderWireframeTerrain);

@@ -96,7 +96,7 @@ impl FakeServer {
         let url = format!("{}{path}", self.base.as_deref().unwrap_or(""));
         let (status, body) = self.http.answer(&url, None).map_err(|e| ServerError::new(0, e.to_string()))?;
         if status / 100 != 2 {
-            let message = if status == 401 { "Sign in to use Velo Coins".to_string() } else { format!("Request failed (HTTP {status})") };
+            let message = if status == 401 { "Sign in to use QRX_ Coins".to_string() } else { format!("Request failed (HTTP {status})") };
             return Err(ServerError::new(status, message));
         }
         Ok(body)
@@ -110,7 +110,7 @@ impl FakeServer {
     /// `TesterApi.send`: the body, or the server's own error text.
     fn tester(&self, path: &str) -> ServerResult<Vec<u8>> {
         let url = format!("{}{path}", self.base.as_deref().unwrap_or(""));
-        let (status, body) = self.http.answer(&url, None).map_err(|_| ServerError::new(0, "Couldn't reach the Velo server"))?;
+        let (status, body) = self.http.answer(&url, None).map_err(|_| ServerError::new(0, "Couldn't reach the QRX_ server"))?;
         if status / 100 != 2 {
             let json: Value = serde_json::from_slice(&body).unwrap_or(Value::Null);
             let message = json.get("error").and_then(Value::as_str).map_or_else(|| format!("Server error {status}"), str::to_string);
@@ -767,7 +767,7 @@ fn launcher_log(gate: &Gate, out: &mut Map<String, Value>) -> anyhow::Result<()>
                         Some(at) if l.starts_with('[') && l[1..at].chars().all(|c| c.is_ascii_digit() || c == ':' || c == '.') => l[at + 2..].to_string(),
                         _ => l.to_string(),
                     })
-                    .map(|l| if l.starts_with("==== Velo Client Launcher") { "BANNER".to_string() } else { l })
+                    .map(|l| if l.starts_with("==== QRX_ Client Launcher") { "BANNER".to_string() } else { l })
                     .collect()
             })
             .unwrap_or_default();

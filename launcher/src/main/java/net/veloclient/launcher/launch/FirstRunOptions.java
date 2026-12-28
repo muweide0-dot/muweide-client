@@ -12,10 +12,10 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Velo's starting video settings for a profile the game has never run in.
+ * QRX_'s starting video settings for a profile the game has never run in.
  *
  * <p>Vanilla starts every new game with VSync on and a 120 FPS limit. On a fast PC that caps the frame rate long before
- * the GPU or CPU is busy - the "GPU at 30 %" a lot of high-end players see - and Velo's uncapped rendering (decoupled
+ * the GPU or CPU is busy - the "GPU at 30 %" a lot of high-end players see - and QRX_'s uncapped rendering (decoupled
  * present, Vulkan) only runs with VSync off. So a profile's first launch gets an unlimited frame rate (vanilla's
  * {@code maxFps:260} means "Unlimited") and VSync off, like other PvP clients ship.
  *

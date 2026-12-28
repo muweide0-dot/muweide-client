@@ -6,7 +6,7 @@ import javafx.scene.layout.Region;
 
 /**
  * An image (an animated GIF plays) that always covers its whole area: scaled up until both sides are filled, the
- * rest cropped evenly from the middle - like CSS {@code background-size: cover}. Used for the Velo+ Home background.
+ * rest cropped evenly from the middle - like CSS {@code background-size: cover}. Used for the QRX_+ Home background.
  */
 public final class CoverImageView extends Region {
 

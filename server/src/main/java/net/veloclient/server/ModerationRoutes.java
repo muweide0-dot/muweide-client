@@ -517,7 +517,7 @@ final class ModerationRoutes {
 	/** Any staff level (helpers included); returns the level. */
 	static String requireTeam(String level) throws ApiError {
 		if (level == null) {
-			throw new ApiError(403, "Velo staff only");
+			throw new ApiError(403, "QRX_ staff only");
 		}
 		return level;
 	}

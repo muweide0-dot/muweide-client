@@ -1,6 +1,6 @@
 {
- "title": "Velo 1.6: the glass update",
- "summary": "This is Velo 1.6. The whole launcher and every in-game menu are glass now, with a new title screen in space, a new R-Shift menu, a new emote wheel, new sounds, Tier Tagger and much more. Go through the list: each item says where to look and what to try. Something broken or ugly? Press \"Broken - report it\", drag in screenshots, clips or logs and send. Answers show up under \"My reports\". Please keep it private until the release.",
+ "title": "QRX_ 1.6: the glass update",
+ "summary": "This is QRX_ 1.6. The whole launcher and every in-game menu are glass now, with a new title screen in space, a new R-Shift menu, a new emote wheel, new sounds, Tier Tagger and much more. Go through the list: each item says where to look and what to try. Something broken or ugly? Press \"Broken - report it\", drag in screenshots, clips or logs and send. Answers show up under \"My reports\". Please keep it private until the release.",
  "changes": [
   "Launcher: glass look everywhere, calm page transitions, loading placeholders, party lobby with chat, arcade, launcher tour on your first Home visit",
   "Title screen: new Play Deck layout, space scene with an astronaut, Continue shows your last server",
@@ -10,7 +10,7 @@
   "Full Bright is real full bright now (26.x and 1.21.11)",
   "Tier Tagger (PvPTiers / SubTiers) with a hold-G ring, hearts damage flash in your colour",
   "Store: new bundle cards. Log viewer for running games. Setup guide fixes. New Windows installer look",
-  "Velo Rewind and Velo Turbo on 1.21.11, account switcher, Velo Browser with incognito",
+  "QRX_ Rewind and QRX_ Turbo on 1.21.11, account switcher, QRX_ Browser with incognito",
   "Reports from the tester window go straight to the team's tracker"
  ],
  "test": [
@@ -83,7 +83,7 @@
   {
    "group": "Launcher",
    "id": "arcade",
-   "title": "Velo World / Snake / Blockfall",
+   "title": "QRX_ World / Snake / Blockfall",
    "how": "On Home, click on an empty spot, then press W, A, S, D or an arrow key. Does the game take the whole window and the launcher fade away? Leave the game - does everything come back? In a party: leave the party while playing - is your player gone for the others?"
   },
   {
@@ -102,13 +102,13 @@
    "group": "Launcher",
    "id": "store",
    "title": "Store",
-   "how": "Store with the Monochrome theme: is the Velo+ tab readable? Does \"Unlock everything\" fit? Claim free coins in the rewards strip if there are any."
+   "how": "Store with the Monochrome theme: is the QRX_+ tab readable? Does \"Unlock everything\" fit? Claim free coins in the rewards strip if there are any."
   },
   {
    "group": "Launcher",
    "id": "customize-look",
    "title": "Customize > In-game look",
-   "how": "Velo+ Customize > In-game look: change accent, glass darkness, blur and corners. Start the game - do the in-game menus use your settings?"
+   "how": "QRX_+ Customize > In-game look: change accent, glass darkness, blur and corners. Start the game - do the in-game menus use your settings?"
   },
   {
    "group": "Launcher",
@@ -245,14 +245,14 @@
   {
    "group": "In game",
    "id": "browser",
-   "title": "Velo Browser",
-   "how": "Open the Velo Browser, log in to a site, close and reopen the game - still logged in? Try the incognito toggle (purple bar)."
+   "title": "QRX_ Browser",
+   "how": "Open the QRX_ Browser, log in to a site, close and reopen the game - still logged in? Try the incognito toggle (purple bar)."
   },
   {
    "group": "In game",
    "id": "rewind-11",
-   "title": "Velo Rewind on 1.21.11",
-   "how": "Only on 1.21.11: record a few minutes with Velo Rewind, open the replay, scrub and export a short video.",
+   "title": "QRX_ Rewind on 1.21.11",
+   "how": "Only on 1.21.11: record a few minutes with QRX_ Rewind, open the replay, scrub and export a short video.",
    "modules": [
     "rewind"
    ]
@@ -261,7 +261,7 @@
    "group": "In game",
    "id": "cloaks",
    "title": "Cloaks",
-   "how": "Wear a Velo cloak. Is your Minecraft cape gone under it? Is any cloak listed twice in the Locker?"
+   "how": "Wear a QRX_ cloak. Is your Minecraft cape gone under it? Is any cloak listed twice in the Locker?"
   },
   {
    "group": "Performance & fixes",
@@ -288,7 +288,7 @@
    "group": "Performance & fixes",
    "id": "keybinds",
    "title": "Changing keybinds",
-   "how": "Velo keybinds: type in the search, click a keybind and press a letter. Does the letter end up in the search box?"
+   "how": "QRX_ keybinds: type in the search, click a keybind and press a letter. Does the letter end up in the search box?"
   }
  ]
 }

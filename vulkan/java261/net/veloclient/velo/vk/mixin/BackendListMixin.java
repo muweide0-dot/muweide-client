@@ -8,7 +8,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.ModifyVariable;
 
 /**
- * 26.1 tries the graphics backends of a list in order and takes the first that starts (window + device). Velo's Vulkan
+ * 26.1 tries the graphics backends of a list in order and takes the first that starts (window + device). QRX_'s Vulkan
  * backend goes in front of OpenGL when this start uses it, so any failure while starting it continues on OpenGL.
  */
 @Mixin(Minecraft.class)

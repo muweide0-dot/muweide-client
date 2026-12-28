@@ -61,7 +61,7 @@ public final class StoreDatabase implements AutoCloseable {
 						username TEXT,
 						balance INTEGER NOT NULL DEFAULT 0,
 						updated_at INTEGER NOT NULL)""");
-			// Velo+ subscriptions: when each member's membership ends, and the payments that extended it
+			// QRX_+ subscriptions: when each member's membership ends, and the payments that extended it
 			// (so a refund can take exactly those days back and a renewal can be matched to its member).
 			st.execute("""
 					CREATE TABLE IF NOT EXISTS plus (
@@ -70,7 +70,7 @@ public final class StoreDatabase implements AutoCloseable {
 						source TEXT,
 						last_coins INTEGER NOT NULL DEFAULT 0,
 						started INTEGER NOT NULL)""");
-			// whether the account ever had Velo+ other than from an Advent door (those don't use up the free trial). Rows
+			// whether the account ever had QRX_+ other than from an Advent door (those don't use up the free trial). Rows
 			// from before the column existed were all something else: the real calendar had not started yet.
 			try {
 				st.execute("ALTER TABLE plus ADD COLUMN beyond_calendar INTEGER NOT NULL DEFAULT 1");
@@ -91,7 +91,7 @@ public final class StoreDatabase implements AutoCloseable {
 						days INTEGER NOT NULL,
 						reference TEXT,
 						created_at INTEGER NOT NULL)""");
-			// what a Velo+ payment actually cost (added 2026-11-08; older rows fall back to the list price in the panel)
+			// what a QRX_+ payment actually cost (added 2026-11-08; older rows fall back to the list price in the panel)
 			// granted_ms: how far the payment actually moved the membership's end (a calendar month/year plus the renewal
 			// grace, not just "days"), so a refund takes back exactly that. Older rows (NULL) fall back to their days.
 			for (String col : new String[] {"price REAL", "currency TEXT", "granted_ms INTEGER"}) {
@@ -189,7 +189,7 @@ public final class StoreDatabase implements AutoCloseable {
 						rewarded_at INTEGER NOT NULL DEFAULT 0,
 						referrer_coins INTEGER NOT NULL DEFAULT 0)""");
 			st.execute("CREATE INDEX IF NOT EXISTS referrals_referrer ON referrals(referrer_uuid)");
-			// The Addons: only the players the owner picked (not a Velo+ perk, never advertised).
+			// The Addons: only the players the owner picked (not a QRX_+ perk, never advertised).
 			st.execute("""
 					CREATE TABLE IF NOT EXISTS addon_access (
 						uuid TEXT PRIMARY KEY,
@@ -226,7 +226,7 @@ public final class StoreDatabase implements AutoCloseable {
 		}
 	}
 
-	// ---- Velo+ ----
+	// ---- QRX_+ ----
 
 	/** {@code bonus}: the Advent calendar days at the end of the membership, in milliseconds. */
 	public record PlusRow(String uuid, long until, String source, long lastCoins, long started, long bonus) {
@@ -323,7 +323,7 @@ public final class StoreDatabase implements AutoCloseable {
 		}
 	}
 
-	/** A refunded / charged-back payment: takes its days back. Returns the member's uuid, or null if it wasn't a Velo+ payment. */
+	/** A refunded / charged-back payment: takes its days back. Returns the member's uuid, or null if it wasn't a QRX_+ payment. */
 	public synchronized String reversePlusPayment(String txn) throws SQLException {
 		return inTransaction(() -> {
 			String uuid;
@@ -375,7 +375,7 @@ public final class StoreDatabase implements AutoCloseable {
 		}
 	}
 
-	/** Had Velo+ in any form other than Advent calendar days. */
+	/** Had QRX_+ in any form other than Advent calendar days. */
 	public synchronized boolean hadPlusBeyondCalendar(String uuid) throws SQLException {
 		try (PreparedStatement ps = connection.prepareStatement("SELECT beyond_calendar FROM plus WHERE uuid = ?")) {
 			ps.setString(1, uuid);
@@ -808,7 +808,7 @@ public final class StoreDatabase implements AutoCloseable {
 	 * The owner's own test payment (deleted in Tebex, so no refund webhook ever comes): marks the order "void" and takes the
 	 * coins it credited back, so it drops out of revenue and the panel's lists. Returns the order as it was, or null.
 	 */
-	/** Remembers what a Velo+ payment cost (the panel's revenue). */
+	/** Remembers what a QRX_+ payment cost (the panel's revenue). */
 	public synchronized void setPlusPrice(String txn, double price, String currency) throws SQLException {
 		try (PreparedStatement ps = connection.prepareStatement("UPDATE plus_payments SET price = ?, currency = ? WHERE txn = ?")) {
 			ps.setDouble(1, price);
@@ -1111,7 +1111,7 @@ public final class StoreDatabase implements AutoCloseable {
 		});
 	}
 
-	/** The uuid of the player who last used this name with Velo Client, or null. */
+	/** The uuid of the player who last used this name with QRX_ Client, or null. */
 	public synchronized String uuidByUsername(String username) throws SQLException {
 		try (PreparedStatement ps = connection.prepareStatement(
 				"SELECT uuid FROM wallets WHERE username = ? COLLATE NOCASE ORDER BY updated_at DESC LIMIT 1")) {
@@ -1296,13 +1296,13 @@ public final class StoreDatabase implements AutoCloseable {
 
 	/**
 	 * Money and Store numbers for the owner panel: paid coin orders (revenue), coins spent on items, item sales,
-	 * Velo+ members, plus the latest orders and item purchases. {@code since} limits the per-day series.
+	 * QRX_+ members, plus the latest orders and item purchases. {@code since} limits the per-day series.
 	 */
 	public synchronized Map<String, Object> panelSummary(long since, long now, java.util.Set<String> excludeFromWallets) throws SQLException {
 		return panelSummary(since, now, excludeFromWallets, 9.99, 99.99);
 	}
 
-	/** Paid Velo+ payments (not trials or owner grants): their price, or the list price for rows from before prices were kept. */
+	/** Paid QRX_+ payments (not trials or owner grants): their price, or the list price for rows from before prices were kept. */
 	private static String plusPaidSql(double month, double year) {
 		return "SELECT created_at, COALESCE(price, CASE WHEN days >= 300 THEN " + year + " ELSE " + month + " END) FROM plus_payments "
 				+ "WHERE txn LIKE 'tbx-%' OR txn LIKE 'renew:%'";
@@ -1323,7 +1323,7 @@ public final class StoreDatabase implements AutoCloseable {
 				out.put("paidOrdersInRange", rs.getLong(1));
 				out.put("revenueInRange", rs.getDouble(2));
 			}
-			// Velo+ payments count as revenue too
+			// QRX_+ payments count as revenue too
 			long plusPaid = 0, plusPaidInRange = 0;
 			double plusRevenue = 0, plusRevenueInRange = 0;
 			try (ResultSet rs = st.executeQuery(plusPaidSql(plusMonth, plusYear))) {

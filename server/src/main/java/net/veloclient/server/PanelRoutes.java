@@ -6,8 +6,8 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 
 /**
- * Read-only numbers for the owner panel (panel.velo-client.com): usage stats, live sessions, known players and the
- * Store's money. Admin token only ({@code X-Velo-Admin-Token}) - the panel's backend holds the token, the browser
+ * Read-only numbers for the owner panel (panel.qrx.invalid): usage stats, live sessions, known players and the
+ * Store's money. Admin token only ({@code X-QRX_-Admin-Token}) - the panel's backend holds the token, the browser
  * never sees it.
  */
 final class PanelRoutes {
@@ -135,7 +135,7 @@ final class PanelRoutes {
 
 	private static void admin(HttpServer server, String adminToken, String path, Handler handler, String method) {
 		server.createContext(path, exchange -> VeloServerApp.handle(exchange, method, ex -> {
-			String header = ex.getRequestHeaders().getFirst("X-Velo-Admin-Token");
+			String header = ex.getRequestHeaders().getFirst("X-QRX_-Admin-Token");
 			if (adminToken == null || header == null || !java.security.MessageDigest.isEqual(
 					adminToken.getBytes(java.nio.charset.StandardCharsets.UTF_8), header.getBytes(java.nio.charset.StandardCharsets.UTF_8))) {
 				JsonHttp.writeError(ex, 403, "Forbidden");

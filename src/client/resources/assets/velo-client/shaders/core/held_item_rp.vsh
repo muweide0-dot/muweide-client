@@ -1,7 +1,7 @@
 #version 330
 #extension GL_ARB_separate_shader_objects : require
 
-// Velo Turbo GPU item meshes on 26.3 (GpuHeldMeshes): vanilla's core/item vertex shader for cut-out items, except that the
+// QRX_ Turbo GPU item meshes on 26.3 (GpuHeldMeshes): vanilla's core/item vertex shader for cut-out items, except that the
 // mesh is stored once in the model's own space:
 //   ModelViewMat = view * pose, TextureMat = pose (for normals and fog), ModelOffset = (block light, sky light, overlay)
 

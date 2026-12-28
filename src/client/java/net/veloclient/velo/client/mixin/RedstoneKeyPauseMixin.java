@@ -8,7 +8,7 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 /**
- * While Redstone Mode is on, every Velo keybind (modules and the Velo menu) reads as "not pressed" -
+ * While Redstone Mode is on, every QRX_ keybind (modules and the QRX_ menu) reads as "not pressed" -
  * only Redstone Mode's own keys (separate category) keep working. Vanilla and other mods' keys are untouched.
  */
 //? if <26.1 {

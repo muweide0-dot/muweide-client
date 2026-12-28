@@ -109,7 +109,7 @@ public final class LauncherErrors {
 			dialog.initOwner(owner);
 		}
 		dialog.setTitle("Send a bug report");
-		Label heading = new Label(startup ? "Velo Launcher couldn't start" : "Send a bug report");
+		Label heading = new Label(startup ? "QRX_ Launcher couldn't start" : "Send a bug report");
 		heading.getStyleClass().add("t-title-sm");
 		Label sub = new Label(startup ? "Something broke while it was opening. Send us a report and we'll fix it."
 				: "Tell us what you were doing - the error details are attached.");
@@ -152,7 +152,7 @@ public final class LauncherErrors {
 				try {
 					String id = NewsApi.sendReport(report);
 					Platform.runLater(() -> {
-						status.setText("Thanks! Your report (#" + id + ") reached the Velo team.");
+						status.setText("Thanks! Your report (#" + id + ") reached the QRX_ team.");
 						send.setText("Sent");
 					});
 				} catch (Exception ex) {

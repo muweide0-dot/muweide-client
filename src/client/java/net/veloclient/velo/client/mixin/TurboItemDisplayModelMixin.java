@@ -8,8 +8,8 @@ import org.spongepowered.asm.mixin.injection.At;
 *///?}
 
 /**
- * Velo Turbo: an item display's item model is resolved again only when its item changed. Vanilla resolves it (layers,
- * model properties, tints) for every item display every frame; Velo recycles the render states (RecycledStates), so the
+ * QRX_ Turbo: an item display's item model is resolved again only when its item changed. Vanilla resolves it (layers,
+ * model properties, tints) for every item display every frame; QRX_ recycles the render states (RecycledStates), so the
  * state still holds what was resolved for this very item two frames ago. Animated models (compass, clock, time-based
  * properties) and anything older than half a second are resolved as before. Off with Turbo. 26.2.
  */

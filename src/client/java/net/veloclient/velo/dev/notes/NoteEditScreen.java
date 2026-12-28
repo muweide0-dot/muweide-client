@@ -321,7 +321,7 @@ public final class NoteEditScreen extends VeloWindow {
 		}
 		if (!"note".equals(kind)) {
 			if (!Note.plus()) {
-				flash("Picture and whiteboard notes are Velo+ - try it free for 7 days in the Store.");
+				flash("Picture and whiteboard notes are QRX_+ - try it free for 7 days in the Store.");
 				return;
 			}
 			if ("image".equals(kind) && !Note.imagesHere()) {
@@ -570,14 +570,14 @@ public final class NoteEditScreen extends VeloWindow {
 			if (draft.image > 0) {
 				hits.add(VeloUi.pill(context, x + 136, by, 100, 18, "Remove", 0, mouseX, mouseY, () -> setPicture(null)));
 			}
-			context.drawTextWithShadow(this.textRenderer, VeloUi.trim("PNG / JPG, shrunk to 256 px. Velo+. Shared pictures can be reported.", w - 250),
+			context.drawTextWithShadow(this.textRenderer, VeloUi.trim("PNG / JPG, shrunk to 256 px. QRX_+. Shared pictures can be reported.", w - 250),
 					x + 244, by + 5, VeloUi.muted());
 		}
 	}
 
 	private void pickPicture() {
 		if (!Note.plus()) {
-			flash("Pictures on notes are Velo+ - try it free for 7 days in the Store.");
+			flash("Pictures on notes are QRX_+ - try it free for 7 days in the Store.");
 			return;
 		}
 		if (!Note.imagesHere()) {
@@ -595,7 +595,7 @@ public final class NoteEditScreen extends VeloWindow {
 			} catch (Exception e) {
 				MinecraftClient.getInstance().execute(() -> flash("Couldn't read that picture: " + e.getMessage()));
 			}
-		}, "Velo note picture");
+		}, "QRX_ note picture");
 		thread.setDaemon(true);
 		thread.start();
 	}
@@ -648,7 +648,7 @@ public final class NoteEditScreen extends VeloWindow {
 			context.drawTextWithShadow(this.textRenderer, VeloUi.trim("You're blocked from shared notes - private notes still work.", w), x, ly, 0xFFE5604D);
 			ly += 14;
 		} else if (!can) {
-			for (String line : VeloUi.wrap("Sharing works on multiplayer servers while you're signed in to Velo. Private notes work everywhere.", w)) {
+			for (String line : VeloUi.wrap("Sharing works on multiplayer servers while you're signed in to QRX_. Private notes work everywhere.", w)) {
 				context.drawTextWithShadow(this.textRenderer, line, x, ly, VeloUi.muted());
 				ly += 11;
 			}
@@ -658,7 +658,7 @@ public final class NoteEditScreen extends VeloWindow {
 		}
 		if ("server".equals(draft.share)) {
 			for (String line : VeloUi.wrap("Everyone on " + net.veloclient.velo.dev.bridge.VeloBridgeClient.server()
-					+ " who uses Velo sees this note. It's stored on the server - its staff can remove it. No pictures.", w)) {
+					+ " who uses QRX_ sees this note. It's stored on the server - its staff can remove it. No pictures.", w)) {
 				context.drawTextWithShadow(this.textRenderer, line, x, ly, VeloUi.muted());
 				ly += 11;
 			}
@@ -733,7 +733,7 @@ public final class NoteEditScreen extends VeloWindow {
 			}
 			context.disableScissor();
 			if (rows.isEmpty()) {
-				context.drawTextWithShadow(this.textRenderer, "Add friends in Velo (or join a party) to share with them.", x, ly + 4, VeloUi.muted());
+				context.drawTextWithShadow(this.textRenderer, "Add friends in QRX_ (or join a party) to share with them.", x, ly + 4, VeloUi.muted());
 			}
 		}
 	}
@@ -741,7 +741,7 @@ public final class NoteEditScreen extends VeloWindow {
 	private void addParty() {
 		JsonObject party = SocialClient.party();
 		if (party == null || !party.has("members")) {
-			flash("You're not in a Velo party.");
+			flash("You're not in a QRX_ party.");
 			return;
 		}
 		int added = 0;
@@ -784,7 +784,7 @@ public final class NoteEditScreen extends VeloWindow {
 			hits.add(confirmPill(context, x + 156, y + 30, 130, "Leave this note", "leave", mouseX, mouseY, () -> NoteStore.delete(original, () ->
 					this.client.setScreen(returnScreen()), this::flash)));
 		}
-		label(context, "Report it to the Velo team", x, y + 64);
+		label(context, "Report it to the QRX_ team", x, y + 64);
 		String[][] categories = {{"spam", "Spam"}, {"inappropriate", "Inappropriate"}, {"harassment", "Harassment"}, {"other", "Other"}};
 		int cx = x;
 		int cw = (w - 12) / 4;
@@ -796,7 +796,7 @@ public final class NoteEditScreen extends VeloWindow {
 		net.veloclient.velo.client.gui.widget.VeloStyle.drawInputField(context, x, y + 145, w, 20, reasonField != null && reasonField.isFocused(),
 				VeloUi.inside(mouseX, mouseY, x, y + 145, w, 20));
 		hits.add(VeloUi.pill(context, x, y + 172, 120, 16, "Send report", 3, mouseX, mouseY, () -> NoteStore.report(original, reportCategory,
-				reasonField == null ? "" : reasonField.getText(), () -> flash("Thanks - the Velo team will look at it."), this::flash)));
+				reasonField == null ? "" : reasonField.getText(), () -> flash("Thanks - the QRX_ team will look at it."), this::flash)));
 	}
 
 	private void drawBoardTab(DrawContext context, int x, int y, int w, int mouseX, int mouseY, Theme theme) {
@@ -898,7 +898,7 @@ public final class NoteEditScreen extends VeloWindow {
 		}
 		if (boardShown() && draft.canEdit && Note.whiteboardsHere() && VeloUi.inside(click.x(), click.y(), boardX, boardY, boardW, boardH)) {
 			if (draft.mine && !Note.plus()) {
-				flash("Whiteboards are Velo+ - try it free for 7 days in the Store.");
+				flash("Whiteboards are QRX_+ - try it free for 7 days in the Store.");
 				return true;
 			}
 			int[] p = boardPoint(click.x(), click.y());
@@ -992,7 +992,7 @@ public final class NoteEditScreen extends VeloWindow {
 			return;
 		}
 		if (draft.mine && !"note".equals(draft.kind) && !Note.plus() && !draft.kind.equals(original.kind)) {
-			flash("Picture and whiteboard notes are Velo+.");
+			flash("Picture and whiteboard notes are QRX_+.");
 			return;
 		}
 		if (!draft.local && "people".equals(draft.share) && draft.people.isEmpty()) {

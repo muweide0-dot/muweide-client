@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""The Velo logo (2026-12-09): one flat mark on a 30/60 degree grid, and every logo file of the project drawn from it.
+"""The QRX_ logo (2026-12-09): one flat mark on a 30/60 degree grid, and every logo file of the project drawn from it.
 
     python3 tools/brand/make_logo.py        (from anywhere; rewrites the files in place)
 
 Each file keeps its size, its background and the spot its logo sits in; only the mark changes. Every stroke is split
 down its middle, one half to the light and one in shade (owner's pick). Colours: red for the product, blue for the
-Tester, gold for Velo+. design/brand/velo-logo.svg is the vector master."""
+Tester, gold for QRX_+. design/brand/velo-logo.svg is the vector master."""
 import math
 from pathlib import Path
 

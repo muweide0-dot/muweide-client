@@ -5,7 +5,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.ModifyArg;
 
 /**
- * Direct Connect and Add / Edit Server with Velo's live preview card: vanilla's own title and field labels are drawn inside the card
+ * Direct Connect and Add / Edit Server with QRX_'s live preview card: vanilla's own title and field labels are drawn inside the card
  * by {@link net.veloclient.velo.client.gui.servers.DirectPreview}, so vanilla draws them empty.
  */
 //? if <26.1 {

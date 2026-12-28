@@ -16,7 +16,7 @@ import java.util.Locale;
 
 /**
  * Turns whatever stopped an install or launch into what it really was, for the player: their internet dropped, the disk
- * is full, the PC ran out of memory, Windows/an antivirus locked a file. Those aren't Velo bugs and must not read like
+ * is full, the PC ran out of memory, Windows/an antivirus locked a file. Those aren't QRX_ bugs and must not read like
  * one ("Couldn't launch: null" made people blame us for a dead Wi-Fi).
  */
 public final class LaunchErrors {

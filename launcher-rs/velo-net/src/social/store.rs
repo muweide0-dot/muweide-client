@@ -1,4 +1,4 @@
-//! `social/StoreApi`: the Velo Coins economy (wallet, store, rewards, Velo+, referrals, owner tools). Calls block.
+//! `social/StoreApi`: the QRX_ Coins economy (wallet, store, rewards, QRX_+, referrals, owner tools). Calls block.
 
 use super::demo;
 use crate::core::Core;
@@ -27,7 +27,7 @@ impl StoreError {
     }
 
     fn unreachable() -> Self {
-        Self::new(0, "Couldn't reach the Velo server")
+        Self::new(0, "Couldn't reach the QRX_ server")
     }
 }
 
@@ -309,7 +309,7 @@ impl StoreApi {
         let rewards = [
             r#"{"type":"coins","amount":150,"name":"150 Coins"}"#,
             r#"{"type":"item","id":"wear_santa_hat","itemType":"wear","name":"Santa Hat","amount":1}"#,
-            r#"{"type":"plus","amount":3,"name":"3 days of Velo+"}"#,
+            r#"{"type":"plus","amount":3,"name":"3 days of QRX_+"}"#,
         ];
         let mut days = Vec::new();
         for day in 1..=24 {
@@ -417,7 +417,7 @@ impl StoreApi {
         run_all(&self.plus_listeners);
     }
 
-    /// Called (on any thread) when the Velo+ answer changes.
+    /// Called (on any thread) when the QRX_+ answer changes.
     pub fn on_plus_change(&self, listener: impl Fn() + Send + Sync + 'static) {
         self.plus_listeners.lock().unwrap_or_else(|e| e.into_inner()).push(Arc::new(listener));
     }
@@ -433,12 +433,12 @@ impl StoreApi {
         });
     }
 
-    /// The last known Velo+ answer, kept across starts.
+    /// The last known QRX_+ answer, kept across starts.
     pub fn is_plus_cached(&self) -> bool {
         self.cache().plus_member
     }
 
-    /// Starts the free Velo+ trial.
+    /// Starts the free QRX_+ trial.
     pub fn plus_trial(&self) -> Answer {
         self.post("/v1/plus/trial", json!({}))
     }
@@ -498,7 +498,7 @@ impl StoreApi {
         self.post("/v1/staff/reports/resolve", body)
     }
 
-    /// Owner: `days` of Velo+ (more than 0) or ends it (0).
+    /// Owner: `days` of QRX_+ (more than 0) or ends it (0).
     pub fn admin_plus(&self, target: &str, days: i32) -> Answer {
         self.post("/v1/admin/store/plus", object([("target", target.into()), ("days", days.into())]))
     }
@@ -692,7 +692,7 @@ impl StoreApi {
         let _ = std::fs::write(velo_paths::account_config(&self.core.env, "wishlist.json"), compact(&json!(ordered)));
     }
 
-    /// A 6-digit code for velo-client.com (`code, expiresInSeconds`). Never log it.
+    /// A 6-digit code for qrx.invalid (`code, expiresInSeconds`). Never log it.
     pub fn web_code(&self) -> Answer {
         self.post("/v1/web/code", json!({}))
     }
@@ -791,7 +791,7 @@ impl StoreApi {
             if path.starts_with("/v1/admin/") {
                 if let Some(admin) = &self.core.props.admin_token {
                     // Dev only tour against a test server: real owner data.
-                    return self.send(self.request("GET", path)?.header("X-Velo-Admin-Token", admin.clone()));
+                    return self.send(self.request("GET", path)?.header("X-QRX_-Admin-Token", admin.clone()));
                 }
             }
             if path != "/v1/partners" {
@@ -806,7 +806,7 @@ impl StoreApi {
     }
 
     fn request(&self, method: &'static str, path: &str) -> Result<Request, StoreError> {
-        let base = self.core.base_url().ok_or_else(|| StoreError::new(0, "The Velo server is turned off in the launcher settings"))?;
+        let base = self.core.base_url().ok_or_else(|| StoreError::new(0, "The QRX_ server is turned off in the launcher settings"))?;
         let mut request = Request { method, url: format!("{base}{path}"), headers: Vec::new(), body: Body::None, timeout: None }
             .header("Accept", "application/json")
             .timeout_secs(20);
@@ -824,7 +824,7 @@ impl StoreApi {
         if status / 100 != 2 {
             let mut message = parsed.and_then(|p| json::str_of(&p, "error")).unwrap_or_else(|| format!("Request failed (HTTP {status})"));
             if status == 401 {
-                message = "Sign in to use Velo Coins".into();
+                message = "Sign in to use QRX_ Coins".into();
             }
             return Err(StoreError::new(status.into(), message));
         }

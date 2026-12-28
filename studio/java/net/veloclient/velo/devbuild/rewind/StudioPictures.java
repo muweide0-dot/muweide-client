@@ -51,7 +51,7 @@ final class StudioPictures {
 				} catch (Throwable e) {
 					n.failed = true;
 				}
-			}, "Velo Studio picture");
+			}, "QRX_ Studio picture");
 			t.setDaemon(true);
 			t.start();
 		}

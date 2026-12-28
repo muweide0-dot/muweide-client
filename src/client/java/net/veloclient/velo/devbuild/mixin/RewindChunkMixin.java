@@ -2,11 +2,11 @@ package net.veloclient.velo.devbuild.mixin;
 
 import org.spongepowered.asm.mixin.Mixin;
 
-// Velo Rewind backgrounds: no terrain (vanilla's chunk drawing; Sodium's is RewindSodiumChunkMixin).
+// QRX_ Rewind backgrounds: no terrain (vanilla's chunk drawing; Sodium's is RewindSodiumChunkMixin).
 //? if >=1.21.11 && <26.1 {
 import org.spongepowered.asm.mixin.Mixin;
 
-// Velo Rewind backgrounds: no terrain (vanilla's chunk drawing; Sodium's is RewindSodiumChunkMixin).
+// QRX_ Rewind backgrounds: no terrain (vanilla's chunk drawing; Sodium's is RewindSodiumChunkMixin).
 @Mixin(net.minecraft.client.render.SectionRenderState.class)
 public abstract class RewindChunkMixin {
 

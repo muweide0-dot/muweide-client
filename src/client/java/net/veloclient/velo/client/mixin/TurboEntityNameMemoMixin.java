@@ -7,7 +7,7 @@ import org.spongepowered.asm.mixin.Unique;
 /*import org.spongepowered.asm.mixin.Unique;
 *///?}
 
-/** Velo Turbo: remembers each entity's last name tag component (see TurboEntityNameTagMixin). 26.2+ (VeloMixinPlugin). */
+/** QRX_ Turbo: remembers each entity's last name tag component (see TurboEntityNameTagMixin). 26.2+ (VeloMixinPlugin). */
 //? if >=1.21.10 && <26.1 {
 @Mixin(net.minecraft.entity.Entity.class)
 public abstract class TurboEntityNameMemoMixin implements net.veloclient.velo.client.util.StableName {

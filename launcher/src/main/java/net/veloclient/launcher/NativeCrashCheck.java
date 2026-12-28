@@ -49,7 +49,7 @@ final class NativeCrashCheck {
 						}
 						// Only ours: the game (a separate JVM) writes its own into the profile folder, and other Java apps aren't our business.
 						String head = Files.readString(file, StandardCharsets.UTF_8).substring(0, (int) Math.min(Files.size(file), 200_000));
-						if (head.contains("net.veloclient.launcher") || head.contains("Velo Client Launcher") || head.contains("velo-client-launcher")) {
+						if (head.contains("net.veloclient.launcher") || head.contains("QRX_ Client Launcher") || head.contains("velo-client-launcher")) {
 							newest = file;
 							newestTime = time;
 						}

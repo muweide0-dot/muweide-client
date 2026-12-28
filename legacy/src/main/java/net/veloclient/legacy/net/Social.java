@@ -158,7 +158,7 @@ public final class Social {
 			} catch (InterruptedException e) {
 				return;
 			} catch (Exception e) {
-				VeloLegacy.LOGGER.debug("Velo social poll failed", e);
+				VeloLegacy.LOGGER.debug("QRX_ social poll failed", e);
 				try {
 					Thread.sleep(8000);
 				} catch (InterruptedException stop) {
@@ -271,7 +271,7 @@ public final class Social {
 		Async.later(() -> {
 			Minecraft mc = Minecraft.getInstance();
 			if (mc.world != null) {
-				mc.gui.getChat().addMessage(new LiteralText("§c[Velo] §r" + text.replace('§', ' ')));
+				mc.gui.getChat().addMessage(new LiteralText("§c[QRX_] §r" + text.replace('§', ' ')));
 			}
 		});
 	}

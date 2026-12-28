@@ -1,15 +1,15 @@
-# 🌌 Velo Client 1.5 is out!
+# 🌌 QRX_ Client 1.5 is out!
 
 **A whole new sky - plus lyrics on the beat, smarter pets and smooth clips.**
 
 **🌌 Custom Skybox**
-• **8 hand-made skies**: Starry Night, Deep Space, Velo Nebula, Aurora, Crimson Dusk, Sunset Glow, Cotton Candy, Pastel Day
+• **8 hand-made skies**: Starry Night, Deep Space, QRX_ Nebula, Aurora, Crimson Dusk, Sunset Glow, Cotton Candy, Pastel Day
 • New picker with a **preview of every sky** - or **import your own picture**
 • Sharp, twinkling stars at any resolution · the real **sun and moon** (with moon phases) on top
 • Terrain, water, clouds, players and **your lyrics stay in front**
 
 **🎵 Lyrics on the beat**
-• Velo listens to the **beat** of your music (Spotify & more)
+• QRX_ listens to the **beat** of your music (Spotify & more)
 • Pick the effect for the big moments: **zoom, split, flash, shake, glitch** - or every beat
 • **3D extruded text**, letter bounce, **27 new presets**, a simpler Lyrics Studio with colour picker
 
@@ -24,7 +24,7 @@
 • Risky modules marked **Check Server Rules** - Safe Mode turns them off
 
 **👥 Community**
-• **Staff cloak in 8 colours** · **OG role** on Discord for everyone who got Velo in the first two weeks
+• **Staff cloak in 8 colours** · **OG role** on Discord for everyone who got QRX_ in the first two weeks
 
 **⚡ Faster**
 • GPU item meshes & display culling for busy spawns · lighter online sync · launcher uses less RAM

@@ -12,11 +12,11 @@ import java.util.Map;
 /**
  * The Discord bot's staff commands ({@code /staff ...}). The bot checks the member's staff role on Discord (helper,
  * mod, admin) before it calls these, and logs every action in its staff log channel; the server records each change in
- * the moderation log as well. All need {@code X-Velo-Admin-Token}.
+ * the moderation log as well. All need {@code X-QRX_-Admin-Token}.
  * <ul>
- * <li>{@code /v1/admin/bot/profile} - a player by Discord id or Minecraft name/UUID: link, Velo+, coins, cosmetics, ban...</li>
+ * <li>{@code /v1/admin/bot/profile} - a player by Discord id or Minecraft name/UUID: link, QRX_+, coins, cosmetics, ban...</li>
  * <li>{@code /v1/admin/bot/ban}, {@code /v1/admin/bot/unban}</li>
- * <li>{@code /v1/admin/bot/refund} - coins, a cosmetic, Velo+ days or the OG badge (give or take back)</li>
+ * <li>{@code /v1/admin/bot/refund} - coins, a cosmetic, QRX_+ days or the OG badge (give or take back)</li>
  * <li>{@code /v1/admin/bot/report} - the player's newest bug / crash report in full (specs, mods, log)</li>
  * </ul>
  */
@@ -132,11 +132,11 @@ final class BotStaffRoutes {
 				case "plus" -> {
 					if (r.revoke()) {
 						store.endPlus(ref.uuid());
-						done = "ended Velo+";
+						done = "ended QRX_+";
 					} else {
 						int days = parse(r.value(), 1, 3650, "Days must be 1 to 3650");
 						store.grantPlus(ref.uuid(), ref.username(), days, "discord-refund", null, note);
-						done = "gave " + days + " days of Velo+";
+						done = "gave " + days + " days of QRX_+";
 					}
 				}
 				case "og" -> {
@@ -270,7 +270,7 @@ final class BotStaffRoutes {
 
 	private static void post(HttpServer server, String adminToken, String path, Handler handler) {
 		server.createContext(path, exchange -> VeloServerApp.handle(exchange, "POST", ex -> {
-			String header = ex.getRequestHeaders().getFirst("X-Velo-Admin-Token");
+			String header = ex.getRequestHeaders().getFirst("X-QRX_-Admin-Token");
 			if (adminToken == null || header == null || !java.security.MessageDigest.isEqual(
 					adminToken.getBytes(java.nio.charset.StandardCharsets.UTF_8), header.getBytes(java.nio.charset.StandardCharsets.UTF_8))) {
 				JsonHttp.writeError(ex, 403, "Forbidden");

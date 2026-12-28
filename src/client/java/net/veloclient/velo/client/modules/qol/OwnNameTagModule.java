@@ -5,7 +5,7 @@ import net.veloclient.velo.module.ModuleCategory;
 import net.veloclient.velo.module.SafetyTag;
 
 /**
- * Own Name Tag: your name tag (with your Velo badge and name style) shows above you in third person (F5). Vanilla never
+ * Own Name Tag: your name tag (with your QRX_ badge and name style) shows above you in third person (F5). Vanilla never
  * draws the name tag of the entity the camera belongs to - see {@code OwnNameTagMixin}.
  */
 public final class OwnNameTagModule extends AbstractModule {

@@ -73,7 +73,7 @@ final class LockerData {
 		return loading;
 	}
 
-	/** What this account owns in the Store (asked once per game, needs Velo Network). */
+	/** What this account owns in the Store (asked once per game, needs QRX_ Network). */
 	static void loadOwned() {
 		if (owned != null || loading || VeloNetwork.sessionToken() == null || VeloNetwork.base() == null) {
 			return;
@@ -235,7 +235,7 @@ final class LockerData {
 			Files.createDirectories(file.getParent());
 			Files.write(file, new GsonBuilder().setPrettyPrinting().create().toJson(o).getBytes(StandardCharsets.UTF_8));
 		} catch (IOException e) {
-			VeloLegacy.LOGGER.warn("Velo: couldn't save the Locker choice", e);
+			VeloLegacy.LOGGER.warn("QRX_: couldn't save the Locker choice", e);
 		}
 		LegacyWorn.refresh();
 		LegacyKillFx.refresh();

@@ -448,7 +448,7 @@ public final class PetRenderer {
 		}
 	}
 
-	/** Every picture of the pet registered (RemoteAssets: downloaded from the Velo server; the fx sprites stay in the jar). */
+	/** Every picture of the pet registered (RemoteAssets: downloaded from the QRX_ server; the fx sprites stay in the jar). */
 	private static boolean texturesReady(PetModel model) {
 		boolean ready = true;
 		for (String texture : model.textures) {
@@ -488,7 +488,7 @@ public final class PetRenderer {
 			PetsModule.Frame frame) {
 		PetModel model = frame.brain().model;
 		if (!texturesReady(model)) {
-			return; // its pictures are still coming from the Velo server
+			return; // its pictures are still coming from the QRX_ server
 		}
 		PetPose pose = frame.brain().out;
 		int light = light(frame.x(), frame.y(), frame.z());
@@ -568,7 +568,7 @@ public final class PetRenderer {
 			PetsModule.Frame frame) {
 		PetModel model = frame.brain().model;
 		if (!texturesReady(model)) {
-			return; // its pictures are still coming from the Velo server
+			return; // its pictures are still coming from the QRX_ server
 		}
 		PetPose pose = frame.brain().out;
 		int light = light(frame.x(), frame.y(), frame.z());

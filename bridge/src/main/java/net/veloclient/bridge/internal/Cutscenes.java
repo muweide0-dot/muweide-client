@@ -15,8 +15,8 @@ import java.util.Map;
 import java.util.UUID;
 
 /**
- * Cutscenes: a camera flight through points (smooth curve, Velo's Rewind camera), with letterbox bars and a title.
- * Velo players see the flight; others just get the title. Recorded in game:
+ * Cutscenes: a camera flight through points (smooth curve, QRX_'s Rewind camera), with letterbox bars and a title.
+ * QRX_ players see the flight; others just get the title. Recorded in game:
  * {@code /velobridge cutscene record intro}, walk/fly to each spot and {@code /velobridge cutscene point}, then
  * {@code /velobridge cutscene save}.
  *

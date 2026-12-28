@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Velo's remote assets: big art that is no longer in the mod jar.
+"""QRX_'s remote assets: big art that is no longer in the mod jar.
 
 The files live under server/cosmetics-seed/assets/<path> (path as under assets/velo-client/ in the jar, e.g.
 textures/gui/title/pano_duel.png). The server stores them in its content-addressed file store at start and serves them

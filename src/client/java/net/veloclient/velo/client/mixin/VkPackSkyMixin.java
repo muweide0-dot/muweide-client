@@ -3,7 +3,7 @@ package net.veloclient.velo.client.mixin;
 import org.spongepowered.asm.mixin.Mixin;
 
 /**
- * 1.21.11 on Velo's Vulkan renderer: a shader pack's sun/moon uniforms read the sky state vanilla extracts each frame
+ * 1.21.11 on QRX_'s Vulkan renderer: a shader pack's sun/moon uniforms read the sky state vanilla extracts each frame
  * (26.1 reads it in VkPackFramesMixin, 26.2+ in VeloShadersSkyMixin). Only applied on 1.21.11 (VeloMixinPlugin).
  */
 //? if >=1.21.11 && <26.1 {

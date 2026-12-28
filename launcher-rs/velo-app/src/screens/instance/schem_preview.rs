@@ -1,4 +1,4 @@
-//! Preview pictures of schematic files, drawn from their blocks: Velo's `.veloschem`, Litematica's `.litematic` (its own
+//! Preview pictures of schematic files, drawn from their blocks: QRX_'s `.veloschem`, Litematica's `.litematic` (its own
 //! saved picture first, when it has one) and WorldEdit's `.schem`. An isometric view with a flat colour per block.
 
 use std::cell::Cell;

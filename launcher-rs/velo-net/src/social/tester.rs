@@ -38,7 +38,7 @@ impl From<std::io::Error> for TesterError {
 }
 
 fn unreachable() -> TesterError {
-    TesterError::new(0, "Couldn't reach the Velo server")
+    TesterError::new(0, "Couldn't reach the QRX_ server")
 }
 
 pub struct TesterApi {
@@ -56,7 +56,7 @@ impl TesterApi {
     }
 
     fn request(&self, path: &str, timeout: u64) -> Result<Request, TesterError> {
-        let token = self.core.session_token().ok_or_else(|| TesterError::new(401, "Sign in to the Velo Network first"))?;
+        let token = self.core.session_token().ok_or_else(|| TesterError::new(401, "Sign in to the QRX_ Network first"))?;
         let base = self.core.base_url().ok_or_else(unreachable)?;
         Ok(Request::get(format!("{base}{path}"))
             .timeout(Duration::from_secs(timeout))

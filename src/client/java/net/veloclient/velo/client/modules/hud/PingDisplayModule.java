@@ -45,7 +45,7 @@ public final class PingDisplayModule extends AbstractModule implements HudModule
 			return;
 		}
 		PlayerListEntry entry = handler.getPlayerListEntry(client.player.getUuid());
-		// Velo's own measurement (OwnPing) - the server's number for you is often fake or seconds old.
+		// QRX_'s own measurement (OwnPing) - the server's number for you is often fake or seconds old.
 		int measured = net.veloclient.velo.client.util.OwnPing.ms();
 		int listed = entry != null ? entry.getLatency() : 0;
 		// Without an answer yet, a listed 0-1 ms on a real server is a placeholder: show "-" rather than fake it.

@@ -15,7 +15,7 @@ import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 
 /**
- * Music by area: when a Velo player walks into a zone its music fades in, when they leave it fades out (or the next
+ * Music by area: when a QRX_ player walks into a zone its music fades in, when they leave it fades out (or the next
  * zone's takes over). Sounds are sound event ids - vanilla ones or your resource pack's (custom music: add an .ogg to
  * your pack under a sound event). Checked twice a second.
  *

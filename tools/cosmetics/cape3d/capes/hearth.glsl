@@ -1,5 +1,5 @@
 // Cozy Hearth - a brick fireplace on Christmas Eve: a live fire over stacked logs, embers rising, three stockings
-// swaying from the mantel, a garland with fairy lights, candles, a wreath and the Velo plate on the keystone.
+// swaying from the mantel, a garland with fairy lights, candles, a wreath and the QRX_ plate on the keystone.
 
 const vec3 GLOW = vec3(2.4, 1.35, 0.4);
 const vec3 HOT = vec3(2.8, 2.2, 1.4);

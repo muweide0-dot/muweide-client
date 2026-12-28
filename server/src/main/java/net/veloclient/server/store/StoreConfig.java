@@ -142,14 +142,14 @@ public final class StoreConfig {
 		return all.entrySet().stream().filter(e -> e.getValue() == packageId).map(java.util.Map.Entry::getKey).findFirst().orElse(null);
 	}
 
-	/** The Velo+ subscription: what it costs (shown), how long a payment lasts, and the monthly coins it includes. */
+	/** The QRX_+ subscription: what it costs (shown), how long a payment lasts, and the monthly coins it includes. */
 	public static final class Plus {
 		public double price = 9.99;
 		public int periodDays = 30;
 		public int monthlyCoins = 3000;
-		/** Free Velo+ once per account that never had it (0 = no trial). No monthly coins during the trial. */
+		/** Free QRX_+ once per account that never had it (0 = no trial). No monthly coins during the trial. */
 		public int trialDays = 7;
-		/** Velo+ for a year, paid at once (0 = only monthly). Members get the monthly coins all year. */
+		/** QRX_+ for a year, paid at once (0 = only monthly). Members get the monthly coins all year. */
 		public double yearlyPrice = 99.99;
 		public int yearDays = 365;
 	}
@@ -157,13 +157,13 @@ public final class StoreConfig {
 	public Plus plus = new Plus();
 
 	/**
-	 * The welcome coins: every account whose first Velo sign-in is at or after {@code from} gets {@code coins} once. 0 coins =
+	 * The welcome coins: every account whose first QRX_ sign-in is at or after {@code from} gets {@code coins} once. 0 coins =
 	 * off. Launch week only until 2026-11-27; the owner made it permanent (the website promised it to every new player).
 	 * {@code until} 0 = no end; a later date still ends it.
 	 */
 	public static final class LaunchBonus {
 		public int coins = 1000;
-		/** 2026-11-01 00:00 CET (Velo Client 1.0). */
+		/** 2026-11-01 00:00 CET (QRX_ Client 1.0). */
 		public long from = 1_793_487_600_000L;
 		public long until = 0;
 	}
@@ -175,7 +175,7 @@ public final class StoreConfig {
 	 * the Store for free, once. {@code from} 0 = off.
 	 */
 	public static final class WelcomeGift {
-		/** 2026-11-01 00:00 CET (Velo Client 1.0) and three months after. */
+		/** 2026-11-01 00:00 CET (QRX_ Client 1.0) and three months after. */
 		public long from = 1_793_487_600_000L;
 		public long until = 1_793_487_600_000L + 90L * 86_400_000L;
 	}
@@ -185,7 +185,7 @@ public final class StoreConfig {
 	/**
 	 * One door of the Advent calendar. {@code type}: "coins" ({@code amount}), "mystery" (a random amount between
 	 * {@code amount} and {@code max}), "item" ({@code id}; already owned = its price in coins instead) or "plus"
-	 * ({@code amount} days of Velo+).
+	 * ({@code amount} days of QRX_+).
 	 */
 	public record AdventDay(int day, String type, String id, int amount, int max) {
 	}
@@ -238,7 +238,7 @@ public final class StoreConfig {
 	public Advent advent = new Advent();
 
 	/**
-	 * A real-money sale (Black Friday): {@code percent} off the coin packs and the first Velo+ payment from {@code from}
+	 * A real-money sale (Black Friday): {@code percent} off the coin packs and the first QRX_+ payment from {@code from}
 	 * until {@code until}, through the Tebex coupon {@code tebexCoupon} (made by the owner in the Tebex panel - percentage,
 	 * all packages, single + subscription baskets). The server tries the coupon on a throwaway basket and only shows and
 	 * charges the lower price once Tebex really takes it. From {@code teaserFrom} the clients announce it ahead.
@@ -292,7 +292,7 @@ public final class StoreConfig {
 			config.plus.monthlyCoins = 2000;
 			added = true;
 		}
-		// 2026-11-24 (owner): Velo+ comes with 3,000 coins a month
+		// 2026-11-24 (owner): QRX_+ comes with 3,000 coins a month
 		if (config.plus.monthlyCoins == 2000) {
 			config.plus.monthlyCoins = 3000;
 			added = true;

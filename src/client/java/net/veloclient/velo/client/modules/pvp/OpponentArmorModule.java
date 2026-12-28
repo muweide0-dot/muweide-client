@@ -531,7 +531,7 @@ public final class OpponentArmorModule extends AbstractModule implements HudModu
 	}
 
 	/**
-	 * The Velo+ addon module "Enemy Armor" already puts armor info over heads (in the name tag lines): while it's on,
+	 * The QRX_+ addon module "Enemy Armor" already puts armor info over heads (in the name tag lines): while it's on,
 	 * the above-head row stays off so nobody gets two rows. Looked up by id - the addon jar is optional. The tint and
 	 * the HUD element are unaffected.
 	 */

@@ -80,7 +80,7 @@ pub enum Action {
     LowerRenderDistance { max: i32 },
     /// Sets one line of options.txt, adding it when the file doesn't have it yet.
     SetOption { option: String, value: String },
-    /// Launches the profile with this Fabric Loader build from now on (`None` = Velo's tested one).
+    /// Launches the profile with this Fabric Loader build from now on (`None` = QRX_'s tested one).
     SetLoader { version: Option<String> },
     /// Deletes the profile's `.fabric` folder.
     ClearFabricCache,

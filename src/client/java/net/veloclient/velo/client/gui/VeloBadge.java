@@ -21,7 +21,7 @@ import net.minecraft.util.Identifier;
  *
  * <p>Own-name badging ({@link #isOwnName}) is always local-only, exactly like
  * the cape/crosshair systems - nothing about it is ever sent anywhere. {@link
- * #isKnownVeloName} additionally badges other players, but only if a Velo
+ * #isKnownVeloName} additionally badges other players, but only if a QRX_
  * Client server is configured (see {@code network.json},
  * {@link net.veloclient.velo.client.network.VeloServerClient}) - with none
  * configured it behaves identically to {@link #isOwnName}.
@@ -52,7 +52,7 @@ public final class VeloBadge {
 	// "chars" entry in assets/velo-client/font/badge.json's bitmap
 	// provider.
 	private static final String GLYPH = "";
-	/** The Velo+ badge (U+E051): the logo with the red plus, 192 x 128. */
+	/** The QRX_+ badge (U+E051): the logo with the red plus, 192 x 128. */
 	private static final String PLUS_GLYPH = "\uE051";
 	private static final Identifier PLUS_TEXTURE = Identifier.of("velo-client", "textures/font/badge_plus_glyph.png");
 	/** The OG badge (U+E052): the logo in gold, square. See OgBadgeSetting. */
@@ -69,7 +69,7 @@ public final class VeloBadge {
 	private static final Identifier[] STAFF_TEXTURES = java.util.Arrays.stream(STAFF_LEVELS)
 			.map(l -> Identifier.of("velo-client", "textures/font/badge_" + l + "_glyph.png")).toArray(Identifier[]::new);
 
-	/** Which badge: the logo, the Velo+ one, one the player chose (OG, creator), or {@code OWNER + i} for the team. */
+	/** Which badge: the logo, the QRX_+ one, one the player chose (OG, creator), or {@code OWNER + i} for the team. */
 	public static final int NORMAL = 0;
 	public static final int PLUS = 1;
 	public static final int OG = 2;
@@ -111,7 +111,7 @@ public final class VeloBadge {
 
 	/**
 	 * Same whole-word match as {@link #isOwnName}, but also true for anyone
-	 * currently online with Velo Client on the server configured in {@code
+	 * currently online with QRX_ Client on the server configured in {@code
 	 * network.json} (see {@link net.veloclient.velo.client.network.VeloServerClient},
 	 * {@link net.veloclient.velo.client.network.VeloUserRegistry}) - without
 	 * that configured, {@code onlineUsernames()} is always empty and this is
@@ -127,7 +127,7 @@ public final class VeloBadge {
 		}
 		// Walks each whole [a-zA-Z0-9_] run in the text once and does a hash lookup, instead of
 		// an indexOf() scan per online user - that was (tab rows x online users) string searches
-		// every frame, which got expensive with a busy Velo server.
+		// every frame, which got expensive with a busy QRX_ server.
 		int length = text.length();
 		int start = -1;
 		for (int i = 0; i <= length; i++) {
@@ -147,7 +147,7 @@ public final class VeloBadge {
 	}
 
 	/**
-	 * Whether the name in {@code text} (yours, or an online player's) belongs to a Velo+ member - they get the
+	 * Whether the name in {@code text} (yours, or an online player's) belongs to a QRX_+ member - they get the
 	 * badge with the plus behind it. Only asked once {@link #isKnownVeloName} said the name has a badge.
 	 */
 	public static boolean isPlus(String text, String ownName) {
@@ -184,7 +184,7 @@ public final class VeloBadge {
 
 	/** The kinds of the badge ids, at most two; empty when none is known. */
 	private static int[] kindsOfIds(java.util.List<String> ids) {
-		// the Velo+ badge already carries the logo: never show it twice
+		// the QRX_+ badge already carries the logo: never show it twice
 		return ids.stream().mapToInt(VeloBadge::kindOfId).filter(k -> k >= 0 && !(k == NORMAL && ids.contains("plus")))
 				.limit(net.veloclient.velo.client.network.WornBadges.MAX).toArray();
 	}
@@ -281,7 +281,7 @@ public final class VeloBadge {
 		draw(context, x, y, kind == PLUS);
 	}
 
-	/** Draws the badge, or the Velo+ one. */
+	/** Draws the badge, or the QRX_+ one. */
 	public static void draw(DrawContext context, int x, int y, boolean plus) {
 		if (plus) {
 			context.drawTexture(RenderPipelines.GUI_TEXTURED, PLUS_TEXTURE, x, y, 0f, 0f, width(PLUS), SIZE, 192, 128, 192, 128);

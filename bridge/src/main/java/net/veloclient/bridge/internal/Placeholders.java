@@ -9,7 +9,7 @@ import java.time.format.DateTimeFormatter;
 import java.util.function.Supplier;
 
 /**
- * Placeholders for everything the config can show (HUD elements, menus, presence): Velo's own (%player%, %health%,
+ * Placeholders for everything the config can show (HUD elements, menus, presence): QRX_'s own (%player%, %health%,
  * %online%...) and, when PlaceholderAPI is installed, every PlaceholderAPI placeholder too.
  */
 public final class Placeholders {

@@ -22,7 +22,7 @@ public final class DiscordBanner extends ClickableWidget {
 	private final Runnable open;
 
 	public DiscordBanner(int x, int y, int width, int height, Runnable open) {
-		super(x, y, width, height, Text.literal("Free Velo Neon cloak - how to get it"));
+		super(x, y, width, height, Text.literal("Free QRX_ Neon cloak - how to get it"));
 		this.open = open;
 	}
 

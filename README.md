@@ -1,58 +1,58 @@
-<p align="center"><img src="velo-site/assets/logo.png" width="120" alt="Velo Client logo"></p>
+<p align="center"><img src="velo-site/assets/logo.png" width="120" alt="QRX_ Client logo"></p>
 
-<h1 align="center">Velo Client</h1>
+<h1 align="center">QRX_ Client</h1>
 
 <p align="center"><b>A free Minecraft launcher and Fabric client for 1.21.11, 26.1, 26.2 and 26.3.</b><br>
 More FPS out of the box, 100+ free modules, a HUD you style yourself, friends and parties, PvP tools,
-Redstone Mode and 3D wings, capes and auras every Velo player sees.</p>
+Redstone Mode and 3D wings, capes and auras every QRX_ player sees.</p>
 
 <p align="center">
-  <a href="https://velo-client.com"><b>Website</b></a> ·
-  <a href="https://velo-client.com/download"><b>Download</b></a> ·
-  <a href="https://velo-client.com/features">Features</a> ·
-  <a href="https://velo-client.com/store">Store</a> ·
-  <a href="https://discord.gg/tGwn8RsMpv">Discord</a>
+  <a href="https://qrx.invalid"><b>Website</b></a> ·
+  <a href="https://qrx.invalid/download"><b>Download</b></a> ·
+  <a href="https://qrx.invalid/features">Features</a> ·
+  <a href="https://qrx.invalid/store">Store</a> ·
+  <a href="https://qrx.invalid/discord">Discord</a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/velo345/velo-client/releases"><img alt="Latest release" src="https://img.shields.io/github/v/release/velo345/velo-client?include_prereleases&label=release&color=e0262e"></a>
-  <a href="https://github.com/velo345/velo-client/releases"><img alt="Downloads" src="https://img.shields.io/github/downloads/velo345/velo-client/total?color=e0262e"></a>
+  <a href="https://github.com/muweide0-dot/muweide-client/releases"><img alt="Latest release" src="https://img.shields.io/github/v/release/muweide0-dot/muweide-client?include_prereleases&label=release&color=e0262e"></a>
+  <a href="https://github.com/muweide0-dot/muweide-client/releases"><img alt="Downloads" src="https://img.shields.io/github/downloads/muweide0-dot/muweide-client/total?color=e0262e"></a>
   <img alt="Minecraft" src="https://img.shields.io/badge/Minecraft-1.21.11%20%C2%B7%2026.1%20%C2%B7%2026.2%20%C2%B7%2026.3-3a3a44">
   <img alt="Loader" src="https://img.shields.io/badge/loader-Fabric-3a3a44">
 </p>
 
-<p align="center"><img src="velo-site/assets/gui/launcher-home.webp" width="860" alt="The Velo Client launcher home screen"></p>
+<p align="center"><img src="velo-site/assets/gui/launcher-home.webp" width="860" alt="The QRX_ Client launcher home screen"></p>
 
 ## What you get
 
-- **Performance** - Sodium, Lithium and FerriteCore set up for every profile, plus Velo's own render and startup tweaks.
+- **Performance** - Sodium, Lithium and FerriteCore set up for every profile, plus QRX_'s own render and startup tweaks.
 - **100+ free modules** - FPS, ping, keystrokes, armor, potions, coordinates, zoom, free look, waypoints, world map and many more.
 - **A HUD you design** - drag and drop every element, 8 fonts and 3 looks, themes for launcher and game.
 - **PvP tools** - Target HUD, damage numbers, combo counter, hit colour, cooldowns, totem pops, kill effects.
 - **Redstone Mode** - select, copy, move and stack builds, auto wiring, schematics (Litematica compatible), tick freeze and rewind.
-- **Velo Shaders** - real shadows, volumetric clouds and reflections that run on Vulkan.
+- **QRX_ Shaders** - real shadows, volumetric clouds and reflections that run on Vulkan.
 - **Friends and parties** across servers, clips with a replay buffer, World Hosting for your singleplayer worlds.
-- **Cosmetics** - 3D wings, animated HD capes, auras, emotes and name styles that every Velo player sees.
+- **Cosmetics** - 3D wings, animated HD capes, auras, emotes and name styles that every QRX_ player sees.
 - **Moves your setup over** from Lunar Client, Modrinth and CurseForge in a few clicks.
 
-The launcher, the client and all modules are free. Velo+ (free 7-day trial) and Store cosmetics are optional.
+The launcher, the client and all modules are free. QRX_+ (free 7-day trial) and Store cosmetics are optional.
 
 <p align="center">
-  <img src="velo-site/assets/gui/ingame-rshift.webp" width="420" alt="Velo Client mod menu in game">
-  <img src="velo-site/assets/gui/locker.webp" width="420" alt="Velo Client cosmetics locker">
+  <img src="velo-site/assets/gui/ingame-rshift.webp" width="420" alt="QRX_ Client mod menu in game">
+  <img src="velo-site/assets/gui/locker.webp" width="420" alt="QRX_ Client cosmetics locker">
 </p>
 
 ## Download
 
-Get the launcher for **Windows**, **Linux (.deb / .tar.gz)** or **macOS** from [velo-client.com/download](https://velo-client.com/download) or the
-[latest release](https://github.com/velo345/velo-client/releases). In any other Fabric launcher, use the
+Get the launcher for **Windows**, **Linux (.deb / .tar.gz)** or **macOS** from [qrx.invalid/download](https://qrx.invalid/download) or the
+[latest release](https://github.com/muweide0-dot/muweide-client/releases). In any other Fabric launcher, use the
 `velo-client-<version>+<minecraft>.jar` from the release together with Fabric API.
 
 On macOS pick the disk image for your Mac: `velo-client-launcher-<version>-macos-arm64.dmg` for Apple Silicon
 (M1 and newer), `velo-client-launcher-<version>-macos-x64.dmg` for Intel. The app isn't notarized by Apple yet, so the
 first start needs **right-click → Open** (or **System Settings → Privacy & Security → Open Anyway**).
 
-Velo Client is an independent project and not an official Minecraft product; it is not approved by or associated with
+QRX_ Client is an independent project and not an official Minecraft product; it is not approved by or associated with
 Mojang or Microsoft.
 
 ## Development
@@ -65,7 +65,7 @@ Cosmetics, plus a companion JavaFX launcher shell. It has been smoke-tested
 in a real launched client (`./gradlew runClient`), not just compiled.
 
 The marketing site (source and copy under [`velo-site/`](velo-site/)) is
-live at **https://velo-client.com** — including the Imprint and
+live at **https://qrx.invalid** — including the Imprint and
 Privacy Policy required for a project with an identifiable operator.
 
 ### Implemented
@@ -104,7 +104,7 @@ Privacy Policy required for a project with an identifiable operator.
 - **Command Keybinds**: bind any key to instantly run a chat command (e.g.
   `/spawn`); add, edit, and delete as many bindings as you want from their
   own screen, independent of vanilla's fixed keybinding list.
-- **Velo Client branding** on the vanilla title screen and pause menu (a
+- **QRX_ Client branding** on the vanilla title screen and pause menu (a
   small watermark added via `ScreenEvents`, not a full screen replacement,
   so vanilla layout/mod compatibility is untouched).
 - **HUD/QoL** (all Always Safe): FPS, ping, coordinates, clock, CPS, armor &
@@ -130,15 +130,15 @@ Privacy Policy required for a project with an identifiable operator.
 - **Cosmetics**: a cape library with `.velocape` bundle import/export, and a
   real verlet-integration cloth simulator driving the sway of a cape
   rendered through vanilla's own `PlayerCapeModel`/`submitModel` pipeline.
-- **Velo Network** (`server/`): a small self-hostable backend (see
-  [server/README.md](server/README.md)) that lets Velo Client users see
+- **QRX_ Network** (`server/`): a small self-hostable backend (see
+  [server/README.md](server/README.md)) that lets QRX_ Client users see
   *each other* - the "which client is this player using" badge and equipped
   Store cape, previously only ever visible on your own name/cape, now also
-  show for other online Velo Client users pointed at the same server.
+  show for other online QRX_ Client users pointed at the same server.
   Identity is proven the same way real Minecraft servers do (join/`hasJoined`
   against Mojang's session server), so the backend never sees anyone's
-  access token. On by default, pointed at Velo Client's own official server
-  (`https://api.velo-client.com`) - overridable (or turned off entirely)
+  access token. On by default, pointed at QRX_ Client's own official server
+  (`https://api.qrx.invalid`) - overridable (or turned off entirely)
   via `network.json`, see server/README.md.
 - **Launcher** (`launcher/`): a JavaFX shell with Home (server ping widget
   using the real Server List Ping protocol), Mods (reads the mod's exported
@@ -168,7 +168,7 @@ Privacy Policy required for a project with an identifiable operator.
   pretending to launch anything.
 - **Code-signed installers / auto-updater.** Needs a signing certificate and
   a release pipeline this environment doesn't have.
-- **Cosmetic-sync backend now exists** (see "Velo Network" above and
+- **Cosmetic-sync backend now exists** (see "QRX_ Network" above and
   [server/README.md](server/README.md)), but only syncs the built-in Store
   capes - a custom `.velocape` you imported yourself still only renders on
   your own client, since there's no texture-upload endpoint yet. Remote
@@ -196,7 +196,7 @@ mappings, Fabric API, and JavaFX).
 ```bash
 ./gradlew build          # mod + launcher
 ./gradlew :launcher:build  # launcher only
-./gradlew :server:shadowJar  # Velo Network server - see server/README.md
+./gradlew :server:shadowJar  # QRX_ Network server - see server/README.md
 ```
 
 The mod jar is written to `build/libs/velo-client-<version>.jar`. Java 21 is
@@ -220,7 +220,7 @@ window** — it's not headless.
 ./gradlew :launcher:run
 ```
 
-### Running the Velo Network server
+### Running the QRX_ Network server
 
 Only needed if you want to see other players' badge/cape - the mod works
 exactly as before without it. Full setup (systemd, TLS, client config) is in
@@ -239,7 +239,7 @@ src/main/resources/fabric.mod.json           mod metadata / entrypoints
 src/client/java/net/veloclient/velo/client/   client-only code (rendering, keybinds, GUI, modules, mixins)
 src/client/resources/                         client-only assets (lang files, mixin config)
 launcher/src/main/java/net/veloclient/launcher/  standalone JavaFX launcher app
-server/src/main/java/net/veloclient/server/      Velo Network backend (badge/cape sync, see server/README.md)
+server/src/main/java/net/veloclient/server/      QRX_ Network backend (badge/cape sync, see server/README.md)
 ```
 
 `src/main` and `src/client` are split via Loom's

@@ -59,9 +59,9 @@
 </div>
 <div class="tab partners"></div>
 <div class="tab worlds"></div>
-<script>Velo.screen('servers',{
+<script>QRX_.screen('servers',{
 init(root){
- const V=Velo,{$,$$,icon,data,anim,toast,A}=V,S=V.state,X=this;X.tab='mine';X.q='';
+ const V=QRX_,{$,$$,icon,data,anim,toast,A}=V,S=V.state,X=this;X.tab='mine';X.q='';
  const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
  const SHOTS={luckysmp:['srv_luckysmp_spawn','srv_luckysmp_spawn-wide','srv_luckysmp_rewards-wheels','srv_luckysmp_luckyblocks','srv_luckysmp_warzone','srv_luckysmp_ffa'],mythicempire:['srv_mythicempire_hero'],smtiers:['srv_smtiers_hero','srv_smtiers_sword','srv_smtiers_axe','srv_smtiers_mace','srv_smtiers_crystal','srv_smtiers_anchor']};
  const PR={luckysmp:'survival',mythicempire:'survival',smtiers:'pvp'};
@@ -137,14 +137,14 @@ init(root){
   const say=(ic,a,b,sp)=>{res.innerHTML=`${ic.startsWith('srv_')?`<img src="${A(ic)}" alt="">`:`<span class="sq"><span class="${sp?'spin':''}" style="display:flex">${icon(ic)}</span></span>`}<span class="min0"><b class="ell" style="display:block">${esc(a)}</b><span class="mute ell" style="display:block">${esc(b)}</span></span>`};
   const can=v=>{ok.disabled=!v;ok.style.opacity=v?1:.4};
   const nice=a=>{const h=a.split(':')[0];if(/^[\d.]+$/.test(h)||!h.includes('.'))return h;const n=h.split('.').at(-2);return n[0].toUpperCase()+n.slice(1)};
-  const check=()=>{clearTimeout(t);got=dupe=null;ok.textContent='Add server';can(false);const a=ip.value.trim().toLowerCase();if(!a)return say('server','No address yet','Type one and Velo looks for the server');
+  const check=()=>{clearTimeout(t);got=dupe=null;ok.textContent='Add server';can(false);const a=ip.value.trim().toLowerCase();if(!a)return say('server','No address yet','Type one and QRX_ looks for the server');
    if(!/^(localhost|[a-z0-9-]+(\.[a-z0-9-]+)+)(:\d{1,5})?$/.test(a))return say('info','Not a full address yet','It looks like play.example.net or 192.168.0.20');
    dupe=list.find(s=>s.ip&&s.ip.replace(':25565','')===a.replace(':25565',''));if(dupe){say(dupe.icon||'server',`${dupe.name} is already in your list`,dupe.ip);ok.textContent='Show it';return can(true)}
    say('refresh','Looking for the server',a,true);t=setTimeout(()=>{const p=partners.find(s=>s.ip===a);if(p){got=p;say(p.icon,`Found it: ${p.name}`,p.motd)}else if(/^localhost/.test(a)){got={state:'off'};say('info','No answer','You can add it now and start the server later')}else{const ping=18+[...a].reduce((n,c)=>n+c.charCodeAt(0),0)%60;got={state:'on',ping};say('check','Found it',`Answered in ${ping} ms`)}if(got.state)can(true)},750)};
   ip.oninput=check;ip.value=pre;check();ip.focus();
   $('form',m.el).onsubmit=e=>{e.preventDefault();if(ok.disabled)return;const a=ip.value.trim().toLowerCase();m.close();X.setTab('mine');X.clear();let s=dupe;if(!s){s=got.kind?got:{id:'u'+Date.now(),ip:a,kind:'own',motd:'Added just now',ping:1,...got,name:nm.value.trim()||nice(a),prof:S.profile.id,shots:[]};if(nm.value.trim())s.name=nm.value.trim();list.push(s)}reflow();select(s)}};
  /* ---- host a world ---- */
- X.hostD=pre=>{let w=pre||mineW[0];const m=V.modal(`<form class="servers-d"><h2>Host a world</h2><div class="wl">${mineW.map(x=>`<button type="button" data-id="${x.id}"><canvas data-w="${world(x)}"></canvas><span class="wt"><b>${x.name}</b><span class="mute num">${prof(x).name} ${prof(x).ver}</span></span></button>`).join('')}</div><div class="r" style="margin-bottom:16px"><span style="flex:1;font-weight:500">Who can join</span><div class="seg"><button type="button" class="on" data-v="all">All friends</button><button type="button" data-v="inv">Only people I invite</button></div></div><p class="mute" style="margin-bottom:20px">Velo opens the world for you. It closes for everyone when you quit the game.</p><div class="r" style="justify-content:flex-end"><button type="button" class="btn g" data-close>Cancel</button><button class="btn p" data-host></button></div></form>`,{width:600});
+ X.hostD=pre=>{let w=pre||mineW[0];const m=V.modal(`<form class="servers-d"><h2>Host a world</h2><div class="wl">${mineW.map(x=>`<button type="button" data-id="${x.id}"><canvas data-w="${world(x)}"></canvas><span class="wt"><b>${x.name}</b><span class="mute num">${prof(x).name} ${prof(x).ver}</span></span></button>`).join('')}</div><div class="r" style="margin-bottom:16px"><span style="flex:1;font-weight:500">Who can join</span><div class="seg"><button type="button" class="on" data-v="all">All friends</button><button type="button" data-v="inv">Only people I invite</button></div></div><p class="mute" style="margin-bottom:20px">QRX_ opens the world for you. It closes for everyone when you quit the game.</p><div class="r" style="justify-content:flex-end"><button type="button" class="btn g" data-close>Cancel</button><button class="btn p" data-host></button></div></form>`,{width:600});
   paintW(m.el);let who='all';$('.seg',m.el).addEventListener('change',e=>who=e.detail);const up=()=>{$$('.wl button',m.el).forEach(b=>b.classList.toggle('on',b.dataset.id===w.id));$('[data-host]',m.el).textContent=`Host ${w.name}`};up();$('.wl',m.el).onclick=e=>{const b=e.target.closest('button');if(b){w=mineW.find(x=>x.id===b.dataset.id);up()}};$('[data-host]',m.el).focus();
   $('form',m.el).onsubmit=e=>{e.preventDefault();m.close();if(hosted===w)return;X.clear();X.setTab('mine');w.motd=who==='all'?'Open to all friends':'Open to people you invite';host(w)}};
  /* ---- partners ---- */
@@ -183,6 +183,6 @@ init(root){
  X.clear=()=>{X.q='';const i=$('#servers-q');if(i)i.value=''};
  X.pick=a=>{const s=list.find(x=>x.id===a||x.name===a);if(s){cur=s;shot=0;return true}};
  drawList()},
-enter(root,arg,slot){const X=this,{$}=Velo;X.q='';const t=['mine','partners','worlds'].includes(arg)?arg:X.pick(arg)?'mine':X.tab;X.setTab(t,true);$('#servers-tabs',slot).addEventListener('change',e=>X.setTab(e.detail));$('#servers-q',slot).oninput=e=>X.search(e.target.value)}
+enter(root,arg,slot){const X=this,{$}=QRX_;X.q='';const t=['mine','partners','worlds'].includes(arg)?arg:X.pick(arg)?'mine':X.tab;X.setTab(t,true);$('#servers-tabs',slot).addEventListener('change',e=>X.setTab(e.detail));$('#servers-q',slot).oninput=e=>X.search(e.target.value)}
 })</script>
 </section>

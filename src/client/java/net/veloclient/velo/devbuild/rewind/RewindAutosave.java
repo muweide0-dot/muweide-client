@@ -206,7 +206,7 @@ final class RewindAutosave {
 					}
 				}
 			} catch (Exception e) {
-				org.slf4j.LoggerFactory.getLogger("Velo Rewind").warn("Velo Rewind couldn't save the edits of {}", recording.getFileName(), e);
+				org.slf4j.LoggerFactory.getLogger("QRX_ Rewind").warn("QRX_ Rewind couldn't save the edits of {}", recording.getFileName(), e);
 			} finally {
 				writing = false;
 			}

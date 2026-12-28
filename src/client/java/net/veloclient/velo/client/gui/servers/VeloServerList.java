@@ -24,7 +24,7 @@ import java.util.Locale;
 import java.util.Map;
 
 /**
- * The Velo server list, in place of vanilla's on the multiplayer screen: three folding sections - Discover (Velo's
+ * The QRX_ server list, in place of vanilla's on the multiplayer screen: three folding sections - Discover (QRX_'s
  * partner servers, LuckySMP first), Favourites (starred) and All servers - as a grid of up to three glass cards per row,
  * each with the server's own icon and
  * MOTD in its own colours, players and ping. Click selects (vanilla's Join / Edit / Delete act on it), double click or

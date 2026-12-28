@@ -87,7 +87,7 @@ public final class AppUpdate {
 		Files.createDirectories(root());
 		Path zip = UpdateService.updatesDir().resolve(asset.name());
 		UpdateService.log("[app] download " + asset.name() + " (" + asset.size() + " bytes, sha256 " + asset.sha256() + ") -> " + zip);
-		status.accept("Downloading Velo Client " + version + "...");
+		status.accept("Downloading QRX_ Client " + version + "...");
 		UpdateService.downloadAsset(asset, zip, progress);
 		UpdateService.log("[app] downloaded in " + (System.currentTimeMillis() - t0) + " ms, " + Files.size(zip) + " bytes on disk");
 		installZip(zip, version, status);
@@ -106,7 +106,7 @@ public final class AppUpdate {
 	}
 
 	/**
-	 * Unpacks an app zip that is already on disk (the tester launcher downloads its builds from the Velo server) and
+	 * Unpacks an app zip that is already on disk (the tester launcher downloads its builds from the QRX_ server) and
 	 * points current.txt at it; deletes the zip afterwards.
 	 *
 	 * <p>Unpacked straight into {@code launcher-app/<version>} - no folder rename at the end: on Windows the virus scanner

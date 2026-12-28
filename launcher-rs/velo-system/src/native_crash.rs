@@ -46,7 +46,7 @@ fn is_crash_log(name: &str) -> bool {
 /// since 1.6.3, so its crashes (mostly out of memory at start) are nothing the player can report or we can fix, and its
 /// graphics stack (Prism) isn't ours any more either.
 fn is_ours(head: &str) -> bool {
-    let launcher = ["Velo Client Launcher", "velo-client-launcher"].iter().any(|m| head.contains(m));
+    let launcher = ["QRX_ Client Launcher", "velo-client-launcher"].iter().any(|m| head.contains(m));
     let java = head.contains("JRE version:") || head.contains("net.veloclient.launcher.LauncherApp");
     launcher && !java
 }
@@ -174,7 +174,7 @@ pub fn install_handler(logs: &Path, version: &str) {
     let _ = std::fs::create_dir_all(logs);
     let file = logs.join(format!("hs_err_pid{}.log", std::process::id()));
     let header = format!(
-        "# Velo Client Launcher {version} - native crash\n# {} {} ({})\n",
+        "# QRX_ Client Launcher {version} - native crash\n# {} {} ({})\n",
         platform::os_name(),
         platform::os_version(),
         platform::os_arch()

@@ -17,12 +17,12 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.stream.Stream;
 
-/** The captured places on disk: one file per server or world in the Velo config folder, at most {@link #MAX}. Never leaves the computer. */
+/** The captured places on disk: one file per server or world in the QRX_ config folder, at most {@link #MAX}. Never leaves the computer. */
 final class SceneStore {
 
 	static final int MAX = 12;
 	private static final String END = ".scene";
-	/** Velo's own place, inside the jar: shown until you have played somewhere. */
+	/** QRX_'s own place, inside the jar: shown until you have played somewhere. */
 	static final String BUNDLED = "velo";
 	private static final Info BUNDLED_INFO = new Info(BUNDLED, "", false, 1, 0);
 	/** What the launcher showed when it started the game (launch/*.scene): a world picked there, or its match-the-server one. */
@@ -89,7 +89,7 @@ final class SceneStore {
 						}
 					}
 				} catch (IOException e) {
-					VeloClient.LOGGER.warn("[Velo] Lobby places unreadable", e);
+					VeloClient.LOGGER.warn("[QRX_] Lobby places unreadable", e);
 				}
 			}
 			found.sort(Comparator.comparingLong(Info::savedAt).reversed());
@@ -118,7 +118,7 @@ final class SceneStore {
 		try (InputStream in = BUNDLED.equals(id) ? bundled() : Files.newInputStream(FIXED.equals(id) || MATCH.equals(id) ? handedOver(id) : file(id))) {
 			return SceneData.read(in);
 		} catch (IOException | RuntimeException e) {
-			VeloClient.LOGGER.info("[Velo] Lobby place {} can't be shown: {}", id, e.toString());
+			VeloClient.LOGGER.info("[QRX_] Lobby place {} can't be shown: {}", id, e.toString());
 			return null;
 		}
 	}
@@ -155,7 +155,7 @@ final class SceneStore {
 		try {
 			Files.deleteIfExists(file(id));
 		} catch (IOException e) {
-			VeloClient.LOGGER.warn("[Velo] Lobby place not deleted", e);
+			VeloClient.LOGGER.warn("[QRX_] Lobby place not deleted", e);
 		}
 		list = null;
 		if (id.equals(selected())) {
@@ -207,7 +207,7 @@ final class SceneStore {
 			Files.createDirectories(dir());
 			Files.writeString(dir().resolve("choice.json"), GSON.toJson(choice));
 		} catch (IOException e) {
-			VeloClient.LOGGER.warn("[Velo] Lobby choice not saved", e);
+			VeloClient.LOGGER.warn("[QRX_] Lobby choice not saved", e);
 		}
 	}
 

@@ -9,7 +9,7 @@ import net.veloclient.velo.client.gui.window.VeloWindow;
 
 /**
  * Name and save the selection (Save in Redstone Mode) as a .veloschem, or as a .litematic to share with friends who
- * use Litematica instead of Velo.
+ * use Litematica instead of QRX_.
  */
 public final class SchematicSaveScreen extends VeloWindow {
 
@@ -37,7 +37,7 @@ public final class SchematicSaveScreen extends VeloWindow {
 		addDrawableChild(name);
 		setInitialFocus(name);
 		int half = (contentWidth() - 8) / 2;
-		addDrawableChild(new VeloButton(contentX(), contentY() + 50, half, 18, Text.literal(".veloschem (Velo)"), b -> {
+		addDrawableChild(new VeloButton(contentX(), contentY() + 50, half, 18, Text.literal(".veloschem (QRX_)"), b -> {
 			litematic = false;
 			layoutContent();
 		}).selected(!litematic));
@@ -55,8 +55,8 @@ public final class SchematicSaveScreen extends VeloWindow {
 	@Override
 	protected void renderContentLayer(DrawContext context, int mouseX, int mouseY, float delta) {
 		context.drawTextWithShadow(this.textRenderer, "Name (" + RmState.volume() + " blocks)", contentX(), contentY() + 3, VeloUi.muted());
-		String where = litematic ? "Saved to schematics/ - friends without Velo can load it in Litematica"
-				: "Saved to schematics/velo - keeps running clocks exactly; listed under Schematics > Velo";
+		String where = litematic ? "Saved to schematics/ - friends without QRX_ can load it in Litematica"
+				: "Saved to schematics/velo - keeps running clocks exactly; listed under Schematics > QRX_";
 		context.drawTextWithShadow(this.textRenderer, VeloUi.trim(where, contentWidth()), contentX(), contentY() + 38, VeloUi.muted());
 	}
 }

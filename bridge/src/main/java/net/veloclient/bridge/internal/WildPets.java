@@ -6,7 +6,7 @@ import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.entity.Player;
 
 /**
- * Wild Velo pets roaming the world: each habitat names a pet, a centre, a radius, how many and how they move. Velo
+ * Wild QRX_ pets roaming the world: each habitat names a pet, a centre, a radius, how many and how they move. QRX_
  * players' clients draw and animate them themselves (they walk, swim or fly around and do a trick when right-clicked) -
  * no entities, nothing for the server to tick. Sent on join and on world change, for the player's world only.
  *

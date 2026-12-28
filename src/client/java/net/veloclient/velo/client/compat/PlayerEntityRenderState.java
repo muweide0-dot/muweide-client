@@ -7,7 +7,7 @@ import net.minecraft.client.util.SkinTextures;
 import net.minecraft.util.math.MathHelper;
 
 /^*
- * 1.21.1 has no entity render states (1.21.2): the few fields Velo's cosmetics renderers read, filled from the player
+ * 1.21.1 has no entity render states (1.21.2): the few fields QRX_'s cosmetics renderers read, filled from the player
  * at render time, so the same renderer code runs on both.
  ^/
 public class PlayerEntityRenderState {

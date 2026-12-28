@@ -26,7 +26,7 @@ import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 
 /**
- * Menus: Velo players get the window ({@code menu} message, clicks come back as {@code menu_action}); everyone else
+ * Menus: QRX_ players get the window ({@code menu} message, clicks come back as {@code menu_action}); everyone else
  * gets a chest with the buttons and entries (text becomes a paper item, fields are left out). Config menus
  * ({@code menus:} in config.yml) are built here too and open with /velomenu &lt;id&gt; or their own command.
  */
@@ -77,7 +77,7 @@ public final class Menus implements Listener {
 		}
 	}
 
-	/** {@code menu_action} from a Velo player. */
+	/** {@code menu_action} from a QRX_ player. */
 	public static void action(Player p, JsonObject m) {
 		VeloMenu menu = OPEN.get(p.getUniqueId());
 		if (menu == null || !menu.id().equals(str(m, "menu"))) {

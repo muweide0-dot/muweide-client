@@ -1,4 +1,4 @@
-//! `ui/VeloColorPicker`: a `ColorPicker` whose popup is Velo's own dark panel - saturation / brightness field, hue
+//! `ui/VeloColorPicker`: a `ColorPicker` whose popup is QRX_'s own dark panel - saturation / brightness field, hue
 //! bar, hex field, before / after preview and quick colours. The value follows a drag; `on_commit` (Java's `onAction`)
 //! fires when a drag ends, a quick colour is clicked or the hex is confirmed.
 

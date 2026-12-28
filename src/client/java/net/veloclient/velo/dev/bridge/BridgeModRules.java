@@ -19,7 +19,7 @@ import java.util.Locale;
 import java.util.Set;
 
 /**
- * A server's mod hints (Velo Bridge "mod-rules"), checked against the player's own mods on their PC - nothing is
+ * A server's mod hints (QRX_ Bridge "mod-rules"), checked against the player's own mods on their PC - nothing is
  * sent back. Only ever a heads-up, shown once the world is loaded: "From &lt;server&gt;: these mods aren't allowed
  * here". "Don't show again" hides it for that server for good.
  */

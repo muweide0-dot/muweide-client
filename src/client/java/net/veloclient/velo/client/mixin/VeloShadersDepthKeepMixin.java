@@ -23,8 +23,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 *///?}
 
 /**
- * VELO-253: the level's "always on top" pass (gizmos drawn through walls - waypoint beams, Redstone Mode boxes, debug
- * renderers) clears the main depth before it draws. Velo Shaders' light pass and a shader pack's screen passes run
+ * QRX_-253: the level's "always on top" pass (gizmos drawn through walls - waypoint beams, Redstone Mode boxes, debug
+ * renderers) clears the main depth before it draws. QRX_ Shaders' light pass and a shader pack's screen passes run
  * after the level and read that depth: every pixel looked like sky, so clouds, fog and sky light covered the blocks.
  * 26.2: the depth is kept in a copy right before that pass and put back before the screen passes. 26.3 already has the
  * fix built in (a separate depth target for those gizmos when post effects need the level's depth) - it is asked for.
@@ -64,7 +64,7 @@ public abstract class VeloShadersDepthKeepMixin {
 				if (kept != null) {
 					kept.destroyBuffers();
 				}
-				kept = new com.mojang.blaze3d.pipeline.TextureTarget("Velo kept level depth", target.width, target.height, true,
+				kept = new com.mojang.blaze3d.pipeline.TextureTarget("QRX_ kept level depth", target.width, target.height, true,
 						com.mojang.blaze3d.GpuFormat.RGBA8_UNORM);
 				VeloShaderPasses.keptDepth = kept;
 			}
@@ -76,6 +76,6 @@ public abstract class VeloShadersDepthKeepMixin {
 *///?} else {
 @Mixin(targets = "net.minecraft.client.Minecraft")
 public abstract class VeloShadersDepthKeepMixin {
-	// Velo Shaders: Vulkan versions only (VeloMixinPlugin skips it elsewhere).
+	// QRX_ Shaders: Vulkan versions only (VeloMixinPlugin skips it elsewhere).
 }
 //?}

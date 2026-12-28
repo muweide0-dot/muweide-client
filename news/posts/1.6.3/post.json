@@ -1,6 +1,6 @@
 {
- "title": "Velo Client 1.6.3: a new launcher",
- "summary": "A brand-new, much faster launcher, turn mods on and off while you play, Velo's own Vulkan renderer and more FPS.",
+ "title": "QRX_ Client 1.6.3: a new launcher",
+ "summary": "A brand-new, much faster launcher, turn mods on and off while you play, QRX_'s own Vulkan renderer and more FPS.",
  "tag": "Update",
  "version": "1.6.3",
  "accent": "#ff3b44",
@@ -9,7 +9,7 @@
  "blocks": [
   {
    "type": "text",
-   "text": "**Velo Client 1.6.3** is the biggest update so far: a new launcher, live mod switching and a lot more FPS."
+   "text": "**QRX_ Client 1.6.3** is the biggest update so far: a new launcher, live mod switching and a lot more FPS."
   },
   {
    "type": "heading",
@@ -44,7 +44,7 @@
   {
    "type": "list",
    "items": [
-    "1.21.11 runs on **Velo's own Vulkan renderer**; 26.2 and 26.3 use Vulkan on dedicated graphics cards",
+    "1.21.11 runs on **QRX_'s own Vulkan renderer**; 26.2 and 26.3 use Vulkan on dedicated graphics cards",
     "Particles, held items and entities are drawn on the graphics card, hidden terrain is left out",
     "Faster resource pack loading",
     "Your video settings are no longer overwritten at game start"
@@ -60,7 +60,7 @@
     "Inventory Size, crosshair placement indicator, Skybox Maker",
     "Rebuilt Opponent Armor preview; module previews show your player again",
     "Voice chat settings and a cleaner microphone",
-    "A subtle glow under your cursor in the Velo menu"
+    "A subtle glow under your cursor in the QRX_ menu"
    ]
   },
   {
@@ -71,7 +71,7 @@
    "type": "list",
    "items": [
     "Crash with the Natural Motion Blur mod on Vulkan",
-    "Velo Doctor installs missing libraries from the right project",
+    "QRX_ Doctor installs missing libraries from the right project",
     "Doctor findings and the sign-in window no longer cut off text and buttons"
    ]
   }

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Deploys the Velo server (jar), its nginx config, the host firewall, the share page script and the staff panel app
+# Deploys the QRX_ server (jar), its nginx config, the host firewall, the share page script and the staff panel app
 # (staff-site/) to the production box,
 # keeping a backup of what was there. Safe to run again. Clients are NOT released by this.
 #
@@ -10,13 +10,13 @@ cd "$(dirname "${BASH_SOURCE[0]}")/../.."
 TARGET="${1:-velo-brand}"
 
 ./gradlew :server:shadowJar -q
-# dev.velo-client.com (Velo Bridge docs + plugin jar): module list, config.yml and the jar are built first.
+# dev.qrx.invalid (QRX_ Bridge docs + plugin jar): module list, config.yml and the jar are built first.
 tools/devsite/build.sh
-ssh "$TARGET" 'install -d -m 2775 -g velo /var/www/dev.velo-client.com'
-rsync -rlptz --delete --chmod=D2775,F664 dev-site/ "$TARGET:/var/www/dev.velo-client.com/"
-# The staff panel's static app (staff.velo-client.com) - before nginx, whose config serves it.
-ssh "$TARGET" 'install -d -m 2775 -g velo /var/www/staff.velo-client.com'
-rsync -rlptz --delete --chmod=D2775,F664 --exclude staff.part.js staff-site/ "$TARGET:/var/www/staff.velo-client.com/"
+ssh "$TARGET" 'install -d -m 2775 -g velo /var/www/dev.qrx.invalid'
+rsync -rlptz --delete --chmod=D2775,F664 dev-site/ "$TARGET:/var/www/dev.qrx.invalid/"
+# The staff panel's static app (staff.qrx.invalid) - before nginx, whose config serves it.
+ssh "$TARGET" 'install -d -m 2775 -g velo /var/www/staff.qrx.invalid'
+rsync -rlptz --delete --chmod=D2775,F664 --exclude staff.part.js staff-site/ "$TARGET:/var/www/staff.qrx.invalid/"
 scp -q server/build/libs/velo-server.jar tools/server/nginx/velo.conf tools/server/host/firewall.nft velo-site/assets/clip.js \
 	tools/server/nginx/snippets/velo-library.conf tools/server/nginx/snippets/velo-library-proxy.conf "$TARGET:/tmp/"
 ssh "$TARGET" 'bash -s' <<'REMOTE'
@@ -46,9 +46,9 @@ fi
 # World Hosting relay port (25600/tcp) - only our own table is replaced, never Docker's rules.
 install -m 600 /tmp/firewall.nft /etc/velo/firewall.nft
 systemctl restart velo-firewall
-install -d /var/www/velo-client.com/assets
-install -m 664 /tmp/clip.js /var/www/velo-client.com/assets/clip.js
-chgrp velo /var/www/velo-client.com/assets/clip.js 2>/dev/null || true
+install -d /var/www/qrx.invalid/assets
+install -m 664 /tmp/clip.js /var/www/qrx.invalid/assets/clip.js
+chgrp velo /var/www/qrx.invalid/assets/clip.js 2>/dev/null || true
 
 systemctl restart velo-server
 for i in $(seq 1 20); do

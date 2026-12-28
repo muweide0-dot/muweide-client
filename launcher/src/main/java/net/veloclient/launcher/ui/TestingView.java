@@ -29,7 +29,7 @@ import java.util.Set;
 import java.util.concurrent.CompletableFuture;
 
 /**
- * The Velo Client Tester launcher's "Testing" page: this build and newer ones (self-update from the Velo server), and
+ * The QRX_ Client Tester launcher's "Testing" page: this build and newer ones (self-update from the QRX_ server), and
  * per build what changed and what to test - each test item gets Works / Broken / Skip and an optional comment, sent to
  * the owner. Items whose modules you actually used in game get a "used" tick. Owners also see every tester's
  * downloads, launches, minutes and test progress.
@@ -87,14 +87,14 @@ public final class TestingView {
 		page.getChildren().clear();
 		page.getChildren().add(hero(page, builds));
 		if (me == null) {
-			page.getChildren().add(notice("Not connected", problem == null ? "Sign in and connect to the Velo Network to see the tester builds." : problem));
+			page.getChildren().add(notice("Not connected", problem == null ? "Sign in and connect to the QRX_ Network to see the tester builds." : problem));
 			return;
 		}
 		boolean tester = me.get("tester").getAsBoolean();
 		boolean owner = me.get("owner").getAsBoolean();
 		if (!tester && !owner) {
 			page.getChildren().add(notice("You're not a tester (yet)",
-					"Tester builds are only for players with the Tester role on the Velo Discord. Got the role? Link your account with /link "
+					"Tester builds are only for players with the Tester role on the QRX_ Discord. Got the role? Link your account with /link "
 							+ "in Discord - it can take up to five minutes to show up here."));
 			return;
 		}

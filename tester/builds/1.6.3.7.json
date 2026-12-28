@@ -1,5 +1,5 @@
 {
- "title": "Velo 1.6.3.7: new Mods page, new setup, Vulkan and FPS work",
+ "title": "QRX_ 1.6.3.7: new Mods page, new setup, Vulkan and FPS work",
  "summary": "A big build: a new profile page in the launcher, a new Mods page in game, and a lot of graphics work and cosmetics. Start at the top. Broken? Press \"Broken - report it\", say what you did, your version and GPU, and attach a screenshot or clip.",
  "changes": [
   "New Mods page with LiveSwitch by urivo: switch mods on and off while playing, add them from Modrinth, edit other launcher profiles",
@@ -10,7 +10,7 @@
   "Dropdowns fixed across the launcher",
   "Optional game sandbox per profile (off by default)",
   "Rebuilt Worlds, Datapacks, Schematics (with previews and community builds) and Modpacks tabs",
-  "1.21.11 runs on Velo's Vulkan by default; 26.2 and 26.3 default to Vulkan on dedicated cards",
+  "1.21.11 runs on QRX_'s Vulkan by default; 26.2 and 26.3 default to Vulkan on dedicated cards",
   "FPS: particles, held items and entities on the graphics card, hidden terrain left out",
   "Faster resource pack loading",
   "Your video settings are no longer overwritten at game start",
@@ -212,7 +212,7 @@
    "group": "New Mods page (LiveSwitch by urivo)",
    "id": "v637-mods-open",
    "title": "The Mods page opens",
-   "how": "Press Right Shift in game and open Mods. Do you get the new list with a search field and an icon for every mod (also Fabric Loader, Fabric API and Velo)?"
+   "how": "Press Right Shift in game and open Mods. Do you get the new list with a search field and an icon for every mod (also Fabric Loader, Fabric API and QRX_)?"
   },
   {
    "group": "New Mods page (LiveSwitch by urivo)",
@@ -320,7 +320,7 @@
    "group": "Modules and screens",
    "id": "v637-serverlist",
    "title": "Server list",
-   "how": "Check the player count, ping bars and star line up. With Essential installed, does your own server tab still look like Velo?"
+   "how": "Check the player count, ping bars and star line up. With Essential installed, does your own server tab still look like QRX_?"
   },
   {
    "group": "Cosmetics to try",

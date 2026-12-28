@@ -2,7 +2,7 @@
 name = "velo-system"
 version = "0.1.0"
 edition = "2021"
-description = "Updates, processes and OS integration of the Velo launcher (the Java launch/, instance/ and root classes)"
+description = "Updates, processes and OS integration of the QRX_ launcher (the Java launch/, instance/ and root classes)"
 
 [dependencies]
 velo-core = { path = "../velo-core" }

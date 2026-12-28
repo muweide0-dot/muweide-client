@@ -5,7 +5,7 @@ package net.veloclient.launcher.launch;
  * Fabric Loader build and the Fabric API build to install alongside it. 1.8.9 and 1.9.4 run on Ornithe (Fabric Loader
  * with Ornithe's calamus intermediary, its Standard Libraries instead of Fabric API, on Java 25 with Pylon's LWJGL 3) - the
  * base the fast 1.8.9 mods (Argentum, Sarcio...) are made for; the rest on Fabric. A version without a bundled velo-client jar
- * yet still launches - with the player's own mods, just without Velo's.
+ * yet still launches - with the player's own mods, just without QRX_'s.
  */
 public enum GameVersion {
 

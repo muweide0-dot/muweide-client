@@ -18,7 +18,7 @@ pub enum Kind {
     Plain,
     /// No surface until hovered.
     Ghost,
-    /// Velo+ only.
+    /// QRX_+ only.
     Gold,
     /// Red text: delete, remove, sign out.
     Danger,

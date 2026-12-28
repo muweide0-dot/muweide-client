@@ -4,7 +4,7 @@ import net.veloclient.velo.client.addon.VeloAddon;
 import net.veloclient.velo.module.ModuleRegistry;
 
 /**
- * The features that grew up in the dev build (released with 1.1): pets, World Notes, Storage Memory, Velo Bridge,
+ * The features that grew up in the dev build (released with 1.1): pets, World Notes, Storage Memory, QRX_ Bridge,
  * Discord status and the tweak modules. The core calls this before the profile loads, like an add-on. New unreleased
  * features start in src/dev again ({@code ./build-dev.sh}) and move here when they're ready.
  */

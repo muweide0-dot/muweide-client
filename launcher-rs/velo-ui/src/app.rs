@@ -532,7 +532,7 @@ impl App {
     fn sync(&mut self, event_loop: &ActiveEventLoop) {
         if self.ui.exit_requested() {
             // gone from the screen at once: the shutdown work after the loop (session end, voice, the parked game) must
-            // never show as a frozen window - Windows titled it "not responding" (VELO-287)
+            // never show as a frozen window - Windows titled it "not responding" (QRX_-287)
             for shown in self.windows.values() {
                 shown.window.set_visible(false);
             }

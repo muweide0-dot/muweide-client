@@ -23,7 +23,7 @@ public final class HudLook {
 	private static final int GLASS = 0x5A0C0C10;
 	private static final int SOLID = 0xF0141418;
 
-	/** The Velo plate: flat ink, no edge. The slanted accent only separates the members of a card. */
+	/** The QRX_ plate: flat ink, no edge. The slanted accent only separates the members of a card. */
 	private static final int PLATE = 0x8C0E0F14;
 	private static final int HAIRLINE = 0x18FFFFFF;
 
@@ -43,7 +43,7 @@ public final class HudLook {
 
 	private static boolean velo() {
 		HudStyleModule style = style();
-		return style != null && style.background().equals("Velo");
+		return style != null && style.background().equals("QRX_");
 	}
 
 	/**
@@ -190,7 +190,7 @@ public final class HudLook {
 		return preview(font(), s);
 	}
 
-	/** Legends on keycaps and the realistic mouse: always a Velo font, also with HUD Style off or on "Minecraft". */
+	/** Legends on keycaps and the realistic mouse: always a QRX_ font, also with HUD Style off or on "Minecraft". */
 	public static Text legend(String s) {
 		return fontActive() ? value(s) : MenuKit.inFont(Text.literal(s), false);
 	}
@@ -249,7 +249,7 @@ public final class HudLook {
 		return font().equals("Minecraft") ? MinecraftClient.getInstance().textRenderer.fontHeight - 1 : MenuKit.H_UI;
 	}
 
-	/** True when HUD text uses Velo's fonts (style on and not the Minecraft font). */
+	/** True when HUD text uses QRX_'s fonts (style on and not the Minecraft font). */
 	private static boolean fontActive() {
 		return style() != null && !font().equals("Minecraft");
 	}
@@ -302,7 +302,7 @@ public final class HudLook {
 		return trackRight == Integer.MIN_VALUE ? new int[2] : new int[] { Math.max(0, trackRight - x), Math.max(0, trackBottom - y) };
 	}
 
-	/** The own background of an element that has that option: the Velo plate, or the plain dark box in the other looks. */
+	/** The own background of an element that has that option: the QRX_ plate, or the plain dark box in the other looks. */
 	public static void box(DrawContext context, int x, int y, int w, int h, int radius) {
 		if (inCard) {
 			return;
@@ -496,7 +496,7 @@ public final class HudLook {
 
 	private static final java.util.Map<String, String> UPPER = new java.util.HashMap<>();
 
-	/** Units in small capitals on the Velo plate ("240 FPS", "18 MS"). */
+	/** Units in small capitals on the QRX_ plate ("240 FPS", "18 MS"). */
 	private static Text unitText(String unit) {
 		return label(velo() ? UPPER.computeIfAbsent(unit, u -> u.toUpperCase(java.util.Locale.ROOT)) : unit);
 	}

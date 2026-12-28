@@ -7,7 +7,7 @@ import org.spongepowered.asm.mixin.Mixin;
 /*import org.spongepowered.asm.mixin.gen.Accessor;
 *///?}
 
-/** Velo Turbo (26.2+): a font glyph's atlas UVs and box, for the bulk glyph path ({@link TurboGlyphBulkMixin}). */
+/** QRX_ Turbo (26.2+): a font glyph's atlas UVs and box, for the bulk glyph path ({@link TurboGlyphBulkMixin}). */
 //? if >=26.3 {
 /*@Mixin(net.minecraft.client.gui.font.glyphs.BakedSheetGlyph.class)
 public interface TurboGlyphInfoAccessor {

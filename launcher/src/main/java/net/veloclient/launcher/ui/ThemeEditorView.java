@@ -412,7 +412,7 @@ public final class ThemeEditorView {
 					+ " -fx-border-color: " + (i == 2 ? accent : edge) + ";");
 			tiles.getChildren().add(tile);
 		}
-		Label chip = new Label("Velo+");
+		Label chip = new Label("QRX_+");
 		chip.setStyle("-fx-background-color: " + LauncherTheme.toCssRgba(accentRgb | 0x2E000000) + "; -fx-text-fill: " + accent
 				+ "; -fx-background-radius: 99; -fx-padding: 4 10 4 10; -fx-font-size: 11px; -fx-font-weight: bold;");
 		Label chip2 = new Label("Fabric 26.2");

@@ -9,8 +9,8 @@ import net.veloclient.velo.client.gui.title.TitleScreenTheme;
 import net.veloclient.velo.client.gui.widget.VeloDraw;
 
 /**
- * How the Velo server list and world selection draw their cards, background and entrance - Velo's look, or the
- * player's own (Velo+ Customize > Lists, {@link ScreenLook#lists()}).
+ * How the QRX_ server list and world selection draw their cards, background and entrance - QRX_'s look, or the
+ * player's own (QRX_+ Customize > Lists, {@link ScreenLook#lists()}).
  *
  * <p>The entrance (2026-11-28, "a smooth, unique transition from the title screen"): the cards come in one after
  * another - rising up, sliding in or growing - over about half a second, the list's background fading in under them.

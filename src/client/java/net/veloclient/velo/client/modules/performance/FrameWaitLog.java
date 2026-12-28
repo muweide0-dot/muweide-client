@@ -111,7 +111,7 @@ public final class FrameWaitLog {
 				Files.move(file, dir.resolve("velo-present-wait.prev.log"), java.nio.file.StandardCopyOption.REPLACE_EXISTING);
 			}
 			out = Files.newBufferedWriter(file, StandardCharsets.UTF_8, StandardOpenOption.CREATE, StandardOpenOption.APPEND);
-			Runtime.getRuntime().addShutdownHook(new Thread(FrameWaitLog::finish, "Velo frame-wait log"));
+			Runtime.getRuntime().addShutdownHook(new Thread(FrameWaitLog::finish, "QRX_ frame-wait log"));
 			header();
 		} catch (IOException | RuntimeException e) {
 			failed = true;

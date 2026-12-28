@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Puts cosmetics from server/cosmetics-seed/seed.json on a running Velo server - no client update
+"""Puts cosmetics from server/cosmetics-seed/seed.json on a running QRX_ server - no client update
 and no server rebuild needed. Uploads each item's files, then creates / updates the item (status and
 everything else as written in seed.json; items added by import_wings.py start as "testing").
 
     python3 tools/cosmetics/publish_wings.py <id> [<id> ...]     e.g. wings_neon_cyan  (or just neon_cyan)
     python3 tools/cosmetics/publish_wings.py --all
 
-Needs VELO_SERVER_URL (e.g. https://api.velo-client.com) and VELO_ADMIN_TOKEN, from the environment
+Needs VELO_SERVER_URL (e.g. https://api.qrx.invalid) and VELO_ADMIN_TOKEN, from the environment
 or the .env file in the repository root (never commit that file).
 
 Status, price and time window are better changed afterwards in the launcher's Owner panel - publishing
@@ -49,7 +49,7 @@ def seed_path(rel):
 
 def call(base, token, path, data, content_type):
     request = urllib.request.Request(base.rstrip("/") + path, data=data, method="POST",
-                                     headers={"Content-Type": content_type, "X-Velo-Admin-Token": token})
+                                     headers={"Content-Type": content_type, "X-QRX_-Admin-Token": token})
     try:
         with urllib.request.urlopen(request, timeout=60) as response:
             return json.loads(response.read())

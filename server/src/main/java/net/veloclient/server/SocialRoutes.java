@@ -163,7 +163,7 @@ final class SocialRoutes {
 					handler.handle(ex, panel.uuid());
 					return;
 				}
-				// The staff panel (staff.velo-client.com): its own cookie session, as that team member.
+				// The staff panel (staff.qrx.invalid): its own cookie session, as that team member.
 				String member = StaffPanel.authorize(ex);
 				if (member != null) {
 					handler.handle(ex, member);

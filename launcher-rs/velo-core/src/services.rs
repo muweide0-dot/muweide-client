@@ -7,7 +7,7 @@ use crate::gson::Tree;
 use serde_json::Value;
 use std::sync::{Arc, RwLock};
 
-pub const DEFAULT_SERVER_URL: &str = "https://api.velo-client.com";
+pub const DEFAULT_SERVER_URL: &str = "https://api.qrx.invalid";
 /// The official server's old address - a saved `network.json` still naming it follows the move.
 const LEGACY_SERVER_URLS: [&str; 2] = ["https://client.asteriasmp.net", "http://client.asteriasmp.net"];
 
@@ -34,7 +34,7 @@ pub trait Services: Send + Sync {
     }
     /// `StoreApi.buy`; the error is the message to show.
     fn buy(&self, _item_id: &str) -> Result<(), String> {
-        Err("Not connected to the Velo server yet - try again in a moment".into())
+        Err("Not connected to the QRX_ server yet - try again in a moment".into())
     }
     /// `InstantPlay.release`: a hidden waiting game must let go of a profile before it's changed.
     fn release_instant_play(&self, _instance_id: &str) {}
@@ -55,7 +55,7 @@ pub fn get() -> Arc<dyn Services> {
     SERVICES.read().unwrap_or_else(|e| e.into_inner()).clone().unwrap_or_else(|| Arc::new(Offline))
 }
 
-/// `LauncherSocial.baseUrl()`: None when the Velo Network is turned off in `network.json`.
+/// `LauncherSocial.baseUrl()`: None when the QRX_ Network is turned off in `network.json`.
 /// `VELO_SERVER_URL` is the dev override (Java: `-Dvelo.serverUrl`).
 pub fn base_url(env: &Env) -> Option<String> {
     if let Some(url) = std::env::var("VELO_SERVER_URL").ok().filter(|v| !v.trim().is_empty()) {

@@ -2,11 +2,11 @@ package net.veloclient.velo.devbuild.mixin;
 
 import org.spongepowered.asm.mixin.Mixin;
 
-// Velo Rewind exact export: the game clock moves exactly one video frame per captured frame (RewindExport.clock).
+// QRX_ Rewind exact export: the game clock moves exactly one video frame per captured frame (RewindExport.clock).
 //? if >=1.21.11 && <26.1 {
 import org.spongepowered.asm.mixin.Mixin;
 
-// Velo Rewind exact export: the game clock moves exactly one video frame per captured frame (RewindExport.clock).
+// QRX_ Rewind exact export: the game clock moves exactly one video frame per captured frame (RewindExport.clock).
 @Mixin(net.minecraft.client.MinecraftClient.class)
 public abstract class RewindClockMixin {
 

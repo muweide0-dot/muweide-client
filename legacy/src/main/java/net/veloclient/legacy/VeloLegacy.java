@@ -6,10 +6,10 @@ import net.veloclient.legacy.net.VeloNetwork;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
-/** Velo Client on 1.8.9: the R-Shift menu with HUD/PvP/performance modules, Velo cloaks, badges and Velo Network. */
+/** QRX_ Client on 1.8.9: the R-Shift menu with HUD/PvP/performance modules, QRX_ cloaks, badges and QRX_ Network. */
 public final class VeloLegacy implements ClientModInitializer {
 
-	public static final Logger LOGGER = LogManager.getLogger("Velo Client");
+	public static final Logger LOGGER = LogManager.getLogger("QRX_ Client");
 	private static boolean menuKeyDown;
 
 	@Override
@@ -19,7 +19,7 @@ public final class VeloLegacy implements ClientModInitializer {
 			VeloNetwork.start();
 			if (Boolean.getBoolean("velo.mixinAudit")) {
 				org.spongepowered.asm.mixin.MixinEnvironment.getCurrentEnvironment().audit();
-				LOGGER.info("Velo mixin audit done");
+				LOGGER.info("QRX_ mixin audit done");
 			}
 		});
 		net.veloclient.legacy.dev.LegacyTour.install();
@@ -28,7 +28,7 @@ public final class VeloLegacy implements ClientModInitializer {
 			net.veloclient.legacy.perf.RendererStatus.tick();
 			net.veloclient.legacy.feature.Modules.tick(minecraft);
 			net.veloclient.legacy.lobby.LobbyCapture.tick(minecraft);
-			// Right Shift opens the Velo menu (edge-triggered; only in game, no other screen open)
+			// Right Shift opens the QRX_ menu (edge-triggered; only in game, no other screen open)
 			boolean down = org.lwjgl.input.Keyboard.isKeyDown(org.lwjgl.input.Keyboard.KEY_RSHIFT);
 			if (down && !menuKeyDown && minecraft.screen == null && minecraft.world != null && !net.veloclient.legacy.feature.Modules.all().isEmpty()) {
 				minecraft.openScreen(new net.veloclient.legacy.menu.DrawerScreen());
@@ -39,6 +39,6 @@ public final class VeloLegacy implements ClientModInitializer {
 			VeloNetwork.stop();
 			net.veloclient.legacy.feature.Modules.saveNow();
 		});
-		LOGGER.info("Velo Client for 1.8.9 loaded");
+		LOGGER.info("QRX_ Client for 1.8.9 loaded");
 	}
 }

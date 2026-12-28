@@ -173,7 +173,7 @@ public final class ModImages {
 				return inside;
 			}
 		}
-		// Fabric Loader and Velo's own addon carry none: their family's icon
+		// Fabric Loader and QRX_'s own addon carry none: their family's icon
 		String family = id.equals("fabricloader") ? "fabric-api" : id.startsWith("velo-") ? "velo-client" : null;
 		return family == null || family.equals(id) ? null : localIcon(family, null);
 	}
@@ -214,7 +214,7 @@ public final class ModImages {
 			}
 		}
 		HttpResponse<InputStream> response = http.send(HttpRequest.newBuilder(URI.create(url)).timeout(Duration.ofSeconds(20))
-				.header("User-Agent", "VeloClient (velo-client.com)").GET().build(), HttpResponse.BodyHandlers.ofInputStream());
+				.header("User-Agent", "VeloClient (qrx.invalid)").GET().build(), HttpResponse.BodyHandlers.ofInputStream());
 		try (InputStream in = response.body()) {
 			if (response.statusCode() != 200) {
 				return null;

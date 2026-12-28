@@ -71,7 +71,7 @@ class WebMicrosoftLoginTest {
 		assertTrue(started.get("url").startsWith(WebMicrosoftLogin.AUTHORIZE_URL + "?"));
 		Map<String, String> q = query(started.get("url"));
 		assertEquals(WebMicrosoftLogin.LAUNCHER_CLIENT_ID, q.get("client_id"));
-		assertEquals("https://velo-client.com/auth/microsoft/callback", q.get("redirect_uri"));
+		assertEquals("https://qrx.invalid/auth/microsoft/callback", q.get("redirect_uri"));
 		assertEquals("XboxLive.signin offline_access", q.get("scope"));
 		assertEquals("S256", q.get("code_challenge_method"));
 		assertEquals(started.get("state"), q.get("state"));
@@ -96,7 +96,7 @@ class WebMicrosoftLoginTest {
 		}
 		assertEquals("authorization_code", form.get("grant_type"));
 		assertEquals("the-code", form.get("code"));
-		assertEquals("https://velo-client.com/auth/microsoft/callback", form.get("redirect_uri"));
+		assertEquals("https://qrx.invalid/auth/microsoft/callback", form.get("redirect_uri"));
 		assertEquals(challenge, WebMicrosoftLogin.challengeOf(form.get("code_verifier")), "the verifier matches the challenge sent to Microsoft");
 		assertFalse(form.containsKey("client_secret"), "public client: no secret");
 	}

@@ -10,7 +10,7 @@ import org.spongepowered.asm.mixin.injection.At;
 *///?}
 
 /**
- * Velo Turbo "Terrain Culling Window" (see {@link net.veloclient.velo.client.modules.performance.SodiumCameraReuse}):
+ * QRX_ Turbo "Terrain Culling Window" (see {@link net.veloclient.velo.client.modules.performance.SodiumCameraReuse}):
  * Sodium 0.9's setupTerrain runs with a slightly larger frustum, and its camera-changed notification (which throws the
  * render lists and the visibility search away) is skipped while the camera stays inside the tolerance. Sodium on 26.2+
  * only (VeloMixinPlugin); require = 0 everywhere: another Sodium build just doesn't get the optimisation.

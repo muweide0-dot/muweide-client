@@ -60,7 +60,7 @@ public final class InstanceStore {
 	}
 
 	public static Instance createNew(String name, String mcVersion, InstanceIcon icon) {
-		// Every new profile shows Velo's setup guide once - on its first title screen, or a moment after joining when it
+		// Every new profile shows QRX_'s setup guide once - on its first title screen, or a moment after joining when it
 		// launches straight onto a server (the game deletes the file when the guide is finished or skipped).
 		String id = UUID.randomUUID().toString();
 		Instance instance = new Instance(id, name, mcVersion, icon, System.currentTimeMillis());
@@ -72,8 +72,8 @@ public final class InstanceStore {
 	}
 
 	/**
-	 * A new profile gets its own Velo settings profile (its folder's {@code velo/active-profile.json}, read by the game)
-	 * named after it - so it starts with Velo's defaults instead of taking over the modules another profile turned on
+	 * A new profile gets its own QRX_ settings profile (its folder's {@code velo/active-profile.json}, read by the game)
+	 * named after it - so it starts with QRX_'s defaults instead of taking over the modules another profile turned on
 	 * (recoloured hearts, 1.8 animations...). The name never matches an existing settings profile, or that one would load.
 	 */
 	private static void giveOwnVeloProfile(String id, String name) {
@@ -98,7 +98,7 @@ public final class InstanceStore {
 		return profileName.toLowerCase().replaceAll("[^a-z0-9_-]+", "-");
 	}
 
-	/** A new profile shows Velo's setup guide once (the game deletes the file when it's finished or skipped). */
+	/** A new profile shows QRX_'s setup guide once (the game deletes the file when it's finished or skipped). */
 	private static void markGuidePending(String id) {
 		try {
 			Path marker = InstancePaths.gameDir(id).resolve("velo").resolve("guide-pending");

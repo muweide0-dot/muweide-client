@@ -5,7 +5,7 @@ import org.spongepowered.asm.mixin.Mixin;
 /*import org.spongepowered.asm.mixin.Unique;
 *///?}
 
-/** Velo static displays: the record of the text display a render state was extracted from. 26.2+. */
+/** QRX_ static displays: the record of the text display a render state was extracted from. 26.2+. */
 //? if >=26.2 {
 /*@Mixin(net.minecraft.client.renderer.entity.state.TextDisplayEntityRenderState.class)
 public abstract class TurboStaticLabelStateMixin implements net.veloclient.velo.client.modules.performance.StaticDisplays.Slot {

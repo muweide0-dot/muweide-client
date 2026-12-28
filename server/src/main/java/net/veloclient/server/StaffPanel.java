@@ -27,7 +27,7 @@ import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.Function;
 
 /**
- * The staff panel (staff.velo-client.com): its sign-in, its sessions, and the routes only it needs.
+ * The staff panel (staff.qrx.invalid): its sign-in, its sessions, and the routes only it needs.
  *
  * <p><b>First sign-in.</b> A team member types their Minecraft name; their open launcher shows a code (the launcher
  * already proved who they are through Mojang). The code opens a short setup session in which they choose how to sign
@@ -529,7 +529,7 @@ final class StaffPanel {
 		server.createContext(path, exchange -> VeloServerApp.handle(exchange, method, ex -> {
 			SessionRegistry.Session session = registry.session(JsonHttp.bearerToken(ex));
 			if (session == null || SessionRegistry.KIND_WEB.equals(session.kind())) {
-				throw new ApiError(401, "Sign in to the Velo launcher first");
+				throw new ApiError(401, "Sign in to the QRX_ launcher first");
 			}
 			route.handle(ex, session);
 		}));
@@ -692,8 +692,8 @@ final class StaffPanel {
 			synchronized (this) {
 				s.pendingTotp = secret;
 			}
-			String label = java.net.URLEncoder.encode("Velo Staff:" + social.usernameOf(s.uuid), StandardCharsets.UTF_8).replace("+", "%20");
-			JsonHttp.writeJson(ex, 200, Map.of("secret", secret, "uri", "otpauth://totp/" + label + "?secret=" + secret + "&issuer=Velo%20Staff"));
+			String label = java.net.URLEncoder.encode("QRX_ Staff:" + social.usernameOf(s.uuid), StandardCharsets.UTF_8).replace("+", "%20");
+			JsonHttp.writeJson(ex, 200, Map.of("secret", secret, "uri", "otpauth://totp/" + label + "?secret=" + secret + "&issuer=QRX_%20Staff"));
 		});
 		authed(server, "/v1/staffpanel/method/totp/confirm", "POST", true, (ex, s) -> {
 			CodeOnly r = JsonHttp.readBody(ex, CodeOnly.class);
@@ -737,10 +737,10 @@ final class StaffPanel {
 		authed(server, "/v1/staffpanel/passkey/register/options", "POST", true, (ex, s) -> {
 			Map<String, Object> out = new LinkedHashMap<>();
 			out.put("challenge", challenge(s.uuid));
-			out.put("rp", Map.of("id", rpId, "name", "Velo Staff"));
+			out.put("rp", Map.of("id", rpId, "name", "QRX_ Staff"));
 			String name = social.usernameOf(s.uuid);
 			out.put("user", Map.of("id", StaffCrypto.B64URL.encodeToString(StaffCrypto.sha256(("velo-staff:" + s.uuid).getBytes(StandardCharsets.UTF_8))),
-					"name", name, "displayName", name + " · Velo Staff"));
+					"name", name, "displayName", name + " · QRX_ Staff"));
 			out.put("pubKeyCredParams", List.of(Map.of("type", "public-key", "alg", -7), Map.of("type", "public-key", "alg", -257)));
 			out.put("timeout", 120_000);
 			out.put("attestation", "none");
@@ -906,7 +906,7 @@ final class StaffPanel {
 				throw new ApiError(401, "This passkey may have been copied - remove it and add it again");
 			}
 			if (levelOf.apply(uuid) == null) {
-				throw new ApiError(403, "You're not on the Velo team any more");
+				throw new ApiError(403, "You're not on the QRX_ team any more");
 			}
 			synchronized (this) {
 				key.signCount = count;
@@ -987,7 +987,7 @@ final class StaffPanel {
 			}
 			DiscordLinks.Link link = links.byUuid(ref.uuid());
 			if (link == null) {
-				throw new ApiError(409, ref.username() + " hasn't linked Discord yet - they need /link on the Velo Discord first");
+				throw new ApiError(409, ref.username() + " hasn't linked Discord yet - they need /link on the QRX_ Discord first");
 			}
 			bot.setLevel(link.discordId(), level, social.usernameOf(me));
 			moderation.log(social.usernameOf(me), level == null ? "removed from the team" : "set staff level " + level, ref.username(), null);
@@ -1130,7 +1130,7 @@ final class StaffPanel {
 
 	private static void requireRank(String level, String needed) throws ApiError {
 		if (level == null || StaffService.rank(level) < StaffService.rank(needed)) {
-			throw new ApiError(403, StaffService.MANAGER.equals(needed) ? "Managers only" : "Velo staff only");
+			throw new ApiError(403, StaffService.MANAGER.equals(needed) ? "Managers only" : "QRX_ staff only");
 		}
 	}
 
@@ -1176,7 +1176,7 @@ final class StaffPanel {
 				throw new ApiError(503, "The Discord bot isn't connected to the server");
 			}
 			try {
-				HttpResponse<byte[]> response = http.send(request.header("X-Velo-Admin-Token", token).timeout(Duration.ofSeconds(20)).build(),
+				HttpResponse<byte[]> response = http.send(request.header("X-QRX_-Admin-Token", token).timeout(Duration.ofSeconds(20)).build(),
 						HttpResponse.BodyHandlers.ofByteArray());
 				if (response.statusCode() >= 400) {
 					String message = "The Discord bot refused that (HTTP " + response.statusCode() + ")";

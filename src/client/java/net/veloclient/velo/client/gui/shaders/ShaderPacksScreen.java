@@ -19,7 +19,7 @@ import java.util.List;
  * Video Settings &gt; Shader Packs...: the packs in this profile's shaderpacks folder (zips and folders, where the
  * launcher's Shaders tab installs them) with Off on top. Pick one, Apply runs it through the Shader Packs
  * module and remembers it for this profile ({@link ShaderPackSelection}); the module's status line says whether it
- * runs, runs partly, or why not. Velo Shaders turn off while a pack runs (the module does that).
+ * runs, runs partly, or why not. QRX_ Shaders turn off while a pack runs (the module does that).
  */
 public final class ShaderPacksScreen extends VeloWindow {
 
@@ -46,7 +46,7 @@ public final class ShaderPacksScreen extends VeloWindow {
 		selected = applied;
 	}
 
-	/** Video Settings gets "Shader Packs..." top right where Velo runs packs itself (not with Iris: it has its own). */
+	/** Video Settings gets "Shader Packs..." top right where QRX_ runs packs itself (not with Iris: it has its own). */
 	public static void addVideoButton(Screen screen, int width) {
 		//? if <26.1 {
 		boolean video = screen instanceof net.minecraft.client.gui.screen.option.VideoOptionsScreen;
@@ -205,7 +205,7 @@ public final class ShaderPacksScreen extends VeloWindow {
 			return selected.isEmpty() ? "Apply to turn shader packs off." : "Apply to run " + display(selected) + ".";
 		}
 		if (applied.isEmpty()) {
-			return "Off - the normal picture (Velo Shaders, if on).";
+			return "Off - the normal picture (QRX_ Shaders, if on).";
 		}
 		String s = ShaderPackSelection.status();
 		return s.isEmpty() ? "Starting..." : s;

@@ -2687,7 +2687,7 @@ public final class TextureEditorScreen extends VeloWindow {
 		copyOriginal();
 		doc.current = painted / 2;
 		switchTab(1);
-		System.out.println("[Velo tour] paint over frames: " + painted + " frames from one stroke, copy item " + clipW + "x" + clipH);
+		System.out.println("[QRX_ tour] paint over frames: " + painted + " frames from one stroke, copy item " + clipW + "x" + clipH);
 	}
 
 	// ---- Dev-only (screenshot tour): drives the editor frame by frame for promo captures ----

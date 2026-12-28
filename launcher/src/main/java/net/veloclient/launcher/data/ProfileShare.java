@@ -29,9 +29,9 @@ import java.util.stream.Stream;
 
 /**
  * Profiles as codes: {@link #share} sends a profile's recipe (Minecraft version + the Modrinth versions of its mods,
- * resource packs and shaders, optionally its settings) to the Velo server and gets "VELO-7XK2Q9" back;
+ * resource packs and shaders, optionally its settings) to the QRX_ server and gets "QRX_-7XK2Q9" back;
  * {@link #fetch} + {@link #install} rebuild it from Modrinth on another PC. Files that aren't on Modrinth can't travel
- * (no jars pass through Velo) - they're counted so the sharer knows.
+ * (no jars pass through QRX_) - they're counted so the sharer knows.
  */
 public final class ProfileShare {
 
@@ -47,7 +47,7 @@ public final class ProfileShare {
 		String base = LauncherSocial.baseUrl();
 		String token = LauncherSocial.sessionToken();
 		if (base == null || token == null) {
-			throw new IOException("Not connected to the Velo server yet - try again in a moment");
+			throw new IOException("Not connected to the QRX_ server yet - try again in a moment");
 		}
 		JsonObject body = new JsonObject();
 		body.addProperty("name", instance.name());
@@ -97,11 +97,11 @@ public final class ProfileShare {
 	public static JsonObject fetch(String code) throws IOException {
 		String base = LauncherSocial.baseUrl();
 		if (base == null) {
-			throw new IOException("The Velo server is turned off in the launcher settings");
+			throw new IOException("The QRX_ server is turned off in the launcher settings");
 		}
-		String clean = code.strip().toUpperCase(java.util.Locale.ROOT).replaceFirst("^VELO-?", "").replaceAll("[^A-Z0-9]", "");
+		String clean = code.strip().toUpperCase(java.util.Locale.ROOT).replaceFirst("^QRX_-?", "").replaceAll("[^A-Z0-9]", "");
 		if (clean.length() != 6) {
-			throw new IOException("A profile code looks like VELO-7XK2Q9");
+			throw new IOException("A profile code looks like QRX_-7XK2Q9");
 		}
 		return send(HttpRequest.newBuilder(URI.create(base + "/v1/profiles/shared/" + clean)).GET());
 	}

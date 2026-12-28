@@ -26,8 +26,8 @@ import java.util.zip.GZIPInputStream;
 import java.util.zip.GZIPOutputStream;
 
 /**
- * Party Sync for Storage Memory (opt-in, only inside your Velo party): while it's on, the world you're in - containers,
- * work stations, traders, plus your inventory and ender chest - goes to the Velo server for your party members, and
+ * Party Sync for Storage Memory (opt-in, only inside your QRX_ party): while it's on, the world you're in - containers,
+ * work stations, traders, plus your inventory and ender chest - goes to the QRX_ server for your party members, and
  * theirs comes back. A container someone opened more recently than you replaces your copy (so when a mate takes
  * something out, you see it), broken ones disappear for everyone, and their inventories / ender chests show up in the
  * search as "Steve's inventory". Only multiplayer worlds are shared (singleplayer save names aren't unique).

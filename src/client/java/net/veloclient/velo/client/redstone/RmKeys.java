@@ -7,12 +7,12 @@ import net.minecraft.util.Identifier;
 import net.veloclient.velo.client.util.Keys;
 
 /**
- * Redstone Mode's keys (Controls &gt; Velo Redstone Mode). Kept to a handful with defaults that
+ * Redstone Mode's keys (Controls &gt; QRX_ Redstone Mode). Kept to a handful with defaults that
  * don't clash with movement, sprint or voice chat: the mode toggle is unbound by default (R was too
- * valuable to take - bind it in Controls, or enter from the Velo menu), 0 selects the tool slot, a
+ * valuable to take - bind it in Controls, or enter from the QRX_ menu), 0 selects the tool slot, a
  * Left Alt tap frees the mouse for the overlay, F7 freezes the world, F9 hides the overlay, K
  * records / replays, End stops a running paste. Every tool also has its own key, unbound by default. While the mode is on
- * these are the only Velo keys that work. Editing shortcuts (Ctrl+C/X/V/Z/Y, Delete, Enter,
+ * these are the only QRX_ keys that work. Editing shortcuts (Ctrl+C/X/V/Z/Y, Delete, Enter,
  * Backspace) only act while the Redstone tool slot is selected.
  */
 public final class RmKeys {

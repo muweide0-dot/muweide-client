@@ -97,7 +97,7 @@ public final class CapeImportDialog {
 			ErrorDialog.show(owner, "Can't read that picture", "\"" + file.getName() + "\" isn't a PNG, GIF or JPG we can open.", null, null);
 			return Optional.empty();
 		}
-		// Animated cloaks are Velo+: everyone else gets the first frame.
+		// Animated cloaks are QRX_+: everyone else gets the first frame.
 		boolean animated = frames.size() > 1 && plus;
 		CapeArt.Picture first = frames.get(0);
 		CapeArt.Detection detection = CapeArt.detect(first);
@@ -263,10 +263,10 @@ public final class CapeImportDialog {
 
 		String note() {
 			if (animated) {
-				return " Animated: " + frames.size() + " frames - every Velo player sees it move. Animated cloaks go up to 1024 x 512 (still ones up to 2K).";
+				return " Animated: " + frames.size() + " frames - every QRX_ player sees it move. Animated cloaks go up to 1024 x 512 (still ones up to 2K).";
 			}
 			if (firstFrameOnly) {
-				return " Animated cloaks are part of Velo+, so the first frame is used.";
+				return " Animated cloaks are part of QRX_+, so the first frame is used.";
 			}
 			return "";
 		}

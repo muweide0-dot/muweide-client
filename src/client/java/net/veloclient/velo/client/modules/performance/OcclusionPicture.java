@@ -3,7 +3,7 @@ package net.veloclient.velo.client.modules.performance;
 import java.nio.FloatBuffer;
 
 /**
- * Velo Turbo - hidden sections: one reduced depth picture of the terrain and the question "can this box be seen from
+ * QRX_ Turbo - hidden sections: one reduced depth picture of the terrain and the question "can this box be seen from
  * where the picture was taken, or from anywhere within {@link #DRIFT} blocks of it?". Pure math, no game classes.
  *
  * <p>Whether a box is hidden depends on where the eye is, not on where it looks, so the answer holds for every view

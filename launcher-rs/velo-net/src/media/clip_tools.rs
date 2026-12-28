@@ -25,7 +25,7 @@ fn net(e: HttpError) -> io::Error {
     io::Error::other(e)
 }
 
-/// `POST /v1/clips/upload` (Velo+ only), then the thumbnail. `meta` is the query, in order.
+/// `POST /v1/clips/upload` (QRX_+ only), then the thumbnail. `meta` is the query, in order.
 pub fn upload(
     http: &Client,
     base_url: &str,

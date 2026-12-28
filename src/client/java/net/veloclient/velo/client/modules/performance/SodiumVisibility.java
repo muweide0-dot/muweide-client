@@ -1,7 +1,7 @@
 package net.veloclient.velo.client.modules.performance;
 
 /**
- * Sodium's per-frame section visibility (frustum + occlusion), for Velo Turbo culling. Only touched from mixins that
+ * Sodium's per-frame section visibility (frustum + occlusion), for QRX_ Turbo culling. Only touched from mixins that
  * VeloMixinPlugin applies when Sodium is installed, so the Sodium classes are always there when this loads.
  */
 public final class SodiumVisibility {

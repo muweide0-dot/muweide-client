@@ -1,5 +1,5 @@
 //! `media/ClipSharing`: share links from the launcher - the clip (or its trimmed part) is compressed on this PC,
-//! uploaded with your Velo session and the link kept in the clip's sidecar.
+//! uploaded with your QRX_ session and the link kept in the clip's sidecar.
 
 use super::clip_tools::{self, Shared};
 use crate::env::EnvRef;
@@ -39,7 +39,7 @@ pub fn share(
         let trimmed = from >= 0.0 && to > from;
         let run = || -> Result<Shared> {
             let (Some(token), Some(server)) = (services::get().session_token(), services::base_url(&env)) else {
-                bail!("Sign in to the Velo Network first (Friends, top right)");
+                bail!("Sign in to the QRX_ Network first (Friends, top right)");
             };
             let Some(ffmpeg) = clip_tools::find_ffmpeg(&clip_tools::tools_dir(&env)) else {
                 bail!("FFmpeg isn't ready yet - open the clip once so the launcher can get it");

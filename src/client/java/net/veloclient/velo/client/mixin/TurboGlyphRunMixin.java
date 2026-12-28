@@ -18,7 +18,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 *///?}
 
 /**
- * Velo Turbo: the letters of one text go into the GUI layer as a few glyph runs instead of one render state per letter
+ * QRX_ Turbo: the letters of one text go into the GUI layer as a few glyph runs instead of one render state per letter
  * (see {@link net.veloclient.velo.client.util.GlyphRuns}). 1.21.11 and 26.1+ (VeloMixinPlugin).
  */
 //? if >=1.21.11 && <26.1 {

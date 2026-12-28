@@ -5,7 +5,7 @@ print and the files they write must be the same.
 gate/net/run.py [scenario ...]
 
 Everything happens in a network namespace that holds only loopback: the fake servers answer for the real host names
-(hosts file), so nothing can reach Microsoft, Mojang or Velo. Tokens are made up; the home is a throwaway folder.
+(hosts file), so nothing can reach Microsoft, Mojang or QRX_. Tokens are made up; the home is a throwaway folder.
 """
 import difflib, json, os, re, shutil, subprocess, sys
 from pathlib import Path

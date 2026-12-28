@@ -11,7 +11,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-/** Vanilla buttons and option sliders in the Velo glass look. */
+/** Vanilla buttons and option sliders in the QRX_ glass look. */
 @Mixin(ButtonWidget.class)
 public abstract class ButtonStyleMixin {
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Swaps the art of capes already on a running Velo server for the GIFs in server/cosmetics-seed/capes/
+"""Swaps the art of capes already on a running QRX_ server for the GIFs in server/cosmetics-seed/capes/
 (after make_capes.py) - only the gif file changes; price, status, name and time window stay as the owner
 set them. publish_wings.py would overwrite those with seed.json.
 
@@ -22,7 +22,7 @@ def main():
     base, token = env("VELO_SERVER_URL"), env("VELO_ADMIN_TOKEN")
     wanted = set(sys.argv[1:])
     seed = json.loads((SEED / "seed.json").read_text())
-    request = urllib.request.Request(base.rstrip("/") + "/v1/admin/cosmetics", headers={"X-Velo-Admin-Token": token})
+    request = urllib.request.Request(base.rstrip("/") + "/v1/admin/cosmetics", headers={"X-QRX_-Admin-Token": token})
     with urllib.request.urlopen(request, timeout=60) as response:
         live = {i["id"] for i in json.loads(response.read())["items"]}
     done = 0

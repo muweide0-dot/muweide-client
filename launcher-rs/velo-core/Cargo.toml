@@ -2,7 +2,7 @@
 name = "velo-core"
 version = "0.1.0"
 edition = "2021"
-description = "Velo launcher core: the same files, downloads and game command as the Java launcher"
+description = "QRX_ launcher core: the same files, downloads and game command as the Java launcher"
 
 [dependencies]
 modrinth-sandbox = { path = "../vendor/modrinth-sandbox" }

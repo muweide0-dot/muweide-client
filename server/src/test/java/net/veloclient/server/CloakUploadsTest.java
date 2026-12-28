@@ -110,7 +110,7 @@ class CloakUploadsTest {
 		uploads.review(ALICE, g.hash, "approve", null, "mod");
 		assertFalse(uploads.mayWear(BOB, g.hash, false));
 		assertTrue(uploads.mayWear(BOB, g.hash, true));
-		// served while in Community even when the uploader's Velo+ ended (wearers keep it)
+		// served while in Community even when the uploader's QRX_+ ended (wearers keep it)
 		assertNotNull(capes.locate(g.hash, u -> false));
 		uploads.setShared(ALICE, g.hash, false);
 		assertNull(capes.locate(g.hash, u -> false));

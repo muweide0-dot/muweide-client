@@ -23,11 +23,11 @@ import java.util.Set;
 import java.util.concurrent.Executors;
 
 /**
- * The Velo owner panel (panel.velo-client.com): live players, installs and purchases with charts, the launcher's
+ * The QRX_ owner panel (panel.qrx.invalid): live players, installs and purchases with charts, the launcher's
  * owner tools (cosmetics, bundles, players, news, reports, Addons), the machine's CPU/RAM/disk/network, service
  * restarts with logs, and a file manager for the server's data - behind a password plus TOTP sign-in.
  *
- * <p>Runs on 127.0.0.1 behind nginx (TLS, rate limits, headers). The Velo server's admin token stays here: the
+ * <p>Runs on 127.0.0.1 behind nginx (TLS, rate limits, headers). The QRX_ server's admin token stays here: the
  * browser only talks to {@code /api/velo/...}, which this process forwards with the token added.
  *
  * <p>{@code java -jar velo-panel.jar adduser <name>} creates an account (password from {@code PANEL_NEW_PASSWORD}
@@ -35,7 +35,7 @@ import java.util.concurrent.Executors;
  */
 public final class PanelApp {
 
-	/** Public Velo routes the panel may read besides everything under /v1/admin/. */
+	/** Public QRX_ routes the panel may read besides everything under /v1/admin/. */
 	private static final Set<String> PUBLIC_VELO = Set.of("health", "online", "store/catalog", "cosmetics/catalog", "news", "plus/status");
 
 	private static Auth auth;
@@ -66,13 +66,13 @@ public final class PanelApp {
 		services = new Services(Arrays.stream(env("PANEL_SERVICES", "velo-server,velo-bot,velo-panel,nginx").split(","))
 				.map(String::trim).filter(s -> !s.isEmpty()).toList(), env("PANEL_SELF", "velo-panel"));
 		files = new FileManager(env("PANEL_FILE_ROOTS", null));
-		origin = env("PANEL_ORIGIN", "https://panel.velo-client.com");
+		origin = env("PANEL_ORIGIN", "https://panel.qrx.invalid");
 		Path auditLog = Path.of(env("PANEL_AUDIT_LOG", "audit.log")).toAbsolutePath();
 		passkeys = new Passkeys(Path.of(env("PANEL_PASSKEYS_FILE", auditLog.resolveSibling("passkeys.json").toString())), origin);
 		veloUrl = env("VELO_SERVER_URL", "http://127.0.0.1:8787").replaceAll("/+$", "");
 		adminToken = env("VELO_ADMIN_TOKEN", null);
 		if (adminToken == null) {
-			System.out.println("[panel] VELO_ADMIN_TOKEN not set - the Velo pages will show errors");
+			System.out.println("[panel] VELO_ADMIN_TOKEN not set - the QRX_ pages will show errors");
 		}
 
 		int port = Integer.parseInt(env("PANEL_PORT", "8790"));
@@ -81,7 +81,7 @@ public final class PanelApp {
 		server.createContext("/api/", PanelApp::api);
 		server.createContext("/", PanelApp::staticFile);
 		server.start();
-		System.out.println("Velo panel on " + env("PANEL_BIND", "127.0.0.1") + ":" + port + " (origin " + origin + ", users " + users + ")");
+		System.out.println("QRX_ panel on " + env("PANEL_BIND", "127.0.0.1") + ":" + port + " (origin " + origin + ", users " + users + ")");
 	}
 
 	private static String env(String name, String fallback) {
@@ -114,7 +114,7 @@ public final class PanelApp {
 		String secret = Auth.addUser(users, name, password);
 		System.out.println("Account " + name + " saved in " + users);
 		System.out.println("TOTP secret: " + secret);
-		System.out.println("otpauth://totp/Velo%20Panel:" + URLEncoder.encode(name, StandardCharsets.UTF_8) + "?secret=" + secret + "&issuer=Velo%20Panel");
+		System.out.println("otpauth://totp/QRX_%20Panel:" + URLEncoder.encode(name, StandardCharsets.UTF_8) + "?secret=" + secret + "&issuer=QRX_%20Panel");
 	}
 
 	// ---- Static UI ----
@@ -157,7 +157,7 @@ public final class PanelApp {
 
 	private static void securityHeaders(HttpExchange ex) {
 		var h = ex.getResponseHeaders();
-		h.set("Content-Security-Policy", "default-src 'self'; img-src 'self' data: blob: https://velo-client.com https://i.ytimg.com; media-src 'self' https://velo-client.com; style-src 'self'; script-src 'self'; connect-src 'self'; "
+		h.set("Content-Security-Policy", "default-src 'self'; img-src 'self' data: blob: https://qrx.invalid https://i.ytimg.com; media-src 'self' https://qrx.invalid; style-src 'self'; script-src 'self'; connect-src 'self'; "
 				+ "font-src 'self'; manifest-src 'self'; worker-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'; object-src 'none'");
 		h.set("X-Frame-Options", "DENY");
 		h.set("X-Content-Type-Options", "nosniff");
@@ -356,7 +356,7 @@ public final class PanelApp {
 		}
 	}
 
-	/** Forwards to the Velo server's admin API with the admin token added. */
+	/** Forwards to the QRX_ server's admin API with the admin token added. */
 	private static void velo(HttpExchange ex, Auth.Session s, String rest, String method) throws Exception {
 		if (!rest.matches("[a-z0-9/_-]+") || rest.contains("//")) {
 			throw new Http.Fail(400, "Invalid path");
@@ -372,7 +372,7 @@ public final class PanelApp {
 		String query = ex.getRequestURI().getRawQuery();
 		HttpRequest.Builder request = HttpRequest.newBuilder(URI.create(veloUrl + "/v1/" + rest + (query == null ? "" : "?" + query)))
 				.timeout(Duration.ofMinutes(5))
-				.header("X-Velo-Admin-Token", adminToken == null ? "" : adminToken)
+				.header("X-QRX_-Admin-Token", adminToken == null ? "" : adminToken)
 				.header("X-Real-IP", Http.clientIp(ex));
 		if (method.equals("POST")) {
 			byte[] body = Http.body(ex, 64L * 1024 * 1024);
@@ -386,7 +386,7 @@ public final class PanelApp {
 		try {
 			response = HTTP.send(request.build(), HttpResponse.BodyHandlers.ofByteArray());
 		} catch (IOException e) {
-			throw new Http.Fail(502, "The Velo server isn't answering - is velo-server running?");
+			throw new Http.Fail(502, "The QRX_ server isn't answering - is velo-server running?");
 		}
 		String type = response.headers().firstValue("Content-Type").orElse("application/json");
 		Http.bytes(ex, response.statusCode(), type, response.body());

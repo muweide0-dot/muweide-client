@@ -1,6 +1,6 @@
 /*
- * 3D schematic viewer for velo-client.com/library/schematics: every block with the game's own textures (from the
- * Velo Library), plants as crossed planes, flat things flat, instanced per block type so even big builds stay smooth.
+ * 3D schematic viewer for qrx.invalid/library/schematics: every block with the game's own textures (from the
+ * QRX_ Library), plants as crossed planes, flat things flat, instanced per block type so even big builds stay smooth.
  * Drag to orbit, right-drag to pan, scroll to zoom; a layer slider cuts the build open from the top.
  * Exposes window.velo.schem3d(container, schematic) -> {setLayer(y), dispose()}.
  */

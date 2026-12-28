@@ -11,7 +11,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 /**
  * Custom Skybox ({@link net.veloclient.velo.client.modules.rendering.SkyboxModule}): its screen pass runs right after
- * the level, while the depth buffer still holds the world (it's cleared before the hand). Same spot as Velo Shaders'
+ * the level, while the depth buffer still holds the world (it's cleared before the hand). Same spot as QRX_ Shaders'
  * light chain. 26.2+ only (VeloMixinPlugin skips it elsewhere).
  */
 //? if >=26.3 {

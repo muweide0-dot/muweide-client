@@ -42,7 +42,7 @@ import java.util.concurrent.TimeUnit;
  * <ul>
  * <li><b>helper</b> - {@code whois}: who a Discord member is in Minecraft (and back), online, linked since</li>
  * <li><b>mod</b> - everything about the player ({@code profile}, {@code cosmetics}, {@code bugreport}) and {@code ban} / {@code unban}</li>
- * <li><b>admin</b> - {@code refund}: coins, cosmetics, Velo+ days, the OG badge (give or take back)</li>
+ * <li><b>admin</b> - {@code refund}: coins, cosmetics, QRX_+ days, the OG badge (give or take back)</li>
  * </ul>
  * Answers are only visible to the staff member and delete themselves after {@code staffReplySeconds}. Every use - also
  * lookups, refused attempts and failures - is posted to the staff log channel ({@code staffLogChannelId}).
@@ -86,30 +86,30 @@ final class StaffCommands {
 		OptionData user = new OptionData(OptionType.USER, "user", "The Discord member (must be linked)", false);
 		OptionData ign = new OptionData(OptionType.STRING, "ign", "...or their Minecraft name / UUID", false);
 		OptionData services = new OptionData(OptionType.STRING, "services", "What they can't use any more", true)
-				.addChoice("⛔ Everything", "all").addChoice("🌐 Velo network (signs them out)", "network").addChoice("💬 Friends & messages", "friends")
+				.addChoice("⛔ Everything", "all").addChoice("🌐 QRX_ network (signs them out)", "network").addChoice("💬 Friends & messages", "friends")
 				.addChoice("🧥 Custom cloaks", "capes").addChoice("🎉 Parties", "parties").addChoice("🎙️ Voice chat", "voice");
 		OptionData duration = new OptionData(OptionType.STRING, "duration", "How long", true).addChoice("1 day", "1").addChoice("3 days", "3")
 				.addChoice("7 days", "7").addChoice("14 days", "14").addChoice("30 days", "30").addChoice("90 days", "90").addChoice("Permanent", "0");
-		OptionData kind = new OptionData(OptionType.STRING, "type", "What to refund", true).addChoice("🪙 Velo Coins", "coins")
-				.addChoice("🎨 Cosmetic", "item").addChoice("⭐ Velo+ days", "plus").addChoice("🏅 OG badge", "og").addChoice("🎥 Creator badge", "creator")
+		OptionData kind = new OptionData(OptionType.STRING, "type", "What to refund", true).addChoice("🪙 QRX_ Coins", "coins")
+				.addChoice("🎨 Cosmetic", "item").addChoice("⭐ QRX_+ days", "plus").addChoice("🏅 OG badge", "og").addChoice("🎥 Creator badge", "creator")
 						.addChoice("🍀 LuckySMP badge", "luckysmp").addChoice("🐉 MythicEmpire badge", "mythicempire");
 		return List.of(
-				Commands.slash("staff", "Velo staff tools - only you see the answers").addSubcommands(
+				Commands.slash("staff", "QRX_ staff tools - only you see the answers").addSubcommands(
 						new SubcommandData("whois", "Helper+: which Minecraft account a member is (or which Discord a player is)").addOptions(user, ign),
-						new SubcommandData("profile", "Mod+: everything about a player - Velo+, coins, cosmetics, badges, bans").addOptions(user, ign),
+						new SubcommandData("profile", "Mod+: everything about a player - QRX_+, coins, cosmetics, badges, bans").addOptions(user, ign),
 						new SubcommandData("cosmetics", "Mod+: every cosmetic a player owns").addOptions(user, ign),
 						new SubcommandData("bugreport", "Mod+: the player's newest bug report in full - specs, mods, log").addOptions(user, ign,
 								new OptionData(OptionType.BOOLEAN, "crashes", "Include automatic crash reports (default: no)", false)),
-						new SubcommandData("ban", "Mod+: ban a player from Velo services").addOptions(services, duration,
+						new SubcommandData("ban", "Mod+: ban a player from QRX_ services").addOptions(services, duration,
 								new OptionData(OptionType.STRING, "reason", "Why (shown in the log)", true).setMaxLength(300), user, ign),
 						new SubcommandData("unban", "Mod+: lift a player's ban").addOptions(
 								new OptionData(OptionType.STRING, "reason", "Why (shown in the log)", true).setMaxLength(300), user, ign),
-						new SubcommandData("refund", "Admin+: give back (or take) coins, a cosmetic, Velo+ days or the OG badge").addOptions(kind,
+						new SubcommandData("refund", "Admin+: give back (or take) coins, a cosmetic, QRX_+ days or the OG badge").addOptions(kind,
 								new OptionData(OptionType.STRING, "reason", "Why - ticket number, what went wrong (shown in the log)", true).setMaxLength(300),
 								new OptionData(OptionType.STRING, "amount", "Coins, days, or the cosmetic (type to search) - not needed for the OG badge", false, true),
 								user, ign,
 								new OptionData(OptionType.BOOLEAN, "take", "Take it away instead of giving it (default: give)", false))),
-				Commands.user("Velo: who is this?"));
+				Commands.user("QRX_: who is this?"));
 	}
 
 	// ---- Levels ----
@@ -156,7 +156,7 @@ final class StaffCommands {
 		Member me = event.getMember();
 		int lvl = level(me);
 		if (lvl < needed(sub)) {
-			event.reply(lvl < 0 ? "🔒 These commands are for the Velo staff team." : "🔒 `/staff " + sub + "` needs **" + levelName(needed(sub))
+			event.reply(lvl < 0 ? "🔒 These commands are for the QRX_ staff team." : "🔒 `/staff " + sub + "` needs **" + levelName(needed(sub))
 					+ "** or higher - you're " + levelName(lvl) + ".").setEphemeral(true).queue(m -> m.deleteOriginal().queueAfter(20, TimeUnit.SECONDS));
 			log(new EmbedBuilder().setColor(GREY).setTitle("🔒 Refused · /staff " + sub).setDescription(staff(me, lvl) + " tried it without the rank for it."));
 			return;
@@ -194,12 +194,12 @@ final class StaffCommands {
 		});
 	}
 
-	/** Right-click a member > Apps > "Velo: who is this?" - the same as /staff whois. */
+	/** Right-click a member > Apps > "QRX_: who is this?" - the same as /staff whois. */
 	void context(UserContextInteractionEvent event) {
 		Member me = event.getMember();
 		int lvl = level(me);
 		if (lvl < 0) {
-			event.reply("🔒 This is for the Velo staff team.").setEphemeral(true).queue(m -> m.deleteOriginal().queueAfter(20, TimeUnit.SECONDS));
+			event.reply("🔒 This is for the QRX_ staff team.").setEphemeral(true).queue(m -> m.deleteOriginal().queueAfter(20, TimeUnit.SECONDS));
 			return;
 		}
 		event.deferReply(true).queue();
@@ -252,7 +252,7 @@ final class StaffCommands {
 
 	private void profile(InteractionHook hook, Member me, int lvl, Target target) throws ServerApi.ApiException {
 		JsonObject p = server.staffProfile(target.discordId(), target.ign());
-		answer(hook, profileEmbed(p, "Velo profile"));
+		answer(hook, profileEmbed(p, "QRX_ profile"));
 		log(new EmbedBuilder().setColor(BLUE).setTitle("🔎 Lookup · profile").setDescription(staff(me, lvl) + " viewed the profile of " + who(p)));
 	}
 
@@ -261,7 +261,7 @@ final class StaffCommands {
 		e.setAuthor(title, null, head(str(p, "uuid")));
 		e.addField("🔗 Discord", discordLine(p), true);
 		e.addField("🛡️ Staff", p.has("level") && !p.get("level").isJsonNull() ? cap(str(p, "level")) : "—", true);
-		e.addField("⭐ Velo+", plusLine(p), true);
+		e.addField("⭐ QRX_+", plusLine(p), true);
 		e.addField("🪙 Coins", String.format(Locale.ROOT, "**%,d**", p.get("balance").getAsInt()), true);
 		JsonArray owned = p.getAsJsonArray("owned");
 		e.addField("🎨 Cosmetics", "**" + owned.size() + "** owned\n" + byType(owned), true);
@@ -334,7 +334,7 @@ final class StaffCommands {
 		}
 		List<String> modules = strings(r, "modules");
 		if (!modules.isEmpty()) {
-			e.addField("⚙️ Velo modules on (" + modules.size() + ")", clip(String.join(", ", modules), 1024), false);
+			e.addField("⚙️ QRX_ modules on (" + modules.size() + ")", clip(String.join(", ", modules), 1024), false);
 		}
 		String crash = str(r, "crash");
 		if (crash != null && !crash.isBlank()) {
@@ -407,7 +407,7 @@ final class StaffCommands {
 		switch (type) {
 			case "coins", "plus" -> {
 				if (take && type.equals("plus")) {
-					what = "**end their Velo+**";
+					what = "**end their QRX_+**";
 				} else {
 					int n;
 					try {
@@ -421,7 +421,7 @@ final class StaffCommands {
 						return;
 					}
 					req.addProperty("value", String.valueOf(n));
-					what = type.equals("coins") ? String.format(Locale.ROOT, "**%,d Velo Coins**", n) : "**" + n + " days of Velo+**";
+					what = type.equals("coins") ? String.format(Locale.ROOT, "**%,d QRX_ Coins**", n) : "**" + n + " days of QRX_+**";
 				}
 			}
 			case "item" -> {
@@ -622,7 +622,7 @@ final class StaffCommands {
 	private static String badges(JsonObject p) {
 		List<String> out = new ArrayList<>();
 		if (bool(p, "plus")) {
-			out.add("⭐ Velo+");
+			out.add("⭐ QRX_+");
 		}
 		if (p.has("level") && !p.get("level").isJsonNull()) {
 			out.add("🛡️ Staff");
@@ -650,7 +650,7 @@ final class StaffCommands {
 		List<String> names = new ArrayList<>();
 		for (JsonElement s : services) {
 			names.add(switch (s.getAsString()) {
-				case "network" -> "Velo network";
+				case "network" -> "QRX_ network";
 				case "friends" -> "Friends & messages";
 				case "capes" -> "Custom cloaks";
 				case "parties" -> "Parties";

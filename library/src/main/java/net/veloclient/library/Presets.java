@@ -18,7 +18,7 @@ import java.util.regex.Pattern;
 
 /**
  * Community presets for every tool (MOTDs, TAB animations, banners, poses, enchant plans, flags...). Publishing and
- * liking need a velo-client.com sign-in; anyone can report. Five reports hide a preset until the owner looks at it.
+ * liking need a qrx.invalid sign-in; anyone can report. Five reports hide a preset until the owner looks at it.
  */
 final class Presets {
 

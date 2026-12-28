@@ -2,7 +2,7 @@ package net.veloclient.velo.client.mixin;
 
 import org.spongepowered.asm.mixin.Mixin;
 
-/** Velo Turbo - particle math on several cores ({@code ParallelParticles}): note each particle, render them at the end. */
+/** QRX_ Turbo - particle math on several cores ({@code ParallelParticles}): note each particle, render them at the end. */
 //? if >=1.21.9 && <26.1 {
 @Mixin(value = net.minecraft.client.particle.BillboardParticleRenderer.class, priority = 900)
 public abstract class ParallelParticlesMixin {

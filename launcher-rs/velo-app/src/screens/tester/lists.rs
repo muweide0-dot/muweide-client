@@ -501,7 +501,7 @@ fn report_card(ui: &mut Ui, r: &Value) -> NodeId {
     if r.get("youtrack").is_some_and(|y| !y.is_null()) {
         let issue = str_of(r, "youtrack");
         let open = button(ui, &format!("Open {issue} in YouTrack"), false);
-        ui.on_action(open, move |_, _| kit::open_url(Some(&format!("https://youtrack.velo-client.com/issue/{issue}"))));
+        ui.on_action(open, move |_, _| kit::open_url(Some(&format!("https://youtrack.qrx.invalid/issue/{issue}"))));
         ui.add(actions, open);
     }
     ui.add(c, actions);

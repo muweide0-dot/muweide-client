@@ -18,7 +18,7 @@ import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 
 /**
- * Tier Tagger data: the PvPTiers / SubTiers tiers of the players around you, from Velo's server ({@code /v1/tiers}, which
+ * Tier Tagger data: the PvPTiers / SubTiers tiers of the players around you, from QRX_'s server ({@code /v1/tiers}, which
  * fetches and caches the tier sites). Players are asked for in batches as their names are drawn; an answer is kept for
  * 15 minutes. {@link #generation()} changes whenever something new arrived, so decorated names can be rebuilt.
  */

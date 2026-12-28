@@ -6,7 +6,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-/** Right before the menu blur runs: keep a sharp copy of the frame, so a Velo menu blurs only behind itself (SharpFrame). */
+/** Right before the menu blur runs: keep a sharp copy of the frame, so a QRX_ menu blurs only behind itself (SharpFrame). */
 @Mixin(GameRenderer.class)
 public abstract class GlassBlurCaptureMixin {
 

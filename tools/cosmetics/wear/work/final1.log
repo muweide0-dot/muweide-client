@@ -61,7 +61,7 @@ Fra:1 Mem:58.20M (Peak 58.20M) | Time:00:00.01 | Mem:1.30M, Peak:1.30M | Scene, 
 Fra:1 Mem:66.37M (Peak 66.37M) | Time:00:00.07 | Remaining:00:04.24 | Mem:9.33M, Peak:9.33M | Scene, ViewLayer | Sample 1/64
 Fra:1 Mem:69.75M (Peak 74.82M) | Time:00:04.78 | Mem:9.33M, Peak:9.33M | Scene, ViewLayer | Sample 64/64
 Fra:1 Mem:69.75M (Peak 74.82M) | Time:00:04.79 | Mem:9.33M, Peak:9.33M | Scene, ViewLayer | Finished
-Saved: '/home/daviseib/Dokumente/VSCode/Velo Client/server/cosmetics-seed/wear/top_hat_preview.png'
+Saved: '/home/daviseib/Dokumente/VSCode/QRX_ Client/server/cosmetics-seed/wear/top_hat_preview.png'
 Time: 00:05.21 (Saving: 00:00.42)
 
 Fra:1 Mem:76.84M (Peak 76.84M) | Time:00:05.61 | Mem:0.00M, Peak:0.00M | Scene | Synchronizing object | snapback
@@ -126,7 +126,7 @@ Fra:1 Mem:58.52M (Peak 58.52M) | Time:00:00.03 | Mem:1.44M, Peak:1.44M | Scene, 
 Fra:1 Mem:66.70M (Peak 66.70M) | Time:00:00.11 | Remaining:00:05.04 | Mem:9.47M, Peak:9.47M | Scene, ViewLayer | Sample 1/64
 Fra:1 Mem:70.08M (Peak 75.14M) | Time:00:03.32 | Mem:9.47M, Peak:9.47M | Scene, ViewLayer | Sample 64/64
 Fra:1 Mem:70.08M (Peak 75.14M) | Time:00:03.32 | Mem:9.47M, Peak:9.47M | Scene, ViewLayer | Finished
-Saved: '/home/daviseib/Dokumente/VSCode/Velo Client/server/cosmetics-seed/wear/snapback_preview.png'
+Saved: '/home/daviseib/Dokumente/VSCode/QRX_ Client/server/cosmetics-seed/wear/snapback_preview.png'
 Time: 00:03.34 (Saving: 00:00.01)
 
 Fra:1 Mem:77.03M (Peak 77.03M) | Time:00:03.56 | Mem:0.00M, Peak:0.00M | Scene | Synchronizing object | beanie
@@ -191,7 +191,7 @@ Fra:1 Mem:58.58M (Peak 58.58M) | Time:00:00.02 | Mem:1.44M, Peak:1.44M | Scene, 
 Fra:1 Mem:66.75M (Peak 66.75M) | Time:00:00.08 | Remaining:00:03.69 | Mem:9.46M, Peak:9.46M | Scene, ViewLayer | Sample 1/64
 Fra:1 Mem:70.13M (Peak 75.20M) | Time:00:01.93 | Mem:9.46M, Peak:9.46M | Scene, ViewLayer | Sample 64/64
 Fra:1 Mem:70.13M (Peak 75.20M) | Time:00:01.93 | Mem:9.46M, Peak:9.46M | Scene, ViewLayer | Finished
-Saved: '/home/daviseib/Dokumente/VSCode/Velo Client/server/cosmetics-seed/wear/beanie_preview.png'
+Saved: '/home/daviseib/Dokumente/VSCode/QRX_ Client/server/cosmetics-seed/wear/beanie_preview.png'
 Time: 00:01.95 (Saving: 00:00.01)
 
 Fra:1 Mem:76.84M (Peak 76.84M) | Time:00:02.14 | Mem:0.00M, Peak:0.00M | Scene | Synchronizing object | cowboy_hat
@@ -253,7 +253,7 @@ Fra:1 Mem:58.52M (Peak 58.52M) | Time:00:00.01 | Mem:1.42M, Peak:1.42M | Scene, 
 Fra:1 Mem:66.70M (Peak 66.70M) | Time:00:00.02 | Remaining:00:01.07 | Mem:9.45M, Peak:9.45M | Scene, ViewLayer | Sample 1/64
 Fra:1 Mem:70.07M (Peak 75.14M) | Time:00:02.08 | Mem:9.45M, Peak:9.45M | Scene, ViewLayer | Sample 64/64
 Fra:1 Mem:70.07M (Peak 75.14M) | Time:00:02.09 | Mem:9.45M, Peak:9.45M | Scene, ViewLayer | Finished
-Saved: '/home/daviseib/Dokumente/VSCode/Velo Client/server/cosmetics-seed/wear/cowboy_hat_preview.png'
+Saved: '/home/daviseib/Dokumente/VSCode/QRX_ Client/server/cosmetics-seed/wear/cowboy_hat_preview.png'
 Time: 00:02.11 (Saving: 00:00.01)
 
 Fra:1 Mem:77.28M (Peak 77.28M) | Time:00:02.34 | Mem:0.00M, Peak:0.00M | Scene | Synchronizing object | crown
@@ -318,7 +318,7 @@ Fra:1 Mem:58.95M (Peak 58.95M) | Time:00:00.03 | Mem:1.50M, Peak:1.50M | Scene, 
 Fra:1 Mem:67.13M (Peak 67.13M) | Time:00:00.12 | Remaining:00:05.45 | Mem:9.53M, Peak:9.53M | Scene, ViewLayer | Sample 1/64
 Fra:1 Mem:70.51M (Peak 75.57M) | Time:00:02.97 | Mem:9.53M, Peak:9.53M | Scene, ViewLayer | Sample 64/64
 Fra:1 Mem:70.51M (Peak 75.57M) | Time:00:02.97 | Mem:9.53M, Peak:9.53M | Scene, ViewLayer | Finished
-Saved: '/home/daviseib/Dokumente/VSCode/Velo Client/server/cosmetics-seed/wear/crown_preview.png'
+Saved: '/home/daviseib/Dokumente/VSCode/QRX_ Client/server/cosmetics-seed/wear/crown_preview.png'
 Time: 00:02.98 (Saving: 00:00.01)
 
 

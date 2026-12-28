@@ -1,10 +1,10 @@
 {
- "title": "Velo 1.6.3.5: the new launcher for everyone, your settings come along",
- "summary": "Fix build on top of 1.6.3.4. You are now on the new (Rust) launcher, and the Tester takes over everything from your normal Velo launcher on first start. Start with the group \"New in 1.6.3.5\", then go on with the rest of the list. Broken? Press \"Broken - report it\", say what you did, your version and GPU, and attach a screenshot or clip.",
+ "title": "QRX_ 1.6.3.5: the new launcher for everyone, your settings come along",
+ "summary": "Fix build on top of 1.6.3.4. You are now on the new (Rust) launcher, and the Tester takes over everything from your normal QRX_ launcher on first start. Start with the group \"New in 1.6.3.5\", then go on with the rest of the list. Broken? Press \"Broken - report it\", say what you did, your version and GPU, and attach a screenshot or clip.",
  "changes": [
   "Everyone gets the new launcher; new Tester installs are the new launcher right away",
   "The Tester takes over your normal launcher's settings, account, cosmetics, saved profiles and all profiles with worlds (copied, the normal launcher keeps everything)",
-  "Windows: installing the Tester no longer removes the normal Velo launcher",
+  "Windows: installing the Tester no longer removes the normal QRX_ launcher",
   "Fixed the launch error about a locked java-runtime folder",
   "Much shorter first start: sign in, bring your stuff over, Play. A small Getting started card instead of the tour",
   "Friends list no longer fails with HTTP 401",
@@ -15,13 +15,13 @@
   "Direct Connect and Add Server show icon, MOTD, players and ping while typing",
   "Server list: drag favourites, new ping bars, Continue shows the real icon",
   "Pause screen shows party and friends",
-  "Locker: cloak tabs Velo Cloaks / My Uploads / Community",
+  "Locker: cloak tabs QRX_ Cloaks / My Uploads / Community",
   "Distant Detail module",
   "Alt+Tab crash on old Intel graphics fixed",
   "Lag spike report always shows the heaviest parts",
   "Much smaller launcher updates",
   "No more mod clashes from replaced game calls: works next to Lunar and other mods that change the same code",
-  "Velo on Lunar no longer crashes"
+  "QRX_ on Lunar no longer crashes"
  ],
  "test": [
   {
@@ -34,13 +34,13 @@
    "group": "New in 1.6.3.5",
    "id": "v635-import",
    "title": "Your settings and profiles came along",
-   "how": "After the update, look at the Tester launcher: are your profiles from the normal Velo launcher there, with their mods and worlds? Your account, launcher settings, cosmetics? Start a profile: are your keybinds and game options the same? (Worlds may take a minute to appear.)"
+   "how": "After the update, look at the Tester launcher: are your profiles from the normal QRX_ launcher there, with their mods and worlds? Your account, launcher settings, cosmetics? Start a profile: are your keybinds and game options the same? (Worlds may take a minute to appear.)"
   },
   {
    "group": "New in 1.6.3.5",
    "id": "v635-both",
    "title": "Windows: both launchers stay installed",
-   "how": "Windows only. Install the normal Velo launcher and the Tester. Are both still there afterwards and do both start?"
+   "how": "Windows only. Install the normal QRX_ launcher and the Tester. Are both still there afterwards and do both start?"
   },
   {
    "group": "New in 1.6.3.5",
@@ -94,7 +94,7 @@
    "group": "Vulkan on 1.21.11 & 26.1 (new)",
    "id": "v632-vk1211",
    "title": "1.21.11 on Vulkan",
-   "how": "Launcher > 1.21.11 > Graphics: Vulkan (Velo's own renderer). Play normally for 10 minutes: does it start, is FPS better or worse than OpenGL, any glitches or crash? Tell us your GPU."
+   "how": "Launcher > 1.21.11 > Graphics: Vulkan (QRX_'s own renderer). Play normally for 10 minutes: does it start, is FPS better or worse than OpenGL, any glitches or crash? Tell us your GPU."
   },
   {
    "group": "Vulkan on 1.21.11 & 26.1 (new)",
@@ -135,8 +135,8 @@
   {
    "group": "Shaders (new)",
    "id": "v632-veloshaders",
-   "title": "Velo Shaders quality",
-   "how": "R-Shift > Velo Shaders: try Low / Medium / High / Ultra. Looks good? FPS per level?"
+   "title": "QRX_ Shaders quality",
+   "how": "R-Shift > QRX_ Shaders: try Low / Medium / High / Ultra. Looks good? FPS per level?"
   },
   {
    "group": "New launcher",
@@ -291,7 +291,7 @@
   {
    "group": "Modules & features",
    "id": "v632-rewind",
-   "title": "Velo Rewind on 26.1",
+   "title": "QRX_ Rewind on 26.1",
    "how": "Record and watch a Rewind on 26.1."
   },
   {
@@ -310,7 +310,7 @@
    "group": "Cosmetics & Locker",
    "id": "v632-cloaks",
    "title": "Locker cloak tabs",
-   "how": "Locker > Cloaks: tabs Velo Cloaks / My Uploads / Community. Upload a cloak: it shows in My Uploads as waiting, and only appears in Community after staff approve it."
+   "how": "Locker > Cloaks: tabs QRX_ Cloaks / My Uploads / Community. Upload a cloak: it shows in My Uploads as waiting, and only appears in Community after staff approve it."
   },
   {
    "group": "Cosmetics & Locker",
@@ -340,7 +340,7 @@
    "group": "Versions, mods & crashes",
    "id": "v632-mods",
    "title": "Other mods / Lunar",
-   "how": "Play with your usual mods (Sodium, Iris, Essential, ...) or with Lunar. Does the game start and run without a crash? Velo no longer replaces game calls other mods change too."
+   "how": "Play with your usual mods (Sodium, Iris, Essential, ...) or with Lunar. Does the game start and run without a crash? QRX_ no longer replaces game calls other mods change too."
   },
   {
    "group": "Versions, mods & crashes",
@@ -358,7 +358,7 @@
    "group": "Versions, mods & crashes",
    "id": "v632-189",
    "title": "1.8.9",
-   "how": "1.8.9: new glass R-Shift menu, more PvP modules, Velo Menu in the pause menu, FPS."
+   "how": "1.8.9: new glass R-Shift menu, more PvP modules, QRX_ Menu in the pause menu, FPS."
   },
   {
    "group": "Versions, mods & crashes",

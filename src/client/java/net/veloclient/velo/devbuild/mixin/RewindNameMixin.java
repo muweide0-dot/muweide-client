@@ -2,11 +2,11 @@ package net.veloclient.velo.devbuild.mixin;
 
 import org.spongepowered.asm.mixin.Mixin;
 
-// Velo Rewind: a player's name tag can be hidden in a clip.
+// QRX_ Rewind: a player's name tag can be hidden in a clip.
 //? if >=1.21.11 && <26.1 {
 import org.spongepowered.asm.mixin.Mixin;
 
-// Velo Rewind: a player's name tag can be hidden in a clip.
+// QRX_ Rewind: a player's name tag can be hidden in a clip.
 @Mixin(net.minecraft.client.render.entity.EntityRenderer.class)
 public abstract class RewindNameMixin {
 

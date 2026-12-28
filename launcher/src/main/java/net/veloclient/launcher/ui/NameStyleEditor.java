@@ -25,9 +25,9 @@ import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.Executors;
 
 /**
- * Locker > Name Style in the launcher (Velo+): the same editor as in game - presets, effect, colours, speed, spread,
+ * Locker > Name Style in the launcher (QRX_+): the same editor as in game - presets, effect, colours, speed, spread,
  * font, icon, letter style and where it shows - with live previews. Every change is written to the file the game
- * watches, so a running game shows it within a second. Without Velo+ you can try it, but it stays off.
+ * watches, so a running game shows it within a second. Without QRX_+ you can try it, but it stays off.
  */
 final class NameStyleEditor {
 
@@ -107,8 +107,8 @@ final class NameStyleEditor {
 		Label note = new Label();
 		note.getStyleClass().add("t-muted");
 		note.setWrapText(true);
-		Runnable updateNote = () -> note.setText(!plus() ? "Name Styles are part of Velo+. Try anything here - it switches on once you're a member."
-				: enabled ? "On. Every Velo player sees your name like this - changes reach your running game right away."
+		Runnable updateNote = () -> note.setText(!plus() ? "Name Styles are part of QRX_+. Try anything here - it switches on once you're a member."
+				: enabled ? "On. Every QRX_ player sees your name like this - changes reach your running game right away."
 				: "Off. Switch it on at the top of the editor.");
 		updateNote.run();
 		noteUpdater = updateNote;
@@ -184,7 +184,7 @@ final class NameStyleEditor {
 		VBox.setVgrow(scroll, Priority.ALWAYS);
 		Label heading = new Label("Name Style");
 		heading.getStyleClass().add("t-title-sm");
-		Label tagLabel = new Label("VELO+");
+		Label tagLabel = new Label("QRX_+");
 		tagLabel.setStyle("-fx-background-color: #ff2d3c; -fx-background-radius: 6; -fx-padding: 1 6 1 6; -fx-font-size: 10px; -fx-font-weight: 900;"
 				+ " -fx-text-fill: white;");
 		HBox head = new HBox(8, heading, tagLabel);
@@ -219,7 +219,7 @@ final class NameStyleEditor {
 		reset.getStyleClass().add("ghost-button");
 		reset.setOnAction(e -> commit(NameStyle.defaults(), redraw));
 		out.add(reset);
-		Label hint = new Label("What you see of other players' name styles is set in game: Velo Network settings.");
+		Label hint = new Label("What you see of other players' name styles is set in game: QRX_ Network settings.");
 		hint.getStyleClass().add("t-muted");
 		hint.setWrapText(true);
 		out.add(hint);
@@ -229,7 +229,7 @@ final class NameStyleEditor {
 	private static Node headerCard(Runnable redraw) {
 		Label title = new Label("Show my name style");
 		title.getStyleClass().add("t-strong");
-		Label sub = new Label(plus() ? style.effect().label + " · " + NameStyle.FONTS[style.font()][0] : "Part of Velo+ - subscribe in the Store");
+		Label sub = new Label(plus() ? style.effect().label + " · " + NameStyle.FONTS[style.font()][0] : "Part of QRX_+ - subscribe in the Store");
 		sub.getStyleClass().add("t-muted");
 		VBox text = new VBox(2, title, sub);
 		HBox.setHgrow(text, Priority.ALWAYS);
@@ -244,7 +244,7 @@ final class NameStyleEditor {
 			});
 			action = toggle;
 		} else {
-			Label locked = new Label("Velo+ only");
+			Label locked = new Label("QRX_+ only");
 			locked.setStyle("-fx-text-fill: #ff7a7e; -fx-font-weight: bold;");
 			action = locked;
 		}

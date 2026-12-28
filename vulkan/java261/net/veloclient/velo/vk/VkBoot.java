@@ -23,7 +23,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 /**
- * Decides whether this start renders with Velo's Vulkan renderer, and stands in for the few places where Minecraft (and
+ * Decides whether this start renders with QRX_'s Vulkan renderer, and stands in for the few places where Minecraft (and
  * mods) talk to OpenGL or the window's GL context directly. Those call sites are rewritten to land here; on an OpenGL
  * start everything is passed straight on.
  *
@@ -101,9 +101,9 @@ public final class VkBoot {
 			}
 			// LWJGL 3.4.1's FFM build (what 26.1 lists) routes every MemoryUtil access through MethodHandles; with this
 			// renderer writing through MemoryUtil too the whole render thread got ~3x slower (bench 2026-12-03), slower
-			// than OpenGL. The Velo launcher runs 26.1 on the official Unsafe build (26.2's); anything else stays on OpenGL.
+			// than OpenGL. The QRX_ launcher runs 26.1 on the official Unsafe build (26.2's); anything else stays on OpenGL.
 			if (!Boolean.getBoolean("velo.vulkan.ffmOk") && ffmLwjgl()) {
-				return no("LWJGL's FFM core build is loaded (the Velo launcher uses the Unsafe build for Vulkan)");
+				return no("LWJGL's FFM core build is loaded (the QRX_ launcher uses the Unsafe build for Vulkan)");
 			}
 			biggerStack();
 			if (!GLFWVulkan.glfwVulkanSupported()) {
@@ -149,7 +149,7 @@ public final class VkBoot {
 	}
 
 	private static boolean no(String why) {
-		LOGGER.warn("Using OpenGL, not Velo's Vulkan renderer: {}", why);
+		LOGGER.warn("Using OpenGL, not QRX_'s Vulkan renderer: {}", why);
 		return false;
 	}
 
@@ -164,7 +164,7 @@ public final class VkBoot {
 
 		@Override
 		public String getName() {
-			return "Vulkan (Velo)";
+			return "Vulkan (QRX_)";
 		}
 
 		@Override
@@ -176,7 +176,7 @@ public final class VkBoot {
 		public void handleWindowCreationErrors(GLFWErrorCapture.Error error) throws BackendCreationException {
 			// only called when GLFW gave no window
 			failed("window: " + error);
-			throw new BackendCreationException("Velo Vulkan: couldn't create the window (" + error + ")");
+			throw new BackendCreationException("QRX_ Vulkan: couldn't create the window (" + error + ")");
 		}
 
 		@Override
@@ -192,13 +192,13 @@ public final class VkBoot {
 				}
 				device = new VkGpuDevice(window, shaderSources, vsync, FabricLoader.getInstance().getGameDir().resolve("velo-vulkan"));
 			} catch (Throwable t) {
-				LOGGER.error("Velo's Vulkan renderer failed to start, continuing with OpenGL", t);
+				LOGGER.error("QRX_'s Vulkan renderer failed to start, continuing with OpenGL", t);
 				device = null;
 				failed(t.toString());
 				fallbackClose = true; // Minecraft closes this window next and opens an OpenGL one
-				throw sneaky(new BackendCreationException("Velo Vulkan: " + t));
+				throw sneaky(new BackendCreationException("QRX_ Vulkan: " + t));
 			}
-			LOGGER.info("Rendering with Velo's Vulkan renderer: {}", device.getImplementationInformation());
+			LOGGER.info("Rendering with QRX_'s Vulkan renderer: {}", device.getImplementationInformation());
 			return new GpuDevice(device);
 		}
 	}
@@ -220,7 +220,7 @@ public final class VkBoot {
 	/** This start falls back to OpenGL: later calls answer like an OpenGL start, and the next start skips Vulkan. */
 	private static void failed(String why) {
 		active = false;
-		LOGGER.warn("Using OpenGL, not Velo's Vulkan renderer: {}", why);
+		LOGGER.warn("Using OpenGL, not QRX_'s Vulkan renderer: {}", why);
 	}
 
 	/** Called by the device after every presented frame. */

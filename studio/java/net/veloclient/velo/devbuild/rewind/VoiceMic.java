@@ -26,7 +26,7 @@ final class VoiceMic {
 
 	VoiceMic(Path root) {
 		file = root.resolve("lines").resolve("mic-" + LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyyMMdd-HHmmss")) + ".wav");
-		Thread t = new Thread(this::run, "Velo Studio microphone");
+		Thread t = new Thread(this::run, "QRX_ Studio microphone");
 		t.setDaemon(true);
 		t.start();
 	}

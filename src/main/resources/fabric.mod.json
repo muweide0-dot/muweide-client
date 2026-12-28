@@ -2,15 +2,15 @@
 	"schemaVersion": 1,
 	"id": "velo-client",
 	"version": "${version}",
-	"name": "Velo Client",
+	"name": "QRX_ Client",
 	"description": "Cheat-free, anti-cheat-safe all-in-one QoL/performance/server-testing client. Everything you're allowed to have, nothing you're not.",
 	"authors": [
-		"Velo Client Contributors"
+		"QRX_ Client Contributors"
 	],
 	"contact": {
-		"homepage": "https://github.com/velo345/velo-client",
-		"sources": "https://github.com/velo345/velo-client",
-		"issues": "https://github.com/velo345/velo-client/issues"
+		"homepage": "https://github.com/muweide0-dot/muweide-client",
+		"sources": "https://github.com/muweide0-dot/muweide-client",
+		"issues": "https://github.com/muweide0-dot/muweide-client/issues"
 	},
 	"license": "MIT",
 	"icon": "assets/velo-client/icon.png",

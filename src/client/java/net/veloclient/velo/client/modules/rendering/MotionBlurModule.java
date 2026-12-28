@@ -85,7 +85,7 @@ public final class MotionBlurModule extends AbstractModule implements Configurab
 	public String description() {
 		String other = net.veloclient.velo.client.util.ExternalMotionBlur.NAME;
 		return other == null ? super.description()
-				: "You have " + other + " installed, so it does the motion blur. Velo's own blur stays off - remove that mod to use this one.";
+				: "You have " + other + " installed, so it does the motion blur. QRX_'s own blur stays off - remove that mod to use this one.";
 	}
 
 	@Override

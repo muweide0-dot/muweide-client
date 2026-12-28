@@ -137,7 +137,7 @@ public final class HomeSearch {
 	}
 
 	private static HBox row(Entry entry, boolean highlighted, Runnable afterChoose, TextField field, Popup popup) {
-		// The server's own icon (Velo logo until it loads / when it has none) or the profile's icon.
+		// The server's own icon (QRX_ logo until it loads / when it has none) or the profile's icon.
 		javafx.scene.layout.StackPane badge = new javafx.scene.layout.StackPane();
 		badge.setMinSize(32, 32);
 		badge.setPrefSize(32, 32);

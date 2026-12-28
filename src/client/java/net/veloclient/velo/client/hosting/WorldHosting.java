@@ -36,17 +36,17 @@ import java.util.zip.ZipEntry;
 import java.util.zip.ZipOutputStream;
 
 /**
- * Velo+ World Hosting in the game: your singleplayer world for your friends, from anywhere, no port forwarding.
+ * QRX_+ World Hosting in the game: your singleplayer world for your friends, from anywhere, no port forwarding.
  *
- * <p><b>Hosting</b> opens the world to LAN on a local port, makes a backup of it first, registers it with the Velo
+ * <p><b>Hosting</b> opens the world to LAN on a local port, makes a backup of it first, registers it with the QRX_
  * server and keeps a control connection to the relay. Each guest the relay lets in becomes one extra connection from
  * here to the relay, piped to the LAN port - so the guest talks to your world as if they were in your living room.
  *
- * <p><b>Joining</b> (free, no Velo+ needed): asks the server for a ticket, opens a local port on 127.0.0.1 that
+ * <p><b>Joining</b> (free, no QRX_+ needed): asks the server for a ticket, opens a local port on 127.0.0.1 that
  * pipes to the relay, and connects Minecraft to it.
  *
  * <p>Managing members, rules and players runs on your own server with commands; who may connect at all is checked by
- * the Velo server before it hands out a ticket.
+ * the QRX_ server before it hands out a ticket.
  */
 public final class WorldHosting {
 
@@ -69,7 +69,7 @@ public final class WorldHosting {
 	public record Knock(String uuid, String username, long at) {
 	}
 
-	/** This Velo Client's version - the server turns away World Hosting from versions before the relay fixes. */
+	/** This QRX_ Client's version - the server turns away World Hosting from versions before the relay fixes. */
 	private static final String CLIENT = net.fabricmc.loader.api.FabricLoader.getInstance().getModContainer("velo-client")
 			.map(mod -> mod.getMetadata().getVersion().getFriendlyString().replaceAll("\\+.*", "")).orElse("0");
 
@@ -120,7 +120,7 @@ public final class WorldHosting {
 		String base = VeloServerClient.serverBaseUrl();
 		String token = VeloServerClient.sessionToken();
 		if (base == null || token == null) {
-			throw new IllegalStateException("Not connected to the Velo Network yet");
+			throw new IllegalStateException("Not connected to the QRX_ Network yet");
 		}
 		return HttpRequest.newBuilder(URI.create(base + path)).timeout(Duration.ofSeconds(20)).header("Authorization", "Bearer " + token);
 	}
@@ -184,7 +184,7 @@ public final class WorldHosting {
 			return;
 		}
 		if (!net.veloclient.velo.client.namestyle.NameStyles.plus()) {
-			done.accept("Inviting into your world is part of Velo+ (joining is free)");
+			done.accept("Inviting into your world is part of QRX_+ (joining is free)");
 			return;
 		}
 		String name = HostCompat.worldName();
@@ -206,7 +206,7 @@ public final class WorldHosting {
 				lanPort = HostCompat.port();
 			}
 			if (!reachable(lanPort)) {
-				throw new IOException("The world is open to LAN, but not on a port Velo can reach - turn off other world hosting (like Essential's) and try again");
+				throw new IOException("The world is open to LAN, but not on a port QRX_ can reach - turn off other world hosting (like Essential's) and try again");
 			}
 			backup();
 			JsonObject body = new JsonObject();
@@ -305,7 +305,7 @@ public final class WorldHosting {
 				pinger.interrupt();
 			} catch (Exception e) {
 				if (hosting) {
-					lastStatus = "Reconnecting to the Velo relay... (" + e.getMessage() + ")";
+					lastStatus = "Reconnecting to the QRX_ relay... (" + e.getMessage() + ")";
 					VeloClient.LOGGER.debug("World Hosting relay link dropped", e);
 				}
 			}
@@ -559,8 +559,8 @@ public final class WorldHosting {
 	}
 
 	/**
-	 * A partner server the Velo team lists on the title screen and in Discover (joined directly by address).
-	 * {@code online}/{@code players}/{@code max} and the icon come from the Velo server's own ping of it; {@code iconUrl}
+	 * A partner server the QRX_ team lists on the title screen and in Discover (joined directly by address).
+	 * {@code online}/{@code players}/{@code max} and the icon come from the QRX_ server's own ping of it; {@code iconUrl}
 	 * is null when it has none.
 	 */
 	public record Partner(String id, String name, String address, String description, String versions, int accent, boolean online, int players,
@@ -774,7 +774,7 @@ public final class WorldHosting {
 				throw new IOException("The host's game didn't answer - ask them to check that their world is still hosted");
 			} catch (java.net.ConnectException e) {
 				closeQuietly(relay);
-				throw new IOException("Couldn't reach the Velo relay (" + host + ":" + port + ") - a firewall may block it");
+				throw new IOException("Couldn't reach the QRX_ relay (" + host + ":" + port + ") - a firewall may block it");
 			} catch (IOException e) {
 				closeQuietly(relay);
 				throw e;
@@ -796,7 +796,7 @@ public final class WorldHosting {
 		}, done);
 	}
 
-	/** Velo Network events: a friend invited you (Join / Later), or someone knocked on your world (Let in / Decline). */
+	/** QRX_ Network events: a friend invited you (Join / Later), or someone knocked on your world (Let in / Decline). */
 	public static void onEvent(String type, JsonObject data) {
 		MinecraftClient.getInstance().execute(() -> {
 			if (type.equals("world_invite")) {
@@ -851,7 +851,7 @@ public final class WorldHosting {
 
 	/**
 	 * The launcher's "Join" on a hosted world leaves {@code config/pending-world-join.json} and starts the game: once
-	 * the game is signed in to the Velo Network (and not in a world), it joins. Notes older than 10 minutes are dropped.
+	 * the game is signed in to the QRX_ Network (and not in a world), it joins. Notes older than 10 minutes are dropped.
 	 */
 	public static void tickPending() {
 		MinecraftClient client = MinecraftClient.getInstance();

@@ -12,7 +12,7 @@ import java.util.List;
 import java.util.UUID;
 
 /**
- * Draws the emotes' effects ({@link EmoteFx}) and props around emoting players - yours, other Velo players' and the
+ * Draws the emotes' effects ({@link EmoteFx}) and props around emoting players - yours, other QRX_ players' and the
  * previews'. Sprites face the camera (letters stay readable), glowing ones are drawn additively with the {@code eyes}
  * render type, solid ones (smoke, bats, letters...) alpha-blended and full bright; props are textured models attached
  * to the ground in front of the player or to a hand / the head, so they move with the pose.

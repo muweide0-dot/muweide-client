@@ -220,7 +220,7 @@ final class DoctorService {
 		server.createContext("/v1/doctor/learned", exchange -> VeloServerApp.handle(exchange, "POST", ex -> {
 			SessionRegistry.Session session = registry.session(JsonHttp.bearerToken(ex));
 			if (session == null || SessionRegistry.KIND_WEB.equals(session.kind())) {
-				JsonHttp.writeError(ex, 401, "Sign in to the Velo launcher first");
+				JsonHttp.writeError(ex, 401, "Sign in to the QRX_ launcher first");
 				return;
 			}
 			if (limiter.tryAcquire(session.uuid(), "doctor-learned", new RateLimiter.Window(10, 3600_000)) > 0) {
@@ -264,7 +264,7 @@ final class DoctorService {
 
 	private static void admin(HttpServer server, String adminToken, String path, String method, Handler handler) {
 		server.createContext(path, exchange -> VeloServerApp.handle(exchange, method, ex -> {
-			String header = ex.getRequestHeaders().getFirst("X-Velo-Admin-Token");
+			String header = ex.getRequestHeaders().getFirst("X-QRX_-Admin-Token");
 			if (adminToken == null || header == null || !java.security.MessageDigest.isEqual(
 					adminToken.getBytes(StandardCharsets.UTF_8), header.getBytes(StandardCharsets.UTF_8))) {
 				JsonHttp.writeError(ex, 403, "Forbidden");

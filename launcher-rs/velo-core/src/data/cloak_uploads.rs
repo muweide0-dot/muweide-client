@@ -1,4 +1,4 @@
-//! The Locker's cloak tabs on the Velo server (`server/CloakRoutes`): your uploads with their review state
+//! The Locker's cloak tabs on the QRX_ server (`server/CloakRoutes`): your uploads with their review state
 //! ("My Uploads") and the Community gallery. Blocking calls - run them off the UI thread.
 //!
 //! Your own cloaks are matched to their server record by the SHA-256 of the bundle's `texture.png` / `frames.gif`
@@ -62,11 +62,11 @@ pub fn is_own(entry: &CapeEntry) -> bool {
 }
 
 fn base(env: &Env) -> Result<String> {
-    services::base_url(env).ok_or_else(|| anyhow!("Velo Network is turned off in the launcher settings"))
+    services::base_url(env).ok_or_else(|| anyhow!("QRX_ Network is turned off in the launcher settings"))
 }
 
 fn token() -> Result<String> {
-    services::get().session_token().ok_or_else(|| anyhow!("Sign in to Velo Network first"))
+    services::get().session_token().ok_or_else(|| anyhow!("Sign in to QRX_ Network first"))
 }
 
 fn json_answer(mut response: ureq::http::Response<ureq::Body>) -> Result<Value> {
@@ -229,7 +229,7 @@ pub fn status_of<'a>(entry: &CapeEntry, uploads: &'a [Upload]) -> Option<&'a Upl
     uploads.iter().find(|u| u.hash == sha || u.source.as_deref() == Some(sha.as_str()))
 }
 
-/// Loads your uploads and sends the own cloaks the server doesn't have yet (animated ones only with Velo+); renamed
+/// Loads your uploads and sends the own cloaks the server doesn't have yet (animated ones only with QRX_+); renamed
 /// ones get their new name. Returns the fresh list.
 pub fn sync(env: &Env, plus: bool, shared: bool) -> Result<Vec<Upload>> {
     static TRIED: OnceLock<Mutex<std::collections::HashSet<String>>> = OnceLock::new();

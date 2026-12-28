@@ -5,7 +5,7 @@ import net.minecraft.util.Identifier;
 
 /**
  * Whether the server's resource pack restyles or hides the status bars - MCC Island and others hide vanilla's hearts and
- * food by making those sprites see-through or moving them with the pack, depending on the game mode. Velo's Hearts /
+ * food by making those sprites see-through or moving them with the pack, depending on the game mode. QRX_'s Hearts /
  * Hunger modules then step aside, so the server's own HUD wins (bug report 2026-11-20: hearts stayed under MCC's
  * action bar). Decided on every world/dimension change and reload, re-checked every second mid-game (see refresh);
  * only the topmost pack per file counts.
@@ -94,7 +94,7 @@ public final class ServerHudPack {
 			reloadPending = false;
 			checkedWorld = new java.lang.ref.WeakReference<>(world);
 			if (a != armor) {
-				net.veloclient.velo.VeloClient.LOGGER.info("Velo server HUD: armor {} by the server pack", a ? "taken over" : "not touched");
+				net.veloclient.velo.VeloClient.LOGGER.info("QRX_ server HUD: armor {} by the server pack", a ? "taken over" : "not touched");
 			}
 			hearts = h;
 			food = f;
@@ -113,7 +113,7 @@ public final class ServerHudPack {
 		}
 		armorVotes = a != armor ? armorVotes + 1 : 0;
 		if (armorVotes >= 2) {
-			net.veloclient.velo.VeloClient.LOGGER.info("Velo server HUD: armor {} by the server pack (mid-game)", a ? "taken over" : "not touched");
+			net.veloclient.velo.VeloClient.LOGGER.info("QRX_ server HUD: armor {} by the server pack (mid-game)", a ? "taken over" : "not touched");
 			armor = a;
 			armorVotes = 0;
 		}
@@ -127,7 +127,7 @@ public final class ServerHudPack {
 
 	/** Every change of the decision goes to latest.log - to see whether (and why) it flips on a server. */
 	private static void log(String why, boolean h, boolean f) {
-		net.veloclient.velo.VeloClient.LOGGER.info("Velo server HUD: hearts {} / food {} by the server pack ({})",
+		net.veloclient.velo.VeloClient.LOGGER.info("QRX_ server HUD: hearts {} / food {} by the server pack ({})",
 				h ? "taken over" : "not touched", f ? "taken over" : "not touched", why);
 	}
 

@@ -378,7 +378,7 @@ public final class InstanceDetailView {
 
 		Label switchTitle = new Label("SWITCH VERSION");
 		switchTitle.getStyleClass().add("aside-title");
-		Label switchText = new Label("Velo checks every mod first and shows what changes before anything moves.");
+		Label switchText = new Label("QRX_ checks every mod first and shows what changes before anything moves.");
 		switchText.getStyleClass().add("aside-text");
 		switchText.setWrapText(true);
 		javafx.scene.layout.FlowPane chips = new javafx.scene.layout.FlowPane(6, 6);
@@ -509,7 +509,7 @@ public final class InstanceDetailView {
 		};
 		openDetail[0] = projectId -> showProjectDetail(owner, container, instance, theme, kind, folder, projectId, () -> activeBack[0].run());
 
-		// Nothing installed yet (Velo's own jars don't count): open straight on Modrinth so the
+		// Nothing installed yet (QRX_'s own jars don't count): open straight on Modrinth so the
 		// obvious next step - finding something to add - is already on screen.
 		// 2026-11-25 design: the installed list in one glass panel, "Add mods" (Modrinth search, categories, drop zone)
 		// in a second one on the right - the old full-page search is gone.
@@ -680,7 +680,7 @@ public final class InstanceDetailView {
 		return panel;
 	}
 
-	/** Files in the folder a user added themselves (Velo Client and Fabric API are managed by the launcher). */
+	/** Files in the folder a user added themselves (QRX_ Client and Fabric API are managed by the launcher). */
 	private static long userFileCount(Path folder) {
 		try (Stream<Path> stream = Files.list(folder)) {
 			return stream.filter(Files::isRegularFile).map(p -> enabledName(p.getFileName().toString()))
@@ -936,7 +936,7 @@ public final class InstanceDetailView {
 		return new InstalledView(layered, listRefresh[0]);
 	}
 
-	/** The small "BUILT IN" chip with the Velo logo; hovering says what Velo has instead. Null when nothing is built in. */
+	/** The small "BUILT IN" chip with the QRX_ logo; hovering says what QRX_ has instead. Null when nothing is built in. */
 	static Label builtInBadge(String feature) {
 		if (feature == null) {
 			return null;
@@ -945,7 +945,7 @@ public final class InstanceDetailView {
 		Label badge = new Label("BUILT IN", logo);
 		badge.setGraphicTextGap(5);
 		badge.getStyleClass().add("builtin-badge");
-		Tooltip tip = new Tooltip("Velo already has " + feature + " - turn it on in game with Right Shift, no extra mod needed.");
+		Tooltip tip = new Tooltip("QRX_ already has " + feature + " - turn it on in game with Right Shift, no extra mod needed.");
 		tip.setShowDelay(javafx.util.Duration.millis(150));
 		tip.setWrapText(true);
 		tip.setMaxWidth(260);
@@ -1198,7 +1198,7 @@ public final class InstanceDetailView {
 		return isDisabled(fileName) ? fileName.substring(0, fileName.length() - DISABLED_SUFFIX.length()) : fileName;
 	}
 
-	/** Velo Client, Fabric API and the Addons jar are kept up to date by the launcher - never picked, toggled or deleted by hand. */
+	/** QRX_ Client, Fabric API and the Addons jar are kept up to date by the launcher - never picked, toggled or deleted by hand. */
 	private static boolean isManagedFile(InstalledAssetStore.Kind kind, String fileName) {
 		return kind == InstalledAssetStore.Kind.MOD
 				&& (fileName.startsWith("velo-client-") || fileName.startsWith("fabric-api-") || fileName.startsWith("velo-addons-"));
@@ -1370,7 +1370,7 @@ public final class InstanceDetailView {
 		row.getChildren().add(iconView(null, 40));
 
 		VBox info = new VBox(2);
-		Label name = new Label(fileName + (isVeloClient ? "  (Velo Client)" : isFabricApi ? "  (Fabric API - required)" : isAddons ? "  (Addons - managed in the card above)" : "")
+		Label name = new Label(fileName + (isVeloClient ? "  (QRX_ Client)" : isFabricApi ? "  (Fabric API - required)" : isAddons ? "  (Addons - managed in the card above)" : "")
 				+ (disabled ? "  (disabled)" : ""));
 		name.setTextFill(text(theme));
 		Label size = new Label(protectedFile ? sizeOf(file) : sizeOf(file) + "  ·  not on Modrinth");
@@ -1616,8 +1616,8 @@ public final class InstanceDetailView {
 		return root;
 	}
 
-	/** "Built into Velo: World Map" for mods whose feature Velo already has. */
-	/** The small "BUILT IN" chip next to a mod Velo already covers (2026-11: a quiet badge, the details on hover). */
+	/** "Built into QRX_: World Map" for mods whose feature QRX_ already has. */
+	/** The small "BUILT IN" chip next to a mod QRX_ already covers (2026-11: a quiet badge, the details on hover). */
 	private static Label builtinHint(String slug, String title) {
 		return builtInBadge(net.veloclient.launcher.data.VeloBuiltins.featureFor(slug, title));
 	}
@@ -2039,7 +2039,7 @@ public final class InstanceDetailView {
 					}
 					continue;
 				}
-				String why = permission ? "Velo isn't allowed to write to " + folder + "." : String.valueOf(e.getMessage());
+				String why = permission ? "QRX_ isn't allowed to write to " + folder + "." : String.valueOf(e.getMessage());
 				Platform.runLater(() -> {
 					var window = javafx.stage.Window.getWindows().stream().filter(javafx.stage.Window::isShowing).findFirst().orElse(null);
 					error(window instanceof Stage stage ? stage : null, "Couldn't install " + name, why);
@@ -2049,7 +2049,7 @@ public final class InstanceDetailView {
 		}
 	}
 
-	/** Asks (on the FX thread, waiting for the answer) whether Velo may get write access to {@code folder}. */
+	/** Asks (on the FX thread, waiting for the answer) whether QRX_ may get write access to {@code folder}. */
 	private static boolean askForAccess(Path folder, String name) {
 		java.util.concurrent.CompletableFuture<Boolean> answer = new java.util.concurrent.CompletableFuture<>();
 		Runnable ask = () -> {
@@ -2061,8 +2061,8 @@ public final class InstanceDetailView {
 					alert.initOwner(window);
 				}
 				alert.setTitle("Permission needed");
-				alert.setHeaderText("Velo needs permission to install " + name);
-				alert.setContentText("Windows (or another program) doesn't let Velo write to\n" + folder
+				alert.setHeaderText("QRX_ needs permission to install " + name);
+				alert.setContentText("Windows (or another program) doesn't let QRX_ write to\n" + folder
 						+ "\n\nGive access? Your system asks once to confirm, then the install runs again.");
 				DialogStyling.apply(alert);
 				answer.complete(alert.showAndWait().map(b -> b.getButtonData() == ButtonBar.ButtonData.OK_DONE).orElse(false));

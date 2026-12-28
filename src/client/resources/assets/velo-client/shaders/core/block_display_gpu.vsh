@@ -1,6 +1,6 @@
 #version 330
 
-// Velo GPU block displays (GpuBlockDisplays, 26.2 only): vanilla's item vertex shader (core/item) for block display meshes
+// QRX_ GPU block displays (GpuBlockDisplays, 26.2 only): vanilla's item vertex shader (core/item) for block display meshes
 // stored once on the graphics card in their own model space (captured with an identity pose and no light). Per frame only
 // the instances are uploaded, in the texel buffer VeloInstances (RGBA32F), 4 texels per display:
 //   texel 0..2  the display's pose as three rows of an affine matrix (camera-relative, exactly the matrix vanilla's

@@ -1,7 +1,7 @@
 package net.veloclient.velo.client.modules.performance;
 
 /**
- * Velo Turbo - culling for display entities (block / item / text displays, what server spawns are decorated with).
+ * QRX_ Turbo - culling for display entities (block / item / text displays, what server spawns are decorated with).
  * Vanilla only frustum-tests a display when the server gave it a culling size ({@code width} and {@code height}); most
  * plugins leave those at 0, which switches culling OFF - every display was drawn every frame, behind the camera and
  * behind walls too. LuckySMP's spawn (2026-11-21) has 225 block displays and 71 text displays: drawing them was the
@@ -109,7 +109,7 @@ public final class DisplayCulling {
 			return true;
 		}
 		if (PROFILE && (++tested & 0x3FFFF) == 0) {
-			net.veloclient.velo.VeloClient.LOGGER.info("Velo display culling: {} of the last {} untested displays skipped", culled, 0x40000);
+			net.veloclient.velo.VeloClient.LOGGER.info("QRX_ display culling: {} of the last {} untested displays skipped", culled, 0x40000);
 			culled = 0;
 		}
 		double x = display.getX();
@@ -157,7 +157,7 @@ public final class DisplayCulling {
 			return true;
 		}
 		if (PROFILE && (++tested & 0x3FFFF) == 0) {
-			net.veloclient.velo.VeloClient.LOGGER.info("Velo display culling: {} of the last {} untested displays skipped", culled, 0x40000);
+			net.veloclient.velo.VeloClient.LOGGER.info("QRX_ display culling: {} of the last {} untested displays skipped", culled, 0x40000);
 			culled = 0;
 		}
 		double x = display.getX();
@@ -191,7 +191,7 @@ public final class DisplayCulling {
 		return true;
 	}
 
-	// The box around everything the display can draw (null: unknown - never skip it). Velo static displays keep it while
+	// The box around everything the display can draw (null: unknown - never skip it). QRX_ static displays keep it while
 	// the display doesn't change.
 	public static net.minecraft.world.phys.AABB sphereBox(net.minecraft.world.entity.Display display) {
 		float radius = sphereRadius(display);

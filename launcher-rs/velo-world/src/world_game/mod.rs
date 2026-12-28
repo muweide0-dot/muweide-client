@@ -1,4 +1,4 @@
-//! Mirrors `WorldGame`: Velo World, the side-scroller under the Home card. Your own skin, biomes, ores in layers,
+//! Mirrors `WorldGame`: QRX_ World, the side-scroller under the Home card. Your own skin, biomes, ores in layers,
 //! crafting up to Aetherite, three dungeons with puzzles, traps and bosses, the map trader, and party co-op hosted by
 //! the party leader. Split into: this file (state, physics, sims, update), `actions` (mouse, mining, fighting,
 //! items, chests, gates, inventory, trading), `atmosphere` (motes, fog, light), `party` (co-op), `draw`, `save`.

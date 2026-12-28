@@ -64,7 +64,7 @@ public final class MemoryTrim {
 			long start = System.nanoTime();
 			System.gc(); // concurrent (see the class comment) - this thread waits, the game doesn't
 			trimmedUsedMb = (rt.totalMemory() - rt.freeMemory()) >> 20;
-			net.veloclient.velo.VeloClient.LOGGER.info("[Velo] memory trim: heap {} MB -> {} MB committed ({} MB used) in {} ms",
+			net.veloclient.velo.VeloClient.LOGGER.info("[QRX_] memory trim: heap {} MB -> {} MB committed ({} MB used) in {} ms",
 					before >> 20, rt.totalMemory() >> 20, (rt.totalMemory() - rt.freeMemory()) >> 20, (System.nanoTime() - start) / 1_000_000);
 		} catch (Throwable t) {
 			net.veloclient.velo.VeloClient.LOGGER.debug("memory trim failed", t);

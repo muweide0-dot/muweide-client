@@ -1,7 +1,7 @@
 package net.veloclient.velo.client.modules.performance;
 
 /**
- * Velo Turbo - baked world text. Every frame each piece of text in the world (holograms, text displays, name tags'
+ * QRX_ Turbo - baked world text. Every frame each piece of text in the world (holograms, text displays, name tags'
  * sibling features, signs) was walked glyph by glyph: per letter a render type lookup, the glyph's own vertex maths
  * (shadow, bold, italics) and four vertices written through the pose - ~15 % of the render thread at the LuckySMP
  * spawn. The prepared text of an unchanged line is the same object every frame (the prepared-text memo), so it is
@@ -231,7 +231,7 @@ public final class GlyphBake {
 		} catch (Throwable t) {
 			failed = true;
 			SLOTS.clear();
-			net.veloclient.velo.VeloClient.LOGGER.warn("Velo baked text turned itself off for this session", t);
+			net.veloclient.velo.VeloClient.LOGGER.warn("QRX_ baked text turned itself off for this session", t);
 			return false;
 		}
 	}
@@ -363,7 +363,7 @@ public final class GlyphBake {
 		long now = System.nanoTime();
 		if (now - lastLog > 10_000_000_000L) {
 			lastLog = now;
-			net.veloclient.velo.VeloClient.LOGGER.info("Velo baked text: {} baked, {} replayed, {} vanilla draws, {} kept", statBaked, statReplayed, statVanilla, SLOTS.size());
+			net.veloclient.velo.VeloClient.LOGGER.info("QRX_ baked text: {} baked, {} replayed, {} vanilla draws, {} kept", statBaked, statReplayed, statVanilla, SLOTS.size());
 			statBaked = 0;
 			statReplayed = 0;
 			statVanilla = 0;

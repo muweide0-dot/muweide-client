@@ -21,17 +21,17 @@ import java.util.Locale;
 import java.util.Map;
 
 /**
- * The Velo+ features that need the server:
+ * The QRX_+ features that need the server:
  * <ul>
  * <li>Cloud Sync - {@code GET /v1/cloud/backups}, {@code POST /v1/cloud/backups/upload?device=&label=&auto=} (zip body),
  * {@code GET /v1/cloud/backups/file?id=}, {@code POST /v1/cloud/backups/{delete,pin}}</li>
  * <li>Clips Pro share links - {@code POST /v1/clips/upload?title=&seconds=&width=&height=&fps=&trigger=&server=} (MP4 body),
  * {@code POST /v1/clips/thumb?id=} (JPEG body), {@code GET /v1/clips/mine}, {@code POST /v1/clips/{delete,rename}},
  * {@code GET /v1/clips/info?id=}</li>
- * <li>The public share page {@code GET /c/<id>} (served on velo-client.com through nginx) with the video at
+ * <li>The public share page {@code GET /c/<id>} (served on qrx.invalid through nginx) with the video at
  * {@code /c/<id>.mp4} (HTTP ranges, so browsers can seek) and the thumbnail at {@code /c/<id>.jpg}</li>
  * </ul>
- * Making backups, restoring and sharing need Velo+; listing and deleting work for anyone signed in, so a lapsed member
+ * Making backups, restoring and sharing need QRX_+; listing and deleting work for anyone signed in, so a lapsed member
  * can still tidy up.
  */
 final class PlusFeatureRoutes {
@@ -52,7 +52,7 @@ final class PlusFeatureRoutes {
 	private record RenameRequest(String id, String title) {
 	}
 
-	/** {@code client}: the Velo Client version (sent since 0.9.91). */
+	/** {@code client}: the QRX_ Client version (sent since 0.9.91). */
 	private record WorldOpen(String name, String version, Boolean friendsCanJoin, String visibility, String description, Integer maxPlayers,
 			List<Map<String, Object>> mods, String client) {
 	}
@@ -68,7 +68,7 @@ final class PlusFeatureRoutes {
 
 	private static void requireFixedClient(String client) throws ApiError {
 		if (UpdatePolicy.older(client, WORLDS_MIN_CLIENT)) {
-			throw new ApiError(426, "World Hosting needs Velo Client " + WORLDS_MIN_CLIENT + " - update in the Velo launcher (Settings > Updates) and restart the game");
+			throw new ApiError(426, "World Hosting needs QRX_ Client " + WORLDS_MIN_CLIENT + " - update in the QRX_ launcher (Settings > Updates) and restart the game");
 		}
 	}
 
@@ -76,7 +76,7 @@ final class PlusFeatureRoutes {
 	}
 
 	/**
-	 * World Hosting (Velo+ to host, free to join): {@code POST /v1/worlds/{open,close,settings,invite,remove,join}},
+	 * World Hosting (QRX_+ to host, free to join): {@code POST /v1/worlds/{open,close,settings,invite,remove,join}},
 	 * {@code GET /v1/worlds/mine}, {@code GET /v1/worlds/joinable}. The bytes go through {@link WorldHostService}'s relay.
 	 */
 	/** Reports and blocks (set before the routes are registered). */
@@ -466,7 +466,7 @@ final class PlusFeatureRoutes {
 
 		// ---- Clips Pro ----
 		clipService = clips;
-		// Every Velo player can share clips (free: 720p30, fewer, 30 days; Velo+: up to 1080p60, more, longer).
+		// Every QRX_ player can share clips (free: 720p30, fewer, 30 days; QRX_+: up to 1080p60, more, longer).
 		route(server, registry, "/v1/clips/upload", "POST", (ex, s) -> {
 			if (moderation != null) {
 				moderation.check(ModerationService.CLIP, s.uuid());
@@ -648,7 +648,7 @@ final class PlusFeatureRoutes {
 
 	private static void requirePlus(StoreService store, SessionRegistry.Session s) throws ApiError {
 		if (!store.isPlus(s.uuid())) {
-			throw new ApiError(403, "This is part of Velo+");
+			throw new ApiError(403, "This is part of QRX_+");
 		}
 	}
 
@@ -688,7 +688,7 @@ final class PlusFeatureRoutes {
 		}));
 	}
 
-	/** The share page: the video big, who clipped it, copy/download buttons and a nudge to get Velo. */
+	/** The share page: the video big, who clipped it, copy/download buttons and a nudge to get QRX_. */
 	static final class ClipPage {
 
 		private ClipPage() {
@@ -701,9 +701,9 @@ final class PlusFeatureRoutes {
 			String quality = clip.height() > 0 ? clip.height() + "p" + (clip.fps() > 0 ? clip.fps() : "") : "";
 			String length = duration(clip.seconds());
 			String date = DateTimeFormatter.ofPattern("d MMM yyyy", Locale.ENGLISH).format(Instant.ofEpochMilli(clip.createdAt()).atZone(ZoneOffset.UTC));
-			String description = length + " clip by " + clip.username() + (quality.isEmpty() ? "" : " · " + quality) + " · Velo Client";
+			String description = length + " clip by " + clip.username() + (quality.isEmpty() ? "" : " · " + quality) + " · QRX_ Client";
 			StringBuilder meta = new StringBuilder();
-			meta.append(tag("og:type", "video.other")).append(tag("og:site_name", "Velo Client")).append(tag("og:title", clip.title()))
+			meta.append(tag("og:type", "video.other")).append(tag("og:site_name", "QRX_ Client")).append(tag("og:title", clip.title()))
 					.append(tag("og:description", description)).append(tag("og:url", page)).append(tag("og:image", image))
 					.append(tag("og:video", video)).append(tag("og:video:secure_url", video)).append(tag("og:video:type", "video/mp4"));
 			if (clip.width() > 0) {
@@ -716,7 +716,7 @@ final class PlusFeatureRoutes {
 				chips += chip("Kept until " + DateTimeFormatter.ofPattern("d MMM yyyy", Locale.ENGLISH)
 						.format(Instant.ofEpochMilli(service.expiresAt(clip)).atZone(ZoneOffset.UTC)));
 			}
-			return HEAD.replace("{{title}}", esc(clip.title()) + " · Velo Client").replace("{{description}}", esc(description))
+			return HEAD.replace("{{title}}", esc(clip.title()) + " · QRX_ Client").replace("{{description}}", esc(description))
 					.replace("{{meta}}", meta.toString()).replace("{{canonical}}", esc(page))
 					+ """
 					<main class="wrap">
@@ -724,7 +724,7 @@ final class PlusFeatureRoutes {
 					  <section class="info">
 					    <div class="who">
 					      <img class="head" src="/v1/skins/{{uuid}}/head.png" width="48" height="48" alt="">
-					      <div><h1>{{titleText}}</h1><p class="by">Clipped by <b>{{user}}</b> with Velo Client</p></div>
+					      <div><h1>{{titleText}}</h1><p class="by">Clipped by <b>{{user}}</b> with QRX_ Client</p></div>
 					    </div>
 					    <div class="chips">{{chips}}</div>
 					    <div class="actions">
@@ -736,7 +736,7 @@ final class PlusFeatureRoutes {
 					  <dialog id="report-dialog">
 					    <form method="dialog" id="report-form">
 					      <h2>Report this clip</h2>
-					      <p class="by">Velo staff look at every report. Clips that break the rules are removed.</p>
+					      <p class="by">QRX_ staff look at every report. Clips that break the rules are removed.</p>
 					      <select name="category" required>
 					        <option value="inappropriate">Inappropriate or NSFW</option><option value="harassment">Harassment or hate</option>
 					        <option value="cheating">Shows cheating</option><option value="scam">Scam or phishing</option>
@@ -749,8 +749,8 @@ final class PlusFeatureRoutes {
 					  </dialog>
 					  <aside class="cta">
 					    <div><span class="pill">CLIPS PRO</span><h2>The last five minutes, always saved.</h2>
-					    <p>Velo Client keeps a replay buffer at 1080p60, clips your kills and wins on its own and turns them into links like this one.</p></div>
-					    <a class="btn primary big" href="/download">Get Velo Client - free</a>
+					    <p>QRX_ Client keeps a replay buffer at 1080p60, clips your kills and wins on its own and turns them into links like this one.</p></div>
+					    <a class="btn primary big" href="/download">Get QRX_ Client - free</a>
 					  </aside>
 					</main>
 					<script src="/assets/clip.js" defer></script>
@@ -762,11 +762,11 @@ final class PlusFeatureRoutes {
 		}
 
 		static String missing(String siteUrl) {
-			return HEAD.replace("{{title}}", "Clip not found · Velo Client").replace("{{description}}", "This clip was deleted or never existed.")
+			return HEAD.replace("{{title}}", "Clip not found · QRX_ Client").replace("{{description}}", "This clip was deleted or never existed.")
 					.replace("{{meta}}", "<meta name=\"robots\" content=\"noindex\">\n").replace("{{canonical}}", esc(siteUrl))
 					+ """
 					<main class="wrap gone"><h1>This clip is gone.</h1><p>It was deleted, or the link is wrong.</p>
-					<a class="btn primary big" href="/">Go to velo-client.com</a></main></body></html>
+					<a class="btn primary big" href="/">Go to qrx.invalid</a></main></body></html>
 					""";
 		}
 
@@ -857,7 +857,7 @@ final class PlusFeatureRoutes {
 				@media (max-width: 720px) { .info { grid-template-columns: 1fr; } .actions .btn { flex: 1; } .cta { flex-direction: column; align-items: stretch; text-align: left; } .player { border-radius: 14px; } }
 				</style>
 				</head><body>
-				<header><a class="brand" href="/"><img src="/assets/logo.png" alt="">Velo Client</a><a class="btn" href="/download">Download</a></header>
+				<header><a class="brand" href="/"><img src="/assets/logo.png" alt="">QRX_ Client</a><a class="btn" href="/download">Download</a></header>
 				""";
 	}
 }

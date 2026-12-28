@@ -1,6 +1,6 @@
 #version 330
 
-// Velo Turbo GPU text (GpuTextMeshes): vanilla's core/text_background vertex shader with the pose applied on the GPU
+// QRX_ Turbo GPU text (GpuTextMeshes): vanilla's core/text_background vertex shader with the pose applied on the GPU
 // (ModelViewMat = view * pose, TextureMat = pose for the fog distances) - see text_mesh.vsh.
 
 #ifndef IS_SEE_THROUGH

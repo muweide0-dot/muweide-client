@@ -16,7 +16,7 @@ import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
 /**
- * Server mappings (github.com/velo345/server-mappings, served by the Velo Library): which server an address belongs
+ * Server mappings (github.com/muweide0-dot/server-mappings, served by the QRX_ Library): which server an address belongs
  * to, with its name, logo and Discord texts. Looked up once per address in the background (cached 30 minutes, misses
  * 10 minutes) - the presence loop never waits on the network.
  */
@@ -51,7 +51,7 @@ final class ServerMappingsClient {
 
 	private static void fetch(String key) {
 		try {
-			HttpResponse<String> r = HTTP.send(HttpRequest.newBuilder(URI.create("https://velo-client.com/v2/servers/lookup?address="
+			HttpResponse<String> r = HTTP.send(HttpRequest.newBuilder(URI.create("https://qrx.invalid/v2/servers/lookup?address="
 					+ URLEncoder.encode(key, StandardCharsets.UTF_8))).header("User-Agent", "VeloClient").timeout(Duration.ofSeconds(8)).GET().build(),
 					HttpResponse.BodyHandlers.ofString());
 			if (r.statusCode() == 404) {

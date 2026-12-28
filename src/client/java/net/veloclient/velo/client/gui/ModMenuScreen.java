@@ -30,9 +30,9 @@ import java.util.Locale;
 import java.util.function.BooleanSupplier;
 
 /**
- * The Velo menu (R-Shift), 0.9.8 layout:
+ * The QRX_ menu (R-Shift), 0.9.8 layout:
  * <ul>
- * <li>an icon rail on the left: Modules, Addons (only when installed), then everything else Velo has (Locker, Skins, Friends, Clips,
+ * <li>an icon rail on the left: Modules, Addons (only when installed), then everything else QRX_ has (Locker, Skins, Friends, Clips,
  * Fight Recap, World Map, Waypoints, Background Queue, Schematics) and Settings, Redstone Mode and Profiles at the
  * bottom - names show on hover;</li>
  * <li>on top: the profile you're on (click to switch), search, and Edit HUD as the page's one big button;</li>
@@ -85,7 +85,7 @@ public final class ModMenuScreen extends VeloWindow implements ModuleConfigScree
 	}
 
 	public ModMenuScreen() {
-		super(Text.literal("Velo Client"), 840, 520);
+		super(Text.literal("QRX_ Client"), 840, 520);
 	}
 
 	/** The menu on Modules or Addons (the one-window menu's rail opens it like this). */

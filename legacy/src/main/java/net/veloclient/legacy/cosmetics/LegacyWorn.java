@@ -15,7 +15,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
-/** What one player wears: yours from the Locker's config files (shared with the launcher), others' from Velo Network. */
+/** What one player wears: yours from the Locker's config files (shared with the launcher), others' from QRX_ Network. */
 public final class LegacyWorn {
 
 	public record Item(String id, int color, int offset, int depth) {

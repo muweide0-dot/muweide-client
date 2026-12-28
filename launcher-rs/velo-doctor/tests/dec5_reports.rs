@@ -1,9 +1,9 @@
 //! Player reports of 2026-12-01..05, rebuilt from their crash reports and logs (stack lines as sent, everything
-//! personal left out). Modrinth and Velo's server are stubs, no network.
-//! - VELO-269: Hydrogen's resolution scaling -> depth texture size mismatch; Dynamic FPS was blamed and turned off.
-//! - VELO-251: a mixin handler of meteor-client failing verification inside Sodium's class; Sodium was blamed.
-//! - VELO-248: Riptide Outside Water's redirect fails while Velo's block-state warm-up loads the class; Velo was blamed.
-//! - VELO-267/273/275: games that froze in the font walk and were closed got the title of an older, harmless ERROR.
+//! personal left out). Modrinth and QRX_'s server are stubs, no network.
+//! - QRX_-269: Hydrogen's resolution scaling -> depth texture size mismatch; Dynamic FPS was blamed and turned off.
+//! - QRX_-251: a mixin handler of meteor-client failing verification inside Sodium's class; Sodium was blamed.
+//! - QRX_-248: Riptide Outside Water's redirect fails while QRX_'s block-state warm-up loads the class; QRX_ was blamed.
+//! - QRX_-267/273/275: games that froze in the font walk and were closed got the title of an older, harmless ERROR.
 
 use serde_json::{json, Value};
 use std::io::Write;
@@ -176,7 +176,7 @@ Caused by: java.lang.ExceptionInInitializerError: Exception java.lang.BootstrapM
 \tat knot//net.minecraft.class_1802.<clinit>(class_1802.java:1469)
 ";
 
-const RIPTIDE_LOG: &str = "[19:05:08] [main/WARN]: [Velo] parallel block state caches failed - computing them one by one
+const RIPTIDE_LOG: &str = "[19:05:08] [main/WARN]: [QRX_] parallel block state caches failed - computing them one by one
 java.util.concurrent.CompletionException: java.lang.BootstrapMethodError
 \tat knot//net.veloclient.velo.client.modules.performance.ParallelBlockStates.flush(ParallelBlockStates.java:70)
 Caused by: org.spongepowered.asm.mixin.injection.throwables.InjectionError: Critical injection failure: Redirector empty2(Lnet/minecraft/class_1657;)Z in riptide_outside_water.mixins.json:TridentItemMixin from mod riptide_outside_water failed injection check, (0/1) succeeded. Scanned 0 target(s). No refMap loaded.
@@ -204,7 +204,7 @@ const FREEZE_LOG: &str = "[00:06:28] [Render thread/ERROR]: Couldn't load pack m
 com.google.gson.JsonParseException: No key pack_format in MapLike[{\"description\":\"pack\",\"min_format\":84,\"max_format\":88}]
 \tat knot/com.mojang.serialization.DataResult$Error.getOrThrow(DataResult.java:287)
 [00:06:44] [Render thread/INFO]: Sound engine started
-[00:06:48] [velo-freeze-watchdog/WARN]: Velo freeze watchdog: the game hasn't drawn a frame or ticked for 10 s - where every thread is (render thread first):
+[00:06:48] [velo-freeze-watchdog/WARN]: QRX_ freeze watchdog: the game hasn't drawn a frame or ticked for 10 s - where every thread is (render thread first):
 \"Render thread\" RUNNABLE
 \tat knot//net.minecraft.class_377.method_57035(class_377.java:82)
 \tat knot//net.minecraft.class_377$$Lambda/0x00000000a4d2b600.accept(Unknown Source)

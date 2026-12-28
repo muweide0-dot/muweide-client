@@ -48,7 +48,7 @@ public final class ChatTweaksModule extends AbstractModule implements Configurab
 		return m != null && m.stack;
 	}
 
-	/** The Velo logo in front of Velo players' names in chat (off by default). */
+	/** The QRX_ logo in front of QRX_ players' names in chat (off by default). */
 	public static boolean badgeInChat() {
 		ChatTweaksModule m = instance;
 		return m != null && m.badgeInChat;
@@ -104,7 +104,7 @@ public final class ChatTweaksModule extends AbstractModule implements Configurab
 				new ConfigField.ToggleField("Stack Repeated Messages (5x)", () -> stack, v -> stack = v),
 				new ConfigField.ToggleField("Stack Even With Messages Between", () -> stackAnywhere, v -> stackAnywhere = v),
 				new ConfigField.ChoiceField("Timestamps", TIME_FORMATS, () -> timestamps, v -> timestamps = v),
-				new ConfigField.ToggleField("Velo Logo Before Names", () -> badgeInChat, v -> badgeInChat = v),
+				new ConfigField.ToggleField("QRX_ Logo Before Names", () -> badgeInChat, v -> badgeInChat = v),
 				new ConfigField.ToggleField("Highlight My Name", () -> mentions, v -> mentions = v),
 				new ConfigField.ToggleField("Sound When Mentioned", () -> mentionSound, v -> mentionSound = v),
 				new ConfigField.TextField("Hide Messages With", "e.g. joined the lobby, [AD]", () -> hidden, v -> hidden = v == null ? "" : v),

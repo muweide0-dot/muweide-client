@@ -126,7 +126,7 @@ public final class EntityPreviewWidget extends ClickableWidget {
 
 	/**
 	 * The local player as a small doll inside (x1, y1)-(x2, y2) in GUI coordinates (HUD Mini Player): the same pipeline as
-	 * this preview, so skin, armour and every Velo cosmetic show exactly as in-world. The box is mapped through the current
+	 * this preview, so skin, armour and every QRX_ cosmetic show exactly as in-world. The box is mapped through the current
 	 * pose by hand, since the entity is a picture-in-picture element that ignores it (scaled HUD elements).
 	 */
 	/** How much of the player's real head tilt (looking up / down) the doll copies, 0..1 - Mini Player's "Head Tilt". */
@@ -157,7 +157,7 @@ public final class EntityPreviewWidget extends ClickableWidget {
 		y2 = Math.round(b.y);
 		//?}
 		// A HUD element scaled or squeezed to nothing (or a tiny window) gives an empty or inverted box; the picture-in-
-		// picture texture is made from it and a negative size crashes the game with OpenGL error 1281 (VELO-232).
+		// picture texture is made from it and a negative size crashes the game with OpenGL error 1281 (QRX_-232).
 		if (x2 - x1 < 2 || y2 - y1 < 2) {
 			return;
 		}
@@ -276,7 +276,7 @@ public final class EntityPreviewWidget extends ClickableWidget {
 		int x2 = getX() + getWidth() - 4;
 		int y2 = getY() + getHeight() - 4;
 		int size = Math.round(Math.min(getWidth(), getHeight()) * 2 / 5f * zoom);
-		// The entity is drawn as its own picture-in-picture element, which ignores the GUI pose: map the box (dense Velo
+		// The entity is drawn as its own picture-in-picture element, which ignores the GUI pose: map the box (dense QRX_
 		// windows, the window open animation) by hand.
 		//? if >=1.21.5 {
 		var pose = context.getMatrices();
@@ -289,7 +289,7 @@ public final class EntityPreviewWidget extends ClickableWidget {
 		y2 = Math.round(b.y);
 		//?}
 		if (x2 - x1 < 2 || y2 - y1 < 2) {
-			return;   // too small a window: an empty or inverted box would make a negative-size texture (VELO-232)
+			return;   // too small a window: an empty or inverted box would make a negative-size texture (QRX_-232)
 		}
 
 		if (player == null) {
@@ -368,7 +368,7 @@ public final class EntityPreviewWidget extends ClickableWidget {
 	/**
 	 * A Store card's pose (Walk, Fly, Glide, Sneak, Swim) is the whole preview's pose, not only the wings': the body
 	 * crouches, swims, glides or swings its legs while the wings move to match. Until 2026-11 only the wings changed,
-	 * so a different pose looked like "the character stays the same" (VELO-205).
+	 * so a different pose looked like "the character stays the same" (QRX_-205).
 	 */
 	private static void showcasePose(EntityRenderState state, net.veloclient.velo.client.cosmetics.wings.WingsPreview.Tag tag) {
 		if (posed && state instanceof LivingEntityRenderState living) {
@@ -468,7 +468,7 @@ public final class EntityPreviewWidget extends ClickableWidget {
 		context.entity(state, (float) size, position, worldRotation, tilt, x1, y1, x2, y2);
 	}
 
-	// A Store card's pose is the whole preview's pose, not only the wings' (VELO-205) - see the other version's copy.
+	// A Store card's pose is the whole preview's pose, not only the wings' (QRX_-205) - see the other version's copy.
 	private static void showcasePose(EntityRenderState state, net.veloclient.velo.client.cosmetics.wings.WingsPreview.Tag tag) {
 		if (posed && state instanceof LivingEntityRenderState living) {
 			living.walkAnimationPos = walkPos;

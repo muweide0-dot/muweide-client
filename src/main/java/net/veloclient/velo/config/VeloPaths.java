@@ -48,7 +48,7 @@ public final class VeloPaths {
 	/** The Minecraft account (dashless uuid) the per-account files belong to; null = none known yet. */
 	private static volatile String account = normalize(System.getProperty("velo.account"));
 
-	/** The Velo launcher passes {@code -Dvelo.account}; other launchers get it from the game session at start. */
+	/** The QRX_ launcher passes {@code -Dvelo.account}; other launchers get it from the game session at start. */
 	public static void setAccount(String uuid) {
 		account = normalize(uuid);
 	}
@@ -136,7 +136,7 @@ public final class VeloPaths {
 			try {
 				Files.createDirectories(dir);
 			} catch (IOException e) {
-				throw new RuntimeException("Failed to create Velo Client directory: " + dir, e);
+				throw new RuntimeException("Failed to create QRX_ Client directory: " + dir, e);
 			}
 		}
 	}

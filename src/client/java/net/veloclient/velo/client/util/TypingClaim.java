@@ -2,7 +2,7 @@ package net.veloclient.velo.client.util;
 
 /**
  * 26.3 (SDL3) only delivers typed text while someone has switched text input on - vanilla does that for its own text fields
- * only. Velo's screens that take typing without one (the R-Shift search: "type anywhere", the windows' own fields) got no
+ * only. QRX_'s screens that take typing without one (the R-Shift search: "type anywhere", the windows' own fields) got no
  * letters at all on Windows, where SDL is strict about it (2026-11-28: "search bar on windows doesn't work in R-Shift").
  * They claim text input while they're open. Elsewhere (GLFW) characters always arrive: nothing to do.
  */

@@ -9,7 +9,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 *///?}
 
 /**
- * Velo Turbo GPU text, the taking side (see {@link net.veloclient.velo.client.modules.performance.GpuTextMeshes}): text
+ * QRX_ Turbo GPU text, the taking side (see {@link net.veloclient.velo.client.modules.performance.GpuTextMeshes}): text
  * blocks with a GPU mesh are taken out of the group before vanilla lays out, poses and writes their letters.
  */
 //? if >=26.2 {

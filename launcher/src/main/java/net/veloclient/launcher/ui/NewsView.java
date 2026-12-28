@@ -146,7 +146,7 @@ public final class NewsView {
 		StackPane.setAlignment(text, Pos.BOTTOM_LEFT);
 		text.setMaxHeight(javafx.scene.layout.Region.USE_PREF_SIZE);
 		StackPane card = new StackPane(cover, shade, text);
-		// no-motion: the card grew on hover past the clip of the column it sits in (VELO-182)
+		// no-motion: the card grew on hover past the clip of the column it sits in (QRX_-182)
 		card.getStyleClass().addAll("tile", "motion-card", "no-motion");
 		card.setMinHeight(150);
 		card.setOnMouseClicked(e -> onOpen.accept(post));
@@ -224,7 +224,7 @@ public final class NewsView {
 		boolean owner = NewsUi.bool(feed, "owner");
 		Label title = new Label("News");
 		title.getStyleClass().add("page-title");
-		Label sub = new Label("What's new in Velo Client - and your say in what comes next.");
+		Label sub = new Label("What's new in QRX_ Client - and your say in what comes next.");
 		sub.getStyleClass().add("page-subtitle");
 		VBox titles = new VBox(2, title, sub);
 		titles.setMinWidth(0);

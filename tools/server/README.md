@@ -1,19 +1,19 @@
-# Velo on the production server
+# QRX_ on the production server
 
 Production runs on the shared Debian 12 server (`ssh velo-new`). FlipSMP lives there too
 (`/home/pwjzns/flipsmp`, Docker) and its **Caddy container owns ports 80/443** - never bind anything
 public on them or recreate those containers.
 
 ```
-browser ─TLS─> Caddy (Docker, Let's Encrypt) ─> nginx 172.18.0.1:8080 ─┬─> /var/www/velo-client.com (website)
+browser ─TLS─> Caddy (Docker, Let's Encrypt) ─> nginx 172.18.0.1:8080 ─┬─> /var/www/qrx.invalid (website)
                                                                         ├─> 127.0.0.1:8787 velo-server (API, /v1)
                                                                         └─> 127.0.0.1:8790 velo-panel
-old server: client.asteriasmp.net ─> https://api.velo-client.com (pre-0.9.8 clients, while it's online)
+old server: client.asteriasmp.net ─> https://api.qrx.invalid (pre-0.9.8 clients, while it's online)
 ```
 
 | Piece | Where |
 |---|---|
-| Caddy block for the Velo hosts | `caddy/velo.caddy`, appended to `/home/pwjzns/flipsmp/Caddyfile` |
+| Caddy block for the QRX_ hosts | `caddy/velo.caddy`, appended to `/home/pwjzns/flipsmp/Caddyfile` |
 | nginx | `nginx/velo.conf` + `nginx/snippets/` → `/etc/nginx/conf.d/`, `/etc/nginx/snippets/` |
 | Services | `systemd/` → `velo-server`, `velo-bot`, `velo-panel`, `velo-backup.timer`, `velo-firewall` |
 | Files | `/opt/velo/{server,bot,panel,backups}`, secrets in `/etc/velo/*.env` (root, 600) |
@@ -26,7 +26,7 @@ old server: client.asteriasmp.net ─> https://api.velo-client.com (pre-0.9.8 cl
 - **Server / bot / panel jar:** `./gradlew :server:shadowJar` (or `:bot:` / `:panel:`), then
   `scp <jar> velo-new:/opt/velo/<server|bot|panel>/` → `chown root:velo`, `chmod 640`, restart the service
   (or use the panel's Server page).
-- **Logs, restarts, files, backups:** https://panel.velo-client.com (password + authenticator code).
+- **Logs, restarts, files, backups:** https://panel.qrx.invalid (password + authenticator code).
 - **Backups:** nightly at ~04:20 into `/opt/velo/backups`, 14 days kept; "Start" on `velo-backup` in the panel runs one now.
 
 ## Gotchas

@@ -13,7 +13,7 @@ import net.minecraft.text.StyleSpriteSource;
 *///?}
 
 /**
- * Makes every Velo menu render in Inter instead of the blocky vanilla pixel font, and keeps the
+ * Makes every QRX_ menu render in Inter instead of the blocky vanilla pixel font, and keeps the
  * custom fonts crisp.
  *
  * Why per-scale fonts: vanilla samples glyph atlases with NEAREST filtering, so a TTF rasterized
@@ -22,9 +22,9 @@ import net.minecraft.text.StyleSpriteSource;
  * ({@code ui_1..ui_6}, oversample = scale), and lookups pick the one whose texels map 1:1 onto
  * screen pixels.
  *
- * Scope: Velo's own font ids are always remapped; the vanilla default font only while a Velo
+ * Scope: QRX_'s own font ids are always remapped; the vanilla default font only while a QRX_
  * screen (or the themed title screen) is open, and never while the in-game HUD draws underneath
- * it (chat, hotbar and Velo's HUD modules keep their usual look). Glyph lookup happens when text
+ * it (chat, hotbar and QRX_'s HUD modules keep their usual look). Glyph lookup happens when text
  * is drawn/measured (GuiRenderState prepares text eagerly), so a simple flag is exact.
  */
 public final class VeloFonts {
@@ -37,7 +37,7 @@ public final class VeloFonts {
 
 	//? if <26.1 {
 	private static final StyleSpriteSource[] UI = fonts("ui", MAX_HUD_SCALE);
-	// 2026-11-24: Velo's menus are drawn in Geist (the HUD and Name Styles keep Inter through "ui")
+	// 2026-11-24: QRX_'s menus are drawn in Geist (the HUD and Name Styles keep Inter through "ui")
 	private static final StyleSpriteSource[] MENU = fonts("menu");
 	private static final StyleSpriteSource[] MENU_BOLD = fonts("menu_bold");
 	private static final StyleSpriteSource[] MENU_TITLE = fonts("menu_title");
@@ -68,10 +68,10 @@ public final class VeloFonts {
 
 	private static int hudDepth;
 
-	// Font health (2026-11-08): on some Windows PCs Velo's TrueType fonts never load and every Velo menu - the title
-	// screen first - showed no text at all. The title screen measures "iiiiiiii" against "WWWWWWWW" in Velo's font every
-	// couple of seconds; when they come out the same (the missing-glyph box) or empty, Velo menus use Minecraft's own font
-	// until a later check (after a resource reload) finds Velo's fonts working.
+	// Font health (2026-11-08): on some Windows PCs QRX_'s TrueType fonts never load and every QRX_ menu - the title
+	// screen first - showed no text at all. The title screen measures "iiiiiiii" against "WWWWWWWW" in QRX_'s font every
+	// couple of seconds; when they come out the same (the missing-glyph box) or empty, QRX_ menus use Minecraft's own font
+	// until a later check (after a resource reload) finds QRX_'s fonts working.
 	private static volatile boolean broken;
 	private static boolean checking;
 	private static long lastCheckNanos;
@@ -81,7 +81,7 @@ public final class VeloFonts {
 		return System.nanoTime() - lastCheckNanos > 2_000_000_000L;
 	}
 
-	/** Measure with Velo's fonts active (even when they were found broken), then {@link #endHealthCheck}. */
+	/** Measure with QRX_'s fonts active (even when they were found broken), then {@link #endHealthCheck}. */
 	public static void beginHealthCheck() {
 		checking = true;
 	}
@@ -92,8 +92,8 @@ public final class VeloFonts {
 		boolean bad = narrowWidth <= 0 || wideWidth <= 0 || narrowWidth >= wideWidth;
 		if (bad != broken) {
 			org.slf4j.LoggerFactory.getLogger("velo-client").warn(bad
-					? "Velo's fonts didn't load (iiiiiiii = " + narrowWidth + " px, WWWWWWWW = " + wideWidth + " px) - Velo menus use Minecraft's font"
-					: "Velo's fonts work again");
+					? "QRX_'s fonts didn't load (iiiiiiii = " + narrowWidth + " px, WWWWWWWW = " + wideWidth + " px) - QRX_ menus use Minecraft's font"
+					: "QRX_'s fonts work again");
 		}
 		broken = bad;
 	}
@@ -111,7 +111,7 @@ public final class VeloFonts {
 	private VeloFonts() {
 	}
 
-	/** In-game HUD rendering brackets itself with these so it keeps the vanilla font under a Velo menu. */
+	/** In-game HUD rendering brackets itself with these so it keeps the vanilla font under a QRX_ menu. */
 	public static void beginHud() {
 		hudDepth++;
 	}
@@ -131,7 +131,7 @@ public final class VeloFonts {
 				|| screen instanceof GameMenuScreen && VeloScreens.pause();
 	}
 
-	/** Vanilla's own screens under the title screen (create world, options...): one font with Velo's menus around them. */
+	/** Vanilla's own screens under the title screen (create world, options...): one font with QRX_'s menus around them. */
 	private static boolean underTitle(Screen screen) {
 		//? if <26.1 {
 		boolean inWorld = net.minecraft.client.MinecraftClient.getInstance().world != null;
@@ -144,7 +144,7 @@ public final class VeloFonts {
 	/**
 	 * Which glyphs {@link #remap} hands out right now (menu font swap, atlas scale, broken-font fallback). Every cache
 	 * of measured or prepared text must keep this with its entry: the same string has another width and other letters
-	 * inside a Velo menu than in the inventory (stack counts sat outside their slot when it was left out).
+	 * inside a QRX_ menu than in the inventory (stack counts sat outside their slot when it was left out).
 	 */
 	public static int contextKey() {
 		int swap = menuScope() ? (modsShareScreen() ? 2 : 1) : 0;
@@ -153,7 +153,7 @@ public final class VeloFonts {
 
 	/**
 	 * Title and pause menu: other mods (Essential...) put their own buttons there, sized for the vanilla font - their
-	 * text keeps Inter's metrics (Geist is a bit taller and got cut off). Velo's own windows use Geist.
+	 * text keeps Inter's metrics (Geist is a bit taller and got cut off). QRX_'s own windows use Geist.
 	 */
 	private static boolean modsShareScreen() {
 		Screen screen = ClientCompat.currentScreen();
@@ -177,7 +177,7 @@ public final class VeloFonts {
 	}
 
 	private static int scaleIndex() {
-		// A dense Velo window draws at a finer scale - its text uses that scale's atlas (the HUD under it keeps the real one).
+		// A dense QRX_ window draws at a finer scale - its text uses that scale's atlas (the HUD under it keeps the real one).
 		int scale = hudDepth == 0 && net.veloclient.velo.client.gui.window.DenseGui.active()
 				? net.veloclient.velo.client.gui.window.DenseGui.effectiveScale() : ClientCompat.guiScale();
 		return Math.max(1, Math.min(MAX_SCALE, scale)) - 1;

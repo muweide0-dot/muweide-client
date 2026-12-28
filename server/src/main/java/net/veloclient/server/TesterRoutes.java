@@ -18,7 +18,7 @@ import java.util.Map;
  * {@code POST /v1/tester/event} - signed in, testers and owners only</li>
  * <li>{@code GET /v1/tester/overview} - owners: who downloaded, launched, played and tested what</li>
  * <li>{@code POST /v1/admin/tester/file?version=&name=}, {@code POST /v1/admin/tester/notes?version=} - CI
- * ({@code X-Velo-Tester-Token}, or the admin token)</li>
+ * ({@code X-QRX_-Tester-Token}, or the admin token)</li>
  * <li>{@code POST /v1/admin/tester/sync} {@code {"discordIds": [...]}} - the bot (admin token)</li>
  * </ul>
  */
@@ -219,7 +219,7 @@ final class TesterRoutes {
 			}
 			long until = System.currentTimeMillis() + 24 * 3600_000L;
 			String token = sign(adminToken, t.uuid + ":" + until);
-			String base = "https://api.velo-client.com/v1/tester/get?t=" + token + "&os=";
+			String base = "https://api.qrx.invalid/v1/tester/get?t=" + token + "&os=";
 			Map<String, Object> links = new java.util.LinkedHashMap<>();
 			for (String os : List.of("windows", "mac-arm", "mac-intel", "linux-deb", "linux-tar")) {
 				if (tester.newestInstaller(os) != null) {
@@ -240,7 +240,7 @@ final class TesterRoutes {
 			Map<String, String> q = StoreRoutes.query(ex);
 			String uuid = verify(adminToken, q.get("t"));
 			if (uuid == null || !tester.isTester(uuid)) {
-				JsonHttp.writeError(ex, 403, "This download link has expired - type /tester in the Velo Discord for a new one.");
+				JsonHttp.writeError(ex, 403, "This download link has expired - type /tester in the QRX_ Discord for a new one.");
 				return;
 			}
 			java.nio.file.Path file = tester.newestInstaller(q.get("os"));
@@ -287,8 +287,8 @@ final class TesterRoutes {
 	/** CI / bot: the admin token, or (when given) the tester upload token that can only upload builds. */
 	private static void upload(HttpServer server, String adminToken, String uploadToken, String path, Plain handler) {
 		server.createContext(path, exchange -> VeloServerApp.handle(exchange, "POST", ex -> {
-			String admin = ex.getRequestHeaders().getFirst("X-Velo-Admin-Token");
-			String upload = ex.getRequestHeaders().getFirst("X-Velo-Tester-Token");
+			String admin = ex.getRequestHeaders().getFirst("X-QRX_-Admin-Token");
+			String upload = ex.getRequestHeaders().getFirst("X-QRX_-Tester-Token");
 			boolean ok = matches(adminToken, admin) || matches(uploadToken, upload);
 			if (!ok) {
 				JsonHttp.writeError(ex, 403, "Forbidden");

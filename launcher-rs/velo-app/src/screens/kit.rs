@@ -80,7 +80,7 @@ pub fn spinner(ui: &mut Ui, size: f64) -> NodeId {
     holder
 }
 
-/// `CosmeticUi.coin(size)`: the Velo Coin, the one coin art everywhere.
+/// `CosmeticUi.coin(size)`: the QRX_ Coin, the one coin art everywhere.
 pub fn coin(ui: &mut Ui, size: f64) -> NodeId {
     let view = coin_image(ui, size);
     let coin = ui.stack(&[view]);

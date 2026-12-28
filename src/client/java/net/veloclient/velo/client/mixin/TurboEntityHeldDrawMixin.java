@@ -13,7 +13,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 *///?}
 
 /**
- * Velo Turbo GPU item meshes, the drawing side: right after vanilla drew an item group (same phase, same targets), and
+ * QRX_ Turbo GPU item meshes, the drawing side: right after vanilla drew an item group (same phase, same targets), and
  * at the end of the feature pass for anything a group didn't draw.
  */
 //? if >=26.2 && <26.3 {

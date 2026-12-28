@@ -17,7 +17,7 @@ import java.util.List;
 import java.util.Locale;
 
 /**
- * Velo Coins: buy a coin pack (real payment through Tebex, opened in the browser) on the left,
+ * QRX_ Coins: buy a coin pack (real payment through Tebex, opened in the browser) on the left,
  * earn free coins on the right (daily reward with streak, today's quests, rewarded ads). The
  * server owns every number shown here; this screen only displays and asks.
  */
@@ -30,7 +30,7 @@ public final class BuyCoinsScreen extends net.veloclient.velo.client.gui.window.
 	private long nextOrderPoll;
 
 	public BuyCoinsScreen(Screen parent) {
-		super(parent, Text.literal("Velo Coins"), 620, 420);
+		super(parent, Text.literal("QRX_ Coins"), 620, 420);
 	}
 
 	@Override
@@ -84,7 +84,7 @@ public final class BuyCoinsScreen extends net.veloclient.velo.client.gui.window.
 		int balance = StoreClient.balance();
 		String balanceText = balance < 0 ? "..." : String.format(Locale.ROOT, "%,d", balance);
 		scaledText(context, Text.literal(balanceText), x + 24, y + 2, 1.5f, 0xFFFFD56A);
-		context.drawTextWithShadow(this.textRenderer, "Velo Coins", x + 26 + Math.round(this.textRenderer.getWidth(balanceText) * 1.5f),
+		context.drawTextWithShadow(this.textRenderer, "QRX_ Coins", x + 26 + Math.round(this.textRenderer.getWidth(balanceText) * 1.5f),
 				y + 6, VeloStyle.textMuted());
 
 		drawPacks(context, x, y + 26, leftWidth, mouseX, mouseY);
@@ -108,7 +108,7 @@ public final class BuyCoinsScreen extends net.veloclient.velo.client.gui.window.
 		List<StoreClient.CoinPack> packs = StoreClient.packs();
 		if (packs.isEmpty()) {
 			String why = StoreClient.lastError() != null ? StoreClient.lastError()
-					: StoreClient.connected() ? "Loading..." : "Connecting to the Velo server...";
+					: StoreClient.connected() ? "Loading..." : "Connecting to the QRX_ server...";
 			for (String line : VeloUi.wrap(why, width)) {
 				context.drawTextWithShadow(this.textRenderer, line, x, y + 16, VeloStyle.textMuted());
 				y += 11;
@@ -184,7 +184,7 @@ public final class BuyCoinsScreen extends net.veloclient.velo.client.gui.window.
 		StoreClient.Rewards rewards = StoreClient.rewards();
 		if (rewards == null) {
 			String why = StoreClient.lastError() != null ? StoreClient.lastError()
-					: StoreClient.connected() ? "Loading..." : "Sign in to the Velo server to earn free coins.";
+					: StoreClient.connected() ? "Loading..." : "Sign in to the QRX_ server to earn free coins.";
 			for (String line : VeloUi.wrap(why, width)) {
 				context.drawTextWithShadow(this.textRenderer, line, x, y + 22, VeloStyle.textMuted());
 				y += 11;

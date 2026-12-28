@@ -26,7 +26,7 @@ import java.util.Map;
 import java.util.concurrent.TimeUnit;
 
 /**
- * A small HTTP API on this machine only, for the Velo server's staff panel (staff.velo-client.com): open tickets and
+ * A small HTTP API on this machine only, for the QRX_ server's staff panel (staff.qrx.invalid): open tickets and
  * their messages, replying / claiming / closing as a team member, and changing someone's staff level (their Discord
  * role - the staff sync then carries it to the server). Every call needs the admin token the bot already shares with
  * the server.
@@ -84,7 +84,7 @@ final class StaffBridge {
 	private void route(HttpServer server, String path, Handler handler) {
 		server.createContext(path, ex -> {
 			try (ex) {
-				String given = ex.getRequestHeaders().getFirst("X-Velo-Admin-Token");
+				String given = ex.getRequestHeaders().getFirst("X-QRX_-Admin-Token");
 				if (given == null || !MessageDigest.isEqual(given.getBytes(StandardCharsets.UTF_8), token)) {
 					send(ex, 403, Map.of("error", "Forbidden"));
 					return;
@@ -310,7 +310,7 @@ final class StaffBridge {
 			throw new Fail(400, "Write a message");
 		}
 		String who = str(r, "staffDiscordId") != null ? "<@" + str(r, "staffDiscordId") + ">" : "**" + str(r, "staffName") + "**";
-		channel(t).sendMessage(who + " · Velo Staff\n" + text.strip())
+		channel(t).sendMessage(who + " · QRX_ Staff\n" + text.strip())
 				.setAllowedMentions(java.util.EnumSet.noneOf(Message.MentionType.class)).submit().get(15, TimeUnit.SECONDS);
 		return Map.of("ok", true);
 	}
@@ -374,7 +374,7 @@ final class StaffBridge {
 			}
 		}
 		if (guild == null || member == null) {
-			throw new Fail(404, "That member isn't on the Velo Discord");
+			throw new Fail(404, "That member isn't on the QRX_ Discord");
 		}
 		List<Role> remove = new ArrayList<>();
 		for (Role role : member.getRoles()) {

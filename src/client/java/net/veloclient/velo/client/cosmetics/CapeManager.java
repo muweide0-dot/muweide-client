@@ -168,7 +168,7 @@ public final class CapeManager {
 		return Optional.ofNullable(equippedCapeId).map(LIBRARY::get).filter(CapeManager::usable);
 	}
 
-	/** The Store catalog id of the equipped cape, if it's a purchased Store cape (see {@link CapeDefinition#sourceItemId()}) - what {@code VeloServerClient} publishes to a Velo Client server. */
+	/** The Store catalog id of the equipped cape, if it's a purchased Store cape (see {@link CapeDefinition#sourceItemId()}) - what {@code VeloServerClient} publishes to a QRX_ Client server. */
 	public static Optional<String> equippedSourceItemId() {
 		return equipped().map(CapeDefinition::sourceItemId).filter(id -> id != null && !id.isBlank());
 	}
@@ -359,7 +359,7 @@ public final class CapeManager {
 			zip.closeEntry();
 
 			zip.putNextEntry(new ZipEntry("meta.json"));
-			// No Store item: a Velo+ member's own animated cape (shared as custom:<hash>, only while they're Velo+).
+			// No Store item: a QRX_+ member's own animated cape (shared as custom:<hash>, only while they're QRX_+).
 			zip.write(GSON.toJson(new Meta(id, name, sourceItemId, sourceItemId == null)).getBytes(StandardCharsets.UTF_8));
 			zip.closeEntry();
 		}
@@ -489,8 +489,8 @@ public final class CapeManager {
 			throw new IOException("Unknown cloak id: " + capeId);
 		}
 		if (definition.animated()) {
-			// Animated capes are Velo Store items - sharing the bundle would hand them out for free.
-			throw new IOException("Animated cloaks are Velo Store items and can't be exported");
+			// Animated capes are QRX_ Store items - sharing the bundle would hand them out for free.
+			throw new IOException("Animated cloaks are QRX_ Store items and can't be exported");
 		}
 		Files.copy(definition.bundleFile(), destination, java.nio.file.StandardCopyOption.REPLACE_EXISTING);
 	}
@@ -499,7 +499,7 @@ public final class CapeManager {
 	public static CapeDefinition importBundle(Path bundleFile) throws IOException {
 		VeloPaths.ensureDirectories();
 		if (bundleIsAnimated(bundleFile)) {
-			throw new IOException("Animated cloaks are only available from the Velo Store");
+			throw new IOException("Animated cloaks are only available from the QRX_ Store");
 		}
 		Path copy = VeloPaths.capes().resolve(bundleFile.getFileName());
 		Files.copy(bundleFile, copy, java.nio.file.StandardCopyOption.REPLACE_EXISTING);
@@ -561,7 +561,7 @@ public final class CapeManager {
 		});
 	}
 	private static final java.util.concurrent.ExecutorService LOADER = java.util.concurrent.Executors.newSingleThreadExecutor(r -> {
-		Thread thread = new Thread(r, "Velo cloak loader");
+		Thread thread = new Thread(r, "QRX_ cloak loader");
 		thread.setDaemon(true);
 		return thread;
 	});
@@ -633,7 +633,7 @@ public final class CapeManager {
 	private static final java.util.Map<String, Identifier> STILLS = new java.util.concurrent.ConcurrentHashMap<>();
 	private static final java.util.Set<String> STILL_LOADING = java.util.concurrent.ConcurrentHashMap.newKeySet();
 	private static final java.util.concurrent.ExecutorService STILL_LOADER = java.util.concurrent.Executors.newFixedThreadPool(2, r -> {
-		Thread thread = new Thread(r, "Velo cloak stills");
+		Thread thread = new Thread(r, "QRX_ cloak stills");
 		thread.setDaemon(true);
 		return thread;
 	});
@@ -751,7 +751,7 @@ public final class CapeManager {
 		return net.veloclient.velo.client.store.StoreAssets.openGif(item);
 	}
 
-	/** Raw bytes of one bundle entry ({@code texture.png} / {@code frames.gif}) - what Velo Network uploads for a custom cape. */
+	/** Raw bytes of one bundle entry ({@code texture.png} / {@code frames.gif}) - what QRX_ Network uploads for a custom cape. */
 	public static byte[] readBundleEntryBytes(CapeDefinition definition, String entryName) throws IOException {
 		try (InputStream in = openBundleEntry(definition, entryName)) {
 			return in.readAllBytes();
@@ -929,8 +929,8 @@ public final class CapeManager {
 			return Optional.empty();
 		}
 		if (animated && meta.sourceItemId() == null && !meta.custom()) {
-			// Animated capes come from the Velo Store (which records the item) or a Velo+ member's own GIF import;
-			// anything else is a hand-made bundle. (Other players only ever see a custom one while its owner is Velo+.)
+			// Animated capes come from the QRX_ Store (which records the item) or a QRX_+ member's own GIF import;
+			// anything else is a hand-made bundle. (Other players only ever see a custom one while its owner is QRX_+.)
 			return Optional.empty();
 		}
 		return Optional.of(new CapeDefinition(meta.id(), meta.name(), bundleFile, preset, hasElytra, animated, meta.sourceItemId()));

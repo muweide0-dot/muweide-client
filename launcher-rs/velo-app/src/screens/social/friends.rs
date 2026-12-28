@@ -241,7 +241,7 @@ fn rebuild(ui: &mut Ui, root: NodeId) {
         return;
     }
     let Some(state) = app.net.social.snapshot() else {
-        let node = centered(ui, "Connecting to Velo Network...", Some(&app.net.social.status()), None);
+        let node = centered(ui, "Connecting to QRX_ Network...", Some(&app.net.social.status()), None);
         ui.rebuild(root, &[node]);
         return;
     };

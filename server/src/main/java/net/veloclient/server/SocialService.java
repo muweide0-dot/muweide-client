@@ -337,7 +337,7 @@ final class SocialService {
 	/**
 	 * Accepts a dashed/dashless uuid or a username. Names are matched against everyone who's ever
 	 * signed in here first, then Mojang's public profile API (so you can add a friend who hasn't
-	 * installed Velo yet - they'll see the request the first time they sign in).
+	 * installed QRX_ yet - they'll see the request the first time they sign in).
 	 */
 	// ---- For PartyService (same event queue, same rate limiter) ----
 

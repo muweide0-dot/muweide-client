@@ -139,7 +139,7 @@ pub fn draw(canvas: &Canvas, assets: &Assets, glass: Glass) {
     for i in 0..3 {
         let card = Rect::from_xywh(124.0 + i as f32 * 382.0, 510.0, 364.0, 200.0);
         panel(canvas, assets, card, 22.0, glass);
-        canvas.draw_str(["Velo 1.21.11", "Velo 26.2", "Velo 1.8.9"][i], (card.left + 22.0, card.top + 40.0), &assets.body, &white(1.0));
+        canvas.draw_str(["QRX_ 1.21.11", "QRX_ 26.2", "QRX_ 1.8.9"][i], (card.left + 22.0, card.top + 40.0), &assets.body, &white(1.0));
         canvas.draw_str("Fabric - played today", (card.left + 22.0, card.top + 62.0), &assets.small, &white(0.6));
         let play = Rect::from_xywh(card.left + 22.0, card.bottom - 62.0, 120.0, 40.0);
         canvas.draw_rrect(RRect::new_rect_xy(play, 20.0, 20.0), &white(0.96));

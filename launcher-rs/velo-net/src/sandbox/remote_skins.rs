@@ -1,4 +1,4 @@
-//! `sandbox/RemoteSkins`: party members' skins for Velo World co-op, once per player.
+//! `sandbox/RemoteSkins`: party members' skins for QRX_ World co-op, once per player.
 
 use crate::http::{Client, Redirect, Request};
 use crate::json;

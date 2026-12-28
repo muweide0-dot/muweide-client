@@ -17,7 +17,7 @@ import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.TimeUnit;
 
 /**
- * Velo Bridge API - everything your plugin can do with players using Velo Client.
+ * QRX_ Bridge API - everything your plugin can do with players using QRX_ Client.
  *
  * <pre>{@code
  * if (VeloBridge.isVelo(player)) {
@@ -27,9 +27,9 @@ import java.util.concurrent.TimeUnit;
  * }
  * }</pre>
  *
- * Every call is safe for players without Velo (it just does nothing) and safe from any thread (Folia included).
+ * Every call is safe for players without QRX_ (it just does nothing) and safe from any thread (Folia included).
  * Everything the server shows is labelled with your server's name in the client, so players always know it comes
- * from your server - never from Velo Client itself.
+ * from your server - never from QRX_ Client itself.
  */
 public final class VeloBridge {
 
@@ -38,7 +38,7 @@ public final class VeloBridge {
 	private VeloBridge() {
 	}
 
-	// ---- Who uses Velo ----
+	// ---- Who uses QRX_ ----
 
 	public static boolean isVelo(Player player) {
 		return Players.isVelo(player.getUniqueId());
@@ -164,7 +164,7 @@ public final class VeloBridge {
 
 	// ---- Rich Presence ----
 
-	/** The player's Discord / Velo friends status, e.g. details "In BedWars", state "Team Red - 2/8". */
+	/** The player's Discord / QRX_ friends status, e.g. details "In BedWars", state "Team Red - 2/8". */
 	public static void presence(Player player, String details, String state) {
 		JsonObject m = Protocol.message("presence");
 		m.addProperty("details", details);
@@ -174,7 +174,7 @@ public final class VeloBridge {
 
 	// ---- Modules ----
 
-	/** Switches Velo modules off for this player while they're on your server (enforced - they can't switch them back on here). */
+	/** Switches QRX_ modules off for this player while they're on your server (enforced - they can't switch them back on here). */
 	public static void disableModules(Player player, List<String> moduleIds, String reason) {
 		JsonObject m = Protocol.message("lock_modules");
 		JsonArray ids = new JsonArray();
@@ -186,7 +186,7 @@ public final class VeloBridge {
 
 	// ---- Menus, HUD elements, cutscenes, music ----
 
-	/** Shows a menu: a Velo window for Velo players, a chest menu for everyone else. */
+	/** Shows a menu: a QRX_ window for QRX_ players, a chest menu for everyone else. */
 	public static void openMenu(Player player, VeloMenu menu) {
 		net.veloclient.bridge.internal.Menus.open(player, menu);
 	}
@@ -196,7 +196,7 @@ public final class VeloBridge {
 	}
 
 	/**
-	 * A text line in the player's Server HUD (players move it in Velo's HUD editor). Same id again = update.
+	 * A text line in the player's Server HUD (players move it in QRX_'s HUD editor). Same id again = update.
 	 * {@code color}: hex or null.
 	 */
 	public static void hudText(Player player, String id, String title, String text, String color) {
@@ -247,7 +247,7 @@ public final class VeloBridge {
 	}
 
 	/**
-	 * A camera flight through {@code points} (at least 2) over {@code seconds}. Players without Velo get the title.
+	 * A camera flight through {@code points} (at least 2) over {@code seconds}. Players without QRX_ get the title.
 	 * The player's real position never changes.
 	 */
 	public static void cutscene(Player player, String id, List<Location> points, double seconds, boolean letterbox, String title, String subtitle) {
@@ -300,7 +300,7 @@ public final class VeloBridge {
 
 	/**
 	 * Asks the player's client how fast it reaches each server ("host" or "host:port"), in milliseconds (-1 = not
-	 * reachable). Completes within 6 seconds; players without Velo get an empty map.
+	 * reachable). Completes within 6 seconds; players without QRX_ get an empty map.
 	 */
 	public static CompletableFuture<Map<String, Integer>> pings(Player player, List<String> servers) {
 		if (!isVelo(player)) {

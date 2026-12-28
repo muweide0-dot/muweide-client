@@ -143,7 +143,7 @@ final class PackEntities implements ShaderPackTerrain.EntityHook {
 			this.tp = tp;
 			this.stage = stage;
 			this.selfReads = selfReads;
-			this.ubo = tp.uniformBlockSize() > 0 ? new MappableRingBuffer(() -> "Velo shader pack entities " + tp.name(),
+			this.ubo = tp.uniformBlockSize() > 0 ? new MappableRingBuffer(() -> "QRX_ shader pack entities " + tp.name(),
 					GpuBuffer.USAGE_UNIFORM | GpuBuffer.USAGE_MAP_WRITE, Math.max(16, Std140.roundUp(tp.uniformBlockSize(), 16))) : null;
 		}
 	}
@@ -169,7 +169,7 @@ final class PackEntities implements ShaderPackTerrain.EntityHook {
 	PackEntities(PackRenderer renderer, LoadedPack pack, PackTerrain terrain) {
 		this.renderer = renderer;
 		this.terrain = terrain;
-		this.extra = new MappableRingBuffer(() -> "Velo shader pack entities extra", GpuBuffer.USAGE_UNIFORM | GpuBuffer.USAGE_MAP_WRITE, 80);
+		this.extra = new MappableRingBuffer(() -> "QRX_ shader pack entities extra", GpuBuffer.USAGE_UNIFORM | GpuBuffer.USAGE_MAP_WRITE, 80);
 		List<String> broken = new ArrayList<>();
 		for (RenderPipeline original : PackGpu.staticPipelines()) {
 			Identifier loc = original.getLocation();
@@ -494,7 +494,7 @@ final class PackEntities implements ShaderPackTerrain.EntityHook {
 
 	/** Main colour (or the G-buffer the program writes instead) plus the program's other targets, main depth. */
 	private PackGpu.Desc descriptor(Entry e, GpuTextureView color, GpuTextureView depth) {
-		PackGpu.Desc d = PackGpu.desc(() -> "Velo shader pack " + e.program.tp.name());
+		PackGpu.Desc d = PackGpu.desc(() -> "QRX_ shader pack " + e.program.tp.name());
 		for (int b : e.outputs) {
 			d.withColorAttachment(b == 0 ? color : renderer.writeViewForGeometry(b));
 		}
@@ -597,7 +597,7 @@ final class PackEntities implements ShaderPackTerrain.EntityHook {
 				(proxy, method, args) -> switch (method.getName()) {
 					case "hashCode" -> System.identityHashCode(proxy);
 					case "equals" -> proxy == args[0];
-					case "toString" -> "Velo recorded pass (" + kind + ")";
+					case "toString" -> "QRX_ recorded pass (" + kind + ")";
 					default -> {
 						calls.add(new Object[] {method, args});
 						yield null;

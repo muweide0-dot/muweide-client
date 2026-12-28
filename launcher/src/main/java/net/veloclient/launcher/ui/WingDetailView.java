@@ -18,7 +18,7 @@ import java.util.Locale;
 /**
  * One pair of wings in the launcher's Store: your own skin wearing them in 3D, flapping the way the
  * game animates them - pick Idle / Walk / Fly / Glide / Sneak / Swim to see each - with the price and
- * Buy (Velo Coins), Equip, Gift and Wishlist. Size, flap speed and the rest are tuned per pair in the game.
+ * Buy (QRX_ Coins), Equip, Gift and Wishlist. Size, flap speed and the rest are tuned per pair in the game.
  */
 public final class WingDetailView {
 
@@ -85,7 +85,7 @@ public final class WingDetailView {
 			case "tentacle" -> "Writhing tentacles that curl and whip one by one";
 			default -> "Soft, flowing feathers";
 		};
-		List<String> bullets = List.of(feel + ", animated with how you move", "Seen by every Velo Client player",
+		List<String> bullets = List.of(feel + ", animated with how you move", "Seen by every QRX_ Client player",
 				"Size, height, spread and flap speed adjustable in-game");
 		ItemPage.Purchase purchase = new ItemPage.Purchase(type.itemId(), price,
 				() -> StoreOwnership.owns(type.itemId()),

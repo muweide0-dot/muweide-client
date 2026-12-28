@@ -6,7 +6,7 @@ import net.minecraft.client.gui.DrawContext;
  * A menu's frame cache (2026-11-26, owner: "mit R-Shift droppen FPS um 1000"): a menu rebuilt its whole draw list every
  * frame - hundreds of shapes, texts and icons at 1000+ FPS for a picture the monitor shows 144-240 times a second. Now
  * the menu draws at most twice the monitor's refresh rate (120-360 Hz) and the recorded elements are handed to the
- * frame's render state again in between, like Velo Turbo's HUD cache. Input invalidates it, so nothing ever lags.
+ * frame's render state again in between, like QRX_ Turbo's HUD cache. Input invalidates it, so nothing ever lags.
  * 26.2+ (the GuiRenderState era) with the Turbo state accessor; elsewhere it never caches.
  */
 public final class GuiFrameCache {

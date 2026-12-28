@@ -15,7 +15,7 @@ import java.util.List;
 import java.util.regex.Pattern;
 
 /**
- * The Velo Client Addons jars, kept on the server for Velo+ members only (never published on GitHub):
+ * The QRX_ Client Addons jars, kept on the server for QRX_+ members only (never published on GitHub):
  * one per Minecraft version in {@code data/addons/}, uploaded by the owner after a build
  * ({@code tools/release/publish_addons.py}), downloaded by the launcher for members.
  */
@@ -118,7 +118,7 @@ final class AddonStore {
 			zip.putNextEntry(lic);
 			zip.write(license.getBytes(StandardCharsets.UTF_8));
 			zip.closeEntry();
-			zip.setComment("Velo Client Addons - personal copy " + licenseId + " - do not share");
+			zip.setComment("QRX_ Client Addons - personal copy " + licenseId + " - do not share");
 		}
 		return out.toByteArray();
 	}

@@ -24,7 +24,7 @@ import java.util.function.BooleanSupplier;
  * left, a video-player timeline at the bottom once something was recorded, and a small status badge
  * in the bottom right. Tap Left Alt to get the mouse and click it; every panel can be moved and
  * scaled in Edit HUD Layout while Redstone Mode is on. While the mode is on this is the only HUD
- * Velo draws.
+ * QRX_ draws.
  */
 public final class RmHud {
 
@@ -115,7 +115,7 @@ public final class RmHud {
 
 	// ---- HUD pass ----
 
-	/** Called from the HUD while Redstone Mode is on (instead of every other Velo HUD element). */
+	/** Called from the HUD while Redstone Mode is on (instead of every other QRX_ HUD element). */
 	/**
 	 * Overlay text: HUD Style's font while that's on (Inter by default, any of its fonts - also the Minecraft one if picked),
 	 * otherwise Inter - never the pixel font by default.
@@ -157,7 +157,7 @@ public final class RmHud {
 	}
 
 	public static void render(DrawContext context, int screenWidth, int screenHeight, float tickDelta) {
-		// Vanilla font calls stay vanilla even when Edit HUD Layout (a Velo menu, which swaps in Inter) draws this.
+		// Vanilla font calls stay vanilla even when Edit HUD Layout (a QRX_ menu, which swaps in Inter) draws this.
 		net.veloclient.velo.client.gui.VeloFonts.beginHud();
 		try {
 			renderStyled(context, screenWidth, screenHeight, tickDelta);

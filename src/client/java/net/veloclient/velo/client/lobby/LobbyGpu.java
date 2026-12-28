@@ -55,7 +55,7 @@ package net.veloclient.velo.client.lobby;
 
 	// The pass over the whole main picture: colour and depth, kept as they are.
 	static com.mojang.renderpearl.api.commands.RenderPass pass(com.mojang.renderpearl.api.commands.CommandEncoder encoder, com.mojang.blaze3d.pipeline.RenderTarget target) {
-		return encoder.createRenderPass(() -> "Velo lobby", net.minecraft.client.renderer.RenderPassLayouts.COLOR_DEPTH, target.getColorTextureView(),
+		return encoder.createRenderPass(() -> "QRX_ lobby", net.minecraft.client.renderer.RenderPassLayouts.COLOR_DEPTH, target.getColorTextureView(),
 				java.util.Optional.empty(), target.getDepthTextureView(), java.util.OptionalDouble.of(1.0));
 	}
 
@@ -142,7 +142,7 @@ package net.veloclient.velo.client.lobby;
 
 	// The pass over the whole main picture: colour and depth, kept as they are.
 	static com.mojang.renderpearl.api.commands.RenderPass pass(com.mojang.renderpearl.api.commands.CommandEncoder encoder, com.mojang.blaze3d.pipeline.RenderTarget target) {
-		return encoder.createRenderPass(() -> "Velo lobby", target.getColorTextureView(), java.util.Optional.empty(),
+		return encoder.createRenderPass(() -> "QRX_ lobby", target.getColorTextureView(), java.util.Optional.empty(),
 				target.getDepthTextureView(), java.util.OptionalDouble.of(1.0));
 	}
 
@@ -228,7 +228,7 @@ package net.veloclient.velo.client.lobby;
 
 	// The pass over the whole main picture: colour and depth, kept as they are.
 	static com.mojang.blaze3d.systems.RenderPass pass(com.mojang.blaze3d.systems.CommandEncoder encoder, com.mojang.blaze3d.pipeline.RenderTarget target) {
-		return encoder.createRenderPass(() -> "Velo lobby", target.getColorTextureView(), java.util.Optional.empty(),
+		return encoder.createRenderPass(() -> "QRX_ lobby", target.getColorTextureView(), java.util.Optional.empty(),
 				target.getDepthTextureView(), java.util.OptionalDouble.of(1.0));
 	}
 

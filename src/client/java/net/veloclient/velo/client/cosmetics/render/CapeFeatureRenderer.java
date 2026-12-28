@@ -50,12 +50,12 @@ import java.util.Map;
 
 /**
  * Draws cloaks (the Store's and your own imported ones; internally still "capes") as real cloth: a thin two-sided
- * mesh driven by {@link ClothCape}, a 2D cloth simulation per wearer - you and every other Velo player in view -
+ * mesh driven by {@link ClothCape}, a 2D cloth simulation per wearer - you and every other QRX_ player in view -
  * with air drag, gusts, hem flutter, inertia and collision with the back and the swinging legs. The texture keeps
  * vanilla's 64x32 cape layout (outside, inside and edges), so every cape GIF/PNG works unchanged.
  *
- * <p>Purely client-rendered: the real Minecraft server is never told about this, and players not running Velo
- * Client simply don't see it. Other players get a cloak here when they're online with Velo Client on the Velo
+ * <p>Purely client-rendered: the real Minecraft server is never told about this, and players not running QRX_
+ * Client simply don't see it. Other players get a cloak here when they're online with QRX_ Client on the QRX_
  * Network server and wear a Store cloak ({@link net.veloclient.velo.client.cosmetics.RemoteCapeCache}).
  */
 //? if <1.21.2 {

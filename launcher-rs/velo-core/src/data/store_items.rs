@@ -1,5 +1,5 @@
 //! `data/StoreItem`, `StoreCatalog`, `StoreOwnership`, `CurrencyStore` and `StorePurchase`: the Store's cloaks and
-//! buying with Velo Coins.
+//! buying with QRX_ Coins.
 
 use crate::data::cape_library::{self, CapePhysicsPresetData};
 use crate::data::wings;
@@ -23,7 +23,7 @@ pub struct StoreItem {
     pub in_store: bool,
 }
 
-/// Not for sale any more (the Velo Originals replaced them) - still yours if you own one.
+/// Not for sale any more (the QRX_ Originals replaced them) - still yours if you own one.
 fn cape(id: &str, name: &str, description: &str, price_coins: i32) -> StoreItem {
     StoreItem {
         id: id.into(),
@@ -111,7 +111,7 @@ pub fn open_gif(env: &Env, item: &StoreItem) -> Result<Vec<u8>> {
     }
 }
 
-/// `StoreOwnership.owns`: the Velo server's record.
+/// `StoreOwnership.owns`: the QRX_ server's record.
 pub fn owns(item_id: &str) -> bool {
     services::get().owns(item_id)
 }

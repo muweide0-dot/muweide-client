@@ -466,7 +466,7 @@ public final class CosmeticUi {
 
 	// ---- Visual pieces ----
 
-	/** The Velo Coin (the engraved Velo logo on gold) - the one coin art everywhere (2026-11-26, some places drew a "V"). */
+	/** The QRX_ Coin (the engraved QRX_ logo on gold) - the one coin art everywhere (2026-11-26, some places drew a "V"). */
 	static Node coin(double size) {
 		StackPane coin = new StackPane(coinImage(size));
 		coin.setMinSize(size, size);

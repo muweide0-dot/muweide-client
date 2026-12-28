@@ -194,7 +194,7 @@ pub fn profile_jars(env: &Env, root: &Path, profile: &Profile, missing: Option<&
     out.into_iter().filter(|j| !is_nrc(j)).collect()
 }
 
-/// Velo's own cache for pack mods NoRisk never downloaded (by Modrinth version id).
+/// QRX_'s own cache for pack mods NoRisk never downloaded (by Modrinth version id).
 fn fetched_dir(env: &Env) -> PathBuf {
     env.root.join("cache").join("norisk-import")
 }
@@ -341,7 +341,7 @@ fn pack_jars(
         match found {
             Some(found) => out.push(found),
             None => {
-                // never downloaded by NoRisk: fetched from Modrinth at import, cached by Velo
+                // never downloaded by NoRisk: fetched from Modrinth at import, cached by QRX_
                 let target = mc
                     .and_then(|mc| compat.get(mc))
                     .and_then(|l| l.get(loader))

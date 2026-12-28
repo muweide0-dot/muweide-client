@@ -76,7 +76,7 @@ public final class VeloCapeTile extends ClickableWidget {
 		return this;
 	}
 
-	/** The animated mark; {@code locked}: without Velo+ others don't see it move ("Velo+ shows animated cloaks"). */
+	/** The animated mark; {@code locked}: without QRX_+ others don't see it move ("QRX_+ shows animated cloaks"). */
 	public VeloCapeTile animated(boolean locked) {
 		this.animatedBadge = true;
 		this.lockedBadge = locked;
@@ -150,7 +150,7 @@ public final class VeloCapeTile extends ClickableWidget {
 
 	/**
 	 * The marks on a cloak picture (also used by the Community tiles): a status pill top left, the animated sparkle top
-	 * right, and for a locked animated cloak a dim veil with a lock and "Velo+ shows animated cloaks".
+	 * right, and for a locked animated cloak a dim veil with a lock and "QRX_+ shows animated cloaks".
 	 */
 	public static void drawBadges(DrawContext context, TextRenderer textRenderer, int x, int y, int w, int area, String status, int statusColor,
 			boolean animated, boolean locked) {
@@ -159,7 +159,7 @@ public final class VeloCapeTile extends ClickableWidget {
 			int cx = x + w / 2;
 			int cy = y + 3 + area / 2 - 10;
 			drawLock(context, cx, cy, 0xFFE4E4EA);
-			Text line1 = net.veloclient.velo.client.gui.title.MenuKit.small("VELO+ SHOWS");
+			Text line1 = net.veloclient.velo.client.gui.title.MenuKit.small("QRX_+ SHOWS");
 			Text line2 = net.veloclient.velo.client.gui.title.MenuKit.small("ANIMATED CLOAKS");
 			net.veloclient.velo.client.gui.title.MenuKit.text(context, textRenderer, line1, cx - textRenderer.getWidth(line1) / 2, cy + 12, 0xFFF4F4F6);
 			net.veloclient.velo.client.gui.title.MenuKit.text(context, textRenderer, line2, cx - textRenderer.getWidth(line2) / 2, cy + 21, 0xFFF4F4F6);

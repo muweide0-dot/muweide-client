@@ -24,7 +24,7 @@ import java.util.zip.ZipFile;
  * 1.21.11: a beach at sunset with spears and nautilus armour by copper lanterns; 26.1: a golden dandelion meadow;
  * 26.2: a glowing sulfur and cinnabar cave; 26.3: an autumn poplar forest.
  *
- * <p>Velo ships no Minecraft art: textures come from that version's game jar the launcher already downloaded (a version
+ * <p>QRX_ ships no Minecraft art: textures come from that version's game jar the launcher already downloaded (a version
  * not downloaded yet is drawn in its colours). Each picture is rendered once in the background and kept in
  * {@code cache/version-art/}, so tiles show instantly afterwards.
  */

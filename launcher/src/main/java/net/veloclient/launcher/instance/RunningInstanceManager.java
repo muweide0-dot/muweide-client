@@ -104,7 +104,7 @@ public final class RunningInstanceManager {
 		}
 
 		/**
-		 * Asks the running game to quit on its own - the Velo mod checks {@code velo/close-request} in the profile every
+		 * Asks the running game to quit on its own - the QRX_ mod checks {@code velo/close-request} in the profile every
 		 * second and shuts down the normal way. False when the request couldn't be written.
 		 */
 		public boolean requestClose() {

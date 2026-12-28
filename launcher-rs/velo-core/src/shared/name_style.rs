@@ -1,4 +1,4 @@
-//! `velo.client.namestyle.NameStyle`: a Velo+ name style and its wire form
+//! `velo.client.namestyle.NameStyle`: a QRX_+ name style and its wire form
 //! `1|effect|speed|flags|colors|icon|where`. (Effect list and presets generated from the Java file.)
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Effect {
@@ -297,7 +297,7 @@ fn make(effect: Effect, speed: i32, flags: &str, icon: i32, colors: &[i32]) -> N
 pub fn presets() -> Vec<(&'static str, NameStyle)> {
     use Effect::*;
     vec![
-        ("Velo", make(Wave, 10, "bg", 1, &[0xFF2D3C, 0xFF7A7E, 0xFFD1D3])),
+        ("QRX_", make(Wave, 10, "bg", 1, &[0xFF2D3C, 0xFF7A7E, 0xFFD1D3])),
         ("Inferno", make(Fire, 14, "bg", 15, &[0xFF2A00, 0xFF8A00, 0xFFE14D])),
         ("Aurora", make(Aurora, 6, "g", 10, &[0x3DDC97, 0x2DD4BF, 0x5AA9FF, 0xB46CFF])),
         ("Rainbow", make(Rainbow, 10, "b", 0, &[])),

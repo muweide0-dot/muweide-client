@@ -1,4 +1,4 @@
-// Velo Library seed map helper - a tiny CLI around cubiomes (MIT, https://github.com/Cubitect/cubiomes).
+// QRX_ Library seed map helper - a tiny CLI around cubiomes (MIT, https://github.com/Cubitect/cubiomes).
 // The library service runs it as a child process with a timeout; it never touches the network or disk.
 //
 //   seedmap tile <mc> <seed> <dim> <scale> <x> <z> <w> <h>        -> w*h*3 bytes RGB (biome colours) on stdout

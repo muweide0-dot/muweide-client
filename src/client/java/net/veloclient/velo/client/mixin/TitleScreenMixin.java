@@ -30,14 +30,14 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * The 0.9.7 title screen - drawn by {@link TitleMenu}; this mixin is only the per-version glue: it adds Velo's own
+ * The 0.9.7 title screen - drawn by {@link TitleMenu}; this mixin is only the per-version glue: it adds QRX_'s own
  * clickable entries, tells the menu which buttons are vanilla's (by real translation key) and lets it stop vanilla
  * from painting what the menu paints.
  *
  * <p>Vanilla's buttons are never removed from the screen, only moved and painted over: Flashback (and others) find
  * their own place by looking for vanilla's buttons in the screen's drawables, and never show up if those are gone.
  * Vanilla's logo and splash are cancelled in {@link TitleLogoMixin} / {@link TitleSplashMixin}, the panorama is
- * Velo's ({@link TitlePanoramaMixin}).
+ * QRX_'s ({@link TitlePanoramaMixin}).
  */
 //? if <26.1 {
 @Mixin(TitleScreen.class)
@@ -45,7 +45,7 @@ public abstract class TitleScreenMixin {
 
 	/**
 	 * Vanilla's Realms notification icons (the newspaper with the gem) sit at the spot of vanilla's own Realms button -
-	 * Velo moves the buttons, so they floated on top of Multiplayer (owner 2026-11-25). Realms is its own entry here.
+	 * QRX_ moves the buttons, so they floated on top of Multiplayer (owner 2026-11-25). Realms is its own entry here.
 	 */
 	@Inject(method = "isRealmsNotificationsGuiDisplayed", at = @At("HEAD"), cancellable = true, require = 0)
 	private void velo$noRealmsIcons(org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable<Boolean> cir) {
@@ -59,8 +59,8 @@ public abstract class TitleScreenMixin {
 
 	/**
 	 * With the icons off, init() still creates the Realms screen but never initialises it (no client) - showing this
-	 * title screen again (back from the guide, a Velo window, a dialog) then called its onDisplayed() and crashed with
-	 * "this.client is null" (VELO-220, 1.21.1 reports). Drop the uninitialised one; vanilla null-checks it everywhere.
+	 * title screen again (back from the guide, a QRX_ window, a dialog) then called its onDisplayed() and crashed with
+	 * "this.client is null" (QRX_-220, 1.21.1 reports). Drop the uninitialised one; vanilla null-checks it everywhere.
 	 */
 	@Inject(method = "init", at = @At("RETURN"))
 	private void velo$dropUninitRealms(CallbackInfo ci) {
@@ -164,7 +164,7 @@ public abstract class TitleScreenMixin {
 /*@Mixin(TitleScreen.class)
 public abstract class TitleScreenMixin {
 
-	/^* Vanilla's Realms notification icons sat on top of Multiplayer (Velo moves the buttons) - Realms is its own entry. *^/
+	/^* Vanilla's Realms notification icons sat on top of Multiplayer (QRX_ moves the buttons) - Realms is its own entry. *^/
 	@Inject(method = "realmsNotificationsEnabled", at = @At("HEAD"), cancellable = true, require = 0)
 	private void velo$noRealmsIcons(org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable<Boolean> cir) {
 		if (net.veloclient.velo.client.gui.VeloScreens.title()) {
@@ -176,7 +176,7 @@ public abstract class TitleScreenMixin {
 	private com.mojang.realmsclient.gui.screens.RealmsNotificationsScreen realmsNotificationsScreen;
 
 	// init() still creates the Realms screen with the icons off but never initialises it - added() on a second showing of
-	// this title screen then hit a null minecraft field (VELO-220). Drop the uninitialised one; vanilla null-checks it.
+	// this title screen then hit a null minecraft field (QRX_-220). Drop the uninitialised one; vanilla null-checks it.
 	@Inject(method = "init", at = @At("RETURN"))
 	private void velo$dropUninitRealms(CallbackInfo ci) {
 		if (realmsNotificationsScreen != null && net.veloclient.velo.client.gui.VeloScreens.title()) {

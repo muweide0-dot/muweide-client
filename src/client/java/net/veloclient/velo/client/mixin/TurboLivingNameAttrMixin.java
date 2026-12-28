@@ -8,7 +8,7 @@ import org.spongepowered.asm.mixin.injection.At;
 *///?}
 
 /**
- * Velo Turbo (26.2+): the two name tag distance attributes are looked up in the entity's attribute map every frame
+ * QRX_ Turbo (26.2+): the two name tag distance attributes are looked up in the entity's attribute map every frame
  * (a hash computeIfAbsent each); the attribute instance of an entity never changes, so it is kept on the entity.
  * Off with -Dvelo.nameMemo=false.
  */

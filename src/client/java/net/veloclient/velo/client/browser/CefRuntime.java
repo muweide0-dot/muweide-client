@@ -20,13 +20,13 @@ import java.util.Locale;
 import java.util.zip.GZIPInputStream;
 
 /**
- * Chromium for the Velo Browser: CinemaMod's java-cef build (CEF with the H.264 / AAC codecs, so TikTok, Twitch and
+ * Chromium for the QRX_ Browser: CinemaMod's java-cef build (CEF with the H.264 / AAC codecs, so TikTok, Twitch and
  * Instagram videos play), downloaded the first time the browser opens (~120 MB, checked against the published SHA-256),
  * started once per game and pumped every frame.
  *
  * <p>Private by design: no cache folder is given, so Chromium keeps cookies, history, logins and the page cache in
  * memory only - closing the game forgets all of it. The only thing on disk is Chromium itself (and the Widevine
- * module it fetches for Spotify), never anything about what you visited. The Java classes in the Velo jar
+ * module it fetches for Spotify), never anything about what you visited. The Java classes in the QRX_ jar
  * (libs/jcef-cinemamod-*.jar) must be from the same commit as these natives.
  */
 public final class CefRuntime {
@@ -237,7 +237,7 @@ public final class CefRuntime {
 				return "The secure connection failed - an antivirus or proxy is intercepting HTTPS";
 			}
 			if (t instanceof java.nio.file.AccessDeniedException || msg.contains("access is denied") || msg.contains("being used by another process")) {
-				return "Velo isn't allowed to write the browser files - an antivirus may be blocking them, or another game is using them";
+				return "QRX_ isn't allowed to write the browser files - an antivirus may be blocking them, or another game is using them";
 			}
 			if (msg.contains("not enough space") || msg.contains("no space left") || msg.contains("disk full")) {
 				return "Not enough disk space - the browser needs about 400 MB";
@@ -384,13 +384,13 @@ public final class CefRuntime {
 			boolean persistent = lockProfile(profile);
 			settings.cache_path = persistent ? profile.toString() : null;
 			settings.persist_session_cookies = persistent;
-			net.veloclient.velo.VeloClient.LOGGER.info("Velo Browser: {}", persistent ? "saving data locally in " + profile
+			net.veloclient.velo.VeloClient.LOGGER.info("QRX_ Browser: {}", persistent ? "saving data locally in " + profile
 					: "browsing in memory only (the profile is in use by another game)");
 			settings.background_color = settings.new ColorType(255, 18, 16, 20);
 			settings.log_severity = org.cef.CefSettings.LogSeverity.LOGSEVERITY_DISABLE;
 			app = org.cef.CefApp.getInstance(switches, settings);
 			state = State.READY;
-			net.veloclient.velo.VeloClient.LOGGER.info("Velo Browser: Chromium {} started ({})", COMMIT.substring(0, 7), platform());
+			net.veloclient.velo.VeloClient.LOGGER.info("QRX_ Browser: Chromium {} started ({})", COMMIT.substring(0, 7), platform());
 		} catch (Throwable t) {
 			fail("The browser couldn't start: " + t.getMessage(), t);
 		}
@@ -413,7 +413,7 @@ public final class CefRuntime {
 					walk.sorted(java.util.Comparator.reverseOrder()).filter(p -> !p.equals(profile)).forEach(p -> p.toFile().delete());
 				}
 				Files.deleteIfExists(clear);
-				net.veloclient.velo.VeloClient.LOGGER.info("Velo Browser: browsing data cleared");
+				net.veloclient.velo.VeloClient.LOGGER.info("QRX_ Browser: browsing data cleared");
 			}
 			profileLockChannel = java.nio.channels.FileChannel.open(profile.resolveSibling("profile.lock"),
 					java.nio.file.StandardOpenOption.CREATE, java.nio.file.StandardOpenOption.WRITE);
@@ -516,7 +516,7 @@ public final class CefRuntime {
 					.filter(p -> !hasLiveJavaParent(p))
 					.forEach(p -> {
 						p.destroy();
-						net.veloclient.velo.VeloClient.LOGGER.info("Velo Browser: ended a helper left over from an earlier game (pid {})", p.pid());
+						net.veloclient.velo.VeloClient.LOGGER.info("QRX_ Browser: ended a helper left over from an earlier game (pid {})", p.pid());
 					});
 		} catch (Throwable ignored) {
 			// best effort
@@ -546,6 +546,6 @@ public final class CefRuntime {
 		}
 		error = message;
 		state = State.FAILED;
-		net.veloclient.velo.VeloClient.LOGGER.warn("Velo Browser: {}", message, t);
+		net.veloclient.velo.VeloClient.LOGGER.warn("QRX_ Browser: {}", message, t);
 	}
 }

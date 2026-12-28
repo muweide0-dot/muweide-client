@@ -1,5 +1,5 @@
 {
-  "title": "Velo 1.6.0.7: Instant Play, faster HUD, your reports",
+  "title": "QRX_ 1.6.0.7: Instant Play, faster HUD, your reports",
   "summary": "New: Instant Play (off by default), a Windows priority boost, a faster HUD, fixes for your reports and a glass Theme editor. The new points are at the top; what you already answered stays answered. Something still broken or ugly? Press \"Broken - report it\" and attach screenshots or clips. Please keep it private until the release.",
   "changes": [
     "Instant Play (Launcher Settings, off by default): the game waits hidden at its title screen, so Play opens it at once",
@@ -12,7 +12,7 @@
     "Customize settings are brought up to date at launcher start (no page visit needed after an update)",
     "Doctor: knows the inotify limit crash and packs that need a newer Minecraft; /velostaff no longer spams warnings",
     "Linux .deb now carries the full version (1.6.0.7), so apt updates it",
-    "Welcome gift of 1,000 Velo Coins is permanent and was paid to everyone who missed it"
+    "Welcome gift of 1,000 QRX_ Coins is permanent and was paid to everyone who missed it"
   ],
   "test": [
     {
@@ -76,7 +76,7 @@
       "group": "New in 1.6.0.7",
       "id": "v7-customize-update",
       "title": "Customize after an update",
-      "how": "Velo+ Customize: set a look, update to this build, start the game without opening the Customize page. Is your look there right away?"
+      "how": "QRX_+ Customize: set a look, update to this build, start the game without opening the Customize page. Is your look there right away?"
     },
     {
       "group": "New in 1.6.0.7",
@@ -124,7 +124,7 @@
       "group": "New in 1.6.0.3",
       "id": "v2-copy-profile",
       "title": "Copied profile",
-      "how": "Duplicate a profile, restart the launcher and look at its mods. Is the Velo version the same as your other profiles?"
+      "how": "Duplicate a profile, restart the launcher and look at its mods. Is the QRX_ version the same as your other profiles?"
     },
     {
       "group": "New in 1.6.0.3",
@@ -196,7 +196,7 @@
       "group": "New in 1.6.0.3",
       "id": "v2-hearts-mcci",
       "title": "Hearts on MCC Island",
-      "how": "If you play on MCC Island: with Velo's Hearts module on, do hearts the server hides stay hidden? If not, report it and attach latest.log."
+      "how": "If you play on MCC Island: with QRX_'s Hearts module on, do hearts the server hides stay hidden? If not, report it and attach latest.log."
     },
     {
       "group": "Launcher",
@@ -267,7 +267,7 @@
     {
       "group": "Launcher",
       "id": "arcade",
-      "title": "Velo World / Snake / Blockfall",
+      "title": "QRX_ World / Snake / Blockfall",
       "how": "On Home, click on an empty spot, then press W, A, S, D or an arrow key. Does the game take the whole window and the launcher fade away? Leave the game - does everything come back? In a party: leave the party while playing - is your player gone for the others?"
     },
     {
@@ -286,13 +286,13 @@
       "group": "Launcher",
       "id": "store",
       "title": "Store",
-      "how": "Store with the Monochrome theme: is the Velo+ tab readable? Does \"Unlock everything\" fit? Claim free coins in the rewards strip if there are any."
+      "how": "Store with the Monochrome theme: is the QRX_+ tab readable? Does \"Unlock everything\" fit? Claim free coins in the rewards strip if there are any."
     },
     {
       "group": "Launcher",
       "id": "customize-look",
       "title": "Customize > In-game look",
-      "how": "Velo+ Customize > In-game look: change accent, glass darkness, blur and corners. Start the game - do the in-game menus use your settings?"
+      "how": "QRX_+ Customize > In-game look: change accent, glass darkness, blur and corners. Start the game - do the in-game menus use your settings?"
     },
     {
       "group": "Launcher",
@@ -429,14 +429,14 @@
     {
       "group": "In game",
       "id": "browser",
-      "title": "Velo Browser",
-      "how": "Open the Velo Browser, log in to a site, close and reopen the game - still logged in? Try the incognito toggle (purple bar)."
+      "title": "QRX_ Browser",
+      "how": "Open the QRX_ Browser, log in to a site, close and reopen the game - still logged in? Try the incognito toggle (purple bar)."
     },
     {
       "group": "In game",
       "id": "rewind-11",
-      "title": "Velo Rewind on 1.21.11",
-      "how": "Only on 1.21.11: record a few minutes with Velo Rewind, open the replay, scrub and export a short video.",
+      "title": "QRX_ Rewind on 1.21.11",
+      "how": "Only on 1.21.11: record a few minutes with QRX_ Rewind, open the replay, scrub and export a short video.",
       "modules": [
         "rewind"
       ]
@@ -445,7 +445,7 @@
       "group": "In game",
       "id": "cloaks",
       "title": "Cloaks",
-      "how": "Wear a Velo cloak. Is your Minecraft cape gone under it? Is any cloak listed twice in the Locker?"
+      "how": "Wear a QRX_ cloak. Is your Minecraft cape gone under it? Is any cloak listed twice in the Locker?"
     },
     {
       "group": "Performance & fixes",
@@ -472,7 +472,7 @@
       "group": "Performance & fixes",
       "id": "keybinds",
       "title": "Changing keybinds",
-      "how": "Velo keybinds: type in the search, click a keybind and press a letter. Does the letter end up in the search box?"
+      "how": "QRX_ keybinds: type in the search, click a keybind and press a letter. Does the letter end up in the search box?"
     }
   ]
 }

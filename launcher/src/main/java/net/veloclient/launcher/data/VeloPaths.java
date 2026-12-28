@@ -146,7 +146,7 @@ public final class VeloPaths {
 			try {
 				Files.createDirectories(dir);
 			} catch (IOException e) {
-				throw new RuntimeException("Failed to create Velo Client directory: " + dir, e);
+				throw new RuntimeException("Failed to create QRX_ Client directory: " + dir, e);
 			}
 		}
 	}

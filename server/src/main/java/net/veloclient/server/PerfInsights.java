@@ -14,9 +14,9 @@ import java.util.Map;
 import java.util.Set;
 
 /**
- * Sums up performance reports for the owner panel: what the game thread spends its time on (by area, mod, Velo part and
+ * Sums up performance reports for the owner panel: what the game thread spends its time on (by area, mod, QRX_ part and
  * method), whether PCs are CPU or GPU limited, smoothness and garbage collection, who could run Vulkan and doesn't (and
- * why), and which mods and Velo modules go along with low FPS. Every install counts once however many reports it sent.
+ * why), and which mods and QRX_ modules go along with low FPS. Every install counts once however many reports it sent.
  */
 final class PerfInsights {
 

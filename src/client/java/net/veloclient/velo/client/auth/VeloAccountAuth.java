@@ -43,7 +43,7 @@ public final class VeloAccountAuth {
 	// Same Microsoft Entra ID "public client" app registration id the
 	// launcher uses (see MicrosoftAuth's own doc comment - it isn't secret).
 	// A refresh token issued to that app id can only be redeemed by it.
-	private static final String CLIENT_ID = "6cc50134-1c8d-43dc-9265-e107d0540248";
+	private static final String CLIENT_ID = "00000000-0000-0000-0000-000000000000";
 	private static final String TOKEN_URL = "https://login.microsoftonline.com/consumers/oauth2/v2.0/token";
 	private static final String XBOX_AUTH_URL = "https://user.auth.xboxlive.com/user/authenticate";
 	private static final String XSTS_AUTH_URL = "https://xsts.auth.xboxlive.com/xsts/authorize";
@@ -70,11 +70,11 @@ public final class VeloAccountAuth {
 	public static RefreshedSession refreshActiveAccount() throws AuthRefreshException {
 		Path path = VeloPaths.config().resolve("account.json");
 		if (!Files.exists(path)) {
-			throw new AuthRefreshException("No Velo account signed in - sign in via the launcher.");
+			throw new AuthRefreshException("No QRX_ account signed in - sign in via the launcher.");
 		}
 		JsonObject root = readAccountsFile(path);
 		if (!root.has("accounts") || !root.has("activeUuid") || root.get("activeUuid").isJsonNull()) {
-			throw new AuthRefreshException("No Velo account signed in - sign in via the launcher.");
+			throw new AuthRefreshException("No QRX_ account signed in - sign in via the launcher.");
 		}
 		String activeUuid = root.get("activeUuid").getAsString();
 		JsonArray accounts = root.getAsJsonArray("accounts");
@@ -88,7 +88,7 @@ public final class VeloAccountAuth {
 		}
 		if (activeAccount == null || !activeAccount.has("microsoftRefreshToken")
 				|| activeAccount.get("microsoftRefreshToken").isJsonNull()) {
-			throw new AuthRefreshException("Saved Velo account has no refresh token - sign in again via the launcher.");
+			throw new AuthRefreshException("Saved QRX_ account has no refresh token - sign in again via the launcher.");
 		}
 		String refreshToken = activeAccount.get("microsoftRefreshToken").getAsString();
 
@@ -125,7 +125,7 @@ public final class VeloAccountAuth {
 		try {
 			return JsonParser.parseString(Files.readString(path, StandardCharsets.UTF_8)).getAsJsonObject();
 		} catch (IOException | RuntimeException e) {
-			throw new AuthRefreshException("Couldn't read the saved Velo account.");
+			throw new AuthRefreshException("Couldn't read the saved QRX_ account.");
 		}
 	}
 

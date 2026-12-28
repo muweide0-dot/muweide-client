@@ -475,7 +475,7 @@ public final class PlayerSkin3DView {
 	 * right. Studio-style light (warm key, cool fill, a rim from behind) instead of the flat two-light setup. The cape hangs
 	 * from the body; {@code decorate} adds more (wings) in the model's space. Drag to turn, it eases back after a moment.
 	 */
-	/** Set on the player's Velo birthday (EasterEggs.birthday): the idle player on Home wears a party hat. */
+	/** Set on the player's QRX_ birthday (EasterEggs.birthday): the idle player on Home wears a party hat. */
 	public static boolean partyHat;
 
 	/**

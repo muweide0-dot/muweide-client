@@ -22,7 +22,7 @@ import java.util.zip.ZipEntry;
 import java.util.zip.ZipInputStream;
 
 /**
- * Velo+ Cloud Sync: each member's restore points - zips of their Velo settings, HUD layouts, profiles, waypoints and
+ * QRX_+ Cloud Sync: each member's restore points - zips of their QRX_ settings, HUD layouts, profiles, waypoints and
  * keybinds that the game makes (see the mod's {@code CloudSync}). Stored under {@code <data>/cloud/<uuid>/}: one
  * {@code <id>.zip} per restore point and an {@code index.json} with what's in it.
  *

@@ -20,7 +20,7 @@ import java.util.List;
 
 /**
  * The server's mod hints with something to do about them: "Remove & relaunch" moves the forbidden mods out of the
- * mods folder, "Add & relaunch" installs the recommended ones from Modrinth - both done by the Velo launcher after the
+ * mods folder, "Add & relaunch" installs the recommended ones from Modrinth - both done by the QRX_ launcher after the
  * game closes (jar files can't be swapped while the game uses them), which then starts the profile again and rejoins
  * the server. Without the launcher (other launchers) it's only the notice.
  */
@@ -71,7 +71,7 @@ final class BridgeModsScreen extends VeloWindow {
 			body.append(message).append("\n");
 		}
 		boolean launcher = net.veloclient.velo.client.hosting.WorldMods.launchedByVelo();
-		body.append(launcher ? "Velo can fix this for you - the game restarts and joins again."
+		body.append(launcher ? "QRX_ can fix this for you - the game restarts and joins again."
 				: "This comes from the server - change your mods folder to follow it.");
 		lines = VeloUi.wrap(body.toString(), contentWidth());
 		int w = contentWidth();
@@ -139,7 +139,7 @@ final class BridgeModsScreen extends VeloWindow {
 
 	/**
 	 * Glass rows (2026-11-25): every mod with its icon, its name and what the server says about it, then the text and
-	 * the buttons - in Velo's UI font, not Minecraft's pixel font.
+	 * the buttons - in QRX_'s UI font, not Minecraft's pixel font.
 	 */
 	@Override
 	public void render(DrawContext context, int mouseX, int mouseY, float delta) {

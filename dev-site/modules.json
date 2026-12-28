@@ -8,7 +8,7 @@
  {
   "id": "alternate-current",
   "name": "Alternate Current (Singleplayer only)",
-  "description": "Singleplayer only: faster redstone dust in your own worlds, no effect on servers. Machines that rely on vanilla's dust update order can behave differently. Applies on your next start from the Velo launcher.",
+  "description": "Singleplayer only: faster redstone dust in your own worlds, no effect on servers. Machines that rely on vanilla's dust update order can behave differently. Applies on your next start from the QRX_ launcher.",
   "category": "performance"
  },
  {
@@ -116,7 +116,7 @@
  {
   "id": "c2me",
   "name": "C2ME (Experimental)",
-  "description": "Faster world generation and loading in singleplayer on every CPU core. Applies on your next start from the Velo launcher.",
+  "description": "Faster world generation and loading in singleplayer on every CPU core. Applies on your next start from the QRX_ launcher.",
   "category": "performance"
  },
  {
@@ -176,7 +176,7 @@
  {
   "id": "clips",
   "name": "Clips",
-  "description": "Save the last 30 seconds of gameplay with one key (F8). Velo+ Clips Pro: 2-5 minutes at 1080p60, auto clips and share links.",
+  "description": "Save the last 30 seconds of gameplay with one key (F8). QRX_+ Clips Pro: 2-5 minutes at 1080p60, auto clips and share links.",
   "category": "qol"
  },
  {
@@ -284,7 +284,7 @@
  {
   "id": "discord-presence",
   "name": "Discord Rich Presence",
-  "description": "Shows \"Playing Velo Client\" on Discord with where you are - the menus, a world or the server.",
+  "description": "Shows \"Playing QRX_ Client\" on Discord with where you are - the menus, a world or the server.",
   "category": "qol"
  },
  {
@@ -392,7 +392,7 @@
  {
   "id": "mode-presets",
   "name": "Game Mode Presets",
-  "description": "Loads a different Velo profile per game mode (Bed Wars, duels, SkyWars...) and switches back after.",
+  "description": "Loads a different QRX_ profile per game mode (Bed Wars, duels, SkyWars...) and switches back after.",
   "category": "server_tools"
  },
  {
@@ -788,7 +788,7 @@
  {
   "id": "server-hud",
   "name": "Server HUD",
-  "description": "Shows what Velo Bridge servers put on your HUD (quests, timers, boss bars). Also: server music, cutscenes, mod list sharing.",
+  "description": "Shows what QRX_ Bridge servers put on your HUD (quests, timers, boss bars). Also: server music, cutscenes, mod list sharing.",
   "category": "hud"
  },
  {
@@ -800,7 +800,7 @@
  {
   "id": "session-auto-fixer",
   "name": "Session Auto-Fixer",
-  "description": "When a server kicks you for an invalid/expired session, refreshes your saved Velo account and reconnects automatically - no game or launcher restart.",
+  "description": "When a server kicks you for an invalid/expired session, refreshes your saved QRX_ account and reconnects automatically - no game or launcher restart.",
   "category": "qol"
  },
  {
@@ -836,7 +836,7 @@
  {
   "id": "small-caps",
   "name": "Small Caps",
-  "description": "Renders chat, action bar and Velo's own HUD text in small capitals instead of normal case, each toggleable separately.",
+  "description": "Renders chat, action bar and QRX_'s own HUD text in small capitals instead of normal case, each toggleable separately.",
   "category": "qol"
  },
  {
@@ -925,19 +925,19 @@
  },
  {
   "id": "velo-loading-screen",
-  "name": "Velo Loading Screen",
-  "description": "A clean Velo loading screen at startup instead of the red Mojang one.",
+  "name": "QRX_ Loading Screen",
+  "description": "A clean QRX_ loading screen at startup instead of the red Mojang one.",
   "category": "qol"
  },
  {
   "id": "velo-network",
-  "name": "Velo Network",
-  "description": "See other online Velo Client users' badge and cloak, and share yours (including your own custom cloak) with them.",
+  "name": "QRX_ Network",
+  "description": "See other online QRX_ Client users' badge and cloak, and share yours (including your own custom cloak) with them.",
   "category": "cosmetics"
  },
  {
   "id": "velo-rewind",
-  "name": "Velo Rewind",
+  "name": "QRX_ Rewind",
   "description": "Record 3D replays of what happens around you - F6 to start / stop, pause from the pause menu. AI Access lets AI agents edit and export replays through a local API.",
   "category": "qol"
  },
@@ -950,7 +950,7 @@
  {
   "id": "voice-chat",
   "name": "Voice Chat",
-  "description": "Party voice: join a party and you're in voice - 3D proximity or the whole party, encrypted through Velo.",
+  "description": "Party voice: join a party and you're in voice - 3D proximity or the whole party, encrypted through QRX_.",
   "category": "qol"
  },
  {

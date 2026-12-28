@@ -1,4 +1,4 @@
-// Velo Staff - worn only by the team: the sharp Velo logo in matte black with white-lit edges, STAFF in chrome
+// QRX_ Staff - worn only by the team: the sharp QRX_ logo in matte black with white-lit edges, STAFF in chrome
 // below, all on matte black. A red scan line sweeps down once a loop; as it crosses the logo its edges flash red
 // ("verified") and STAFF's letters light up one by one.
 // @text "STAFF"

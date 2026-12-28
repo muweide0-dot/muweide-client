@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Builds what dev.velo-client.com needs next to its static files: the module list (public client modules only -
+# Builds what dev.qrx.invalid needs next to its static files: the module list (public client modules only -
 # add-ons and unreleased dev modules are never listed), the real config.yml, and the plugin jar to download.
 set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")/../.."
@@ -24,7 +24,7 @@ python3 - <<'PY2'
 import re, pathlib
 text = pathlib.Path("bridge/src/main/resources/config.yml").read_text(encoding="utf-8")
 text = re.sub(r"  # a line when someone joins with a mod from your forbid lists.*?\n  on-detection: false\n", "", text, flags=re.S)
-text = re.sub(r"\n# Which mods Velo players join with.*?\nmod-log:\n  enabled: true\n", "\n", text, flags=re.S)
+text = re.sub(r"\n# Which mods QRX_ players join with.*?\nmod-log:\n  enabled: true\n", "\n", text, flags=re.S)
 pathlib.Path("dev-site/config.yml").write_text(text, encoding="utf-8")
 PY2
 # the owner panel's 3D NPC preview: the website's try-on viewer

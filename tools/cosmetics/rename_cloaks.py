@@ -31,7 +31,7 @@ def main():
 	ap.add_argument("--apply", action="store_true")
 	args = ap.parse_args()
 	base, token = env("VELO_SERVER_URL"), env("VELO_ADMIN_TOKEN")
-	request = urllib.request.Request(base.rstrip("/") + "/v1/admin/cosmetics", headers={"X-Velo-Admin-Token": token})
+	request = urllib.request.Request(base.rstrip("/") + "/v1/admin/cosmetics", headers={"X-QRX_-Admin-Token": token})
 	with urllib.request.urlopen(request, timeout=60) as response:
 		live = json.loads(response.read())
 	for item in live["items"]:

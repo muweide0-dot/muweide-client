@@ -341,7 +341,7 @@ public final class AntiCrasherModule extends AbstractModule implements Configura
 		lastReport = now;
 		int n = blockedSinceReport;
 		blockedSinceReport = 0;
-		net.veloclient.velo.VeloClient.LOGGER.warn("[Velo] Anti Crasher blocked {} packets ({})", n, what);
+		net.veloclient.velo.VeloClient.LOGGER.warn("[QRX_] Anti Crasher blocked {} packets ({})", n, what);
 		if (notify) {
 			NotificationOverlay.show(new NotificationOverlay.Toast(null, null, "Anti Crasher", "Blocked " + n + " packets (" + what + ")",
 					3000, null, null, null));

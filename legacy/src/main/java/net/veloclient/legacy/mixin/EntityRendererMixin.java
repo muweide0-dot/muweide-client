@@ -13,7 +13,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-/** The Velo badge in front of a Velo user's name tag (the scoreboard line under it stays as it is). */
+/** The QRX_ badge in front of a QRX_ user's name tag (the scoreboard line under it stays as it is). */
 @Mixin(EntityRenderer.class)
 public abstract class EntityRendererMixin {
 

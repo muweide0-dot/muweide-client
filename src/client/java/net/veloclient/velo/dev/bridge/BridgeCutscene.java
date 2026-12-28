@@ -4,7 +4,7 @@ import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 
 /**
- * A server cutscene: the camera flies a smooth Catmull-Rom curve through the server's points (the same idea as Velo
+ * A server cutscene: the camera flies a smooth Catmull-Rom curve through the server's points (the same idea as QRX_
  * Rewind's camera keyframes), eased in and out, timed by the wall clock so it's smooth at any frame rate. Only the view
  * moves - the player's real position and rotation never change. {@code BridgeShakeMixin} applies {@link #camera()} after
  * vanilla set up the camera; {@link BridgeHud} draws the letterbox and title.

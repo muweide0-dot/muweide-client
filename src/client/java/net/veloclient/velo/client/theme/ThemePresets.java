@@ -7,7 +7,7 @@ import java.util.Map;
 public final class ThemePresets {
 
 	public static final Theme VELO_DARK = new Theme(
-			"Velo Dark", 0xF00F0A0A, 0xE01E1212, 0xFFFF4444, 0xFFB71C1C, 0xFFFFFFFF, 8, 0.6f, 1.0f, 0.85f);
+			"QRX_ Dark", 0xF00F0A0A, 0xE01E1212, 0xFFFF4444, 0xFFB71C1C, 0xFFFFFFFF, 8, 0.6f, 1.0f, 0.85f);
 
 	public static final Theme MIDNIGHT = new Theme(
 			"Midnight", 0xF0000010, 0xE0101025, 0xFF3B5BFF, 0xFF7A5CFF, 0xFFE8E8FF, 6, 0.5f, 1.0f, 0.85f);

@@ -1,7 +1,7 @@
 package net.veloclient.velo.devbuild.rewind;
 
 /**
- * Velo Rewind: puts the selected clip's tracks into the game while watching - the camera path (every frame, between ticks),
+ * QRX_ Rewind: puts the selected clip's tracks into the game while watching - the camera path (every frame, between ticks),
  * roll and FOV (RewindCameraMixin asks), playback speed, time of day, rain, thunder, fog, hidden entities and swapped skins.
  * The value comes from the playhead, or from where the timeline is being dragged (live preview).
  */
@@ -14,7 +14,7 @@ import net.minecraft.entity.Entity;
 
 public final class RewindApply {
 
-	private static final org.slf4j.Logger LOG = org.slf4j.LoggerFactory.getLogger("Velo Rewind");
+	private static final org.slf4j.Logger LOG = org.slf4j.LoggerFactory.getLogger("QRX_ Rewind");
 
 	// Set by the editor while the playhead is dragged (clip ticks), else -1.
 	static volatile double previewTick = -1;
@@ -535,7 +535,7 @@ public final class RewindApply {
 					skinLookup.set(info, (java.util.function.Supplier<net.minecraft.entity.player.SkinTextures>) () -> playerSkin);
 				}
 			} catch (ReflectiveOperationException ex) {
-				LOG.warn("Velo Rewind: can't swap a skin", ex);
+				LOG.warn("QRX_ Rewind: can't swap a skin", ex);
 				return;
 			}
 		}
@@ -668,7 +668,7 @@ import java.util.concurrent.ConcurrentHashMap;
 
 public final class RewindApply {
 
-	private static final org.slf4j.Logger LOG = org.slf4j.LoggerFactory.getLogger("Velo Rewind");
+	private static final org.slf4j.Logger LOG = org.slf4j.LoggerFactory.getLogger("QRX_ Rewind");
 
 	// Set by the editor while the playhead is dragged (clip ticks), else -1.
 	static volatile double previewTick = -1;
@@ -1201,7 +1201,7 @@ public final class RewindApply {
 					skinLookup.set(info, (java.util.function.Supplier<net.minecraft.world.entity.player.PlayerSkin>) () -> playerSkin);
 				}
 			} catch (ReflectiveOperationException ex) {
-				LOG.warn("Velo Rewind: can't swap a skin", ex);
+				LOG.warn("QRX_ Rewind: can't swap a skin", ex);
 				return;
 			}
 		}

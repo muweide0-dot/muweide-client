@@ -18,14 +18,14 @@ import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ConcurrentLinkedQueue;
 
 /**
- * Party co-op for Velo World, hosted by a player like Essential does it: the party leader's launcher runs the game
- * (world, monsters, bosses) and the members connect to it. Both sides only ever connect out - to the Velo relay (the
+ * Party co-op for QRX_ World, hosted by a player like Essential does it: the party leader's launcher runs the game
+ * (world, monsters, bosses) and the members connect to it. Both sides only ever connect out - to the QRX_ relay (the
  * one World Hosting uses), which checks that everyone is in the same party and then just passes the bytes along.
  * Messages are JSON lines.
  */
 final class Coop {
 
-	static final String RELAY_HOST = System.getProperty("velo.arcadeRelay", "api.velo-client.com");
+	static final String RELAY_HOST = System.getProperty("velo.arcadeRelay", "api.qrx.invalid");
 	static final int RELAY_PORT = Integer.getInteger("velo.arcadeRelayPort", 25600);
 
 	private final boolean host;

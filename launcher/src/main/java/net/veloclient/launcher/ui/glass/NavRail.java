@@ -203,7 +203,7 @@ public final class NavRail extends Pane {
 					path.setStroke(on ? dark : light);
 				} else {
 					// The icon follows the white pill: it turns dark when the pill has arrived under it (not at once, on the
-					// dark glass), and light again as the pill leaves (VELO-182).
+					// dark glass), and light again as the pill leaves (QRX_-182).
 					javafx.animation.Timeline recolour = on
 							? new Timeline(new KeyFrame(Duration.ZERO, new KeyValue(path.strokeProperty(), light)),
 									new KeyFrame(Duration.millis(150), new KeyValue(path.strokeProperty(), light)),

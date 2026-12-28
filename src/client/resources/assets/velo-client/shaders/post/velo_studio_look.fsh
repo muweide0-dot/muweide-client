@@ -1,6 +1,6 @@
 #version 330
 
-// Velo Rewind studio, look: color grading, shading, lens and on-screen filters in one pass. The values come from
+// QRX_ Rewind studio, look: color grading, shading, lens and on-screen filters in one pass. The values come from
 // ParamsSampler in the order of Look.PARAMS (24 bits per value, -2048..2048; colors as they are).
 
 uniform sampler2D InSampler;

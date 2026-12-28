@@ -37,7 +37,7 @@ import java.nio.ByteBuffer;
 //?}
 
 /**
- * Velo Shaders: grows vanilla's Globals uniform block (bound to terrain, sky, post and most other
+ * QRX_ Shaders: grows vanilla's Globals uniform block (bound to terrain, sky, post and most other
  * pipelines) by {@link VeloShadersModule#GLOBALS_EXTRA} bytes and fills them every frame - sun
  * direction, camera position, time, sky colour, rain and the packed settings. Shaders that declare
  * the shorter vanilla block are unaffected (std140 lets a buffer be larger than the block).
@@ -128,7 +128,7 @@ public abstract class VeloShadersGlobalsMixin {
 		return ((vanilla + 15) & ~15) + VeloShadersModule.GLOBALS_EXTRA;
 	}
 
-	// 26.1: Velo Shaders' screen passes only (VeloShadersModule.SCREEN_PASSES_ONLY) - no sun shadow map, GL clip depth
+	// 26.1: QRX_ Shaders' screen passes only (VeloShadersModule.SCREEN_PASSES_ONLY) - no sun shadow map, GL clip depth
 	@WrapOperation(method = "update", at = @At(value = "INVOKE", target = "Lcom/mojang/blaze3d/buffers/Std140Builder;get()Ljava/nio/ByteBuffer;"))
 	private ByteBuffer velo$appendShaderData(Std140Builder builder, Operation<ByteBuffer> original, @Local(argsOnly = true) Vec3 camera) {
 		VeloShadowMap.valid = false;
@@ -249,6 +249,6 @@ public abstract class VeloShadersGlobalsMixin {
 //?} else {
 /*@Mixin(targets = "net.minecraft.client.Minecraft")
 public abstract class VeloShadersGlobalsMixin {
-	// Velo Shaders: 26.1 and newer, and 1.21.11 (VeloMixinPlugin skips it elsewhere).
+	// QRX_ Shaders: 26.1 and newer, and 1.21.11 (VeloMixinPlugin skips it elsewhere).
 }
 *///?}

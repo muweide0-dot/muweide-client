@@ -81,7 +81,7 @@ public final class PerformanceBoostModule extends AbstractModule implements Conf
 	public static volatile double turboBlockEntities = 1.0;
 
 	/**
-	 * Velo's own draw-path fixes for work vanilla repeats every frame: skipping GUI layers that
+	 * QRX_'s own draw-path fixes for work vanilla repeats every frame: skipping GUI layers that
 	 * can't overlap a new element, and on Vulkan re-pushing only the descriptor bindings that
 	 * changed between draws and dropping redundant vertex/index buffer binds. Same pixels, less
 	 * render-thread time. Read by the GuiLayer* and VulkanDrawState mixins.
@@ -93,35 +93,35 @@ public final class PerformanceBoostModule extends AbstractModule implements Conf
 	*///?} else {
 	public static final boolean NO_PUSH_DESCRIPTORS = false;
 	//?}
-	/** Velo Turbo master switch (for A/B runs: -Dvelo.renderProfileAB=turbo flips it); each part also has its own. */
+	/** QRX_ Turbo master switch (for A/B runs: -Dvelo.renderProfileAB=turbo flips it); each part also has its own. */
 	public static volatile boolean turbo = !Boolean.getBoolean("velo.turboOff");
-	/** Velo Turbo: skip particles in chunk sections Sodium culled (behind walls, underground). */
+	/** QRX_ Turbo: skip particles in chunk sections Sodium culled (behind walls, underground). */
 	public static volatile boolean turboParticleCull = true;
-	/** Velo Turbo: Velo's HUD modules redraw at most 360 times a second, frames in between reuse the draw list. */
+	/** QRX_ Turbo: QRX_'s HUD modules redraw at most 360 times a second, frames in between reuse the draw list. */
 	public static volatile boolean hudFrameCache = true;
 	/**
-	 * Velo Turbo HUD canvas: the HUD in its own texture, one quad per frame (see HudCanvas). Dev-only, no longer a setting
+	 * QRX_ Turbo HUD canvas: the HUD in its own texture, one quad per frame (see HudCanvas). Dev-only, no longer a setting
 	 * ({@code -Dvelo.hudCanvas=true}): the crosshair (inverting blend) and the vignette
 	 * (darkening blend) can't live in a transparent texture, so they were only drawn in the frames that re-recorded the
-	 * canvas - in every frame in between they were missing (crosshair blinking, edges flashing dark/light: VELO-215,
-	 * VELO-228, VELO-247). 1.6.1 made it opt-in; a player who switched it on still got exactly that flicker.
+	 * canvas - in every frame in between they were missing (crosshair blinking, edges flashing dark/light: QRX_-215,
+	 * QRX_-228, QRX_-247). 1.6.1 made it opt-in; a player who switched it on still got exactly that flicker.
 	 * 2026-12-15: those elements are now handed to every frame that shows the canvas (HudFrameCache.replayLive), so the
 	 * in-between frames are the same picture as the recording ones - on by default again; {@code -Dvelo.hudCanvas=false} off.
 	 */
 	public static volatile boolean hudCanvas = !"false".equals(System.getProperty("velo.hudCanvas"));
 	/**
-	 * Velo Turbo "Terrain Culling Window" (Sodium 0.9, 26.2+): ms Sodium's culling may stay put while the camera moves a
+	 * QRX_ Turbo "Terrain Culling Window" (Sodium 0.9, 26.2+): ms Sodium's culling may stay put while the camera moves a
 	 * little; 0 = off. Off by default since 1.6.1: with fast turns / sprinting the reused visibility could miss chunks for a
 	 * frame and the sky showed through (flicker reports) - opt-in, under a new label so 1.6.0's saved 60 ms doesn't carry over.
 	 */
 	public static volatile int terrainReuseMs = Integer.getInteger("velo.terrainWindowMs", 0);
-	/** Velo Turbo "Leaf Culling Depth" (Sodium 0.9, 26.2+): leaf faces are only built when a non-leaf is within N blocks; 0 = vanilla. */
+	/** QRX_ Turbo "Leaf Culling Depth" (Sodium 0.9, 26.2+): leaf faces are only built when a non-leaf is within N blocks; 0 = vanilla. */
 	public static volatile int leafCullDepth = Integer.getInteger("velo.leafCullDepth", 0);
 	/** Profiling: setupTerrain calls that reused the lists / started a new anchor. */
 	public static int terrainReuseFrames;
 	public static int terrainReuseAnchors;
 	/**
-	 * Velo Turbo: incoming packets (chunk batches) spread over frames by a time budget. Off: two A/B rounds while moving
+	 * QRX_ Turbo: incoming packets (chunk batches) spread over frames by a time budget. Off: two A/B rounds while moving
 	 * (2026-11-07) showed no change in average FPS or lows - single chunk packets are the slow part and can't be split.
 	 */
 	public static volatile boolean packetPacing = Boolean.getBoolean("velo.packetPacing");
@@ -131,20 +131,20 @@ public final class PerformanceBoostModule extends AbstractModule implements Conf
 	 */
 	public static volatile boolean lightCosmetics = false;
 	/**
-	 * Velo Turbo "Multi-Core Entity Prep" (26.x): mob render states are extracted on a few helper threads plus the render
+	 * QRX_ Turbo "Multi-Core Entity Prep" (26.x): mob render states are extracted on a few helper threads plus the render
 	 * thread (see ParallelExtract). Never active with fewer than 4 cores or little RAM; -Dvelo.noParallelExtract=true kills it.
 	 * Opt-in (experimental) until a quiet-machine benchmark confirms the adaptive choice: forced on, a crowd while flying
 	 * measured slightly slower (2026-12-02). -Dvelo.parallelExtract=true turns it on for tests.
 	 */
 	public static volatile boolean parallelExtract = Boolean.getBoolean("velo.parallelExtract");
 	/**
-	 * Velo Turbo "GPU Entities" (26.2): entity models drawn from meshes kept on the graphics card, only part matrices
+	 * QRX_ Turbo "GPU Entities" (26.2): entity models drawn from meshes kept on the graphics card, only part matrices
 	 * uploaded per frame (see GpuModelMeshes). Only on known dedicated GPUs and without mods that render entities
 	 * themselves; -Dvelo.noGpuEntities=true kills it.
 	 */
 	public static volatile boolean gpuEntities = !Boolean.getBoolean("velo.noGpuEntities");
 	/**
-	 * Velo Turbo "GPU Particles" (1.21.10 and newer): the graphics card builds each particle's quad (see GpuParticles). Only on
+	 * QRX_ Turbo "GPU Particles" (1.21.10 and newer): the graphics card builds each particle's quad (see GpuParticles). Only on
 	 * known dedicated GPUs; -Dvelo.gpuParticles=false kills it.
 	 */
 	public static volatile boolean gpuParticles = true;
@@ -155,7 +155,7 @@ public final class PerformanceBoostModule extends AbstractModule implements Conf
 	/** Entity light, name tag, size, leash and hand items re-read once per tick (1.21.4+): see {@link MobTickCache}. */
 	public static volatile boolean mobTickCache = true;
 	/**
-	 * Velo Turbo "GPU Spawn Decorations" (26.2, 26.3, 1.21.11; opt-in on 26.1 and 1.21.10): block display entities (what
+	 * QRX_ Turbo "GPU Spawn Decorations" (26.2, 26.3, 1.21.11; opt-in on 26.1 and 1.21.10): block display entities (what
 	 * server spawns are built from) drawn instanced from meshes kept on the graphics card, only a matrix and a light per
 	 * display uploaded per frame (see GpuBlockDisplays). Same GPU gate as GPU Entities; -Dvelo.noGpuBlockDisplays=true kills it.
 	 */
@@ -471,10 +471,10 @@ public final class PerformanceBoostModule extends AbstractModule implements Conf
 	/** Minecraft has never saved options in this game folder: a profile on its first start. */
 	private static boolean newProfile;
 
-	/** Like {@link #newProfile}, but stays true: this folder's settings still come from the Velo profile. */
+	/** Like {@link #newProfile}, but stays true: this folder's settings still come from the QRX_ profile. */
 	static boolean freshGameFolder;
 
-	/** The game is starting in a folder with settings of its own: Velo must not write over them. */
+	/** The game is starting in a folder with settings of its own: QRX_ must not write over them. */
 	static boolean keepsGameOptions() {
 		return net.veloclient.velo.profile.ModuleStateStore.startingUp() && !freshGameFolder;
 	}
@@ -505,7 +505,7 @@ public final class PerformanceBoostModule extends AbstractModule implements Conf
 		}
 	}
 
-	/** Gives the own view distance back, unless it was changed since Velo lowered it. */
+	/** Gives the own view distance back, unless it was changed since QRX_ lowered it. */
 	private static void restoreAdaptiveAfterRestart() {
 		try {
 			String[] saved = java.nio.file.Files.readString(adaptiveOwnFile()).strip().split(" ");
@@ -761,7 +761,7 @@ public final class PerformanceBoostModule extends AbstractModule implements Conf
 								applyVsyncMode(v);
 								return;
 							}
-							// only Adaptive is Velo's own: the game knows just on and off
+							// only Adaptive is QRX_'s own: the game knows just on and off
 							vsyncMode = v;
 							if (v.equals("Adaptive") && options.getEnableVsync().getValue()) {
 								net.veloclient.velo.client.util.Keys.setSwapInterval(-1);
@@ -846,7 +846,7 @@ public final class PerformanceBoostModule extends AbstractModule implements Conf
 						v -> { options.getMipmapLevels().setValue((int) v); reloadRendering(); }, v -> String.valueOf((int) v)),
 				new ConfigField.ToggleField("Chunk Fade-In", () -> VideoOptions.chunkFade() > 0,
 						v -> VideoOptions.setChunkFade(v ? 0.75 : 0.0)),
-				new ConfigField.HeaderField("Velo Engine"),
+				new ConfigField.HeaderField("QRX_ Engine"),
 				new ConfigField.ToggleField("Fast Draw Path (GUI layering + Vulkan draw state)", () -> fastDrawPath, v -> fastDrawPath = v),
 				new ConfigField.ToggleField("Multi-Core Entity Prep (experimental, 26.x, 4+ cores)", () -> parallelExtract, v -> parallelExtract = v),
 				new ConfigField.ToggleField("GPU Entities (models drawn on the graphics card)", () -> gpuEntities, v -> gpuEntities = v),
@@ -864,7 +864,7 @@ public final class PerformanceBoostModule extends AbstractModule implements Conf
 				//?}
 				new ConfigField.ToggleField("GPU Spawn Decorations (instanced on the graphics card)", () -> gpuBlockDisplays, v -> gpuBlockDisplays = v),
 				// "HUD Caching" is the one switch for every HUD cache: off = the whole HUD is drawn live every frame
-				// (Velo's HUD frame cache and Gnetum's HUD framebuffer included, see HudFrameCache.allowed / HudCacheTuner).
+				// (QRX_'s HUD frame cache and Gnetum's HUD framebuffer included, see HudFrameCache.allowed / HudCacheTuner).
 				new ConfigField.ToggleField("HUD Caching (~20Hz overlay updates)", () -> hudCachingEnabled, v -> {
 					hudCachingEnabled = v;
 					net.veloclient.velo.client.hud.HudFrameCache.invalidate();
@@ -973,7 +973,7 @@ public final class PerformanceBoostModule extends AbstractModule implements Conf
 			}
 			case "View Distance" -> options.getViewDistance().getValue() + " chunks" + (adaptiveDistance ? " · adaptive" : "");
 			case "Visuals" -> "Particles " + particlesLabel(options.getParticles().getValue());
-			case "Velo Engine" -> ((fastDrawPath ? 1 : 0) + (hudCachingEnabled ? 1 : 0)) + " of 2 on";
+			case "QRX_ Engine" -> ((fastDrawPath ? 1 : 0) + (hudCachingEnabled ? 1 : 0)) + " of 2 on";
 			case "Cosmetics" -> {
 				var module = net.veloclient.velo.module.ModuleRegistry.get("cosmetics-quality").orElse(null);
 				if (module == null || !module.isEnabled()) {
@@ -1045,7 +1045,7 @@ public final class PerformanceBoostModule extends AbstractModule implements Conf
 			case "Frame Rate" -> "How many frames are drawn, and when to save power.";
 			case "View Distance" -> "How far the world and entities load - the biggest FPS lever.";
 			case "Visuals" -> "Vanilla video settings that cost frames.";
-			case "Velo Engine" -> "Velo's own rendering speed-ups. Leave them on unless something looks wrong.";
+			case "QRX_ Engine" -> "QRX_'s own rendering speed-ups. Leave them on unless something looks wrong.";
 			case "Cosmetics" -> "Cloaks, wings and auras: full detail near you, lighter further away and in crowds.";
 			default -> null;
 		};

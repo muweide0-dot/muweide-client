@@ -22,8 +22,8 @@ import java.nio.file.Path;
 import java.util.function.Consumer;
 
 /**
- * "Velo or vanilla menus": whether the game shows Velo's own screens (title, pause, server list, worlds, dialogs...)
- * or Minecraft's. Asked in the first setup and once for players who had Velo before (2026-11-28). Saved in
+ * "QRX_ or vanilla menus": whether the game shows QRX_'s own screens (title, pause, server list, worlds, dialogs...)
+ * or Minecraft's. Asked in the first setup and once for players who had QRX_ before (2026-11-28). Saved in
  * {@code config/velo-screens.json}, which the game reads (gui/VeloScreens) - same keys.
  */
 public final class ScreenStyleChoice {
@@ -54,7 +54,7 @@ public final class ScreenStyleChoice {
 		return o.has("chosen") && o.get("chosen").getAsBoolean();
 	}
 
-	/** Every screen Velo (true) or vanilla (false); marks the question answered. */
+	/** Every screen QRX_ (true) or vanilla (false); marks the question answered. */
 	public static void save(boolean velo) {
 		JsonObject o = read();
 		for (String key : KEYS) {
@@ -86,7 +86,7 @@ public final class ScreenStyleChoice {
 	public static Node cards(Consumer<Boolean> onPick) {
 		boolean current = !read().has("servers") || read().get("servers").getAsBoolean();
 		HBox row = new HBox(14);
-		Node velo = card(true, "Velo menus", "Glass cards, partner servers, favourites", current);
+		Node velo = card(true, "QRX_ menus", "Glass cards, partner servers, favourites", current);
 		Node vanilla = card(false, "Minecraft menus", "The screens you know from vanilla", !current);
 		Runnable[] refresh = new Runnable[1];
 		velo.setOnMouseClicked(e -> {
@@ -135,7 +135,7 @@ public final class ScreenStyleChoice {
 				+ (selected ? "-velo-accent" : "rgba(255,255,255,0.08)") + ";");
 	}
 
-	/** Once, for players who had Velo before the question existed. Closing it keeps Velo's menus. */
+	/** Once, for players who had QRX_ before the question existed. Closing it keeps QRX_'s menus. */
 	public static void askOnce(Window owner) {
 		askOnce(owner, () -> {
 		});
@@ -152,10 +152,10 @@ public final class ScreenStyleChoice {
 		dialog.setTitle("Your Minecraft menus");
 		DialogStyling.apply(dialog);
 		dialog.getDialogPane().getButtonTypes().add(ButtonType.CLOSE);
-		Label heading = new Label("New: Velo menus everywhere");
+		Label heading = new Label("New: QRX_ menus everywhere");
 		heading.getStyleClass().add("error-dialog-title");
-		Label sub = new Label("The server list, world selection and every screen around them now come in Velo's look. "
-				+ "Prefer Minecraft's own? Pick it here - you can switch any time in the game (R-Shift > Settings > Velo screens).");
+		Label sub = new Label("The server list, world selection and every screen around them now come in QRX_'s look. "
+				+ "Prefer Minecraft's own? Pick it here - you can switch any time in the game (R-Shift > Settings > QRX_ screens).");
 		sub.getStyleClass().add("t-muted");
 		sub.setWrapText(true);
 		sub.setMaxWidth(600);

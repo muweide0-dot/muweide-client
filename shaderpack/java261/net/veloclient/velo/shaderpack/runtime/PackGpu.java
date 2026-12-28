@@ -20,27 +20,27 @@ import net.veloclient.velo.shaderpack.runtime.compat.RenderPipeline;
 import net.veloclient.velo.vk.mc.VeloVkExtras;
 
 /**
- * 26.1's twin of shaderpack/java262's PackGpu. 26.1 has no Vulkan of its own: the runtime runs on Velo's Vulkan device
+ * 26.1's twin of shaderpack/java262's PackGpu. 26.1 has no Vulkan of its own: the runtime runs on QRX_'s Vulkan device
  * (VeloVkExtras: float targets, several targets per pass). The shared runtime is compiled here against stand-ins for
  * 26.2's types (shaderpack/java261/.../compat, renames-26.1.txt).
  */
 public final class PackGpu {
 
-	/** Terrain, water and shadow programs on Velo's Vulkan terrain (SodiumTerrain.PackPrograms), entity/hand/weather/particle/sky programs through VeloVkExtras.passHook (PackEntities). */
+	/** Terrain, water and shadow programs on QRX_'s Vulkan terrain (SodiumTerrain.PackPrograms), entity/hand/weather/particle/sky programs through VeloVkExtras.passHook (PackEntities). */
 	public static final boolean GEOMETRY = true;
-	/** Velo's Vulkan device compiles (and caches) the pipelines itself. */
+	/** QRX_'s Vulkan device compiles (and caches) the pipelines itself. */
 	public static final boolean SPIRV_CACHE = false;
 	public static final String LIMITS = "";
 
 	private PackGpu() {
 	}
 
-	/** Whether this start can run shader packs at all: only with Velo's Vulkan renderer. */
+	/** Whether this start can run shader packs at all: only with QRX_'s Vulkan renderer. */
 	public static boolean available() {
 		return VeloVkExtras.active();
 	}
 
-	public static final String UNAVAILABLE = "shader packs on 26.1 need Velo's Vulkan renderer (Vulkan in the launcher's version settings)";
+	public static final String UNAVAILABLE = "shader packs on 26.1 need QRX_'s Vulkan renderer (Vulkan in the launcher's version settings)";
 
 	static ShaderSource source(Function<Identifier, String> sources) {
 		return (id, type) -> sources.apply(id);
@@ -84,7 +84,7 @@ public final class PackGpu {
 		return new Desc();
 	}
 
-	/** A pass: colour targets in order (Velo's Vulkan device draws into all at once), optional depth. */
+	/** A pass: colour targets in order (QRX_'s Vulkan device draws into all at once), optional depth. */
 	static final class Desc {
 		private final List<GpuTextureView> colors = new ArrayList<>();
 		private GpuTextureView depth;

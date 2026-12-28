@@ -24,7 +24,7 @@ import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
 /**
- * The Velo Bridge owner panel (dev.velo-client.com/panel): servers running the plugin sync their live numbers and their
+ * The QRX_ Bridge owner panel (dev.qrx.invalid/panel): servers running the plugin sync their live numbers and their
  * config here; owners open the panel through a one-time link from {@code /velobridge panel} and see the dashboard and
  * change every setting - the plugin picks the change up on its next sync (every 5 s while the panel is open).
  *
@@ -40,7 +40,7 @@ final class BridgePanelService {
 		List<long[]> hours = new ArrayList<>();
 		/** joins per hour of the week (Monday 00:00 = 0, server-local hours come from the plugin's offset) */
 		long[] week = new long[168];
-		/** last 100 Velo joins: name, version, minecraft, time, first */
+		/** last 100 QRX_ joins: name, version, minecraft, time, first */
 		List<Map<String, Object>> joins = new ArrayList<>();
 		Map<String, Long> versionJoins = new LinkedHashMap<>();
 		long totalJoins;
@@ -260,7 +260,7 @@ final class BridgePanelService {
 		codes.entrySet().removeIf(e -> e.getValue().expires() < System.currentTimeMillis());
 		String code = token(12);
 		codes.put(code, new Code(s.serverId, System.currentTimeMillis() + 15 * 60_000L));
-		return Map.of("code", code, "url", "https://dev.velo-client.com/panel#" + code, "expiresInMinutes", 15);
+		return Map.of("code", code, "url", "https://dev.qrx.invalid/panel#" + code, "expiresInMinutes", 15);
 	}
 
 	// ---------------------------------------------------------------- panel side

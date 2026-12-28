@@ -22,14 +22,14 @@ import java.util.Map;
 
 /**
  * The Controls screen's keyboard and mouse: drawn as the player's own ({@link InputDevices}, {@link KeyboardDeck},
- * {@link MouseDeck}), coloured by what uses each key - Minecraft blue, Velo violet, other mods teal, red when two
+ * {@link MouseDeck}), coloured by what uses each key - Minecraft blue, QRX_ violet, other mods teal, red when two
  * actions fight over it - with free keys outlined in green. Click a key to see what it does below; there you change
  * or unbind it, or move one side of a conflict to a free key nearby. Setup picks the board and mouse by hand.
  */
 final class KeyboardMapView {
 
 	private static final int MINECRAFT = 0xFF5AA9FF;
-	private static final int VELO = 0xFFBCA6FF;
+	private static final int QRX_ = 0xFFBCA6FF;
 	private static final int MODS = 0xFF3DD6C6;
 	private static final int CONFLICT = 0xFFFF5A5F;
 	private static final int FREE = 0xFF3DDC97;
@@ -75,7 +75,7 @@ final class KeyboardMapView {
 		if (category.startsWith("minecraft:")) {
 			return MINECRAFT;
 		}
-		return category.startsWith("velo") ? VELO : MODS;
+		return category.startsWith("velo") ? QRX_ : MODS;
 	}
 
 	private static String sourceOf(KeyBinding binding) {
@@ -83,7 +83,7 @@ final class KeyboardMapView {
 		if (category.startsWith("minecraft:")) {
 			return "Minecraft";
 		}
-		return category.startsWith("velo") ? "Velo" : BindingAccess.categoryLabel(binding);
+		return category.startsWith("velo") ? "QRX_" : BindingAccess.categoryLabel(binding);
 	}
 
 	private Map<String, List<KeyBinding>> byKey() {
@@ -266,7 +266,7 @@ final class KeyboardMapView {
 		hits.add(new VeloUi.Hit(sx, y, sw, 16, () -> setupOpen = !setupOpen));
 
 		int lx = x + fw + 10;
-		for (Object[] legend : new Object[][] {{"Minecraft", MINECRAFT}, {"Velo", VELO}, {"Other mods", MODS}, {"Built in", BUILT_IN_COLOR}, {"Conflict", CONFLICT}}) {
+		for (Object[] legend : new Object[][] {{"Minecraft", MINECRAFT}, {"QRX_", QRX_}, {"Other mods", MODS}, {"Built in", BUILT_IN_COLOR}, {"Conflict", CONFLICT}}) {
 			Text label = MenuKit.ui((String) legend[0]);
 			int lw = MenuKit.width(renderer, label) + 11;
 			if (lx + lw > sx - 8) {

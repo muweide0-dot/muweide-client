@@ -9,12 +9,12 @@ import java.util.concurrent.Semaphore;
 import java.util.concurrent.TimeUnit;
 
 /**
- * Everything that keeps the Library from hurting anyone - the Velo server first. The Library is its own process (own
+ * Everything that keeps the Library from hurting anyone - the QRX_ server first. The Library is its own process (own
  * JVM, CPU and memory caps in systemd, lower priority than velo-server), and on top of that:
  * <ul>
  * <li>a kill switch: {@code <data>/disabled} (whole API) or {@code <data>/disabled-<category>} turns it off within
  * seconds without a restart - every call answers 503;</li>
- * <li>per-caller limits per minute, by tier (anonymous IP / free key / Velo+ key) and category;</li>
+ * <li>per-caller limits per minute, by tier (anonymous IP / free key / QRX_+ key) and category;</li>
  * <li>a global cap on how many expensive jobs run at once per category - over it, 503 instead of queueing;</li>
  * <li>load shedding: when the machine is busy, heavy work is refused first, then everything.</li>
  * </ul>
@@ -77,7 +77,7 @@ final class Guard {
 	void checkOpen(Category category) {
 		refreshSwitches();
 		if (disabled || System.getenv("LIBRARY_DISABLED") != null) {
-			throw new Http.Fail(503, "The Velo Library API is paused right now - try again later", 120);
+			throw new Http.Fail(503, "The QRX_ Library API is paused right now - try again later", 120);
 		}
 		if (disabledCategories.contains(category.name().toLowerCase(java.util.Locale.ROOT))) {
 			throw new Http.Fail(503, "This part of the Library is paused right now - try again later", 120);
@@ -117,7 +117,7 @@ final class Guard {
 			if (b[0] < 1) {
 				long wait = (long) Math.ceil((1 - b[0]) / ratePerMs / 1000);
 				throw new Http.Fail(429, "Rate limit reached (" + limit + " per minute for " + category.name().toLowerCase(java.util.Locale.ROOT)
-						+ (who.tier() == Tier.ANON ? ") - a free key from velo-client.com/library/api raises it" : ")"), Math.max(1, wait));
+						+ (who.tier() == Tier.ANON ? ") - a free key from qrx.invalid/library/api raises it" : ")"), Math.max(1, wait));
 			}
 			b[0] -= 1;
 		}

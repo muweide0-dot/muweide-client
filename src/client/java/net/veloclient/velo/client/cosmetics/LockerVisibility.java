@@ -92,7 +92,7 @@ public final class LockerVisibility {
 				return false;
 			}
 			m.setEnabled(true);
-			return m.isEnabled(); // a server's Velo Bridge lock keeps it off
+			return m.isEnabled(); // a server's QRX_ Bridge lock keeps it off
 		}).orElse(false);
 		if ("wings".equals(slot)) {
 			changed |= net.veloclient.velo.client.modules.cosmetics.WingsCosmeticsModule.showMineAgain();

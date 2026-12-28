@@ -19,7 +19,7 @@ import java.util.Map;
  * <li>{@code POST /v1/staff/lookup}, {@code /v1/staff/censor-cape} - mod and up</li>
  * <li>{@code POST /v1/staff/ban}, {@code /v1/staff/unban}, {@code GET /v1/staff/reports}, {@code POST /v1/staff/reports/resolve} - admin and up</li>
  * <li>{@code POST /v1/social/report} - any signed-in player reports a chat (friends or party), optionally attaching recent messages</li>
- * <li>bot ({@code X-Velo-Admin-Token}): {@code /v1/admin/staff/sync}, {@code /v1/admin/discord/booster}, {@code /v1/admin/discord/grant}</li>
+ * <li>bot ({@code X-QRX_-Admin-Token}): {@code /v1/admin/staff/sync}, {@code /v1/admin/discord/booster}, {@code /v1/admin/discord/grant}</li>
  * <li>{@code GET /v1/cosmetics/card?id=} - a picture of a cosmetic for Discord embeds (giveaways)</li>
  * </ul>
  */
@@ -52,7 +52,7 @@ final class StaffRoutes {
 	private record BoostCreditRequest(String discordId, String boostId, int count) {
 	}
 
-	/** Velo+ days per boost - several boosts (at once or one after another) add up. */
+	/** QRX_+ days per boost - several boosts (at once or one after another) add up. */
 	private static final int DAYS_PER_BOOST = 14;
 
 	private record BoosterRequest(String discordId, long boostedAt) {
@@ -335,7 +335,7 @@ final class StaffRoutes {
 		return buffer.toByteArray();
 	}
 
-	/** {@code boosts} x 14 days of Velo+ (added on top of any Velo+ they have) and the Booster cape. */
+	/** {@code boosts} x 14 days of QRX_+ (added on top of any QRX_+ they have) and the Booster cape. */
 	private static void rewardBoosts(Map<String, Object> out, DiscordLinks.Link link, int boosts, String reference, StoreService store) throws Exception {
 		out.put("username", link.username());
 		if (boosts <= 0) {
@@ -421,8 +421,8 @@ final class StaffRoutes {
 
 	private static void require(String level, String needed) throws SocialService.SocialException {
 		if (StaffService.rank(level) < StaffService.rank(needed)) {
-			throw new SocialService.SocialException(403, StaffService.ADMIN.equals(needed) ? "Only Velo Client admins can do that"
-					: "Only Velo Client staff can do that");
+			throw new SocialService.SocialException(403, StaffService.ADMIN.equals(needed) ? "Only QRX_ Client admins can do that"
+					: "Only QRX_ Client staff can do that");
 		}
 	}
 
@@ -448,7 +448,7 @@ final class StaffRoutes {
 	private record RoleSyncRequest(List<RoleMember> members) {
 	}
 
-	/** The bot's list of partner / creator role holders (Discord ids): linked ones get Velo+ while they have the role. */
+	/** The bot's list of partner / creator role holders (Discord ids): linked ones get QRX_+ while they have the role. */
 	static void registerRolePlus(HttpServer server, DiscordLinks links, RolePlus rolePlus, String adminToken) {
 		admin(server, adminToken, "/v1/admin/roles/plus", ex -> {
 			RoleSyncRequest r = JsonHttp.readBody(ex, RoleSyncRequest.class);
@@ -463,7 +463,7 @@ final class StaffRoutes {
 			}
 			int[] changes = rolePlus.replace(fresh);
 			if (changes[0] > 0 || changes[1] > 0) {
-				System.out.println("[role-plus] Velo+ by role: " + fresh.size() + " (+" + changes[0] + " / -" + changes[1] + ")");
+				System.out.println("[role-plus] QRX_+ by role: " + fresh.size() + " (+" + changes[0] + " / -" + changes[1] + ")");
 			}
 			Map<String, Object> out = new LinkedHashMap<>();
 			out.put("members", fresh.size());
@@ -475,7 +475,7 @@ final class StaffRoutes {
 
 	private static void admin(HttpServer server, String adminToken, String path, Admin handler) {
 		server.createContext(path, exchange -> VeloServerApp.handle(exchange, "POST", ex -> {
-			String header = ex.getRequestHeaders().getFirst("X-Velo-Admin-Token");
+			String header = ex.getRequestHeaders().getFirst("X-QRX_-Admin-Token");
 			if (adminToken == null || header == null || !java.security.MessageDigest.isEqual(
 					adminToken.getBytes(java.nio.charset.StandardCharsets.UTF_8), header.getBytes(java.nio.charset.StandardCharsets.UTF_8))) {
 				JsonHttp.writeError(ex, 403, "Forbidden");

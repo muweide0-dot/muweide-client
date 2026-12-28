@@ -111,12 +111,12 @@ final class BridgeNetTools {
 			}
 			if (!sha1(tmp).equals(sha1)) {
 				Files.deleteIfExists(tmp);
-				VeloClient.LOGGER.info("Velo Bridge: pre-downloaded pack didn't match its sha1, dropped");
+				VeloClient.LOGGER.info("QRX_ Bridge: pre-downloaded pack didn't match its sha1, dropped");
 				return;
 			}
 			Files.move(tmp, target, StandardCopyOption.REPLACE_EXISTING);
 		} catch (Exception ex) {
-			VeloClient.LOGGER.debug("Velo Bridge: pack pre-download failed", ex);
+			VeloClient.LOGGER.debug("QRX_ Bridge: pack pre-download failed", ex);
 		}
 	}
 

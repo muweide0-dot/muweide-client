@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# mirror_release.sh <version> [ssh target]: copies a GitHub release onto the Velo server so downloads keep working when
+# mirror_release.sh <version> [ssh target]: copies a GitHub release onto the QRX_ server so downloads keep working when
 # GitHub's release downloads time out (happens for signed-out users now and then).
-#   - every asset            -> /var/www/velo-client.com/dl/v<version>/<file>   (https://velo-client.com/dl/...)
+#   - every asset            -> /var/www/qrx.invalid/dl/v<version>/<file>   (https://qrx.invalid/dl/...)
 #   - dl/releases.json       -> GitHub's release JSON for the mirrored versions, download URLs pointing at the mirror;
 #                               the launcher updater reads it when api.github.com doesn't answer (UpdateService.MIRROR)
 # The website's download buttons use the mirror directly (velo-site/site.config.json links.downloadMirror).
@@ -9,7 +9,7 @@
 # of anonymous downloads too.
 set -euo pipefail
 VERSION="${1:?version, e.g. 1.2.6}"; TARGET="${2:-velo-brand}"
-REPO=velo345/velo-client; ROOT=/var/www/velo-client.com/dl; LOCAL="${MIRROR_CACHE:-$HOME/.cache/velo-dl}"
+REPO=muweide0-dot/muweide-client; ROOT=/var/www/qrx.invalid/dl; LOCAL="${MIRROR_CACHE:-$HOME/.cache/velo-dl}"
 mkdir -p "$LOCAL"
 # The server pulls every asset from GitHub itself (~16 MB/s there vs. hours of upload from a home line - the old
 # local download + rsync broke off silently more than once and the website buttons 404'd). Name + size from gh; each
@@ -40,5 +40,5 @@ rsync -tz --chmod=F664 "$LOCAL/releases.json" "$TARGET:$ROOT/releases.json"
 ssh "$TARGET" "chgrp -R velo '$ROOT' 2>/dev/null || true"
 # (the server pulled the files itself, nothing is in $LOCAL/v<version>: the name of one .exe comes from the asset list)
 for f in releases.json "v$VERSION/$(awk '$2 ~ /\.exe$/ {print $2; exit}' "$LOCAL/assets-$VERSION.txt")"; do
-  curl -s -o /dev/null -r 0-99 -w "https://velo-client.com/dl/$f -> %{http_code}\n" "https://velo-client.com/dl/$(python3 -c 'import urllib.parse,sys;print(urllib.parse.quote(sys.argv[1]))' "$f")"
+  curl -s -o /dev/null -r 0-99 -w "https://qrx.invalid/dl/$f -> %{http_code}\n" "https://qrx.invalid/dl/$(python3 -c 'import urllib.parse,sys;print(urllib.parse.quote(sys.argv[1]))' "$f")"
 done

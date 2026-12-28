@@ -20,7 +20,7 @@ import java.util.concurrent.TimeUnit;
  * Records how much heap this game session actually needed - the live data still in use right
  * after each garbage collection (not the raw "used" number, which includes garbage waiting to be
  * collected), its peak, and how much time went into GC - to {@code velo/memory-stats.json} in the
- * game directory. The Velo launcher reads it on the next launch of the same profile to size the
+ * game directory. The QRX_ launcher reads it on the next launch of the same profile to size the
  * memory allocation from real usage instead of a fixed guess ({@code MemoryPlanner}).
  *
  * <p>Also keeps {@code recentPeakMb}, the highest peak of recent sessions (each new session starts

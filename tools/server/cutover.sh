@@ -1,10 +1,10 @@
 #!/bin/bash
-# Moves the whole live Velo host (API server, bot, panel, library, YouTrack, Caddy + certificates, websites, spirit-bot)
+# Moves the whole live QRX_ host (API server, bot, panel, library, YouTrack, Caddy + certificates, websites, spirit-bot)
 # from one machine to another with about a minute of downtime and no split data:
 #   1. stop everything that writes on the old host (services + YouTrack container)
 #   2. final rsync old -> new (the new host pulls over SSH with agent forwarding)
 #   3. start everything on the new host, health checks through --resolve
-#   4. the old host forwards: nginx sends every Velo host (incl. YouTrack) over HTTPS to the new one, and nft DNAT
+#   4. the old host forwards: nginx sends every QRX_ host (incl. YouTrack) over HTTPS to the new one, and nft DNAT
 #      forwards the relay port 25600 (World Hosting TCP + voice UDP). Players whose DNS still says "old" land on the
 #      new host anyway. Then point DNS at the new host.
 # The new host must be prepared first (packages, users, configs, docker network "proxy" 172.18.0.0/16, an initial
@@ -42,7 +42,7 @@ cd /home/pwjzns/proxy && docker compose up -d >/dev/null 2>&1 && docker exec cad
 sh /opt/velo/run-youtrack.sh
 systemctl enable --now $SERVICES velo-backup.timer >/dev/null 2>&1
 sleep 8; systemctl is-active $SERVICES | tr '\n' ' '; echo"
-for h in api.velo-client.com/v1/health velo-client.com/ panel.velo-client.com/ youtrack.velo-client.com/; do
+for h in api.qrx.invalid/v1/health qrx.invalid/ panel.qrx.invalid/ youtrack.qrx.invalid/; do
 	curl -s -o /dev/null -w "new host $h %{http_code}\n" --resolve "${h%%/*}:443:$NEW_IP" "https://$h" || true
 done
 
@@ -75,7 +75,7 @@ iptables -C DOCKER-USER -d $NEW_IP -p tcp --dport 25600 -j ACCEPT 2>/dev/null ||
 iptables -C DOCKER-USER -d $NEW_IP -p udp --dport 25600 -j ACCEPT 2>/dev/null || iptables -I DOCKER-USER -d $NEW_IP -p udp --dport 25600 -j ACCEPT
 iptables -C DOCKER-USER -s $NEW_IP -m conntrack --ctstate ESTABLISHED,RELATED -j ACCEPT 2>/dev/null || iptables -I DOCKER-USER -s $NEW_IP -m conntrack --ctstate ESTABLISHED,RELATED -j ACCEPT
 echo forwarding on"
-for h in api.velo-client.com/v1/health velo-client.com/ youtrack.velo-client.com/; do
+for h in api.qrx.invalid/v1/health qrx.invalid/ youtrack.qrx.invalid/; do
 	curl -s -o /dev/null -w "via old host $h %{http_code}\n" --resolve "${h%%/*}:443:$OLD_IP" "https://$h" || true
 done
 timeout 5 bash -c "</dev/tcp/$OLD_IP/25600" && echo "relay via old host: open" || echo "relay via old host: CLOSED"

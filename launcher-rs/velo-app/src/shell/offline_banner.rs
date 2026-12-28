@@ -1,4 +1,4 @@
-//! `ui/OfflineBanner`: a small chip beside the Velo logo while there's no internet; it pushes nothing down.
+//! `ui/OfflineBanner`: a small chip beside the QRX_ logo while there's no internet; it pushes nothing down.
 
 use crate::widgets;
 use velo_system::connectivity;

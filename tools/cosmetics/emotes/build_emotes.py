@@ -403,7 +403,7 @@ def upsert_seed(built):
     for c in seed["collections"]:
         if c["id"] == "emotes":
             c["description"] = ("Dances with real music, trolls, celebrations - every emote with its own effects, sounds and props. "
-                                "Hold B in game for your emote wheel; other Velo players see and hear them too.")
+                                "Hold B in game for your emote wheel; other QRX_ players see and hear them too.")
     items = {i["id"]: i for i in seed["items"]}
     hashes_path = HERE / "work/seed_hashes.json"
     hashes = json.loads(hashes_path.read_text()) if hashes_path.exists() else {}

@@ -39,7 +39,7 @@ public final class LauncherProfiles {
 	private LauncherProfiles() {
 	}
 
-	/** The other profiles and this one; empty outside the Velo launcher. */
+	/** The other profiles and this one; empty outside the QRX_ launcher. */
 	public static List<Profile> list() {
 		Path here = FabricLoader.getInstance().getGameDir().toAbsolutePath().normalize();
 		Path all = here.getParent();
@@ -84,7 +84,7 @@ public final class LauncherProfiles {
 		mods.forEach(m -> here.put(m.id(), m));
 		for (LiveSwitchBridge.Entry mod : mods) {
 			if (mod.locked() || mod.library()) {
-				continue; // what Velo and the game need stays, and so do libraries other mods may lean on
+				continue; // what QRX_ and the game need stays, and so do libraries other mods may lean on
 			}
 			if (mod.on() && !wanted.containsKey(mod.id())) {
 				off.add(mod.id());

@@ -19,7 +19,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 /**
- * Decides whether this start renders with Velo's Vulkan renderer, and stands in for the few places where Minecraft (and
+ * Decides whether this start renders with QRX_'s Vulkan renderer, and stands in for the few places where Minecraft (and
  * mods) talk to OpenGL or the window's GL context directly. Those call sites are rewritten to land here; on an OpenGL
  * start everything is passed straight on.
  *
@@ -128,12 +128,12 @@ public final class VkBoot {
 		if (!ParkedGame.waiting()) {
 			mark();
 		}
-		Runtime.getRuntime().addShutdownHook(new Thread(VkBoot::closed, "Velo Vulkan state"));
+		Runtime.getRuntime().addShutdownHook(new Thread(VkBoot::closed, "QRX_ Vulkan state"));
 		if (TEST_FAIL.equals("start")) {
 			throw new IllegalStateException("test: Vulkan dies before drawing");
 		}
 		device = new VkGpuDevice(window, shaderSources, vsync, FabricLoader.getInstance().getGameDir().resolve("velo-vulkan"));
-		LOGGER.info("Rendering with Velo's Vulkan renderer: {}", device.getImplementationInformation());
+		LOGGER.info("Rendering with QRX_'s Vulkan renderer: {}", device.getImplementationInformation());
 		RendererStatus.vulkan();
 		return device;
 	}

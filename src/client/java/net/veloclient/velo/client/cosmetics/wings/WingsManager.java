@@ -18,10 +18,10 @@ import java.util.Map;
 import java.util.Optional;
 
 /**
- * The 3D wings that ship with Velo Client ({@code cosmetics/wings/wings.json}), which pair is
+ * The 3D wings that ship with QRX_ Client ({@code cosmetics/wings/wings.json}), which pair is
  * equipped, and the Cosmetics screen's temporary preview. Wings are drawn together with a cape
- * (they sit just outside it), hidden only while an elytra is worn. Other Velo Client players see
- * them too: the equipped id goes out with the Velo Network heartbeat.
+ * (they sit just outside it), hidden only while an elytra is worn. Other QRX_ Client players see
+ * them too: the equipped id goes out with the QRX_ Network heartbeat.
  */
 public final class WingsManager {
 
@@ -53,7 +53,7 @@ public final class WingsManager {
 	public record WingType(String id, String name, Style style, float scale, float offsetY, String description, int price,
 			String collection, int accent, boolean glow, boolean bundled, boolean inStore, Long availableUntil,
 			String mesh, String texture, String preview) {
-		/** Its Velo Store item id. */
+		/** Its QRX_ Store item id. */
 		public String itemId() {
 			return ITEM_PREFIX + id;
 		}
@@ -63,7 +63,7 @@ public final class WingsManager {
 	public record Collection(String id, String name, String tag, String description) {
 	}
 
-	/** Wings are Velo Store items: {@code wings_<id>}. */
+	/** Wings are QRX_ Store items: {@code wings_<id>}. */
 	public static final String ITEM_PREFIX = "wings_";
 
 	/**
@@ -185,7 +185,7 @@ public final class WingsManager {
 					try {
 						accent = 0xFF000000 | Integer.parseInt(e.get("accent").getAsString().substring(1), 16);
 					} catch (RuntimeException ignored) {
-						// No / bad accent - Velo red.
+						// No / bad accent - QRX_ red.
 					}
 					BUNDLED.put(id, new WingType(id, e.get("name").getAsString(), style(e.has("style") ? e.get("style").getAsString() : null),
 							e.has("scale") ? e.get("scale").getAsFloat() : 0.9f, e.has("offsetY") ? e.get("offsetY").getAsFloat() : 0f,
@@ -371,7 +371,7 @@ public final class WingsManager {
 	}
 
 	/**
-	 * Whether you own this pair (bought with Velo Coins or given by the owner). Until the server has said
+	 * Whether you own this pair (bought with QRX_ Coins or given by the owner). Until the server has said
 	 * what you own, the saved choice is trusted - otherwise your wings vanish after every launch.
 	 */
 	public static boolean owns(String id) {
@@ -426,7 +426,7 @@ public final class WingsManager {
 		net.veloclient.velo.client.cosmetics.Loadouts.changed();
 	}
 
-	/** What goes out with the Velo Network heartbeat: "id;scale;y;z;spread;speed;strength", or null. */
+	/** What goes out with the QRX_ Network heartbeat: "id;scale;y;z;spread;speed;strength", or null. */
 	public static String networkValue() {
 		String id = equippedId();
 		return id == null ? null : id + ";" + settings(id).encode();

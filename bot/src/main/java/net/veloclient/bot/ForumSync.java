@@ -31,10 +31,10 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
 /**
- * The feedback forums (suggestions, bug reports, tester feedback) in YouTrack (project VELO): every post becomes an
+ * The feedback forums (suggestions, bug reports, tester feedback) in YouTrack (project QRX_): every post becomes an
  * issue with its pictures/videos, every reply a comment, title / first-message edits and the forum tags (area, type,
  * Done / Declined / In Progress) follow. Back from YouTrack: a state change sets the forum's status tag and says so in
- * the thread, and the team's public comments are posted there as "Velo Team". The pinned guideline posts are skipped.
+ * the thread, and the team's public comments are posted there as "QRX_ Team". The pinned guideline posts are skipped.
  * Which thread is which issue: bot-data/forums-youtrack.json.
  */
 final class ForumSync extends ListenerAdapter {
@@ -362,7 +362,7 @@ final class ForumSync extends ListenerAdapter {
 				fields.add(YouTrackClient.enumField("Source", "Discord"));
 				String author = start != null ? start.getAuthor().getName() : thread.getOwnerId();
 				fields.add(YouTrackClient.textField("Player", author));
-				fields.add(YouTrackClient.textField("Velo Report", "discord:" + thread.getId()));
+				fields.add(YouTrackClient.textField("QRX_ Report", "discord:" + thread.getId()));
 				List<String> tagNames = new ArrayList<>(List.of("discord", forum.tag()));
 				for (ForumTag tag : thread.getAppliedTags()) {
 					tagNames.add(tagName(tag));
@@ -482,7 +482,7 @@ final class ForumSync extends ListenerAdapter {
 		if (!thread.getAppliedTags().isEmpty()) {
 			d.append("| **Forum tags** | ").append(String.join(", ", thread.getAppliedTags().stream().map(ForumTag::getName).toList())).append(" |\n");
 		}
-		d.append("\nReplies in the thread arrive here as comments; public comments here are posted back to the thread as \"Velo Team\".");
+		d.append("\nReplies in the thread arrive here as comments; public comments here are posted back to the thread as \"QRX_ Team\".");
 		return d.toString();
 	}
 
@@ -624,7 +624,7 @@ final class ForumSync extends ListenerAdapter {
 						continue; // team-only, or it came from Discord / the game in the first place
 					}
 					if (!POSTERS.contains(c.author())) {
-						continue; // only the owner's comments speak for Velo on Discord (owner 2026-11-25)
+						continue; // only the owner's comments speak for QRX_ on Discord (owner 2026-11-25)
 					}
 					postTeamComment(thread, link, c);
 				}
@@ -634,13 +634,13 @@ final class ForumSync extends ListenerAdapter {
 		}
 	}
 
-	/** A team comment from YouTrack as the bot's message: an embed "Velo Team" with the text, plus its pictures. */
+	/** A team comment from YouTrack as the bot's message: an embed "QRX_ Team" with the text, plus its pictures. */
 	private net.dv8tion.jda.api.EmbedBuilder teamEmbedBuilder(String raw) {
 		String text = raw.length() > 3900 ? raw.substring(0, 3900) + "..." : raw;
 		// YouTrack's inline picture syntax (![](file.png)) reads oddly on Discord - the pictures come as files below
 		text = text.replaceAll("!\\[[^\\]]*\\]\\([^)]*\\)(\\{[^}]*\\})?", "").strip();
 		return new net.dv8tion.jda.api.EmbedBuilder()
-				.setAuthor("Velo Team", null, jda.getSelfUser().getEffectiveAvatarUrl())
+				.setAuthor("QRX_ Team", null, jda.getSelfUser().getEffectiveAvatarUrl())
 				.setDescription(text.isEmpty() ? "_(picture)_" : text)
 				.setColor(0xE5373E)
 				.setFooter("Reply here - the team reads every message");

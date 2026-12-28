@@ -146,7 +146,7 @@ public final class BetterTabListModule extends AbstractModule implements Configu
 	private static boolean serverHidesPings;
 
 	/**
-	 * The ping to show for one row: your own row gets Velo's real measurement ({@link OwnPing}); for the others the
+	 * The ping to show for one row: your own row gets QRX_'s real measurement ({@link OwnPing}); for the others the
 	 * server's number - unless the server hides them (everyone at 0-1 ms on a real server while your own measured ping is
 	 * clearly higher), then -1 ("?") instead of a fake 1 ms. The check runs at most once a second.
 	 */

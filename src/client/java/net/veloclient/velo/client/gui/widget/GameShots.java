@@ -27,7 +27,7 @@ public final class GameShots {
 	/** A closed pocket deep in the stone: as dark as the game shows it, and with Fullbright. */
 	public static final String CAVE_DARK = "cave_dark";
 	public static final String CAVE_LIT = "cave_lit";
-	/** Velo's minimap (square / round), the rest see-through. */
+	/** QRX_'s minimap (square / round), the rest see-through. */
 	public static final String MAP_SQUARE = "map_square";
 	public static final String MAP_ROUND = "map_round";
 

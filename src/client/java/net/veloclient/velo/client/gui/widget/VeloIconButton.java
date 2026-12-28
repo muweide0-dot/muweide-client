@@ -12,7 +12,7 @@ import net.minecraft.util.Identifier;
 import java.util.function.IntSupplier;
 
 /**
- * A square icon button for the Velo menu's top bar (Friends, Waypoints, Settings...), with a
+ * A square icon button for the QRX_ menu's top bar (Friends, Waypoints, Settings...), with a
  * hover label and an optional count badge - or, with {@link #withLabel()}, a wider accent button
  * showing icon + text (used for "Edit HUD"). Client features live here so they're never mistaken
  * for module categories.

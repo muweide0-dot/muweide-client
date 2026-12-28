@@ -20,8 +20,8 @@ pub const REWARDS: &str = r##"{"onlineMinutes":42,"loginClaimed":false,"loginCla
 "adsWatched":1,"adsPerDay":3,"adCoins":6,"adsEnabled":false,"resetsInSeconds":18720,"weeklyBonus":40,"weeklyBonusToday":false,"balance":1340}"##;
 /// `NewsApi.demoFeed`.
 pub const NEWS_FEED: &str = r##"{"owner":true,"posts":[
-{"id":"demo1","title":"Velo Client 0.8.4 is here","summary":"World map, a skin changer with 3D previews, custom advancements and a brand new R-Shift menu.",
-"tag":"Update","version":"0.8.4","pinned":true,"published":true,"publishedAt":1759600000000,"author":"Velo Team","blocks":[
+{"id":"demo1","title":"QRX_ Client 0.8.4 is here","summary":"World map, a skin changer with 3D previews, custom advancements and a brand new R-Shift menu.",
+"tag":"Update","version":"0.8.4","pinned":true,"published":true,"publishedAt":1759600000000,"author":"QRX_ Team","blocks":[
 {"type":"heading","text":"A real world map"},{"type":"text","text":"Press **M** to open a full-screen map of everywhere you've been - with layers, cave mode and waypoints."},
 {"type":"callout","style":"info","text":"Hide your coordinates on the map when you stream."},
 {"type":"list","items":["Surface, topography and biome layers","Cave layer while underground","Right-click to add a waypoint"]}]},

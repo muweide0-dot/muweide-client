@@ -29,7 +29,7 @@ import java.util.concurrent.ConcurrentHashMap;
 /**
  * The window-filling pixel backdrop of the glass launcher (2026-11-25): one of the {@link PixelScenes} scaled to cover the
  * window with crisp pixels, its stars twinkling, a shooting star now and then and petals/snow drifting down - or, for
- * Velo+, the member's own picture or GIF. It also makes the frosted copy every {@link Glass} panel shows behind itself:
+ * QRX_+, the member's own picture or GIF. It also makes the frosted copy every {@link Glass} panel shows behind itself:
  * the same picture blurred and tinted, mapped with the same cover transform so a panel's backdrop lines up exactly.
  */
 public final class Backdrop extends Pane {
@@ -179,7 +179,7 @@ public final class Backdrop extends Pane {
 			// the grey pages' frost is its own small gradient picture: map the window's height onto its 40 rows (the
 			// scene's mapping put every panel below the top ~40 px outside it - the sidebar showed only its tint there,
 			// darker and redder than the logo part above)
-			// PLAIN_PAD extra rows above and below: panels scrolled past the window's edge (the Velo+ table) used to run out
+			// PLAIN_PAD extra rows above and below: panels scrolled past the window's edge (the QRX_+ table) used to run out
 			// of picture there and showed only their tint below a hard line
 			double s = Math.max(1, getHeight()) / PLAIN_H;
 			return new double[] {s, 0, -PLAIN_PAD * s, 1};
@@ -203,7 +203,7 @@ public final class Backdrop extends Pane {
 	}
 
 	/**
-	 * Shows {@code id}'s pixel scene, or {@code customFile} (Velo+) when given. Rendering runs off the UI thread; the old
+	 * Shows {@code id}'s pixel scene, or {@code customFile} (QRX_+) when given. Rendering runs off the UI thread; the old
 	 * picture cross-fades out once the new one is ready.
 	 */
 	public void show(String id, Path customFile, double customBlur, double customDim, boolean animate) {

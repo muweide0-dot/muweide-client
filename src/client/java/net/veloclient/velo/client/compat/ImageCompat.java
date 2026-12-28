@@ -3,7 +3,7 @@ package net.veloclient.velo.client.compat;
 //? if <1.21.2 {
 /*import net.minecraft.client.texture.NativeImage;
 
-/^* 1.21.1's NativeImage pixels are ABGR ints (getColor / setColor); 1.21.2+ added the ARGB accessors Velo uses. ^/
+/^* 1.21.1's NativeImage pixels are ABGR ints (getColor / setColor); 1.21.2+ added the ARGB accessors QRX_ uses. ^/
 public final class ImageCompat {
 
 	private ImageCompat() {

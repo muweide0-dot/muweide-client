@@ -91,7 +91,7 @@ fn mods(env: &velo_core::env::Env, instance: &Instance) -> Vec<String> {
 
 fn system(env: &velo_core::env::EnvRef, instance: &Instance, exit_code: i32, mods: &[String], run: Option<&Run>, texts: [&str; 2]) -> Vec<(String, String)> {
     let mut map = vec![
-        ("Velo Launcher".to_string(), env.app_version.clone()),
+        ("QRX_ Launcher".to_string(), env.app_version.clone()),
         ("Minecraft".into(), data::version_of(instance).to_string()),
         ("Profile".into(), data::name_of(instance).to_string()),
         ("Exit code".into(), session::describe_exit(exit_code)),
@@ -110,7 +110,7 @@ fn system(env: &velo_core::env::EnvRef, instance: &Instance, exit_code: i32, mod
         let lower = m.to_lowercase();
         if lower.starts_with("velo-client-") && lower.ends_with(".jar") {
             let version = m["velo-client-".len()..].trim_end_matches(".jar").to_string();
-            map.push(("Velo Client".into(), version));
+            map.push(("QRX_ Client".into(), version));
         }
     }
     map.push(("OS build".into(), session::os_build()));
@@ -266,8 +266,8 @@ pub fn show(ui: &mut Ui, instance: Instance, exit_code: i32, started_at: i64, ru
     let folder = widgets::button(ui, "Open folder", &["glass-button"]);
     let folder_path = file.as_ref().and_then(|f| f.parent().map(Path::to_path_buf)).unwrap_or_else(|| paths::game_dir(&env, data::id_of(&instance)).join("logs"));
     ui.on_action(folder, move |_, _| widgets::open_external(&folder_path.to_string_lossy()));
-    // when nothing else helps: put the current Velo mod (and, if wanted, the launcher) back fresh
-    let repair = widgets::button(ui, "Repair Velo", &["glass-button"]);
+    // when nothing else helps: put the current QRX_ mod (and, if wanted, the launcher) back fresh
+    let repair = widgets::button(ui, "Repair QRX_", &["glass-button"]);
     ui.on_action(repair, |ui, _| crate::screens::update_dialog::repair(ui));
     let spacer = widgets::hspacer(ui);
     let actions = ui.hbox(8.0, &[copy, folder, repair, spacer, send]);
@@ -304,7 +304,7 @@ pub fn show(ui: &mut Ui, instance: Instance, exit_code: i32, started_at: i64, ru
             let state = state.clone();
             widgets::background(ui, move || news.send_report(&report).map_err(|e| e.to_string()), move |ui, result| match result {
                 Ok(id) => {
-                    ui.set_text(status, &format!("Thanks! Your report (#{id}) reached the Velo team."));
+                    ui.set_text(status, &format!("Thanks! Your report (#{id}) reached the QRX_ team."));
                     ui.set_text(send, "Sent");
                     mark_handled(state.file.as_deref());
                 }
@@ -319,7 +319,7 @@ pub fn show(ui: &mut Ui, instance: Instance, exit_code: i32, started_at: i64, ru
     let boxes = ui.vbox(6.0, &[include_log, auto_send]);
     let root = ui.vbox(14.0, &[header, ask, message, boxes, what, actions, status]);
     let handle: Rc<RefCell<Option<DialogHandle>>> = Rc::default();
-    // Velo Doctor: what crashed it in plain words, fixes - and after fixing, straight back into the game
+    // QRX_ Doctor: what crashed it in plain words, fixes - and after fixing, straight back into the game
     let diagnose: crate::screens::doctor_panel::Diagnose = {
         let (env, instance, crash, log) = (env.clone(), instance.clone(), state.crash.clone(), state.log.clone());
         Arc::new(move || {
@@ -429,7 +429,7 @@ pub fn server_rules(ui: &mut Ui, check: Check, done: impl FnOnce(&mut Ui, bool) 
         ui.set_wrap_text(note, true);
         ui.add(body, note);
     }
-    let disclaimer = widgets::label(ui, "These rules are collected by Velo and can be wrong - you can always play anyway.", &["t-muted"]);
+    let disclaimer = widgets::label(ui, "These rules are collected by QRX_ and can be wrong - you can always play anyway.", &["t-muted"]);
     ui.set_wrap_text(disclaimer, true);
     let hide = ui.check_box(&format!("Don't warn me for {} again", p.name));
     ui.add_all(body, &[disclaimer, hide]);
@@ -465,7 +465,7 @@ mod tests {
     fn exit_zero_after_render_thread_death_is_a_crash() {
         let crashed = "[19:19:00] [Render thread/INFO]: Checking mod updates...\n[19:19:00] [Render thread/ERROR]: Uncaught exception in thread \"Render thread\"\njava.lang.NullPointerException: Cannot invoke \"String.equals(Object)\"\n\tat knot//net.minecraft.class_129.method_584(class_129.java:127)\n[19:19:00] [Ixeris Event Polling Thread/INFO]: Exiting event polling thread.";
         assert!(super::uncaught_game_crash(crashed));
-        let clean = "[19:19:00] [Render thread/INFO]: Stopping!\n[19:19:01] [Render thread/INFO]: Velo Client: saved";
+        let clean = "[19:19:00] [Render thread/INFO]: Stopping!\n[19:19:01] [Render thread/INFO]: QRX_ Client: saved";
         assert!(!super::uncaught_game_crash(clean));
         // a background thread's error long before a normal quit doesn't count
         let mut old = String::from("[1] [Thread-5/ERROR]: Uncaught exception in thread \"Render thread\"\n");

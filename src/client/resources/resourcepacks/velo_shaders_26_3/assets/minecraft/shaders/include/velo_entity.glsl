@@ -1,7 +1,7 @@
 #ifndef VELO_VELO_ENTITY_GLSL
 #define VELO_VELO_ENTITY_GLSL
 
-// Velo Shaders' light on entities and block entities (mobs, players, chests, signs, beds...): the terrain's light
+// QRX_ Shaders' light on entities and block entities (mobs, players, chests, signs, beds...): the terrain's light
 // model from the entity's own light level and real normal, instead of vanilla's two fixed lamps. Fragment only;
 // needs velo_lib.glsl.
 

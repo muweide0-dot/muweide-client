@@ -45,7 +45,7 @@ impl ApplicationHandler for App {
 impl App {
     fn measure(&mut self, event_loop: &ActiveEventLoop) {
         let attributes = Window::default_attributes()
-            .with_title("Velo glass spike")
+            .with_title("QRX_ glass spike")
             .with_decorations(false)
             .with_inner_size(PhysicalSize::new(scene::W as u32, scene::H as u32));
         let (window, config) = DisplayBuilder::new()

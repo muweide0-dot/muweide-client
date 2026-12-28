@@ -77,7 +77,7 @@ public final class CommandKeybindsModule extends AbstractModule {
 			if (entry.keyCode() == net.veloclient.velo.client.util.Keys.UNKNOWN) {
 				continue;
 			}
-			// Redstone Mode switches every Velo keybind off.
+			// Redstone Mode switches every QRX_ keybind off.
 			boolean down = !net.veloclient.velo.client.redstone.RedstoneMode.active()
 					&& net.veloclient.velo.client.util.Keys.isKeyDown(entry.keyCode());
 			boolean wasDown = WAS_DOWN.getOrDefault(i, false);

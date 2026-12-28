@@ -9,7 +9,7 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 *///?}
 
-/** Velo Shaders: vanilla's block clouds step aside while the shader sky draws its own (setting "Vanilla Block Clouds"). */
+/** QRX_ Shaders: vanilla's block clouds step aside while the shader sky draws its own (setting "Vanilla Block Clouds"). */
 //? if >=26.3 {
 /*@Mixin(CloudRenderer.class)
 public abstract class VeloShadersCloudMixin {
@@ -38,6 +38,6 @@ public abstract class VeloShadersCloudMixin {
 *///?} else {
 @Mixin(targets = "net.minecraft.client.Minecraft")
 public abstract class VeloShadersCloudMixin {
-	// Velo Shaders: Vulkan versions only (VeloMixinPlugin skips it elsewhere).
+	// QRX_ Shaders: Vulkan versions only (VeloMixinPlugin skips it elsewhere).
 }
 //?}

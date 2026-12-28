@@ -1,4 +1,4 @@
-//! `data/ServerProfiles`: mod rules for known servers (set by the Velo owner): which mods a server doesn't allow and
+//! `data/ServerProfiles`: mod rules for known servers (set by the QRX_ owner): which mods a server doesn't allow and
 //! which it recommends. Only ever a warning. Cached on disk, refreshed hourly.
 
 use super::installed_assets::{self, InstalledAsset, Kind};

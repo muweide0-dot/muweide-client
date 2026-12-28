@@ -94,7 +94,7 @@ public final class NotePlacer {
 		}
 	}
 
-	/** A Velo Bridge server's notes rules (off, blocked areas, a per-player limit): why it can't go here, or null. */
+	/** A QRX_ Bridge server's notes rules (off, blocked areas, a per-player limit): why it can't go here, or null. */
 	private static String serverRefuses(Note note) {
 		if (!net.veloclient.velo.dev.bridge.VeloBridgeClient.notesAllowedAt(note.x, note.z)) {
 			return "Notes can't be placed here.";

@@ -1,5 +1,5 @@
 {
- "title": "Velo Client 1.3: Velo Rewind",
+ "title": "QRX_ Client 1.3: QRX_ Rewind",
  "summary": "Record in 3D, fly through it, edit it on a timeline and export it as a video with sound. Plus an account switcher, new modules and AI access.",
  "tag": "Update",
  "version": "1.3.0",
@@ -9,11 +9,11 @@
  "blocks": [
   {
    "type": "text",
-   "text": "**Velo Client 1.3** brings **Velo Rewind**: record what happens around you as a real 3D replay, fly through it, edit it on a timeline and export it as a video, for YouTube or TikTok, with sound. Plus an account switcher, new modules and a launcher that gives AI agents a way in."
+   "text": "**QRX_ Client 1.3** brings **QRX_ Rewind**: record what happens around you as a real 3D replay, fly through it, edit it on a timeline and export it as a video, for YouTube or TikTok, with sound. Plus an account switcher, new modules and a launcher that gives AI agents a way in."
   },
   {
    "type": "heading",
-   "text": "Velo Rewind"
+   "text": "QRX_ Rewind"
   },
   {
    "type": "image",
@@ -87,7 +87,7 @@
   },
   {
    "type": "text",
-   "text": "Switch between the accounts you signed in with in the launcher, **right in the game, no restart**. Velo Rewind sits right next to it."
+   "text": "Switch between the accounts you signed in with in the launcher, **right in the game, no restart**. QRX_ Rewind sits right next to it."
   },
   {
    "type": "heading",
@@ -118,7 +118,7 @@
   },
   {
    "type": "text",
-   "text": "Launcher → Settings → **AI Access**: AI agents like Claude Code can drive the game through a local API (only on your PC, with a token). They can edit replays and export videos, record, take screenshots and clips, change Velo modules, resource packs and shaders. Playing (moving, chat, inventory, building) only works in singleplayer or where you're an operator. The game can even run **without a window**."
+   "text": "Launcher → Settings → **AI Access**: AI agents like Claude Code can drive the game through a local API (only on your PC, with a token). They can edit replays and export videos, record, take screenshots and clips, change QRX_ modules, resource packs and shaders. Playing (moving, chat, inventory, building) only works in singleplayer or where you're an operator. The game can even run **without a window**."
   },
   {
    "type": "heading",

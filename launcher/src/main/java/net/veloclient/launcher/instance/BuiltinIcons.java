@@ -40,7 +40,7 @@ public final class BuiltinIcons {
 		tile.setMaxSize(size, size);
 		tile.setPadding(new Insets(size * 0.16));
 		// A (nearly) white accent - the Monochrome theme - made the white glyph vanish on its own tile: those get a plain
-		// white tile with a black glyph. Only Velo's own icons; a profile's custom picture is shown as it is.
+		// white tile with a black glyph. Only QRX_'s own icons; a profile's custom picture is shown as it is.
 		boolean lightAccent = isLight(accentStart);
 		tile.setStyle("-fx-background-radius: " + (size * 0.22) + "; -fx-background-color: "
 				+ (lightAccent ? "#FFFFFF;" : "linear-gradient(to bottom right, " + toRgba(accentStart) + ", " + toRgba(accentEnd) + ");"));

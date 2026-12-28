@@ -14,7 +14,7 @@ import net.veloclient.velo.client.modules.performance.MobTickCache;
 import org.spongepowered.asm.mixin.injection.At;
 *///?}
 
-/** Velo Turbo - mob data once per tick: the size (an attribute look-up). */
+/** QRX_ Turbo - mob data once per tick: the size (an attribute look-up). */
 //? if >=1.21.4 && <26.1 {
 @Mixin(net.minecraft.client.render.entity.LivingEntityRenderer.class)
 public abstract class MobTickCacheLivingMixin {

@@ -1,7 +1,7 @@
 package net.veloclient.velo.client.modules.rendering;
 
 /**
- * Velo Shaders' two screen passes, called from VeloShadersPostMixin: the light chain (shadows, AO, coloured light,
+ * QRX_ Shaders' two screen passes, called from VeloShadersPostMixin: the light chain (shadows, AO, coloured light,
  * clouds, rays - needs the world's depth, so it runs right after the world, before the hand) and the grade chain
  * (bloom, exposure/contrast/saturation, tint, vignette - after the hand, before the entity outline and the GUI).
  */
@@ -24,7 +24,7 @@ package net.veloclient.velo.client.modules.rendering;
 	private VeloShaderPasses() {
 	}
 
-	// A shader pack's screen passes (dev-only Shader Packs module): runs instead of Velo Shaders' light pass when set.
+	// A shader pack's screen passes (dev-only Shader Packs module): runs instead of QRX_ Shaders' light pass when set.
 	public interface PackHook {
 		// true when the pack drew this frame
 		boolean render(com.mojang.blaze3d.pipeline.RenderTarget main);
@@ -36,11 +36,11 @@ package net.veloclient.velo.client.modules.rendering;
 
 	public static volatile PackHook packHook;
 
-	// VELO-253 (26.2): the level's depth, copied right before the always-on-top gizmo pass clears it (VeloShadersDepthKeepMixin)
+	// QRX_-253 (26.2): the level's depth, copied right before the always-on-top gizmo pass clears it (VeloShadersDepthKeepMixin)
 	public static com.mojang.blaze3d.pipeline.RenderTarget keptDepth;
 	public static boolean depthKept;
 
-	// true while a screen pass reads the level's depth after the level is drawn (Velo Shaders' light pass or a pack)
+	// true while a screen pass reads the level's depth after the level is drawn (QRX_ Shaders' light pass or a pack)
 	public static boolean needsLevelDepth() {
 		return packHook != null || (!failed && VeloShadersModule.lightActive());
 	}
@@ -61,7 +61,7 @@ package net.veloclient.velo.client.modules.rendering;
 			try {
 				main.copyDepthFrom(keptDepth);
 			} catch (RuntimeException e) {
-				net.veloclient.velo.VeloClient.LOGGER.warn("Velo Shaders: restoring the level depth failed", e);
+				net.veloclient.velo.VeloClient.LOGGER.warn("QRX_ Shaders: restoring the level depth failed", e);
 			}
 		}
 		PackHook hook = packHook;
@@ -81,7 +81,7 @@ package net.veloclient.velo.client.modules.rendering;
 			} catch (Throwable t) {
 				entityShadowsFailed = true;
 				VeloShadowEntities.disabled = true;
-				net.veloclient.velo.VeloClient.LOGGER.error("Velo Shaders: entity shadows failed - off for this session", t);
+				net.veloclient.velo.VeloClient.LOGGER.error("QRX_ Shaders: entity shadows failed - off for this session", t);
 			}
 		}
 		net.minecraft.resources.Identifier chain = LIGHT_CHAINS[Math.min(VeloShadersModule.qualityLevel(), 3)];
@@ -124,17 +124,17 @@ package net.veloclient.velo.client.modules.rendering;
 				chain.process(main, pool);
 			} else if (!missingLogged) {
 				missingLogged = true;
-				net.veloclient.velo.VeloClient.LOGGER.warn("Velo Shaders: post chain {} not loaded - is the pack selected?", id);
+				net.veloclient.velo.VeloClient.LOGGER.warn("QRX_ Shaders: post chain {} not loaded - is the pack selected?", id);
 			}
 		} catch (Throwable t) {
 			failed = true;
-			net.veloclient.velo.VeloClient.LOGGER.error("Velo Shaders: post pass failed - turned off for this session", t);
+			net.veloclient.velo.VeloClient.LOGGER.error("QRX_ Shaders: post pass failed - turned off for this session", t);
 		}
 	}
 }
 *///?} else if >=26.1 {
-/*// 26.1: Velo Shaders' screen passes (grade, and the light chain without the sun shadow map - VeloShadersModule.SCREEN_PASSES_ONLY)
-// and a shader pack's screen passes on Velo's Vulkan renderer, from VkPackFramesMixin
+/*// 26.1: QRX_ Shaders' screen passes (grade, and the light chain without the sun shadow map - VeloShadersModule.SCREEN_PASSES_ONLY)
+// and a shader pack's screen passes on QRX_'s Vulkan renderer, from VkPackFramesMixin
 public final class VeloShaderPasses {
 
 	private static final net.minecraft.resources.Identifier GRADE_CHAIN = net.minecraft.resources.Identifier.withDefaultNamespace("velo_shaders");
@@ -212,16 +212,16 @@ public final class VeloShaderPasses {
 				chain.process(main, POOL);
 			} else if (!missingLogged) {
 				missingLogged = true;
-				net.veloclient.velo.VeloClient.LOGGER.warn("Velo Shaders: post chain {} not loaded - is the pack selected?", id);
+				net.veloclient.velo.VeloClient.LOGGER.warn("QRX_ Shaders: post chain {} not loaded - is the pack selected?", id);
 			}
 		} catch (Throwable t) {
 			failed = true;
-			net.veloclient.velo.VeloClient.LOGGER.error("Velo Shaders: post pass failed - turned off for this session", t);
+			net.veloclient.velo.VeloClient.LOGGER.error("QRX_ Shaders: post pass failed - turned off for this session", t);
 		}
 	}
 }
 *///?} else if >=1.21.11 {
-// 1.21.11: as on 26.1 (Yarn names) - Velo Shaders' screen passes, and a shader pack's on Velo's Vulkan renderer
+// 1.21.11: as on 26.1 (Yarn names) - QRX_ Shaders' screen passes, and a shader pack's on QRX_'s Vulkan renderer
 public final class VeloShaderPasses {
 
 	private static final net.minecraft.util.Identifier GRADE_CHAIN = net.minecraft.util.Identifier.ofVanilla("velo_shaders");
@@ -299,11 +299,11 @@ public final class VeloShaderPasses {
 				chain.render(main, POOL);
 			} else if (!missingLogged) {
 				missingLogged = true;
-				net.veloclient.velo.VeloClient.LOGGER.warn("Velo Shaders: post chain {} not loaded - is the pack selected?", id);
+				net.veloclient.velo.VeloClient.LOGGER.warn("QRX_ Shaders: post chain {} not loaded - is the pack selected?", id);
 			}
 		} catch (Throwable t) {
 			failed = true;
-			net.veloclient.velo.VeloClient.LOGGER.error("Velo Shaders: post pass failed - turned off for this session", t);
+			net.veloclient.velo.VeloClient.LOGGER.error("QRX_ Shaders: post pass failed - turned off for this session", t);
 		}
 	}
 }

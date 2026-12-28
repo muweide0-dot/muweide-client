@@ -11,8 +11,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 *///?}
 
 /**
- * 26.1 and 1.21.11: a shader pack's screen passes (VeloShaderPasses.PackHook, Velo's Vulkan renderer) or Velo Shaders'
- * light chain right after the level, a pack's composite passes after the hand, and a catch-up plus Velo Shaders' grade
+ * 26.1 and 1.21.11: a shader pack's screen passes (VeloShaderPasses.PackHook, QRX_'s Vulkan renderer) or QRX_ Shaders'
+ * light chain right after the level, a pack's composite passes after the hand, and a catch-up plus QRX_ Shaders' grade
  * before the entity outline. Only applied on 26.1 and 1.21.11 (VeloMixinPlugin).
  */
 //? if >=26.1 && <26.2 {
@@ -26,7 +26,7 @@ public abstract class VkPackFramesMixin {
 		if (VeloShaderPasses.packHook == null && !net.veloclient.velo.client.modules.rendering.VeloShadersModule.active()) {
 			return;
 		}
-		// the pack's and Velo Shaders' sun/moon read these (on 26.2+ VeloShadersSkyMixin captures them)
+		// the pack's and QRX_ Shaders' sun/moon read these (on 26.2+ VeloShadersSkyMixin captures them)
 		var sky = ((GameRenderer) (Object) this).getGameRenderState().levelRenderState.skyRenderState;
 		net.veloclient.velo.client.modules.rendering.VeloShadersModule.captureSky(sky.sunAngle, sky.skyColor,
 				sky.moonPhase == null ? 0 : sky.moonPhase.ordinal());
@@ -50,7 +50,7 @@ public abstract class VkPackFramesMixin {
 @Mixin(net.minecraft.client.render.GameRenderer.class)
 public abstract class VkPackFramesMixin {
 
-	// 1.21.11 (Yarn) on Velo's Vulkan renderer: the same three points (VkPackSkyMixin captures the sun for the uniforms),
+	// 1.21.11 (Yarn) on QRX_'s Vulkan renderer: the same three points (VkPackSkyMixin captures the sun for the uniforms),
 	// and the level draw's view rotation, projection and fog colour for the pack's uniforms (26.x has them in its frame state)
 	@com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation(method = "renderWorld(Lnet/minecraft/client/render/RenderTickCounter;)V",
 			at = @org.spongepowered.asm.mixin.injection.At(value = "INVOKE",

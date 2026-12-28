@@ -18,7 +18,7 @@ import java.util.List;
 
 /**
  * One kill effect: it plays over and over on a figure (with its sound the first time and on Replay), the price and Buy
- * (Velo Coins) or Equip, its colour, and "Try it" - which plays it for real a few blocks in front of you.
+ * (QRX_ Coins) or Equip, its colour, and "Try it" - which plays it for real a few blocks in front of you.
  */
 public final class KillFxDetailScreen extends net.veloclient.velo.client.gui.window.VeloPopup {
 
@@ -109,7 +109,7 @@ public final class KillFxDetailScreen extends net.veloclient.velo.client.gui.win
 			return;
 		}
 		if (!StoreClient.connected()) {
-			status = "Connect to Velo Network first (in a world with a Microsoft account)";
+			status = "Connect to QRX_ Network first (in a world with a Microsoft account)";
 			return;
 		}
 		busy = true;

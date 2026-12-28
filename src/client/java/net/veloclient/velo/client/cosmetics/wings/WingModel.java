@@ -248,7 +248,7 @@ public final class WingModel {
 
 	/**
 	 * Where {@link #load} reads from: the jar here; the modern client sets RemoteAssets (the jar's copy, else the download
-	 * from the Velo server). A hook rather than a call so this file stays version-free (1.8.9 compiles it too).
+	 * from the QRX_ server). A hook rather than a call so this file stays version-free (1.8.9 compiles it too).
 	 */
 	public static java.util.function.Function<String, InputStream> opener = WingModel.class::getResourceAsStream;
 

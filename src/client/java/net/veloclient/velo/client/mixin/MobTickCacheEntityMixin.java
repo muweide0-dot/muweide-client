@@ -2,7 +2,7 @@ package net.veloclient.velo.client.mixin;
 
 import org.spongepowered.asm.mixin.Mixin;
 
-/** Velo Turbo - mob data once per tick ({@code MobTickCache}): where an entity's answers are kept. */
+/** QRX_ Turbo - mob data once per tick ({@code MobTickCache}): where an entity's answers are kept. */
 //? if >=1.21.4 && <26.1 {
 @Mixin(net.minecraft.entity.Entity.class)
 public abstract class MobTickCacheEntityMixin implements net.veloclient.velo.client.modules.performance.MobTickCache.Owner {

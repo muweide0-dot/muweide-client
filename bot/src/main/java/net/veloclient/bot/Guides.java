@@ -24,7 +24,7 @@ final class Guides {
 	private record Guide(String choice, String line, String url) {
 	}
 
-	private static final String BASE = "https://velo-client.com/dl/guides/";
+	private static final String BASE = "https://qrx.invalid/dl/guides/";
 	private static final Map<String, Guide> GUIDES = Map.of(
 			"game", new Guide("Report a bug in the game", "How to report a bug **in the game**", BASE + "report-a-bug-in-game.mp4"),
 			"launcher", new Guide("Report a bug in the launcher", "How to report a bug **in the launcher**", BASE + "report-a-bug-launcher.mp4"));

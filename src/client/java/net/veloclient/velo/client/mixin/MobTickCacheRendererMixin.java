@@ -15,7 +15,7 @@ import net.veloclient.velo.client.modules.performance.MobTickCache;
 import org.spongepowered.asm.mixin.injection.At;
 *///?}
 
-/** Velo Turbo - mob data once per tick: light, name tag visibility and leash holder. */
+/** QRX_ Turbo - mob data once per tick: light, name tag visibility and leash holder. */
 //? if >=1.21.4 && <26.1 {
 @Mixin(net.minecraft.client.render.entity.EntityRenderer.class)
 public abstract class MobTickCacheRendererMixin {

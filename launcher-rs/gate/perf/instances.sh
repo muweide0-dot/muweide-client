@@ -26,7 +26,7 @@ t=\$(now); run $bin -Dvelo.dev=true -Dvelo.resources=$res -Dvelo.perfTag=instB >
 echo "A still running after B: \$(pgrep -f -- -Dvelo.perfTag=instA | head -1 | wc -l)" >> $out/result.txt
 sleep 1
 # 2. the close button
-python3 $here/close_window.py Velo >> $out/result.txt 2>&1
+python3 $here/close_window.py QRX_ >> $out/result.txt 2>&1
 t=\$(now)
 for i in \$(seq 1 100); do pgrep -f -- -Dvelo.perfTag=instA >/dev/null || break; sleep 0.1; done
 echo "A gone \$((\$(now)-t)) ms after the close request; still there: \$(pgrep -fc -- -Dvelo.perfTag=instA)" >> $out/result.txt

@@ -7,7 +7,7 @@ import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.locks.LockSupport;
 
 /**
- * Velo Turbo - multi-core entity extraction (26.x).
+ * QRX_ Turbo - multi-core entity extraction (26.x).
  *
  * <p>Since 26.1 a frame first <i>extracts</i> a render state for every visible entity (positions, animation values, held
  * item models, name tag, light, shadow) and only then draws. Extraction only reads the world, and each entity gets a fresh
@@ -59,7 +59,7 @@ public final class ParallelExtract {
 	private static final int WINDOW = 240;
 	private static final int SAMPLE = 12;
 
-	/** Mixin class names (simple, Velo) whose code on the extraction path was checked for thread safety. */
+	/** Mixin class names (simple, QRX_) whose code on the extraction path was checked for thread safety. */
 	private static final Set<String> AUDITED_VELO = Set.of(
 			// read-only lookups or render-thread-guarded scratch
 			"RenderCullingEntityMixin", "TurboEntityDisplayCullMixin", "TurboEntityNameTagMixin", "TurboEntityNameMemoMixin", "TurboLivingNameAttrMixin", "TurboSkinMemoMixin", "TurboSkinMemoStoreMixin", "EssentialCosmeticsCullMixin",
@@ -69,7 +69,7 @@ public final class ParallelExtract {
 			// entity classes: read-only answers for the local player, or hooks that never run during extraction (tick, input)
 			"FullBrightMixin", "OldAnimationsEntityMixin", "EnemyTotemMixin", "FreeLookInputMixin", "PhantomEntityMixin",
 			"ZoomSensitivityMixin", "LivingEntityEffectsAccessor",
-			// players: only deferred without a Velo cloak / elytra (see ParallelEntityExtractMixin), then a pure lookup
+			// players: only deferred without a QRX_ cloak / elytra (see ParallelEntityExtractMixin), then a pure lookup
 			"LocalPlayerSkinCapeMixin",
 			// Rewind / Bridge / mount opacity: read sets and settings that only change on tick; pet ride + phantom: submit / tick
 			"BridgeGlowColorMixin", "RewindNameMixin", "RewindNameStateMixin", "RewindRenderMixin", "RewindTeamColorMixin",
@@ -435,7 +435,7 @@ public final class ParallelExtract {
 	};
 
 	private static final String[] DENY_RENDERERS = {
-			// resolve block models (Velo's block model memo is render-thread state) or carry blocks/flowers
+			// resolve block models (QRX_'s block model memo is render-thread state) or carry blocks/flowers
 			".MushroomCowRenderer", ".IronGolemRenderer", ".SnowGolemRenderer", ".EndermanRenderer", ".CopperGolemRenderer",
 			".SulfurCubeRenderer",
 	};
@@ -546,7 +546,7 @@ public final class ParallelExtract {
 		volatile boolean parked;
 
 		Worker(int index) {
-			thread = new Thread(this, "Velo Extract " + (index + 1));
+			thread = new Thread(this, "QRX_ Extract " + (index + 1));
 			thread.setDaemon(true);
 			thread.start();
 		}

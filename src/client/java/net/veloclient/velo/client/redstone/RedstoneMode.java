@@ -5,9 +5,9 @@ import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
 import net.fabricmc.fabric.api.client.rendering.v1.world.WorldRenderEvents;
 
 /**
- * Redstone Mode: Velo's redstone editor - its own mode, not a module. Enter with R (or the button
- * at the bottom left of the Velo menu), leave the same way. While it's on the normal Velo HUD and
- * every Velo keybind are switched off and only the Redstone overlay shows; the redstone tools work
+ * Redstone Mode: QRX_'s redstone editor - its own mode, not a module. Enter with R (or the button
+ * at the bottom left of the QRX_ menu), leave the same way. While it's on the normal QRX_ HUD and
+ * every QRX_ keybind are switched off and only the Redstone overlay shows; the redstone tools work
  * while the Redstone tool slot is selected - an extra "slot 0" right of the hotbar, picked with 0
  * or by scrolling past either end of the hotbar (like Axiom's tool slot, which is switched off
  * while the mode is on) - so every normal slot builds and plays normally. Nothing is frozen unless

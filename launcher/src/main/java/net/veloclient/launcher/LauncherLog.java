@@ -56,7 +56,7 @@ public final class LauncherLog {
 				System.err.println("Uncaught exception on thread " + thread.getName() + ":");
 				throwable.printStackTrace();
 			});
-			System.out.println("==== Velo Client Launcher " + AppVersion.VERSION + " starting - "
+			System.out.println("==== QRX_ Client Launcher " + AppVersion.VERSION + " starting - "
 					+ LocalDateTime.now() + " - " + System.getProperty("os.name") + " " + System.getProperty("os.version")
 					+ " - Java " + System.getProperty("java.version") + " ====");
 		} catch (IOException e) {

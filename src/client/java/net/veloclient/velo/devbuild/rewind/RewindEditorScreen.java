@@ -1,7 +1,7 @@
 package net.veloclient.velo.devbuild.rewind;
 
 /**
- * Velo Rewind's editor while watching (Flashback-like): a menu bar on top; a glass timeline at the bottom - clip picker,
+ * QRX_ Rewind's editor while watching (Flashback-like): a menu bar on top; a glass timeline at the bottom - clip picker,
  * transport, speed, keyframe, export, a zoomable ruler and one row per track with draggable keyframes (right-click: value,
  * interpolation, label, delete); a side panel - World (time, rain, thunder, fog, speed), Camera (x, y, z, yaw, pitch, roll,
  * FOV), the entity or block you clicked in the world (hide it, swap a player's skin) and Output (format, resolution, FPS,
@@ -110,7 +110,7 @@ public final class RewindEditorScreen extends Screen {
 	}
 
 	RewindEditorScreen(boolean showExport) {
-		super(Text.literal("Velo Rewind"));
+		super(Text.literal("QRX_ Rewind"));
 		this.showExport = showExport;
 	}
 
@@ -207,7 +207,7 @@ public final class RewindEditorScreen extends Screen {
 		RewindPlayer p = RewindPlayer.current();
 		MinecraftClient mc = MinecraftClient.getInstance();
 		if (Boolean.getBoolean("velo.rewindBarDebug") && barLogs++ % 60 == 0) {
-			org.slf4j.LoggerFactory.getLogger("Velo Rewind").info("bar: player {} screen {} shown {}", p != null, mc.currentScreen, barShown);
+			org.slf4j.LoggerFactory.getLogger("QRX_ Rewind").info("bar: player {} screen {} shown {}", p != null, mc.currentScreen, barShown);
 		}
 		boolean want = p != null && mc.currentScreen == null && !RewindExport.busy();
 		barShown = VeloAnim.step(barShown, want ? 1f : 0f, 1 / 60f * 3f);
@@ -2373,7 +2373,7 @@ public final class RewindEditorScreen extends Screen {
 	}
 
 	RewindEditorScreen(boolean showExport) {
-		super(Component.literal("Velo Rewind"));
+		super(Component.literal("QRX_ Rewind"));
 		this.showExport = showExport;
 	}
 
@@ -2470,7 +2470,7 @@ public final class RewindEditorScreen extends Screen {
 		RewindPlayer p = RewindPlayer.current();
 		Minecraft mc = Minecraft.getInstance();
 		if (Boolean.getBoolean("velo.rewindBarDebug") && barLogs++ % 60 == 0) {
-			org.slf4j.LoggerFactory.getLogger("Velo Rewind").info("bar: player {} screen {} shown {}", p != null, RewindCompat.screen(mc), barShown);
+			org.slf4j.LoggerFactory.getLogger("QRX_ Rewind").info("bar: player {} screen {} shown {}", p != null, RewindCompat.screen(mc), barShown);
 		}
 		boolean want = p != null && RewindCompat.screen(mc) == null && !RewindExport.busy();
 		barShown = VeloAnim.step(barShown, want ? 1f : 0f, 1 / 60f * 3f);

@@ -1,5 +1,5 @@
 {
- "title": "Velo 1.6.3.4: voice chat, shader packs everywhere, new launcher",
+ "title": "QRX_ 1.6.3.4: voice chat, shader packs everywhere, new launcher",
  "summary": "Big build: party voice chat, Vulkan on 1.21.11 and 26.1, shader packs, the new launcher, 1.21.4 and lots of new modules. Work through the list from the top (groups: Voice, Vulkan, Shaders, Launcher, Menus, Modules, Cosmetics, Versions) and press Works / Broken / Skip. Broken? Press \"Broken - report it\", say what you did, your version and GPU, and attach a screenshot or clip. Skip what you cannot test.",
  "changes": [
   "Party voice chat: 2D/3D, speaking rings above heads, tab list, pause screen and launcher; V quick panel; encrypted",
@@ -9,13 +9,13 @@
   "Direct Connect and Add Server show icon, MOTD, players and ping while typing",
   "Server list: drag favourites, new ping bars, Continue shows the real icon",
   "Pause screen shows party and friends",
-  "Locker: cloak tabs Velo Cloaks / My Uploads / Community",
+  "Locker: cloak tabs QRX_ Cloaks / My Uploads / Community",
   "Distant Detail module",
   "Alt+Tab crash on old Intel graphics fixed",
   "Lag spike report always shows the heaviest parts",
   "Much smaller launcher updates",
   "No more mod clashes from replaced game calls: works next to Lunar and other mods that change the same code",
-  "Velo on Lunar no longer crashes"
+  "QRX_ on Lunar no longer crashes"
  ],
  "test": [
   {
@@ -52,7 +52,7 @@
    "group": "Vulkan on 1.21.11 & 26.1 (new)",
    "id": "v632-vk1211",
    "title": "1.21.11 on Vulkan",
-   "how": "Launcher > 1.21.11 > Graphics: Vulkan (Velo's own renderer). Play normally for 10 minutes: does it start, is FPS better or worse than OpenGL, any glitches or crash? Tell us your GPU."
+   "how": "Launcher > 1.21.11 > Graphics: Vulkan (QRX_'s own renderer). Play normally for 10 minutes: does it start, is FPS better or worse than OpenGL, any glitches or crash? Tell us your GPU."
   },
   {
    "group": "Vulkan on 1.21.11 & 26.1 (new)",
@@ -93,8 +93,8 @@
   {
    "group": "Shaders (new)",
    "id": "v632-veloshaders",
-   "title": "Velo Shaders quality",
-   "how": "R-Shift > Velo Shaders: try Low / Medium / High / Ultra. Looks good? FPS per level?"
+   "title": "QRX_ Shaders quality",
+   "how": "R-Shift > QRX_ Shaders: try Low / Medium / High / Ultra. Looks good? FPS per level?"
   },
   {
    "group": "New launcher",
@@ -249,7 +249,7 @@
   {
    "group": "Modules & features",
    "id": "v632-rewind",
-   "title": "Velo Rewind on 26.1",
+   "title": "QRX_ Rewind on 26.1",
    "how": "Record and watch a Rewind on 26.1."
   },
   {
@@ -268,7 +268,7 @@
    "group": "Cosmetics & Locker",
    "id": "v632-cloaks",
    "title": "Locker cloak tabs",
-   "how": "Locker > Cloaks: tabs Velo Cloaks / My Uploads / Community. Upload a cloak: it shows in My Uploads as waiting, and only appears in Community after staff approve it."
+   "how": "Locker > Cloaks: tabs QRX_ Cloaks / My Uploads / Community. Upload a cloak: it shows in My Uploads as waiting, and only appears in Community after staff approve it."
   },
   {
    "group": "Cosmetics & Locker",
@@ -298,7 +298,7 @@
    "group": "Versions, mods & crashes",
    "id": "v632-mods",
    "title": "Other mods / Lunar",
-   "how": "Play with your usual mods (Sodium, Iris, Essential, ...) or with Lunar. Does the game start and run without a crash? Velo no longer replaces game calls other mods change too."
+   "how": "Play with your usual mods (Sodium, Iris, Essential, ...) or with Lunar. Does the game start and run without a crash? QRX_ no longer replaces game calls other mods change too."
   },
   {
    "group": "Versions, mods & crashes",
@@ -316,7 +316,7 @@
    "group": "Versions, mods & crashes",
    "id": "v632-189",
    "title": "1.8.9",
-   "how": "1.8.9: new glass R-Shift menu, more PvP modules, Velo Menu in the pause menu, FPS."
+   "how": "1.8.9: new glass R-Shift menu, more PvP modules, QRX_ Menu in the pause menu, FPS."
   },
   {
    "group": "Versions, mods & crashes",

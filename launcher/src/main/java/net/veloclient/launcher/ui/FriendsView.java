@@ -33,7 +33,7 @@ import java.util.function.Consumer;
 
 /**
  * The launcher's Friends tab - same friends, requests, blocks and messages as the in-game Friends
- * menu (both talk to the Velo server): add friends by username or UUID, see who's online and where
+ * menu (both talk to the QRX_ server): add friends by username or UUID, see who's online and where
  * they're playing, chat, join a friend's server in one click, and hide your own status.
  */
 public final class FriendsView {
@@ -153,7 +153,7 @@ public final class FriendsView {
 		}
 		LauncherSocial.State state = LauncherSocial.snapshot();
 		if (state == null) {
-			root.getChildren().setAll(centered("Connecting to Velo Network...", LauncherSocial.status(), null, null));
+			root.getChildren().setAll(centered("Connecting to QRX_ Network...", LauncherSocial.status(), null, null));
 			return;
 		}
 		Label heading = new Label("Friends");
@@ -596,7 +596,7 @@ public final class FriendsView {
 			LauncherSocial.loadConversation(uuid).thenAccept(error -> Platform.runLater(this::queueChatRefresh));
 		}
 		// only when there's something unread: marking an already read chat redrew the whole page on every click, so
-		// switching between friends quickly flickered (VELO-192)
+		// switching between friends quickly flickered (QRX_-192)
 		LauncherSocial.Friend picked = LauncherSocial.friend(uuid);
 		if (picked == null || picked.unread > 0) {
 			LauncherSocial.markRead(uuid).thenAccept(error -> Platform.runLater(host::badgeChanged));

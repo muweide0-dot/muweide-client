@@ -55,7 +55,7 @@ import java.util.Locale;
 import java.util.Map;
 
 /**
- * Velo+ Customize: the title screen, the pause menu and the loading screen made your own - a live preview on the
+ * QRX_+ Customize: the title screen, the pause menu and the loading screen made your own - a live preview on the
  * left (drag the title screen's parts to move them), every setting on the right. Saved in {@code config/screens.json}
  * on this PC (pictures in {@code backgrounds/}); the game picks changes up within half a second, even while it runs.
  * The game reads the same file with the same rules (net.veloclient.velo.client.gui.title.ScreenLook): an alignment plus
@@ -119,7 +119,7 @@ public final class CustomizeView {
 		load();
 		Label heading = new Label("Customize");
 		heading.getStyleClass().add("page-title");
-		Label chip = new Label("VELO+");
+		Label chip = new Label("QRX_+");
 		chip.getStyleClass().add("t-overline");
 		chip.setStyle("-fx-background-color: -velo-accent; -fx-text-fill: -velo-on-accent; -fx-padding: 3 8 3 8; -fx-background-radius: 6;");
 		HBox titleRow = new HBox(12, heading, chip);
@@ -154,10 +154,10 @@ public final class CustomizeView {
 
 		VBox top = new VBox(8, titleRow, sub);
 		if (!host.plus()) {
-			Label lock = new Label("Customize is part of Velo+. Try everything here - the game uses your look once you're a member.");
+			Label lock = new Label("Customize is part of QRX_+. Try everything here - the game uses your look once you're a member.");
 			lock.setWrapText(true);
 			lock.getStyleClass().add("t-strong");
-			Button get = new Button("Get Velo+");
+			Button get = new Button("Get QRX_+");
 			get.getStyleClass().add("primary-button");
 			get.setOnAction(e -> host.openPlus());
 			HBox banner = new HBox(14, Icons.icon("lock", 16, Color.web("#E4E4E8")), lock, get);
@@ -204,7 +204,7 @@ public final class CustomizeView {
 			case "title" -> "The title screen as it looks in the game. Other mods' buttons join the bar in the middle.";
 			case "pause" -> "Press Esc in a world to see it. The game around the menu stays sharp.";
 			case "loading" -> "Shown when the game starts and when resource packs reload.";
-			case "menu" -> "The Velo menu and every Velo window. Click the preview to play the animation again.";
+			case "menu" -> "The QRX_ menu and every QRX_ window. Click the preview to play the animation again.";
 			case "lists" -> "Multiplayer and Singleplayer: the server list and your worlds. Applies the next time you open them.";
 			case "glass" -> "Every glass menu in the game: R-Shift, Locker, Store, the emote wheel and the HUD's glass style. Applies while you play.";
 			default -> "";
@@ -447,7 +447,7 @@ public final class CustomizeView {
 	private List<Node> titleSettings() {
 		JsonObject t = section("title");
 		VBox bg = SettingsUi.card("Background");
-		row(bg, "Background", null, null, segmented(t, "background", new String[][] {{"velo", "Velo scene"}, {"image", "Your picture"},
+		row(bg, "Background", null, null, segmented(t, "background", new String[][] {{"velo", "QRX_ scene"}, {"image", "Your picture"},
 				{"vanilla", "Minecraft"}}, "velo"));
 		if (str(t, "background", "velo").equals("image")) {
 			row(bg, "Picture or GIF", "PNG, JPG or animated GIF", "Covers the whole screen - cropped evenly, never stretched. "
@@ -501,12 +501,12 @@ public final class CustomizeView {
 		return row;
 	}
 
-	/** The fonts as chips, each written in itself. "Velo" = the menus' own font. */
+	/** The fonts as chips, each written in itself. "QRX_" = the menus' own font. */
 	private Node fontChips(JsonObject o, String key, String fallback) {
 		javafx.scene.layout.FlowPane row = new javafx.scene.layout.FlowPane(6, 6);
 		String current = str(o, key, fallback);
 		for (String f : FONTS) {
-			Button b = new Button(f.equals("Archivo") ? "Velo" : f);
+			Button b = new Button(f.equals("Archivo") ? "QRX_" : f);
 			b.getStyleClass().setAll("button", "segmented-button");
 			b.setFont(fontNamed(f.equals("Archivo") ? "Inter" : f, 12.5));
 			b.setStyle("-fx-padding: 6 11 6 11; -fx-background-radius: 9; -fx-border-color: -velo-hairline; -fx-border-radius: 9;");
@@ -525,7 +525,7 @@ public final class CustomizeView {
 
 	// ------------------------------------------------------------------ settings: R-Shift menu
 
-	private static final String[][] MENU_STYLES = {{"velo", "Velo", "Warm, calm, almost solid"}, {"glass", "Glass", "See-through with a sheen"},
+	private static final String[][] MENU_STYLES = {{"velo", "QRX_", "Warm, calm, almost solid"}, {"glass", "Glass", "See-through with a sheen"},
 			{"minimal", "Minimal", "Flat and quiet"}, {"glow", "Glow", "A soft halo in your accent"}, {"neon", "Neon", "Bright edges on black"},
 			{"solid", "Solid", "Your theme colour, deep shadow"}};
 
@@ -542,11 +542,11 @@ public final class CustomizeView {
 		styles.getChildren().add(grid);
 
 		VBox motion = SettingsUi.card("Animation");
-		ComboBox<String> open = choice(m, "open", "spring", new String[][] {{"spring", "Spring (Velo)"}, {"fade", "Fade"}, {"zoom", "Zoom"},
+		ComboBox<String> open = choice(m, "open", "spring", new String[][] {{"spring", "Spring (QRX_)"}, {"fade", "Fade"}, {"zoom", "Zoom"},
 				{"pop", "Pop"}, {"slide-up", "Slide up"}, {"slide-down", "Slide down"}, {"slide-left", "From the right"},
 				{"slide-right", "From the left"}, {"drop", "Drop and bounce"}, {"unfold", "Unfold"}, {"none", "None"}});
 		row(motion, "Opening", null, null, open);
-		ComboBox<String> close = choice(m, "close", "spring", new String[][] {{"spring", "Spring (Velo)"}, {"fade", "Fade"}, {"zoom", "Shrink"},
+		ComboBox<String> close = choice(m, "close", "spring", new String[][] {{"spring", "Spring (QRX_)"}, {"fade", "Fade"}, {"zoom", "Shrink"},
 				{"slide-up", "Slide up"}, {"slide-down", "Slide down"}, {"slide-left", "To the left"}, {"slide-right", "To the right"},
 				{"fold", "Fold"}, {"none", "None"}});
 		row(motion, "Closing", null, null, close);
@@ -731,7 +731,7 @@ public final class CustomizeView {
 		return n1 * t * t + 0.984375;
 	}
 
-	/** A Velo window (rail, header, a few module cards) in the chosen style, into {@code g} at x, y, w x h. */
+	/** A QRX_ window (rail, header, a few module cards) in the chosen style, into {@code g} at x, y, w x h. */
 	private void drawWindow(Group g, JsonObject m, double x, double y, double w, double h, double k) {
 		String style = str(m, "style", "velo");
 		Color accent = host.accent();
@@ -821,9 +821,9 @@ public final class CustomizeView {
 	private List<Node> pauseSettings() {
 		JsonObject p = section("pause");
 		VBox look = SettingsUi.card("Over the game");
-		row(look, "Darken", "100 % is Velo's default", null, slider(p, "dim", 0, 200, 100, "%"));
+		row(look, "Darken", "100 % is QRX_'s default", null, slider(p, "dim", 0, 200, 100, "%"));
 		row(look, "Tint", "The colour the game fades to", null, swatches(p, "tint", "#08080B"));
-		// "blur" in the game: -1 = Velo's default, 0..10 your own strength - here 0 on the slider means "default"
+		// "blur" in the game: -1 = QRX_'s default, 0..10 your own strength - here 0 on the slider means "default"
 		Slider blur = new Slider(0, 10, Math.max(0, num(p, "blur", -1)));
 		blur.setMajorTickUnit(1);
 		blur.setSnapToTicks(true);
@@ -853,7 +853,7 @@ public final class CustomizeView {
 	private List<Node> loadingSettings() {
 		JsonObject l = section("loading");
 		VBox bg = SettingsUi.card("Background");
-		row(bg, "Background", null, null, segmented(l, "background", new String[][] {{"velo", "Velo"}, {"image", "Your picture"},
+		row(bg, "Background", null, null, segmented(l, "background", new String[][] {{"velo", "QRX_"}, {"image", "Your picture"},
 				{"color", "Colour"}}, "velo"));
 		String mode = str(l, "background", "velo");
 		if (mode.equals("image")) {
@@ -890,7 +890,7 @@ public final class CustomizeView {
 	private List<Node> listsSettings() {
 		JsonObject l = section("lists");
 		VBox bg = SettingsUi.card("Background");
-		row(bg, "Background", null, null, segmented(l, "background", new String[][] {{"velo", "Velo"}, {"game", "Minecraft's"},
+		row(bg, "Background", null, null, segmented(l, "background", new String[][] {{"velo", "QRX_"}, {"game", "Minecraft's"},
 				{"image", "Your picture"}}, "velo"));
 		if (str(l, "background", "velo").equals("image")) {
 			row(bg, "Picture", "PNG, JPG or GIF", null, pictureButtons("lists"));
@@ -1164,14 +1164,14 @@ public final class CustomizeView {
 		double x0 = (GW - colW) / 2;
 		double half = (colW - 5) / 2;
 		double y = 35;
-		// logo + VELO
+		// logo + QRX_
 		ImageView logo = new ImageView(UiImages.resource("/net/veloclient/launcher/images/logo.png", 44, 44));
 		logo.setFitWidth(22);
 		logo.setFitHeight(22);
 		logo.setX((GW - 22) / 2);
 		logo.setY(y);
-		Text brand = text("VELO", fontNamed("Archivo", 13), words);
-		brand.setX((GW - measure("VELO", brand.getFont())) / 2);
+		Text brand = text("QRX_", fontNamed("Archivo", 13), words);
+		brand.setX((GW - measure("QRX_", brand.getFont())) / 2);
 		brand.setY(y + 22 + 6 + 10);
 		canvas.getChildren().addAll(logo, brand);
 		y += 38 + 10;
@@ -1244,8 +1244,8 @@ public final class CustomizeView {
 		Text online = text("3 friends online", fontNamed("Inter", 5.4), Color.web("#B8F0D2"));
 		online.setX(34);
 		online.setY(GH - 24 - 16 + 18.5);
-		Text versions = text("MINECRAFT 1.21.11 · VELO 1.6.0", fontNamed("Mono", 4.6), Color.rgb(255, 255, 255, 0.6));
-		versions.setX(GW - 6 - measure("MINECRAFT 1.21.11 · VELO 1.6.0", versions.getFont()));
+		Text versions = text("MINECRAFT 1.21.11 · QRX_ 1.6.0", fontNamed("Mono", 4.6), Color.rgb(255, 255, 255, 0.6));
+		versions.setX(GW - 6 - measure("MINECRAFT 1.21.11 · QRX_ 1.6.0", versions.getFont()));
 		versions.setY(GH - 14);
 		canvas.getChildren().addAll(you, online, versions);
 	}
@@ -1360,7 +1360,7 @@ public final class CustomizeView {
 		back.setY(y + 15);
 		canvas.getChildren().add(back);
 		y += 32;
-		String[] rows = {"Velo menu", "Advancements", "Statistics", "Store", "Options...", "Mods", "Friends", "Report a bug"};
+		String[] rows = {"QRX_ menu", "Advancements", "Statistics", "Store", "Options...", "Mods", "Friends", "Report a bug"};
 		double h = 8 + rows.length * 16;
 		switch (str(p, "panel", "glass")) {
 			case "solid" -> canvas.getChildren().add(round(colX, y, colW, h, 18, Color.web("#0E0C10", 0.96), Color.rgb(255, 255, 255, 0.09)));
@@ -1464,7 +1464,7 @@ public final class CustomizeView {
 			ImageView view = cover(image, 24, 24, GW - 48, GH - 48);
 			canvas.getChildren().add(view);
 		}
-		Text hint = text(home == null ? "Velo's Ridgeline (no picture chosen)" : "Your Home background", fontNamed("Inter", 9), Color.web("#EDE6E6"));
+		Text hint = text(home == null ? "QRX_'s Ridgeline (no picture chosen)" : "Your Home background", fontNamed("Inter", 9), Color.web("#EDE6E6"));
 		hint.setX(36);
 		hint.setY(GH - 40);
 		canvas.getChildren().add(hint);
@@ -1540,7 +1540,7 @@ public final class CustomizeView {
 
 	// ------------------------------------------------------------------ preview helpers
 
-	/** The background: your picture, or the Velo panorama ({@code blur} 0..100). */
+	/** The background: your picture, or the QRX_ panorama ({@code blur} 0..100). */
 	private void background(Path file, int blur, String mode) {
 		Image image;
 		if (file != null) {
@@ -1701,7 +1701,7 @@ public final class CustomizeView {
 	 * Brings an existing screens.json up to the current format at launcher start, so the game never reads an older file than
 	 * the one the Customize page would write: opening the page used to be what cleaned the options the new menus dropped
 	 * (layout, button styles...) - customizations made before an update only looked right in the game after that visit
-	 * (VELO-202). Does nothing without a file.
+	 * (QRX_-202). Does nothing without a file.
 	 */
 	public static void migrateAtStart() {
 		try {

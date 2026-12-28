@@ -38,14 +38,14 @@ public final class UpdateDialog {
 		Dialog<Void> dialog = new Dialog<>();
 		dialog.initOwner(owner);
 		boolean launcher = release.launcherNewer() && release.installer() != null;
-		dialog.setTitle("Update Velo Client");
-		dialog.setHeaderText(launcher ? "Velo Client " + release.version() + " is available"
-				: "New Velo Client mod build (" + release.version() + ")");
+		dialog.setTitle("Update QRX_ Client");
+		dialog.setHeaderText(launcher ? "QRX_ Client " + release.version() + " is available"
+				: "New QRX_ Client mod build (" + release.version() + ")");
 
 		if (!launcher && release.launcherNewer() == false && !UpdateService.packaged()
 				&& UpdateService.compare(release.version(), AppVersion.VERSION) > 0) {
 			// Started from the source tree: there is no installed launcher to replace.
-			dialog.setHeaderText("Velo Client " + release.version() + " is out");
+			dialog.setHeaderText("QRX_ Client " + release.version() + " is out");
 		}
 		Label summary = new Label(launcher
 				? "You have " + AppVersion.VERSION + ". Updating downloads the new launcher and mod, then restarts the launcher."
@@ -53,7 +53,7 @@ public final class UpdateDialog {
 						.filter(k -> !k.endsWith("-addons")).toList()) + ". They're used from your next game launch - no restart needed.");
 		summary.setWrapText(true);
 		if (required != null) {
-			dialog.setHeaderText("Update required: Velo Client " + release.version());
+			dialog.setHeaderText("Update required: QRX_ Client " + release.version());
 			summary.setText("This update is needed to keep playing" + (required.isBlank() ? "." : " - " + required) + "\n" + summary.getText());
 		}
 		TextArea notes = new TextArea(release.notes().isBlank() ? "No release notes." : release.notes());
@@ -120,9 +120,9 @@ public final class UpdateDialog {
 							boolean windows = os.contains("win");
 							// macOS: the disk image opens in Finder - the player drags the app over the old one, so nothing to relaunch.
 							boolean mac = os.contains("mac") || os.contains("darwin");
-							Platform.runLater(() -> status.setText(windows ? "Installing - Velo Client closes and starts again by itself when it's done."
-									: mac ? "Drag Velo Client Launcher into Applications (replace the old one) - Velo Client closes."
-									: "Installed - restarting Velo Client..."));
+							Platform.runLater(() -> status.setText(windows ? "Installing - QRX_ Client closes and starts again by itself when it's done."
+									: mac ? "Drag QRX_ Client Launcher into Applications (replace the old one) - QRX_ Client closes."
+									: "Installed - restarting QRX_ Client..."));
 							if (!windows && !mac) {
 								// The package manager finished replacing the files: start the new launcher once this one is gone.
 								UpdateService.relaunch();
@@ -139,7 +139,7 @@ public final class UpdateDialog {
 						progress.setVisible(false);
 						progress.setManaged(false);
 						status.setText(launcher && UpdateService.handedToPackageApp
-								? "Opened the update in your package installer - install it there, then start Velo again."
+								? "Opened the update in your package installer - install it there, then start QRX_ again."
 								: launcher ? "Mod updated. This system has no launcher installer - get it from " + release.pageUrl()
 								: !UpdateService.packaged() ? "Mods updated. This launcher runs from the source folder - update it with git pull."
 								: "Done - your next game launch uses the new build.");

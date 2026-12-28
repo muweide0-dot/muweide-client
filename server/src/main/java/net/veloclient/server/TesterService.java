@@ -21,7 +21,7 @@ import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 
 /**
- * The tester programme (owner 2026-11-22): players with the Discord tester role get the separate Velo Client Tester
+ * The tester programme (owner 2026-11-22): players with the Discord tester role get the separate QRX_ Client Tester
  * launcher with everything still in development. Builds live only here (CI uploads them, never a public GitHub
  * release); only testers and owners can list and download them. Per tester and build the server keeps what they
  * actually did - downloaded, launched, minutes played, which features they used, and their feedback on each "what to
@@ -75,7 +75,7 @@ final class TesterService {
 		String os;
 		String minecraft;
 		String area;
-		/** The YouTrack issue ("VELO-12") once created, its state and public comments (synced), files already uploaded. */
+		/** The YouTrack issue ("QRX_-12") once created, its state and public comments (synced), files already uploaded. */
 		String youtrack;
 		String ytState;
 		boolean ytResolved;
@@ -547,7 +547,7 @@ final class TesterService {
 		return body.has(key) && !body.get(key).isJsonNull() && !body.get(key).getAsString().isBlank() ? clip(body.get(key).getAsString().trim(), max) : null;
 	}
 
-	// ---- YouTrack (project VELO): issue per report, files attached, state + comments back ----
+	// ---- YouTrack (project QRX_): issue per report, files attached, state + comments back ----
 
 	/** One queue for every YouTrack call: in order, never two uploads of one report at once. */
 	private final java.util.concurrent.ExecutorService youtrackQueue = java.util.concurrent.Executors.newSingleThreadExecutor(r -> {
@@ -579,8 +579,8 @@ final class TesterService {
 					texts.put("Tester", r.name);
 					texts.put("Tester UUID", r.uuid);
 					texts.put("Test Item", r.item);
-					texts.put("Velo Build", r.version);
-					texts.put("Velo Report", r.id);
+					texts.put("QRX_ Build", r.version);
+					texts.put("QRX_ Report", r.id);
 					String summary = r.title == null || r.title.isBlank() ? (r.item != null ? "Broken: " + r.item : "Report from " + r.name) : r.title;
 					String id = YouTrack.create(summary, description(r), enums, texts, List.of("tester"));
 					synchronized (this) {

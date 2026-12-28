@@ -28,8 +28,8 @@ import java.util.Locale;
 import java.util.function.Supplier;
 
 /**
- * {@code /velo ...}: shortcuts for everything Velo - for everyone (your Velo+ time left, coins, the store, map,
- * friends, party, sharing a waypoint, phantom, fly speed) and, for owners, managing players (coins, Velo+, cosmetics)
+ * {@code /velo ...}: shortcuts for everything QRX_ - for everyone (your QRX_+ time left, coins, the store, map,
+ * friends, party, sharing a waypoint, phantom, fly speed) and, for owners, managing players (coins, QRX_+, cosmetics)
  * without opening the panel. Plus bare {@code /phantom} and {@code /flyspeed <amount>} - but only when the server doesn't
  * have a command of that name itself: the server's own command always wins, so nothing a server offers is ever shadowed.
  */
@@ -355,9 +355,9 @@ public final class VeloCommands {
 	// ---- Everyone ----
 
 	private static void help() {
-		VeloChat.info("/velo plus - your Velo+ time left   /velo coins - your coins   /velo store | map | waypoints | friends | party");
+		VeloChat.info("/velo plus - your QRX_+ time left   /velo coins - your coins   /velo store | map | waypoints | friends | party");
 		VeloChat.info("/velo waypoint <name> - post a waypoint in chat   /velo phantom [on|off]   /velo flyspeed <amount|off>");
-		VeloChat.info("/velo import <code> - a crosshair or HUD icon from velo-client.com/library/hud   /velo schem <code> - a community schematic");
+		VeloChat.info("/velo import <code> - a crosshair or HUD icon from qrx.invalid/library/hud   /velo schem <code> - a community schematic");
 		if (StoreClient.isOwner()) {
 			VeloChat.info("Owner: /velo owner | lookup <player> | coins give|take <player> <n> | plus give <player> <days> | plus end <player>"
 					+ " | cosmetic give|take <player> <id>");
@@ -368,21 +368,21 @@ public final class VeloCommands {
 		StoreClient.refresh(true, () -> {
 			long until = StoreClient.plusUntil();
 			if (StoreClient.plus() && until > System.currentTimeMillis()) {
-				VeloChat.info("Velo+ is active - " + OwnerScreen.remaining(until) + " (until " + OwnerScreen.date(until) + ").");
+				VeloChat.info("QRX_+ is active - " + OwnerScreen.remaining(until) + " (until " + OwnerScreen.date(until) + ").");
 			} else {
-				VeloChat.info("You don't have Velo+. Get it in the Velo Store (/velo store).");
+				VeloChat.info("You don't have QRX_+. Get it in the QRX_ Store (/velo store).");
 			}
 		});
 	}
 
 	private static void coinsStatus() {
-		StoreClient.refresh(true, () -> VeloChat.info("You have " + String.format(Locale.ROOT, "%,d", Math.max(0, StoreClient.balance())) + " Velo Coins."));
+		StoreClient.refresh(true, () -> VeloChat.info("You have " + String.format(Locale.ROOT, "%,d", Math.max(0, StoreClient.balance())) + " QRX_ Coins."));
 	}
 
 	private static void partyStatus() {
 		var party = SocialClient.party();
 		if (party == null) {
-			VeloChat.info("You're not in a Velo party. Start one from the launcher or the Friends menu (/velo friends).");
+			VeloChat.info("You're not in a QRX_ party. Start one from the launcher or the Friends menu (/velo friends).");
 			return;
 		}
 		StringBuilder members = new StringBuilder();
@@ -511,8 +511,8 @@ public final class VeloCommands {
 	private static void ownerPlus(String target, int days) {
 		StoreClient.adminPlus(target, days, view -> {
 			long until = view.has("plusUntil") ? view.get("plusUntil").getAsLong() : 0;
-			VeloChat.info(days > 0 ? view.get("username").getAsString() + " has Velo+ for " + OwnerScreen.remaining(until) + " (until " + OwnerScreen.date(until) + ")."
-					: "Ended Velo+ for " + view.get("username").getAsString() + ".");
+			VeloChat.info(days > 0 ? view.get("username").getAsString() + " has QRX_+ for " + OwnerScreen.remaining(until) + " (until " + OwnerScreen.date(until) + ")."
+					: "Ended QRX_+ for " + view.get("username").getAsString() + ".");
 			StoreClient.refresh(true, null);
 		}, VeloChat::error);
 	}
@@ -530,7 +530,7 @@ public final class VeloCommands {
 			boolean plus = until > System.currentTimeMillis();
 			StringBuilder owned = new StringBuilder();
 			view.getAsJsonArray("owned").forEach(e -> owned.append(owned.length() == 0 ? "" : ", ").append(e.getAsString()));
-			VeloChat.info(view.get("username").getAsString() + ": " + String.format(Locale.ROOT, "%,d", view.get("balance").getAsInt()) + " coins, Velo+ "
+			VeloChat.info(view.get("username").getAsString() + ": " + String.format(Locale.ROOT, "%,d", view.get("balance").getAsInt()) + " coins, QRX_+ "
 					+ (plus ? OwnerScreen.remaining(until) : "no") + ", owns " + (owned.length() == 0 ? "nothing" : owned) + ".");
 		}, VeloChat::error);
 	}

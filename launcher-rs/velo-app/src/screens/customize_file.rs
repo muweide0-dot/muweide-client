@@ -132,7 +132,7 @@ pub fn save(env: &Env) {
     }
 }
 
-/// Brings an existing screens.json up to the current format at launcher start (VELO-202). Does nothing without a file.
+/// Brings an existing screens.json up to the current format at launcher start (QRX_-202). Does nothing without a file.
 pub fn migrate_at_start(env: &Env) {
     if tour_file().is_some() || !file(env).exists() {
         return;

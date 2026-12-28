@@ -13,8 +13,8 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * Velo cosmetics on your NPCs (FancyNpcs or Citizens, or any player-shaped entity by UUID): cloaks, wings, auras and
- * bodywear, seen by Velo players. Design them in the owner panel (like Velo's Locker) or in config.yml:
+ * QRX_ cosmetics on your NPCs (FancyNpcs or Citizens, or any player-shaped entity by UUID): cloaks, wings, auras and
+ * bodywear, seen by QRX_ players. Design them in the owner panel (like QRX_'s Locker) or in config.yml:
  *
  * <pre>
  * npc-cosmetics:
@@ -113,7 +113,7 @@ public final class NpcCosmetics {
 		return a;
 	}
 
-	/** Builds the message from the config; sends it to every Velo player when it changed. Global thread. */
+	/** Builds the message from the config; sends it to every QRX_ player when it changed. Global thread. */
 	public static void tick(ConfigurationSection cfg) {
 		JsonObject m = Protocol.message("npc_cosmetics");
 		JsonArray list = new JsonArray();

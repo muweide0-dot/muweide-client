@@ -25,7 +25,7 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
 /**
- * Share one of your own schematics with the community: pick it from your schematics (Velo's
+ * Share one of your own schematics with the community: pick it from your schematics (QRX_'s
  * .veloschem and Litematica's .litematic - no file browser, nothing else can be picked), and it
  * gets a preview picture rendered from its blocks. Give it a title, a description and a few tags
  * and upload it. Links aren't allowed anywhere (the server refuses them too).
@@ -80,7 +80,7 @@ public final class ShareSchematicScreen extends VeloWindow {
 			String name = file.getFileName().toString();
 			long size = sizeOf(file);
 			boolean tooBig = size > MAX_BYTES;
-			String format = name.toLowerCase(java.util.Locale.ROOT).endsWith(".litematic") ? "Litematica" : "Velo";
+			String format = name.toLowerCase(java.util.Locale.ROOT).endsWith(".litematic") ? "Litematica" : "QRX_";
 			VeloButton row = new VeloButton(0, 0, contentWidth() - 10, 20,
 					Text.literal(VeloUi.trim(name, contentWidth() - 150) + "   ·   " + format + "  ·  " + Math.max(1, size / 1024) + " KB"
 							+ (tooBig ? "  (too big - max 3 MB)" : "")), b -> {
@@ -243,7 +243,7 @@ public final class ShareSchematicScreen extends VeloWindow {
 			}
 			context.drawTextWithShadow(this.textRenderer, VeloUi.trim(chosen.getFileName().toString(), imageW), contentX(), contentY() + imageH + 6,
 					VeloStyle.textMuted());
-			List<String> rules = VeloUi.wrap("Shared with every Velo Client player. No links, ads or anything that isn't about the build - "
+			List<String> rules = VeloUi.wrap("Shared with every QRX_ Client player. No links, ads or anything that isn't about the build - "
 					+ "those uploads are refused. You can delete it any time under Community > Mine.", imageW);
 			for (int i = 0; i < rules.size(); i++) {
 				context.drawTextWithShadow(this.textRenderer, rules.get(i), contentX(), contentY() + imageH + 22 + i * 10, VeloStyle.textFaint());

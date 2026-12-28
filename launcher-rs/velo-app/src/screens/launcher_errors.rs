@@ -168,7 +168,7 @@ fn report(env: &velo_core::env::Env, failure: &Failure, message: &str, include_l
 /// A small report form: what were you doing, include the log, send. In its own window.
 pub fn show_report_dialog(ui: &mut Ui, failure: Failure, startup: bool) {
     let app = crate::app::app();
-    let heading = widgets::label(ui, if startup { "Velo Launcher couldn't start" } else { "Send a bug report" }, &["t-title-sm"]);
+    let heading = widgets::label(ui, if startup { "QRX_ Launcher couldn't start" } else { "Send a bug report" }, &["t-title-sm"]);
     let sub = widgets::label(
         ui,
         if startup { "Something broke while it was opening. Send us a report and we'll fix it." } else { "Tell us what you were doing - the error details are attached." },
@@ -220,7 +220,7 @@ pub fn show_report_dialog(ui: &mut Ui, failure: Failure, startup: bool) {
             }
             match result {
                 Ok(id) => {
-                    ui.set_text(status, &format!("Thanks! Your report (#{id}) reached the Velo team."));
+                    ui.set_text(status, &format!("Thanks! Your report (#{id}) reached the QRX_ team."));
                     ui.set_text(send, "Sent");
                 }
                 Err(e) => {

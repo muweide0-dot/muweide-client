@@ -1,4 +1,4 @@
-# Render the Velo store bundles
+# Render the QRX_ store bundles
 
 Run from the launcher-redesign directory with Blender, Python and Pillow installed.
 The wood, leather roughness and Studio Small 09 lighting are [CC0 assets from Poly Haven](https://polyhaven.com/license).

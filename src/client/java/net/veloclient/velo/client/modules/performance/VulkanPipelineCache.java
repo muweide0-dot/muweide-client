@@ -118,11 +118,11 @@ public final class VulkanPipelineCache {
 				LongBuffer out = stack.mallocLong(1);
 				int result = VK10.vkCreatePipelineCache(vkDevice, createInfo, null, out);
 				if (result != VK10.VK_SUCCESS) {
-					VeloClient.LOGGER.warn("Velo shader cache: vkCreatePipelineCache failed ({}), continuing without it", result);
+					VeloClient.LOGGER.warn("QRX_ shader cache: vkCreatePipelineCache failed ({}), continuing without it", result);
 					return 0L;
 				}
 				if (initialData != null) {
-					VeloClient.LOGGER.info("Velo shader cache: loaded {} KB of Vulkan pipeline cache", initialData.length / 1024);
+					VeloClient.LOGGER.info("QRX_ shader cache: loaded {} KB of Vulkan pipeline cache", initialData.length / 1024);
 				}
 				return out.get(0);
 			} finally {
@@ -210,12 +210,12 @@ public final class VulkanPipelineCache {
 				ByteBuffer.wrap(file).putInt(MAGIC).putInt(written).putLong(crc.getValue());
 				ShaderCache.writeAtomically(ShaderCache.pipelineCacheFile(), file);
 				savedLength = length;
-				VeloClient.LOGGER.info("Velo shader cache: saved {} KB of Vulkan pipeline cache. {}", written / 1024, ShaderCache.summary());
+				VeloClient.LOGGER.info("QRX_ shader cache: saved {} KB of Vulkan pipeline cache. {}", written / 1024, ShaderCache.summary());
 			} finally {
 				MemoryUtil.memFree(data);
 			}
 		} catch (Exception e) {
-			VeloClient.LOGGER.debug("Velo shader cache: saving the pipeline cache failed", e);
+			VeloClient.LOGGER.debug("QRX_ shader cache: saving the pipeline cache failed", e);
 		}
 	}
 

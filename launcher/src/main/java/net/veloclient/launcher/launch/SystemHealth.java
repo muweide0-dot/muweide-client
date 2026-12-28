@@ -77,8 +77,8 @@ public final class SystemHealth {
 		int ours = RunningInstanceManager.running().size();
 		int others = otherMinecraftProcesses();
 		if (ours + others > 0) {
-			String who = ours > 0 && others > 0 ? ours + " from Velo and " + others + " from other launchers"
-					: ours > 0 ? ours + " from Velo" : others + " from another launcher";
+			String who = ours > 0 && others > 0 ? ours + " from QRX_ and " + others + " from other launchers"
+					: ours > 0 ? ours + " from QRX_" : others + " from another launcher";
 			boolean tight = freeMb > 0 && freeMb < plan.maxMb() + MemoryPlanner.nativeOverheadMb(instance) + 1024;
 			findings.add(new Finding(tight ? Level.WARN : Level.INFO, "Already running",
 					"Minecraft is already running (" + who + ")." + (tight ? " There isn't enough free memory for another one - close it first." : "")));

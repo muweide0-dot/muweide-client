@@ -1,5 +1,5 @@
 //! `ui/OwnerView` (the owner's panel: cosmetics, bundles, collections, players, partner servers, reports) with
-//! `OwnerPlayers`, `OwnerReports`, `OwnerPartners` and `OwnerPreviews`. Every call goes to the Velo server, which checks
+//! `OwnerPlayers`, `OwnerReports`, `OwnerPartners` and `OwnerPreviews`. Every call goes to the QRX_ server, which checks
 //! the caller again; the page itself is only reachable from the Store's crown button.
 
 use serde_json::Value;

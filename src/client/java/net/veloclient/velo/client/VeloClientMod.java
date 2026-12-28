@@ -71,7 +71,7 @@ public final class VeloClientMod implements ClientModInitializer {
 	public void onInitializeClient() {
 		// Instant Play: a waiting (hidden) game watches for the launcher's signal to show its window.
 		net.veloclient.velo.client.util.ParkedGame.init();
-		// Cosmetics are per Minecraft account: the Velo launcher says which (-Dvelo.account), other launchers via --uuid.
+		// Cosmetics are per Minecraft account: the QRX_ launcher says which (-Dvelo.account), other launchers via --uuid.
 		if (net.veloclient.velo.config.VeloPaths.account() == null) {
 			String[] args = net.fabricmc.loader.api.FabricLoader.getInstance().getLaunchArguments(false);
 			for (int i = 0; i + 1 < args.length; i++) {
@@ -102,14 +102,14 @@ public final class VeloClientMod implements ClientModInitializer {
 				client -> net.veloclient.velo.client.cosmetics.LockerFileSync.tick());
 		net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents.END_CLIENT_TICK.register(
 				client -> net.veloclient.velo.client.report.BugReporter.snapshotTick());
-		// the Velo team's questions about this player's bug reports (toast -> answer window)
+		// the QRX_ team's questions about this player's bug reports (toast -> answer window)
 		// Offline ("cracked") accounts: modules stay off (checked now, then every two seconds).
 		net.veloclient.velo.client.network.AccountCheck.evaluate();
 		net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents.END_CLIENT_TICK.register(
 				client -> net.veloclient.velo.client.network.AccountCheck.tick());
 		net.veloclient.velo.client.report.ReportQuestions.start();
 		net.veloclient.velo.client.util.TextureMemory.init();
-		// Velo's own GPU pipelines compile while the world loads, not at the first own name tag / cosmetic
+		// QRX_'s own GPU pipelines compile while the world loads, not at the first own name tag / cosmetic
 		boolean[] pipelinesWarm = {false};
 		net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents.END_CLIENT_TICK.register(client -> {
 			if (client.player == null) {
@@ -120,7 +120,7 @@ public final class VeloClientMod implements ClientModInitializer {
 				net.veloclient.velo.client.cosmetics.render.GpuCosmetics.warm();
 			}
 		});
-		// AWT windows left open (a file picker, a folder opener - Velo's or another mod's) keep AWT's non-daemon threads alive
+		// AWT windows left open (a file picker, a folder opener - QRX_'s or another mod's) keep AWT's non-daemon threads alive
 		// after the game ends, so Java can't exit and Minecraft's shutdown watchdog writes a "crash" (reports 2026-11-28:
 		// AWT-EventQueue-0 / AWT-Shutdown still running). Closing them lets AWT shut itself down.
 		net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientLifecycleEvents.CLIENT_STOPPING.register(client -> {
@@ -141,7 +141,7 @@ public final class VeloClientMod implements ClientModInitializer {
 				});
 		// The launcher's Stop / Relaunch asks the game to close instead of killing it (saves the world).
 		net.veloclient.velo.client.util.CloseRequest.register();
-		// Velo party voice: join a party and you're in voice (encrypted, through the Velo relay).
+		// QRX_ party voice: join a party and you're in voice (encrypted, through the QRX_ relay).
 		net.veloclient.velo.client.voice.VoiceGame.init();
 		net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientLifecycleEvents.CLIENT_STOPPING.register(
 				client -> net.veloclient.velo.client.voice.VoiceChat.shutdown());
@@ -153,7 +153,7 @@ public final class VeloClientMod implements ClientModInitializer {
 		//? if <1.21.11 {
 		/*net.veloclient.velo.client.render.gizmo.GizmoDrawing.init();
 		*///?}
-		// Velo is the mod list: mods' Mod Menu settings screens load without Mod Menu installed.
+		// QRX_ is the mod list: mods' Mod Menu settings screens load without Mod Menu installed.
 		net.veloclient.velo.client.mods.ModMenuApiShim.install();
 		registerModules();
 		loadAddons();
@@ -262,12 +262,12 @@ public final class VeloClientMod implements ClientModInitializer {
 		net.veloclient.velo.client.devtools.ItemBench.register();
 		net.veloclient.velo.client.devtools.QuitBench.register();
 		net.veloclient.velo.client.devtools.FontBench.register();
-		VeloClient.LOGGER.info("Velo Client ready ({} modules registered)", ModuleRegistry.all().size());
+		VeloClient.LOGGER.info("QRX_ Client ready ({} modules registered)", ModuleRegistry.all().size());
 	}
 
 	/**
 	 * Runs every installed add-on (see {@link net.veloclient.velo.client.addon.VeloAddon}) - e.g.
-	 * the optional "Velo Client Addons" jar with the experimental modules. Before the profile loads,
+	 * the optional "QRX_ Client Addons" jar with the experimental modules. Before the profile loads,
 	 * so their saved state restores like any built-in module's. One broken add-on is logged and
 	 * skipped rather than taking the client down with it.
 	 */
@@ -276,11 +276,11 @@ public final class VeloClientMod implements ClientModInitializer {
 		try {
 			Class.forName("net.veloclient.velo.dev.VeloDev").asSubclass(net.veloclient.velo.client.addon.VeloAddon.class)
 					.getDeclaredConstructor().newInstance().onVeloInitialize();
-			VeloClient.LOGGER.info("Loaded the Velo Client feature modules");
+			VeloClient.LOGGER.info("Loaded the QRX_ Client feature modules");
 		} catch (ClassNotFoundException missing) {
 			// not packed (a stripped-down build)
 		} catch (Throwable t) {
-			VeloClient.LOGGER.error("Velo Client feature modules failed to initialize", t);
+			VeloClient.LOGGER.error("QRX_ Client feature modules failed to initialize", t);
 		}
 		// Dev builds only (src/dev): features that aren't released yet.
 		try {
@@ -296,9 +296,9 @@ public final class VeloClientMod implements ClientModInitializer {
 				.getEntrypointContainers(net.veloclient.velo.client.addon.VeloAddon.ENTRYPOINT, net.veloclient.velo.client.addon.VeloAddon.class)) {
 			try {
 				container.getEntrypoint().onVeloInitialize();
-				VeloClient.LOGGER.info("Loaded Velo add-on {}", container.getProvider().getMetadata().getId());
+				VeloClient.LOGGER.info("Loaded QRX_ add-on {}", container.getProvider().getMetadata().getId());
 			} catch (Throwable t) {
-				VeloClient.LOGGER.error("Velo add-on {} failed to initialize", container.getProvider().getMetadata().getId(), t);
+				VeloClient.LOGGER.error("QRX_ add-on {} failed to initialize", container.getProvider().getMetadata().getId(), t);
 			}
 		}
 	}
@@ -308,7 +308,7 @@ public final class VeloClientMod implements ClientModInitializer {
 	 * where the mouse is free so they can be clicked - a click that lands on a popup is consumed
 	 * before the screen underneath sees it.
 	 */
-	/** Options > Skin Customization gets a "Velo Skins" button (manage and switch skins). */
+	/** Options > Skin Customization gets a "QRX_ Skins" button (manage and switch skins). */
 	private static void addSkinsButton(net.minecraft.client.gui.screen.Screen screen, int width) {
 		//? if <26.1 {
 		boolean skinOptions = screen instanceof net.minecraft.client.gui.screen.option.SkinOptionsScreen;
@@ -318,7 +318,7 @@ public final class VeloClientMod implements ClientModInitializer {
 		if (!skinOptions) {
 			return;
 		}
-		var button = new net.veloclient.velo.client.gui.widget.VeloButton(width - 112, 6, 106, 20, net.minecraft.text.Text.literal("Velo Skins  >"),
+		var button = new net.veloclient.velo.client.gui.widget.VeloButton(width - 112, 6, 106, 20, net.minecraft.text.Text.literal("QRX_ Skins  >"),
 				b -> net.minecraft.client.MinecraftClient.getInstance().setScreen(new net.veloclient.velo.client.gui.VeloSkinsScreen(screen))).primary();
 		//? if <26.1 {
 		net.fabricmc.fabric.api.client.screen.v1.Screens.getButtons(screen).add(button);
@@ -339,11 +339,11 @@ public final class VeloClientMod implements ClientModInitializer {
 	}
 
 	private void registerSocialOverlay() {
-		// LiveSwitch leaves the mods Velo depends on alone, also from its own key and commands.
+		// LiveSwitch leaves the mods QRX_ depends on alone, also from its own key and commands.
 		net.veloclient.velo.client.mods.LiveSwitchBridge.guard();
 		net.veloclient.velo.client.mods.LiveSwitchBridge.refreshAsync(null);
 		net.veloclient.velo.client.social.SocialNotifications.register();
-		// Velo's Statistics and Controls screens replace vanilla's.
+		// QRX_'s Statistics and Controls screens replace vanilla's.
 		net.fabricmc.fabric.api.client.screen.v1.ScreenEvents.AFTER_INIT.register((client, screen, scaledWidth, scaledHeight) -> {
 			net.veloclient.velo.client.gui.VeloStatsScreen.maybeReplace(client, screen);
 			net.veloclient.velo.client.gui.VeloSwitchboardScreen.maybeReplace(client, screen);
@@ -453,7 +453,7 @@ public final class VeloClientMod implements ClientModInitializer {
 		ModuleRegistry.register(new net.veloclient.velo.client.modules.hud.ServerDisplayModule());
 		ModuleRegistry.register(new net.veloclient.velo.client.modules.hud.CustomLinesModule());
 		ModuleRegistry.register(new net.veloclient.velo.client.modules.hud.CustomImageModule());
-		// the Video Player became the Velo Browser (same module id: it keeps its on/off state)
+		// the Video Player became the QRX_ Browser (same module id: it keeps its on/off state)
 		ModuleRegistry.register(new net.veloclient.velo.client.browser.BrowserModule());
 		ModuleRegistry.register(new net.veloclient.velo.client.lyrics.LyricsModule());
 		ModuleRegistry.register(new net.veloclient.velo.client.modules.pvp.TotemPopsModule());
@@ -522,10 +522,10 @@ public final class VeloClientMod implements ClientModInitializer {
 			net.veloclient.velo.VeloClient.LOGGER.warn("Shader packs module unavailable", e);
 		}
 		*///?} else if >=26.1 {
-		/*// Velo Shaders' screen passes (VeloShadersModule.SCREEN_PASSES_ONLY)
+		/*// QRX_ Shaders' screen passes (VeloShadersModule.SCREEN_PASSES_ONLY)
 		ModuleRegistry.register(new net.veloclient.velo.client.modules.rendering.VeloShadersModule());
 		net.veloclient.velo.client.modules.rendering.VeloShadersModule.registerPack();
-		// Shader packs on Velo's own Vulkan renderer (dev builds: shaderpack/java261); it refuses packs without that renderer
+		// Shader packs on QRX_'s own Vulkan renderer (dev builds: shaderpack/java261); it refuses packs without that renderer
 		try {
 			ModuleRegistry.register((net.veloclient.velo.module.Module) Class.forName("net.veloclient.velo.shaderpack.runtime.ShaderPackModule")
 					.getDeclaredConstructor().newInstance());
@@ -535,10 +535,10 @@ public final class VeloClientMod implements ClientModInitializer {
 			net.veloclient.velo.VeloClient.LOGGER.warn("Shader packs module unavailable", e);
 		}
 		*///?} else if >=1.21.11 {
-		// Velo Shaders' screen passes (VeloShadersModule.SCREEN_PASSES_ONLY)
+		// QRX_ Shaders' screen passes (VeloShadersModule.SCREEN_PASSES_ONLY)
 		ModuleRegistry.register(new net.veloclient.velo.client.modules.rendering.VeloShadersModule());
 		net.veloclient.velo.client.modules.rendering.VeloShadersModule.registerPack();
-		// Shader packs on Velo's own Vulkan renderer (dev builds: shaderpack/java + java261, Yarn-renamed); refused without it
+		// Shader packs on QRX_'s own Vulkan renderer (dev builds: shaderpack/java + java261, Yarn-renamed); refused without it
 		try {
 			ModuleRegistry.register((net.veloclient.velo.module.Module) Class.forName("net.veloclient.velo.shaderpack.runtime.ShaderPackModule")
 					.getDeclaredConstructor().newInstance());

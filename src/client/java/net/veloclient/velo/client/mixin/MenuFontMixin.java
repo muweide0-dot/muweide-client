@@ -7,7 +7,7 @@ import org.spongepowered.asm.mixin.injection.ModifyVariable;
 
 /**
  * Every glyph lookup (measuring and drawing) passes through this one private method, so swapping
- * the font id here moves Velo menus onto Inter without touching any call site - see
+ * the font id here moves QRX_ menus onto Inter without touching any call site - see
  * {@link VeloFonts} for the scope and the per-GUI-scale font trick.
  */
 //? if <1.21.5 {

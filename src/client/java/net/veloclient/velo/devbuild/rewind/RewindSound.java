@@ -1,7 +1,7 @@
 package net.veloclient.velo.devbuild.rewind;
 
 /**
- * Velo Rewind playback audio: the recording's voice / microphone / system audio tracks, mixed and played in step with the
+ * QRX_ Rewind playback audio: the recording's voice / microphone / system audio tracks, mixed and played in step with the
  * replay (voices come from where their player is, quieter with distance, panned left / right), and the volume tracks
  * applied to the game's own sounds (RewindSoundMixin asks {@link #categoryGain}). During an export in "voice tracks" mode
  * the mix is also written to a file for the video.
@@ -21,7 +21,7 @@ import net.minecraft.sound.SoundCategory;
 
 public final class RewindSound {
 
-	private static final org.slf4j.Logger LOG = org.slf4j.LoggerFactory.getLogger("Velo Rewind");
+	private static final org.slf4j.Logger LOG = org.slf4j.LoggerFactory.getLogger("QRX_ Rewind");
 	private static final int RATE = RewindAudio.RATE;
 	private static final int PER_TICK = RATE / 20;
 	private static final int CHUNK = 960; // 20 ms
@@ -140,7 +140,7 @@ public final class RewindSound {
 					}
 				}
 			} catch (Exception e) {
-				LOG.warn("Velo Rewind: couldn't read the audio of {}", file.getFileName(), e);
+				LOG.warn("QRX_ Rewind: couldn't read the audio of {}", file.getFileName(), e);
 			}
 			if (loadedFor != token) {
 				return;
@@ -310,7 +310,7 @@ public final class RewindSound {
 			}
 			line.drain();
 		} catch (Exception e) {
-			LOG.warn("Velo Rewind: no audio output", e);
+			LOG.warn("QRX_ Rewind: no audio output", e);
 			status = "No audio output: " + e.getMessage();
 		}
 	}
@@ -458,7 +458,7 @@ import java.util.UUID;
 
 public final class RewindSound {
 
-	private static final org.slf4j.Logger LOG = org.slf4j.LoggerFactory.getLogger("Velo Rewind");
+	private static final org.slf4j.Logger LOG = org.slf4j.LoggerFactory.getLogger("QRX_ Rewind");
 	private static final int RATE = RewindAudio.RATE;
 	private static final int PER_TICK = RATE / 20;
 	private static final int CHUNK = 960; // 20 ms
@@ -577,7 +577,7 @@ public final class RewindSound {
 					}
 				}
 			} catch (Exception e) {
-				LOG.warn("Velo Rewind: couldn't read the audio of {}", file.getFileName(), e);
+				LOG.warn("QRX_ Rewind: couldn't read the audio of {}", file.getFileName(), e);
 			}
 			if (loadedFor != token) {
 				return;
@@ -747,7 +747,7 @@ public final class RewindSound {
 			}
 			line.drain();
 		} catch (Exception e) {
-			LOG.warn("Velo Rewind: no audio output", e);
+			LOG.warn("QRX_ Rewind: no audio output", e);
 			status = "No audio output: " + e.getMessage();
 		}
 	}

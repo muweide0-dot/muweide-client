@@ -5,9 +5,9 @@ import net.minecraft.client.font.TextRenderer;
 import net.minecraft.text.Text;
 
 /**
- * Tab list layout with Velo's badge and Name Styles. Vanilla sizes the name column from the plain name, but Velo draws
+ * Tab list layout with QRX_'s badge and Name Styles. Vanilla sizes the name column from the plain name, but QRX_ draws
  * a badge in front and styled (often wider) names - so long names ran into the next column and the ping. Here the
- * column is measured the way Velo draws the name, and when vanilla caps the column (narrow window, many players) the
+ * column is measured the way QRX_ draws the name, and when vanilla caps the column (narrow window, many players) the
  * name is cut with "…" before the score / ping area instead of overlapping it.
  *
  * <p>Vanilla's row: {@code width = min(cols * (head + maxName + score + 13), screen - 50) / cols}; the name starts after
@@ -52,7 +52,7 @@ public final class TabNames {
 		return !objective ? 0 : hearts ? 90 : scoreMax;
 	}
 
-	/** Width of the name as Velo draws it (styled, badge in front): what vanilla sizes the column with. */
+	/** Width of the name as QRX_ draws it (styled, badge in front): what vanilla sizes the column with. */
 	public static int measure(TextRenderer textRenderer, Object name) {
 		if (name instanceof Text text) {
 			Object[] row = rowFor(text);
@@ -105,7 +105,7 @@ public final class TabNames {
 		return new int[] {left, right};
 	}
 
-	/** {styled name, Velo user?, badge kinds (int[], see VeloBadge)} for a tab row, cached per row text (null without a player). */
+	/** {styled name, QRX_ user?, badge kinds (int[], see VeloBadge)} for a tab row, cached per row text (null without a player). */
 	public static Object[] rowFor(Text text) {
 		MinecraftClient client = MinecraftClient.getInstance();
 		if (client.player == null) {

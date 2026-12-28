@@ -32,7 +32,7 @@ public record LauncherTheme(
 
 	/**
 	 * Text color for anything drawn on a solid {@code accentStart} fill: white while that still
-	 * reads (contrast of at least 3:1 - Velo red, Midnight blue), otherwise near-black. Light
+	 * reads (contrast of at least 3:1 - QRX_ red, Midnight blue), otherwise near-black. Light
 	 * accents like Nord's cyan or Monochrome's white made white labels on them unreadable.
 	 */
 	public int onAccent() {

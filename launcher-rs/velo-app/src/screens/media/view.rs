@@ -1058,7 +1058,7 @@ impl View {
     }
 
     /// A Clips Pro clip: plays here with its sound. Drag the timeline's ends to trim, then Save trimmed (a new clip next
-    /// to it) or Share just that part. Share (Velo+) makes a link to copy or send to a Velo friend, online for 60 days.
+    /// to it) or Share just that part. Share (QRX_+) makes a link to copy or send to a QRX_ friend, online for 60 days.
     fn open_pro_viewer(self: &Rc<Self>, ui: &mut Ui, item: Rc<Item>) {
         let (back, title, spacer) = self.top_bar(ui, &item);
         let (player, player_node) = player_view::build(ui, &item.file);
@@ -1077,7 +1077,7 @@ impl View {
         let p = player.clone();
         ui.on_action(reset_trim, move |ui, _| p.reset_trim(ui));
         let plus = app().net.store.is_plus_cached();
-        let share = with_icon(ui, if plus { "Share" } else { "Share \u{b7} Velo+" }, if plus { &["v-btn", "v-primary"][..] } else { &["v-btn"][..] }, "share", "#FFFFFF");
+        let share = with_icon(ui, if plus { "Share" } else { "Share \u{b7} QRX_+" }, if plus { &["v-btn", "v-primary"][..] } else { &["v-btn"][..] }, "share", "#FFFFFF");
         let save = with_icon(ui, "Export", &["v-btn"], "download", "#E4E4E8");
         let exported = item.clone();
         ui.on_action(save, move |ui, _| export(ui, &exported));
@@ -1106,7 +1106,7 @@ impl View {
                 if !plus {
                     ui.set_text(
                         status,
-                        &format!("Share links are part of Velo+ - get it in the Store. Shared clips stay online for {} days.", clip_tools::DEFAULT_RETENTION_DAYS),
+                        &format!("Share links are part of QRX_+ - get it in the Store. Shared clips stay online for {} days.", clip_tools::DEFAULT_RETENTION_DAYS),
                     );
                     return;
                 }
@@ -1155,7 +1155,7 @@ impl View {
                 for b in [save_trim, reset_trim] {
                     ui.set_shown(b, trimmed);
                 }
-                ui.set_text(share, if !plus { "Share \u{b7} Velo+" } else if trimmed { "Share part" } else { "Share" });
+                ui.set_text(share, if !plus { "Share \u{b7} QRX_+" } else if trimmed { "Share part" } else { "Share" });
             });
         }
         {

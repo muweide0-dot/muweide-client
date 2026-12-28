@@ -6,7 +6,7 @@ import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 
 /**
- * The client-local cache of "who else is currently online with Velo Client,
+ * The client-local cache of "who else is currently online with QRX_ Client,
  * and what cape are they wearing" - refreshed periodically by {@link
  * VeloServerClient#poll()} from the server's {@code /v1/online}. Every
  * badge/cape render hook reads this instead of talking to the network
@@ -16,7 +16,7 @@ import java.util.concurrent.ConcurrentHashMap;
 public final class VeloUserRegistry {
 
 	/**
-	 * {@code nameStyle}: a Velo+ member's name style in its wire form (see {@code NameStyle}), or null; {@code wear}: their
+	 * {@code nameStyle}: a QRX_+ member's name style in its wire form (see {@code NameStyle}), or null; {@code wear}: their
 	 * bodywear, "id[:colour],..." (see {@code WearManager}), or null.
 	 */
 	public record Entry(String username, String capeId, String wingsId, String auraId, boolean plus, String nameStyle, String wear, boolean og, boolean creator, String staff,
@@ -37,7 +37,7 @@ public final class VeloUserRegistry {
 	// UUID instead of their real one, so a UUID-only lookup never matched anyone there.
 	private static volatile Map<String, Entry> byLowerName = Map.of();
 
-	// Velo players who are on another client right now: their last in-game look from the server (/v1/cosmetics/of), so
+	// QRX_ players who are on another client right now: their last in-game look from the server (/v1/cosmetics/of), so
 	// their cloak, wings, aura and bodywear still show - like Lunar and Dawn do. No badge: that's only for who's online.
 	private static final Map<String, Entry> OFFLINE = new ConcurrentHashMap<>();
 	private static final Map<String, Long> ASKED_AT = new ConcurrentHashMap<>();
@@ -90,7 +90,7 @@ public final class VeloUserRegistry {
 		return uuid == null ? entryForName(username) : resolved(uuid, username).full;
 	}
 
-	// NPCs a Velo Bridge server dressed up (its owner picked their cloak, wings, aura, bodywear): checked first.
+	// NPCs a QRX_ Bridge server dressed up (its owner picked their cloak, wings, aura, bodywear): checked first.
 	private static volatile Map<String, Entry> npcs = Map.of();
 
 	/** Replaces the server's NPC looks, keyed by entity UUID ({@code null} / empty: none). */
@@ -108,7 +108,7 @@ public final class VeloUserRegistry {
 		return uuid == null || m.isEmpty() ? null : m.get(dashless(uuid));
 	}
 
-	/** Someone else's last look while they aren't online with Velo; asks the server for it (batched) when not known yet. */
+	/** Someone else's last look while they aren't online with QRX_; asks the server for it (batched) when not known yet. */
 	private static Entry offline(UUID uuid) {
 		if (uuid == null) {
 			return null;
@@ -199,7 +199,7 @@ public final class VeloUserRegistry {
 		return isOnline(uuid) || entryForName(username) != null;
 	}
 
-	/** Whether {@code name} (any case) is an online Velo user - used by the tab list/chat badge. */
+	/** Whether {@code name} (any case) is an online QRX_ user - used by the tab list/chat badge. */
 	public static boolean isOnlineName(String name) {
 		return entryForName(name) != null;
 	}
@@ -209,7 +209,7 @@ public final class VeloUserRegistry {
 		return username == null || names.isEmpty() ? null : names.get(username.toLowerCase(java.util.Locale.ROOT));
 	}
 
-	/** Usernames of every player currently online with Velo Client on the configured server - see {@link net.veloclient.velo.client.gui.VeloBadge#isKnownVeloName}. */
+	/** Usernames of every player currently online with QRX_ Client on the configured server - see {@link net.veloclient.velo.client.gui.VeloBadge#isKnownVeloName}. */
 	public static Set<String> onlineUsernames() {
 		return usernames;
 	}
@@ -252,7 +252,7 @@ public final class VeloUserRegistry {
 		return entry == null ? null : entry.wingsId();
 	}
 
-	/** Whether this player (UUID first, then name) is a Velo+ member - they get the badge with the plus. */
+	/** Whether this player (UUID first, then name) is a QRX_+ member - they get the badge with the plus. */
 	public static boolean isPlus(UUID uuid, String username) {
 		Entry entry = uuid == null || BY_UUID.isEmpty() ? null : BY_UUID.get(dashless(uuid));
 		if (entry == null) {
@@ -309,7 +309,7 @@ public final class VeloUserRegistry {
 		return entry == null || entry.badges() == null ? java.util.List.of() : entry.badges();
 	}
 
-	/** Whether the player called {@code name} is a Velo+ member. */
+	/** Whether the player called {@code name} is a QRX_+ member. */
 	public static boolean isPlusName(String name) {
 		Entry entry = entryForName(name);
 		return entry != null && entry.plus();

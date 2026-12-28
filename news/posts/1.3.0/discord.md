@@ -1,8 +1,8 @@
-# 🎬 Velo Client 1.3 is out: Velo Rewind!
+# 🎬 QRX_ Client 1.3 is out: QRX_ Rewind!
 
-**Record your Minecraft moments in 3D, edit them and export them as a video. All inside Velo.**
+**Record your Minecraft moments in 3D, edit them and export them as a video. All inside QRX_.**
 
-**⏺️ Velo Rewind**
+**⏺️ QRX_ Rewind**
 • **Record** with F6 or from the pause menu. Follows you across server switches
 • Replays are **3D**: fly anywhere (through blocks too) and watch from any angle
 • **Timeline** with clips and **keyframes**: camera path, angle, roll, FOV, time of day, rain, fog, speed
@@ -46,5 +46,5 @@ Launcher → Settings → **AI Access**: let AI agents edit replays, export vide
 • Chat refresh hang, title screen text on some Windows PCs
 • Lots more from your bug reports 💙
 
-📥 **Download:** https://velo-client.com/download
+📥 **Download:** https://qrx.invalid/download
 The launcher updates itself, just open it!

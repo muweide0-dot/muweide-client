@@ -92,7 +92,7 @@ public final class LauncherSplash extends StackPane {
 		mark.setMinSize(240, 240);
 		mark.setMaxSize(240, 240);
 
-		for (char c : "VELO".toCharArray()) {
+		for (char c : "QRX_".toCharArray()) {
 			Text letter = new Text(String.valueOf(c));
 			letter.setFont(Font.font("Audiowide", 34));
 			letter.setFill(Color.WHITE);

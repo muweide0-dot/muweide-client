@@ -5,7 +5,7 @@ import net.veloclient.launcher.social.StoreApi;
 import java.io.InputStream;
 
 /**
- * Buying a {@link StoreItem} with Velo Coins: the server checks the price and balance and records
+ * Buying a {@link StoreItem} with QRX_ Coins: the server checks the price and balance and records
  * ownership; the cape then lands in the local {@link CapeLibrary}. Blocking - call off the FX thread.
  */
 public final class StorePurchase {

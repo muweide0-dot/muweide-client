@@ -20,7 +20,7 @@ import java.util.HashMap;
 import java.util.Map;
 
 /**
- * Velo's fonts (Geist for the menus, Inter and the other HUD Style fonts for the HUD) on 1.8.9, which only knows its
+ * QRX_'s fonts (Geist for the menus, Inter and the other HUD Style fonts for the HUD) on 1.8.9, which only knows its
  * bitmap font: each font is rasterised once per on-screen pixel size into a glyph atlas, so text is always drawn 1:1 -
  * crisp at every GUI scale, like the modern versions' oversampled fonts.
  *
@@ -148,7 +148,7 @@ public final class VFont {
 				}
 				return Font.createFont(Font.TRUETYPE_FONT, in);
 			} catch (Exception e) {
-				VeloLegacy.LOGGER.warn("Velo: font {} couldn't be loaded", n, e);
+				VeloLegacy.LOGGER.warn("QRX_: font {} couldn't be loaded", n, e);
 				return new Font(Font.SANS_SERIF, Font.PLAIN, 12);
 			}
 		});

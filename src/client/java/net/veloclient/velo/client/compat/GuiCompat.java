@@ -7,7 +7,7 @@ import net.minecraft.util.Identifier;
 
 /^*
  * 1.21.1 versions of the newer DrawContext texture calls: no pipeline argument and no colour - the colour becomes the
- * shader colour for the one draw. Overloads match the argument lists Velo's GUI uses (x, y, u, v, w, h, region, texture).
+ * shader colour for the one draw. Overloads match the argument lists QRX_'s GUI uses (x, y, u, v, w, h, region, texture).
  ^/
 public final class GuiCompat {
 

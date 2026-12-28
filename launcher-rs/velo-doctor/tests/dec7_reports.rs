@@ -1,4 +1,4 @@
-//! Reports of 2026-12-07. Modrinth and Velo's server are stubs, no network.
+//! Reports of 2026-12-07. Modrinth and QRX_'s server are stubs, no network.
 
 use serde_json::{json, Value};
 use std::io::Write;
@@ -52,7 +52,7 @@ fn setup(name: &str, mc: &str, mods: &[(&str, &str, &str)]) -> (Context, Instanc
         java_home: PathBuf::from("/nonexistent"),
         java_feature: 25,
     });
-    let instance = Instance { id: Some("p".into()), name: Some("Velo Client".into()), mc_version: Some(mc.into()), ..Default::default() };
+    let instance = Instance { id: Some("p".into()), name: Some("QRX_ Client".into()), mc_version: Some(mc.into()), ..Default::default() };
     let dir = env.mods_dir("p");
     std::fs::create_dir_all(&dir).unwrap();
     for (file, id, title) in mods {
@@ -88,7 +88,7 @@ fn an_unbuilt_mod_is_called_that() {
     assert_eq!(labels(&d, "unbuilt:glow"), ["Turn Glow off"]);
 }
 
-/// VELO-304: the jar vanished after discovery, when Knot added it to the class path (not a ModResolutionException).
+/// QRX_-304: the jar vanished after discovery, when Knot added it to the class path (not a ModResolutionException).
 #[test]
 fn a_mod_jar_gone_while_knot_adds_it_is_named() {
     let (ctx, instance) = setup("gone", "1.21.11", &[]);
@@ -260,14 +260,14 @@ fn jar_with_classes(path: &Path, id: &str, name: &str, classes: &[&str]) {
 }
 
 /// Report 6c6957c957a7: Better Block Entities calls a Sodium method 0.9.4 doesn't have. The crash report's "Mixins in
-/// Stacktrace" list starts with Velo's Sodium mixins, and Doctor said "Velo Client crashed" with nothing to do.
+/// Stacktrace" list starts with QRX_'s Sodium mixins, and Doctor said "QRX_ Client crashed" with nothing to do.
 #[test]
 fn the_mixin_listing_of_a_crash_report_blames_nobody() {
     let (ctx, instance) = setup("bbe-listing", "26.2", &[]);
     let dir = ctx.env.mods_dir("p");
     jar_with_classes(&dir.join("bbe.jar"), "betterblockentities", "BBE", &["betterblockentities/client/chunk/util/QuadTransform.class"]);
     jar_with_classes(&dir.join("sodium.jar"), "sodium", "Sodium", &["net/caffeinemc/mods/sodium/client/X.class"]);
-    jar_with_classes(&dir.join("velo.jar"), "velo-client", "Velo Client", &["net/veloclient/velo/client/X.class"]);
+    jar_with_classes(&dir.join("velo.jar"), "velo-client", "QRX_ Client", &["net/veloclient/velo/client/X.class"]);
     let crash = "---- Minecraft Crash Report ----\nDescription: Render Frame\n\n\
 java.lang.RuntimeException: Exception thrown while executing job\n\
 \tat knot//net.caffeinemc.mods.sodium.client.render.chunk.compile.executor.ChunkJobResult.unwrap(ChunkJobResult.java:38)\n\
@@ -291,7 +291,7 @@ Mixins in Stacktrace:\n\
     assert_eq!(labels(&d, "culprit:betterblockentities"), ["Update BBE", "Turn BBE off"]);
 }
 
-/// BUG-261: "Old Potions" for 1.20.6 on 1.21.11 breaks every potion icon; Velo's shulker preview only drew the first one.
+/// BUG-261: "Old Potions" for 1.20.6 on 1.21.11 breaks every potion icon; QRX_'s shulker preview only drew the first one.
 #[test]
 fn a_mixin_for_another_minecraft_is_named_instead_of_velo() {
     let (ctx, instance) = setup("oldpotions", "1.21.11", &[]);
@@ -304,7 +304,7 @@ fn a_mixin_for_another_minecraft_is_named_instead_of_velo() {
     ] {
         jar(&dir.join(file), json!({"schemaVersion": 1, "id": id, "name": title, "version": version, "mixins": [format!("{id}.mixins.json")]}));
     }
-    jar(&dir.join("velo-client-1.21.11.jar"), json!({"schemaVersion": 1, "id": "velo-client", "name": "Velo Client", "version": "1.6.3"}));
+    jar(&dir.join("velo-client-1.21.11.jar"), json!({"schemaVersion": 1, "id": "velo-client", "name": "QRX_ Client", "version": "1.6.3"}));
     let crash = "---- Minecraft Crash Report ----\nDescription: Rendering screen\n\n\
 java.lang.NoSuchMethodError: 'java.lang.Object net.minecraft.class_1799.method_57825(net.minecraft.class_9331, java.lang.Object)'\n\
 \tat knot//net.minecraft.class_1812.method_7886(class_1812.java:522)\n\

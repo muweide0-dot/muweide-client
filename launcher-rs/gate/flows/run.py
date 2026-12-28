@@ -4,7 +4,7 @@ click / type script against the same fake internet, and what they send must be t
 
 gate/flows/run.py [--rust-only] <flow> [flow ...]      flows are in flows.py
 
-Both sides run in their own network namespace that holds only loopback; the fake server answers for api.velo-client.com,
+Both sides run in their own network namespace that holds only loopback; the fake server answers for api.qrx.invalid,
 sessionserver.mojang.com and the rest (gate/net/fake.py), so the real session handshake runs and nothing leaves the
 machine. Homes are throwaway folders under ~/.cache/velo-rs-gate/app-flows. Diffed: every POST/PUT/DELETE (order,
 method, path, query, headers, body) and, as information, the GETs the clicks cause.
@@ -28,7 +28,7 @@ import refcache  # noqa: E402   (the Java side of a flow only runs when its inpu
 
 NS = re.compile(r'\b1[6-9]\d{11}\b')
 UUID = re.compile(r'[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[0-9a-f]{4}-[0-9a-f]{12}')
-BACKGROUND = re.compile(r'^POST api\.velo-client\.com/v1/(heartbeat|session/.*)$|^POST sessionserver')
+BACKGROUND = re.compile(r'^POST api\.qrx\.invalid/v1/(heartbeat|session/.*)$|^POST sessionserver')
 MUTATING = re.compile(r'^(POST|PUT|DELETE|PATCH) ')
 
 

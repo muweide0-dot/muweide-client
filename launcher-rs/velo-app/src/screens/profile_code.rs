@@ -1,4 +1,4 @@
-//! `ui/ProfileCodeDialog`: sharing a profile as a VELO-... code, and adding one from a code.
+//! `ui/ProfileCodeDialog`: sharing a profile as a QRX_-... code, and adding one from a code.
 
 use crate::{data, widgets};
 use serde_json::Value;
@@ -81,7 +81,7 @@ type Created = Rc<dyn Fn(&mut Ui, Instance)>;
 pub fn show_join(ui: &mut Ui, on_created: Created) {
     let title = widgets::label(ui, "Add a profile from a code", &["error-dialog-title"]);
     let field = ui.text_field("");
-    ui.set_prompt_text(field, "VELO-7XK2Q9");
+    ui.set_prompt_text(field, "QRX_-7XK2Q9");
     ui.add_class(field, "share-code-field");
     let look = widgets::button(ui, "Look up", &["primary-button"]);
     let row = ui.hbox(8.0, &[field, look]);

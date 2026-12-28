@@ -14,7 +14,7 @@ import net.veloclient.launcher.LauncherLog;
 import net.veloclient.launcher.launch.UpdateService;
 
 /**
- * "Repair Velo": for when something is broken and nobody knows why - puts back the Velo mod in every profile, clears
+ * "Repair QRX_": for when something is broken and nobody knows why - puts back the QRX_ mod in every profile, clears
  * Fabric's cache, fetches the current mod build and (second button) reinstalls the launcher itself. Everything it does
  * is written to update.log. Reached from Settings > Updates & system and from the launch-failure dialog.
  */
@@ -26,9 +26,9 @@ public final class RepairDialog {
 	public static void show(Stage owner) {
 		Dialog<Void> dialog = new Dialog<>();
 		dialog.initOwner(owner);
-		dialog.setTitle("Repair Velo Client");
-		dialog.setHeaderText("Repair Velo Client");
-		Label summary = new Label("Puts the current Velo mod back into every profile, clears Fabric's cache (it rebuilds itself on the"
+		dialog.setTitle("Repair QRX_ Client");
+		dialog.setHeaderText("Repair QRX_ Client");
+		Label summary = new Label("Puts the current QRX_ mod back into every profile, clears Fabric's cache (it rebuilds itself on the"
 				+ " next start) and downloads the current mod build again. Your worlds, settings and other mods aren't touched."
 				+ "\n\n\"Repair everything\" also reinstalls the launcher - it closes and starts again by itself.");
 		summary.setWrapText(true);

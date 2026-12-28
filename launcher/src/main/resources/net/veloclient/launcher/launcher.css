@@ -1,4 +1,4 @@
-/* Clean, modern, Minecraft-adjacent styling for the Velo Client launcher. */
+/* Clean, modern, Minecraft-adjacent styling for the QRX_ Client launcher. */
 
 .root {
 	/*
@@ -1593,7 +1593,7 @@
 	-fx-font-weight: 600;
 }
 
-/* ---- Velo Coins ---- */
+/* ---- QRX_ Coins ---- */
 
 .coins-balance {
 	-fx-text-fill: #ffd56a;
@@ -2377,7 +2377,7 @@
 	-fx-font-weight: 800;
 }
 
-/* Mod browser: "this is already built into Velo" */
+/* Mod browser: "this is already built into QRX_" */
 .velo-builtin-hint {
 	-fx-background-color: derive(-velo-accent-start, -62%);
 	-fx-text-fill: derive(-velo-accent-start, 55%);
@@ -2435,7 +2435,7 @@
 }
 
 /* ======================================================================
- * 0.9.7 "Velo Pro" redesign. Kept last so it wins the cascade over the
+ * 0.9.7 "QRX_ Pro" redesign. Kept last so it wins the cascade over the
  * older rules above. Neutral surfaces, one solid accent, no gradients on
  * controls. Typography: Sora (display), Inter (UI), JetBrains Mono (numbers).
  * ====================================================================== */
@@ -3023,7 +3023,7 @@
 .row-hover:hover { -fx-background-color: rgba(255, 255, 255, 0.04); }
 
 .toast {
-	/* solid dark glass: the glass theme's surface tokens are 11 % white, which made toasts almost invisible (VELO-204) */
+	/* solid dark glass: the glass theme's surface tokens are 11 % white, which made toasts almost invisible (QRX_-204) */
 	-fx-background-color: rgba(24, 22, 28, 0.97);
 	-fx-border-color: -velo-hairline-2;
 	-fx-background-radius: 12;
@@ -3578,7 +3578,7 @@
 	-fx-effect: dropshadow(gaussian, rgba(125, 211, 160, 0.45), 24, 0.1, 0, 0);
 }
 
-/* ---- Velo Doctor ---- */
+/* ---- QRX_ Doctor ---- */
 .doctor-header {
 	-fx-background-color: linear-gradient(to right, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.02));
 	-fx-background-radius: 16;
@@ -4063,7 +4063,7 @@
 .store-cat-name { -fx-font-family: "Geist SemiBold"; -fx-font-size: 14px; -fx-text-fill: -velo-text; }
 .store-cat-meta { -fx-font-family: "Geist Mono Medium"; -fx-font-size: 11px; -fx-text-fill: rgba(244, 239, 238, 0.45); }
 
-/* "BUILT IN" chip on mods Velo already covers (2026-11). */
+/* "BUILT IN" chip on mods QRX_ already covers (2026-11). */
 .builtin-badge {
 	-fx-background-color: -velo-accent-soft;
 	-fx-background-radius: 5;
@@ -4268,7 +4268,7 @@
 .arcade-need-ok { -fx-text-fill: #C9B9B6; }
 .arcade-need-missing { -fx-text-fill: -velo-accent-text; }
 
-/* ---- Velo Client Tester: the Testing page ---- */
+/* ---- QRX_ Client Tester: the Testing page ---- */
 .tester-badge {
 	-fx-background-color: linear-gradient(to right, #ff3b44, #ff7a3d);
 	-fx-text-fill: white;
@@ -5118,7 +5118,7 @@
 /* 2026-11-25: Leave in the Home party chat header */
 .party-chat-leave { -fx-font-size: 11.5px; -fx-padding: 3 10 3 8; -fx-min-height: 24; -fx-pref-height: 24; -fx-background-radius: 12; -fx-border-radius: 12; -fx-graphic-text-gap: 5; }
 
-/* ---- Velo Tester window (2026-11-25 redesign) ---- */
+/* ---- QRX_ Tester window (2026-11-25 redesign) ---- */
 .tw-nav { -fx-background-color: -velo-surface; -fx-border-color: transparent -velo-hairline transparent transparent; -fx-padding: 22 12 18 12; }
 .tw-brand { -fx-text-fill: -velo-text; -fx-font-family: 'Geist SemiBold'; -fx-font-size: 18px; }
 .tw-build { -fx-text-fill: -velo-text-3; -fx-font-family: 'Geist Mono'; -fx-font-size: 10.5px; }
@@ -5320,7 +5320,7 @@
 .friend-row-last { -fx-background-radius: 0 0 21 21; }
 
 
-/* ---- VELO-182 (tester report): Home dock ---- */
+/* ---- QRX_-182 (tester report): Home dock ---- */
 /* the Play button: no glow around it, and no outline ring that ignores the new corner radius */
 .home-play, .home-play:hover, .home-play:focused, .home-play:pressed, .home-play:default, .home-play:focused:hover {
 	-fx-background-radius: 22;
@@ -5337,7 +5337,7 @@
 .home-profile-row { -fx-border-color: transparent; }
 .home-mods { -fx-border-color: transparent transparent transparent rgba(255, 255, 255, 0.06); }
 
-/* the bell / bug / window buttons on a dark glass pill (VELO-182) */
+/* the bell / bug / window buttons on a dark glass pill (QRX_-182) */
 .top-icons {
 	-fx-background-color: rgba(16, 14, 20, 0.5);
 	-fx-background-radius: 99;

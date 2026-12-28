@@ -63,7 +63,7 @@ public final class VkEssential {
 		GpuTexture real = TEXTURES.get(gl.getGlId());
 		if (real == null || real.isClosed()) {
 			if (blank == null) {
-				blank = device.createTexture("Velo Essential blank", GpuTexture.USAGE_TEXTURE_BINDING | GpuTexture.USAGE_COPY_DST,
+				blank = device.createTexture("QRX_ Essential blank", GpuTexture.USAGE_TEXTURE_BINDING | GpuTexture.USAGE_COPY_DST,
 						TextureFormat.RGBA8, 1, 1, 1, 1);
 			}
 			real = blank;
@@ -139,7 +139,7 @@ public final class VkEssential {
 	/** Four bytes a pixel, colour or depth. Waits for the card, as glReadPixels does. */
 	private static ByteBuffer read(GpuTexture texture, int x, int y, int width, int height) {
 		ByteBuffer out = ByteBuffer.allocateDirect(width * height * 4).order(ByteOrder.nativeOrder());
-		try (GpuBuffer buffer = RenderSystem.getDevice().createBuffer(() -> "Velo Essential read",
+		try (GpuBuffer buffer = RenderSystem.getDevice().createBuffer(() -> "QRX_ Essential read",
 				GpuBuffer.USAGE_MAP_READ | GpuBuffer.USAGE_COPY_DST, (long) width * height * 4)) {
 			CommandEncoder encoder = encoder();
 			encoder.copyTextureToBuffer(texture, buffer, 0, () -> {

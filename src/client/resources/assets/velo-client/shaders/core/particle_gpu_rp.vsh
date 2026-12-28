@@ -1,7 +1,7 @@
 #version 330
 #extension GL_ARB_separate_shader_objects : require
 
-// Velo GPU particles on 26.3 (GpuParticles): vanilla's core/particle vertex shader for particles whose quad is built
+// QRX_ GPU particles on 26.3 (GpuParticles): vanilla's core/particle vertex shader for particles whose quad is built
 // here instead of on the CPU. The two uniform blocks are the game's own per-particle arrays, copied as they are
 // (QuadParticleRenderState$Storage), a window of VELO_WINDOW particles per draw:
 //   VeloQuads  3 vec4 per particle: x, y, z, qx | qy, qz, qw, size | u0, u1, v0, v1

@@ -7,7 +7,7 @@ import org.spongepowered.asm.mixin.injection.Constant;
 import org.spongepowered.asm.mixin.injection.ModifyConstant;
 
 /**
- * Velo Turbo - small item mesh buffers (Sodium's item-model mesh, every version that has it).
+ * QRX_ Turbo - small item mesh buffers (Sodium's item-model mesh, every version that has it).
  *
  * <p>Sodium gives every item layer render state its own mutable mesh and sizes that mesh's buffer for 8 quads up front
  * (~1.3 KB). From 1.21.9 on Minecraft builds a fresh render state for every entity every frame, and each armed or armoured
@@ -22,10 +22,10 @@ import org.spongepowered.asm.mixin.injection.ModifyConstant;
 public abstract class SodiumItemMeshLazyMixin {
 
 	@Unique
-	private static final boolean VELO$ON = !Boolean.getBoolean("velo.noLazyItemMesh");
+	private static final boolean QRX_$ON = !Boolean.getBoolean("velo.noLazyItemMesh");
 
 	@ModifyConstant(method = "<init>", constant = @Constant(intValue = 8, ordinal = 0), remap = false, require = 0)
 	private int velo$oneQuadToStart(int quads) {
-		return VELO$ON ? 1 : quads;
+		return QRX_$ON ? 1 : quads;
 	}
 }

@@ -15,7 +15,7 @@ pub struct EditResult {
     pub mc_version: String,
     pub icon: Icon,
     pub custom_icon_source: Option<PathBuf>,
-    /// A Fabric Loader build other than the one Velo is tested with (new profiles only).
+    /// A Fabric Loader build other than the one QRX_ is tested with (new profiles only).
     pub loader: Option<String>,
 }
 

@@ -3,7 +3,7 @@ package net.veloclient.velo.client.network;
 import net.veloclient.velo.config.ConfigManager;
 
 /**
- * The pink creator badge (the server decides who is a Velo creator): whether you show it (opt-in) and whether the server
+ * The pink creator badge (the server decides who is a QRX_ creator): whether you show it (opt-in) and whether the server
  * said you may. Shared with the launcher through {@code ~/.velo-client/config/creator-badge.json}.
  */
 public final class CreatorBadgeSetting {

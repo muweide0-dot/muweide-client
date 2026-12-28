@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The HD animated shields: bold flat graphics whose animation IS the design (like Velo's animated cloaks).
+"""The HD animated shields: bold flat graphics whose animation IS the design (like QRX_'s animated cloaks).
 
     python3 tools/cosmetics/shields/hd_shields.py [id ...]      # export (all without arguments)
     python3 tools/cosmetics/shields/hd_shields.py --preview id  # only preview/<id>.png + .gif + _frames.png
@@ -578,8 +578,8 @@ def logo_on(g, cx, cy, width):
 
 
 class VeloCrest(Design):
-    id, name = "velo", "Velo Crest"
-    description = "The Velo mark in full red over rays that turn behind it while rings of light roll outward - the crest breathes with them."
+    id, name = "velo", "QRX_ Crest"
+    description = "The QRX_ mark in full red over rays that turn behind it while rings of light roll outward - the crest breathes with them."
     accent, price, ph = "#ff2e4a", 3000, 20
     rim, key, strap, strap_line = "#e2183a", "#0b0306", "#3a0a16", "#e2183a"
     C = (0.0, -1.7)
@@ -633,9 +633,9 @@ class VeloCrest(Design):
 
 
 class VeloBasic(VeloCrest):
-    """The free shield every account owns: the Velo mark on plain black, no animation (no glow layer)."""
-    id, name = "velo_basic", "Velo Basic"
-    description = "The Velo mark on a dark red fade to black. Free for everyone."
+    """The free shield every account owns: the QRX_ mark on plain black, no animation (no glow layer)."""
+    id, name = "velo_basic", "QRX_ Basic"
+    description = "The QRX_ mark on a dark red fade to black. Free for everyone."
     accent, price, ph = "#ff2e4a", 0, 20
     rim, key, strap, strap_line = "#26262c", "#000000", "#141418", "#3a3a42"
     frames = 0

@@ -1,5 +1,5 @@
 #version 330 compatibility
-/* Velo test pack - composite1: a light sharpen (#version 330 style outputs). */
+/* QRX_ test pack - composite1: a light sharpen (#version 330 style outputs). */
 
 in vec2 texcoord;
 

@@ -1,7 +1,7 @@
 #version 330
 #extension GL_ARB_separate_shader_objects : require
 
-// Velo Shaders, deferred light pass. Rebuilds every pixel's view-space position and normal from the
+// QRX_ Shaders, deferred light pass. Rebuilds every pixel's view-space position and normal from the
 // depth buffer, then:
 //  - traces a ray towards the sun through the depth buffer: anything in the way casts a shadow,
 //  - samples the hemisphere around the normal for ambient occlusion,

@@ -4,7 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Velo Shaders' coloured point lights: the light-emitting blocks closest to the camera (rescanned
+ * QRX_ Shaders' coloured point lights: the light-emitting blocks closest to the camera (rescanned
  * every half second, 14 blocks around the player) plus lights carried in a hand - yours and other
  * players' - every frame. The post lighting pass lights the scene with them in their real colour
  * (soul fire cyan, redstone red, sea lantern cool white...) on top of vanilla's colourless block light.

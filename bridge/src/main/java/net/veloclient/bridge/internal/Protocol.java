@@ -11,7 +11,7 @@ import java.nio.charset.StandardCharsets;
 /**
  * The wire format: every message on the {@code velo:bridge} plugin channel is one UTF-8 JSON object with a "t" (type)
  * field. Unknown types and fields are ignored on both sides, so either can be newer than the other.
- * See https://dev.velo-client.com/protocol.
+ * See https://dev.qrx.invalid/protocol.
  */
 public final class Protocol {
 
@@ -33,7 +33,7 @@ public final class Protocol {
 		return o;
 	}
 
-	/** Sends on the player's thread; silently does nothing for players without Velo. */
+	/** Sends on the player's thread; silently does nothing for players without QRX_. */
 	public static void send(Player player, JsonObject message) {
 		if (!Players.isVelo(player.getUniqueId())) {
 			return;

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Kill switch for the Velo Library - takes effect within 3 seconds, no restart, velo-server untouched.
+# Kill switch for the QRX_ Library - takes effect within 3 seconds, no restart, velo-server untouched.
 #   tools/server/library-switch.sh off            whole Library API answers 503
 #   tools/server/library-switch.sh on
 #   tools/server/library-switch.sh off heavy      only spark / plugin checks (or render, ping, write, request)

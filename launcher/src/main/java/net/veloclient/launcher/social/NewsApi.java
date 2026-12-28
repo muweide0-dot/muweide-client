@@ -18,7 +18,7 @@ import java.time.Duration;
 import java.util.List;
 
 /**
- * The launcher's client for news posts, polls and bug reports on the Velo server. Calls block -
+ * The launcher's client for news posts, polls and bug reports on the QRX_ server. Calls block -
  * run them off the FX thread. The last feed is kept on disk ({@code cache/news.json}) so the Home
  * banner has something to show straight away (and offline), and images are cached forever by id.
  */
@@ -181,7 +181,7 @@ public final class NewsApi {
 		return send(request("/v1/reports/mine").GET().build()).getAsJsonArray("reports");
 	}
 
-	/** The Velo team's questions about your reports, with the whole conversation (needs a signed-in session). */
+	/** The QRX_ team's questions about your reports, with the whole conversation (needs a signed-in session). */
 	public static JsonArray reportQuestions() throws NewsError {
 		return send(request("/v1/reports/questions").GET().build()).getAsJsonArray("questions");
 	}
@@ -214,7 +214,7 @@ public final class NewsApi {
 	private static HttpRequest.Builder request(String path) throws NewsError {
 		String base = LauncherSocial.baseUrl();
 		if (base == null) {
-			throw new NewsError(0, "The Velo server is turned off in the launcher settings");
+			throw new NewsError(0, "The QRX_ server is turned off in the launcher settings");
 		}
 		HttpRequest.Builder builder = HttpRequest.newBuilder(URI.create(base + path)).header("Accept", "application/json")
 				.timeout(Duration.ofSeconds(20));
@@ -247,15 +247,15 @@ public final class NewsApi {
 			Thread.currentThread().interrupt();
 			throw new NewsError(0, "Interrupted");
 		} catch (Exception e) {
-			throw new NewsError(0, "Couldn't reach the Velo server");
+			throw new NewsError(0, "Couldn't reach the QRX_ server");
 		}
 	}
 
 	private static JsonObject demoFeed() {
 		String json = """
 				{"owner":true,"posts":[
-				{"id":"demo1","title":"Velo Client 0.8.4 is here","summary":"World map, a skin changer with 3D previews, custom advancements and a brand new R-Shift menu.",
-				"tag":"Update","version":"0.8.4","pinned":true,"published":true,"publishedAt":1759600000000,"author":"Velo Team","blocks":[
+				{"id":"demo1","title":"QRX_ Client 0.8.4 is here","summary":"World map, a skin changer with 3D previews, custom advancements and a brand new R-Shift menu.",
+				"tag":"Update","version":"0.8.4","pinned":true,"published":true,"publishedAt":1759600000000,"author":"QRX_ Team","blocks":[
 				{"type":"heading","text":"A real world map"},{"type":"text","text":"Press **M** to open a full-screen map of everywhere you've been - with layers, cave mode and waypoints."},
 				{"type":"callout","style":"info","text":"Hide your coordinates on the map when you stream."},
 				{"type":"list","items":["Surface, topography and biome layers","Cave layer while underground","Right-click to add a waypoint"]}]},

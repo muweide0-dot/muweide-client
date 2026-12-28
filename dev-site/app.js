@@ -1,4 +1,4 @@
-/* dev.velo-client.com - the real config, module list, protocol table and the interactive bits. No dependencies. */
+/* dev.qrx.invalid - the real config, module list, protocol table and the interactive bits. No dependencies. */
 "use strict";
 document.documentElement.classList.add("js");
 const $ = (s, r = document) => r.querySelector(s);
@@ -33,7 +33,7 @@ $$(".reveal").forEach((n) => (n.getBoundingClientRect().top < innerHeight ? n.cl
 	onScroll();
 }
 
-// The same wheel glide as velo-client.com (assets/site.js), so both sites scroll alike.
+// The same wheel glide as qrx.invalid (assets/site.js), so both sites scroll alike.
 // ---- Smooth wheel scrolling (desktop mouse wheels only): each notch glides to its target with an expo-out curve (~1.1 s).
 // Trackpads and touch keep their own native momentum; reduced motion keeps the plain scroll. The page really scrolls
 // (window.scrollTo), so every scroll-linked effect reads the smoothed position in the same frame loop. ----
@@ -146,9 +146,9 @@ function tabs(bar, show) {
 
 // ── Hero console: the exact commands that made the captures, typed out ──
 const CONSOLE = [
-	["velobridge toast * Round 2 | The island shrinks in 30 seconds. Grab your gear!\nvelobridge progress * 0.65 Island capture\nvelobridge waypointat * 128 71 -40 Diamond vault", "[VeloBridge] Sent to 1 Velo player"],
-	["velobridge countdown * 8 Round starts", "[VeloBridge] Sent to 1 Velo player"],
-	["velobridge tint * #ff3b3b 7\nvelobridge vignette * #ff1e32 7\nvelobridge shake * 0.5", "[VeloBridge] Sent to 1 Velo player"],
+	["velobridge toast * Round 2 | The island shrinks in 30 seconds. Grab your gear!\nvelobridge progress * 0.65 Island capture\nvelobridge waypointat * 128 71 -40 Diamond vault", "[VeloBridge] Sent to 1 QRX_ player"],
+	["velobridge countdown * 8 Round starts", "[VeloBridge] Sent to 1 QRX_ player"],
+	["velobridge tint * #ff3b3b 7\nvelobridge vignette * #ff1e32 7\nvelobridge shake * 0.5", "[VeloBridge] Sent to 1 QRX_ player"],
 	["velobridge reload   # mod-rules in config.yml: forbid modmenu", "[VeloBridge] Reloaded - checked on the player's PC, nothing sent back"],
 ];
 const consoleBox = $("[data-tabs=console]");
@@ -183,7 +183,7 @@ const FEATURES = [
 		java: 'VeloBridge.waypoint(player, "flag", location, "Flag", "#f4b82e", 0);', cmd: "velobridge waypointat * 128 71 -40 Diamond vault", cfg: "# From your plugin or the command." },
 	{ n: "Toasts", t: "A short notice with your server's name on top, a title, a line of text and a hairline that drains with the time left. They move below your progress bars when space is tight.", shot: "toast",
 		java: 'VeloBridge.toast(player, "Round 2", "The island shrinks in 30 seconds", 6);', cmd: "velobridge toast * Round 2 | The island shrinks in 30 seconds.",
-		cfg: 'welcome-toast:\n  enabled: true\n  title: "Welcome!"\n  text: "This server supports Velo Client features."' },
+		cfg: 'welcome-toast:\n  enabled: true\n  title: "Welcome!"\n  text: "This server supports QRX_ Client features."' },
 	{ n: "Progress bars", t: "Labelled bars for captures, events and loading. Update them as often as you like, remove them by id.", shot: "toast",
 		java: 'VeloBridge.progress(player, "capture", "Island capture", 0.65);\nVeloBridge.removeProgress(player, "capture");', cmd: "velobridge progress * 0.65 Island capture", cfg: "# From your plugin or the command." },
 	{ n: "Countdown", t: "A ring in the middle of the screen; each digit settles in, then GO. Markers behind it step aside.", shot: "countdown",
@@ -196,40 +196,40 @@ const FEATURES = [
 	{ n: "Mod hints", t: "Tell players which mods you don't allow. Wurst, Meteor, Glazed, X-Ray, Baritone and more come as ready lists. Checked on the player's PC and shown as a friendly heads-up, never enforced.", shot: "modhints",
 		java: "// Set in config.yml - hints are checked on the player's PC; with one click they remove the mod and rejoin.", cmd: "velobridge reload",
 		cfg: 'mod-rules:\n  forbid-presets: [cheat-clients, often-banned]\n  forbid:\n    - { match: id, value: "freecam", label: "Freecam" }\n  message: "Using these can get you banned here."' },
-	{ n: "Module control", t: "Switch specific Velo modules off on your server: Freelook in hide-and-seek, the minimap in UHC. Enforced while they play there, back on when they leave. Players see what you turned off.",
+	{ n: "Module control", t: "Switch specific QRX_ modules off on your server: Freelook in hide-and-seek, the minimap in UHC. Enforced while they play there, back on when they leave. Players see what you turned off.",
 		java: 'VeloBridge.disableModules(player, List.of("freelook"), "Not in hide & seek");', cmd: "# config.yml or the API", cfg: "disabled-modules:\n  - freelook\n  - minimap-radar" },
-	{ n: "Anti-cheat insight", t: "Velo tells your server which of its modules are on, live. Instead of banning a whole client, react to exactly the module that matters.",
+	{ n: "Anti-cheat insight", t: "QRX_ tells your server which of its modules are on, live. Instead of banning a whole client, react to exactly the module that matters.",
 		java: '@EventHandler\npublic void onModules(VeloModulesChangeEvent e) {\n    if (e.getActive().contains("freelook")) { /* ... */ }\n}', cmd: "velobridge players", cfg: "# Events in the Java API." },
-	{ n: "Transfers & pings", t: "Move players between servers with the 1.20.5+ transfer packet, no proxy. Ask the client its ping to each server and send it to the closest. Velo warms the target up first.",
+	{ n: "Transfers & pings", t: "Move players between servers with the 1.20.5+ transfer packet, no proxy. Ask the client its ping to each server and send it to the closest. QRX_ warms the target up first.",
 		java: 'VeloBridge.pings(player, lobbies).thenAccept(ms -> { /* pick the fastest */ });\nVeloBridge.transfer(player, "eu.lobby.gg", 25565);', cmd: "velobridge ping Steve\nvelobridge transfer Steve lobby",
 		cfg: 'transfer-targets:\n  lobby: "lobby.example.com:25565"\n  survival: "survival.example.com"' },
-	{ n: "Instant resource packs", t: "Velo downloads your pack in the background before the prompt shows, straight into Minecraft's own cache, so the pack screen finishes at once.",
+	{ n: "Instant resource packs", t: "QRX_ downloads your pack in the background before the prompt shows, straight into Minecraft's own cache, so the pack screen finishes at once.",
 		java: "// Set in config.yml - the id is the UUID you use for setResourcePack.", cmd: "velobridge reload",
 		cfg: 'precache-packs:\n  - { id: "7a5d6c1e-…", url: "https://example.com/pack.zip", sha1: "0123…" }' },
-	{ n: "World Notes rules", t: "Velo's floating notes on your server: switch them off, block areas like spawn, or cap how many each player may place.",
+	{ n: "World Notes rules", t: "QRX_'s floating notes on your server: switch them off, block areas like spawn, or cap how many each player may place.",
 		java: "// Set in config.yml.", cmd: "velobridge reload",
 		cfg: 'notes:\n  enabled: true\n  max-per-player: 20\n  blocked-areas:\n    - { name: "Spawn", world: "world", x1: -100, z1: -100, x2: 100, z2: 100 }' },
-	{ n: "Owner panel", t: "Live numbers - Velo players over time, versions, modules, when people join - and every setting of config.yml in one page. Run the command, open the link, change things; your server has them seconds later.",
+	{ n: "Owner panel", t: "Live numbers - QRX_ players over time, versions, modules, when people join - and every setting of config.yml in one page. Run the command, open the link, change things; your server has them seconds later.",
 		java: "// Nothing to call.", cmd: "velobridge panel", cfg: "panel:\n  enabled: true" },
-	{ n: "Server menus", t: "Buttons, list entries with item icons, input fields, toggles and sliders - shown as a real Velo window. Players without Velo get the same menu as a chest. Build them in the panel with a live preview, or in code.",
+	{ n: "Server menus", t: "Buttons, list entries with item icons, input fields, toggles and sliders - shown as a real QRX_ window. Players without QRX_ get the same menu as a chest. Build them in the panel with a live preview, or in code.",
 		java: 'VeloBridge.openMenu(player, VeloMenu.create("warps", "Warps")\n    .entry("spawn", "Spawn", "Back to the start", "compass", c -> c.player().performCommand("spawn"))\n    .input("home", "Home name", "base")\n    .button("set", "Set home", "green_bed", "primary", c -> setHome(c.player(), c.values().get("home"))));',
 		cmd: "velomenu warps", cfg: 'menus:\n  list:\n    warps:\n      title: "Warps"\n      command: warps\n      items:\n        - { type: entry, id: spawn, label: "Spawn", icon: compass, action: "command:/spawn ; close" }' },
-	{ n: "HUD elements", t: "Text, bars, timers and pictures in the player's HUD - coins, boss health, quest progress, an event countdown. PlaceholderAPI works. Players move them in Velo's HUD editor.",
+	{ n: "HUD elements", t: "Text, bars, timers and pictures in the player's HUD - coins, boss health, quest progress, an event countdown. PlaceholderAPI works. Players move them in QRX_'s HUD editor.",
 		java: 'VeloBridge.hudBar(player, "boss", "Wither King", 0.42, "840 / 2000", "#ff5555");\nVeloBridge.hudTimer(player, "event", "Event starts in", endsAt, "#f4b82e");', cmd: "# config.yml or the panel",
 		cfg: 'hud:\n  coins:\n    type: text\n    title: "Coins"\n    text: "%vault_eco_balance%"\n    icon: gold_nugget' },
-	{ n: "Cutscenes", t: "Camera flights for intros and events on a smooth curve, with letterbox bars and a title - Velo Rewind's camera. Record them by flying to each spot. The player's real position never changes; players without Velo see the title.",
+	{ n: "Cutscenes", t: "Camera flights for intros and events on a smooth curve, with letterbox bars and a title - QRX_ Rewind's camera. Record them by flying to each spot. The player's real position never changes; players without QRX_ see the title.",
 		java: 'VeloBridge.cutscene(player, "intro", points, 12, true, "Welcome", "to the island");', cmd: "velobridge cutscene record intro\nvelobridge cutscene point\nvelobridge cutscene save\nvelobridge cutscene play intro *",
 		cfg: 'on-first-join-cutscene: intro' },
 	{ n: "Music & sound zones", t: "Music by area that fades in and out as players walk around, world music for the nether, or music from code. Vanilla sounds or your resource pack's.",
 		java: 'VeloBridge.music(player, "myserver:boss_theme", 0.8, true);\nVeloBridge.stopMusic(player);', cmd: "velobridge zone pos1\nvelobridge zone pos2\nvelobridge zone create spawn minecraft:music_disc.cat",
 		cfg: 'world-music:\n  world_nether: "minecraft:music.nether.basalt_deltas"' },
-	{ n: "Server notes", t: "Opt in and every Velo player can pin World Notes for everyone on your server, only in the areas you allow. They live on your server - remove any of them in the panel or with a command.",
+	{ n: "Server notes", t: "Opt in and every QRX_ player can pin World Notes for everyone on your server, only in the areas you allow. They live on your server - remove any of them in the panel or with a command.",
 		java: "// Set in config.yml or the panel.", cmd: "velobridge notes list\nvelobridge notes clear Steve",
 		cfg: 'notes:\n  server-wide:\n    enabled: true\n    areas:\n      - { name: "Market", world: "world", x1: 100, z1: 100, x2: 200, z2: 200 }\n    max-per-player: 5' },
-	{ n: "NPC cosmetics", t: "Dress your FancyNpcs or Citizens NPCs in Velo cloaks, wings, auras and bodywear - pick them in the panel like in Velo's Locker, with a 3D preview.",
+	{ n: "NPC cosmetics", t: "Dress your FancyNpcs or Citizens NPCs in QRX_ cloaks, wings, auras and bodywear - pick them in the panel like in QRX_'s Locker, with a 3D preview.",
 		java: "// Set in the panel or config.yml.", cmd: "velobridge panel",
 		cfg: 'npc-cosmetics:\n  shopkeeper:\n    cape: cape_wildfire\n    wings: wings_angelic' },
-	{ n: "Partner listing", t: "Anonymous numbers (Velo players online, versions) put your server on the Velo partner radar, the way to get featured in the launcher. No names, opt out with one line.",
+	{ n: "Partner listing", t: "Anonymous numbers (QRX_ players online, versions) put your server on the QRX_ partner radar, the way to get featured in the launcher. No names, opt out with one line.",
 		java: "// Nothing to call.", cmd: "# config.yml", cfg: "stats: true" },
 ];
 function highlight(src, kind) {
@@ -264,7 +264,7 @@ function drawFeature(animate) {
 		img.src = `/shots/${f.shot}-v2.webp`;
 		img.srcset = `/shots/${f.shot}-v2-800.webp 800w, /shots/${f.shot}-v2.webp 1600w`;
 		img.sizes = "(max-width: 860px) 100vw, 900px";
-		img.alt = `${f.n} on a Velo client`;
+		img.alt = `${f.n} on a QRX_ client`;
 	}
 	if (animate) for (const n of [$(".ex-head", ex), c]) { n.classList.remove("swap"); void n.offsetWidth; n.classList.add("swap"); }
 }
@@ -306,7 +306,7 @@ tabs($(".win-bar", api), panes($(".api-panes", api)));
 
 // ── Protocol: filter by text and direction ──
 const PROTO = [
-	["hello", "c2s", "protocol, Velo version, Minecraft version, active module ids. Sent once on join."],
+	["hello", "c2s", "protocol, QRX_ version, Minecraft version, active module ids. Sent once on join."],
 	["menu_action", "c2s", "menu, id (button / entry), values { field: value }"],
 	["menu_closed", "c2s", "menu"],
 	["cutscene_done", "c2s", "id"],

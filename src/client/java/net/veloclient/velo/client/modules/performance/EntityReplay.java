@@ -1,7 +1,7 @@
 package net.veloclient.velo.client.modules.performance;
 
 /**
- * Velo Turbo (26.2): idle living entities (players and NPCs standing still, armour stands) are not extracted again in
+ * QRX_ Turbo (26.2): idle living entities (players and NPCs standing still, armour stands) are not extracted again in
  * every frame of a game tick. An entity's render state is a function of the entity's own fields (they only change on a
  * tick or when a packet arrives), the camera, the world and the frame's partial tick. Within one tick, with no packet
  * handled, no light update and the camera in the same place, only the partial tick differs from frame to frame.
@@ -138,10 +138,10 @@ public final class EntityReplay {
 			}
 			if (PROFILE && now - lastLog > 10_000_000_000L) {
 				lastLog = now;
-				net.veloclient.velo.VeloClient.LOGGER.info("Velo entity replay (10 s): {} states reused, {} extracted, {} ticks verified, {} rejected, {} packet/light bumps; first differing field {}",
+				net.veloclient.velo.VeloClient.LOGGER.info("QRX_ entity replay (10 s): {} states reused, {} extracted, {} ticks verified, {} rejected, {} packet/light bumps; first differing field {}",
 						statReused, statExtracted, statVerified, statRejected, statBumps, WHY);
 				if (CHECK) {
-					net.veloclient.velo.VeloClient.LOGGER.info("Velo entity replay check (10 s): {} reused states compared with a real extraction, {} differ {}",
+					net.veloclient.velo.VeloClient.LOGGER.info("QRX_ entity replay check (10 s): {} reused states compared with a real extraction, {} differ {}",
 							statChecked, statMismatch, CHECK_WHY);
 					statChecked = statMismatch = 0;
 					CHECK_WHY.clear();
@@ -293,7 +293,7 @@ public final class EntityReplay {
 					String name = f.getName() + (why != null ? "." + why : "");
 					CHECK_WHY.merge(name, 1, Integer::sum);
 					if (CHECK_WHY.get(name) == 1 && layout.kinds[i] == K_FLOAT) {
-						net.veloclient.velo.VeloClient.LOGGER.info("Velo entity replay check: {} {} reused {} vs vanilla {}", reused.getClass().getSimpleName(),
+						net.veloclient.velo.VeloClient.LOGGER.info("QRX_ entity replay check: {} {} reused {} vs vanilla {}", reused.getClass().getSimpleName(),
 								f.getName(), f.getFloat(reused), f.getFloat(fresh));
 					}
 					return;
@@ -350,7 +350,7 @@ public final class EntityReplay {
 					}
 					if (PROFILE && floatLogs < 30) {
 						floatLogs++;
-						net.veloclient.velo.VeloClient.LOGGER.info("Velo entity replay: {} {} differs {} -> {} (partial {} -> {})", a.getClass().getSimpleName(), f.getName(), x, y, pa, pb);
+						net.veloclient.velo.VeloClient.LOGGER.info("QRX_ entity replay: {} {} differs {} -> {} (partial {} -> {})", a.getClass().getSimpleName(), f.getName(), x, y, pa, pb);
 					}
 					return reject(f.getName());
 				}
@@ -605,7 +605,7 @@ public final class EntityReplay {
 			net.veloclient.velo.client.report.SessionEvents.gpuFailed("entity replay", t);
 			on = false;
 			SLOTS.clear();
-			net.veloclient.velo.VeloClient.LOGGER.error("[Velo] entity replay failed - back to the normal path for this session", t);
+			net.veloclient.velo.VeloClient.LOGGER.error("[QRX_] entity replay failed - back to the normal path for this session", t);
 		}
 	}
 	*///?} else {

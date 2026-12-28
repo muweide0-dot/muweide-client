@@ -68,7 +68,7 @@ final class TierService {
 				Entry e = cache.get(id);
 				boolean fresh = e != null && now - e.fetchedAt() < (e.failed() ? ERROR_RETRY_MS : hasAny(e.data()) ? TTL_MS : MISS_TTL_MS);
 				// a lookup that failed with nothing to show isn't an answer ("no tier"): the client asks again and gets it once
-				// the tier site is back (VELO-193, pvptiers.com answered 500/502 for a while)
+				// the tier site is back (QRX_-193, pvptiers.com answered 500/502 for a while)
 				if (e != null && !(e.failed() && !hasAny(e.data()))) {
 					players.put(id, e.data());
 				}
@@ -115,7 +115,7 @@ final class TierService {
 	private Fetched get(String url) {
 		try {
 			HttpResponse<String> r = http.send(HttpRequest.newBuilder(URI.create(url)).timeout(Duration.ofSeconds(10))
-					.header("User-Agent", "VeloClient-TierTagger/1.0 (+https://velo-client.com)").header("Accept", "application/json").GET().build(),
+					.header("User-Agent", "VeloClient-TierTagger/1.0 (+https://qrx.invalid)").header("Accept", "application/json").GET().build(),
 					HttpResponse.BodyHandlers.ofString());
 			if (r.statusCode() == 404) {
 				return new Fetched(null, false);

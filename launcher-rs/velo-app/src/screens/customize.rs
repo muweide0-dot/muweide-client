@@ -1,4 +1,4 @@
-//! `ui/CustomizeView` ("Customize", part of Velo+): backgrounds, colours and fonts for the title screen, pause menu,
+//! `ui/CustomizeView` ("Customize", part of QRX_+): backgrounds, colours and fonts for the title screen, pause menu,
 //! loading screen, server list and the glass menus, with a live preview. The files are in `customize_file`.
 //!
 //! The Java class also holds code for tabs its page no longer offers (theme, R-Shift menu, launcher background) and for
@@ -222,7 +222,7 @@ pub fn show(app: &Rc<App>, ui: &mut Ui) {
 fn build(app: &Rc<App>, ui: &mut Ui) -> NodeId {
     register_fonts();
     let heading = widgets::label(ui, "Customize", &["page-title"]);
-    let chip = widgets::label(ui, "VELO+", &["t-overline"]);
+    let chip = widgets::label(ui, "QRX_+", &["t-overline"]);
     ui.set_style(chip, "-fx-background-color: -velo-accent; -fx-text-fill: -velo-on-accent; -fx-padding: 3 8 3 8; -fx-background-radius: 6;");
     let push = widgets::hspacer(ui);
     let close = crate::screens::parts::close_button(ui);
@@ -280,9 +280,9 @@ fn build(app: &Rc<App>, ui: &mut Ui) -> NodeId {
 
     let top = ui.vbox(8.0, &[title_row, sub]);
     if !app.net.store.is_plus_cached() {
-        let lock = widgets::label(ui, "Customize is part of Velo+. Try everything here - the game uses your look once you're a member.", &["t-strong"]);
+        let lock = widgets::label(ui, "Customize is part of QRX_+. Try everything here - the game uses your look once you're a member.", &["t-strong"]);
         ui.set_wrap_text(lock, true);
-        let get = widgets::button(ui, "Get Velo+", &["primary-button"]);
+        let get = widgets::button(ui, "Get QRX_+", &["primary-button"]);
         ui.on_action(get, |ui, _| crate::app::app().navigate(ui, "plus"));
         let glyph = icons::icon(ui, "lock", 16.0, web("#E4E4E8"));
         let banner = ui.hbox(14.0, &[glyph, lock, get]);
@@ -542,7 +542,7 @@ fn draw_glass(ui: &mut Ui, p: &P) {
 fn title_settings(ui: &mut Ui, p: &P) -> Vec<NodeId> {
     const S: &str = "title";
     let bg = settings::card(ui, "Background");
-    let c = segmented(ui, p, S, "background", &[("velo", "Velo scene"), ("image", "Your picture"), ("vanilla", "Minecraft")], "velo");
+    let c = segmented(ui, p, S, "background", &[("velo", "QRX_ scene"), ("image", "Your picture"), ("vanilla", "Minecraft")], "velo");
     row(ui, bg, "Background", None, None, &[c]);
     if store::text(&store::section(&p.env, S), "background", "velo") == "image" {
         let c = picture_buttons(ui, p, "title");
@@ -602,7 +602,7 @@ fn swatches(ui: &mut Ui, p: &P, screen: &'static str, key: &'static str, fallbac
     Control::Wide(flow)
 }
 
-/// A Velo colour picker that writes its value as it changes.
+/// A QRX_ colour picker that writes its value as it changes.
 fn picker(ui: &mut Ui, p: &P, screen: &'static str, key: &'static str, value: Rgba, reset: Option<NodeId>) -> NodeId {
     let picker = velo_color_picker::build(ui, value);
     ui.add_class(picker, "button");
@@ -630,12 +630,12 @@ fn picker(ui: &mut Ui, p: &P, screen: &'static str, key: &'static str, value: Rg
     picker
 }
 
-/// The fonts as chips, each written in itself. "Velo" = the menus' own font.
+/// The fonts as chips, each written in itself. "QRX_" = the menus' own font.
 fn font_chips(ui: &mut Ui, p: &P, screen: &'static str, key: &'static str, fallback: &str) -> Control {
     let flow = ui.flow(6.0, 6.0, &[]);
     let current = store::text(&store::section(&p.env, screen), key, fallback);
     for f in FONTS {
-        let b = widgets::button(ui, if f == "Archivo" { "Velo" } else { f }, &["segmented-button"]);
+        let b = widgets::button(ui, if f == "Archivo" { "QRX_" } else { f }, &["segmented-button"]);
         ui.set_font(b, font_named(if f == "Archivo" { "Inter" } else { f }, 12.5));
         ui.set_style(b, "-fx-padding: 6 11 6 11; -fx-background-radius: 9; -fx-border-color: -velo-hairline; -fx-border-radius: 9;");
         if f == current {
@@ -656,10 +656,10 @@ fn pause_settings(ui: &mut Ui, p: &P) -> Vec<NodeId> {
     const S: &str = "pause";
     let look = settings::card(ui, "Over the game");
     let c = slider(ui, p, S, "dim", 0, 200, 100, "%");
-    row(ui, look, "Darken", Some("100 % is Velo's default"), None, &[c]);
+    row(ui, look, "Darken", Some("100 % is QRX_'s default"), None, &[c]);
     let c = swatches(ui, p, S, "tint", "#08080B");
     row(ui, look, "Tint", Some("The colour the game fades to"), None, &[c]);
-    // "blur" in the game: -1 = Velo's default, 0..10 your own strength - here 0 on the slider means "default"
+    // "blur" in the game: -1 = QRX_'s default, 0..10 your own strength - here 0 on the slider means "default"
     let stored = num(&store::section(&p.env, S), "blur", -1);
     let words = |n: i32| if n <= 0 { "Default".to_string() } else { n.to_string() };
     let blur = ui.slider(0.0, 10.0, f64::from(stored.max(0)));
@@ -692,7 +692,7 @@ fn pause_settings(ui: &mut Ui, p: &P) -> Vec<NodeId> {
 fn loading_settings(ui: &mut Ui, p: &P) -> Vec<NodeId> {
     const S: &str = "loading";
     let bg = settings::card(ui, "Background");
-    let c = segmented(ui, p, S, "background", &[("velo", "Velo"), ("image", "Your picture"), ("color", "Colour")], "velo");
+    let c = segmented(ui, p, S, "background", &[("velo", "QRX_"), ("image", "Your picture"), ("color", "Colour")], "velo");
     row(ui, bg, "Background", None, None, &[c]);
     let mode = store::text(&store::section(&p.env, S), "background", "velo");
     if mode == "image" {
@@ -745,7 +745,7 @@ fn loading_settings(ui: &mut Ui, p: &P) -> Vec<NodeId> {
 fn lists_settings(ui: &mut Ui, p: &P) -> Vec<NodeId> {
     const S: &str = "lists";
     let bg = settings::card(ui, "Background");
-    let c = segmented(ui, p, S, "background", &[("velo", "Velo"), ("game", "Minecraft's"), ("image", "Your picture")], "velo");
+    let c = segmented(ui, p, S, "background", &[("velo", "QRX_"), ("game", "Minecraft's"), ("image", "Your picture")], "velo");
     row(ui, bg, "Background", None, None, &[c]);
     if store::text(&store::section(&p.env, S), "background", "velo") == "image" {
         let c = picture_buttons(ui, p, "lists");
@@ -979,7 +979,7 @@ fn draw_title(ui: &mut Ui, p: &P) {
     let c = p.canvas;
     let add = |ui: &mut Ui, nodes: &[NodeId]| ui.add_all(c, nodes);
     let logo = logo(ui, 40.0, 18.0, x0, 24.0);
-    let brand = text(ui, "VELO", font_named("Archivo", 11.0), words, x0 + 25.0, 37.0);
+    let brand = text(ui, "QRX_", font_named("Archivo", 11.0), words, x0 + 25.0, 37.0);
     add(ui, &[logo, brand]);
     let mut y = 54.0;
     // Continue: the one spot of colour
@@ -1010,7 +1010,7 @@ fn draw_title(ui: &mut Ui, p: &P) {
     let skin = round(ui, x0 + 5.0, GH - 29.0, 12.0, 12.0, 3.0, web("#7A5A44"), None);
     let you = text(ui, "You", font_named(&face, 6.5), words, x0 + 23.0, GH - 24.5);
     let online = text(ui, "3 friends online", font_named("Inter", 5.4), fade(words, 0.65), x0 + 23.0, GH - 16.5);
-    let version_words = "Minecraft 1.21.11 \u{b7} Velo";
+    let version_words = "Minecraft 1.21.11 \u{b7} QRX_";
     let version_font = font_named("Inter", 5.4);
     let vx = GW - 10.0 - measure(version_words, &version_font);
     let versions = text(ui, version_words, version_font, white(0.7), vx, GH - 14.0);
@@ -1059,7 +1059,7 @@ fn draw_pause(ui: &mut Ui, p: &P) {
     let back = text(ui, "Back to Game", font_named("Inter", 7.5), Rgba::WHITE, col_x + 25.0, y + 15.0);
     add(ui, &[button, back]);
     y += 32.0;
-    let rows = ["Velo menu", "Advancements", "Statistics", "Store", "Options...", "Mods", "Friends", "Report a bug"];
+    let rows = ["QRX_ menu", "Advancements", "Statistics", "Store", "Options...", "Mods", "Friends", "Report a bug"];
     let h = 8.0 + rows.len() as f64 * 16.0;
     let panel = round(ui, col_x, y, col_w, h, 18.0, panel_ink, Some(white(0.09)));
     add(ui, &[panel]);
@@ -1243,7 +1243,7 @@ fn own_picture(p: &P, file: &Path) -> Option<Image> {
     Some(image)
 }
 
-/// The background: your picture, or the Velo panorama (`blur` 0..100).
+/// The background: your picture, or the QRX_ panorama (`blur` 0..100).
 fn background(ui: &mut Ui, p: &P, file: Option<&Path>, blur: i32, mode: &str) {
     if mode == "vanilla" {
         // Minecraft's own panorama isn't shipped with the launcher: a calm stand-in

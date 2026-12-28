@@ -12,7 +12,7 @@ import java.util.zip.ZipFile;
 
 /**
  * Other clients' own internal mods (Feather/Dawn's {@code net.digitalingot.feather}, Lunar's {@code com.moonsworth}) only
- * run inside their launchers: with Velo they crash the game at startup (Feather's mixin plugin can't find its bundled
+ * run inside their launchers: with QRX_ they crash the game at startup (Feather's mixin plugin can't find its bundled
  * libraries). They get into profiles by copying a mods folder over - often named nothing like the client - so they're
  * recognised by what's inside: the import leaves them out, and Play turns them off in an existing profile.
  */

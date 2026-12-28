@@ -70,7 +70,7 @@ public final class LegacyCosmeticsLayer implements EntityRenderLayer<ClientPlaye
 		} catch (Throwable t) {
 			// a broken item must never take the game down: say so once per kind
 			if (REPORTED.putIfAbsent(t.getClass().getName(), Boolean.TRUE) == null) {
-				VeloLegacy.LOGGER.warn("Velo cosmetics couldn't be drawn", t);
+				VeloLegacy.LOGGER.warn("QRX_ cosmetics couldn't be drawn", t);
 			}
 		} finally {
 			GlStateManager.color4f(1f, 1f, 1f, 1f);

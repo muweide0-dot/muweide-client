@@ -30,7 +30,7 @@ public final class CapeCosmeticsModule extends AbstractModule implements Configu
 	private static volatile String style = CLOTH;
 
 	private static final String WAVEY = "Wavey Capes";
-	/** With Wavey Capes installed: let it animate the cloaks (the old, only behaviour) instead of Velo. */
+	/** With Wavey Capes installed: let it animate the cloaks (the old, only behaviour) instead of QRX_. */
 	private static volatile boolean useWavey = true;
 
 	public static boolean clothPhysics() {

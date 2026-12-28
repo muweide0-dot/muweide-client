@@ -24,7 +24,7 @@ import java.util.Objects;
 public final class Loadouts {
 
 	/**
-	 * {@code nameStyle}: the Velo+ name style in its wire form and {@code nameStyleOn} whether it's switched on. {@code wear}:
+	 * {@code nameStyle}: the QRX_+ name style in its wire form and {@code nameStyleOn} whether it's switched on. {@code wear}:
 	 * slot -> bodywear item, with {@code wearColors} / {@code wearOffsets} / {@code wearDepths} per item; {@code killFx}: the
 	 * kill effect ("" for none); {@code skin}: a skin library id. Each is null in looks saved before it existed, which
 	 * then leave that part as it is.

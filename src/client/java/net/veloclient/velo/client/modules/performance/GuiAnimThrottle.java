@@ -1,7 +1,7 @@
 package net.veloclient.velo.client.modules.performance;
 
 /**
- * Velo Turbo: animated GUI items (enchant glint, clocks) and the inventory's player preview were re-rendered into their
+ * QRX_ Turbo: animated GUI items (enchant glint, clocks) and the inventory's player preview were re-rendered into their
  * textures on EVERY frame (vanilla: an animated item gets a fresh atlas slot each frame; the preview renders its entity
  * each frame) - ~5% of the render thread with an open inventory or enchanted hotbar at 400+ FPS. Both now refresh at most
  * every {@link #ITEM_NS} / {@link #PIP_NS} and show the previous picture in between (glint scrolls over seconds, the preview

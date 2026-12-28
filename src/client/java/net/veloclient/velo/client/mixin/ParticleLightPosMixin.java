@@ -12,7 +12,7 @@ import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 *///?}
 
 /**
- * Velo Turbo - no new block position per particle per frame (26.x: getLightCoords, 1.21.x: getBrightness).
+ * QRX_ Turbo - no new block position per particle per frame (26.x: getLightCoords, 1.21.x: getBrightness).
  *
  * <p>Every frame, every visible particle asks for its light with {@code BlockPos.containing(x, y, z)} - a fresh object
  * per particle per frame, even when the light itself is cached (the bundled particle mod caches the light value but not
@@ -28,9 +28,9 @@ public abstract class ParticleLightPosMixin {
 	// WrapOperation: chains with any other mod hooking the same call; off / other threads go through original
 
 	@Unique
-	private static final boolean VELO$ON = !Boolean.getBoolean("velo.noParticlePosReuse");
+	private static final boolean QRX_$ON = !Boolean.getBoolean("velo.noParticlePosReuse");
 	@Unique
-	private static final BlockPos.Mutable VELO$POS = new BlockPos.Mutable();
+	private static final BlockPos.Mutable QRX_$POS = new BlockPos.Mutable();
 	@Unique
 	private static volatile Thread velo$owner;
 
@@ -39,8 +39,8 @@ public abstract class ParticleLightPosMixin {
 	private BlockPos velo$reusePos(double x, double y, double z, Operation<BlockPos> original) {
 		Thread me = Thread.currentThread();
 		Thread owner = velo$owner;
-		if (VELO$ON && (owner == me || owner == null && velo$claim(me))) {
-			return VELO$POS.set(Mth.floor(x), Mth.floor(y), Mth.floor(z));
+		if (QRX_$ON && (owner == me || owner == null && velo$claim(me))) {
+			return QRX_$POS.set(Mth.floor(x), Mth.floor(y), Mth.floor(z));
 		}
 		return original.call(x, y, z);
 	}
@@ -61,9 +61,9 @@ public abstract class ParticleLightPosMixin {
 	// 1.21.x: the same lookup lives in getBrightness (BlockPos.ofFloored per particle per frame)
 
 	@org.spongepowered.asm.mixin.Unique
-	private static final boolean VELO$ON = !Boolean.getBoolean("velo.noParticlePosReuse");
+	private static final boolean QRX_$ON = !Boolean.getBoolean("velo.noParticlePosReuse");
 	@org.spongepowered.asm.mixin.Unique
-	private static final net.minecraft.util.math.BlockPos.Mutable VELO$POS = new net.minecraft.util.math.BlockPos.Mutable();
+	private static final net.minecraft.util.math.BlockPos.Mutable QRX_$POS = new net.minecraft.util.math.BlockPos.Mutable();
 	@org.spongepowered.asm.mixin.Unique
 	private static volatile Thread velo$owner;
 
@@ -74,15 +74,15 @@ public abstract class ParticleLightPosMixin {
 		Thread me = Thread.currentThread();
 		Thread owner = velo$owner;
 		// a helper of ParallelParticles has a scratch position of its own: one per thread, for the same reason as below
-		if (VELO$ON && me instanceof net.veloclient.velo.client.modules.performance.ParallelParticles.Helper helper) {
+		if (QRX_$ON && me instanceof net.veloclient.velo.client.modules.performance.ParallelParticles.Helper helper) {
 			if (helper.scratch == null) {
 				helper.scratch = new net.minecraft.util.math.BlockPos.Mutable();
 			}
 			return ((net.minecraft.util.math.BlockPos.Mutable) helper.scratch).set(net.minecraft.util.math.MathHelper.floor(x),
 					net.minecraft.util.math.MathHelper.floor(y), net.minecraft.util.math.MathHelper.floor(z));
 		}
-		if (VELO$ON && (owner == me || owner == null && velo$claim(me))) {
-			return VELO$POS.set(net.minecraft.util.math.MathHelper.floor(x), net.minecraft.util.math.MathHelper.floor(y),
+		if (QRX_$ON && (owner == me || owner == null && velo$claim(me))) {
+			return QRX_$POS.set(net.minecraft.util.math.MathHelper.floor(x), net.minecraft.util.math.MathHelper.floor(y),
 					net.minecraft.util.math.MathHelper.floor(z));
 		}
 		return original.call(x, y, z);

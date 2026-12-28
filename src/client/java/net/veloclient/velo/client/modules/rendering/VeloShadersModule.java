@@ -11,7 +11,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Velo Shaders: a shader system built into vanilla's own render pipeline, so it runs on the Vulkan
+ * QRX_ Shaders: a shader system built into vanilla's own render pipeline, so it runs on the Vulkan
  * backend (26.2+) where Iris/OptiFine-style packs can't. Not one fixed look - presets plus control
  * over every part of the scenery: water (waves, colour, clarity, reflections), light (sun warmth,
  * directional shading, night, torch colour), fog (distance and ground fog), a procedural sky (sky
@@ -43,7 +43,7 @@ public final class VeloShadersModule extends AbstractModule implements Configura
 
 	// Water
 	private boolean water = true;
-	/** Velo's own animated lava (off by default: plain Minecraft lava reads better to most). */
+	/** QRX_'s own animated lava (off by default: plain Minecraft lava reads better to most). */
 	private boolean shaderLava = false;
 	private double waveHeight = 1.0;
 	private double reflections = 0.85;
@@ -116,11 +116,11 @@ public final class VeloShadersModule extends AbstractModule implements Configura
 	//? if >=26.2 {
 	/*private static final String DESCRIPTION = "Beta: custom Vulkan shaders, still in development. Shaders that run on Vulkan, fully customizable: presets, waving water with reflections, warm light, nicer fog, a custom sky with sun, moon, stars and aurora, bloom and colour grading - at a fraction of the usual shader cost.";
 	*///?} else {
-	private static final String DESCRIPTION = "Beta: custom shaders, still in development. On this Minecraft version the screen effects: bloom, colour grading, ambient occlusion, sunlight, coloured light, clouds, god rays and fog. Shadows, water, sky and waving plants need Minecraft 26.2 or 26.3. Shader packs: the Shader Packs module (Velo's Vulkan renderer).";
+	private static final String DESCRIPTION = "Beta: custom shaders, still in development. On this Minecraft version the screen effects: bloom, colour grading, ambient occlusion, sunlight, coloured light, clouds, god rays and fog. Shadows, water, sky and waving plants need Minecraft 26.2 or 26.3. Shader packs: the Shader Packs module (QRX_'s Vulkan renderer).";
 	//?}
 
 	public VeloShadersModule() {
-		super("velo-shaders", "Velo Shaders", DESCRIPTION, ModuleCategory.RENDERING, SafetyTag.ALWAYS_SAFE, false);
+		super("velo-shaders", "QRX_ Shaders", DESCRIPTION, ModuleCategory.RENDERING, SafetyTag.ALWAYS_SAFE, false);
 		instance = this;
 		applyPreset(preset);
 	}
@@ -144,7 +144,7 @@ public final class VeloShadersModule extends AbstractModule implements Configura
 		return m == null ? 2 : Math.max(0, QUALITIES.indexOf(m.quality));
 	}
 
-	/** Whether lava is meshed with Velo's lava look (VeloFluidSodiumMixin). Chunk-builder threads. */
+	/** Whether lava is meshed with QRX_'s lava look (VeloFluidSodiumMixin). Chunk-builder threads. */
 	public static boolean shaderLava() {
 		VeloShadersModule m = instance;
 		return active && m != null && m.shaderLava;
@@ -213,7 +213,7 @@ public final class VeloShadersModule extends AbstractModule implements Configura
 		int phase = (int) ((System.nanoTime() / 8_000_000_000L) % AB_NAMES.length);
 		if (phase != abLogged) {
 			abLogged = phase;
-			VeloClient.LOGGER.info("Velo Shaders A/B: {}", AB_NAMES[phase]);
+			VeloClient.LOGGER.info("QRX_ Shaders A/B: {}", AB_NAMES[phase]);
 		}
 		return phase;
 	}
@@ -237,7 +237,7 @@ public final class VeloShadersModule extends AbstractModule implements Configura
 	private static final boolean SODIUM = net.fabricmc.loader.api.FabricLoader.getInstance().isModLoaded("sodium");
 
 	/**
-	 * 26.1 and 1.21.11: Velo Shaders' screen passes only (grade and bloom; the light pass's AO, sunlight, coloured light,
+	 * 26.1 and 1.21.11: QRX_ Shaders' screen passes only (grade and bloom; the light pass's AO, sunlight, coloured light,
 	 * clouds, rays and fog without the sun shadow map) - the terrain, water, sky and entity shaders and the shadow map are 26.2+.
 	 */
 	//? if >=26.2 {
@@ -667,7 +667,7 @@ public final class VeloShadersModule extends AbstractModule implements Configura
 	@Override
 	public void onEnable() {
 		active = true;
-		// Velo Shaders and a shader pack can't both own the frame: the pack steps aside (dev builds only have one)
+		// QRX_ Shaders and a shader pack can't both own the frame: the pack steps aside (dev builds only have one)
 		net.veloclient.velo.module.ModuleRegistry.get("shader-packs").ifPresent(m -> {
 			if (m.isEnabled()) {
 				m.setEnabled(false);
@@ -706,7 +706,7 @@ public final class VeloShadersModule extends AbstractModule implements Configura
 				var repository = client.getResourcePackRepository();
 				String id = repository.getAvailableIds().stream().filter(p -> p.contains(PACK_NAME)).findFirst().orElse(null);
 				if (id == null) {
-					VeloClient.LOGGER.warn("Velo Shaders: built-in pack {} not found", PACK_NAME);
+					VeloClient.LOGGER.warn("QRX_ Shaders: built-in pack {} not found", PACK_NAME);
 					return;
 				}
 				boolean selected = repository.getSelectedIds().contains(id);
@@ -721,7 +721,7 @@ public final class VeloShadersModule extends AbstractModule implements Configura
 				client.options.updateResourcePacks(repository);
 			});
 		} catch (RuntimeException e) {
-			VeloClient.LOGGER.error("Velo Shaders: couldn't switch the shader pack", e);
+			VeloClient.LOGGER.error("QRX_ Shaders: couldn't switch the shader pack", e);
 		}
 		*///?} else if >=1.21.11 {
 		try {
@@ -733,7 +733,7 @@ public final class VeloShadersModule extends AbstractModule implements Configura
 				var manager = client.getResourcePackManager();
 				String id = manager.getIds().stream().filter(p -> p.contains(PACK_NAME)).findFirst().orElse(null);
 				if (id == null) {
-					VeloClient.LOGGER.warn("Velo Shaders: built-in pack {} not found", PACK_NAME);
+					VeloClient.LOGGER.warn("QRX_ Shaders: built-in pack {} not found", PACK_NAME);
 					return;
 				}
 				boolean selected = manager.getEnabledIds().contains(id);
@@ -748,24 +748,24 @@ public final class VeloShadersModule extends AbstractModule implements Configura
 				client.options.refreshResourcePacks(manager);
 			});
 		} catch (RuntimeException e) {
-			VeloClient.LOGGER.error("Velo Shaders: couldn't switch the shader pack", e);
+			VeloClient.LOGGER.error("QRX_ Shaders: couldn't switch the shader pack", e);
 		}
 		//?}
 	}
 
-	/** Registers the built-in shader pack ("Velo Shaders" in the pack list; this module selects it) and the light scanner's tick. */
+	/** Registers the built-in shader pack ("QRX_ Shaders" in the pack list; this module selects it) and the light scanner's tick. */
 	public static void registerPack() {
 		//? if >=26.1 {
 		/*// Some launchers load mods so that Fabric can't name the mod's root folder ("Failed to obtain root directory for mod
-		// 'velo-client'"): the whole client start failed on it (report 2026-11-28). Then there's just no Velo Shaders pack.
+		// 'velo-client'"): the whole client start failed on it (report 2026-11-28). Then there's just no QRX_ Shaders pack.
 		try {
 			net.fabricmc.loader.api.FabricLoader.getInstance().getModContainer("velo-client").ifPresent(container ->
 					net.fabricmc.fabric.api.resource.v1.ResourceLoader.registerBuiltinPack(
 							net.minecraft.resources.Identifier.fromNamespaceAndPath("velo-client", PACK_NAME), container,
-							net.minecraft.network.chat.Component.literal("Velo Shaders"),
+							net.minecraft.network.chat.Component.literal("QRX_ Shaders"),
 							net.fabricmc.fabric.api.resource.v1.pack.PackActivationType.NORMAL));
 		} catch (RuntimeException e) {
-			VeloClient.LOGGER.warn("Velo Shaders: the built-in shader pack can't be registered on this launcher ({})", e.getMessage());
+			VeloClient.LOGGER.warn("QRX_ Shaders: the built-in shader pack can't be registered on this launcher ({})", e.getMessage());
 		}
 		net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents.END_CLIENT_TICK.register(client -> clientTick());
 		*///?} else if >=1.21.11 {
@@ -773,10 +773,10 @@ public final class VeloShadersModule extends AbstractModule implements Configura
 			net.fabricmc.loader.api.FabricLoader.getInstance().getModContainer("velo-client").ifPresent(container ->
 					net.fabricmc.fabric.api.resource.ResourceManagerHelper.registerBuiltinResourcePack(
 							net.minecraft.util.Identifier.of("velo-client", PACK_NAME), container,
-							net.minecraft.text.Text.literal("Velo Shaders"),
+							net.minecraft.text.Text.literal("QRX_ Shaders"),
 							net.fabricmc.fabric.api.resource.ResourcePackActivationType.NORMAL));
 		} catch (RuntimeException e) {
-			VeloClient.LOGGER.warn("Velo Shaders: the built-in shader pack can't be registered on this launcher ({})", e.getMessage());
+			VeloClient.LOGGER.warn("QRX_ Shaders: the built-in shader pack can't be registered on this launcher ({})", e.getMessage());
 		}
 		net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents.END_CLIENT_TICK.register(client -> clientTick());
 		//?}

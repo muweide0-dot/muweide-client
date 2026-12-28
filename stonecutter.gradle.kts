@@ -42,7 +42,7 @@ stonecutter parameters {
 				replace(".pushMatrix()", ".push()")
 				replace(".popMatrix()", ".pop()")
 				replace("net.minecraft.client.gl.RenderPipelines", "net.veloclient.velo.client.compat.RenderPipelines")
-				// 1.21.9's input events: Velo's records (vanilla input reaches them through VeloWindow's bridges).
+				// 1.21.9's input events: QRX_'s records (vanilla input reaches them through VeloWindow's bridges).
 				replace("net.minecraft.client.gui.Click", "net.veloclient.velo.client.compat.Click")
 				replace("net.minecraft.client.input.KeyInput", "net.veloclient.velo.client.compat.KeyInput")
 				replace("net.minecraft.client.input.CharInput", "net.veloclient.velo.client.compat.CharInput")
@@ -60,7 +60,7 @@ stonecutter parameters {
 				replace("com.mojang.blaze3d.buffers.GpuBuffer", "net.veloclient.velo.client.compat.GpuBuffer")
 				replace("net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry", "net.veloclient.velo.client.compat.HudElementRegistry")
 				replace("net.fabricmc.fabric.api.client.rendering.v1.hud.VanillaHudElements", "net.veloclient.velo.client.compat.VanillaHudElements")
-				// Render states (1.21.2) and the command queue (1.21.9): Velo's stand-ins that draw immediately.
+				// Render states (1.21.2) and the command queue (1.21.9): QRX_'s stand-ins that draw immediately.
 				// Feature renderers were typed by the player entity, not a render state (longer pattern wins over the one below).
 				replace("net.minecraft.client.render.command.OrderedRenderCommandQueue", "net.veloclient.velo.client.compat.OrderedRenderCommandQueue")
 				replace("context.commandQueue()", "net.veloclient.velo.client.compat.OrderedRenderCommandQueue.of(context.consumers())")
@@ -204,7 +204,7 @@ stonecutter parameters {
 					"public void render(net.minecraft.client.util.math.MatrixStack $1, net.minecraft.client.render.VertexConsumerProvider veloConsumers, int $3,$4\n\t\tvar $2 = net.veloclient.velo.client.compat.OrderedRenderCommandQueue.of(veloConsumers);",
 					"(?!x)x", "") }
 		}
-		// 1.21.10 has no Gizmo system: the overlays use Velo's own stand-ins (render/gizmo). Older than the sources'
+		// 1.21.10 has no Gizmo system: the overlays use QRX_'s own stand-ins (render/gizmo). Older than the sources'
 		// version and never active, so this only ever runs forward.
 		if (current.parsed < "1.21.11") string(true) {
 			replace("net.minecraft.world.debug.gizmo.GizmoDrawing", "net.veloclient.velo.client.render.gizmo.GizmoDrawing")
@@ -955,7 +955,7 @@ stonecutter parameters {
 			replace("ClientboundSetActionBarTextPacket", "ClientboundSetActionBarTextPacket")
 			// DirectConnectLabelMixin's 26.x target (GuiGraphicsExtractor#centeredText) - the bare Text rule would mangle it.
 			replace("GuiGraphicsExtractor;centeredText(", "GuiGraphicsExtractor;centeredText(")
-			// Mojmap's EditBox (26.x blocks, Velo Rewind's save screen) - the bare Box rule would make it "EditAABB".
+			// Mojmap's EditBox (26.x blocks, QRX_ Rewind's save screen) - the bare Box rule would make it "EditAABB".
 			replace("components.EditBox", "components.EditBox")
 			// GuiRenderState$Node#addText (GuiLayerListMixin's method list) - the
 			// bare Text rule turned it into "addComponent", so the require = 0
@@ -968,17 +968,17 @@ stonecutter parameters {
 			// EntityRenderState#boundingBoxHeight (NameTagLinesMixin) - the bare Box rule would
 			// turn it into "boundingAABBHeight".
 			replace("boundingBoxHeight", "boundingBoxHeight")
-			// SodiumWorldRenderer#isBoxVisible (SodiumVisibility, Velo Turbo particle culling) - Sodium's real name.
+			// SodiumWorldRenderer#isBoxVisible (SodiumVisibility, QRX_ Turbo particle culling) - Sodium's real name.
 			replace("isBoxVisible(", "isBoxVisible(")
 			// Sodium's real package (TurboSodiumCacheCleanupMixin) - the world -> level rule would rewrite it.
 			replace("sodium.client.world.cloned", "sodium.client.world.cloned")
-			// HudFrameCache (Velo Turbo HUD cache) - real Mojmap GuiRenderState names containing "Text".
+			// HudFrameCache (QRX_ Turbo HUD cache) - real Mojmap GuiRenderState names containing "Text".
 			replace("GuiTextRenderState", "GuiTextRenderState")
-			// GpuTextMeshes (Velo Turbo GPU text): Mojmap's TextFeatureRenderer and Velo's own class names.
+			// GpuTextMeshes (QRX_ Turbo GPU text): Mojmap's TextFeatureRenderer and QRX_'s own class names.
 			replace("TextFeatureRenderer", "TextFeatureRenderer")
 			replace("GpuTextMeshes", "GpuTextMeshes")
 			replace("TurboTextMeshMixin", "TurboTextMeshMixin")
-			// GlyphRuns (Velo Turbo glyph runs): Mojmap's TextRenderable and GuiRenderState#forEachText.
+			// GlyphRuns (QRX_ Turbo glyph runs): Mojmap's TextRenderable and GuiRenderState#forEachText.
 			replace("font.TextRenderable", "font.TextRenderable")
 			replace("font.PlainTextRenderable", "font.PlainTextRenderable")
 			replace("state.forEachText(", "state.forEachText(")
@@ -1003,7 +1003,7 @@ stonecutter parameters {
 			// Anti Coords Leak's Font#prepareText hooks (AntiCoordsFontMixin) - real Mojmap names.
 			replace("prepareText(", "prepareText(")
 			replace("Font\$PreparedText;", "Font\$PreparedText;")
-			// FontPrepareMemo / TurboFontPrepareMixin (Velo Turbo prepared-text memo) - real Mojmap type.
+			// FontPrepareMemo / TurboFontPrepareMixin (QRX_ Turbo prepared-text memo) - real Mojmap type.
 			replace("net.minecraft.client.gui.Font.PreparedText", "net.minecraft.client.gui.Font.PreparedText")
 			// Baked world text (GlyphBake / GlyphBakeMixin): real Mojmap names that contain "Text" or end in "FeatureRenderer".
 			replace("net.minecraft.client.renderer.feature.TextFeatureRenderer", "net.minecraft.client.renderer.feature.TextFeatureRenderer")
@@ -1372,7 +1372,7 @@ stonecutter parameters {
 			replace("com.mojang.blaze3d.GpuFormat.", "com.mojang.renderpearl.api.GpuFormat.")
 		}
 		// --- 26.4: part of renderpearl went back to blaze3d and vanilla's texture classes (DynamicTexture/AbstractTexture)
-		// became TextureHandles + providers (Velo's compat.DynamicTexture/TextureCompat keep the old calls). Keys are the
+		// became TextureHandles + providers (QRX_'s compat.DynamicTexture/TextureCompat keep the old calls). Keys are the
 		// SOURCE texts: Stonecutter merges every pass into one substitution, it does not chain them.
 		// 26.1 only: the entity picture renderer still takes the buffers and no feature dispatcher; the screenshot's target
 		// is the client's.

@@ -269,12 +269,12 @@ public class Net {
 		});
 		// an expired token is swapped first, a 403 from Mojang swaps it again; then the server is down
 		LauncherSocial.setSession(session(ME, "Alice", 1));
-		waitFor(() -> LauncherSocial.status().startsWith("The Velo server is down"));
+		waitFor(() -> LauncherSocial.status().startsWith("The QRX_ server is down"));
 		out("status", LauncherSocial.status());
 		out("refreshes", refreshes[0]);
 		waitFor(() -> LauncherSocial.snapshot() != null);
 		out("recovered", LauncherSocial.snapshot().seq);
-		waitFor(() -> LauncherSocial.status().startsWith("Velo server error"));
+		waitFor(() -> LauncherSocial.status().startsWith("QRX_ server error"));
 		out("status", LauncherSocial.status());
 		out("token", LauncherSocial.sessionToken());
 		LauncherSocial.shutdown();
@@ -492,7 +492,7 @@ public class Net {
 		call("myReportsRead", () -> TesterApi.myReports(true));
 		call("openIssues", TesterApi::openIssues);
 		call("meToo", () -> {
-			TesterApi.meToo("VELO-1", "1.0");
+			TesterApi.meToo("QRX_-1", "1.0");
 			return "ok";
 		});
 		call("reply", () -> {
@@ -627,23 +627,23 @@ public class Net {
 		meta.put("seconds", String.valueOf(12.5));
 		meta.put("width", "1280");
 		meta.put("trigger", "key k&=1");
-		call("upload", () -> ClipTools.upload(http, "https://api.velo-client.com", "fake-session-token", mp4, jpg, meta));
+		call("upload", () -> ClipTools.upload(http, "https://api.qrx.invalid", "fake-session-token", mp4, jpg, meta));
 		call("uploadDenied", () -> {
 			try {
-				return ClipTools.upload(http, "https://api.velo-client.com", "fake-session-token", mp4, null, meta);
+				return ClipTools.upload(http, "https://api.qrx.invalid", "fake-session-token", mp4, null, meta);
 			} catch (java.io.IOException e) {
 				return "refused " + e.getMessage();
 			}
 		});
 		call("clipReport", () -> {
-			ClipTools.report(http, "https://api.velo-client.com", null, "abc", "nsfw", "line\n\"two\"");
+			ClipTools.report(http, "https://api.qrx.invalid", null, "abc", "nsfw", "line\n\"two\"");
 			return "ok";
 		});
-		out("shareId", ClipTools.shareId("https://velo-client.com/c/AbC123xyz9") + " " + ClipTools.shareId("https://velo-client.com/c/short")
-				+ " " + ClipTools.shareId("velo-client.com/c/AbC123xyz99"));
+		out("shareId", ClipTools.shareId("https://qrx.invalid/c/AbC123xyz9") + " " + ClipTools.shareId("https://qrx.invalid/c/short")
+				+ " " + ClipTools.shareId("qrx.invalid/c/AbC123xyz99"));
 		var sharing = Class.forName("net.veloclient.launcher.media.ClipSharing");
 		Path clip = dir.resolve("clip.mp4");
-		var shared = new ClipTools.Shared("id1", "https://velo-client.com/c/AbC123xyz9", 5);
+		var shared = new ClipTools.Shared("id1", "https://qrx.invalid/c/AbC123xyz9", 5);
 		reflect(sharing, "remember", new Class<?>[] {Path.class, String.class, ClipTools.Shared.class}, clip, "clip", shared);
 		out("sidecar", Files.readString(dir.resolve("clip.json")));
 		JsonObject m = JsonParser.parseString(Files.readString(dir.resolve("clip.json"))).getAsJsonObject();

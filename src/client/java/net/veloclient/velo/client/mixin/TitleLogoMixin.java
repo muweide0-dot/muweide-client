@@ -14,7 +14,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
  * Cancels vanilla's own "MINECRAFT" title logo everywhere it draws (in
  * practice, only ever the title screen - this class has no other use in
  * vanilla) - {@link net.veloclient.velo.client.gui.title.TitleScreenTheme#drawBranding}
- * draws the Velo logo/wordmark in its place instead, and having both meant
+ * draws the QRX_ logo/wordmark in its place instead, and having both meant
  * they visibly overlapped.
  */
 //? if <26.1 {
@@ -24,7 +24,7 @@ public abstract class TitleLogoMixin {
 	@Inject(method = "draw(Lnet/minecraft/client/gui/DrawContext;IF)V", at = @At("HEAD"), cancellable = true)
 	private void velo$cancel(CallbackInfo ci) {
 		if (!net.veloclient.velo.client.gui.VeloScreens.title()) {
-			return; // vanilla title screen picked (Settings > Velo screens)
+			return; // vanilla title screen picked (Settings > QRX_ screens)
 		}
 		ci.cancel();
 	}
@@ -32,7 +32,7 @@ public abstract class TitleLogoMixin {
 	@Inject(method = "draw(Lnet/minecraft/client/gui/DrawContext;IFI)V", at = @At("HEAD"), cancellable = true)
 	private void velo$cancelWithOffset(CallbackInfo ci) {
 		if (!net.veloclient.velo.client.gui.VeloScreens.title()) {
-			return; // vanilla title screen picked (Settings > Velo screens)
+			return; // vanilla title screen picked (Settings > QRX_ screens)
 		}
 		ci.cancel();
 	}
@@ -44,7 +44,7 @@ public abstract class TitleLogoMixin {
 	@Inject(method = "extractRenderState(Lnet/minecraft/client/gui/GuiGraphicsExtractor;IF)V", at = @At("HEAD"), cancellable = true)
 	private void velo$cancel(CallbackInfo ci) {
 		if (!net.veloclient.velo.client.gui.VeloScreens.title()) {
-			return; // vanilla title screen picked (Settings > Velo screens)
+			return; // vanilla title screen picked (Settings > QRX_ screens)
 		}
 		ci.cancel();
 	}
@@ -52,7 +52,7 @@ public abstract class TitleLogoMixin {
 	@Inject(method = "extractRenderState(Lnet/minecraft/client/gui/GuiGraphicsExtractor;IFI)V", at = @At("HEAD"), cancellable = true)
 	private void velo$cancelWithOffset(CallbackInfo ci) {
 		if (!net.veloclient.velo.client.gui.VeloScreens.title()) {
-			return; // vanilla title screen picked (Settings > Velo screens)
+			return; // vanilla title screen picked (Settings > QRX_ screens)
 		}
 		ci.cancel();
 	}

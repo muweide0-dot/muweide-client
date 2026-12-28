@@ -1,4 +1,4 @@
-"""Hand-built cover for the Velo Client 0.9.96 post (1600x976, the launcher's cover size).
+"""Hand-built cover for the QRX_ Client 0.9.96 post (1600x976, the launcher's cover size).
 
 Usage: python3 tools/news/make_cover_0_9_96.py <repo> <editor-screenshot.png> <sword.png> <out.jpg>  (needs Pillow).
 The editor shot is a real screenshot of the texture editor (screenshot tour scene "packs"); the sword is the game's
@@ -112,7 +112,7 @@ def main():
     d = ImageDraw.Draw(img, "RGBA")
     logo = Image.open(REPO / "velo-site/assets/logo.png").convert("RGBA").resize((64, 64), Image.LANCZOS)
     img.alpha_composite(logo, (84, 82))
-    d.text((164, 114), "VELO CLIENT", font=font("Sora-Bold.ttf", 30), fill=TEXT, anchor="lm")
+    d.text((164, 114), "QRX_ CLIENT", font=font("Sora-Bold.ttf", 30), fill=TEXT, anchor="lm")
     gradient_text(img, (74, 170), "0.9.96", font("Sora-Bold.ttf", 176), (255, 255, 255), (240, 53, 61), halo=RED)
     x = pill(img, 90, 392, "NEW", font("Inter-ExtraBold.ttf", 20), RED + (255,), RED + (255,), (255, 255, 255, 255), h=40)
     pill(img, x, 392, "PACK EDITOR", font("Inter-ExtraBold.ttf", 20), VIOLET + (255,), VIOLET + (255,), (16, 10, 30, 255), h=40)

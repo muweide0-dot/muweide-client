@@ -13,7 +13,7 @@ import net.veloclient.velo.client.modules.performance.SodiumTreePool;
 *///?}
 
 /**
- * Velo Turbo: after Sodium picked this frame's trees (render thread), cull-pass arrays nobody uses any more go back to
+ * QRX_ Turbo: after Sodium picked this frame's trees (render thread), cull-pass arrays nobody uses any more go back to
  * {@link net.veloclient.velo.client.modules.performance.SodiumTreePool}. Only with Sodium on 26.2+ (VeloMixinPlugin).
  */
 //? if >=26.2 {

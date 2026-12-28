@@ -1,5 +1,5 @@
 {
-  "title": "Velo Client 1.6: A whole new look",
+  "title": "QRX_ Client 1.6: A whole new look",
   "summary": "All-new glass menus, a new launcher, a new title screen and a new Locker - plus Instant Play, Tier Tagger, a faster HUD and a long list of fixes.",
   "tag": "Update",
   "version": "1.6.0",
@@ -9,7 +9,7 @@
   "blocks": [
     {
       "type": "text",
-      "text": "**Velo Client 1.6** gives the whole client a new face. Every menu, the launcher and the title screen now share one glass design: the game stays sharp, only the panels are frosted. Underneath, there is a pile of new features and fixes."
+      "text": "**QRX_ Client 1.6** gives the whole client a new face. Every menu, the launcher and the title screen now share one glass design: the game stays sharp, only the panels are frosted. Underneath, there is a pile of new features and fixes."
     },
     {
       "type": "heading",
@@ -24,7 +24,7 @@
       "type": "list",
       "items": [
         "**R-Shift is a glass drawer** - and the HUD editor at the same time: drag, scale and click HUD elements right there, slide it away, or grow it into the full menu",
-        "**Every Velo window** - Store, Locker, friends, the emote wheel, Redstone Mode - in the same glass look, opening from and returning to R-Shift",
+        "**Every QRX_ window** - Store, Locker, friends, the emote wheel, Redstone Mode - in the same glass look, opening from and returning to R-Shift",
         "**Theme settings**: accent colour, glass darkness, blur and roundness, live in every menu",
         "A new **HUD Style**: Glass, with real blur, for Keystrokes, Mouse Buttons and Server Display too"
       ]
@@ -46,9 +46,9 @@
     {
       "type": "list",
       "items": [
-        "**Pause menu in glass** with quick access to Velo menu, Store, Friends and a bug report",
+        "**Pause menu in glass** with quick access to QRX_ menu, Store, Friends and a bug report",
         "**New title screen** with your player, Realms, Mods, Rewind, Store and Discover",
-        "**Customize** (Velo+): your own look for the title, pause and loading screens"
+        "**Customize** (QRX_+): your own look for the title, pause and loading screens"
       ]
     },
     {
@@ -88,7 +88,7 @@
       "type": "list",
       "items": [
         "**Tier Tagger**: PvPTiers and SubTiers tiers above heads and in the tab list",
-        "**Velo Turbo, Velo Rewind and the account switcher** now also on Minecraft 1.21.11",
+        "**QRX_ Turbo, QRX_ Rewind and the account switcher** now also on Minecraft 1.21.11",
         "**Faster HUD** (HUD Canvas) and two Sodium options: Terrain Culling Window and Leaf Culling Depth",
         "**Armor Bar** follows extra hearts and can hide when the server hides the hearts",
         "**Cloud Sync** redesigned, with restore points by day"
@@ -102,8 +102,8 @@
       "type": "list",
       "items": [
         "Cosmetics are **30% cheaper**, with more daily quests and a rewards strip with Claim buttons",
-        "**Velo+** gives 3,000 Velo Coins a month",
-        "**1,000 Velo Coins welcome gift** for every new account - and everyone who missed it got it paid"
+        "**QRX_+** gives 3,000 QRX_ Coins a month",
+        "**1,000 QRX_ Coins welcome gift** for every new account - and everyone who missed it got it paid"
       ]
     },
     {
@@ -113,7 +113,7 @@
     {
       "type": "list",
       "items": [
-        "Minecraft 1.21.1: the Velo loading screen finishes again",
+        "Minecraft 1.21.1: the QRX_ loading screen finishes again",
         "The Doctor knows the inotify limit crash and packs that need a newer Minecraft",
         "Dozens of small visual fixes in the launcher and the menus, many of them from your reports"
       ]

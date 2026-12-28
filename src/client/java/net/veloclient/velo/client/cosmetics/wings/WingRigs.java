@@ -5,7 +5,7 @@ import java.util.List;
 
 /**
  * The moving parts some pairs have on top of their wingbeat, shared with the launcher (plain Java, copied into its
- * build like AuraEffects - keep it free of Minecraft and Velo imports):
+ * build like AuraEffects - keep it free of Minecraft and QRX_ imports):
  * <ul>
  * <li>Arms move one by one: {@link #arms} finds every arm in the (welded, one-piece) model - a merge tree over
  * the surface distance from the shoulder, each branch that sticks out far enough is an arm: a tentacle, a feather,

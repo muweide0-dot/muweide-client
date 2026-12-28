@@ -27,8 +27,8 @@ import java.util.Locale;
 import java.util.Map;
 
 /**
- * Velo's own Mods page (replaces Mod Menu): every installed mod with its icon, version, authors and what it does; its
- * settings screen one click away (from the mod's Mod Menu integration, which Velo serves itself - {@link
+ * QRX_'s own Mods page (replaces Mod Menu): every installed mod with its icon, version, authors and what it does; its
+ * settings screen one click away (from the mod's Mod Menu integration, which QRX_ serves itself - {@link
  * net.veloclient.velo.client.mods.ModMenuApiShim}); and a switch to turn it off for the next start. Libraries are
  * folded away unless asked for.
  */

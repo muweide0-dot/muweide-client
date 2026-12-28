@@ -3,7 +3,7 @@ package net.veloclient.legacy;
 import java.nio.file.Files;
 import java.nio.file.Path;
 
-/** The shared Velo folder (same as the modern client and the launcher): {@code ~/.velo-client} or {@code %APPDATA%/VeloClient}. */
+/** The shared QRX_ folder (same as the modern client and the launcher): {@code ~/.velo-client} or {@code %APPDATA%/VeloClient}. */
 public final class VeloPaths {
 
 	private static final Path ROOT = resolveRoot();

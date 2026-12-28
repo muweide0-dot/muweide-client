@@ -1,9 +1,9 @@
 name: Tester Build
 
-# The Velo Client Tester launcher (owner 2026-11-22): every feature in development, for players with the Discord
+# The QRX_ Client Tester launcher (owner 2026-11-22): every feature in development, for players with the Discord
 # tester role. Push a tag "tester-<version>" (e.g. tester-1.5.1.1) after writing tester/builds/<version>.json.
 # Builds on all four runners like the normal launcher, but nothing goes to a GitHub release: every file is uploaded
-# privately to the Velo server (server TesterRoutes), where only testers can download it and the Tester launcher
+# privately to the QRX_ server (server TesterRoutes), where only testers can download it and the Tester launcher
 # finds its update.
 on:
   push:
@@ -40,7 +40,7 @@ jobs:
         os: [ubuntu-latest, windows-latest, macos-latest, macos-15-intel]
     runs-on: ${{ matrix.os }}
     env:
-      VELO_SERVER: https://api.velo-client.com
+      VELO_SERVER: https://api.qrx.invalid
     steps:
       - uses: actions/checkout@v4
 
@@ -61,11 +61,11 @@ jobs:
         shell: bash
         run: ./gradlew :1.21.1:build :1.21.4:build :1.21.10:build :1.21.11:build :26.1:build :26.2:build :26.3:build :26.4:build -PveloDev=true -PtesterVersion="$TESTER_VERSION" -x test --max-workers=2 -q || ./gradlew :1.21.1:build :1.21.4:build :1.21.10:build :1.21.11:build :26.1:build :26.2:build :26.3:build :26.4:build -PveloDev=true -PtesterVersion="$TESTER_VERSION" -x test --max-workers=2 -q
 
-      - name: Build the Velo Client Tester launcher
+      - name: Build the QRX_ Client Tester launcher
         shell: bash
         run: ./gradlew :launcher:jpackageDist -PveloDev=true -PlauncherVersion="$TESTER_VERSION" -q
 
-      - name: Upload to the Velo server (private)
+      - name: Upload to the QRX_ server (private)
         shell: bash
         env:
           TOKEN: ${{ secrets.VELO_TESTER_UPLOAD_TOKEN }}
@@ -76,7 +76,7 @@ jobs:
             [ -f "$f" ] || continue
             name="${f// /.}"
             echo "Uploading $name ($(du -h "$f" | cut -f1))"
-            curl -fsS --retry 3 --retry-all-errors -X POST -H "X-Velo-Tester-Token: $TOKEN" \
+            curl -fsS --retry 3 --retry-all-errors -X POST -H "X-QRX_-Tester-Token: $TOKEN" \
               -H "Content-Type: application/octet-stream" --data-binary @"$f" \
               "$VELO_SERVER/v1/admin/tester/file?version=$TESTER_VERSION&name=$name"
             echo
@@ -95,7 +95,7 @@ jobs:
             mc="${jar##*+}"; mc="${mc%.jar}"
             name="velo-client-tester-$TESTER_VERSION+$mc.jar"
             echo "Uploading $name"
-            curl -fsS --retry 3 --retry-all-errors -X POST -H "X-Velo-Tester-Token: $TOKEN" \
+            curl -fsS --retry 3 --retry-all-errors -X POST -H "X-QRX_-Tester-Token: $TOKEN" \
               -H "Content-Type: application/octet-stream" --data-binary @"$jar" \
               "$VELO_SERVER/v1/admin/tester/file?version=$TESTER_VERSION&name=${name//+/%2B}"
             echo
@@ -110,5 +110,5 @@ jobs:
           set -euo pipefail
           notes="tester/builds/$TESTER_VERSION.json"
           if [ ! -f "$notes" ]; then echo "No $notes - writing a minimal one"; echo '{"title":"Tester build","changes":[],"test":[]}' > /tmp/notes.json; notes=/tmp/notes.json; fi
-          curl -fsS --retry 3 -X POST -H "X-Velo-Tester-Token: $TOKEN" -H "Content-Type: application/json" \
+          curl -fsS --retry 3 -X POST -H "X-QRX_-Tester-Token: $TOKEN" -H "Content-Type: application/json" \
             --data-binary @"$notes" "$VELO_SERVER/v1/admin/tester/notes?version=$TESTER_VERSION"

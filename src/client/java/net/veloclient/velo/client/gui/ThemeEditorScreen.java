@@ -23,7 +23,7 @@ import java.util.function.UnaryOperator;
 /**
  * Themes, all on one screen: the theme list on the left (click to use it), and on the right a live
  * preview plus every setting of the active theme - colors as real swatches with their hex code,
- * and sliders. Everything applies instantly to the whole Velo UI, this window included. Changing a
+ * and sliders. Everything applies instantly to the whole QRX_ UI, this window included. Changing a
  * built-in theme quietly makes an editable copy first, so presets are never lost.
  */
 public final class ThemeEditorScreen extends VeloWindow {

@@ -794,10 +794,10 @@ fn media(o: &mut Out, _: &Arc<Env>, home: &Path, _: &str) {
     for v in [0.0, 1.5, 0.0005, 62.12345, 119.9995] {
         o.p("fmt", clip_tools::fmt(v));
     }
-    for u in ["https://velo-client.com/c/AbCdEfGh12", "see velo-client.com/c/AbCdEfGh123", "velo-client.com/c/short", "velo-client.com/c/AbCdEfGh12 more", ""] {
+    for u in ["https://qrx.invalid/c/AbCdEfGh12", "see qrx.invalid/c/AbCdEfGh123", "qrx.invalid/c/short", "qrx.invalid/c/AbCdEfGh12 more", ""] {
         o.p("share-id", format!("{} {}", j(&u), j(&clip_tools::share_id(u))));
     }
-    let meta: serde_json::Value = serde_json::from_str(r#"{"shareUrl":"https://velo-client.com/c/x","shareExpires":99999999999999}"#).unwrap();
+    let meta: serde_json::Value = serde_json::from_str(r#"{"shareUrl":"https://qrx.invalid/c/x","shareExpires":99999999999999}"#).unwrap();
     o.p("shared-url", format!("{}", j(&clip_sharing::shared_url(Some(&meta)))));
     let old: serde_json::Value = serde_json::from_str(r#"{"shareUrl":"u","shareExpires":5}"#).unwrap();
     let forever: serde_json::Value = serde_json::from_str(r#"{"shareUrl":"u"}"#).unwrap();
@@ -1015,7 +1015,7 @@ fn online(o: &mut Out, env: &Arc<Env>, home: &Path, port: &str) {
     o.p("share", format!("{} {}", shared.code, shared.skipped));
     let shared = profile_share::share(env, &inst, false).unwrap();
     o.p("share2", format!("{} {}", shared.code, shared.skipped));
-    for code in ["velo-abc234", "VELO ABC-234", "ABC234", "abc23", "VELO-ZZZZZZ", "  Velo-ABC234  "] {
+    for code in ["velo-abc234", "QRX_ ABC-234", "ABC234", "abc23", "QRX_-ZZZZZZ", "  QRX_-ABC234  "] {
         o.p("fetch", format!("{code:?} {}", match profile_share::fetch(env, code) {
             Ok(v) => v.to_string(),
             Err(e) => format!("ERR {e}"),

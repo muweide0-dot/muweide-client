@@ -2,11 +2,11 @@ package net.veloclient.velo.devbuild.mixin;
 
 import org.spongepowered.asm.mixin.Mixin;
 
-// Velo Rewind: entities hidden in the clip aren't drawn while watching / exporting.
+// QRX_ Rewind: entities hidden in the clip aren't drawn while watching / exporting.
 //? if >=1.21.11 && <26.1 {
 import org.spongepowered.asm.mixin.Mixin;
 
-// Velo Rewind: entities hidden in the clip aren't drawn while watching / exporting.
+// QRX_ Rewind: entities hidden in the clip aren't drawn while watching / exporting.
 @Mixin(net.minecraft.client.render.entity.EntityRenderManager.class)
 public abstract class RewindRenderMixin {
 

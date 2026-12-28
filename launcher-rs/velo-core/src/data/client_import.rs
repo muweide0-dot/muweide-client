@@ -1,5 +1,5 @@
 //! `data/ClientImport`: "Import from another client" - finds the Minecraft setups other launchers left on this
-//! computer and copies what's useful into a Velo profile: keybinds and video settings, the server list, Fabric mods
+//! computer and copies what's useful into a QRX_ profile: keybinds and video settings, the server list, Fabric mods
 //! (looked up on Modrinth by checksum and fetched in the build for the profile's version), mod configs, resource and
 //! shader packs, and optionally worlds. Nothing at the source is changed.
 
@@ -1223,7 +1223,7 @@ fn fetch_for_version(env: &Env, jar: &Path, fabric_id: Option<&str>, mc_version:
 
 /// Mods: each jar - Fabric, Quilt, Forge or NeoForge - is looked up on Modrinth and the Fabric build for
 /// `mc_version` is downloaded. A Fabric jar Modrinth doesn't know is copied when it says it runs on that version.
-/// Velo Client, Fabric API and other clients' own jars are left out. Returns (imported, skipped).
+/// QRX_ Client, Fabric API and other clients' own jars are left out. Returns (imported, skipped).
 fn import_mods(
     env: &EnvRef,
     from: Option<&Path>,

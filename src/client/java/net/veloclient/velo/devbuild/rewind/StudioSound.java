@@ -43,7 +43,7 @@ final class StudioSound {
 		atNanos = System.nanoTime();
 		playing = on;
 		if (on && thread == null && mixer() != null) {
-			Thread t = new Thread(StudioSound::run, "Velo Studio sound");
+			Thread t = new Thread(StudioSound::run, "QRX_ Studio sound");
 			t.setDaemon(true);
 			thread = t;
 			t.start();

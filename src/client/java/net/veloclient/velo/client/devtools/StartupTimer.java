@@ -37,12 +37,12 @@ public final class StartupTimer {
 			readyAt = System.currentTimeMillis();
 			long start = java.lang.management.ManagementFactory.getRuntimeMXBean().getStartTime();
 			readyMs = readyAt - start;
-			VeloClient.LOGGER.info("Velo startup: game ready {} ms after JVM start", readyAt - start);
+			VeloClient.LOGGER.info("QRX_ startup: game ready {} ms after JVM start", readyAt - start);
 			return;
 		}
 		if (EXIT_AFTER > 0 && !stopping && System.currentTimeMillis() - readyAt > EXIT_AFTER * 1000L) {
 			stopping = true;
-			VeloClient.LOGGER.info("Velo profile run: quitting after {} s", EXIT_AFTER);
+			VeloClient.LOGGER.info("QRX_ profile run: quitting after {} s", EXIT_AFTER);
 			MoveBench.finish();
 			//? if >=26.1 {
 			/*client.stop();

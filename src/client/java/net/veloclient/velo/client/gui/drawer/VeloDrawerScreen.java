@@ -114,7 +114,7 @@ public final class VeloDrawerScreen extends Screen implements net.veloclient.vel
 			new Feature("clips", "d_video", "Clips", "Clips, screenshots and fight recaps"),
 			new Feature("mods", "d_puzzle", "Mods & Packs", "Mods, packs, shaders and schematics"),
 			new Feature("map", "d_map", "Map", "Waypoints and the world map"),
-			new Feature("settings", "d_gear", "Settings", "Velo's own settings")};
+			new Feature("settings", "d_gear", "Settings", "QRX_'s own settings")};
 
 	private List<Feature> features() {
 		if (featureCache != null) {
@@ -245,7 +245,7 @@ public final class VeloDrawerScreen extends Screen implements net.veloclient.vel
 	private double mouseV;
 
 	public VeloDrawerScreen() {
-		super(Text.literal("Velo"));
+		super(Text.literal("QRX_"));
 		cats.add(new Cat("HUD", "d_layout", List.of(ModuleCategory.HUD)));
 		cats.add(new Cat("PvP", "d_swords", List.of(ModuleCategory.PVP)));
 		cats.add(new Cat("Visuals", "d_sparkles", List.of(ModuleCategory.RENDERING, ModuleCategory.COSMETICS)));
@@ -259,7 +259,7 @@ public final class VeloDrawerScreen extends Screen implements net.veloclient.vel
 			cats.add(new Cat("Mods", "d_puzzle", List.of()));
 		}
 		stack.add(new Page(Kind.HOME, null, null));
-		// opened over the game (not handed over from another Velo window): the menu's own opening sound
+		// opened over the game (not handed over from another QRX_ window): the menu's own opening sound
 		if (net.veloclient.velo.client.util.ClientCompat.currentScreen() == null) {
 			net.veloclient.velo.client.sound.VeloUiSounds.menuOpen();
 		}
@@ -1136,7 +1136,7 @@ public final class VeloDrawerScreen extends Screen implements net.veloclient.vel
 	private static int tone() {
 		int picked = net.veloclient.velo.client.gui.glass.GlassPrefs.accent();
 		return picked != net.veloclient.velo.client.gui.glass.GlassPrefs.DEFAULT_ACCENT ? picked
-				: 0xFFEE243E;   // Velo red, as in the logo
+				: 0xFFEE243E;   // QRX_ red, as in the logo
 	}
 
 	private static int onTone() {
@@ -1529,7 +1529,7 @@ public final class VeloDrawerScreen extends Screen implements net.veloclient.vel
 		if (a < 0.02f) {
 			return;
 		}
-		// a glass tab on the right edge: red Velo dot over a chevron
+		// a glass tab on the right edge: red QRX_ dot over a chevron
 		float w = 26f;
 		float h = 84f;
 		float x = W() - w + (1f - a) * 30f;
@@ -1561,7 +1561,7 @@ public final class VeloDrawerScreen extends Screen implements net.veloclient.vel
 		float w = tw(t) + 38f;
 		float x = (free - w) / 2f;
 		float y = (this.height - 66) / k - 26f + (1f - a) * 8f;   // above the hotbar and hearts
-		// one edge only: the drop shadow under it read as a second, older outline (VELO-187); a darker fill, so a bright block
+		// one edge only: the drop shadow under it read as a second, older outline (QRX_-187); a darker fill, so a bright block
 		// of the world behind it can't show through as a wedge at one end
 		rect(c, x, y, w, 22f, 11f, 0xD0141418, a);
 		stroke(c, x, y, w, 22f, 11f, 1f, alpha(GLASS_EDGE, a));
@@ -1692,7 +1692,7 @@ public final class VeloDrawerScreen extends Screen implements net.veloclient.vel
 	}
 
 	private void renderPanel(DrawContext c, float x, float y, float h, float a, boolean live) {
-		// header: red dot, Velo, profile dropdown, grow into the full menu, slide away
+		// header: red dot, QRX_, profile dropdown, grow into the full menu, slide away
 		float hy = y + 14f;
 		img(c, LOGO, x + PAD, hy - 4f, 20f, WHITE, a);
 		float bx = x + DW - PAD - 22f;
@@ -1878,7 +1878,7 @@ public final class VeloDrawerScreen extends Screen implements net.veloclient.vel
 	private boolean drawingOverlay;
 
 	private boolean inside(float x, float y, float w, float h) {
-		// with a dropdown open, what is behind it must not light up under the cursor (VELO-187)
+		// with a dropdown open, what is behind it must not light up under the cursor (QRX_-187)
 		if (!drawingOverlay && overlayOpen()) {
 			return false;
 		}
@@ -2177,7 +2177,7 @@ public final class VeloDrawerScreen extends Screen implements net.veloclient.vel
 
 		img(c, LOGO, x + (named ? 15f : (w - 20f) / 2f), y + 13f, 20f, WHITE, a);
 		if (named) {
-			title(c, "VELO", x + 42f, y + 23f, a);
+			title(c, "QRX_", x + 42f, y + 23f, a);
 		}
 
 		java.util.Set<String> ids = new java.util.HashSet<>();
@@ -2952,7 +2952,7 @@ public final class VeloDrawerScreen extends Screen implements net.veloclient.vel
 		// pinned
 		float modulesTop = y - 3f;
 		List<Module> pins = QuickToggles.favorites();
-		// the header folds the pinned list away without unpinning anything (VELO-184)
+		// the header folds the pinned list away without unpinning anything (QRX_-184)
 		boolean headHover = live && inside(x, y - 4f, w, 18f) && mouseV >= top && mouseV < top + height;
 		text(c, R("Pinned"), x + 4f, y, headHover ? TEXT_2 : TEXT_3, a);
 		icon(c, pinsFolded ? "d_chev_d" : "d_chev_u", x + w - 18f, y - 1f, 11f, headHover ? TEXT_2 : TEXT_3, a);
@@ -3072,7 +3072,7 @@ public final class VeloDrawerScreen extends Screen implements net.veloclient.vel
 		rect(c, x, y, 34f, 34f, 11f, badge(modOn), a);
 		moduleIcon(c, m, x + 8f, y + 8f, 18f, badgeIcon(modOn), a);
 		text(c, fit(m.displayName(), true, w - 50f), x + 44f, y + 4f, WHITE, a);
-		List<Text> desc = wrap(m.description(), w - 50f, 5);   // the whole description (VELO-187: it was cut after two lines)
+		List<Text> desc = wrap(m.description(), w - 50f, 5);   // the whole description (QRX_-187: it was cut after two lines)
 		for (int i = 0; i < desc.size(); i++) {
 			text(c, desc.get(i), x + 44f, y + 18f + i * 13f, TEXT_3, a);   // 13 px apart: at 11 the lines almost touched
 		}
@@ -3895,8 +3895,8 @@ public final class VeloDrawerScreen extends Screen implements net.veloclient.vel
 	}
 
 	private static final TourStop[] TOUR = {
-			new TourStop("panel", "d_sparkles", "Welcome to Velo",
-					"This panel is everything Velo can do. Right Shift opens it any time, Esc or Right Shift closes it again."),
+			new TourStop("panel", "d_sparkles", "Welcome to QRX_",
+					"This panel is everything QRX_ can do. Right Shift opens it any time, Esc or Right Shift closes it again."),
 			new TourStop("search", "d_search", "Just start typing",
 					"The search is always active: type a module's name anywhere in the menu and it shows up right away."),
 			new TourStop("modules", "d_layout", "Modules",

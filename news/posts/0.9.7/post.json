@@ -1,5 +1,5 @@
 {
-	"title": "Velo Client 0.9.7: the new launcher & in-game menus",
+	"title": "QRX_ Client 0.9.7: the new launcher & in-game menus",
 	"summary": "A completely redesigned launcher and in-game menus: a new Home, Library, Store with daily picks, bundles, gifts and wishlists, a Locker for every cosmetic, a new title screen and pause menu, invite rewards and a guided first start.",
 	"tag": "Update",
 	"version": "0.9.7",
@@ -77,11 +77,11 @@
 		},
 		{
 			"type": "heading",
-			"text": "Invite friends, earn Velo Coins"
+			"text": "Invite friends, earn QRX_ Coins"
 		},
 		{
 			"type": "text",
-			"text": "Every player now has an **invite code**. When a friend enters it and plays for 2 hours, **they get 300 Velo Coins and so do you**. The more friends you invite, the more each one pays: 300, then 400, then 500 coins per friend, for up to 10 friends."
+			"text": "Every player now has an **invite code**. When a friend enters it and plays for 2 hours, **they get 300 QRX_ Coins and so do you**. The more friends you invite, the more each one pays: 300, then 400, then 500 coins per friend, for up to 10 friends."
 		},
 		{
 			"type": "image",
@@ -91,7 +91,7 @@
 		{
 			"type": "callout",
 			"style": "info",
-			"text": "New to Velo Client? Enter your friend's code during setup, or later under Invite friends. You can enter one in your first 7 days."
+			"text": "New to QRX_ Client? Enter your friend's code during setup, or later under Invite friends. You can enter one in your first 7 days."
 		},
 		{
 			"type": "heading",

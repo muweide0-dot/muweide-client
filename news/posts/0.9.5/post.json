@@ -1,5 +1,5 @@
 {
-  "title": "Velo Client 0.9.5",
+  "title": "QRX_ Client 0.9.5",
   "summary": "A brand new animated title screen - a real 3D world with a live sword duel that glows in your theme color - two new themes, readable Monochrome and Nord, and faster cosmetics.",
   "tag": "Update",
   "version": "0.9.5",
@@ -22,7 +22,7 @@
     {
       "type": "image",
       "image": "file:images/title-velo-dark.jpg",
-      "caption": "Velo Dark"
+      "caption": "QRX_ Dark"
     },
     {
       "type": "text",

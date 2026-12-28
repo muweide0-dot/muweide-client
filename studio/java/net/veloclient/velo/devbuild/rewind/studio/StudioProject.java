@@ -484,7 +484,7 @@ public final class StudioProject {
 			throw new IllegalArgumentException("not a studio project");
 		}
 		if (p.version > VERSION) {
-			throw new IllegalArgumentException("made with a newer Velo Client");
+			throw new IllegalArgumentException("made with a newer QRX_ Client");
 		}
 		p.items.removeIf(i -> i == null || i.kind == null || i.kind == Kind.REWIND && (i.clip == null || i.media == null));
 		for (Item i : p.items) {

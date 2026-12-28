@@ -10,7 +10,7 @@ import org.spongepowered.asm.mixin.injection.At;
 //?}
 
 /**
- * Velo Turbo (the 26.2 VulkanOutlineSkipMixin, for the OpenGL versions): vanilla counts "a player exists" as "entity
+ * QRX_ Turbo (the 26.2 VulkanOutlineSkipMixin, for the OpenGL versions): vanilla counts "a player exists" as "entity
  * outlines on", so every frame it clears the outline target (full screen, color + depth) inside the main pass and blends
  * it over the picture afterwards - for an empty texture. The frame already knows whether any entity glows; only then do
  * the clear and the blend run (the frame that gains a glowing entity clears first as usual). Entity collection still

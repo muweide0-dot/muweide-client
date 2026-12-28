@@ -1,4 +1,4 @@
-//! `ui/DiscoverView`, the Servers page's Discover tab: partner servers as big picture cards, worlds hosted with Velo under them.
+//! `ui/DiscoverView`, the Servers page's Discover tab: partner servers as big picture cards, worlds hosted with QRX_ under them.
 
 use crate::widgets;
 use serde_json::Value;
@@ -479,7 +479,7 @@ fn public_card(ui: &mut Ui, w: &Value, joiner: &Rc<Joiner>) -> NodeId {
     let description = format!("Hosted by {}", s(w, "hostName"));
     let meta = format!("{version}  \u{b7}  {}/{} playing", n(w, "guests"), n(w, "maxPlayers"));
     let (card, bottom) = card(ui, "PUBLIC", "#5aa9ff", s(w, "name"), text(w, "description", &description), &meta, join);
-    // report: what's wrong with it, one click - Velo staff look at it
+    // report: what's wrong with it, one click - QRX_ staff look at it
     let items: Rc<std::cell::Cell<Option<NodeId>>> = Rc::default();
     let menu: Vec<MenuItem> = [
         ("inappropriate", "Inappropriate"),

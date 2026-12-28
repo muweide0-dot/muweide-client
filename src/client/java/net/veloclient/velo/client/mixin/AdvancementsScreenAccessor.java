@@ -8,7 +8,7 @@ import net.minecraft.client.gui.screen.advancement.AdvancementsScreen;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.gen.Accessor;
 
-/** The screen vanilla's Advancements screen returns to - Velo's replacement goes back there too. */
+/** The screen vanilla's Advancements screen returns to - QRX_'s replacement goes back there too. */
 @Mixin(AdvancementsScreen.class)
 public interface AdvancementsScreenAccessor {
 	//? if <26.1 {

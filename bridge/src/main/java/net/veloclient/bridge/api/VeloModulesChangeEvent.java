@@ -6,7 +6,7 @@ import org.bukkit.event.HandlerList;
 
 import java.util.Set;
 
-/** A Velo player switched modules on or off (e.g. turned on Freelook) - anti-cheat plugins can react to exactly that. */
+/** A QRX_ player switched modules on or off (e.g. turned on Freelook) - anti-cheat plugins can react to exactly that. */
 public final class VeloModulesChangeEvent extends Event {
 
 	private static final HandlerList HANDLERS = new HandlerList();

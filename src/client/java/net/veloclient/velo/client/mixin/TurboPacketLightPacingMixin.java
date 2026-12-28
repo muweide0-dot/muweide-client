@@ -16,7 +16,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 *///?}
 
 /**
- * Velo Turbo light pacing: every frame the client turns on light for freshly received chunks, at least 10 at once -
+ * QRX_ Turbo light pacing: every frame the client turns on light for freshly received chunks, at least 10 at once -
  * the second-biggest part of the chunk-load hitches while moving. Now at least one per frame, then more until a quarter
  * of a frame is used (1 ms minimum). With 1000+ waiting (teleport, join) it works through all of them like vanilla.
  */

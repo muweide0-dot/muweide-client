@@ -7,12 +7,12 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
-/** Mouse positions in a dense Velo window's units (see {@link DenseGui}). */
+/** Mouse positions in a dense QRX_ window's units (see {@link DenseGui}). */
 @Mixin(Mouse.class)
 public abstract class DenseGuiMouseMixin {
 
 	//? if <1.21.5 {
-	/*// 1.21.1: Velo windows use the plain GUI scale (DenseGui.effectiveScale), nothing to map
+	/*// 1.21.1: QRX_ windows use the plain GUI scale (DenseGui.effectiveScale), nothing to map
 	*///?} else if <26.1 {
 	@Inject(method = "getScaledX", at = @At("RETURN"), cancellable = true)
 	private void velo$denseX(net.minecraft.client.util.Window window, CallbackInfoReturnable<Double> cir) {

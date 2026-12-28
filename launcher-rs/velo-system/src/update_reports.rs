@@ -38,7 +38,7 @@ pub fn report(updater: &Updater, what: &str, to_version: &str, error: Option<&an
         "title": format!("Updater: {what} ({} -> {to_version})", env.app_version),
         "message": message,
         "system": {
-            "Velo Launcher": format!("{}{}", env.app_version, if env.dev { " (dev)" } else { "" }),
+            "QRX_ Launcher": format!("{}{}", env.app_version, if env.dev { " (dev)" } else { "" }),
             "OS": format!("{} {} ({})", platform::os_name(), platform::os_version(), platform::os_arch()),
             "Java (launcher)": "native",
             "Install": install.map_or_else(|| "null".into(), |i| i.exe.display().to_string()),

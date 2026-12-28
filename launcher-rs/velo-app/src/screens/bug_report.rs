@@ -26,7 +26,7 @@ pub fn show(ui: &mut Ui, preset_title: Option<&str>, context: Option<Value>, doc
 pub fn show_for(ui: &mut Ui, instance: Option<Instance>, preset_title: Option<&str>, context: Option<Value>, doctor: Option<Value>) {
     let app = crate::app::app();
     let heading = widgets::label(ui, "Report a bug", &["error-dialog-title"]);
-    let sub = widgets::label(ui, "Tell us what went wrong - it goes straight to the Velo team.", &["t-muted"]);
+    let sub = widgets::label(ui, "Tell us what went wrong - it goes straight to the QRX_ team.", &["t-muted"]);
     let group = ui.toggle_group();
     let areas = ui.flow(6.0, 6.0, &[]);
     let mut chips = Vec::new();
@@ -121,7 +121,7 @@ pub fn show_for(ui: &mut Ui, instance: Option<Instance>, preset_title: Option<&s
             },
             move |ui, result| match result {
                 Ok(id) => {
-                    ui.set_text(status, &format!("Thanks! Report #{id} reached the Velo team."));
+                    ui.set_text(status, &format!("Thanks! Report #{id} reached the QRX_ team."));
                     ui.set_text(send, "Sent");
                 }
                 Err(e) => {
@@ -257,7 +257,7 @@ fn first_line(text: &str) -> String {
 /// System info, the launcher logs and the game side of the profile that ran last.
 fn attach_logs(env: &velo_core::env::EnvRef, instance: Option<Instance>, report: &mut Map<String, Value>) {
     let mut sys = Map::new();
-    sys.insert("Velo Launcher".into(), json!(format!("{}{}", env.app_version, if env.dev { " (dev)" } else { "" })));
+    sys.insert("QRX_ Launcher".into(), json!(format!("{}{}", env.app_version, if env.dev { " (dev)" } else { "" })));
     sys.insert("OS".into(), json!(os_line()));
     sys.insert("Java (launcher)".into(), json!("none (Rust launcher)"));
     let logs = env.app_dir().join("logs");
@@ -328,7 +328,7 @@ fn last_game(env: &velo_core::env::EnvRef, instance: Option<Instance>, report: &
     }
 }
 
-/// The Velo modules that were on in this profile's last game.
+/// The QRX_ modules that were on in this profile's last game.
 pub fn active_modules(game_dir: &Path) -> Option<Vec<String>> {
     let text = std::fs::read_to_string(game_dir.join("config").join("velo-client").join("active-modules.txt")).ok()?;
     Some(text.lines().map(str::trim).filter(|l| !l.is_empty()).take(400).map(str::to_string).collect())

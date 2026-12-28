@@ -19,7 +19,7 @@ import java.util.List;
 import java.util.Locale;
 
 /**
- * Velo+ Cloud Sync: whether it's on, what happened last, how much of your cloud is used, "Back up now", and every
+ * QRX_+ Cloud Sync: whether it's on, what happened last, how much of your cloud is used, "Back up now", and every
  * restore point (newest first) to restore, pin (kept no matter what) or delete. Restoring backs up what you have first.
  */
 public final class CloudSyncScreen extends VeloWindow implements net.veloclient.velo.client.gui.window.MenuPage {
@@ -102,7 +102,7 @@ public final class CloudSyncScreen extends VeloWindow implements net.veloclient.
 		navIcon(context, "d_cloud", x + 19, y + 19, 14, state.enabled() && plus ? 0xFF141416 : 0xFFFFFFFF);
 		MenuKit.text(context, this.textRenderer, MenuKit.uiBold(!plus ? "Cloud Sync" : state.enabled() ? "Cloud Sync is on" : "Cloud Sync is off"),
 				x + 50, y + 13, MenuKit.TEXT);
-		String sub = !plus ? "Part of Velo+ - settings, HUD, profiles, waypoints and keybinds on every PC."
+		String sub = !plus ? "Part of QRX_+ - settings, HUD, profiles, waypoints and keybinds on every PC."
 				: state.lastResult() == null ? "Backed up after sign-in, every 10 minutes and when the game closes."
 				: state.lastResult() + (state.lastSyncAt() > 0 ? "  ·  " + VeloUi.ago(state.lastSyncAt()) : "");
 		MenuKit.text(context, this.textRenderer, MenuKit.fit(this.textRenderer, MenuKit.ui(sub), w - 160), x + 50, y + 26, MenuKit.TEXT_2);
@@ -119,7 +119,7 @@ public final class CloudSyncScreen extends VeloWindow implements net.veloclient.
 				MenuKit.text(context, this.textRenderer, MenuKit.small(usage), barX, y + 52, MenuKit.TEXT_3);
 			}
 		} else {
-			pill(context, x + w - 96, y + 16, 84, 20, "Get Velo+", true, mouseX, mouseY, () -> {
+			pill(context, x + w - 96, y + 16, 84, 20, "Get QRX_+", true, mouseX, mouseY, () -> {
 				net.veloclient.velo.client.gui.store.StoreScreen.showPlus();
 				this.client.setScreen(new net.veloclient.velo.client.gui.store.StoreScreen(this));
 			});
@@ -165,7 +165,7 @@ public final class CloudSyncScreen extends VeloWindow implements net.veloclient.
 		scroll = Math.max(0, Math.min(maxScroll, scroll));
 		if (backups.isEmpty() && listing != null) {
 			MenuKit.text(context, this.textRenderer, MenuKit.ui(plus ? "No restore points yet - your first one is made after sign-in."
-					: "Subscribe to Velo+ and your first backup is made right away."), x + 2, y + 6, MenuKit.TEXT_3);
+					: "Subscribe to QRX_+ and your first backup is made right away."), x + 2, y + 6, MenuKit.TEXT_3);
 		}
 		context.enableScissor(x, listTop, x + w, listBottom);
 		int ry = listTop - (int) scroll;
@@ -200,7 +200,7 @@ public final class CloudSyncScreen extends VeloWindow implements net.veloclient.
 		return day.equals(today) ? "Today" : day.equals(today.minusDays(1)) ? "Yesterday" : DAY.format(Instant.ofEpochMilli(millis));
 	}
 
-	/** A Velo nav icon at its exact pixel size (crisp). */
+	/** A QRX_ nav icon at its exact pixel size (crisp). */
 	private void navIcon(DrawContext context, String key, int x, int y, int size, int color) {
 		int gs = net.veloclient.velo.client.util.ClientCompat.guiScale();
 		net.minecraft.util.Identifier tex = net.veloclient.velo.client.gui.drawer.CrispIcons.get(net.veloclient.velo.client.gui.widget.VeloNavIcons.of(key), size * gs);

@@ -1,4 +1,4 @@
-//! `social/LauncherSocial`: the launcher's own session with the Velo server - friends, messages, parties, presence.
+//! `social/LauncherSocial`: the launcher's own session with the QRX_ server - friends, messages, parties, presence.
 
 use super::store::StoreApi;
 use crate::auth::session::now_millis;
@@ -402,9 +402,9 @@ impl LauncherSocial {
                             self.core.set_session_token(None);
                         }
                         self.set_status(if code >= 500 {
-                            format!("The Velo server is down (HTTP {code}) - retrying")
+                            format!("The QRX_ server is down (HTTP {code}) - retrying")
                         } else {
-                            format!("Velo server error (HTTP {code})")
+                            format!("QRX_ server error (HTTP {code})")
                         });
                         self.drop_state();
                         self.publish(Event::of("state"));
@@ -413,8 +413,8 @@ impl LauncherSocial {
                         if let Failure::Network(e) = &failure {
                             connectivity::report_failure(e);
                         }
-                        self.set_status("Can't reach the Velo server - retrying");
-                        log::info(format!("Velo social: {failure}"));
+                        self.set_status("Can't reach the QRX_ server - retrying");
+                        log::info(format!("QRX_ social: {failure}"));
                         self.drop_state();
                         self.publish(Event::of("state"));
                         self.sleep(generation, 15_000);
@@ -428,7 +428,7 @@ impl LauncherSocial {
     /// One turn of the Java loop.
     fn step(self: &Arc<Self>, generation: u64, since: &mut i64, last_heartbeat: &mut i64) -> Result<(), Failure> {
         if self.core.base_url().is_none() {
-            self.set_status("Velo Network is disabled in network.json");
+            self.set_status("QRX_ Network is disabled in network.json");
             self.sleep(generation, 10_000);
             return Ok(());
         }
@@ -556,14 +556,14 @@ impl LauncherSocial {
         Ok(())
     }
 
-    /// velo-client.com asked for a sign-in code: publishes a `web_code` event whose `from_name` is the code.
+    /// qrx.invalid asked for a sign-in code: publishes a `web_code` event whose `from_name` is the code.
     fn fetch_web_code(self: &Arc<Self>) {
-        self.fetch_code("/v1/web/pending", "web_code", "velo-web-code", "Velo website code");
+        self.fetch_code("/v1/web/pending", "web_code", "velo-web-code", "QRX_ website code");
     }
 
-    /// staff.velo-client.com asked for a first sign-in code (`staff_code`).
+    /// staff.qrx.invalid asked for a first sign-in code (`staff_code`).
     fn fetch_staff_code(self: &Arc<Self>) {
-        self.fetch_code("/v1/staffpanel/pending", "staff_code", "velo-staff-code", "Velo staff panel code");
+        self.fetch_code("/v1/staffpanel/pending", "staff_code", "velo-staff-code", "QRX_ staff panel code");
     }
 
     fn fetch_code(self: &Arc<Self>, path: &'static str, kind: &'static str, thread: &str, label: &'static str) {
@@ -581,12 +581,12 @@ impl LauncherSocial {
     /// `{team, enrolled, signedIn, lastSignInAt, lastSignInIp, methods, url}`; None when not connected. Blocking.
     pub fn staff_panel_status(&self) -> Option<Value> {
         self.core.session_token()?;
-        self.get_json("/v1/staffpanel/launcher-status", 10).map_err(|e| log::info(format!("Velo staff panel status: {e}"))).ok()
+        self.get_json("/v1/staffpanel/launcher-status", 10).map_err(|e| log::info(format!("QRX_ staff panel status: {e}"))).ok()
     }
 
     /// Signs out of the staff panel everywhere and wipes its sign-in. Blocking.
     pub fn staff_panel_sign_out(&self) -> Result<(), String> {
-        let token = self.core.session_token().ok_or("Not connected to the Velo Network yet")?;
+        let token = self.core.session_token().ok_or("Not connected to the QRX_ Network yet")?;
         self.post_json("/v1/staffpanel/launcher-signout", &json!({}), Some(&token)).map(|_| ()).map_err(|e| match e {
             Failure::Status { body, .. } => body,
             other => other.to_string(),
@@ -662,7 +662,7 @@ impl LauncherSocial {
         if self.is_demo() {
             return Err((0, "Voice chat isn't available in the demo".into()));
         }
-        let token = self.core.session_token().ok_or((0, "Not connected to the Velo server".to_string()))?;
+        let token = self.core.session_token().ok_or((0, "Not connected to the QRX_ server".to_string()))?;
         self.post_json("/v1/voice/join", body, Some(&token)).map_err(|e| match &e {
             Failure::Status { code, .. } => (*code, error_text(&e)),
             _ => (0, error_text(&e)),
@@ -826,7 +826,7 @@ impl LauncherSocial {
             let listeners: Vec<_> = this.listeners.lock().unwrap_or_else(|e| e.into_inner()).clone();
             for (_, listener) in listeners {
                 if std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| listener(&event))).is_err() {
-                    log::info("Velo social listener failed");
+                    log::info("QRX_ social listener failed");
                 }
             }
         });
@@ -891,13 +891,13 @@ impl LauncherSocial {
             return None;
         }
         let Some(token) = self.core.session_token() else {
-            return Some("Not connected to the Velo server".into());
+            return Some("Not connected to the QRX_ server".into());
         };
         self.post_json(path, &body, Some(&token)).err().map(|e| error_text(&e))
     }
 
     fn url(&self, path: &str) -> Result<String, Failure> {
-        let base = self.core.base_url().ok_or_else(|| Failure::Other("The Velo server is turned off".into()))?;
+        let base = self.core.base_url().ok_or_else(|| Failure::Other("The QRX_ server is turned off".into()))?;
         Ok(format!("{base}{path}"))
     }
 
@@ -951,7 +951,7 @@ fn error_text(e: &Failure) -> String {
         if let Some(error) = serde_json::from_str::<Value>(body).ok().and_then(|v| json::str_of(&v, "error")) {
             return error;
         }
-        return if *code >= 500 { "The Velo server is unavailable right now".into() } else { format!("Request failed (HTTP {code})") };
+        return if *code >= 500 { "The QRX_ server is unavailable right now".into() } else { format!("Request failed (HTTP {code})") };
     }
-    "Couldn't reach the Velo server".into()
+    "Couldn't reach the QRX_ server".into()
 }

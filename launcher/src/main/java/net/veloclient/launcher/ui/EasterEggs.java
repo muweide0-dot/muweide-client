@@ -22,7 +22,7 @@ import java.util.Random;
  * <ul>
  * <li>The Konami code (up up down down left right left right B A) anywhere: the player on Home does a backflip and confetti falls.</li>
  * <li>Between 3 and 4 in the morning a sleepy moon on Home: "Go to bed... one more game?".</li>
- * <li>The player's Velo birthday (a year, or years, after their first start): a party hat on Home for the day.</li>
+ * <li>The player's QRX_ birthday (a year, or years, after their first start): a party hat on Home for the day.</li>
  * </ul>
  */
 public final class EasterEggs {
@@ -114,7 +114,7 @@ public final class EasterEggs {
 		return LocalTime.now().getHour() == 3;
 	}
 
-	/** Today is this player's Velo birthday (a whole number of years after their first start, at least one). */
+	/** Today is this player's QRX_ birthday (a whole number of years after their first start, at least one). */
 	public static boolean birthday() {
 		long first = firstStartedAt();
 		if (first <= 0) {
@@ -125,7 +125,7 @@ public final class EasterEggs {
 		return today.getYear() > start.getYear() && today.getMonthValue() == start.getMonthValue() && today.getDayOfMonth() == start.getDayOfMonth();
 	}
 
-	/** The first start, remembered once; for players from before this existed: when their Velo config folder was made. */
+	/** The first start, remembered once; for players from before this existed: when their QRX_ config folder was made. */
 	private static long firstStartedAt() {
 		LauncherSettings.Data data = LauncherSettings.get();
 		if (data.firstStartedAt > 0) {

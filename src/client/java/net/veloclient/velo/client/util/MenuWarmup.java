@@ -5,7 +5,7 @@ import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.gui.screen.Screen;
 
 /**
- * Draws the Velo menu (R-Shift) once, invisibly, while the world is loading: the first menu of a session cost a 30-60
+ * Draws the QRX_ menu (R-Shift) once, invisibly, while the world is loading: the first menu of a session cost a 30-60
  * ms frame - every class it touches initialised, its code still running cold (not yet compiled by the JIT), its
  * fonts and icons loaded - while every later one opens in under a millisecond. The loading screen is a moment where
  * nobody notices a slower frame. Everything is clipped away (an empty scissor), so nothing shows; it happens once
@@ -33,12 +33,12 @@ public final class MenuWarmup {
 			draw(client, loading, context, net.veloclient.velo.client.gui.ModMenuScreen.forView(false));
 			net.veloclient.velo.client.gui.VeloKeybindsScreen.warm(screen -> draw(client, loading, context, screen));
 		} catch (Throwable t) {
-			net.veloclient.velo.VeloClient.LOGGER.debug("Velo menu warm-up skipped", t);
+			net.veloclient.velo.VeloClient.LOGGER.debug("QRX_ menu warm-up skipped", t);
 		} finally {
 			context.disableScissor();
 			net.veloclient.velo.client.gui.window.VeloWindow.warming = false;
 		}
-		net.veloclient.velo.VeloClient.LOGGER.info("Velo menu warm-up: {} ms (on the loading screen)", (System.nanoTime() - started) / 1_000_000);
+		net.veloclient.velo.VeloClient.LOGGER.info("QRX_ menu warm-up: {} ms (on the loading screen)", (System.nanoTime() - started) / 1_000_000);
 	}
 
 	private static void draw(MinecraftClient client, Screen loading, DrawContext context, Screen menu) {

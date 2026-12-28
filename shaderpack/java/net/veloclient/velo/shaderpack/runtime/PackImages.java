@@ -59,7 +59,7 @@ final class PackImages {
 			int w = im.relative() ? Math.max(1, Math.round(screenW * im.width())) : (int) im.width();
 			int h = im.relative() ? Math.max(1, Math.round(screenH * im.height())) : (int) im.height();
 			int d = Math.max(1, im.depth());
-			GpuTexture t = PackVk.createTexture("Velo shader pack image " + im.name(), format, w, h, d, true, 0);
+			GpuTexture t = PackVk.createTexture("QRX_ shader pack image " + im.name(), format, w, h, d, true, 0);
 			GpuTextureView v = RenderSystem.getDevice().createTextureView(t);
 			PackVk.clear(t);
 			Entry e = new Entry(im, format, t, v);

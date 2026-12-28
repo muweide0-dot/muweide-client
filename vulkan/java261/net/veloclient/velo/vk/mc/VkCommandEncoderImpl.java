@@ -118,7 +118,7 @@ final class VkCommandEncoderImpl implements CommandEncoderBackend {
 	}
 
 	/**
-	 * Velo's multi-target pass: {@code colors[0]} is attachment 0 and so on. {@code clears[i]}: RGBA to clear that
+	 * QRX_'s multi-target pass: {@code colors[0]} is attachment 0 and so on. {@code clears[i]}: RGBA to clear that
 	 * attachment to first (null: keep it); the clears run before, as transfers.
 	 */
 	VkRenderPassImpl createMultiPass(VkGpuTextureView[] colors, float[][] clears, VkGpuTextureView depth, OptionalDouble clearDepth) {

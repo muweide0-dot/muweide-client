@@ -41,7 +41,7 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
 /**
- * Pack library: resource packs from Modrinth right in the game (Velo's answer to Resourcify). Search, sort, cards with
+ * Pack library: resource packs from Modrinth right in the game (QRX_'s answer to Resourcify). Search, sort, cards with
  * icon / author / downloads / description, and Install - the file for this Minecraft version (else the newest one:
  * textures work across versions) goes into the resource pack folder, checked against Modrinth's SHA-1. The pack screen
  * watches that folder, so an installed pack shows up under Available right away. Opened from the pack screen's toolbar.
@@ -247,7 +247,7 @@ public final class PackLibraryScreen extends VeloWindow {
 	}
 
 	private static String userAgent() {
-		return "velo-client/pack-library (velo-client.com)";
+		return "velo-client/pack-library (qrx.invalid)";
 	}
 
 	private static String enc(String s) {

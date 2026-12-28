@@ -1,5 +1,5 @@
 //! A profile's settings, a panel under the gear: the profile itself (and its versions, graphics), the game (the mods
-//! Velo adds, sandbox), and memory and Java. Switches save at once; what is dragged or typed is saved when the panel closes.
+//! QRX_ adds, sandbox), and memory and Java. Switches save at once; what is dragged or typed is saved when the panel closes.
 
 use crate::screens::instance::chips;
 use crate::screens::parts::{self, Kind as Button};
@@ -186,7 +186,7 @@ pub fn show_in(ui: &mut Ui, instance: Instance, version_changed: Rc<dyn Fn(&mut 
         ui,
         reserve_row,
         &format!(
-            "Java normally starts with a small heap and collects garbage often (short stutters). With enough free RAM, Velo reserves \
+            "Java normally starts with a small heap and collects garbage often (short stutters). With enough free RAM, QRX_ reserves \
              1.5-3 GB for it at the start, so it collects far less often - but that memory stays with the game until it closes. \
              Only on PCs with 12 GB or more, never next to another running game, and only when 4 GB stays free after the reserved \
              memory. When on, it would now be: {}.",
@@ -216,7 +216,7 @@ pub fn show_in(ui: &mut Ui, instance: Instance, version_changed: Rc<dyn Fn(&mut 
         ui.listen(extra, Prop::Text, move |_, _| changed());
     }
 
-    // ---- mods Velo adds (shown in the Game section) ----
+    // ---- mods QRX_ adds (shown in the Game section) ----
     let state = mods::read_state(&app.env, data::id_of(&instance));
     let perf = switch(ui, state.enabled);
     let horizons = switch(ui, state.distant_horizons);

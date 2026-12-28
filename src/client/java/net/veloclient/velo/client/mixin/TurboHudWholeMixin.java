@@ -12,7 +12,7 @@ import net.veloclient.velo.client.hud.HudFrameCache;
 *///?}
 
 /**
- * Velo Turbo whole-HUD cache (see {@link net.veloclient.velo.client.hud.HudFrameCache#wholeHud()}): the entire HUD is
+ * QRX_ Turbo whole-HUD cache (see {@link net.veloclient.velo.client.hud.HudFrameCache#wholeHud()}): the entire HUD is
  * built at most 360 times a second and replayed in between, whenever Gnetum isn't caching it. With Gnetum caching, this
  * passes straight through.
  */

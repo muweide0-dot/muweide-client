@@ -7,7 +7,7 @@ import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 
-/** Who is playing with Velo Client right now (they said hello on the channel) and what they told us. */
+/** Who is playing with QRX_ Client right now (they said hello on the channel) and what they told us. */
 public final class Players {
 
 	private static final Map<UUID, VeloPlayer> ONLINE = new ConcurrentHashMap<>();

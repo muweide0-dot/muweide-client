@@ -2,7 +2,7 @@
 # overrides (mappings, Fabric API build, etc.) live in the [version] tables
 # below - see https://stonecutter.kikugie.dev/wiki/config/properties
 mod.id = "velo-client"
-mod.name = "Velo Client"
+mod.name = "QRX_ Client"
 mod.group = "net.veloclient"
 mod.version = "1.6.3"
 

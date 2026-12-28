@@ -6,7 +6,7 @@ import org.joml.Matrix4f;
 import org.joml.Vector3f;
 
 /**
- * Draws equipped auras ({@link AuraEffects}) around players: your own, and other Velo Client
+ * Draws equipped auras ({@link AuraEffects}) around players: your own, and other QRX_ Client
  * players' (their choice comes with the online list). Everything is glowing quads with the
  * {@code eyes} render type (full-bright, translucent, no depth writes) using one small atlas: a
  * soft glow, a four-pointed star and a beam profile. Glows are three crossed quads, so they look

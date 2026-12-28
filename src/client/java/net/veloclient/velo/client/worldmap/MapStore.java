@@ -104,7 +104,7 @@ final class MapStore {
 		try {
 			region = file.get();
 		} catch (InterruptedException | java.util.concurrent.ExecutionException e) {
-			VeloClient.LOGGER.warn("Velo world map: couldn't read region {} {}", rx, rz, e);
+			VeloClient.LOGGER.warn("QRX_ world map: couldn't read region {} {}", rx, rz, e);
 		}
 		if (region == null) {
 			missing.add(key);
@@ -209,7 +209,7 @@ final class MapStore {
 			}
 			return region;
 		} catch (IOException e) {
-			VeloClient.LOGGER.warn("Velo world map: couldn't read {}", file, e);
+			VeloClient.LOGGER.warn("QRX_ world map: couldn't read {}", file, e);
 			return null;
 		}
 	}
@@ -239,7 +239,7 @@ final class MapStore {
 				}
 				Files.move(temp, file, java.nio.file.StandardCopyOption.REPLACE_EXISTING, java.nio.file.StandardCopyOption.ATOMIC_MOVE);
 			} catch (IOException e) {
-				VeloClient.LOGGER.warn("Velo world map: couldn't save {}", file, e);
+				VeloClient.LOGGER.warn("QRX_ world map: couldn't save {}", file, e);
 			}
 		});
 	}

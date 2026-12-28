@@ -40,7 +40,7 @@ egg and mini game. No omissions inside your area. Never stub something silently:
   (else D-Bus-activated helpers like kwallet / the desktop portal pop prompts on the owner's real screen)
   then `~/.cache/velo-bench/bench/cleanup.sh`. Never start the owner's installed launcher.
 - Never read, copy or print `account.json`, any token, passkey or `aiToken`. Tests use fake sessions in a throwaway
-  home. Never sign in. Never POST/PUT/DELETE to Velo's servers or any live service; read-only GETs, sparingly.
+  home. Never sign in. Never POST/PUT/DELETE to QRX_'s servers or any live service; read-only GETs, sparingly.
 - Java gates run with `-Duser.home=<throwaway>` and never write to `~/.velo-client` or `~/.velo-client-dev`.
 - Never put the owner's name or e-mail in code, files or outgoing requests.
 - Don't delete anything outside your own scratch folders. If a command is refused by a permission or safety check,

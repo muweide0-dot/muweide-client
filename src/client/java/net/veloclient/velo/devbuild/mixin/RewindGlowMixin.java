@@ -2,11 +2,11 @@ package net.veloclient.velo.devbuild.mixin;
 
 import org.spongepowered.asm.mixin.Mixin;
 
-// Velo Rewind: outlines for the selected / hidden entities in the editor; a player's glow can be hidden.
+// QRX_ Rewind: outlines for the selected / hidden entities in the editor; a player's glow can be hidden.
 //? if >=1.21.11 && <26.1 {
 import org.spongepowered.asm.mixin.Mixin;
 
-// Velo Rewind: outlines for the selected / hidden entities in the editor; a player's glow can be hidden.
+// QRX_ Rewind: outlines for the selected / hidden entities in the editor; a player's glow can be hidden.
 @Mixin(net.minecraft.client.MinecraftClient.class)
 public abstract class RewindGlowMixin {
 

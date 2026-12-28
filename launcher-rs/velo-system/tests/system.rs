@@ -187,7 +187,7 @@ fn tester_build_is_downloaded_and_unpacked() {
     assert_eq!(tester_update::check(&release, &|_| {}, &|_| {}).problem.as_deref(), Some("Not a tester build"));
     // the server says this account isn't a tester
     let nobody = Updater::new(env_with(&root, true), u.install.clone(), Arc::new(Offline));
-    assert_eq!(tester_update::check(&nobody, &|_| {}, &|_| {}).problem.as_deref(), Some("Sign in to the Velo Network first"));
+    assert_eq!(tester_update::check(&nobody, &|_| {}, &|_| {}).problem.as_deref(), Some("Sign in to the QRX_ Network first"));
 }
 
 fn env_with(root: &Path, dev: bool) -> Arc<Env> {
@@ -355,13 +355,13 @@ fn a_hard_crash_is_found_once_and_a_graphics_crash_turns_safe_mode_on() {
     let env = env(&root, false);
     let folder = root.join("home");
     std::fs::create_dir_all(&folder).unwrap();
-    std::fs::write(folder.join("hs_err_pid123.log"), "# Velo Client Launcher\n# Problematic frame: /usr/lib/libGLX_nvidia.so.0\n").unwrap();
+    std::fs::write(folder.join("hs_err_pid123.log"), "# QRX_ Client Launcher\n# Problematic frame: /usr/lib/libGLX_nvidia.so.0\n").unwrap();
     std::fs::write(folder.join("hs_err_pid124.log"), "# someone else's program with libGL\n").unwrap();
-    std::fs::write(folder.join("hs_err_pidx.log"), "Velo Client Launcher").unwrap();
+    std::fs::write(folder.join("hs_err_pidx.log"), "QRX_ Client Launcher").unwrap();
     // the old Java launcher's JVM log, newer than ours (BUG-224): never offered, and its library list (igxelp) is no
     // graphics crash
     let java = folder.join("hs_err_pid125.log");
-    std::fs::write(&java, "# There is insufficient memory for the Java Runtime Environment to continue.\n# JRE version:  (25.0.5.1+2)\nCommand Line: -Djpackage.app-path=C:\\Velo Client\\Velo Client Launcher.exe net.veloclient.launcher.LauncherApp\nC:\\Windows\\System32\\igxelpicd64.dll\n").unwrap();
+    std::fs::write(&java, "# There is insufficient memory for the Java Runtime Environment to continue.\n# JRE version:  (25.0.5.1+2)\nCommand Line: -Djpackage.app-path=C:\\QRX_ Client\\QRX_ Client Launcher.exe net.veloclient.launcher.LauncherApp\nC:\\Windows\\System32\\igxelpicd64.dll\n").unwrap();
     let later = std::time::SystemTime::now() + std::time::Duration::from_secs(5);
     std::fs::File::options().write(true).open(&java).unwrap().set_modified(later).unwrap();
     assert!(native_crash::scan_in(&env, &[folder.clone()]));
@@ -410,7 +410,7 @@ fn a_native_crash_writes_its_own_log() {
     assert!(!status.status.success());
     let file = std::fs::read_dir(&logs).unwrap().flatten().find(|e| e.file_name().to_string_lossy().starts_with("hs_err_pid")).expect("a crash log");
     let text = std::fs::read_to_string(file.path()).unwrap();
-    assert!(text.contains("Velo Client Launcher 1.6.1.5") && text.contains("signal 11") && text.contains("Problematic frame:"), "{text}");
+    assert!(text.contains("QRX_ Client Launcher 1.6.1.5") && text.contains("signal 11") && text.contains("Problematic frame:"), "{text}");
     // and the next start recognises it as one of ours
     let root = temp("handler-root");
     let env = env(&root, false);
@@ -486,7 +486,7 @@ fn first_start_creates_one_default_profile() {
     assert!(velo_system::startup::ensure_default_profile(&env, &Offline, |_, _| {}));
     let all = velo_core::instance::store::load_all(&env);
     assert_eq!(all.len(), 1);
-    assert_eq!((all[0].name.as_deref(), all[0].mc_version.as_deref()), (Some("Velo Client"), Some("26.2")));
+    assert_eq!((all[0].name.as_deref(), all[0].mc_version.as_deref()), (Some("QRX_ Client"), Some("26.2")));
     assert!(env.mods_dir(all[0].id.as_deref().unwrap()).join("velo-client-26.2.jar").is_file());
     let marker = std::fs::read_to_string(env.config().join("default-profile-created")).unwrap();
     assert!(velo_system::platform::parse_instant(&marker).is_some_and(|t| (velo_system::platform::now_millis() - t).abs() < 60_000), "{marker}");

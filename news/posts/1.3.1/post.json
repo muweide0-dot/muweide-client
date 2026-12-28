@@ -1,5 +1,5 @@
 {
- "title": "Velo Client 1.3.1: exact export",
+ "title": "QRX_ Client 1.3.1: exact export",
  "summary": "Exports that never lose a frame, names that really disappear, faster GPU encoding and a much easier way in for AI agents.",
  "tag": "Update",
  "version": "1.3.1",
@@ -9,7 +9,7 @@
  "blocks": [
   {
    "type": "text",
-   "text": "**Velo Client 1.3.1** makes Velo Rewind ready for real videos: exports that never lose a frame, names that really disappear, and a much easier way in for AI agents."
+   "text": "**QRX_ Client 1.3.1** makes QRX_ Rewind ready for real videos: exports that never lose a frame, names that really disappear, and a much easier way in for AI agents."
   },
   {
    "type": "heading",
@@ -27,7 +27,7 @@
     "Recorded voice chat stays **perfectly in sync**",
     "Uses your **graphics card's encoder** (NVIDIA, AMD, Intel, Mac): much faster",
     "**Cancel** or **Stop & keep** at any time, also with Esc",
-    "Pick the **system audio device and microphone** in the Velo Rewind settings"
+    "Pick the **system audio device and microphone** in the QRX_ Rewind settings"
    ]
   },
   {

@@ -9,7 +9,7 @@ import net.veloclient.velo.module.SafetyTag;
 import java.util.List;
 
 /**
- * One look for every Velo HUD element (0.9.8) - Redstone Mode's overlay included: the font (Inter, Sora, Space Grotesk, Poppins,
+ * One look for every QRX_ HUD element (0.9.8) - Redstone Mode's overlay included: the font (Inter, Sora, Space Grotesk, Poppins,
  * IBM Plex Sans, JetBrains Mono, Audiowide or the Minecraft font), what's behind the text
  * (nothing, frosted glass or a solid panel), an accent colour and the text shadow. Read through
  * {@link net.veloclient.velo.client.hud.HudLook}. Switched off, the HUD looks exactly as it did before 0.9.8 -
@@ -18,12 +18,12 @@ import java.util.List;
 public final class HudStyleModule extends AbstractModule implements Configurable {
 
 	public static final List<String> FONTS = List.of("Inter", "Sora", "Space Grotesk", "Poppins", "IBM Plex Sans", "JetBrains Mono", "Audiowide", "Minecraft");
-	public static final List<String> BACKGROUNDS = List.of("Velo", "Glass", "Solid", "None");
+	public static final List<String> BACKGROUNDS = List.of("QRX_", "Glass", "Solid", "None");
 
 	private static HudStyleModule instance;
 
 	private String font = "Inter";
-	private String background = "Velo";
+	private String background = "QRX_";
 	private int accent = 0xFFE0262E;
 	private boolean shadow = true;
 	private boolean rounded = true;

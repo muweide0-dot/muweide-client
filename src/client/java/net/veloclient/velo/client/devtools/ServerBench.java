@@ -31,7 +31,7 @@ public final class ServerBench {
 			ticks++;
 			if (ticks == 200) {
 				player.connection.sendCommand(command.startsWith("/") ? command.substring(1) : command);
-				net.veloclient.velo.VeloClient.LOGGER.info("Velo server bench: sent /{}", command);
+				net.veloclient.velo.VeloClient.LOGGER.info("QRX_ server bench: sent /{}", command);
 			}
 			// -Dvelo.benchPick=A>B: click A in the first menu, then B in the menu that opens (e.g. /rtp: world, region)
 			String[] picks = System.getProperty("velo.benchPick", "").split(">");
@@ -109,7 +109,7 @@ public final class ServerBench {
 				tags[band] += e.getDisplayName().getString().length();
 			}
 		}
-		StringBuilder sb = new StringBuilder("Velo server bench census (count per band 0-16/16-32/32-64/64+):");
+		StringBuilder sb = new StringBuilder("QRX_ server bench census (count per band 0-16/16-32/32-64/64+):");
 		types.forEach((k, v) -> sb.append(String.format(" %s %d/%d/%d/%d;", k, v[0], v[1], v[2], v[3])));
 		sb.append(String.format(" | text display letters %d/%d/%d/%d | name tag letters %d/%d/%d/%d",
 				letters[0], letters[1], letters[2], letters[3], tags[0], tags[1], tags[2], tags[3]));
@@ -144,16 +144,16 @@ public final class ServerBench {
 				out.append(String.format(java.util.Locale.ROOT, "summon %s ~%.4f ~%.4f ~%.4f %s%n", id, e.getX() - cam.x, e.getY() - cam.y, e.getZ() - cam.z, tag));
 				n++;
 			} catch (RuntimeException ex) {
-				net.veloclient.velo.VeloClient.LOGGER.info("Velo server bench dump: skipped {}: {}", e.getType().toShortString(), ex.toString());
+				net.veloclient.velo.VeloClient.LOGGER.info("QRX_ server bench dump: skipped {}: {}", e.getType().toShortString(), ex.toString());
 			}
 		}
 		try {
 			java.nio.file.Path base = java.nio.file.Path.of(dir);
 			java.nio.file.Files.createDirectories(base);
 			java.nio.file.Files.writeString(base.resolve("spawn.mcfunction"), out);
-			net.veloclient.velo.VeloClient.LOGGER.info("Velo server bench dump: {} entities written", n);
+			net.veloclient.velo.VeloClient.LOGGER.info("QRX_ server bench dump: {} entities written", n);
 		} catch (java.io.IOException ex) {
-			net.veloclient.velo.VeloClient.LOGGER.warn("Velo server bench dump failed", ex);
+			net.veloclient.velo.VeloClient.LOGGER.warn("QRX_ server bench dump failed", ex);
 		}
 	}
 
@@ -164,9 +164,9 @@ public final class ServerBench {
 		var screen = client.gui.screen();
 		String tag = !pick ? "after-pick" : ticks == 260 ? "after-command" : "second-menu";
 		if (screen == null) {
-			net.veloclient.velo.VeloClient.LOGGER.info("Velo server bench [{}]: no screen open", tag);
+			net.veloclient.velo.VeloClient.LOGGER.info("QRX_ server bench [{}]: no screen open", tag);
 		} else {
-			net.veloclient.velo.VeloClient.LOGGER.info("Velo server bench [{}]: screen {} \"{}\"", tag, screen.getClass().getName(), screen.getTitle().getString());
+			net.veloclient.velo.VeloClient.LOGGER.info("QRX_ server bench [{}]: screen {} \"{}\"", tag, screen.getClass().getName(), screen.getTitle().getString());
 			if (screen instanceof net.minecraft.client.gui.screens.inventory.AbstractContainerScreen<?> container) {
 				var menu = container.getMenu();
 				String want = pick ? pickName.toLowerCase(java.util.Locale.ROOT) : "";
@@ -177,14 +177,14 @@ public final class ServerBench {
 						continue;
 					}
 					String name = slot.getItem().getHoverName().getString();
-					net.veloclient.velo.VeloClient.LOGGER.info("Velo server bench   slot {}: {} x{}", i, name, slot.getItem().getCount());
+					net.veloclient.velo.VeloClient.LOGGER.info("QRX_ server bench   slot {}: {} x{}", i, name, slot.getItem().getCount());
 					if (pick && picked < 0 && !want.isEmpty() && name.toLowerCase(java.util.Locale.ROOT).contains(want)) {
 						picked = i;
 					}
 				}
 				if (picked >= 0) {
 					client.gameMode.handleContainerInput(menu.containerId, picked, 0, net.minecraft.world.inventory.ContainerInput.PICKUP, client.player);
-					net.veloclient.velo.VeloClient.LOGGER.info("Velo server bench: clicked slot {}", picked);
+					net.veloclient.velo.VeloClient.LOGGER.info("QRX_ server bench: clicked slot {}", picked);
 				}
 			}
 		}

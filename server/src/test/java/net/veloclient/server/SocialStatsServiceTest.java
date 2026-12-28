@@ -16,16 +16,16 @@ class SocialStatsServiceTest {
 
 	@Test
 	void recognisesInstagramProfilesAndReels() {
-		assertEquals("instagram", SocialStatsService.platformOf("https://www.instagram.com/velo.client/"));
-		assertTrue(SocialStatsService.isAccountUrl("https://www.instagram.com/velo.client/"));
-		assertTrue(SocialStatsService.isAccountUrl("https://instagram.com/velo.client/reels/"));
-		assertTrue(SocialStatsService.isAccountUrl("https://www.instagram.com/velo.client?igsh=abc"));
+		assertEquals("instagram", SocialStatsService.platformOf("https://www.qrx.invalid/instagram/"));
+		assertTrue(SocialStatsService.isAccountUrl("https://www.qrx.invalid/instagram/"));
+		assertTrue(SocialStatsService.isAccountUrl("https://qrx.invalid/instagram/reels/"));
+		assertTrue(SocialStatsService.isAccountUrl("https://www.qrx.invalid/instagram?igsh=abc"));
 		assertFalse(SocialStatsService.isAccountUrl("https://www.instagram.com/reel/DAbc123_-x/"));
 		assertFalse(SocialStatsService.isAccountUrl("https://www.instagram.com/p/DAbc123/?igsh=x"));
 		assertEquals("DAbc123_-x", SocialStatsService.instagramShortcode("https://www.instagram.com/reel/DAbc123_-x/?igsh=abc"));
-		assertEquals("DAbc123", SocialStatsService.instagramShortcode("https://www.instagram.com/velo.client/reel/DAbc123/"));
+		assertEquals("DAbc123", SocialStatsService.instagramShortcode("https://www.qrx.invalid/instagram/reel/DAbc123/"));
 		assertEquals("DAbc123", SocialStatsService.instagramShortcode("https://www.instagram.com/p/DAbc123/"));
-		assertNull(SocialStatsService.instagramShortcode("https://www.instagram.com/velo.client/"));
+		assertNull(SocialStatsService.instagramShortcode("https://www.qrx.invalid/instagram/"));
 		// TikTok and YouTube unchanged
 		assertTrue(SocialStatsService.isAccountUrl("https://www.tiktok.com/@velo.client"));
 		assertFalse(SocialStatsService.isAccountUrl("https://www.youtube.com/shorts/abcdefghijk"));
@@ -35,14 +35,14 @@ class SocialStatsServiceTest {
 	@SuppressWarnings("unchecked")
 	void instagramLinksAreKeyedByPostCodeAndProfilesNormalised() throws Exception {
 		SocialStatsService socials = new SocialStatsService(dir, "/bin/false", null);
-		socials.add("https://www.instagram.com/velo.client/reels/?igsh=abc");
+		socials.add("https://www.qrx.invalid/instagram/reels/?igsh=abc");
 		Map<String, Object> out = socials.add("https://www.instagram.com/reel/DAbc123/?igsh=x");
 		var accounts = (List<SocialStatsService.Account>) out.get("accounts");
-		assertEquals("https://www.instagram.com/velo.client/", accounts.get(0).url);
+		assertEquals("https://www.qrx.invalid/instagram/", accounts.get(0).url);
 		assertEquals("@velo.client", accounts.get(0).name);
 		var videos = (List<Map<String, Object>>) out.get("videos");
 		assertEquals("instagram:DAbc123", videos.get(0).get("id"));
 		assertEquals(false, ((Map<String, Object>) out.get("instagram")).get("connected"));
-		assertThrows(ApiError.class, () -> socials.add("https://www.instagram.com/velo.client/"), "already tracked");
+		assertThrows(ApiError.class, () -> socials.add("https://www.qrx.invalid/instagram/"), "already tracked");
 	}
 }

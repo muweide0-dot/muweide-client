@@ -440,12 +440,12 @@ fn social_errors(net: &Net, ui: &Ui) {
         })
     });
     s.set_session(Some(session(ME, "Alice", 1)));
-    wait_for(ui, || s.status().starts_with("The Velo server is down"));
+    wait_for(ui, || s.status().starts_with("The QRX_ server is down"));
     out("status", s.status());
     out("refreshes", refreshes.load(std::sync::atomic::Ordering::SeqCst));
     wait_for(ui, || s.snapshot().is_some());
     out("recovered", s.snapshot().unwrap().seq);
-    wait_for(ui, || s.status().starts_with("Velo server error"));
+    wait_for(ui, || s.status().starts_with("QRX_ server error"));
     out("status", s.status());
     out("token", opt(&s.session_token()));
     s.shutdown();
@@ -669,7 +669,7 @@ fn tester(net: &Net) {
     t_call!("myReports", t.my_reports(false));
     t_call!("myReportsRead", t.my_reports(true));
     t_call!("openIssues", t.open_issues());
-    t_ok!("meToo", t.me_too("VELO-1", "1.0"));
+    t_ok!("meToo", t.me_too("QRX_-1", "1.0"));
     t_ok!("reply", t.reply("r1", "text"));
     t_ok!("status", t.report_status("r1", "fixed"));
     let rf = dir.join("rf").join("log.txt");
@@ -828,7 +828,7 @@ fn misc(net: &Net) {
         Ok(s) => format!("Shared[id={}, url={}, expiresAt={}]", s.id, s.url, s.expires_at),
         Err(_) => "failed".into(),
     };
-    let base = "https://api.velo-client.com";
+    let base = "https://api.qrx.invalid";
     out("upload", shared(velo_net::media::clip_tools::upload(&http, base, "fake-session-token", &mp4, Some(&jpg), &meta)));
     out(
         "uploadDenied",
@@ -846,13 +846,13 @@ fn misc(net: &Net) {
         "shareId",
         format!(
             "{} {} {}",
-            opt(&share_id("https://velo-client.com/c/AbC123xyz9")),
-            opt(&share_id("https://velo-client.com/c/short")),
-            opt(&share_id("velo-client.com/c/AbC123xyz99"))
+            opt(&share_id("https://qrx.invalid/c/AbC123xyz9")),
+            opt(&share_id("https://qrx.invalid/c/short")),
+            opt(&share_id("qrx.invalid/c/AbC123xyz99"))
         ),
     );
     let clip = dir.join("clip.mp4");
-    let s = velo_net::media::clip_tools::Shared { id: "id1".into(), url: "https://velo-client.com/c/AbC123xyz9".into(), expires_at: 5 };
+    let s = velo_net::media::clip_tools::Shared { id: "id1".into(), url: "https://qrx.invalid/c/AbC123xyz9".into(), expires_at: 5 };
     velo_net::media::clip_sharing::remember(&clip, "clip", &s);
     out("sidecar", std::fs::read_to_string(dir.join("clip.json")).unwrap());
     let mut m: Value = serde_json::from_str(&std::fs::read_to_string(dir.join("clip.json")).unwrap()).unwrap();

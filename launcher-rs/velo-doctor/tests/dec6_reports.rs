@@ -1,5 +1,5 @@
 //! Player reports of 2026-11-29..12-06, rebuilt from their crash reports and logs (frames as sent, everything personal
-//! left out). Modrinth and Velo's server are stubs, no network.
+//! left out). Modrinth and QRX_'s server are stubs, no network.
 //! - Alt+Tab crash (reports a9cafdf87b05 / fd3d040c2222, Intel HD 5500, 26.3 OpenGL): ig8icd64.dll died in
 //!   glBlitFramebuffer right after the window was minimized - was "Your graphics driver crashed" with no useful fix.
 
@@ -55,7 +55,7 @@ fn setup(name: &str, mc: &str, mods: &[(&str, &str, &str)]) -> (Context, Instanc
         java_home: PathBuf::from("/nonexistent"),
         java_feature: 25,
     });
-    let instance = Instance { id: Some("p".into()), name: Some("Velo Client".into()), mc_version: Some(mc.into()), ..Default::default() };
+    let instance = Instance { id: Some("p".into()), name: Some("QRX_ Client".into()), mc_version: Some(mc.into()), ..Default::default() };
     let dir = env.mods_dir("p");
     std::fs::create_dir_all(&dir).unwrap();
     for (file, id, title) in mods {
@@ -150,7 +150,7 @@ fn other_intel_driver_crashes_stay_generic() {
     assert!(!ids(&d).contains(&"intel-minimized-crash".to_string()), "{:?}", ids(&d));
 }
 
-// VELO-270: Java died in the class-sharing archive while Velo's class warm-up linked lambdas (CachyOS, 26.3).
+// QRX_-270: Java died in the class-sharing archive while QRX_'s class warm-up linked lambdas (CachyOS, 26.3).
 const CDS_CRASH: &str = "#
 # A fatal error has been detected by the Java Runtime Environment:
 #

@@ -7,7 +7,7 @@ import java.util.WeakHashMap;
 
 /**
  * Makes holding Tab cheap on big servers. Vanilla rebuilds the whole player list every frame - sorts every player,
- * builds every row's name (team prefix, colours, rank) and measures every name's width again - and Velo adds Name
+ * builds every row's name (team prefix, colours, rank) and measures every name's width again - and QRX_ adds Name
  * Styles and the badge check per row on top. None of that changes between two frames, so it's kept here:
  * <ul>
  * <li>the sorted list for {@link #LIST_MS} (someone joining shows up a quarter of a second later at most);</li>

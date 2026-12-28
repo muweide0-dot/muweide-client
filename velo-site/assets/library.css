@@ -1,4 +1,4 @@
-/* Velo Library (velo-client.com/library): the tools and the API docs, in the site's Monolith look - black, glass
+/* QRX_ Library (qrx.invalid/library): the tools and the API docs, in the site's Monolith look - black, glass
    panels over the dot grid, Archivo expanded headings, red eyebrows, red only on things you can press. */
 .lib { --glass-card: linear-gradient(180deg, rgba(255, 255, 255, .045), rgba(255, 255, 255, .012)), rgba(10, 10, 12, .72);
 	width: min(var(--wrap), 100% - 32px); margin: 0 auto; padding: clamp(48px, 7vw, 96px) 0 clamp(72px, 9vw, 120px); }

@@ -31,7 +31,7 @@ final class SoftLobby {
 
 	private static final Identifier TEXTURE = Identifier.of("velo-client", "lobby/soft");
 	private static final ExecutorService LOADER = Executors.newSingleThreadExecutor(r -> {
-		Thread t = new Thread(r, "Velo lobby load");
+		Thread t = new Thread(r, "QRX_ lobby load");
 		t.setDaemon(true);
 		t.setPriority(Thread.MIN_PRIORITY);
 		return t;
@@ -200,7 +200,7 @@ final class SoftLobby {
 		broken = true;
 		prepared = null;
 		dispose();
-		net.veloclient.velo.VeloClient.LOGGER.warn("[Velo] Lobby is off for this session", e);
+		net.veloclient.velo.VeloClient.LOGGER.warn("[QRX_] Lobby is off for this session", e);
 	}
 
 	private static void load(String id, String key) {
@@ -221,7 +221,7 @@ final class SoftLobby {
 			} catch (RuntimeException | LinkageError e) {
 				failedKey = key;
 				loadingKey = null;
-				net.veloclient.velo.VeloClient.LOGGER.warn("[Velo] Lobby place {} can't be built", id, e);
+				net.veloclient.velo.VeloClient.LOGGER.warn("[QRX_] Lobby place {} can't be built", id, e);
 			}
 		});
 	}
@@ -274,7 +274,7 @@ final class SoftLobby {
 		try (java.io.InputStream in = client.getResourceManager().open(Identifier.of("minecraft", "textures/entity/player/wide/steve.png"))) {
 			skin = readSkin(in, false);
 		} catch (java.io.IOException | RuntimeException e) {
-			net.veloclient.velo.VeloClient.LOGGER.warn("[Velo] Lobby player has no skin", e);
+			net.veloclient.velo.VeloClient.LOGGER.warn("[QRX_] Lobby player has no skin", e);
 		}
 		if (uuid == null || uuid.version() != 4) {
 			return;
@@ -299,7 +299,7 @@ final class SoftLobby {
 					}
 				}
 			} catch (java.io.IOException | RuntimeException e) {
-				net.veloclient.velo.VeloClient.LOGGER.info("[Velo] Lobby player wears the default skin: {}", e.toString());
+				net.veloclient.velo.VeloClient.LOGGER.info("[QRX_] Lobby player wears the default skin: {}", e.toString());
 			} catch (InterruptedException e) {
 				Thread.currentThread().interrupt();
 			}
@@ -350,11 +350,11 @@ final class SoftLobby {
 				}
 			} catch (InterruptedException | RuntimeException e) {
 				if (e instanceof RuntimeException) {
-					net.veloclient.velo.VeloClient.LOGGER.warn("[Velo] Lobby picture failed", e);
+					net.veloclient.velo.VeloClient.LOGGER.warn("[QRX_] Lobby picture failed", e);
 					broken = true;
 				}
 			}
-		}, "Velo lobby picture");
+		}, "QRX_ lobby picture");
 		worker.setDaemon(true);
 		worker.setPriority(Thread.MIN_PRIORITY + 1);
 		worker.start();

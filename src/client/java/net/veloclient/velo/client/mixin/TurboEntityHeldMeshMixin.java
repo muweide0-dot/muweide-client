@@ -9,7 +9,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 *///?}
 
 /**
- * Velo Turbo GPU item meshes, the recording side: a big item model GpuHeldMeshes takes is not written by vanilla's quad
+ * QRX_ Turbo GPU item meshes, the recording side: a big item model GpuHeldMeshes takes is not written by vanilla's quad
  * writer this frame (its glint and outline still are - those items never qualify). 26.2 (VeloMixinPlugin).
  */
 //? if >=26.2 && <26.3 {

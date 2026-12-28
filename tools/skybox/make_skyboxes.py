@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Velo Custom Skybox presets: equirectangular 2:1 panoramas (4096 x 2048) plus a small preview per preset.
+"""QRX_ Custom Skybox presets: equirectangular 2:1 panoramas (4096 x 2048) plus a small preview per preset.
 
     python3 tools/skybox/make_skyboxes.py              all presets
     python3 tools/skybox/make_skyboxes.py aurora       just these

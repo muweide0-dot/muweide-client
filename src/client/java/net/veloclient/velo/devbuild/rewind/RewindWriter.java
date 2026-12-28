@@ -19,7 +19,7 @@ import java.util.zip.ZipEntry;
 import java.util.zip.ZipOutputStream;
 
 /**
- * Velo Rewind's disk side (plain Java): the game thread only queues packet objects and markers; this thread encodes them
+ * QRX_ Rewind's disk side (plain Java): the game thread only queues packet objects and markers; this thread encodes them
  * (through the {@link Encoder} the game supplies), compresses and writes them, so recording costs the game next to
  * nothing.
  *
@@ -99,7 +99,7 @@ public final class RewindWriter extends Thread {
 
 	/** {@code target}: the final {@code .vrewind} file. */
 	public RewindWriter(Path target, Encoder encoder) throws IOException {
-		super("Velo Rewind writer");
+		super("QRX_ Rewind writer");
 		setDaemon(true);
 		setPriority(Thread.NORM_PRIORITY - 1);
 		this.target = target;
@@ -118,7 +118,7 @@ public final class RewindWriter extends Thread {
 				endSegment();
 				finishBlocking(null, 10_000);
 			}
-		}, "Velo Rewind shutdown save");
+		}, "QRX_ Rewind shutdown save");
 		Runtime.getRuntime().addShutdownHook(shutdownHook);
 	}
 
@@ -230,7 +230,7 @@ public final class RewindWriter extends Thread {
 				if (!failed) {
 					failed = true;
 					error = t.toString();
-					org.slf4j.LoggerFactory.getLogger("Velo Rewind").warn("Rewind writer failed", t);
+					org.slf4j.LoggerFactory.getLogger("QRX_ Rewind").warn("Rewind writer failed", t);
 				}
 				if (e.kind == K_FINISH) {
 					@SuppressWarnings("unchecked")
@@ -447,7 +447,7 @@ public final class RewindWriter extends Thread {
 					out.add(recovered);
 				}
 			} catch (Exception e) {
-				org.slf4j.LoggerFactory.getLogger("Velo Rewind").warn("Velo Rewind couldn't recover {}", dir.getFileName(), e);
+				org.slf4j.LoggerFactory.getLogger("QRX_ Rewind").warn("QRX_ Rewind couldn't recover {}", dir.getFileName(), e);
 			}
 		}
 		return out;
@@ -520,7 +520,7 @@ public final class RewindWriter extends Thread {
 			target = folder.resolve(name + " (recovered " + n + ").vrewind");
 		}
 		zip(dir, target);
-		org.slf4j.LoggerFactory.getLogger("Velo Rewind").info("Velo Rewind recovered an unfinished recording: {} ({} ticks)", target.getFileName(), total);
+		org.slf4j.LoggerFactory.getLogger("QRX_ Rewind").info("QRX_ Rewind recovered an unfinished recording: {} ({} ticks)", target.getFileName(), total);
 		return target;
 	}
 }

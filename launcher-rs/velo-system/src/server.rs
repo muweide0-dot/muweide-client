@@ -1,4 +1,4 @@
-//! What this crate needs from the Velo server (`social/StoreApi`, `TesterApi`, `NewsApi`, `LauncherSocial`).
+//! What this crate needs from the QRX_ server (`social/StoreApi`, `TesterApi`, `NewsApi`, `LauncherSocial`).
 //! The calls block. velo-net's `NetServer` implements [`Server`].
 
 use serde_json::Value;
@@ -28,7 +28,7 @@ impl std::error::Error for ServerError {}
 pub type ServerResult<T> = Result<T, ServerError>;
 
 pub trait Server: Send + Sync {
-    /// `LauncherSocial.baseUrl()`; None when the Velo Network is turned off in network.json.
+    /// `LauncherSocial.baseUrl()`; None when the QRX_ Network is turned off in network.json.
     fn base_url(&self) -> Option<String>;
     /// `StoreApi.plusStatus()` (`GET /v1/plus/status`).
     fn plus_status(&self) -> ServerResult<Value>;
@@ -48,11 +48,11 @@ pub trait Server: Send + Sync {
     fn game_ended(&self);
 }
 
-/// Nobody signed in to the Velo Network.
+/// Nobody signed in to the QRX_ Network.
 pub struct Offline;
 
 fn signed_out<T>() -> ServerResult<T> {
-    Err(ServerError::new(401, "Sign in to the Velo Network first"))
+    Err(ServerError::new(401, "Sign in to the QRX_ Network first"))
 }
 
 impl Server for Offline {

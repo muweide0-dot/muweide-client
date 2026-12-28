@@ -11,7 +11,7 @@ pub const LAYOUT_WIDTH: usize = 64;
 pub const LAYOUT_HEIGHT: usize = 32;
 /// Largest still cloak texture the game and the server take.
 pub const MAX_WIDTH: usize = 2048;
-/// Largest animated cloak (Velo+).
+/// Largest animated cloak (QRX_+).
 pub const MAX_ANIMATED_WIDTH: usize = 1024;
 /// The server's limits for animated cloaks.
 pub const MAX_FRAMES: usize = 128;

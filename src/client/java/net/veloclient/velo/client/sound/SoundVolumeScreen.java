@@ -460,7 +460,7 @@ public final class SoundVolumeScreen extends VeloWindow {
 		edited(true);
 		SoundVolumeBridge.preview("minecraft:entity.lightning_bolt.thunder");
 		previewId = "minecraft:entity.lightning_bolt.thunder";
-		System.out.println("[Velo tour] sound volume: " + entries.size() + " sounds, thunder factor "
+		System.out.println("[QRX_ tour] sound volume: " + entries.size() + " sounds, thunder factor "
 				+ SoundVolumes.factor("minecraft:entity.lightning_bolt.thunder") + " (module on: " + SoundVolumes.active() + ")");
 	}
 

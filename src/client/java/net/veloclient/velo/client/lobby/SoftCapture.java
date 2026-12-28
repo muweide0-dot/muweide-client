@@ -36,7 +36,7 @@ final class SoftCapture {
 	private static final long MIN_GAP = 120_000, STAYING = 600_000;
 	private static final int DIRECTIONS = 8;
 	private static final ExecutorService WRITER = Executors.newSingleThreadExecutor(r -> {
-		Thread t = new Thread(r, "Velo lobby scene");
+		Thread t = new Thread(r, "QRX_ lobby scene");
 		t.setDaemon(true);
 		t.setPriority(Thread.MIN_PRIORITY);
 		return t;
@@ -96,7 +96,7 @@ final class SoftCapture {
 		} catch (RuntimeException | LinkageError e) {
 			broken = true;
 			forget();
-			net.veloclient.velo.VeloClient.LOGGER.warn("[Velo] Lobby scene capture is off for this session", e);
+			net.veloclient.velo.VeloClient.LOGGER.warn("[QRX_] Lobby scene capture is off for this session", e);
 		}
 	}
 
@@ -126,11 +126,11 @@ final class SoftCapture {
 				for (short height : last.data.farY) {
 					bare += height == SceneData.NO_HEIGHT ? 1 : 0;
 				}
-				net.veloclient.velo.VeloClient.LOGGER.info("[Velo] Lobby scene saved on leaving in {} ms ({} of {} far cells not loaded, {} left empty)",
+				net.veloclient.velo.VeloClient.LOGGER.info("[QRX_] Lobby scene saved on leaving in {} ms ({} of {} far cells not loaded, {} left empty)",
 						(System.nanoTime() - begun) / 1_000_000, last.data.unseen.cardinality(), last.data.farY.length, bare);
 			}
 		} catch (InterruptedException | java.util.concurrent.ExecutionException | java.util.concurrent.TimeoutException | RuntimeException | LinkageError e) {
-			net.veloclient.velo.VeloClient.LOGGER.warn("[Velo] Lobby scene not saved on leaving", e);
+			net.veloclient.velo.VeloClient.LOGGER.warn("[QRX_] Lobby scene not saved on leaving", e);
 		} finally {
 			forget();
 		}
@@ -418,7 +418,7 @@ final class SoftCapture {
 				data.palette = names.toArray(new String[0]);
 				SceneStore.save(sceneId, data);
 			} catch (java.io.IOException | RuntimeException e) {
-				net.veloclient.velo.VeloClient.LOGGER.warn("[Velo] Lobby scene not saved", e);
+				net.veloclient.velo.VeloClient.LOGGER.warn("[QRX_] Lobby scene not saved", e);
 			} finally {
 				writing = false;
 			}

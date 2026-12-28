@@ -17,10 +17,10 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * Links a Minecraft account (proved by a Velo session) to a Discord account (proved by the bot):
- * the game or launcher asks for a short code, the player pastes it into the Velo Discord's configured
+ * Links a Minecraft account (proved by a QRX_ session) to a Discord account (proved by the bot):
+ * the game or launcher asks for a short code, the player pastes it into the QRX_ Discord's configured
  * link channel, and the bot redeems it here. One Discord account per Minecraft account and the other way
- * round. Linking unlocks {@link #REWARDS} (the Velo Neon cape). Persisted in {@code discord-links.json}.
+ * round. Linking unlocks {@link #REWARDS} (the QRX_ Neon cape). Persisted in {@code discord-links.json}.
  */
 final class DiscordLinks {
 
@@ -76,7 +76,7 @@ final class DiscordLinks {
 		codes.values().removeIf(c -> c.expiresAt() < now || c.uuid().equals(uuid));
 		String code;
 		do {
-			StringBuilder sb = new StringBuilder("VELO-");
+			StringBuilder sb = new StringBuilder("QRX_-");
 			for (int i = 0; i < 6; i++) {
 				sb.append(ALPHABET.charAt(random.nextInt(ALPHABET.length())));
 			}
@@ -93,12 +93,12 @@ final class DiscordLinks {
 	/** Called by the bot: links {@code discordId} to the player behind {@code code} and gives the rewards. */
 	synchronized Result redeem(String rawCode, String discordId, String discordName) throws Exception {
 		String code = rawCode == null ? "" : rawCode.trim().toUpperCase().replace(" ", "");
-		if (!code.startsWith("VELO-") && code.length() == 6) {
-			code = "VELO-" + code;
+		if (!code.startsWith("QRX_-") && code.length() == 6) {
+			code = "QRX_-" + code;
 		}
 		Code entry = codes.get(code);
 		if (entry == null || entry.expiresAt() < System.currentTimeMillis()) {
-			throw new StoreService.StoreException(404, "That code isn't valid (any more) - get a new one in Velo Client");
+			throw new StoreService.StoreException(404, "That code isn't valid (any more) - get a new one in QRX_ Client");
 		}
 		Link existingForPlayer = byUuid(entry.uuid());
 		if (existingForPlayer != null && !existingForPlayer.discordId().equals(discordId)) {

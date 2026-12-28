@@ -25,7 +25,7 @@ import java.util.function.Consumer;
 
 /**
  * One aura in the launcher's Store: your own skin wearing it in 3D (the same animation the game runs),
- * the price and Buy (Velo Coins) or Equip, and how you wear it - size, speed, density and colour,
+ * the price and Buy (QRX_ Coins) or Equip, and how you wear it - size, speed, density and colour,
  * changing live and saved for the game.
  */
 public final class AuraDetailView {
@@ -82,7 +82,7 @@ public final class AuraDetailView {
 		return ItemPage.build(host::goBack, host::openCoins, stage, null,
 				host.session() == null ? "Sign in to see it on your own skin" : "Drag to rotate  ·  scroll to zoom",
 				type.accent(), "Auras", StoreTiles.Rarity.of(type.itemId(), price), type.name(), type.description(),
-				java.util.List.of("Seen by every Velo Client player", "Your colour, size, speed and density"), settings, purchase);
+				java.util.List.of("Seen by every QRX_ Client player", "Your colour, size, speed and density"), settings, purchase);
 	}
 
 	/**
@@ -150,7 +150,7 @@ public final class AuraDetailView {
 			cells[i] = cell;
 			swatches.getChildren().add(cell);
 		}
-		// any colour: the picker after the swatches (stored as AuraEffects.custom(rgb) - other Velo players see it too)
+		// any colour: the picker after the swatches (stored as AuraEffects.custom(rgb) - other QRX_ players see it too)
 		javafx.scene.control.ColorPicker picker = new VeloColorPicker();
 		picker.getStyleClass().add("button");
 		picker.setPrefWidth(110);
@@ -172,7 +172,7 @@ public final class AuraDetailView {
 		swatches.getChildren().add(picker);
 		swatches.setAlignment(javafx.geometry.Pos.CENTER_LEFT);
 		mark.run();
-		Label note = new Label("Changes show in the game right away - other Velo players see your colour too.");
+		Label note = new Label("Changes show in the game right away - other QRX_ players see your colour too.");
 		note.getStyleClass().add("stage-hint");
 		note.setWrapText(true);
 		box.getChildren().addAll(colourLabel, swatches, note);

@@ -209,7 +209,7 @@ public final class YtDlp {
 				binary = Path.of(forced);   // dev/test runs
 				return binary;
 			}
-			// Always Velo's own, current copy: YouTube changes every few weeks and a yt-dlp from the PATH is often months
+			// Always QRX_'s own, current copy: YouTube changes every few weeks and a yt-dlp from the PATH is often months
 			// old (an 8-month-old one got 403 on every audio stream, 2026-11-15). The PATH one is only a last resort.
 			if (Files.isExecutable(bundled()) && works(bundled().toString())) {
 				binary = bundled();
@@ -232,7 +232,7 @@ public final class YtDlp {
 		}
 	}
 
-	/** Updates Velo's yt-dlp in the background when it's older than 3 days (once per session). */
+	/** Updates QRX_'s yt-dlp in the background when it's older than 3 days (once per session). */
 	private static void refreshIfOld() {
 		try {
 			long age = System.currentTimeMillis() - Files.getLastModifiedTime(bundled()).toMillis();

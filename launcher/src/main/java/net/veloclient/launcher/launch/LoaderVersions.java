@@ -17,13 +17,13 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * The Fabric Loader a profile runs. By default the one Velo is tested with ({@link GameVersion#fabricLoaderVersion()});
+ * The Fabric Loader a profile runs. By default the one QRX_ is tested with ({@link GameVersion#fabricLoaderVersion()});
  * a profile can pick another (a mod that wants a newer loader...), kept in {@code fabric-loader.txt} next to the
  * profile so the profile format stays as it is.
  */
 public final class LoaderVersions {
 
-	/** Velo Client's own fabric.mod.json needs at least this. */
+	/** QRX_ Client's own fabric.mod.json needs at least this. */
 	public static final String MINIMUM = "0.19.3";
 
 	private static final HttpClient CLIENT = HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(15)).build();
@@ -55,7 +55,7 @@ public final class LoaderVersions {
 		return version.fabricLoaderVersion();
 	}
 
-	/** Picks a loader for the profile; null (or the default) goes back to Velo's tested one. */
+	/** Picks a loader for the profile; null (or the default) goes back to QRX_'s tested one. */
 	public static void set(String instanceId, GameVersion version, String loader) throws IOException {
 		Path f = file(instanceId);
 		if (loader == null || loader.equals(version.fabricLoaderVersion())) {
@@ -67,7 +67,7 @@ public final class LoaderVersions {
 	}
 
 	/**
-	 * The loader to launch with: the profile's own pick if it has one; otherwise Velo's tested build - unless a mod needs
+	 * The loader to launch with: the profile's own pick if it has one; otherwise QRX_'s tested build - unless a mod needs
 	 * a newer one, then the newest stable build every enabled mod accepts (remembered for the profile, so the Doctor
 	 * and the profile page show it). Falls back to the tested build when Fabric can't be reached.
 	 */
@@ -91,7 +91,7 @@ public final class LoaderVersions {
 		return chosen;
 	}
 
-	/** Every loader Fabric offers for {@code mcVersion} that Velo runs on, newest first. */
+	/** Every loader Fabric offers for {@code mcVersion} that QRX_ runs on, newest first. */
 	public static List<Build> available(String mcVersion) throws IOException {
 		String url = "https://meta.fabricmc.net/v2/versions/loader/" + mcVersion;
 		for (GameVersion v : GameVersion.values()) {

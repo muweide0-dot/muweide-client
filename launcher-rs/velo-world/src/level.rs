@@ -1,4 +1,4 @@
-//! Mirrors `Level`: a place you can be in Velo World. Rows grow downwards.
+//! Mirrors `Level`: a place you can be in QRX_ World. Rows grow downwards.
 
 use crate::jmap::JMap;
 

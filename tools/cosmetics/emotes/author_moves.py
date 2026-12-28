@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Velo's hand-keyed emotes with elbows and knees - see move_kit.py for the channels and how keys are played.
+"""QRX_'s hand-keyed emotes with elbows and knees - see move_kit.py for the channels and how keys are played.
 
 Every emote is a function of the music's beat (seconds; one-shots ignore it) returning a move_kit.Move; MOVES maps the
 emote id to it and emote_specs.py names them with move("<id>"). Check them with move_preview.py.

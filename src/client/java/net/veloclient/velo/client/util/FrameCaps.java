@@ -1,6 +1,6 @@
 package net.veloclient.velo.client.util;
 
-/** Velo's rules on top of vanilla's frame limit (FrameCapMixin), shared by every version's hook. */
+/** QRX_'s rules on top of vanilla's frame limit (FrameCapMixin), shared by every version's hook. */
 public final class FrameCaps {
 
 	private FrameCaps() {

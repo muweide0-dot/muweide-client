@@ -1,7 +1,7 @@
 package net.veloclient.velo.client.modules.performance;
 
 /**
- * Velo Turbo - big item models kept on the GPU. Servers give items detailed 3D models through their resource packs; on
+ * QRX_ Turbo - big item models kept on the GPU. Servers give items detailed 3D models through their resource packs; on
  * LuckySMP's spawn (2026-11-21) the off-hand item many players carry has ~800 quads, and 3,000-10,000 item quads were
  * transformed, written and uploaded again every single frame - 15% of the frame for items, plus most of the 13% upload.
  *
@@ -439,7 +439,7 @@ public final class GpuHeldMeshes {
 			}
 			try (var data = builder.buildOrThrow()) {
 				Mesh mesh = new Mesh();
-				mesh.vertices = com.mojang.blaze3d.systems.RenderSystem.getDevice().createBuffer(() -> "Velo held mesh",
+				mesh.vertices = com.mojang.blaze3d.systems.RenderSystem.getDevice().createBuffer(() -> "QRX_ held mesh",
 						com.mojang.blaze3d.buffers.GpuBuffer.USAGE_VERTEX, data.vertexBuffer());
 				mesh.parts = parts.toArray(new Part[0]);
 				return mesh;
@@ -460,7 +460,7 @@ public final class GpuHeldMeshes {
 			long now = System.nanoTime();
 			if (now - lastLog > 10_000_000_000L) {
 				lastLog = now;
-				net.veloclient.velo.VeloClient.LOGGER.info("Velo GPU item meshes: {} draws, {} meshes built, {} kept, failed {}", drawn, built, MESHES.size(), failed);
+				net.veloclient.velo.VeloClient.LOGGER.info("QRX_ GPU item meshes: {} draws, {} meshes built, {} kept, failed {}", drawn, built, MESHES.size(), failed);
 				drawn = 0;
 				built = 0;
 			}
@@ -615,7 +615,7 @@ public final class GpuHeldMeshes {
 						if (pass != null) {
 							pass.close();
 						}
-						pass = encoder.createRenderPass(() -> "Velo held outlines", target.getColorTextureView(), java.util.Optional.empty(),
+						pass = encoder.createRenderPass(() -> "QRX_ held outlines", target.getColorTextureView(), java.util.Optional.empty(),
 								target.useDepth ? target.getDepthTextureView() : null, java.util.OptionalDouble.empty());
 						if (prepared.scissorState().enabled()) {
 							var s = prepared.scissorState();
@@ -780,7 +780,7 @@ public final class GpuHeldMeshes {
 						if (pass != null) {
 							pass.close();
 						}
-						pass = encoder.createRenderPass(() -> "Velo held meshes", target.getColorTextureView(), java.util.Optional.empty(),
+						pass = encoder.createRenderPass(() -> "QRX_ held meshes", target.getColorTextureView(), java.util.Optional.empty(),
 								target.useDepth ? target.getDepthTextureView() : null, java.util.OptionalDouble.empty());
 						pass.setPipeline(pipeline);
 						com.mojang.blaze3d.systems.RenderSystem.bindDefaultUniforms(pass);
@@ -832,7 +832,7 @@ public final class GpuHeldMeshes {
 			}
 			INDEX_UPLOAD.invalidate();
 			long size = Math.max(64 * 1024, Long.highestOneBit(Math.max(1, bytes - 1)) << 1);
-			sortedIndices = com.mojang.blaze3d.systems.RenderSystem.getDevice().createBuffer(() -> "Velo held mesh order",
+			sortedIndices = com.mojang.blaze3d.systems.RenderSystem.getDevice().createBuffer(() -> "QRX_ held mesh order",
 					com.mojang.blaze3d.buffers.GpuBuffer.USAGE_INDEX | com.mojang.blaze3d.buffers.GpuBuffer.USAGE_COPY_DST, size);
 		}
 		if (indexBytes == null || indexBytes.capacity() < bytes) {
@@ -1047,7 +1047,7 @@ public final class GpuHeldMeshes {
 			}
 			packShaders = replaced;
 			if (replaced) {
-				net.veloclient.velo.VeloClient.LOGGER.info("Velo GPU item meshes: a resource pack replaces core/item - items stay on the normal path");
+				net.veloclient.velo.VeloClient.LOGGER.info("QRX_ GPU item meshes: a resource pack replaces core/item - items stay on the normal path");
 			}
 		}
 		return packShaders;
@@ -1080,7 +1080,7 @@ public final class GpuHeldMeshes {
 		if (!failed) {
 			failed = true;
 			net.veloclient.velo.client.report.SessionEvents.gpuFailed("item meshes", t);
-			net.veloclient.velo.VeloClient.LOGGER.error("Velo GPU item meshes failed - back to the normal path for this session", t);
+			net.veloclient.velo.VeloClient.LOGGER.error("QRX_ GPU item meshes failed - back to the normal path for this session", t);
 		}
 	}
 	public static boolean supported() {
@@ -1253,7 +1253,7 @@ public final class GpuHeldMeshes {
 				mesh.quads = n;
 				mesh.order = order;
 				mesh.sorted = seeThrough(quads, tints);
-				mesh.vertices = com.mojang.blaze3d.systems.RenderSystem.getDevice().createBuffer(() -> "Velo held mesh",
+				mesh.vertices = com.mojang.blaze3d.systems.RenderSystem.getDevice().createBuffer(() -> "QRX_ held mesh",
 						com.mojang.blaze3d.buffers.GpuBuffer.USAGE_VERTEX, done.getBuffer());
 				return mesh;
 			}
@@ -1265,7 +1265,7 @@ public final class GpuHeldMeshes {
 	public static void flushAll() {
 		if (STATS && System.nanoTime() - lastStats > 5_000_000_000L) {
 			lastStats = System.nanoTime();
-			net.veloclient.velo.VeloClient.LOGGER.info("Velo GPU item meshes: {} draws, {} meshes built, {} kept", drawn, built, MESHES.size());
+			net.veloclient.velo.VeloClient.LOGGER.info("QRX_ GPU item meshes: {} draws, {} meshes built, {} kept", drawn, built, MESHES.size());
 			drawn = 0;
 		}
 		if (PENDING.isEmpty()) {
@@ -1337,7 +1337,7 @@ public final class GpuHeldMeshes {
 					var phases = ((net.veloclient.velo.client.mixin.TurboEntityPhasesAccessor) (Object) layer).velo$phases();
 					var target = ((net.veloclient.velo.client.mixin.TurboEntityTargetAccessor) (Object) phases).velo$target().get();
 					*///?}
-					pass = encoder.createRenderPass(() -> "Velo held meshes", target.getColorAttachmentView(), java.util.OptionalInt.empty(),
+					pass = encoder.createRenderPass(() -> "QRX_ held meshes", target.getColorAttachmentView(), java.util.OptionalInt.empty(),
 							target.useDepthAttachment ? target.getDepthAttachmentView() : null, java.util.OptionalDouble.empty());
 					pass.setPipeline(pipeline());
 					com.mojang.blaze3d.systems.RenderSystem.bindDefaultUniforms(pass);
@@ -1418,7 +1418,7 @@ public final class GpuHeldMeshes {
 			}
 			INDEX_UPLOAD.invalidate();
 			int size = (int) Math.max(64 * 1024, Long.highestOneBit(bytes) << 1);
-			indexBuffer = com.mojang.blaze3d.systems.RenderSystem.getDevice().createBuffer(() -> "Velo held mesh order",
+			indexBuffer = com.mojang.blaze3d.systems.RenderSystem.getDevice().createBuffer(() -> "QRX_ held mesh order",
 					com.mojang.blaze3d.buffers.GpuBuffer.USAGE_INDEX | com.mojang.blaze3d.buffers.GpuBuffer.USAGE_COPY_DST, size);
 			indexBytes = org.lwjgl.system.MemoryUtil.memAlloc(size);
 		}
@@ -1530,7 +1530,7 @@ public final class GpuHeldMeshes {
 		if (!failed) {
 			failed = true;
 			net.veloclient.velo.client.report.SessionEvents.gpuFailed("item meshes", t);
-			net.veloclient.velo.VeloClient.LOGGER.error("Velo GPU item meshes failed - back to the normal path for this session", t);
+			net.veloclient.velo.VeloClient.LOGGER.error("QRX_ GPU item meshes failed - back to the normal path for this session", t);
 		}
 	}
 	//?} else if >=26.1 && <26.2 {
@@ -1690,7 +1690,7 @@ public final class GpuHeldMeshes {
 				mesh.quads = n;
 				mesh.order = order;
 				mesh.straight = QuadOrder.straight(n);
-				mesh.vertices = com.mojang.blaze3d.systems.RenderSystem.getDevice().createBuffer(() -> "Velo held mesh",
+				mesh.vertices = com.mojang.blaze3d.systems.RenderSystem.getDevice().createBuffer(() -> "QRX_ held mesh",
 						com.mojang.blaze3d.buffers.GpuBuffer.USAGE_VERTEX, done.vertexBuffer());
 				return mesh;
 			}
@@ -1702,7 +1702,7 @@ public final class GpuHeldMeshes {
 	public static void flushAll() {
 		if (STATS && System.nanoTime() - lastStats > 5_000_000_000L) {
 			lastStats = System.nanoTime();
-			net.veloclient.velo.VeloClient.LOGGER.info("Velo GPU item meshes: {} draws, {} meshes built, {} kept", drawn, built, MESHES.size());
+			net.veloclient.velo.VeloClient.LOGGER.info("QRX_ GPU item meshes: {} draws, {} meshes built, {} kept", drawn, built, MESHES.size());
 			drawn = 0;
 		}
 		if (PENDING.isEmpty()) {
@@ -1749,7 +1749,7 @@ public final class GpuHeldMeshes {
 					var textures = setup.getTextures();
 					var target = type.outputTarget().getRenderTarget();
 					var pipeline = pipeline(d.mesh.translucent);
-					pass = encoder.createRenderPass(() -> "Velo held meshes", target.getColorTextureView(), java.util.OptionalInt.empty(),
+					pass = encoder.createRenderPass(() -> "QRX_ held meshes", target.getColorTextureView(), java.util.OptionalInt.empty(),
 							target.useDepth ? target.getDepthTextureView() : null, java.util.OptionalDouble.empty());
 					pass.setPipeline(pipeline);
 					com.mojang.blaze3d.systems.RenderSystem.bindDefaultUniforms(pass);
@@ -1786,7 +1786,7 @@ public final class GpuHeldMeshes {
 			}
 			INDEX_UPLOAD.invalidate();
 			int size = (int) Math.max(64 * 1024, Long.highestOneBit(bytes) << 1);
-			indexBuffer = com.mojang.blaze3d.systems.RenderSystem.getDevice().createBuffer(() -> "Velo held mesh order",
+			indexBuffer = com.mojang.blaze3d.systems.RenderSystem.getDevice().createBuffer(() -> "QRX_ held mesh order",
 					com.mojang.blaze3d.buffers.GpuBuffer.USAGE_INDEX | com.mojang.blaze3d.buffers.GpuBuffer.USAGE_COPY_DST, size);
 			indexBytes = org.lwjgl.system.MemoryUtil.memAlloc(size);
 		}
@@ -1894,7 +1894,7 @@ public final class GpuHeldMeshes {
 		if (!failed) {
 			failed = true;
 			net.veloclient.velo.client.report.SessionEvents.gpuFailed("item meshes", t);
-			net.veloclient.velo.VeloClient.LOGGER.error("Velo GPU item meshes failed - back to the normal path for this session", t);
+			net.veloclient.velo.VeloClient.LOGGER.error("QRX_ GPU item meshes failed - back to the normal path for this session", t);
 		}
 	}
 	*///?} else if >=26.3 && <26.4 {
@@ -2096,7 +2096,7 @@ public final class GpuHeldMeshes {
 				Mesh mesh = new Mesh();
 				mesh.type = type;
 				mesh.quads = n;
-				mesh.vertices = com.mojang.blaze3d.systems.RenderSystem.getDevice().createBuffer(() -> "Velo held mesh",
+				mesh.vertices = com.mojang.blaze3d.systems.RenderSystem.getDevice().createBuffer(() -> "QRX_ held mesh",
 						com.mojang.renderpearl.api.buffers.GpuBuffer.USAGE_VERTEX, made.vertexBuffer());
 				return mesh;
 			}
@@ -2150,7 +2150,7 @@ public final class GpuHeldMeshes {
 		recycle();
 		if (STATS && System.nanoTime() - lastStats > 5_000_000_000L) {
 			lastStats = System.nanoTime();
-			net.veloclient.velo.VeloClient.LOGGER.info("Velo GPU item meshes: {} draws, {} meshes built, {} kept", drawn, built, MESHES.size());
+			net.veloclient.velo.VeloClient.LOGGER.info("QRX_ GPU item meshes: {} draws, {} meshes built, {} kept", drawn, built, MESHES.size());
 			drawn = 0;
 		}
 	}
@@ -2238,7 +2238,7 @@ public final class GpuHeldMeshes {
 		if (!failed) {
 			failed = true;
 			net.veloclient.velo.client.report.SessionEvents.gpuFailed("item meshes", t);
-			net.veloclient.velo.VeloClient.LOGGER.error("Velo GPU item meshes failed - back to the normal path for this session", t);
+			net.veloclient.velo.VeloClient.LOGGER.error("QRX_ GPU item meshes failed - back to the normal path for this session", t);
 		}
 	}
 	*///?} else if >=26.4 {
@@ -2440,7 +2440,7 @@ public final class GpuHeldMeshes {
 				Mesh mesh = new Mesh();
 				mesh.type = type;
 				mesh.quads = n;
-				mesh.vertices = com.mojang.blaze3d.systems.RenderSystem.getDevice().createBuffer(() -> "Velo held mesh",
+				mesh.vertices = com.mojang.blaze3d.systems.RenderSystem.getDevice().createBuffer(() -> "QRX_ held mesh",
 						com.mojang.renderpearl.api.buffers.GpuBuffer.USAGE_VERTEX, made.vertexBuffer());
 				return mesh;
 			}
@@ -2490,7 +2490,7 @@ public final class GpuHeldMeshes {
 		recycle();
 		if (STATS && System.nanoTime() - lastStats > 5_000_000_000L) {
 			lastStats = System.nanoTime();
-			net.veloclient.velo.VeloClient.LOGGER.info("Velo GPU item meshes: {} draws, {} meshes built, {} kept", drawn, built, MESHES.size());
+			net.veloclient.velo.VeloClient.LOGGER.info("QRX_ GPU item meshes: {} draws, {} meshes built, {} kept", drawn, built, MESHES.size());
 			drawn = 0;
 		}
 	}
@@ -2578,7 +2578,7 @@ public final class GpuHeldMeshes {
 		if (!failed) {
 			failed = true;
 			net.veloclient.velo.client.report.SessionEvents.gpuFailed("item meshes", t);
-			net.veloclient.velo.VeloClient.LOGGER.error("Velo GPU item meshes failed - back to the normal path for this session", t);
+			net.veloclient.velo.VeloClient.LOGGER.error("QRX_ GPU item meshes failed - back to the normal path for this session", t);
 		}
 	}
 	*///?} else {

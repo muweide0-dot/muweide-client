@@ -34,7 +34,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public abstract class GameRendererFovMixin {
 
 	// 1.21.1's getFov returns a double: a CallbackInfoReturnable<Float> handler compiles, but getReturnValueF() then
-	// throws ClassCastException (Double -> Float) the moment zoom is held (VELO-274).
+	// throws ClassCastException (Double -> Float) the moment zoom is held (QRX_-274).
 	@Inject(method = "getFov", at = @At("RETURN"), cancellable = true)
 	private void velo$applyZoom(Camera camera, float tickProgress, boolean changingFov, CallbackInfoReturnable<Double> cir) {
 		if (changingFov && ZoomModule.isOverrideActive()) {

@@ -20,7 +20,7 @@ out vec4 v_VeloTint;
 out float v_VeloLava;
 out float v_VeloEmissive;
 out vec2 v_VeloFlow;
-// Velo's light of an axis-aligned face, worked out per vertex (rgb light, a: sunlight share); a < 0: the fragment
+// QRX_'s light of an axis-aligned face, worked out per vertex (rgb light, a: sunlight share); a < 0: the fragment
 // shader lights it (plants and other quads that aren't axis-aligned, or meshes without face codes)
 out vec4 v_VeloShade;
 

@@ -5,7 +5,7 @@ import net.veloclient.velo.client.network.SocialClient;
 
 import java.util.concurrent.CompletableFuture;
 
-/** Voice mutes (kept on the Velo server, so they hold in every party and in the launcher) and voice reports. */
+/** Voice mutes (kept on the QRX_ server, so they hold in every party and in the launcher) and voice reports. */
 public final class VoiceModeration {
 
 	private VoiceModeration() {

@@ -10,7 +10,7 @@ import java.util.regex.Pattern;
 import org.lwjgl.util.shaderc.Shaderc;
 
 /**
- * Offline check of the Velo Shaders pack (26.2): resolves #moj_import like the game (the pack's includes first, then
+ * Offline check of the QRX_ Shaders pack (26.2): resolves #moj_import like the game (the pack's includes first, then
  * the vanilla / Sodium ones extracted to a folder) and compiles with the game's shaderc options (Vulkan 1.2 target,
  * auto-bound uniforms, auto-mapped locations). Sodium's terrain shaders get the defines Sodium sets for each pass.
  *

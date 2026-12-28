@@ -1,7 +1,7 @@
 package net.veloclient.server;
 
 /**
- * The OG badge: a thank-you for everyone who got Velo in its first two weeks (owner, 2026-11-07). Eligible = the
+ * The OG badge: a thank-you for everyone who got QRX_ in its first two weeks (owner, 2026-11-07). Eligible = the
  * account's first sign-in ({@link StatsService#firstSeen}) is before the cutoff - by default the end of 14 November
  * 2026 in Berlin, two weeks after the public 1.0 launch on 1 November. {@code VELO_OG_CUTOFF} (epoch millis) moves it.
  * Opt-in: the badge only changes for others once the player switches to OG (game heartbeat, see SessionRegistry).

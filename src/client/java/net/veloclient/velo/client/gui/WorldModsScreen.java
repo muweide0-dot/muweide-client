@@ -78,7 +78,7 @@ public final class WorldModsScreen extends VeloWindow {
 		}
 		boolean canRelaunch = WorldMods.launchedByVelo();
 		if (!canRelaunch) {
-			MenuKit.text(context, this.textRenderer, MenuKit.fit(this.textRenderer, MenuKit.small("START VELO CLIENT FROM THE VELO LAUNCHER TO RELAUNCH WITH THEM"),
+			MenuKit.text(context, this.textRenderer, MenuKit.fit(this.textRenderer, MenuKit.small("START QRX_ CLIENT FROM THE QRX_ LAUNCHER TO RELAUNCH WITH THEM"),
 					w), x, listBottom + 2, MenuKit.TEXT_3);
 		}
 		if (!status.isEmpty()) {

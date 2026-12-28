@@ -11,7 +11,7 @@ import net.veloclient.velo.client.gui.HudEditScreen;
 import net.veloclient.velo.client.gui.ModMenuScreen;
 import net.veloclient.velo.client.gui.window.VeloWindow;
 
-/** Registers Velo Client's global keybinds. Default panel key is Right Shift, matching section 5. */
+/** Registers QRX_ Client's global keybinds. Default panel key is Right Shift, matching section 5. */
 public final class VeloKeybinds {
 
 	/**

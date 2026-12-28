@@ -12,7 +12,7 @@ use std::cell::Cell;
 use std::rc::Rc;
 use velo_ui::prelude::*;
 
-pub const SITE: &str = "https://velo-client.com";
+pub const SITE: &str = "https://qrx.invalid";
 
 /// `LauncherApp.showReferrals`.
 pub fn show(app: &Rc<App>, ui: &mut Ui) {
@@ -114,7 +114,7 @@ fn page(ui: &mut Ui, data: &Value, content: NodeId) -> Vec<NodeId> {
     let share = parts::button_icon(ui, "share", "Copy invite message", Kind::Plain, |_| {});
     ui.on_action(share, move |ui, _| {
         ui.set_clipboard_text(&format!(
-            "Play with me on Velo Client! Enter my code {c} in the launcher and you get {friend_coins} Velo Coins: {SITE}"
+            "Play with me on QRX_ Client! Enter my code {c} in the launcher and you get {friend_coins} QRX_ Coins: {SITE}"
         ));
         toasts::show(ui, share, "check", "#3DDC97", "Invite message copied - paste it anywhere");
     });

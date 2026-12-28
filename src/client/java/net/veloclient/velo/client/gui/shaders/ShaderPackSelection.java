@@ -39,7 +39,7 @@ public final class ShaderPackSelection {
 		return ModuleRegistry.get(MODULE_ID);
 	}
 
-	/** True where Velo can run packs itself and no other shader mod owns them. */
+	/** True where QRX_ can run packs itself and no other shader mod owns them. */
 	public static boolean available() {
 		return module().isPresent() && !net.fabricmc.loader.api.FabricLoader.getInstance().isModLoaded("iris");
 	}

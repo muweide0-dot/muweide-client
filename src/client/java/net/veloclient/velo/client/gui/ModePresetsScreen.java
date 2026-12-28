@@ -16,7 +16,7 @@ import net.veloclient.velo.profile.VeloProfileManager;
 import java.util.ArrayList;
 import java.util.List;
 
-/** Picks which Velo profile each game mode loads (Game Mode Presets module). Click a row to cycle through your profiles. */
+/** Picks which QRX_ profile each game mode loads (Game Mode Presets module). Click a row to cycle through your profiles. */
 public final class ModePresetsScreen extends VeloWindow {
 
 	private static final ServerPacks.Mode[] MODES = {ServerPacks.Mode.BEDWARS, ServerPacks.Mode.SKYWARS, ServerPacks.Mode.DUELS,

@@ -3,7 +3,7 @@ package net.veloclient.velo.client.mixin;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.gen.Accessor;
 
-/** A particle's position (protected in vanilla), for Velo's allocation-free particle hooks. */
+/** A particle's position (protected in vanilla), for QRX_'s allocation-free particle hooks. */
 @Mixin(net.minecraft.client.particle.Particle.class)
 public interface ParticlePosAccessor {
 

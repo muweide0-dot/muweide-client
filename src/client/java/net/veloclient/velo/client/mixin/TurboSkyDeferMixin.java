@@ -16,7 +16,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 *///?}
 
 /**
- * Velo Turbo deferred sky, frame side (see {@link net.veloclient.velo.client.modules.performance.DeferredSky}): the
+ * QRX_ Turbo deferred sky, frame side (see {@link net.veloclient.velo.client.modules.performance.DeferredSky}): the
  * overworld sky pass keeps its place in the frame graph but does nothing; its work runs inside the main pass right
  * after the solid entities, before the translucent features and translucent terrain.
  */

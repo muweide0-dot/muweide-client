@@ -9,7 +9,7 @@ import org.spongepowered.asm.mixin.injection.At;
 //?}
 
 /**
- * Velo Turbo (TurboHudVignetteMixin for the OpenGL versions): the vignette is a full-screen quad blended as
+ * QRX_ Turbo (TurboHudVignetteMixin for the OpenGL versions): the vignette is a full-screen quad blended as
  * dst * (1 - texture * color); in daylight its color fades to black and the quad multiplies every pixel by one - a
  * full-screen pass for nothing. A pure black color (no world-border tint) skips the draw; at night it draws as always.
  */

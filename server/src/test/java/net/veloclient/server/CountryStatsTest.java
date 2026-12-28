@@ -104,7 +104,7 @@ class CountryStatsTest {
 		assertEquals(1L, de.get("new30"), "first seen today = new");
 		assertEquals(1L, byCountry.get("US").get("today"));
 		assertEquals(1L, byCountry.get("NL").get("web30"));
-		assertEquals(0L, byCountry.get("NL").get("new30"), "web visitors without a Velo sign-in aren't new players");
+		assertEquals(0L, byCountry.get("NL").get("new30"), "web visitors without a QRX_ sign-in aren't new players");
 		assertEquals(1L, byCountry.get(StatsService.UNKNOWN_COUNTRY).get("today"));
 
 		// No address, no uuid in the country tables.

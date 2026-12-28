@@ -1,7 +1,7 @@
 package net.veloclient.velo.client.gui.window;
 
 /**
- * A page of the one-window Velo menu (dev build, {@link net.veloclient.velo.client.Preview#ON}): every page shares the
+ * A page of the one-window QRX_ menu (dev build, {@link net.veloclient.velo.client.Preview#ON}): every page shares the
  * same frame and the icon rail on the left ({@link MenuShell}); switching pages only swaps what's inside.
  */
 public interface MenuPage {

@@ -8,13 +8,13 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * Velo+ (the subscription):
+ * QRX_+ (the subscription):
  * <ul>
  * <li>{@code GET /v1/plus/status}, {@code POST /v1/plus/checkout} - signed in</li>
  * <li>{@code GET /v1/plus/token} - a signed proof of membership for the game (members and Addons players)</li>
  * <li>{@code GET /v1/plus/addons}, {@code GET /v1/plus/addons/file?mc=} - the Addons jars, only for players the owner
  * gave them to (everyone else gets a plain 404, as if the route didn't exist)</li>
- * <li>{@code POST /v1/admin/addons?mc=&version=} - upload a jar ({@code X-Velo-Admin-Token})</li>
+ * <li>{@code POST /v1/admin/addons?mc=&version=} - upload a jar ({@code X-QRX_-Admin-Token})</li>
  * <li>{@code POST /v1/admin/store/plus}, {@code POST /v1/admin/store/addons}, {@code GET /v1/admin/discord/links} - owner / bot</li>
  * </ul>
  */
@@ -99,11 +99,11 @@ final class PlusRoutes {
 			boolean plusMember = store.isPlus(s.uuid());
 			boolean addonAccess = store.hasAddons(s.uuid());
 			if (!plusMember && !addonAccess) {
-				JsonHttp.writeError(ex, 403, "Velo+ is required");
+				JsonHttp.writeError(ex, 403, "QRX_+ is required");
 				return;
 			}
 			if (!tokens.enabled()) {
-				JsonHttp.writeError(ex, 503, "Velo+ tokens aren't set up on this server (VELO_PLUS_SIGNING_KEY)");
+				JsonHttp.writeError(ex, 503, "QRX_+ tokens aren't set up on this server (VELO_PLUS_SIGNING_KEY)");
 				return;
 			}
 			if (!allow(ex, s, "plus-token", TOKEN_LIMIT, audit)) {
@@ -165,13 +165,13 @@ final class PlusRoutes {
 				JsonHttp.writeError(ex, 503, e.getMessage());
 			}
 		});
-		// Owner (a session) gives or ends Velo+; a negative or zero number of days ends it.
+		// Owner (a session) gives or ends QRX_+; a negative or zero number of days ends it.
 		route(server, registry, "/v1/admin/store/plus", "POST", (ex, s) -> {
 			GrantRequest r = JsonHttp.readBody(ex, GrantRequest.class);
 			JsonHttp.writeJson(ex, 200, r.forever() ? store.adminPlusForever(s.uuid(), s.username(), r.target())
 					: store.adminPlus(s.uuid(), s.username(), r.target(), r.days()));
 		});
-		// Owner gives or takes away the Addons (independent of Velo+).
+		// Owner gives or takes away the Addons (independent of QRX_+).
 		route(server, registry, "/v1/admin/store/addons", "POST", (ex, s) -> {
 			AddonGrantRequest r = JsonHttp.readBody(ex, AddonGrantRequest.class);
 			JsonHttp.writeJson(ex, 200, store.adminAddons(s.uuid(), s.username(), r.target(), r.granted()));
@@ -210,7 +210,7 @@ final class PlusRoutes {
 	/** Admin token only (the bot and the release tools). */
 	private static void admin(HttpServer server, String adminToken, String path, Admin handler) {
 		server.createContext(path, exchange -> VeloServerApp.handle(exchange, exchange.getRequestMethod(), ex -> {
-			String header = ex.getRequestHeaders().getFirst("X-Velo-Admin-Token");
+			String header = ex.getRequestHeaders().getFirst("X-QRX_-Admin-Token");
 			if (adminToken == null || header == null || !java.security.MessageDigest.isEqual(
 					adminToken.getBytes(java.nio.charset.StandardCharsets.UTF_8), header.getBytes(java.nio.charset.StandardCharsets.UTF_8))) {
 				JsonHttp.writeError(ex, 403, "Forbidden");

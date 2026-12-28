@@ -1,5 +1,5 @@
 /*
- * Velo Bridge owner panel. Login: the one-time code in the URL hash (from /velobridge panel) becomes a 12 h session.
+ * QRX_ Bridge owner panel. Login: the one-time code in the URL hash (from /velobridge panel) becomes a 12 h session.
  * The page edits a copy of the server's config.yml (as JSON) and saves it; the plugin picks it up on its next sync
  * (every 5 s while the panel is open) and acknowledges - the save bar shows when it landed.
  */
@@ -10,7 +10,7 @@
 	const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 	const clone = (o) => JSON.parse(JSON.stringify(o ?? {}));
 	const fmt = (n) => Number(n || 0).toLocaleString("en-US");
-	const ICON = (id) => `https://velo-client.com/v2/item/${encodeURIComponent(String(id || "").replace(/^minecraft:/, ""))}.png`;
+	const ICON = (id) => `https://qrx.invalid/v2/item/${encodeURIComponent(String(id || "").replace(/^minecraft:/, ""))}.png`;
 	const SVG_X = '<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>';
 	const SVG_UP = '<svg viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"/></svg>';
 	const SVG_DOWN = '<svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>';
@@ -452,26 +452,26 @@
 			const share = live.online ? Math.round((live.velo / live.online) * 100) : 0;
 			const heat = heatmap(ov.week || []);
 			return `<div class="head"><div><span class="kicker">Live · ${esc(live.software || "")} ${esc(live.minecraft || "")}</span><h2>${esc(ov.name || "Your server")}</h2>
-				<p>${ov.online ? "Your server is connected." : "Your server hasn't synced for a few minutes - numbers below are from " + ago(ov.lastSync) + "."} Velo Bridge ${esc(live.plugin || "")}.</p></div></div>
+				<p>${ov.online ? "Your server is connected." : "Your server hasn't synced for a few minutes - numbers below are from " + ago(ov.lastSync) + "."} QRX_ Bridge ${esc(live.plugin || "")}.</p></div></div>
 			<div class="grid">
 				<div class="card c3 stat"><div class="label">Online now</div><div class="value">${fmt(live.online)}</div><div class="sub">of ${fmt(live.max)} slots</div></div>
-				<div class="card c3 stat"><div class="label">On Velo now</div><div class="value">${fmt(live.velo)}</div><div class="sub">${share}% of online players</div></div>
-				<div class="card c3 stat"><div class="label">Joins tracked</div><div class="value">${fmt(ov.totalJoins)}</div><div class="sub">${fmt(live.seen)} different Velo players ever</div></div>
+				<div class="card c3 stat"><div class="label">On QRX_ now</div><div class="value">${fmt(live.velo)}</div><div class="sub">${share}% of online players</div></div>
+				<div class="card c3 stat"><div class="label">Joins tracked</div><div class="value">${fmt(ov.totalJoins)}</div><div class="sub">${fmt(live.seen)} different QRX_ players ever</div></div>
 				<div class="card c3 stat"><div class="label">Mod detections</div><div class="value">${fmt((live.detections || []).length)}</div><div class="sub">recent joins with forbidden mods</div></div>
 				<div class="card c8"><div class="card-h"><h3>Players online</h3><div class="seg" id="range"><button data-r="24h" class="${ui.range === "24h" ? "on" : ""}">24 h</button><button data-r="30d" class="${ui.range === "30d" ? "on" : ""}">30 days</button></div></div><div id="line"></div></div>
-				<div class="card c4"><div class="card-h"><h3>Velo versions</h3><span class="kicker">online now</span></div>${barList(Object.entries(live.versions || {}), 8)}
+				<div class="card c4"><div class="card-h"><h3>QRX_ versions</h3><span class="kicker">online now</span></div>${barList(Object.entries(live.versions || {}), 8)}
 					<hr class="sep"><div class="card-h" style="margin-top:12px"><h3>Minecraft versions</h3></div>${barList(Object.entries(live.mcVersions || {}), 6)}</div>
 				<div class="card c7"><div class="card-h"><h3>When players join</h3><span class="kicker">${heat.best ? "busiest: " + heat.best : "last weeks"}</span></div>${heat.html}</div>
-				<div class="card c5"><div class="card-h"><h3>Velo modules in use</h3><span class="kicker">online now</span></div>${barList(Object.entries(live.modules || {}), 10)}</div>
+				<div class="card c5"><div class="card-h"><h3>QRX_ modules in use</h3><span class="kicker">online now</span></div>${barList(Object.entries(live.modules || {}), 10)}</div>
 				<div class="card"><div class="card-h"><h3>Recent joins</h3><span class="kicker">last ${(ov.joins || []).length}</span></div>${joinsTable((ov.joins || []).slice(0, 12))}</div>
 			</div>`;
 		},
 		players() {
 			const live = ov.live || {};
 			const mods = Object.entries(live.mods || {}).map(([k, v]) => [k.split("|")[1] || k, v]);
-			return `<div class="head"><div><span class="kicker">Velo players</span><h2>Players &amp; mods</h2><p>Velo reports each player's mod list when they join (players can switch that off). Mod lists are also written to <code>plugins/VeloBridge/mod-logs/</code>.</p></div></div>
+			return `<div class="head"><div><span class="kicker">QRX_ players</span><h2>Players &amp; mods</h2><p>QRX_ reports each player's mod list when they join (players can switch that off). Mod lists are also written to <code>plugins/VeloBridge/mod-logs/</code>.</p></div></div>
 			<div class="grid">
-				<div class="card c6"><div class="card-h"><h3>On Velo right now</h3><span class="kicker">${(live.players || []).length}</span></div>${(live.players || []).length ? `<div class="scroll-x"><table class="tbl"><tr><th>Player</th><th>Velo</th><th>Minecraft</th><th>Online for</th></tr>${live.players.map((p) => `<tr><td class="t">${esc(p.name)}</td><td>${esc(p.v)}</td><td>${esc(p.mc)}</td><td>${ago(p.since).replace(" ago", "")}</td></tr>`).join("")}</table></div>` : `<div class="empty">Nobody on Velo right now.</div>`}</div>
+				<div class="card c6"><div class="card-h"><h3>On QRX_ right now</h3><span class="kicker">${(live.players || []).length}</span></div>${(live.players || []).length ? `<div class="scroll-x"><table class="tbl"><tr><th>Player</th><th>QRX_</th><th>Minecraft</th><th>Online for</th></tr>${live.players.map((p) => `<tr><td class="t">${esc(p.name)}</td><td>${esc(p.v)}</td><td>${esc(p.mc)}</td><td>${ago(p.since).replace(" ago", "")}</td></tr>`).join("")}</table></div>` : `<div class="empty">Nobody on QRX_ right now.</div>`}</div>
 				<div class="card c6"><div class="card-h"><h3>Mod detections</h3><span class="kicker">forbidden mods at join</span></div>${(live.detections || []).length ? `<div class="scroll-x"><table class="tbl"><tr><th>Player</th><th>Detected</th><th>When</th></tr>${live.detections.map((d) => `<tr><td class="t">${esc(d.player)}</td><td><span class="pill bad">${esc(d.mods)}</span></td><td>${ago(d.t)}</td></tr>`).join("")}</table></div>` : `<div class="empty">No forbidden mods seen since the server started.</div>`}
 					<p class="note">Want a chat line for staff on each detection? Settings → Staff messages → <b>Mod detections</b>.</p></div>
 				<div class="card c6"><div class="card-h"><h3>Mods used</h3><span class="kicker">since server start</span></div>${barList(mods, 20)}</div>
@@ -484,22 +484,22 @@
 			return `<div class="head"><div><span class="kicker">config.yml</span><h2>Settings</h2><p>Everything in your config, by topic. Saving writes it to your server's config.yml (comments stay) and applies it right away.</p></div></div>
 			<div class="grid">
 			<div class="card c6"><div class="card-h"><h3>Your server</h3></div><div class="form">
-				${text("server.name", "Server name", "Shown on everything your server sends to Velo players (\"From …\").")}
+				${text("server.name", "Server name", "Shown on everything your server sends to QRX_ players (\"From …\").")}
 				${color("server.color", "Accent colour", "Toasts, countdowns, progress bars and menus.")}
 			</div></div>
 			<div class="card c6"><div class="card-h"><h3>Staff messages</h3><span class="kicker">permission velobridge.notify</span></div><div class="form">
 				${toggle("notify.on-detection", "Mod detections", "A chat line when someone joins with a forbidden mod.")}
-				${toggle("notify.on-join", "Every Velo join", "A chat line for every player joining with Velo.")}
+				${toggle("notify.on-join", "Every QRX_ join", "A chat line for every player joining with QRX_.")}
 				${toggle("notify.on-disabled-modules", "Switched-off modules", "When someone joins with modules you turned off.")}
 				${toggle("notify.log-joins", "Console line per join")}
-				${toggle("mod-log.enabled", "Mod log", "Write each Velo player's mods to mod-logs/ and show them here.", true)}
+				${toggle("mod-log.enabled", "Mod log", "Write each QRX_ player's mods to mod-logs/ and show them here.", true)}
 			</div></div>
 			<div class="card c6"><div class="card-h"><h3>Discord &amp; friends status</h3></div><div class="form">
 				${toggle("presence.enabled", "Server status in Discord", "", true)}
 				<div class="fgrid">${text("presence.details", "First line", "%server% %online% %max% %world%")}${text("presence.state", "Second line")}</div>
 			</div></div>
 			<div class="card c6"><div class="card-h"><h3>Welcome</h3></div><div class="form">
-				${toggle("welcome-toast.enabled", "Welcome card", "Shown once to each Velo player.")}
+				${toggle("welcome-toast.enabled", "Welcome card", "Shown once to each QRX_ player.")}
 				<div class="fgrid">${text("welcome-toast.title", "Title")}${text("welcome-toast.text", "Text")}</div>
 				${select("on-first-join-cutscene", "First-join cutscene", [["", "None"], ...Object.keys(get("cutscenes", {}) || {})], "Played for players new to the server.")}
 			</div></div>
@@ -514,15 +514,15 @@
 			</div></div>
 			<div class="card c6"><div class="card-h"><h3>Transfers</h3></div><div class="form">
 				${kv("transfer-targets", "Name", "Address", "Target", "lobby", "lobby.example.com:25565")}
-				<p class="note">Used by <code>/velobridge transfer</code>, menu actions <code>transfer:name</code> and the API. Velo warms up these connections.</p>
+				<p class="note">Used by <code>/velobridge transfer</code>, menu actions <code>transfer:name</code> and the API. QRX_ warms up these connections.</p>
 			</div></div>
 			<div class="card"><div class="card-h"><h3>Resource packs</h3><span class="kicker">downloaded before players join</span></div>
 				${rows("precache-packs", [["id", "Pack UUID"], ["url", "URL"], ["sha1", "SHA-1"]], "Pack", { id: "", url: "", sha1: "" })}</div>
-			<div class="card"><div class="card-h"><h3>Velo modules switched off here</h3><span class="kicker">${dis.size} off</span></div>
+			<div class="card"><div class="card-h"><h3>QRX_ modules switched off here</h3><span class="kicker">${dis.size} off</span></div>
 				<p class="note" style="margin:0 0 10px">Enforced while playing on your server; players see which ones you turned off.</p>
 				${mods.length ? `<input class="inp search" id="mod-search" placeholder="Search modules"><div class="check-grid" id="mod-grid">${mods.map((m) => `<label class="check" data-name="${esc((m.name + " " + m.id).toLowerCase())}"><input type="checkbox" data-mod="${esc(m.id)}" ${dis.has(m.id) ? "checked" : ""}><span>${esc(m.name)}<br><small class="mute">${esc(m.id)}</small></span></label>`).join("")}</div>` : chips("disabled-modules", "Module ids", "", "freelook")}</div>
 			<div class="card c6"><div class="card-h"><h3>Panel &amp; statistics</h3></div><div class="form">
-				${toggle("stats", "Velo partner statistics", "Anonymous numbers for the Velo partner list.", true)}
+				${toggle("stats", "QRX_ partner statistics", "Anonymous numbers for the QRX_ partner list.", true)}
 				<p class="note">Console actions in menus (<code>menus.allow-console-actions</code>) can only be switched on in the file on your server.</p>
 			</div></div>
 			</div>`;
@@ -532,7 +532,7 @@
 			const rp = new Set(get("mod-rules.recommend-presets", []) || []);
 			const preset = (kind, id, label, desc, on) => `<label class="check"><input type="checkbox" data-preset="${kind}" value="${id}" ${on ? "checked" : ""}><span><b>${esc(label)}</b><br><small class="mute">${esc(desc)}</small></span></label>`;
 			const cols = [["match", "Match", "select:id|modrinth|name"], ["value", "Value", "text", "freecam"], ["label", "Label", "text", "Freecam"]];
-			return `<div class="head"><div><span class="kicker">Mod hints</span><h2>Mod rules</h2><p>Velo checks mods on the player's PC and shows a hint - with one click to remove forbidden mods or add recommended ones (the game restarts and rejoins). Nothing is enforced, nobody gets kicked.</p></div></div>
+			return `<div class="head"><div><span class="kicker">Mod hints</span><h2>Mod rules</h2><p>QRX_ checks mods on the player's PC and shows a hint - with one click to remove forbidden mods or add recommended ones (the game restarts and rejoins). Nothing is enforced, nobody gets kicked.</p></div></div>
 			<div class="grid">
 				<div class="card c6"><div class="card-h"><h3>Not allowed</h3></div><div class="form">
 					<div class="check-grid">${preset("forbid", "cheat-clients", "Cheat clients", "Wurst, Meteor, LiquidBounce, Glazed…", fp.has("cheat-clients"))}${preset("forbid", "often-banned", "Often banned", "X-Ray, Freecam, Baritone, auto clickers…", fp.has("often-banned"))}${preset("forbid", "radar", "Radar", "Minimap entity radar", fp.has("radar"))}</div>
@@ -542,7 +542,7 @@
 				<div class="card c6"><div class="card-h"><h3>Recommended</h3></div><div class="form">
 					<div class="check-grid">${preset("recommend", "performance", "Performance", "Sodium, Lithium…", rp.has("performance"))}${preset("recommend", "voice-chat", "Voice chat", "Simple Voice Chat", rp.has("voice-chat"))}${preset("recommend", "emotes", "Emotes", "Emotecraft", rp.has("emotes"))}${preset("recommend", "shaders", "Shaders", "Iris + Sodium", rp.has("shaders"))}</div>
 					<p class="section-t">Your own</p>${rows("mod-rules.recommend", cols, "Recommendation", { match: "modrinth", value: "", label: "" })}
-					<p class="note">Players only see recommendations they don't have yet. Use <code>modrinth</code> so Velo can install them.</p>
+					<p class="note">Players only see recommendations they don't have yet. Use <code>modrinth</code> so QRX_ can install them.</p>
 				</div></div>
 			</div>`;
 		},
@@ -556,7 +556,7 @@
 
 	function joinsTable(joins) {
 		if (!joins.length) return `<div class="empty">No joins yet.</div>`;
-		return `<div class="scroll-x"><table class="tbl"><tr><th>Player</th><th>Client</th><th>Minecraft</th><th>When</th></tr>${joins.map((j) => `<tr><td class="t">${esc(j.name)} ${j.first ? '<span class="pill new">new</span>' : ""}</td><td>${j.version ? `<span class="pill velo">Velo ${esc(j.version)}</span>` : '<span class="mute">other</span>'}</td><td>${esc(j.minecraft || "")}</td><td>${ago(j.t)}</td></tr>`).join("")}</table></div>`;
+		return `<div class="scroll-x"><table class="tbl"><tr><th>Player</th><th>Client</th><th>Minecraft</th><th>When</th></tr>${joins.map((j) => `<tr><td class="t">${esc(j.name)} ${j.first ? '<span class="pill new">new</span>' : ""}</td><td>${j.version ? `<span class="pill velo">QRX_ ${esc(j.version)}</span>` : '<span class="mute">other</span>'}</td><td>${esc(j.minecraft || "")}</td><td>${ago(j.t)}</td></tr>`).join("")}</table></div>`;
 	}
 
 	// ---------------------------------------------------------------- menus
@@ -568,7 +568,7 @@
 		const m = ui.menu ? list[ui.menu] : null;
 		const p = `menus.list.${ui.menu}`;
 		const types = "button|entry|text|divider|input|toggle|slider";
-		return `<div class="head"><div><span class="kicker">Velo windows · chest menus for everyone else</span><h2>Menus</h2><p>Velo players get a real Velo window; players without Velo get a normal chest menu. Open one with its command, <code>/velomenu id</code>, an action <code>menu:id</code> or the API.</p></div></div>
+		return `<div class="head"><div><span class="kicker">QRX_ windows · chest menus for everyone else</span><h2>Menus</h2><p>QRX_ players get a real QRX_ window; players without QRX_ get a normal chest menu. Open one with its command, <code>/velomenu id</code>, an action <code>menu:id</code> or the API.</p></div></div>
 		<div class="split3">
 			<div class="card"><div class="list">${ids.map((id) => `<button data-pick-menu="${esc(id)}" class="${id === ui.menu ? "on" : ""}"><span>${esc(list[id]?.title || id)}</span><small>${esc(id)}</small></button>`).join("") || '<div class="empty">No menus yet.</div>'}</div>
 				<div class="list-add"><input class="inp mono" id="new-menu" placeholder="new-menu-id"><button class="btn btn-sm" id="add-menu" type="button">Add</button></div></div>
@@ -580,7 +580,7 @@
 				<div><button class="btn btn-sm" id="add-item" type="button">+ Item</button></div>
 				<p class="note">Actions: <code>command:/spawn</code> · <code>console:/give %player% diamond</code> · <code>menu:shop</code> · <code>close</code> · <code>message:Hi</code> · <code>server:lobby</code> · <code>transfer:lobby</code> · <code>cutscene:intro</code> · <code>sound:…</code> · <code>music:…</code>. Several: <code>command:/spawn ; close</code>. Field values: <code>{field-id}</code>.</p>
 			</div>
-			<div class="card"><div class="card-h"><h3>Preview</h3><span class="kicker">in Velo</span></div><div class="mc"><div id="menu-preview"></div></div></div>` : `<div class="card"><div class="empty">Add a menu on the left.</div></div>`}
+			<div class="card"><div class="card-h"><h3>Preview</h3><span class="kicker">in QRX_</span></div><div class="mc"><div id="menu-preview"></div></div></div>` : `<div class="card"><div class="empty">Add a menu on the left.</div></div>`}
 		</div>`;
 	}
 
@@ -675,7 +675,7 @@
 		const e = ui.hud ? hud[ui.hud] : null;
 		const p = `hud.${ui.hud}`;
 		const t = e?.type || "text";
-		return `<div class="head"><div><span class="kicker">Server HUD</span><h2>HUD elements</h2><p>Text, bars, timers and pictures in every Velo player's HUD - they move the stack in Velo's HUD editor. Placeholders: <code>%player%</code> <code>%health%</code> <code>%max_health%</code> <code>%food%</code> <code>%level%</code> <code>%online%</code> <code>%world%</code> … and PlaceholderAPI.</p></div></div>
+		return `<div class="head"><div><span class="kicker">Server HUD</span><h2>HUD elements</h2><p>Text, bars, timers and pictures in every QRX_ player's HUD - they move the stack in QRX_'s HUD editor. Placeholders: <code>%player%</code> <code>%health%</code> <code>%max_health%</code> <code>%food%</code> <code>%level%</code> <code>%online%</code> <code>%world%</code> … and PlaceholderAPI.</p></div></div>
 		<div class="split3">
 			<div class="card"><div class="list">${ids.map((id) => `<button data-pick-hud="${esc(id)}" class="${id === ui.hud ? "on" : ""}"><span>${esc(hud[id]?.title || id)}</span><small>${esc(hud[id]?.type || "text")}</small></button>`).join("") || '<div class="empty">No elements yet.</div>'}</div>
 				<div class="list-add"><input class="inp mono" id="new-hud" placeholder="element-id"><button class="btn btn-sm" id="add-hud" type="button">Add</button></div></div>
@@ -751,7 +751,7 @@
 		if (!ui.cut || !all[ui.cut]) ui.cut = ids[0] || null;
 		const c = ui.cut ? all[ui.cut] : null;
 		const p = `cutscenes.${ui.cut}`;
-		return `<div class="head"><div><span class="kicker">Camera flights</span><h2>Cutscenes</h2><p>Record in game: <code>/vb cutscene record intro</code>, fly to each spot and <code>/vb cutscene point</code>, then <code>/vb cutscene save</code>. Fine-tune here. The camera glides through the points on a smooth curve; players without Velo see the title.</p></div></div>
+		return `<div class="head"><div><span class="kicker">Camera flights</span><h2>Cutscenes</h2><p>Record in game: <code>/vb cutscene record intro</code>, fly to each spot and <code>/vb cutscene point</code>, then <code>/vb cutscene save</code>. Fine-tune here. The camera glides through the points on a smooth curve; players without QRX_ see the title.</p></div></div>
 		<div class="split">
 			<div class="card"><div class="list">${ids.map((id) => `<button data-pick-cut="${esc(id)}" class="${id === ui.cut ? "on" : ""}"><span>${esc(id)}</span><small>${(all[id]?.points || []).length} pts</small></button>`).join("") || '<div class="empty">No cutscenes yet - record one in game.</div>'}</div>
 				<div class="list-add"><input class="inp mono" id="new-cut" placeholder="cutscene-id"><button class="btn btn-sm" id="add-cut" type="button">Add</button></div></div>
@@ -838,7 +838,7 @@
 		const z = ui.zone ? zones[ui.zone] : null;
 		const p = `sound-zones.${ui.zone}`;
 		const xyz = (k, label) => field(label, `<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px">${[0, 1, 2].map((j) => `<input class="inp" type="number" step="1" data-xyz="${k}" data-j="${j}" value="${esc((z?.[k] || [])[j] ?? 0)}" aria-label="${"xyz"[j]}">`).join("")}</div>`, "x, y, z");
-		return `<div class="head"><div><span class="kicker">Music by area</span><h2>Music &amp; zones</h2><p>When a Velo player walks into a zone, its music fades in; when they leave it fades out or the next zone's takes over. Use sound event ids - vanilla ones or your resource pack's (put an .ogg under a sound event). Quick setup in game: <code>/vb zone pos1</code>, <code>/vb zone pos2</code>, <code>/vb zone create spawn minecraft:music_disc.cat</code>.</p></div></div>
+		return `<div class="head"><div><span class="kicker">Music by area</span><h2>Music &amp; zones</h2><p>When a QRX_ player walks into a zone, its music fades in; when they leave it fades out or the next zone's takes over. Use sound event ids - vanilla ones or your resource pack's (put an .ogg under a sound event). Quick setup in game: <code>/vb zone pos1</code>, <code>/vb zone pos2</code>, <code>/vb zone create spawn minecraft:music_disc.cat</code>.</p></div></div>
 		<div class="split">
 			<div class="card"><div class="list">${ids.map((id) => `<button data-pick-zone="${esc(id)}" class="${id === ui.zone ? "on" : ""}"><span>${esc(id)}</span><small>${esc(zones[id]?.world || "")}</small></button>`).join("") || '<div class="empty">No zones yet.</div>'}</div>
 				<div class="list-add"><input class="inp mono" id="new-zone" placeholder="zone-id"><button class="btn btn-sm" id="add-zone" type="button">Add</button></div></div>
@@ -905,7 +905,7 @@
 		const owners = {};
 		notes.forEach((n) => (owners[n.ownerName] = (owners[n.ownerName] || 0) + 1));
 		const on = get("notes.server-wide.enabled", false);
-		return `<div class="head"><div><span class="kicker">World Notes for everyone</span><h2>Server notes</h2><p>With server notes on, every Velo player can pin a note that everyone on your server sees - only in the areas you allow. They're stored on your server; remove any of them here or with <code>/vb notes</code>. Staff with <code>velobridge.notes.manage</code> can also change and remove them in Velo.</p></div></div>
+		return `<div class="head"><div><span class="kicker">World Notes for everyone</span><h2>Server notes</h2><p>With server notes on, every QRX_ player can pin a note that everyone on your server sees - only in the areas you allow. They're stored on your server; remove any of them here or with <code>/vb notes</code>. Staff with <code>velobridge.notes.manage</code> can also change and remove them in QRX_.</p></div></div>
 		<div class="grid">
 			<div class="card c5 form"><div class="card-h"><h3>Settings</h3><span class="kicker">${on ? "on" : "off"}</span></div>
 				${toggle("notes.server-wide.enabled", "Server notes", "Players can share notes with everyone here.")}
@@ -960,7 +960,7 @@
 		return catalog;
 	}
 
-	const thumb = (i) => i.custom ? `/v1/cape/${i.id.slice(7)}` : i.type === "aura" ? `https://velo-client.com/assets/auras/${i.id.replace(/^aura_/, "")}.webp`
+	const thumb = (i) => i.custom ? `/v1/cape/${i.id.slice(7)}` : i.type === "aura" ? `https://qrx.invalid/assets/auras/${i.id.replace(/^aura_/, "")}.webp`
 		: i.files?.card ? `/v1/cosmetics/file/${i.files.card}` : i.files?.preview ? `/v1/cosmetics/file/${i.files.preview}` : "";
 
 	/** The NPC's look as {cape, wings, aura, wear: [{id, color}]} from its config entry. */
@@ -988,7 +988,7 @@
 		if (!ui.npc || !names.includes(ui.npc)) ui.npc = names[0] || null;
 		const look = ui.npc ? npcLook(ui.npc) : null;
 		const worn = look ? [look.cape, look.wings, look.aura, look.pet, ...look.wear.map((w) => w.id)].filter(Boolean) : [];
-		return `<div class="head"><div><span class="kicker">FancyNpcs · Citizens</span><h2>NPC cosmetics</h2><p>Dress your NPCs in Velo cloaks (or your own), wings, auras, bodywear and pets - like the Locker. Velo players see them on your server. NPCs come from FancyNpcs or Citizens automatically; any other player NPC works by its UUID.</p></div></div>
+		return `<div class="head"><div><span class="kicker">FancyNpcs · Citizens</span><h2>NPC cosmetics</h2><p>Dress your NPCs in QRX_ cloaks (or your own), wings, auras, bodywear and pets - like the Locker. QRX_ players see them on your server. NPCs come from FancyNpcs or Citizens automatically; any other player NPC works by its UUID.</p></div></div>
 		<div class="split3">
 			<div class="card"><div class="list">${names.map((n) => `<button data-pick-npc="${esc(n)}" class="${n === ui.npc ? "on" : ""}"><span>${esc(n)}</span><small>${configured.includes(n) ? "dressed" : found.includes(n) ? "" : "missing"}</small></button>`).join("") || '<div class="empty">No NPCs found. Install FancyNpcs or Citizens, or add one by UUID.</div>'}</div>
 				<div class="list-add"><input class="inp mono" id="new-npc" placeholder="NPC name or UUID"><button class="btn btn-sm" id="add-npc" type="button">Add</button></div>
@@ -1001,7 +1001,7 @@
 			</div>
 			<div class="card"><div class="card-h"><div class="seg" id="npc-types" style="margin:0">${TYPES.map(([t, l]) => `<button data-t="${t}" class="${ui.npcType === t ? "on" : ""}">${l}</button>`).join("")}</div></div>
 				<input class="inp search" id="npc-search" placeholder="Search" value="${esc(ui.npcSearch)}">
-				<div class="cat" id="cat"><div class="empty">Loading the Velo catalog…</div></div></div>` : `<div class="card"><div class="empty">Pick an NPC.</div></div>`}
+				<div class="cat" id="cat"><div class="empty">Loading the QRX_ catalog…</div></div></div>` : `<div class="card"><div class="empty">Pick an NPC.</div></div>`}
 		</div>`;
 	}
 
@@ -1089,7 +1089,7 @@
 		if (!viewer || viewerFor !== stage) {
 			if (viewer) viewer.dispose();
 			viewer = await window.velo.player3d(stage, { skin, slim: false, item: null, fileUrl: (h) => (String(h).startsWith("custom:") ? `/v1/cape/${h.slice(7)}` : `/v1/cosmetics/file/${h}`),
-				auraUrl: (id, layer) => `https://velo-client.com/assets/auras/${id.replace(/^aura_/, "")}${layer ? "-" + layer : ""}.webp` });
+				auraUrl: (id, layer) => `https://qrx.invalid/assets/auras/${id.replace(/^aura_/, "")}${layer ? "-" + layer : ""}.webp` });
 			viewerFor = stage;
 			viewer.skinUrl = skin;
 		} else if (viewer.skinUrl !== skin) {
@@ -1145,8 +1145,8 @@
 		if (ui.tab === "overview") {
 			const live = ov.live || {};
 			const series = ui.range === "24h"
-				? [{ name: "All players", color: "#d95926", pts: (ov.minutes || []).map((m) => [m[0] * 60000, m[1]]) }, { name: "On Velo", color: "#3987e5", pts: (ov.minutes || []).map((m) => [m[0] * 60000, m[2]]) }]
-				: [{ name: "All players", color: "#d95926", pts: (ov.hours || []).map((h) => [h[0] * 3600000, h[1]]) }, { name: "On Velo", color: "#3987e5", pts: (ov.hours || []).map((h) => [h[0] * 3600000, h[2]]) }];
+				? [{ name: "All players", color: "#d95926", pts: (ov.minutes || []).map((m) => [m[0] * 60000, m[1]]) }, { name: "On QRX_", color: "#3987e5", pts: (ov.minutes || []).map((m) => [m[0] * 60000, m[2]]) }]
+				: [{ name: "All players", color: "#d95926", pts: (ov.hours || []).map((h) => [h[0] * 3600000, h[1]]) }, { name: "On QRX_", color: "#3987e5", pts: (ov.hours || []).map((h) => [h[0] * 3600000, h[2]]) }];
 			const day = ui.range === "24h";
 			lineChart($("#line"), series, {
 				label: "Players online over time",

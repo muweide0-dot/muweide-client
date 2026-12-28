@@ -12,7 +12,7 @@ import net.veloclient.velo.client.modules.performance.FontPrepareMemo;
 *///?}
 
 /**
- * Velo Turbo: the same text object prepared again with the same arguments gets the glyph list built last time (see
+ * QRX_ Turbo: the same text object prepared again with the same arguments gets the glyph list built last time (see
  * {@link net.veloclient.velo.client.modules.performance.FontPrepareMemo}). 26.2+ (VeloMixinPlugin).
  */
 //? if >=1.21.10 && <26.1 {

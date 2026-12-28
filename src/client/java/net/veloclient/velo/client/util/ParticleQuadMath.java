@@ -1,7 +1,7 @@
 package net.veloclient.velo.client.util;
 
 /**
- * Corner positions of a camera-facing particle quad, for Velo's particle vertex writers. Vanilla (and Sodium) rotate
+ * Corner positions of a camera-facing particle quad, for QRX_'s particle vertex writers. Vanilla (and Sodium) rotate
  * each of the four corners (+-1, +-1, 0) by the particle's quaternion separately - four full rotations, each with its own
  * normalising division, one new vector each. The corners are +-column0 +-column1 of the same rotation, so the matrix is
  * built once and the corners are a single add each. The float operations are the ones JOML does for these corners

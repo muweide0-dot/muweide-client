@@ -1,4 +1,4 @@
-// Velo Neon (the free Discord-link cape) - the Velo logo cut with hard chamfers from dark glass, its edges burning white-hot to deep red
+// QRX_ Neon (the free Discord-link cape) - the QRX_ logo cut with hard chamfers from dark glass, its edges burning white-hot to deep red
 // with a pulse of light racing through them, a few sharp shards drifting round it, a dark, quiet background.
 
 const vec2 LOGO_C = vec2(0.0, 0.8);

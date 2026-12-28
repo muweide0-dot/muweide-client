@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Moves the Velo server (and, if you run it, the Discord bot) to another machine - data, settings, services, proxy.
+# Moves the QRX_ server (and, if you run it, the Discord bot) to another machine - data, settings, services, proxy.
 #
 #   migrate.sh pack    [archive]          run ON the old server: bundle everything into one archive
 #   migrate.sh restore <archive>          run ON the new server: unpack it, install the services, start them
@@ -7,7 +7,7 @@
 #   migrate.sh push    <user@new-host>    run on the OLD server: pack, copy to the new one over ssh, restore there
 #   migrate.sh check   [url]              is the (new) server answering? (default http://localhost:8787)
 #
-# What travels: the server's data directory (store.db - coins, Velo+, ownership - social.json, capes, cosmetics, news,
+# What travels: the server's data directory (store.db - coins, QRX_+, ownership - social.json, capes, cosmetics, news,
 # reports, Discord links, addon cache...), the server's and the bot's settings/secrets (the Environment= lines of their
 # systemd units, or an env file), the bot's data directory (bot-config.json), both jars, the systemd units and the Caddy
 # config. The archive holds your secrets (admin token, Tebex keys, Discord token): it is created with mode 600 - copy it
@@ -98,7 +98,7 @@ cmd_restore() {
 	command -v java >/dev/null 2>&1 || say "Java isn't installed here - install a JDK 21+ (e.g. apt install openjdk-21-jre-headless) before starting the services"
 	work="$(mktemp -d)"; trap 'rm -rf "${work:-}"' EXIT
 	tar -C "$work" -xzf "$archive"
-	local pack="$work/velo-migration"; [[ -d "$pack" ]] || die "Not a Velo migration archive"
+	local pack="$work/velo-migration"; [[ -d "$pack" ]] || die "Not a QRX_ migration archive"
 	say "Archive from $(sed -n 's/^host=//p' "$pack/manifest") ($(sed -n 's/^created=//p' "$pack/manifest"))"
 	if systemctl is-active --quiet "$SERVER_UNIT" 2>/dev/null; then
 		ask "A $SERVER_UNIT service is already running here. Stop it and overwrite its data?" || die "Aborted"
@@ -119,7 +119,7 @@ cmd_restore() {
 	else
 		say "No server unit in the archive - writing one from the saved environment"
 		{
-			echo "[Unit]"; echo "Description=Velo Client server"; echo "After=network.target"; echo; echo "[Service]"
+			echo "[Unit]"; echo "Description=QRX_ Client server"; echo "After=network.target"; echo; echo "[Service]"
 			echo "ExecStart=/usr/bin/java -jar $SERVER_DIR/velo-server.jar"; echo "WorkingDirectory=$SERVER_DIR"; echo "Restart=on-failure"
 			echo "Environment=VELO_DATA_DIR=$SERVER_DIR/data"
 			grep -v '^VELO_DATA_DIR=' "$pack/server/environment" | sed 's/^/Environment=/'

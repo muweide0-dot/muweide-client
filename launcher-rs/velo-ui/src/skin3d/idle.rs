@@ -27,7 +27,7 @@ thread_local! {
     static PARTY_HAT: Cell<bool> = const { Cell::new(false) };
 }
 
-/// Set on the player's Velo birthday (`EasterEggs.birthday`): the idle player wears a party hat.
+/// Set on the player's QRX_ birthday (`EasterEggs.birthday`): the idle player wears a party hat.
 pub fn set_party_hat(on: bool) {
     PARTY_HAT.with(|p| p.set(on));
 }
@@ -117,7 +117,7 @@ pub(crate) fn idle_scene(skin: &Skin, slim: bool, hat: bool) -> IdleScene {
     // room above the head for the idle bounce and the wave
     scene.set_translate(camera, 0.0, CAMERA_Y, -CAMERA_DISTANCE);
     // fullbright: white ambient light only, so every pixel shows the skin's own colour - lit faces greyed the outer
-    // layer and tinted it (VELO-299)
+    // layer and tinted it (QRX_-299)
     let ambient = scene.ambient_light(Rgba::rgb(255, 255, 255));
     let root = scene.group();
     scene.add_children(root, &[rig, camera, ambient]);

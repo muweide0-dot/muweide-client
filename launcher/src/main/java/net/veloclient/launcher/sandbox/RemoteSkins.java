@@ -13,7 +13,7 @@ import java.util.Base64;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
-/** Party members' skins for Velo World co-op, fetched once per player from Mojang's profile service. */
+/** Party members' skins for QRX_ World co-op, fetched once per player from Mojang's profile service. */
 public final class RemoteSkins {
 
 	private static final HttpClient HTTP = HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(8))

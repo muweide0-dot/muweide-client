@@ -172,7 +172,7 @@ final class MenuTour {
 			LegacyTour.shot(mc, "menu-controls");
 		}
 		if (ticks == 336) {
-			VeloLegacy.LOGGER.info("Velo tour done");
+			VeloLegacy.LOGGER.info("QRX_ tour done");
 			mc.stop();
 		}
 	}

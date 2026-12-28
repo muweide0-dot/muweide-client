@@ -2,7 +2,7 @@ package net.veloclient.velo.client.util;
 
 import net.minecraft.client.gui.DrawContext;
 
-/** The text (I-beam) mouse cursor over text inputs Velo draws itself (1.21.10+; 1.21.1 has no cursor API). */
+/** The text (I-beam) mouse cursor over text inputs QRX_ draws itself (1.21.10+; 1.21.1 has no cursor API). */
 public final class IBeamCursor {
 
 	private IBeamCursor() {

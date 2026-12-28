@@ -5,7 +5,7 @@ import net.veloclient.velo.client.network.StoreClient;
 import java.util.function.Consumer;
 
 /**
- * Buys a store item with Velo Coins - on the server (which checks the price and your balance and
+ * Buys a store item with QRX_ Coins - on the server (which checks the price and your balance and
  * records ownership), then adds the cape to the local library.
  */
 public final class StorePurchase {

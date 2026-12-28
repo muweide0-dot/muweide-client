@@ -9,7 +9,7 @@ native; then the server policy flips to java and the next start is the Java laun
 
 What is real: both launchers' own code, the zips and their checks, the hop, the boot markers, the policy cache on both sides, the
 windows (a virtual KWin, nothing on the owner's screen). What is faked: the internet. Everything runs in `unshare -rn` (user + network
-namespace: no real network at all); a small HTTPS server on the namespace's loopback plays api.github.com / github.com / the Velo
+namespace: no real network at all); a small HTTPS server on the namespace's loopback plays api.github.com / github.com / the QRX_
 server (Java trusts its throwaway certificate through a trust store and finds it through -Djdk.net.hosts.file; the native launcher
 reads the policy over plain HTTP from VELO_SERVER_URL). The Install & Restart click is the one step not driven: the update is
 staged exactly as the background update does it and the NEXT START is the restart (the relaunch script itself is not part of this).
@@ -33,7 +33,7 @@ REF = Path(os.environ.get("VELO_GATE_APP", Path.home() / ".velo-client-dev/launc
 S = Path(os.environ.get("VELO_E2E_DIR", Path.home() / ".cache/velo-rs-gate/release-e2e/run"))
 OLD = "1.6.1.0"
 PORT_HTTP = 8787
-HOSTS = ["api.github.com", "github.com", "velo-client.com", "api.velo-client.com", "objects.githubusercontent.com"]
+HOSTS = ["api.github.com", "github.com", "qrx.invalid", "api.qrx.invalid", "objects.githubusercontent.com"]
 HOME = S / "home"
 ROOT = HOME / ".velo-client"           # a public (dev=false) launcher's data folder
 OUT = S / "out"
@@ -132,9 +132,9 @@ def build_release(version):
         p = S / "release" / n
         digest = "sha256:" + hashlib.sha256(p.read_bytes()).hexdigest() if n.endswith(".zip") else None
         assets.append({"id": 1000 + i, "name": n, "size": p.stat().st_size, "digest": digest, "updated_at": "2026-12-02T10:00:00Z",
-                       "browser_download_url": f"https://github.com/velo345/velo-client/releases/download/v{version}/{n}"})
-    rel = {"tag_name": f"v{version}", "name": f"Velo Client {version}", "draft": False, "prerelease": False, "body": "End to end test release.",
-           "html_url": f"https://github.com/velo345/velo-client/releases/tag/v{version}", "published_at": "2026-12-02T10:00:00Z", "assets": assets}
+                       "browser_download_url": f"https://github.com/muweide0-dot/muweide-client/releases/download/v{version}/{n}"})
+    rel = {"tag_name": f"v{version}", "name": f"QRX_ Client {version}", "draft": False, "prerelease": False, "body": "End to end test release.",
+           "html_url": f"https://github.com/muweide0-dot/muweide-client/releases/tag/v{version}", "published_at": "2026-12-02T10:00:00Z", "assets": assets}
     (S / "releases.json").write_text(json.dumps([rel]))
     print("fake release:", len(assets), "assets")
 
@@ -187,7 +187,7 @@ exec "{JH}/bin/java" -Djpackage.app-path="$(readlink -f "$0")" -Djpackage.app-ve
   -Dvelo.serverUrl=http://127.0.0.1:{PORT_HTTP} -Djdk.net.hosts.file="{S / 'certs/hosts'}" -Djavax.net.ssl.trustStore="{S / 'certs/trust.jks'}" \\
   -Djavax.net.ssl.trustStorePassword=changeit {' '.join(opts)} -cp {cp} net.veloclient.launcher.LauncherApp "$@"
 """
-    exe = S / "old/bin/Velo Client Launcher"
+    exe = S / "old/bin/QRX_ Client Launcher"
     exe.write_text(script)
     exe.chmod(0o755)
 
@@ -214,9 +214,9 @@ def serve():
             host, path = self.headers.get("Host", "").split(":")[0], self.path
             if path.startswith("/v1/update-policy"):
                 return self.send_bytes(200, (S / "policy.json").read_bytes())
-            if host == "api.github.com" and path.startswith("/repos/velo345/velo-client/releases"):
+            if host == "api.github.com" and path.startswith("/repos/muweide0-dot/muweide-client/releases"):
                 return self.send_bytes(200, (S / "releases.json").read_bytes())
-            m = re.match(r"/velo345/velo-client/releases/download/v[^/]+/([^/?]+)$", path) if host == "github.com" else None
+            m = re.match(r"/muweide0-dot/muweide-client/releases/download/v[^/]+/([^/?]+)$", path) if host == "github.com" else None
             if m and (S / "release" / m.group(1)).is_file():
                 f = S / "release" / m.group(1)
                 size, start = f.stat().st_size, 0
@@ -272,7 +272,7 @@ class Run:
     def start_old(self, tag):
         """What a player does: starts the installed launcher."""
         log = open(OUT / f"{tag}.log", "w")
-        p = subprocess.Popen([str(S / "old/bin/Velo Client Launcher")], env=self.env(), stdout=log, stderr=subprocess.STDOUT, start_new_session=True)
+        p = subprocess.Popen([str(S / "old/bin/QRX_ Client Launcher")], env=self.env(), stdout=log, stderr=subprocess.STDOUT, start_new_session=True)
         self.procs.append(p)
         return p
 
@@ -372,7 +372,7 @@ class Run:
         self.save_logs("p3")
         self.stop_all()
         log = (ROOT / "logs/launcher.log").read_text(errors="replace") if (ROOT / "logs/launcher.log").is_file() else ""
-        self.check("3 launcher.log says it is the native launcher of this release", f"Velo Client Launcher {v} starting" in log and "native" in log.splitlines()[0] if log else False,
+        self.check("3 launcher.log says it is the native launcher of this release", f"QRX_ Client Launcher {v} starting" in log and "native" in log.splitlines()[0] if log else False,
                    log[:200])
 
         print("== 4. a second start stays native")

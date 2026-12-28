@@ -29,8 +29,8 @@ public final class HungerModule extends AbstractModule implements Configurable {
 	private static final Identifier OUTLINE = Identifier.of("velo-client", "textures/gui/hud/food_outline.png");
 	private static final Identifier DETAIL = Identifier.of("velo-client", "textures/gui/hud/food_detail.png");
 	private static final String VANILLA_RECOLORED = "Vanilla Recolored";
-	private static final String VELO = "Velo Style";
-	private static final List<String> STYLES = List.of("Vanilla", VANILLA_RECOLORED, VELO, "Custom Drawing");
+	private static final String QRX_ = "QRX_ Style";
+	private static final List<String> STYLES = List.of("Vanilla", VANILLA_RECOLORED, QRX_, "Custom Drawing");
 
 	private String style = VANILLA_RECOLORED;
 	/** Step aside when the server's resource pack restyles or hides this bar (MCC Island and others). */
@@ -74,7 +74,7 @@ public final class HungerModule extends AbstractModule implements Configurable {
 		*///?}
 		boolean custom = module.style.equals("Custom Drawing") && StatusBarIcons.hasDrawing(KIND);
 		boolean vanillaRecolored = !custom && module.style.equals(VANILLA_RECOLORED);
-		boolean recolored = !custom && module.style.equals(VELO);
+		boolean recolored = !custom && module.style.equals(QRX_);
 		Random random = new Random(ticks * 312871L + 1);
 		for (int i = 0; i < 10; i++) {
 			int y = top;
@@ -139,7 +139,7 @@ public final class HungerModule extends AbstractModule implements Configurable {
 	}
 
 	/**
-	 * True while our food row has a shape AppleSkin's overlays don't fit (Velo Style or a custom drawing): AppleSkin's own
+	 * True while our food row has a shape AppleSkin's overlays don't fit (QRX_ Style or a custom drawing): AppleSkin's own
 	 * hunger/saturation/exhaustion overlays are cancelled then, and {@link #drawHeldFoodPreview} draws ours.
 	 */
 	public static boolean ownsFoodOverlay() {
@@ -147,7 +147,7 @@ public final class HungerModule extends AbstractModule implements Configurable {
 		if (module != null && module.serverWins && net.veloclient.velo.client.hud.ServerHudPack.overridesFood()) {
 			return false;
 		}
-		return module != null && (module.style.equals(VELO) || module.style.equals("Custom Drawing") && StatusBarIcons.hasDrawing(KIND));
+		return module != null && (module.style.equals(QRX_) || module.style.equals("Custom Drawing") && StatusBarIcons.hasDrawing(KIND));
 	}
 
 	/**
@@ -244,8 +244,8 @@ public final class HungerModule extends AbstractModule implements Configurable {
 				new ConfigField.ChoiceField("Food Icon Style", STYLES, () -> style, v -> style = "Recolored".equals(v) ? VANILLA_RECOLORED : v),
 				new ConfigField.ColorField("Food Color (Recolored)", () -> foodColor, v -> foodColor = v, false),
 				new ConfigField.ColorField("Food Color With Hunger Effect", () -> hungerEffectColor, v -> hungerEffectColor = v, false),
-				new ConfigField.ColorField("Empty Food Color (Velo Style)", () -> emptyColor, v -> emptyColor = v, true),
-				new ConfigField.ColorField("Outline Color (Velo Style)", () -> outlineColor, v -> outlineColor = v, true),
+				new ConfigField.ColorField("Empty Food Color (QRX_ Style)", () -> emptyColor, v -> emptyColor = v, true),
+				new ConfigField.ColorField("Outline Color (QRX_ Style)", () -> outlineColor, v -> outlineColor = v, true),
 				new ConfigField.ActionButtonField("Draw Custom Food Icon...", () -> {
 					style = "Custom Drawing";
 					net.veloclient.velo.client.gui.StatusIconEditor.openFromSettings(KIND, "Food Icon", foodColor);

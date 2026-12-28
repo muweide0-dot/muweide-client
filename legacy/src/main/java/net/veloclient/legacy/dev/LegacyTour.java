@@ -126,7 +126,7 @@ public final class LegacyTour {
 			}
 		}
 		if (ticks >= (effects[0].isEmpty() ? 182 : 200 + 60 * effects.length)) {
-			VeloLegacy.LOGGER.info("Velo tour done");
+			VeloLegacy.LOGGER.info("QRX_ tour done");
 			mc.stop();
 		}
 	}
@@ -156,13 +156,13 @@ public final class LegacyTour {
 			shot(mc, "hud-editor");
 		}
 		if (ticks == 210) {
-			VeloLegacy.LOGGER.info("Velo tour done");
+			VeloLegacy.LOGGER.info("QRX_ tour done");
 			mc.stop();
 		}
 	}
 
 	static void shot(Minecraft mc, String name) {
 		Screenshot.take(mc.gameDir, "velo-tour-" + name + ".png", mc.width, mc.height, mc.getRenderTarget());
-		VeloLegacy.LOGGER.info("Velo tour screenshot {}", name);
+		VeloLegacy.LOGGER.info("QRX_ tour screenshot {}", name);
 	}
 }

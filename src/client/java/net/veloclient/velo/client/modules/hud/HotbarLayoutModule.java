@@ -18,7 +18,7 @@ import java.util.List;
 /**
  * Scales the vanilla hotbar and moves it anywhere (drag it in Edit HUD). Nothing is redrawn: vanilla's own hotbar,
  * offhand slot, item counts, hearts, hunger, armor, air, XP bar and level, mount bars, held item name and action bar are
- * drawn under one transform, so they stay together exactly as vanilla lays them out - and every Velo look module that
+ * drawn under one transform, so they stay together exactly as vanilla lays them out - and every QRX_ look module that
  * draws inside them (Hotbar Colors, Hearts, Hunger, Armor Bar, XP Bar) moves along.
  *
  * <p>The transform is applied around each vanilla element: Fabric's HUD element registry from 1.21.5
@@ -142,7 +142,7 @@ public final class HotbarLayoutModule extends AbstractModule implements Anchored
 		context.getMatrices().popMatrix();
 	}
 
-	/** Changes whenever the transform does - part of Velo Turbo's hotbar cache key, so a moved hotbar never replays stale. */
+	/** Changes whenever the transform does - part of QRX_ Turbo's hotbar cache key, so a moved hotbar never replays stale. */
 	public static long layoutKey() {
 		HotbarLayoutModule m = instance;
 		if (m == null || !m.isEnabled()) {

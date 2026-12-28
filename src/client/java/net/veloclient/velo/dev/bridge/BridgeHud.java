@@ -18,8 +18,8 @@ import java.util.Map;
 import java.util.UUID;
 
 /**
- * Everything a Velo Bridge server puts on screen, in Velo's fonts (Inter, Sora for the countdown digits). Toasts and
- * the first progress bar carry the server's name in its colour, so their text can't pass for Velo's; the countdown and
+ * Everything a QRX_ Bridge server puts on screen, in QRX_'s fonts (Inter, Sora for the countdown digits). Toasts and
+ * the first progress bar carry the server's name in its colour, so their text can't pass for QRX_'s; the countdown and
  * the markers speak for themselves and stay clean.
  * <ul>
  * <li>Toasts glide in from the right and fade, show their remaining time as a draining hairline, and the stack re-flows
@@ -158,7 +158,7 @@ final class BridgeHud {
 		VeloDraw.strokeRounded(context, x, y, w, h, 6, withAlpha(0xFFFFFFFF, 0.07f * alpha));
 	}
 
-	/** "● SERVER NAME" in the server's colour - on toasts and the first progress bar, where text could pass for Velo's. */
+	/** "● SERVER NAME" in the server's colour - on toasts and the first progress bar, where text could pass for QRX_'s. */
 	private static void serverTag(DrawContext context, int x, int y, float alpha) {
 		var tag = MenuKit.small(trim(VeloBridgeClient.server().toUpperCase(Locale.ROOT), 170, false));
 		VeloDraw.fillCircle(context, x + 2f, y + 3.5f, 2f, withAlpha(VeloBridgeClient.serverColor(), alpha));

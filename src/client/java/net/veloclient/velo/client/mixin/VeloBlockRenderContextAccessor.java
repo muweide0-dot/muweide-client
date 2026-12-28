@@ -9,7 +9,7 @@ import org.spongepowered.asm.mixin.Pseudo;
 import org.spongepowered.asm.mixin.gen.Accessor;
 //?}
 
-/** The block state Sodium's renderer is meshing (for Velo Shaders' swaying plants). */
+/** The block state Sodium's renderer is meshing (for QRX_ Shaders' swaying plants). */
 @Pseudo
 //? if >=26.1 {
 /*@Mixin(value = net.caffeinemc.mods.sodium.client.render.model.AbstractBlockRenderContext.class, remap = false)

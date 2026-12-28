@@ -25,7 +25,7 @@ import java.util.zip.ZipInputStream;
 /**
  * FFmpeg for Clips Pro: the one on the PATH if there is one, else a copy downloaded once into
  * {@code <velo root>/tools/ffmpeg/} (FFmpeg is a separate program under its own GPL licence - it's fetched from the
- * public FFmpeg builds, never shipped with Velo). Also finds the fastest H.264 encoder that really works on this PC:
+ * public FFmpeg builds, never shipped with QRX_). Also finds the fastest H.264 encoder that really works on this PC:
  * NVIDIA (NVENC), AMD (AMF), Intel (Quick Sync) or Apple (VideoToolbox), then the x264 software encoder.
  */
 public final class FfmpegTool {

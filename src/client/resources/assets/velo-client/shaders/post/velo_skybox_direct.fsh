@@ -1,8 +1,8 @@
 #version 330
 
-// Velo Custom Skybox, direct variant: drawn right after vanilla's sky and before the world (START_MAIN), straight into
+// QRX_ Custom Skybox, direct variant: drawn right after vanilla's sky and before the world (START_MAIN), straight into
 // the main target - terrain, clouds, text and everything else are drawn over it afterwards. Otherwise as velo_skybox:
-// Velo Custom Skybox: wherever the depth buffer still holds its clear value (nothing was drawn there - the sky), the
+// QRX_ Custom Skybox: wherever the depth buffer still holds its clear value (nothing was drawn there - the sky), the
 // pixel becomes the skybox panorama (equirectangular, 2:1) seen in that direction. Terrain, clouds, water, entities and
 // the hand stay in front. Per-frame values (camera axes, fov, rotation, opacity...) come from the 14x1 ParamsSampler.
 
@@ -55,7 +55,7 @@ float fbm2(vec2 p) {
     return v;
 }
 
-// The moon as a lit sphere: soft maria and craters, the phase's terminator, a darker limb (Velo Shaders' moon).
+// The moon as a lit sphere: soft maria and craters, the phase's terminator, a darker limb (QRX_ Shaders' moon).
 vec3 moon(vec3 dir, vec3 moonDir, float radius, float phase01, out float coverage) {
     coverage = 0.0;
     // nearly every pixel is far from the moon: one dot product says so before any of the work below

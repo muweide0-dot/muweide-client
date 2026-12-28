@@ -18,7 +18,7 @@ public final class CommandEncoder {
 		return real;
 	}
 
-	/** 26.2 clears to float values; float targets on Velo's Vulkan device keep them. */
+	/** 26.2 clears to float values; float targets on QRX_'s Vulkan device keep them. */
 	public void clearColorTexture(GpuTexture texture, Vector4f rgba) {
 		if (VeloVkExtras.active()) {
 			VeloVkExtras.clearColor(texture, new float[] {rgba.x, rgba.y, rgba.z, rgba.w});

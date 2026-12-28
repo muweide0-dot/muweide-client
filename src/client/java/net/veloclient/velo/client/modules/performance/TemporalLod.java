@@ -5,7 +5,7 @@ import it.unimi.dsi.fastutil.ints.Int2ObjectOpenHashMap;
 import java.util.function.ToIntFunction;
 
 /**
- * Velo Turbo: temporal level of detail for far-away entities (26.1+, with the deferred entity extraction).
+ * QRX_ Turbo: temporal level of detail for far-away entities (26.1+, with the deferred entity extraction).
  * An entity more than {@link #DISTANCE} blocks away is extracted again only every few frames: in between, the
  * render state of its last extraction is added to the frame as it is. Entity render states hold world positions
  * (the camera offset is applied when drawing), so a state a few milliseconds old draws at the right place for the

@@ -9,7 +9,7 @@ import org.spongepowered.asm.mixin.injection.Redirect;
 *///?}
 
 /**
- * Velo GPU block displays, the capture: a block-model renderer writes one display (identity pose, no light) into Velo's
+ * QRX_ GPU block displays, the capture: a block-model renderer writes one display (identity pose, no light) into QRX_'s
  * own buffer instead of the frame's - the exact vertices it would write every frame, kept on the GPU from then on.
  * 26.2 and 26.3 (VeloMixinPlugin).
  */
@@ -56,7 +56,7 @@ public abstract class TurboEntityBlockDisplayCaptureMixin<S extends net.minecraf
 }
 *///?} else if >=26.1 {
 /*// 26.1: the solid block-model pass (vanilla's loop and Fabric's mesh submits at its RETURN) over one collection of
-// Velo's own, into Velo's capture buffer source.
+// QRX_'s own, into QRX_'s capture buffer source.
 @Mixin(net.minecraft.client.renderer.feature.BlockFeatureRenderer.class)
 public abstract class TurboEntityBlockDisplayCaptureMixin implements net.veloclient.velo.client.modules.performance.GpuBlockDisplays.BlockCapture {
 

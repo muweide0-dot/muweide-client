@@ -1,6 +1,6 @@
 #version 330
 
-// Velo Shaders, final grade: bloom, exposure with a soft highlight roll-off, contrast,
+// QRX_ Shaders, final grade: bloom, exposure with a soft highlight roll-off, contrast,
 // saturation, colour tint and vignette.
 
 #moj_import <minecraft:globals.glsl>

@@ -51,7 +51,7 @@ public final class MenuInfo {
 		*///?}
 	}
 
-	/** The key that opens the Velo menu, as the player sees it ("RIGHT SHIFT"). */
+	/** The key that opens the QRX_ menu, as the player sees it ("RIGHT SHIFT"). */
 	public static String menuKey() {
 		try {
 			//? if <26.1 {
@@ -159,7 +159,7 @@ public final class MenuInfo {
 		return null;
 	}
 
-	/** The first server in the multiplayer list as {name, address, icon bytes}, or null - "Jump back in" before you've joined one with Velo. */
+	/** The first server in the multiplayer list as {name, address, icon bytes}, or null - "Jump back in" before you've joined one with QRX_. */
 	public static Object[] firstSavedServer() {
 		try {
 			//? if <26.1 {

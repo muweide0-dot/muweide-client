@@ -23,7 +23,7 @@ const DOOR_COLORS: [u32; 6] = [0xFF9C1F2A, 0xFF1F5A3D, 0xFF213066, 0xFF7E2A5A, 0
 pub struct Host {
     /// Opens the Locker (after a cosmetic came out of a door).
     pub open_locker: Rc<dyn Fn(&mut Ui)>,
-    /// The wallet / Velo+ changed - refresh what shows them.
+    /// The wallet / QRX_+ changed - refresh what shows them.
     pub rewards_changed: Rc<dyn Fn(&mut Ui)>,
 }
 
@@ -883,7 +883,7 @@ fn reward_panel(ui: &mut Ui, v: &Rc<View>, reward: &Value, stage: NodeId) -> Nod
     ui.set_effect(name, Some(Effect::Shadow(Shadow { inner: false, color: halo, radius: 22.0, spread: 0.2, dx: 0.0, dy: 0.0 })));
     let amount_text = match kind.as_str() {
         "coins" => format!("+{} COINS", tiles::format(amount)),
-        "plus" => format!("+{amount}{} OF VELO+", if amount == 1 { " DAY" } else { " DAYS" }),
+        "plus" => format!("+{amount}{} OF QRX_+", if amount == 1 { " DAY" } else { " DAYS" }),
         _ => "\u{d7}1  \u{b7}  YOURS FOREVER".to_string(),
     };
     let amount_label = ui.label(&amount_text);
@@ -1032,7 +1032,7 @@ fn confetti(ui: &mut Ui, layer: NodeId, cx: f64, cy: f64) {
 
 // ------------------------------------------------------------------ reward art
 
-/// The reward's picture: the real cosmetic where the launcher knows it, a pixel coin pile, or the Velo+ crown.
+/// The reward's picture: the real cosmetic where the launcher knows it, a pixel coin pile, or the QRX_+ crown.
 pub fn reward_art(ui: &mut Ui, reward: &Value, size: f64) -> NodeId {
     let kind = str_of(reward, "type");
     if kind == "coins" {
@@ -1040,7 +1040,7 @@ pub fn reward_art(ui: &mut Ui, reward: &Value, size: f64) -> NodeId {
     }
     if kind == "plus" {
         let crown = icons::icon_width(ui, "crown", size * 0.6, Rgba::web("#FFD24A"), 2.0);
-        let plus = ui.label("VELO+");
+        let plus = ui.label("QRX_+");
         ui.set_style(plus, &format!("{DISPLAY}-fx-font-size: {}px; -fx-text-fill: #FFD24A;", ((size / 6.0).round()).max(9.0)));
         let boxed = ui.vbox(size / 14.0, &[crown, plus]);
         ui.set_alignment(boxed, Pos::Center);
@@ -1109,7 +1109,7 @@ fn kind_label(reward: &Value) -> &'static str {
                 "Coins"
             }
         }
-        "plus" => "Velo+",
+        "plus" => "QRX_+",
         _ => match str_of(reward, "itemType").as_str() {
             "cape" => "Cloak",
             "wings" => "Wings",
@@ -1127,7 +1127,7 @@ fn kind_label(reward: &Value) -> &'static str {
 fn short_name(reward: &Value) -> String {
     match str_of(reward, "type").as_str() {
         "coins" => format!("+{}", int_of(reward, "amount")),
-        "plus" => format!("{}D VELO+", int_of(reward, "amount")),
+        "plus" => format!("{}D QRX_+", int_of(reward, "amount")),
         _ => {
             let name = str_of(reward, "name");
             if name.chars().count() > 11 {

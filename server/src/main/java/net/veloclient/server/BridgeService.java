@@ -21,9 +21,9 @@ import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
 /**
- * Servers running Velo Bridge report anonymous numbers every 5 minutes ({@code data/bridge-servers.json}): their name,
- * software, Minecraft version, players online, how many of them use Velo and which Velo versions. Only counts - no
- * player names. The owner panel lists them (who supports Velo, how big, how many Velo players).
+ * Servers running QRX_ Bridge report anonymous numbers every 5 minutes ({@code data/bridge-servers.json}): their name,
+ * software, Minecraft version, players online, how many of them use QRX_ and which QRX_ versions. Only counts - no
+ * player names. The owner panel lists them (who supports QRX_, how big, how many QRX_ players).
  */
 final class BridgeService {
 
@@ -142,7 +142,7 @@ final class BridgeService {
 			JsonHttp.writeJson(ex, 200, Map.of("ok", true));
 		}));
 		server.createContext("/v1/admin/bridge/servers", exchange -> VeloServerApp.handle(exchange, "GET", ex -> {
-			String header = ex.getRequestHeaders().getFirst("X-Velo-Admin-Token");
+			String header = ex.getRequestHeaders().getFirst("X-QRX_-Admin-Token");
 			if (adminToken == null || header == null || !java.security.MessageDigest.isEqual(adminToken.getBytes(StandardCharsets.UTF_8),
 					header.getBytes(StandardCharsets.UTF_8))) {
 				JsonHttp.writeError(ex, 403, "Forbidden");

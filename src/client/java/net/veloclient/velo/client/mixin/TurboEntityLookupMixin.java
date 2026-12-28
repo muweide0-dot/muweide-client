@@ -8,7 +8,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 *///?}
 
 /**
- * Velo Turbo (26.2+): tells StaticDisplays when an entity joined or left a level's lookup, so the list of entities the extraction
+ * QRX_ Turbo (26.2+): tells StaticDisplays when an entity joined or left a level's lookup, so the list of entities the extraction
  * loop visits (frozen displays left out) is rebuilt. Any thread (the integrated server has lookups too): one atomic counter.
  */
 //? if >=26.2 {

@@ -27,7 +27,7 @@ import java.util.Map;
 import java.util.concurrent.Executors;
 
 /**
- * Manage and switch skins in game (Options > Skin Customization > Velo Skins): every saved skin as a
+ * Manage and switch skins in game (Options > Skin Customization > QRX_ Skins): every saved skin as a
  * card, equip with one click (uploads it to your Minecraft account), add from a username/UUID or a
  * PNG. Same library as the launcher's profile page.
  */

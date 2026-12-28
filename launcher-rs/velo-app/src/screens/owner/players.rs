@@ -1,4 +1,4 @@
-//! `ui/OwnerPlayers` (Owner panel > Players): type a name, see everything about that player - coins, Velo+ (and for how
+//! `ui/OwnerPlayers` (Owner panel > Players): type a name, see everything about that player - coins, QRX_+ (and for how
 //! long), every cosmetic they own with a preview - and manage it in place. A bulk giveaway (several names at once) stays
 //! below, collapsed.
 
@@ -168,11 +168,11 @@ fn player_card(ui: &mut Ui, p: &Rc<Players>, view: &Value) -> NodeId {
     let t = stat(ui, "Coins", &grouped(balance), "balance");
     ui.add(tiles, t);
     let t = if plus_until > 7_258_118_400_000 {
-        stat(ui, "Velo+", "Forever", "never runs out")
+        stat(ui, "QRX_+", "Forever", "never runs out")
     } else if plus {
-        stat(ui, "Velo+", &remaining(plus_until), &format!("until {}", date_of(plus_until)))
+        stat(ui, "QRX_+", &remaining(plus_until), &format!("until {}", date_of(plus_until)))
     } else {
-        stat(ui, "Velo+", "Not subscribed", "no membership")
+        stat(ui, "QRX_+", "Not subscribed", "no membership")
     };
     ui.add(tiles, t);
     let t = stat(ui, "Cosmetics", &owned.len().to_string(), if owned.is_empty() { "owns nothing" } else { "owned" });
@@ -260,21 +260,21 @@ fn plus_card(ui: &mut Ui, p: &Rc<Players>, uuid: &str, plus: bool) -> NodeId {
         let (q, uuid) = (p.clone(), uuid.to_string());
         ui.on_action(give, move |ui, _| {
             let digits: String = ui.get_text(custom).chars().filter(char::is_ascii_digit).collect();
-            let Ok(days) = digits.parse::<i32>() else { return ui.set_text(q.status, "Velo+: enter the number of days") };
+            let Ok(days) = digits.parse::<i32>() else { return ui.set_text(q.status, "QRX_+: enter the number of days") };
             if days <= 0 {
-                return ui.set_text(q.status, "Days must be more than 0 (use End Velo+ to remove it)");
+                return ui.set_text(q.status, "Days must be more than 0 (use End QRX_+ to remove it)");
             }
             let uuid = uuid.clone();
             perform(ui, &q, Box::new(move |s| s.admin_plus(&uuid, days)), true);
         });
     }
-    let end = widgets::button(ui, "End Velo+", &["danger-ghost-button"]);
+    let end = widgets::button(ui, "End QRX_+", &["danger-ghost-button"]);
     ui.set_disable(end, !plus);
     {
         let (q, uuid) = (p.clone(), uuid.to_string());
         ui.on_action(end, move |ui, _| {
             let (q, uuid) = (q.clone(), uuid.clone());
-            kit::confirm(ui, "End Velo+?", "Their Velo+ membership ends right away.", move |ui| {
+            kit::confirm(ui, "End QRX_+?", "Their QRX_+ membership ends right away.", move |ui| {
                 perform(ui, &q, Box::new(move |s| s.admin_plus(&uuid, 0)), true);
             });
         });
@@ -284,19 +284,19 @@ fn plus_card(ui: &mut Ui, p: &Rc<Players>, uuid: &str, plus: bool) -> NodeId {
         let (q, uuid) = (p.clone(), uuid.to_string());
         ui.on_action(forever, move |ui, _| {
             let (q, uuid) = (q.clone(), uuid.clone());
-            kit::confirm(ui, "Velo+ forever?", "Their membership never runs out (monthly coins included) until you end it.", move |ui| {
+            kit::confirm(ui, "QRX_+ forever?", "Their membership never runs out (monthly coins included) until you end it.", move |ui| {
                 perform(ui, &q, Box::new(move |s| s.admin_plus_forever(&uuid)), true);
             });
         });
     }
     let row = ui.hbox(8.0, &[custom, give, forever, end]);
     ui.set_alignment(row, Pos::CenterLeft);
-    let note = hint(ui, "Days add to what they have. Coins, badge and the Velo+ features switch on within a minute; the Discord role follows once linked.");
+    let note = hint(ui, "Days add to what they have. Coins, badge and the QRX_+ features switch on within a minute; the Discord role follows once linked.");
     let body = ui.vbox(8.0, &[quick, row, note]);
-    section(ui, "Velo+", body)
+    section(ui, "QRX_+", body)
 }
 
-/// The Addons are invite only: give or take away access (separate from Velo+).
+/// The Addons are invite only: give or take away access (separate from QRX_+).
 fn addons_card(ui: &mut Ui, p: &Rc<Players>, uuid: &str, addons: bool) -> NodeId {
     let grant = widgets::button(ui, if addons { "Take away access" } else { "Give access" }, &[if addons { "danger-ghost-button" } else { "primary-button" }]);
     let (q, uuid) = (p.clone(), uuid.to_string());
@@ -450,14 +450,14 @@ fn bulk_card(ui: &mut Ui, p: &Rc<Players>) -> NodeId {
         });
     });
     let days = ui.text_field("");
-    ui.set_prompt_text(days, "Velo+ days");
+    ui.set_prompt_text(days, "QRX_+ days");
     ui.set_pref_width(days, 110.0);
-    let plus = widgets::button(ui, "Give Velo+", &["primary-button"]);
+    let plus = widgets::button(ui, "Give QRX_+", &["primary-button"]);
     ui.on_action(plus, move |ui, _| {
         let digits: String = ui.get_text(days).chars().filter(char::is_ascii_digit).collect();
         match digits.parse::<i32>() {
             Ok(value) => each(ui, targets, Arc::new(move |s, t| s.admin_plus(t, value)), output),
-            Err(_) => ui.set_text(output, "Velo+: number of days"),
+            Err(_) => ui.set_text(output, "QRX_+: number of days"),
         }
     });
     let actions = ui.flow(8.0, 8.0, &[amount, coins, item, give, give_all, days, plus]);

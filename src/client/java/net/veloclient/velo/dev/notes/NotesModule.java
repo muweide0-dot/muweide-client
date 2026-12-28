@@ -141,7 +141,7 @@ public final class NotesModule extends AbstractModule implements Configurable, n
 				KeybindConfig.field("Notes Key", OPEN_KEY),
 				new ConfigField.ToggleField("Show Notes In The World", () -> showInWorld, v -> showInWorld = v),
 				new ConfigField.ToggleField("Show Notes From Friends & Party", () -> showOthers, v -> showOthers = v),
-				new ConfigField.ToggleField("Shared Notes (sync with the Velo server)", () -> sharedOn, v -> sharedOn = v),
+				new ConfigField.ToggleField("Shared Notes (sync with the QRX_ server)", () -> sharedOn, v -> sharedOn = v),
 				new ConfigField.ToggleField("Mention Pings", () -> mentionPings, v -> mentionPings = v),
 				new ConfigField.ToggleField("Show Pictures From Others", () -> othersPictures, v -> othersPictures = v),
 				new ConfigField.ToggleField("Show Far Notes As Small Pins", () -> farPins, v -> farPins = v),

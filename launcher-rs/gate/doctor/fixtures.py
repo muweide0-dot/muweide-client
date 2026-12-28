@@ -188,7 +188,7 @@ case("rules_foreign_builtin_capes", mods={
     "slugcase.jar": mod("JourneyMap"), "title.jar": mod("something", name="Cool Motion Blur Mod"),
     "flash.jar": mod("flashback", name="Flashback"), "cosmetica.jar": mod("cosmetica", name="Cosmetica"),
     "capes.jar": mod("capes", name="Capes"), "mcc.jar": mod("minecraftcapes", name="MinecraftCapes"),
-    "cp.jar": mod("cloaksplus", name="Cloaks+"), "velo.jar": mod("velo-client", name="Velo Client", depends={"nothing": "*"}),
+    "cp.jar": mod("cloaksplus", name="Cloaks+"), "velo.jar": mod("velo-client", name="QRX_ Client", depends={"nothing": "*"}),
     "managed.jar": mod("fabric-screen-api-v1", depends={"nothing": "*"}),
     "noid.jar": mod(None, name="No Id Mod", depends={"nothing": "*"}),
     "optifabric.jar": mod("optifabric", name="OptiFabric"), "sodium.jar": mod("sodium", name="Sodium"),
@@ -255,7 +255,7 @@ STD = {
     "voicechat.jar": mod("voicechat", "2.6.0", name="Simple Voice Chat", packages=["de.maxhenkel.voicechat"], mixins=["voicechat.mixins.json"]),
     "shine.jar": mod("shine", name="Shine", packages=["com.example.shine"], nested=[mod("shinecore", mixins=["shinecore.mixins.json"])]),
     "yacl.jar": mod("yet_another_config_lib_v3", "3.6.0", name="YACL", packages=["dev.isxander.yacl3"]),
-    "velo.jar": mod("velo-client", "1.6.1", name="Velo Client", packages=["net.veloclient.velo"]),
+    "velo.jar": mod("velo-client", "1.6.1", name="QRX_ Client", packages=["net.veloclient.velo"]),
     "off.jar.disabled": mod("modmenu", name="Mod Menu", packages=["com.terraformersmc.modmenu"]),
     "iris.jar": mod("iris", "1.8.0", name="Iris", packages=["net.irisshaders.iris"]),
 }
@@ -297,7 +297,7 @@ fabric = log_lines(
     "\t - Mod 'Shine' (shine) 1.0 is incompatible with any version of mod 'Sodium' (sodium), yet a conflicting version is present: /mods/sodium.jar!",
     "\t - Mod 'Sodium' (sodium) 0.6.0+mc26.2 is incompatible with version 1.8.0 or earlier of mod 'Iris' (iris), yet a conflicting version is present: x!",
     "\t - Replace mod 'Sodium' (sodium) 0.6.0+mc26.2 with any version that is compatible with:",
-    "\t - Mod 'Velo Client' (velo-client) 1.6.1 is incompatible with any version of mod 'Iris' (iris), yet a conflicting version is present: x!",
+    "\t - Mod 'QRX_ Client' (velo-client) 1.6.1 is incompatible with any version of mod 'Iris' (iris), yet a conflicting version is present: x!",
     "\t - Mod 'Absent' (absent) 1.0 is incompatible with any version of mod 'Nothing' (nothing), yet a conflicting version is present: x!",
 )
 FABRIC_MODS = dict(STD, **{
@@ -379,7 +379,7 @@ for label, text in (("create", vk), ("error", vk.replace("vkCreateGraphicsPipeli
                     ("init", vk.replace("vkCreateGraphicsPipelines failed", "Vulkan initialisation failed")),
                     ("own", vk.replace("a.B.c(B.java:1)", "net.veloclient.velo.vk.core.Swapchain.present(Swapchain.java:1)")),
                     ("ownmsg", vk.replace("vkCreateGraphicsPipelines failed", "Vulkan submit frame failed: -4")),
-                    ("nocontext", "Rendering with Velo's Vulkan renderer\nFATAL ERROR in native method: No context is current\n")):
+                    ("nocontext", "Rendering with QRX_'s Vulkan renderer\nFATAL ERROR in native method: No context is current\n")):
     crash_case(f"crash_vulkan_{label}", crash=text, options=VULKAN, then=APPLY, crlf=label == "create")
     crash_case(f"crash_vulkan_{label}_gl", crash=text, options=OPENGL, crlf=False)
 for label, line in (("glfw", "GLFW error 65542: WGL: The driver does not appear to support OpenGL"), ("pixel", "Couldn't set pixel format"),
@@ -477,7 +477,7 @@ crash_case("crash_essential", log="at gg.essential.loader.stage1.EssentialLoader
            then=FIXALL, files={"essential/loader/stage1/x.jar": b"x"})
 crash_case("crash_mod_gone", log="net.fabricmc.loader.impl.discovery.ModResolutionException: Mod discovery failed!\nCaused by: java.nio.file.NoSuchFileException: C:\\Users\\x\\mods\\cool-mod-1.0.jar\n", then=APPLY)
 crash_case("crash_mod_gone_unix", log="ModResolutionException\njava.nio.file.NoSuchFileException: /home/x/mods/a b.jar\njava.nio.file.NoSuchFileException: /home/x/mods/ab.jar\n", crlf=False)
-PARTICLES = {"p1.jar": mod("particlerain", name="Particle Rain"), "p2.jar": mod("fx", name="Cool Particles"), "v.jar": mod("velo-client", name="Velo particle")}
+PARTICLES = {"p1.jar": mod("particlerain", name="Particle Rain"), "p2.jar": mod("fx", name="Cool Particles"), "v.jar": mod("velo-client", name="QRX_ particle")}
 crash_case("crash_particle", crash=report_text("Ticking Particle", "java.lang.NullPointerException: x", ["net.minecraft.client.particle.A.tick(A.java:1)"]), mods=PARTICLES, then=FIXALL)
 crash_case("crash_particle_one", crash=report_text("Ticking Particle", "java.lang.NullPointerException: x", []), mods={"p.jar": mod("particlerain", name="Particle Rain")}, crlf=False)
 crash_case("crash_particle_none", crash=report_text("Ticking Particle", "java.lang.NullPointerException: x", []), mods={}, crlf=False)
@@ -486,7 +486,7 @@ noise = log_lines(
     "[12:00:00] [main/INFO]: Loading",
     "[12:00:00] [main/WARN]: Error loading class: mezz/jei/Thing (java.lang.ClassNotFoundException: mezz/jei/Thing)",
     "[12:00:00] [main/WARN]: @Mixin target x was not found velo-client.mixins.json:Foo",
-    "[12:00:01] [pool/WARN]: Velo friends: request timed out",
+    "[12:00:01] [pool/WARN]: QRX_ friends: request timed out",
     "java.net.http.HttpTimeoutException: request timed out",
     "\tat net.veloclient.velo.social.Friends.poll(Friends.java:1)",
     "Caused by: java.io.IOException: x",

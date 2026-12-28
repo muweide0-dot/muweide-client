@@ -22,9 +22,9 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
 /**
- * Community schematics, shared by Velo Client players: Recommended (good and new ones first), New,
+ * Community schematics, shared by QRX_ Client players: Recommended (good and new ones first), New,
  * Top and your own, with search. Pick one to see it bigger with its description and tags, upvote it,
- * and download it - it goes straight into your schematics folder (Litematica's for .litematic, Velo's
+ * and download it - it goes straight into your schematics folder (Litematica's for .litematic, QRX_'s
  * for .veloschem) and can be loaded into Redstone Mode right away. "Share yours" uploads one of your
  * own ({@link ShareSchematicScreen}). Opened from the Schematics screen and Redstone Mode's File menu.
  */
@@ -59,7 +59,7 @@ public final class CommunitySchematicsScreen extends VeloWindow {
 
 	private void refresh() {
 		if (CommunitySchematicsClient.base() == null) {
-			status = "Velo Network isn't set up - turn on the Velo Network module to browse shared schematics";
+			status = "QRX_ Network isn't set up - turn on the QRX_ Network module to browse shared schematics";
 			return;
 		}
 		loading = true;
@@ -305,7 +305,7 @@ public final class CommunitySchematicsScreen extends VeloWindow {
 		String when = java.time.format.DateTimeFormatter.ofPattern("d MMM yyyy").format(
 				java.time.Instant.ofEpochMilli(item.createdAt()).atZone(java.time.ZoneId.systemDefault()));
 		context.drawTextWithShadow(this.textRenderer, VeloUi.trim("by " + item.author() + "  ·  " + when, bw), bx, y + 13, VeloStyle.textMuted());
-		String info = ("litematic".equals(item.format()) ? "Litematica" : "Velo schematic") + "  ·  " + Math.max(1, item.fileSize() / 1024) + " KB  ·  "
+		String info = ("litematic".equals(item.format()) ? "Litematica" : "QRX_ schematic") + "  ·  " + Math.max(1, item.fileSize() / 1024) + " KB  ·  "
 				+ item.downloads() + " downloads  ·  ▲ " + item.votes();
 		context.drawTextWithShadow(this.textRenderer, VeloUi.trim(info, bw), bx, y + 26, VeloStyle.textFaint());
 		int ty = y + 42;

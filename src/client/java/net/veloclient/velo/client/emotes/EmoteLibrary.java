@@ -48,7 +48,7 @@ public final class EmoteLibrary {
 	/**
 	 * Something that happens {@code t} seconds into the emote (every loop): a sound, the music starting (again every
 	 * {@code every} seconds, independent of the dance's loop), an effect ({@link EmoteFx.Spec}) at anchor {@code at},
-	 * or a prop appearing. Sound ids without a namespace are Velo's ({@code emote.chime} = {@code velo-client:emote.chime}).
+	 * or a prop appearing. Sound ids without a namespace are QRX_'s ({@code emote.chime} = {@code velo-client:emote.chime}).
 	 */
 	public record Event(float t, String sound, float volume, float pitch, String music, float every, String at, EmoteFx.Spec fx,
 			EmoteFx.PropSpec prop) {
@@ -192,7 +192,7 @@ public final class EmoteLibrary {
 	}
 
 	private static Emote loadBundled(String id) {
-		// the moves come from the Velo server (RemoteAssets): this runs in the background, so wait for the download (30 s)
+		// the moves come from the QRX_ server (RemoteAssets): this runs in the background, so wait for the download (30 s)
 		String path = "emotes/" + id + ".vemote.json";
 		InputStream opened = net.veloclient.velo.client.cosmetics.RemoteAssets.open(path);
 		for (int i = 0; opened == null && i < 60 && net.veloclient.velo.client.cosmetics.RemoteAssets.remote(path); i++) {

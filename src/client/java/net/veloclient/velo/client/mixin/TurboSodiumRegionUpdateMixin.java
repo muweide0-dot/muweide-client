@@ -18,7 +18,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 *///?}
 
 /**
- * Velo Turbo - region upkeep (Sodium): every frame Sodium's region manager flips its staging buffer, runs the incremental
+ * QRX_ Turbo - region upkeep (Sodium): every frame Sodium's region manager flips its staging buffer, runs the incremental
  * GPU memory defragmenter (which first measures every arena's fragmentation) and walks every loaded region to free the
  * ones that went empty - 2.8% of the render thread on the static bench (profiled 2026-11-11). Only the staging flip has to
  * happen per frame; freeing an empty region or defragmenting a few milliseconds later changes nothing on screen, so the

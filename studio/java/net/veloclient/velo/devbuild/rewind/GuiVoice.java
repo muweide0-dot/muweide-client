@@ -84,7 +84,7 @@ final class GuiVoice {
 			} finally {
 				j.done = true;
 			}
-		}, "Velo Studio voice");
+		}, "QRX_ Studio voice");
 		t.setDaemon(true);
 		t.start();
 		return j;
@@ -644,7 +644,7 @@ final class GuiVoice {
 				} catch (Exception e) {
 					Studio.say(e.getMessage());
 				}
-			}, "Velo Studio voices");
+			}, "QRX_ Studio voices");
 			t.setDaemon(true);
 			t.start();
 		}

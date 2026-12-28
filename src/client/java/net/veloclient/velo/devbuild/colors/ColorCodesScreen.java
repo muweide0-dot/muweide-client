@@ -27,7 +27,7 @@ public final class ColorCodesScreen extends VeloWindow {
 	private static int savedA = 0xFF5A5F;
 	private static int savedB = 0x5AA9FF;
 	private static boolean savedGradient;
-	private static String savedText = "Velo Client";
+	private static String savedText = "QRX_ Client";
 
 	private record Hit(int x, int y, int w, int h, Runnable action) {
 	}

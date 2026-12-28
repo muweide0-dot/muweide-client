@@ -10,7 +10,7 @@ class ReportTagsTest {
 
 	@Test
 	void openGlGameWithVulkanWordsInTheLogIsOpenGl() {
-		// VELO-113: Intel HD 5500 on 26.3 - no Vulkan loader, a VulkanMod mixin target missing, renders with OpenGL
+		// QRX_-113: Intel HD 5500 on 26.3 - no Vulkan loader, a VulkanMod mixin target missing, renders with OpenGL
 		String log = "[14:07:12] [main/WARN]: Failed to load Vulkan loader\n"
 				+ "[14:06:56] [main/WARN]: Error loading class: net/vulkanmod/config/option/Options\n"
 				+ "[14:08:15] [Render thread/INFO]: Initializing ImmediatelyFast 1.17.1+26.3 on Intel(R) HD Graphics 5500 (Intel) with OpenGL 3.3.0 - Build 20.19.15.5171\n"
@@ -36,8 +36,8 @@ class ReportTagsTest {
 	void suggestionsGoToTheIdeasProject() {
 		assertEquals("IDEA", YouTrack.projectFor("Suggestion"));
 		assertEquals("IDEA", YouTrack.projectFor("Feature Request"));
-		assertEquals("VELO", YouTrack.projectFor("Crash"));
-		assertEquals("VELO", YouTrack.projectFor("Bug"));
-		assertEquals("VELO", YouTrack.projectFor(null));
+		assertEquals("QRX_", YouTrack.projectFor("Crash"));
+		assertEquals("QRX_", YouTrack.projectFor("Bug"));
+		assertEquals("QRX_", YouTrack.projectFor(null));
 	}
 }

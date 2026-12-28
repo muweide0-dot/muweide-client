@@ -1,4 +1,4 @@
-"""Velo launcher version tiles: one small diorama per Minecraft version, built from that version's own textures and
+"""QRX_ launcher version tiles: one small diorama per Minecraft version, built from that version's own textures and
 rendered in Cycles (sun + sky, volumetric haze, emissive blocks, glass water, bloom, depth of field).
 
     blender -b --python tiles.py -- <version> <client.jar> <out.png> [width height samples]

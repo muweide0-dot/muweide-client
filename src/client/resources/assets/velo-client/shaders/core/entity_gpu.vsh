@@ -1,6 +1,6 @@
 #version 330
 
-// Velo GPU entities (GpuModelMeshes): vanilla's entity vertex shader (core/entity, same switches) for models whose cubes
+// QRX_ GPU entities (GpuModelMeshes): vanilla's entity vertex shader (core/entity, same switches) for models whose cubes
 // are stored once on the graphics card, each vertex tagged with its model part (UV1.x) and the model's per-instance
 // stride (UV1.y). Per frame only the instances' data is uploaded, in the texel buffer VeloInstances (RGBA32F):
 //   texel 0      block light, sky light, overlay u, overlay v   (what vanilla wrote into UV2 / UV1 of every vertex)

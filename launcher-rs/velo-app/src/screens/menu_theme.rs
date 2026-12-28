@@ -1,4 +1,4 @@
-//! The look of Velo's in-game menus (R-Shift, Edit HUD, module settings, every Velo window): Glass or Classic, written to
+//! The look of QRX_'s in-game menus (R-Shift, Edit HUD, module settings, every QRX_ window): Glass or Classic, written to
 //! `config/menu-theme.json` (`{"theme": "glass" | "classic", "chosen": true}`) which the game reads live
 //! (`gui/glass/MenuTheme`). Chosen in the first-start setup; no file = Classic.
 
@@ -121,7 +121,7 @@ pub fn cards(ui: &mut Ui, on_pick: Rc<dyn Fn(&mut Ui, bool)>) -> NodeId {
     row
 }
 
-/// Once, for players who had Velo before the choice existed. Closing it keeps Classic (marked as answered).
+/// Once, for players who had QRX_ before the choice existed. Closing it keeps Classic (marked as answered).
 pub fn ask_once(ui: &mut Ui) {
     if chosen() {
         return;
@@ -129,7 +129,7 @@ pub fn ask_once(ui: &mut Ui) {
     let heading = widgets::label(ui, "Pick your menu look", &["error-dialog-title"]);
     let sub = widgets::label(
         ui,
-        "Velo's in-game menus (R-Shift, Edit HUD, module settings) now come in two looks. Same menus, same buttons - only the style changes. You can switch any time in the game: R-Shift > Settings > Menu look.",
+        "QRX_'s in-game menus (R-Shift, Edit HUD, module settings) now come in two looks. Same menus, same buttons - only the style changes. You can switch any time in the game: R-Shift > Settings > Menu look.",
         &["t-muted"],
     );
     ui.set_wrap_text(sub, true);

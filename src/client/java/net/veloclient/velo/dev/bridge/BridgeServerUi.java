@@ -17,7 +17,7 @@ import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
 /**
- * Server HUD elements, server menus and server music (Velo Bridge 1.2). HUD elements are drawn by
+ * Server HUD elements, server menus and server music (QRX_ Bridge 1.2). HUD elements are drawn by
  * {@link ServerHudModule}; menus open as {@link BridgeMenuScreen}; music fades in and out over the Music slider and
  * pauses vanilla's music while it plays.
  */

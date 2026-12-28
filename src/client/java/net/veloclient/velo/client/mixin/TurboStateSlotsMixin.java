@@ -5,7 +5,7 @@ import org.spongepowered.asm.mixin.Mixin;
 /*import org.spongepowered.asm.mixin.Unique;
 *///?}
 
-/** Velo Turbo (26.1+): where a display entity keeps its two render states ({@code RecycledStates}). */
+/** QRX_ Turbo (26.1+): where a display entity keeps its two render states ({@code RecycledStates}). */
 //? if >=26.1 {
 /*@Mixin(net.minecraft.world.entity.Display.class)
 public abstract class TurboStateSlotsMixin implements net.veloclient.velo.client.util.RecycledStates.Slots {

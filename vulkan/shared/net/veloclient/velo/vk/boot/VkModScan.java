@@ -31,7 +31,7 @@ public final class VkModScan {
 	static final Set<String> OPENGL_ONLY = Set.of("iris", "oculus", "vulkanmod", "canvas", "distanthorizons", "voxy", "nvidium",
 			"flashback", "replaymod", "rrls", "exordium", "oneconfig");
 
-	/** Have GL calls that Velo's renderer replaces or that never run under it - each one checked on it. */
+	/** Have GL calls that QRX_'s renderer replaces or that never run under it - each one checked on it. */
 	static final Set<String> CHECKED = Set.of("velo-client", "minecraft", "java", "sodium", "immediatelyfast", "trender");
 
 	/**

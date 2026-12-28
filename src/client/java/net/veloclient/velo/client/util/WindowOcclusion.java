@@ -80,7 +80,7 @@ public final class WindowOcclusion {
 			// a native call that isn't there on this system: stay out of the way for the rest of the session
 			broken = true;
 			hidden = false;
-			net.veloclient.velo.VeloClient.LOGGER.warn("[Velo] hidden-window check unavailable: {}", t.toString());
+			net.veloclient.velo.VeloClient.LOGGER.warn("[QRX_] hidden-window check unavailable: {}", t.toString());
 		}
 		return hidden;
 	}

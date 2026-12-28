@@ -12,10 +12,10 @@ import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 
 /**
- * Draws a small Velo Client badge before a player's name in the tab (player
+ * Draws a small QRX_ Client badge before a player's name in the tab (player
  * list) HUD - the same "which client is this player using" badge
  * Lunar/NoRisk-style clients show. Always shown for the local player; also
- * shown for other players currently online with Velo Client on the
+ * shown for other players currently online with QRX_ Client on the
  * configured server, if any (see {@link VeloBadge#isKnownVeloName}).
  * {@link VeloBadge} draws the identical badge in chat ({@link ChatHudMixin})
  * and above players' heads ({@link PlayerNameTagBadgeMixin}).
@@ -70,7 +70,7 @@ public abstract class PlayerListHudMixin {
 		net.veloclient.velo.client.voice.VoiceIndicators.tabRow(context, textRenderer, text, x + shift, y, room == Integer.MAX_VALUE ? room : room - shift);
 	}
 
-	/** Fits: through the original call (other mods' changes apply); too long: Velo's own ellipsis drawing. */
+	/** Fits: through the original call (other mods' changes apply); too long: QRX_'s own ellipsis drawing. */
 	private static void velo$draw(DrawContext context, TextRenderer textRenderer, Text text, int x, int y, int color, int room, net.veloclient.velo.client.gui.TabNames.NameDraw plain) {
 		if (room == Integer.MAX_VALUE || textRenderer.getWidth(text) <= room) {
 			plain.draw(context, text, x, y, color);

@@ -38,7 +38,7 @@ pub fn create_new(env: &Env, name: &str, mc_version: &str, icon: Icon) -> Result
     Ok(instance)
 }
 
-/// A new profile gets its own Velo settings profile named after it, so it starts with Velo's defaults.
+/// A new profile gets its own QRX_ settings profile named after it, so it starts with QRX_'s defaults.
 fn give_own_velo_profile(env: &Env, id: &str, name: Option<&str>) {
     let base = name.map(files::strip).filter(|n| !n.is_empty()).unwrap_or("Profile");
     let mut chosen = base.to_string();
@@ -54,7 +54,7 @@ fn give_own_velo_profile(env: &Env, id: &str, name: Option<&str>) {
     }
 }
 
-/// A new profile shows Velo's setup guide once (the game deletes the file when it's finished or skipped).
+/// A new profile shows QRX_'s setup guide once (the game deletes the file when it's finished or skipped).
 fn mark_guide_pending(env: &Env, id: &str) {
     let marker = paths::game_dir(env, id).join("velo").join("guide-pending");
     // no guide for this profile if it fails - harmless

@@ -51,10 +51,10 @@ pub fn cause_of(crash: Option<&str>, log: Option<&str>) -> Option<String> {
 
 /// A game that froze and was closed ("Not responding", exit -805306369) leaves no exception behind - the log's last
 /// exception is some harmless ERROR from earlier (a pack's metadata, a font file) and became the title and the
-/// grouping of the report (VELO-267/273/275 were all the same freeze). Velo's freeze watchdog dumps every thread when
+/// grouping of the report (QRX_-267/273/275 were all the same freeze). QRX_'s freeze watchdog dumps every thread when
 /// nothing was drawn for 10 s, render thread first: when that dump is the log's last word, say where it hung.
 fn freeze(log: &str, last_error: Option<&str>) -> Option<String> {
-    let dump = log.rfind("Velo freeze watchdog:")?;
+    let dump = log.rfind("QRX_ freeze watchdog:")?;
     if let Some(error) = last_error {
         if log.rfind(error).is_some_and(|at| at > dump) {
             return None;

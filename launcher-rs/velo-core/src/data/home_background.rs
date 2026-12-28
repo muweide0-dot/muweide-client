@@ -1,4 +1,4 @@
-//! `data/HomeBackground`: Velo+'s own picture or GIF behind Home, copied into `<root>/backgrounds/home.<ext>`.
+//! `data/HomeBackground`: QRX_+'s own picture or GIF behind Home, copied into `<root>/backgrounds/home.<ext>`.
 
 use crate::env::Env;
 use crate::files;

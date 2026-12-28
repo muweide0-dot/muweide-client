@@ -13,7 +13,7 @@ import java.util.List;
  * Vulkan or OpenGL for a profile. On Minecraft 26.2 and newer the game has both: it keeps the choice in the profile's
  * options.txt ({@code preferredGraphicsBackend:"vulkan"}), so that file is the one source of truth and the in-game video
  * setting shows the same value. On 1.21.11 the choice lives in the profile's {@code graphics-api.txt}: builds with
- * Velo's own renderer start on Vulkan unless the player picks OpenGL (or a mod needs it); other builds offer Vulkan
+ * QRX_'s own renderer start on Vulkan unless the player picks OpenGL (or a mod needs it); other builds offer Vulkan
  * through VulkanMod (installed by PerformanceModsInstaller while it's picked).
  * Older versions (1.8.9, 1.9.4) only run OpenGL - no choice shown.
  */
@@ -32,22 +32,22 @@ public final class GraphicsApi {
 	}
 
 	/**
-	 * Versions that get Vulkan through VulkanMod. Only what was started and played with Velo: 1.21.11 (VulkanMod has builds
-	 * for 1.21.1, 1.21.10 and 26.1 too, but VELO-211 showed it can stop the game at start - add them once tested).
+	 * Versions that get Vulkan through VulkanMod. Only what was started and played with QRX_: 1.21.11 (VulkanMod has builds
+	 * for 1.21.1, 1.21.10 and 26.1 too, but QRX_-211 showed it can stop the game at start - add them once tested).
 	 */
 	private static final java.util.Set<String> VULKANMOD_VERSIONS = java.util.Set.of("1.21.11");
 
-	/** True when the profile can choose (Vulkan built in, Velo's own renderer, or through VulkanMod). */
+	/** True when the profile can choose (Vulkan built in, QRX_'s own renderer, or through VulkanMod). */
 	public static boolean supported(String mcVersion) {
 		return nativeVulkan(mcVersion) || chosenInLauncher(mcVersion);
 	}
 
-	/** Velo's own Vulkan renderer (1.21.11, in builds whose jar carries it). */
+	/** QRX_'s own Vulkan renderer (1.21.11, in builds whose jar carries it). */
 	public static boolean ownRenderer(String mcVersion) {
 		return mcVersion != null && GameJars.hasOwnVulkan(mcVersion);
 	}
 
-	/** Vulkan through VulkanMod (1.21.11), where Velo's own renderer isn't there. */
+	/** Vulkan through VulkanMod (1.21.11), where QRX_'s own renderer isn't there. */
 	public static boolean viaVulkanMod(String mcVersion) {
 		return mcVersion != null && VULKANMOD_VERSIONS.contains(mcVersion) && !ownRenderer(mcVersion);
 	}
@@ -91,7 +91,7 @@ public final class GraphicsApi {
 	 */
 	public static String effective(String instanceId, String mcVersion) {
 		if (ownRenderer(mcVersion) && DEFAULT.equals(launcherChoice(instanceId))) {
-			// Velo's renderer is the default: only the player's pick, or a mod that draws with OpenGL, keeps it off
+			// QRX_'s renderer is the default: only the player's pick, or a mod that draws with OpenGL, keeps it off
 			boolean mac = System.getProperty("os.name", "").toLowerCase(java.util.Locale.ROOT).contains("mac");
 			return mac || needsOpenGl(InstancePaths.modsDir(instanceId)) ? OPENGL : VULKAN;
 		}
@@ -190,7 +190,7 @@ public final class GraphicsApi {
 	/** Shown next to the toggle: how Vulkan gets in on this version. */
 	public static String vulkanNote(String mcVersion) {
 		if (ownRenderer(mcVersion)) {
-			return "Vulkan on " + mcVersion + " is Velo's own renderer (new), with Sodium, and the default. Shader packs"
+			return "Vulkan on " + mcVersion + " is QRX_'s own renderer (new), with Sodium, and the default. Shader packs"
 					+ " (Iris) need OpenGL: profiles with Iris or another OpenGL-only mod start on OpenGL.";
 		}
 		return viaVulkanMod(mcVersion) ? "Vulkan on " + mcVersion + " runs through VulkanMod (installed for you). Sodium, Iris and"
@@ -242,7 +242,7 @@ public final class GraphicsApi {
 				Files.deleteIfExists(pending);
 			}
 			// after a start that never finished the game turns "vulkan" into "default" and "default" into "opengl";
-			// Velo's mod tracks real Vulkan crashes itself
+			// QRX_'s mod tracks real Vulkan crashes itself
 			if (!OPENGL.equals(read(instanceId)) && hasVeloMod(instanceId)) {
 				replaceLine(instanceId, "startedCleanly:false", "startedCleanly:true");
 			}

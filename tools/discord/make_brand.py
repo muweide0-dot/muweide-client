@@ -1,4 +1,4 @@
-"""Discord brand art for the Velo Client server, all in Velo red.
+"""Discord brand art for the QRX_ Client server, all in QRX_ red.
 
 Run from the repo root:  python3 tools/discord/make_brand.py [banner] [icon] [welcome]   (all when none given)
 
@@ -32,7 +32,7 @@ def font(name, size):
 
 
 def logo(size):
-    """The Velo logo from the 1024 px icon set (sharper than Logo.png when large)."""
+    """The QRX_ logo from the 1024 px icon set (sharper than Logo.png when large)."""
     try:
         im = Image.open(os.path.join(ROOT, "Logo.icns"))
         im.size = (1024, 1024)
@@ -138,7 +138,7 @@ def banner():
     out = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     size = 400
     out.alpha_composite(make_logo.draw((W, H), ((W - size) / 2, 190, (W + size) / 2, 190 + size * 0.79), make_logo.RED))
-    title = text_mask((W, H), (W / 2, 640), "VELO CLIENT", font("Audiowide-Regular.ttf", 150), tracking=10)
+    title = text_mask((W, H), (W / 2, 640), "QRX_ CLIENT", font("Audiowide-Regular.ttf", 150), tracking=10)
     sub = text_mask((W, H), (W / 2, 748), "PvP  ·  Performance  ·  Cosmetics  ·  Free for everyone", font("Inter-SemiBold.ttf", 40), tracking=2)
     for mask, color, strength in ((title, (255, 255, 255), 1.0), (sub, (255, 255, 255), 0.72)):
         layer = Image.new("RGBA", (W, H), color + (0,))

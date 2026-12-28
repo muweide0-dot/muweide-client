@@ -29,12 +29,12 @@ import java.util.Map;
 import java.util.Set;
 
 /**
- * The Velo Store on 1.8.9: browse with a try-on preview, buy with coins (after a confirm), put things on. Coins and
- * Velo+ are paid on Tebex's page in the browser. Emotes, pets and shields don't exist on 1.8.9 and aren't listed.
+ * The QRX_ Store on 1.8.9: browse with a try-on preview, buy with coins (after a confirm), put things on. Coins and
+ * QRX_+ are paid on Tebex's page in the browser. Emotes, pets and shields don't exist on 1.8.9 and aren't listed.
  */
 public final class StoreScreen extends VeloPanel {
 
-	private static final String[] TABS = {"Discover", "Wings", "Cloaks", "Auras", "Kill FX", "Headwear", "Bodywear", "Bundles", "Velo+"};
+	private static final String[] TABS = {"Discover", "Wings", "Cloaks", "Auras", "Kill FX", "Headwear", "Bodywear", "Bundles", "QRX_+"};
 	private static final int BUNDLES = 7;
 	private static final int PLUS = 8;
 	private static final Set<String> HEAD = Set.of("head", "ears", "face", "mask", "headband");
@@ -115,7 +115,7 @@ public final class StoreScreen extends VeloPanel {
 			coinsView = !coinsView;
 			Store.load(false);
 		});
-		String balance = String.format(Locale.ROOT, "%,d Velo Coins", wallet.balance());
+		String balance = String.format(Locale.ROOT, "%,d QRX_ Coins", wallet.balance());
 		float w = B().width(balance) + 24f;
 		Gfx.round(right - bw - 8f - w, cy - 11f, w, 22f, 11f, 0x17FFFFFF);
 		centred(B(), balance, right - bw - 8f - w / 2f, cy, WHITE);
@@ -403,9 +403,9 @@ public final class StoreScreen extends VeloPanel {
 			return;
 		}
 		String name = b == null ? item.name() : b.name();
-		String label = String.format(Locale.ROOT, b != null && price < b.price() ? "Buy the rest - %,d coins" : "Buy for %,d Velo Coins", price);
+		String label = String.format(Locale.ROOT, b != null && price < b.price() ? "Buy the rest - %,d coins" : "Buy for %,d QRX_ Coins", price);
 		button(x, y, w, 28f, label, Style.PRIMARY, () -> confirm("Buy " + name + "?",
-				String.format(Locale.ROOT, "%,d Velo Coins - %,d left afterwards.", price, wallet.balance() - price), "Buy", () -> {
+				String.format(Locale.ROOT, "%,d QRX_ Coins - %,d left afterwards.", price, wallet.balance() - price), "Buy", () -> {
 					busy = true;
 					Store.buy(b == null ? item.id() : "bundle:" + b.id(), this::bought);
 				}));
@@ -482,7 +482,7 @@ public final class StoreScreen extends VeloPanel {
 	// ---------------------------------------------------------------- coins and rewards
 
 	private void coins(Store.Catalog c, float x, float y, float w, float h) {
-		text(T(), "Velo Coins", x + 4f, y + 10f, WHITE);
+		text(T(), "QRX_ Coins", x + 4f, y + 10f, WHITE);
 		text(S(), c.checkout() ? "Secure checkout by Tebex opens in your browser." : "Buying is not open yet on this server.", x + 4f, y + 28f,
 				TEXT_3);
 		float gap = 8f;
@@ -493,7 +493,7 @@ public final class StoreScreen extends VeloPanel {
 			Gfx.round(px, y + 40f, pw, 92f, 14f, CARD);
 			float mid = px + pw / 2f;
 			centred(T(), String.format(Locale.ROOT, "%,d", pack.coins() + pack.bonus()), mid, y + 58f, WHITE);
-			centred(S(), pack.bonus() > 0 ? String.format(Locale.ROOT, "%,d bonus", pack.bonus()) : "Velo Coins", mid, y + 76f,
+			centred(S(), pack.bonus() > 0 ? String.format(Locale.ROOT, "%,d bonus", pack.bonus()) : "QRX_ Coins", mid, y + 76f,
 					pack.bonus() > 0 ? GREEN : TEXT_3);
 			button(px + 8f, y + 98f, pw - 16f, 26f, String.format(Locale.ROOT, "%.2f %s", pack.price(), c.currency()), Style.PRIMARY,
 					!c.checkout() || busy ? null : () -> {
@@ -543,22 +543,22 @@ public final class StoreScreen extends VeloPanel {
 				claimable && !claimed ? claim : null);
 	}
 
-	// ---------------------------------------------------------------- Velo+
+	// ---------------------------------------------------------------- QRX_+
 
 	private void plus(float x, float y, float w, float h) {
 		Store.Wallet wallet = Store.wallet();
 		Store.PlusInfo info = Store.plusInfo();
 		float mid = x + w / 2f;
-		centred(T(), "Velo+", mid, y + 30f, WHITE);
+		centred(T(), "QRX_+", mid, y + 30f, WHITE);
 		if (wallet == null || info == null) {
-			centred(R(), VeloNetwork.sessionToken() == null ? "Sign in with a Minecraft account to get Velo+." : "Loading...", mid, y + 56f, TEXT_2);
+			centred(R(), VeloNetwork.sessionToken() == null ? "Sign in with a Minecraft account to get QRX_+." : "Loading...", mid, y + 56f, TEXT_2);
 			return;
 		}
-		centred(R(), String.format(Locale.ROOT, "%,d Velo Coins every month and the Velo+ extras on the newer versions.", info.monthlyCoins()), mid,
+		centred(R(), String.format(Locale.ROOT, "%,d QRX_ Coins every month and the QRX_+ extras on the newer versions.", info.monthlyCoins()), mid,
 				y + 56f, TEXT_2);
 		if (wallet.plus()) {
 			String until = wallet.plusUntil() > 0 ? " until " + new SimpleDateFormat("d MMM yyyy", Locale.ENGLISH).format(new Date(wallet.plusUntil())) : "";
-			centred(B(), "Your Velo+ is active" + until + ".", mid, y + 90f, GREEN);
+			centred(B(), "Your QRX_+ is active" + until + ".", mid, y + 90f, GREEN);
 			return;
 		}
 		String currency = Store.catalog().currency();
@@ -594,7 +594,7 @@ public final class StoreScreen extends VeloPanel {
 					: new ProcessBuilder(os.contains("mac") ? "open" : "xdg-open", url);
 			command.inheritIO().start();
 		} catch (Exception e) {
-			VeloLegacy.LOGGER.warn("Velo Store: couldn't open the browser", e);
+			VeloLegacy.LOGGER.warn("QRX_ Store: couldn't open the browser", e);
 			toast(false, "Couldn't open the browser - use Copy link");
 		}
 	}

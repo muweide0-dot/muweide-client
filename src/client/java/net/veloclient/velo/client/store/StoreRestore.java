@@ -57,7 +57,7 @@ public final class StoreRestore {
 	/** Library copies whose art was compared with the Store's (id + art version), so each is checked once a session. */
 	private static final java.util.Set<String> CHECKED = java.util.concurrent.ConcurrentHashMap.newKeySet();
 	private static final java.util.concurrent.ExecutorService CHECKER = java.util.concurrent.Executors.newSingleThreadExecutor(r -> {
-		Thread thread = new Thread(r, "Velo cloak art check");
+		Thread thread = new Thread(r, "QRX_ cloak art check");
 		thread.setDaemon(true);
 		thread.setPriority(Thread.MIN_PRIORITY);
 		return thread;

@@ -5,9 +5,9 @@ What a Vulkan window has to deal with (everything else below is only reached thr
   ShaderProgram, CompiledShader, DebugLabelManager, GlTexture/GlTextureView belong to the GL device we don't create.
 - Sodium: GlContextInfo, NvidiaWorkarounds, context-creation RenderSystemMixin, SodiumConfigBuilder (capability query),
   MinecraftMixin (GL fence every frame), ShaderChunkRenderer.begin + DefaultShaderInterface (the terrain port itself).
-- ImmediatelyFast: two framebuffer mixins (turn off with the mod's config or a Velo gate).
+- ImmediatelyFast: two framebuffer mixins (turn off with the mod's config or a QRX_ gate).
 - EntityCulling / WaveyCapes: only their own settings screen (CottonClientScreen, Scissors).
-- Velo: LowLatencyModule.waitForGpu, SkyboxModule.glClipControl, Keys.setSwapInterval.
+- QRX_: LowLatencyModule.waitForGpu, SkyboxModule.glClipControl, Keys.setSwapInterval.
 - Also grep for raw LWJGL use by mods added later; the runtime guard (name the caller of a context-less call) catches them.
 
 
@@ -48,7 +48,7 @@ What a Vulkan window has to deal with (everything else below is only reached thr
 - `dev/tr7zw/trender/gui/client/CottonClientScreen`: paint[GL11.glEnable, GL11.glDisable]
 - `dev/tr7zw/trender/gui/client/Scissors`: refreshScissors[GL11.glScissor]
 
-## Velo (1.21.11): 3 classes
+## QRX_ (1.21.11): 3 classes
 - `net/veloclient/velo/client/modules/performance/LowLatencyModule`: waitForGpu[GL.getCapabilities, GL32C.glFenceSync, GL32C.glClientWaitSync, GL32C.glDeleteSync]
 - `net/veloclient/velo/client/modules/rendering/SkyboxModule`: glClipControl[GL.getCapabilities]
 - `net/veloclient/velo/client/util/Keys`: setSwapInterval[GLFW.glfwGetCurrentContext, GLFW.glfwSwapInterval]

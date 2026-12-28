@@ -36,7 +36,7 @@ import java.util.zip.ZipEntry;
 import java.util.zip.ZipInputStream;
 
 /**
- * Velo's resource pack screen, replacing vanilla's (Settings > Velo screens can switch back): available and
+ * QRX_'s resource pack screen, replacing vanilla's (Settings > QRX_ screens can switch back): available and
  * selected packs side by side with icons, descriptions and badges; select / remove / reorder with the row
  * buttons, a double click or by dragging; search; incompatible packs ask first; drop files onto the window to
  * add packs; the folder is watched like vanilla does. On top: a details panel, new packs, editable copies of
@@ -124,11 +124,11 @@ public final class VeloPacksScreen extends VeloWindow {
 		if (changed) {
 			PackBridge.rescan(model);
 		}
-		net.veloclient.velo.VeloClient.LOGGER.info("[Velo] Resource packs opened in {} ms (rescan: {})",
+		net.veloclient.velo.VeloClient.LOGGER.info("[QRX_] Resource packs opened in {} ms (rescan: {})",
 				(System.nanoTime() - from) / 1_000_000, changed);
 	}
 
-	/** Swaps vanilla's resource pack screen for this one (Settings > Velo screens can turn that off). */
+	/** Swaps vanilla's resource pack screen for this one (Settings > QRX_ screens can turn that off). */
 	public static void maybeReplace(MinecraftClient client, Screen screen) {
 		if (!PackBridge.isResourcePackScreen(screen)) {
 			if (!(screen instanceof VeloWindow) && screen != null) {

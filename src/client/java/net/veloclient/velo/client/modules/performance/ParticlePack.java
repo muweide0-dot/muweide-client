@@ -31,7 +31,7 @@ public final class ParticlePack {
 		}
 		String n = name.toLowerCase(java.util.Locale.ROOT);
 		boolean nvidia = n.contains("nvidia") || n.contains("geforce") || n.contains("rtx") || n.contains("gtx") || n.contains("quadro");
-		VeloClient.LOGGER.info("[Velo] GPU particles: card '{}' ({})", name, nvidia ? "NVIDIA" : FORCE ? "forced on" : "not NVIDIA");
+		VeloClient.LOGGER.info("[QRX_] GPU particles: card '{}' ({})", name, nvidia ? "NVIDIA" : FORCE ? "forced on" : "not NVIDIA");
 		return nvidia || FORCE ? null : "AMD / Intel card (" + name + "): normal particle path (-Dvelo.gpuParticles=force to try the GPU path)";
 	}
 
@@ -72,7 +72,7 @@ public final class ParticlePack {
 		return b == 0 ? a : gcd(b, a % b);
 	}
 
-	/** A mixin from another mod (not Velo, not Sodium) on the class: it may expect the normal path. */
+	/** A mixin from another mod (not QRX_, not Sodium) on the class: it may expect the normal path. */
 	static String foreignMixin(Class<?> c) {
 		var info = org.spongepowered.asm.mixin.transformer.ClassInfo.forName(c.getName().replace('.', '/'));
 		if (info == null) {
@@ -91,7 +91,7 @@ public final class ParticlePack {
 		if (!failed) {
 			failed = true;
 			net.veloclient.velo.client.report.SessionEvents.gpuFailed("particles", t);
-			VeloClient.LOGGER.error("[Velo] GPU particles failed - back to the normal path for this session", t);
+			VeloClient.LOGGER.error("[QRX_] GPU particles failed - back to the normal path for this session", t);
 		}
 	}
 

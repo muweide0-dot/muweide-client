@@ -6,7 +6,7 @@ import com.mojang.blaze3d.textures.TextureFormat;
 import net.veloclient.velo.vk.mc.VeloVkExtras;
 
 /**
- * The 26.1 device with 26.2's calls the shader pack runtime makes: textures in 26.2's formats come from Velo's Vulkan
+ * The 26.1 device with 26.2's calls the shader pack runtime makes: textures in 26.2's formats come from QRX_'s Vulkan
  * device (the nearest format the card can draw into when it lacks one).
  */
 public final class GpuDevice {
@@ -15,7 +15,7 @@ public final class GpuDevice {
 	public record DeviceInfo(boolean isZZeroToOne) {
 	}
 
-	// Velo's Vulkan device keeps OpenGL's -1..1 clip depth (mapped in the vertex shader), like the OpenGL backend
+	// QRX_'s Vulkan device keeps OpenGL's -1..1 clip depth (mapped in the vertex shader), like the OpenGL backend
 	private static final DeviceInfo INFO = new DeviceInfo(false);
 
 	private final com.mojang.blaze3d.systems.GpuDevice real;
@@ -47,7 +47,7 @@ public final class GpuDevice {
 		return real.createTexture(label, usage, fallback, width, height, depthOrLayers, mipLevels);
 	}
 
-	/** A buffer with its first contents (Velo's Vulkan makes every buffer usable as a storage buffer: packs' bufferObjects). */
+	/** A buffer with its first contents (QRX_'s Vulkan makes every buffer usable as a storage buffer: packs' bufferObjects). */
 	public com.mojang.blaze3d.buffers.GpuBuffer createBuffer(java.util.function.Supplier<String> label, int usage, java.nio.ByteBuffer data) {
 		return real.createBuffer(label, usage, data);
 	}

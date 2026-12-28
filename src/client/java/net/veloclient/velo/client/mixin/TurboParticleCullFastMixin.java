@@ -11,9 +11,9 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 *///?}
 
 /**
- * Velo Turbo - the particle frustum check without Particle Core's wrapper cost (see
+ * QRX_ Turbo - the particle frustum check without Particle Core's wrapper cost (see
  * {@link net.veloclient.velo.client.modules.performance.ParticleCoreBridge}). Only applied when that mod is installed
- * (VeloMixinPlugin); this wrapper sits outside the mod's own, so while the mod only passes the call on, Velo asks the
+ * (VeloMixinPlugin); this wrapper sits outside the mod's own, so while the mod only passes the call on, QRX_ asks the
  * frustum directly and never builds the Operation chain through the mod's handler. Any other case calls the original.
  */
 //? if >=26.1 {

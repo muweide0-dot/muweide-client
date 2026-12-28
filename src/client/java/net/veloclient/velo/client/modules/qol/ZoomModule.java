@@ -230,7 +230,7 @@ public final class ZoomModule extends AbstractModule implements Configurable {
 	private static void setSmoothCamera(boolean on) {
 		// Only ever turns vanilla's cinematic camera OFF (while zooming, every tick): the zoom has its own momentum-free
 		// smoothing. It used to save the player's state on zoom start and restore it on release, and players kept ending up
-		// in cinematic mode after every zoom (owner, 2026-11-06) - Velo never turns it on any more.
+		// in cinematic mode after every zoom (owner, 2026-11-06) - QRX_ never turns it on any more.
 		if (!on) {
 			return;
 		}

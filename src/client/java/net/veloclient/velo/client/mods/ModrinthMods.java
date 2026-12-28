@@ -164,7 +164,7 @@ public final class ModrinthMods {
 		String name = str(file, "filename");
 		String url = str(file, "url");
 		if (!url.startsWith(FILES) || !name.endsWith(".jar") || name.contains("/") || name.contains("\\") || name.startsWith(".")) {
-			throw new IllegalStateException("Modrinth offered a file Velo does not take");
+			throw new IllegalStateException("Modrinth offered a file QRX_ does not take");
 		}
 		if (Files.exists(into.mods().resolve(name)) || Files.exists(into.mods().resolve(name + ".disabled"))) {
 			return null;
@@ -228,7 +228,7 @@ public final class ModrinthMods {
 
 	private static String userAgent() {
 		return "VeloClient/" + FabricLoader.getInstance().getModContainer("velo-client").map(m -> m.getMetadata().getVersion().getFriendlyString())
-				.orElse("dev") + " (velo-client.com)";
+				.orElse("dev") + " (qrx.invalid)";
 	}
 
 	private static String enc(String s) {

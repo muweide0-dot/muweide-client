@@ -16,7 +16,7 @@ import java.util.Map;
 import java.util.zip.GZIPInputStream;
 
 /**
- * Server mappings (github.com/velo345/server-mappings, like Lunar's ServerMappings): servers add their name, logo and
+ * Server mappings (github.com/muweide0-dot/server-mappings, like Lunar's ServerMappings): servers add their name, logo and
  * addresses by pull request; the Library pulls the repo every 30 minutes and answers "which server is this address?" -
  * the game uses it for Discord Rich Presence. Until the repo is reachable, the copy bundled in the jar is used.
  */
@@ -174,10 +174,10 @@ final class Mappings {
 			m.put(e.getKey(), Http.GSON.fromJson(e.getValue(), Object.class));
 		}
 		m.put("id", s.id());
-		m.put("logo", "https://velo-client.com/v2/servers/" + s.id() + "/logo.png");
+		m.put("logo", "https://qrx.invalid/v2/servers/" + s.id() + "/logo.png");
 		m.put("hasLogo", s.logo() != null);
 		if (s.banner() != null) {
-			m.put("banner", "https://velo-client.com/v2/servers/" + s.id() + "/banner.png");
+			m.put("banner", "https://qrx.invalid/v2/servers/" + s.id() + "/banner.png");
 		}
 		return m;
 	}

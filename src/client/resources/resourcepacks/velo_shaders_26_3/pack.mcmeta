@@ -1,6 +1,6 @@
 {
 	"pack": {
-		"description": "Velo Shaders - turned on and configured in Velo's Rendering modules",
+		"description": "QRX_ Shaders - turned on and configured in QRX_'s Rendering modules",
 		"min_format": 97,
 		"max_format": 97
 	}

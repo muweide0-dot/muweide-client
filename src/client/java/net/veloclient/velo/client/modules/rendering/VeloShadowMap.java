@@ -1,7 +1,7 @@
 package net.veloclient.velo.client.modules.rendering;
 
 /**
- * Velo Shaders' sun shadow map (26.2, with Sodium): Sodium's chunk meshes are drawn a second time
+ * QRX_ Shaders' sun shadow map (26.2, with Sodium): Sodium's chunk meshes are drawn a second time
  * from the sun (or moon) into this 2048x2048 depth map, through an orthographic camera centred on
  * the player - {@code VeloShadowSodiumMixin} runs that pass right before the frame's own terrain.
  * The light pass samples it (soft edges via PCF) for real, long shadows from trees and buildings,
@@ -12,7 +12,7 @@ package net.veloclient.velo.client.modules.rendering;
  */
 public final class VeloShadowMap {
 
-	/** Texels per side - follows the Velo Shaders quality (Medium 1024, High 2048, Ultra 3072). */
+	/** Texels per side - follows the QRX_ Shaders quality (Medium 1024, High 2048, Ultra 3072). */
 	public static int SIZE = 2048;
 	/** Half-size of the shadowed area around the player, in blocks (Medium 80, High 96, Ultra 128). */
 	public static float RADIUS = 96f;
@@ -93,13 +93,13 @@ public final class VeloShadowMap {
 		if (target != null && target.width != SIZE) {
 			// quality changed: same registered texture object, new depth texture behind it
 			var old = target;
-			target = VeloShaderCompat.newTarget("Velo shadow map", SIZE);
+			target = VeloShaderCompat.newTarget("QRX_ shadow map", SIZE);
 			TEXTURE.set(target);
 			old.destroyBuffers();
 			valid = false;
 		}
 		if (target == null) {
-			target = VeloShaderCompat.newTarget("Velo shadow map", SIZE);
+			target = VeloShaderCompat.newTarget("QRX_ shadow map", SIZE);
 			TEXTURE.set(target);
 			net.minecraft.client.Minecraft.getInstance().getTextureManager().register(TEXTURE_ID, TEXTURE);
 		}
@@ -109,7 +109,7 @@ public final class VeloShadowMap {
 	// The entity near map, registered as NEAR_TEXTURE_ID.
 	public static com.mojang.blaze3d.pipeline.TextureTarget nearTarget() {
 		if (nearTarget == null) {
-			nearTarget = VeloShaderCompat.newTarget("Velo near shadow map", NEAR_SIZE);
+			nearTarget = VeloShaderCompat.newTarget("QRX_ near shadow map", NEAR_SIZE);
 			NEAR_TEXTURE.set(nearTarget);
 			net.minecraft.client.Minecraft.getInstance().getTextureManager().register(NEAR_TEXTURE_ID, NEAR_TEXTURE);
 		}

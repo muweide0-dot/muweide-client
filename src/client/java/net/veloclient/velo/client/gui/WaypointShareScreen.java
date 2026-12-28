@@ -49,7 +49,7 @@ public final class WaypointShareScreen extends VeloWindow {
 		int y = contentY();
 		SocialClient.State state = SocialClient.snapshot();
 		if (state == null) {
-			for (String line : VeloUi.wrap("Not connected to Velo Network - " + net.veloclient.velo.client.network.VeloServerClient.status(), width)) {
+			for (String line : VeloUi.wrap("Not connected to QRX_ Network - " + net.veloclient.velo.client.network.VeloServerClient.status(), width)) {
 				context.drawTextWithShadow(this.textRenderer, line, x, y, VeloUi.muted());
 				y += 11;
 			}

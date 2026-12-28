@@ -16,7 +16,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 *///?}
 
 /**
- * Velo Turbo - multi-core entity extraction (26.x), see {@link net.veloclient.velo.client.modules.performance.ParallelExtract}.
+ * QRX_ Turbo - multi-core entity extraction (26.x), see {@link net.veloclient.velo.client.modules.performance.ParallelExtract}.
  * The render thread keeps walking the entity list (visibility and every write stay where vanilla has them); for an eligible
  * mob only its {@code extractEntity} call is deferred: a placeholder goes into the list at that index and is replaced by
  * the real state after the loop, so the list order is exactly vanilla's. 26.2+ own the loop in LevelExtractor, 26.1 in
@@ -42,7 +42,7 @@ public abstract class ParallelEntityExtractMixin {
 	//?}
 	//? if >=26.1 {
 	/*@Unique
-	private static final EntityRenderState VELO$PLACEHOLDER = new EntityRenderState();
+	private static final EntityRenderState QRX_$PLACEHOLDER = new EntityRenderState();
 	@Unique
 	private static boolean velo$checked;
 	@Unique
@@ -72,7 +72,7 @@ public abstract class ParallelEntityExtractMixin {
 		velo$output = output;
 		net.veloclient.velo.client.modules.performance.EntityReplay.beginFrame();
 		net.veloclient.velo.client.modules.performance.TemporalLod.idsBy(e -> ((Entity) e).getId());
-		ParallelExtract.begin(output.entityRenderStates, velo$extractor, VELO$PLACEHOLDER);
+		ParallelExtract.begin(output.entityRenderStates, velo$extractor, QRX_$PLACEHOLDER);
 	}
 
 	// null = not deferred: the caller extracts it here and now
@@ -99,7 +99,7 @@ public abstract class ParallelEntityExtractMixin {
 		return null;
 	}
 
-	// A player's skin lookup goes through LocalPlayerSkinCapeMixin: with a Velo cloak (cloak art, Wavey Capes slot) or an
+	// A player's skin lookup goes through LocalPlayerSkinCapeMixin: with a QRX_ cloak (cloak art, Wavey Capes slot) or an
 	// elytra worn (elytra art re-made from the cloak) it may register textures - render thread only. Plain skins are lookups.
 	@Unique
 	private static boolean velo$plainSkin(net.minecraft.client.player.AbstractClientPlayer player) {

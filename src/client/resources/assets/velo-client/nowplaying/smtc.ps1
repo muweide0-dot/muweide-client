@@ -1,4 +1,4 @@
-# Velo Client - Now Playing helper for Windows.
+# QRX_ Client - Now Playing helper for Windows.
 # Reads the system media session (the one Windows shows in its own media flyout) through
 # GlobalSystemMediaTransportControls and prints it as one JSON line every 400 ms. Reads commands
 # from stdin: toggle | next | prev | seek <ms> | vol <0..1>. Exits when stdin closes (the game quit).

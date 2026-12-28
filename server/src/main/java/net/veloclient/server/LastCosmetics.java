@@ -12,8 +12,8 @@ import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
 /**
- * The last look each Velo player had in the game (cloak, wings, aura, bodywear, pet, shield - already checked against what they
- * own when it came in with a heartbeat), so other Velo players still see it while they play on another client - Lunar and
+ * The last look each QRX_ player had in the game (cloak, wings, aura, bodywear, pet, shield - already checked against what they
+ * own when it came in with a heartbeat), so other QRX_ players still see it while they play on another client - Lunar and
  * Dawn do the same. Saved to last-cosmetics.json at most every 2 minutes.
  */
 final class LastCosmetics {

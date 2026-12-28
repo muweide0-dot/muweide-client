@@ -12,7 +12,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 *///?}
 
 /**
- * Velo Shaders: keeps this frame's entity render states for the entity shadow pass - vanilla clears
+ * QRX_ Shaders: keeps this frame's entity render states for the entity shadow pass - vanilla clears
  * the list right after submitting them, before the shadow pass runs.
  */
 //? if >=26.2 {
@@ -31,6 +31,6 @@ public abstract class VeloShadowEntityStatesMixin {
 *///?} else {
 @Mixin(targets = "net.minecraft.client.Minecraft")
 public abstract class VeloShadowEntityStatesMixin {
-	// Velo Shaders: 26.2 only for now (VeloMixinPlugin skips it elsewhere).
+	// QRX_ Shaders: 26.2 only for now (VeloMixinPlugin skips it elsewhere).
 }
 //?}

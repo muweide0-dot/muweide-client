@@ -5,9 +5,9 @@ import java.util.UUID;
 
 /**
  * The account the running game is actually signed in as, straight from its own session - works
- * no matter which launcher started the game (the vanilla launcher, Prism, the Velo launcher...),
- * unlike {@link ActiveAccountReader}, which only knows about accounts the Velo launcher saved.
- * Before this, launching through anything but the Velo launcher meant Velo Network never
+ * no matter which launcher started the game (the vanilla launcher, Prism, the QRX_ launcher...),
+ * unlike {@link ActiveAccountReader}, which only knows about accounts the QRX_ launcher saved.
+ * Before this, launching through anything but the QRX_ launcher meant QRX_ Network never
  * authenticated at all, so nobody ever saw that player's badge or cape.
  */
 final class GameSessionReader {

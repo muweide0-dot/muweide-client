@@ -6,9 +6,9 @@ import net.dv8tion.jda.api.entities.Guild;
 
 /**
  * The bot's own server (DISCORD_GUILD_ID). Partner servers may add the bot just to have it there - online, "Playing
- * Velo Client" - so everything it actually does (tickets, linking, boosts, welcome cards, honeypot, staff / VIP / partner
+ * QRX_ Client" - so everything it actually does (tickets, linking, boosts, welcome cards, honeypot, staff / VIP / partner
  * role sync, the staff panel bridge) is limited to the home server. Before this, a partner server would have rewarded
- * its boosters with Velo+, and a big partner server could stall the staff sync (one failed member lookup aborts it).
+ * its boosters with QRX_+, and a big partner server could stall the staff sync (one failed member lookup aborts it).
  * Without DISCORD_GUILD_ID every server counts as home (the old single-server behaviour).
  */
 final class HomeGuild {

@@ -58,9 +58,9 @@ fn fill(ui: &mut Ui, thread: NodeId, messages: &[Value]) {
         let who = if !team {
             "You".to_string()
         } else if name.trim().is_empty() {
-            "Velo team".to_string()
+            "QRX_ team".to_string()
         } else {
-            format!("{name} \u{b7} Velo team")
+            format!("{name} \u{b7} QRX_ team")
         };
         let who = widgets::label(ui, &who, &["t-muted"]);
         ui.set_style(who, "-fx-font-size: 11px;");
@@ -92,7 +92,7 @@ pub fn show(ui: &mut Ui, question: Value) {
             let _ = news.mark_report_read(&id);
         });
     }
-    let heading = widgets::label(ui, "Message from the Velo team", &["error-dialog-title"]);
+    let heading = widgets::label(ui, "Message from the QRX_ team", &["error-dialog-title"]);
     let sub = widgets::label(ui, &format!("About your report \"{}\"", s(&question, "title")), &["t-muted"]);
     ui.set_wrap_text(sub, true);
     let thread = ui.vbox(8.0, &[]);

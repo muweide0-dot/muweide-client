@@ -10,10 +10,10 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 *///?}
 
 /**
- * Velo Turbo: a text display keeps its laid-out lines when only its transformation (or another non-text value) changed.
+ * QRX_ Turbo: a text display keeps its laid-out lines when only its transformation (or another non-text value) changed.
  * Vanilla throws the line cache away on every render-state update; servers animate holograms by sending a new
  * transformation every few ticks (LuckySMP's spawn, 2026-12-12: 99 of 165 text displays), so the lines were split again
- * and - new line objects - Velo's GPU text meshes were built again every time. Same text object, same line width: same
+ * and - new line objects - QRX_'s GPU text meshes were built again every time. Same text object, same line width: same
  * lines. Off with Turbo. 26.2+ and 1.21.11.
  */
 //? if >=26.2 {

@@ -19,7 +19,7 @@ import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
 /**
- * "Sign in with Microsoft" on velo-client.com: the OAuth 2.0 authorization-code flow with PKCE against the consumers
+ * "Sign in with Microsoft" on qrx.invalid: the OAuth 2.0 authorization-code flow with PKCE against the consumers
  * tenant, finished on the server (Xbox Live -> XSTS -> Minecraft services -> profile), which then opens the same web
  * session the launcher-code sign-in gives.
  *
@@ -33,8 +33,8 @@ import java.util.concurrent.ConcurrentHashMap;
  */
 final class WebMicrosoftLogin {
 
-	static final String LAUNCHER_CLIENT_ID = "6cc50134-1c8d-43dc-9265-e107d0540248";
-	static final String DEFAULT_REDIRECT = "https://velo-client.com/auth/microsoft/callback";
+	static final String LAUNCHER_CLIENT_ID = "00000000-0000-0000-0000-000000000000";
+	static final String DEFAULT_REDIRECT = "https://qrx.invalid/auth/microsoft/callback";
 	static final String AUTHORIZE_URL = "https://login.microsoftonline.com/consumers/oauth2/v2.0/authorize";
 	static final String TOKEN_URL = "https://login.microsoftonline.com/consumers/oauth2/v2.0/token";
 	static final String XBOX_AUTH_URL = "https://user.auth.xboxlive.com/user/authenticate";

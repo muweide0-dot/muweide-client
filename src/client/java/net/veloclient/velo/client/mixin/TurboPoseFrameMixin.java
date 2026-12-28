@@ -7,7 +7,7 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 //?}
 
-/** Velo Turbo (1.21.10+): a new frame for {@link net.veloclient.velo.client.util.PosePool}. */
+/** QRX_ Turbo (1.21.10+): a new frame for {@link net.veloclient.velo.client.util.PosePool}. */
 //? if >=26.1 {
 /*@Mixin(net.minecraft.client.renderer.GameRenderer.class)
 public abstract class TurboPoseFrameMixin {

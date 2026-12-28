@@ -20,7 +20,7 @@ import java.util.concurrent.CompletableFuture;
 /**
  * Free coins, right where people shop (owner 2026-11-24: "nobody finds the daily rewards"): a strip at the top of the
  * Store with today's login reward and the three quests - progress and Claim buttons right there - and a link to the
- * Velo Coins page for the rest. Loads in the background; hidden when signed out.
+ * QRX_ Coins page for the rest. Loads in the background; hidden when signed out.
  */
 public final class RewardsStrip {
 

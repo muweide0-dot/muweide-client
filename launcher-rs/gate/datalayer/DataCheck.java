@@ -965,10 +965,10 @@ public class DataCheck {
 		for (double v : new double[] {0.0, 1.5, 0.0005, 62.12345, 119.9995}) {
 			p("fmt", fmt.invoke(null, v));
 		}
-		for (String u : new String[] {"https://velo-client.com/c/AbCdEfGh12", "see velo-client.com/c/AbCdEfGh123", "velo-client.com/c/short", "velo-client.com/c/AbCdEfGh12 more", ""}) {
+		for (String u : new String[] {"https://qrx.invalid/c/AbCdEfGh12", "see qrx.invalid/c/AbCdEfGh123", "qrx.invalid/c/short", "qrx.invalid/c/AbCdEfGh12 more", ""}) {
 			p("share-id", u + " " + (ClipTools.shareId(u) == null ? "null" : ClipTools.shareId(u)));
 		}
-		JsonObject meta = JsonParser.parseString("{\"shareUrl\":\"https://velo-client.com/c/x\",\"shareExpires\":99999999999999}").getAsJsonObject();
+		JsonObject meta = JsonParser.parseString("{\"shareUrl\":\"https://qrx.invalid/c/x\",\"shareExpires\":99999999999999}").getAsJsonObject();
 		p("shared-url", net.veloclient.launcher.media.ClipSharing.sharedUrl(meta));
 		var old = JsonParser.parseString("{\"shareUrl\":\"u\",\"shareExpires\":5}").getAsJsonObject();
 		var forever = JsonParser.parseString("{\"shareUrl\":\"u\"}").getAsJsonObject();
@@ -1214,7 +1214,7 @@ public class DataCheck {
 		p("share", shared.code() + " " + shared.skipped());
 		shared = ProfileShare.share(inst, false);
 		p("share2", shared.code() + " " + shared.skipped());
-		for (String code : new String[] {"velo-abc234", "VELO ABC-234", "ABC234", "abc23", "VELO-ZZZZZZ", "  Velo-ABC234  "}) {
+		for (String code : new String[] {"velo-abc234", "QRX_ ABC-234", "ABC234", "abc23", "QRX_-ZZZZZZ", "  QRX_-ABC234  "}) {
 			String r;
 			try {
 				r = ProfileShare.fetch(code).toString();

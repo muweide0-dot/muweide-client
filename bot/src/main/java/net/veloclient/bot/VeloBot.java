@@ -35,7 +35,7 @@ import java.util.List;
 import java.util.regex.Pattern;
 
 /**
- * The Velo Client Discord bot: channel-based account linking (unlocks the Velo Neon cape), a ping-role
+ * The QRX_ Client Discord bot: channel-based account linking (unlocks the QRX_ Neon cape), a ping-role
  * panel, a ticket system with per-type forms and roles, ticket logs, ready-made info posts, booster
  * rewards, giveaways, a bot-trap channel and the staff-role sync. Settings come from commands and from
  * {@code bot-config.json} (see bot/README.md). Run: {@code DISCORD_TOKEN=... VELO_SERVER_URL=...
@@ -43,7 +43,7 @@ import java.util.regex.Pattern;
  */
 public final class VeloBot extends ListenerAdapter {
 
-	private static final Pattern LINK_CODE = Pattern.compile("(?i)(?:VELO-)?[A-HJ-NP-Z2-9]{6}");
+	private static final Pattern LINK_CODE = Pattern.compile("(?i)(?:QRX_-)?[A-HJ-NP-Z2-9]{6}");
 
 	private final BotConfig config;
 	private final ServerApi server;
@@ -69,7 +69,7 @@ public final class VeloBot extends ListenerAdapter {
 
 	public static void main(String[] args) throws Exception {
 		String token = env("DISCORD_TOKEN", null);
-		String serverUrl = env("VELO_SERVER_URL", "https://api.velo-client.com");
+		String serverUrl = env("VELO_SERVER_URL", "https://api.qrx.invalid");
 		String adminToken = env("VELO_ADMIN_TOKEN", null);
 		if (token == null || adminToken == null) {
 			System.err.println("Set DISCORD_TOKEN and VELO_ADMIN_TOKEN (and VELO_SERVER_URL) - see bot/README.md");
@@ -84,7 +84,7 @@ public final class VeloBot extends ListenerAdapter {
 				.setMemberCachePolicy(MemberCachePolicy.NONE)
 				// forum tags (Done / Declined / Launcher...) - the light builder leaves them out, the forum sync needs them
 				.enableCache(net.dv8tion.jda.api.utils.cache.CacheFlag.FORUM_TAGS)
-				.setActivity(Activity.playing("Velo Client")).addEventListeners(bot).build();
+				.setActivity(Activity.playing("QRX_ Client")).addEventListeners(bot).build();
 		jda.awaitReady();
 		bot.staffCommands.attach(jda);
 		bot.registerCommands(jda, env("DISCORD_GUILD_ID", null));
@@ -94,10 +94,10 @@ public final class VeloBot extends ListenerAdapter {
 		bot.staff.start();
 		bot.giveaways = new Giveaways(jda, config, bot.server);
 		bot.giveaways.start();
-		// The staff panel (staff.velo-client.com) reaches tickets and staff roles through the Velo server and this local API.
+		// The staff panel (staff.qrx.invalid) reaches tickets and staff roles through the QRX_ server and this local API.
 		new StaffBridge(jda, config, bot.tickets, bot.staff, adminToken).start(env("BOT_BRIDGE_BIND", "127.0.0.1"),
 				Integer.parseInt(env("BOT_BRIDGE_PORT", "8792")));
-		// The feedback forums -> YouTrack (youtrack.velo-client.com, project VELO) and back
+		// The feedback forums -> YouTrack (youtrack.qrx.invalid, project QRX_) and back
 		String youtrackToken = env("YOUTRACK_TOKEN", null);
 		if (youtrackToken != null) {
 			ForumSync forums = new ForumSync(jda, new YouTrackClient(env("YOUTRACK_URL", "http://127.0.0.1:8180"), youtrackToken,
@@ -105,7 +105,7 @@ public final class VeloBot extends ListenerAdapter {
 			jda.addEventListener(forums);
 			forums.start();
 		}
-		System.out.println("Velo bot online as " + jda.getSelfUser().getName());
+		System.out.println("QRX_ bot online as " + jda.getSelfUser().getName());
 		// Partner servers add the bot with no permissions at all - it's only there to be seen (HomeGuild keeps it idle there).
 		System.out.println("Partner invite (no permissions): https://discord.com/oauth2/authorize?client_id="
 				+ jda.getSelfUser().getApplicationId() + "&scope=bot&permissions=0");
@@ -121,10 +121,10 @@ public final class VeloBot extends ListenerAdapter {
 	private void registerCommands(JDA jda, String guildId) {
 		DefaultMemberPermissions admin = DefaultMemberPermissions.enabledFor(Permission.MANAGE_SERVER);
 		List<net.dv8tion.jda.api.interactions.commands.build.CommandData> commands = new ArrayList<>();
-		commands.add(Commands.slash("link", "Link your Minecraft account with the code from Velo Client (only you see the answer)")
-				.addOption(OptionType.STRING, "code", "The code Velo Client shows you", true));
-		commands.add(Commands.slash("unlink", "Unlink your Minecraft account (the Velo Neon cloak is removed)"));
-		commands.add(Commands.slash("tester", "Testers: get the Velo Client Tester launcher (only you see the links)"));
+		commands.add(Commands.slash("link", "Link your Minecraft account with the code from QRX_ Client (only you see the answer)")
+				.addOption(OptionType.STRING, "code", "The code QRX_ Client shows you", true));
+		commands.add(Commands.slash("unlink", "Unlink your Minecraft account (the QRX_ Neon cloak is removed)"));
+		commands.add(Commands.slash("tester", "Testers: get the QRX_ Client Tester launcher (only you see the links)"));
 		commands.add(Guides.command());
 		commands.addAll(StaffCommands.commands());
 		commands.add(Commands.slash("roles", "Ping roles members can pick").setDefaultPermissions(admin).addSubcommands(
@@ -149,26 +149,26 @@ public final class VeloBot extends ListenerAdapter {
 				new SubcommandData("remove", "Remove someone from this ticket").addOptions(new OptionData(OptionType.USER, "user", "Who", true)),
 				new SubcommandData("close", "Close this ticket").addOptions(new OptionData(OptionType.STRING, "reason", "Why", false))));
 		commands.add(Commands.slash("setup", "Set the bot up").setDefaultPermissions(admin).addSubcommands(
-				new SubcommandData("link-channel", "Where members paste their one-time Velo Client link codes")
+				new SubcommandData("link-channel", "Where members paste their one-time QRX_ Client link codes")
 						.addOptions(new OptionData(OptionType.CHANNEL, "channel", "The link-code channel", true)),
 				new SubcommandData("ticket-category", "The category tickets are created in").addOptions(new OptionData(OptionType.CHANNEL, "category", "The category", true)),
 				new SubcommandData("ticket-log", "Where ticket logs and transcripts go").addOptions(new OptionData(OptionType.CHANNEL, "channel", "The channel", true)),
 				new SubcommandData("support-role", "The role that handles every ticket").addOptions(new OptionData(OptionType.ROLE, "role", "The role", true)),
 				new SubcommandData("linked-role", "A role for members who linked their Minecraft account").addOptions(new OptionData(OptionType.ROLE, "role", "The role", true)),
-				new SubcommandData("vip-role", "The VIP role of Velo+ members (given and taken away automatically)").addOptions(new OptionData(OptionType.ROLE, "role", "The role", true)),
-				new SubcommandData("og-role", "The OG role for players who got Velo in its first two weeks (given automatically)").addOptions(new OptionData(OptionType.ROLE, "role", "The role", true)),
-				new SubcommandData("webhooks", "Create the server's webhooks (the URLs go in the Velo server's settings)").addOptions(
+				new SubcommandData("vip-role", "The VIP role of QRX_+ members (given and taken away automatically)").addOptions(new OptionData(OptionType.ROLE, "role", "The role", true)),
+				new SubcommandData("og-role", "The OG role for players who got QRX_ in its first two weeks (given automatically)").addOptions(new OptionData(OptionType.ROLE, "role", "The role", true)),
+				new SubcommandData("webhooks", "Create the server's webhooks (the URLs go in the QRX_ server's settings)").addOptions(
 						new OptionData(OptionType.CHANNEL, "donations", "Channel for purchase announcements", false),
 						new OptionData(OptionType.CHANNEL, "reports", "Channel for bug / crash reports", false),
 						new OptionData(OptionType.CHANNEL, "player-reports", "Channel for reported friend / party chat messages (staff only!)", false)),
-				new SubcommandData("staff-role", "Members with this role are on the Velo team (staff cloak, Velo+, maybe in-game staff tools)").addOptions(
+				new SubcommandData("staff-role", "Members with this role are on the QRX_ team (staff cloak, QRX_+, maybe in-game staff tools)").addOptions(
 						new OptionData(OptionType.ROLE, "role", "The role", true),
 						new OptionData(OptionType.STRING, "level", "What they may do", true)
-								.addChoice("Helper - staff cloak and Velo+, no moderation tools", "helper")
+								.addChoice("Helper - staff cloak and QRX_+, no moderation tools", "helper")
 								.addChoice("Moderator - look up players, censor cloaks", "mod")
 								.addChoice("Admin - also bans and player reports", "admin")
 								.addChoice("Manager - everything, sees all punishments and manages the team", "manager")),
-				new SubcommandData("staff-role-remove", "This role no longer makes someone Velo staff").addOptions(new OptionData(OptionType.ROLE, "role", "The role", true)),
+				new SubcommandData("staff-role-remove", "This role no longer makes someone QRX_ staff").addOptions(new OptionData(OptionType.ROLE, "role", "The role", true)),
 				new SubcommandData("welcome", "Post a welcome card for every new member in a channel").addOptions(
 						new OptionData(OptionType.CHANNEL, "channel", "Where welcomes go", true),
 						new OptionData(OptionType.CHANNEL, "rules", "A channel to point new members to (e.g. the rules)", false)),
@@ -188,13 +188,13 @@ public final class VeloBot extends ListenerAdapter {
 				.addOptions(new OptionData(OptionType.CHANNEL, "channel", "Where", true), new OptionData(OptionType.ROLE, "role", "Who to ping", true),
 						new OptionData(OptionType.STRING, "message", "The announcement", true), new OptionData(OptionType.STRING, "title", "Title", false)));
 		OptionData postKind = new OptionData(OptionType.STRING, "post", "Which post", true).addChoice("📜 Rules", "rules")
-				.addChoice("⬇️ How to download", "download").addChoice("🧥 Free Velo Neon cloak", "free-cape").addChoice("💖 Booster perks (with Claim button)", "boosters");
+				.addChoice("⬇️ How to download", "download").addChoice("🧥 Free QRX_ Neon cloak", "free-cape").addChoice("💖 Booster perks (with Claim button)", "boosters");
 		commands.add(Commands.slash("post", "Post a ready-made info message (rules, download, free cloak, boosters)").setDefaultPermissions(admin)
 				.addOptions(postKind, new OptionData(OptionType.CHANNEL, "channel", "Where", true)));
-		commands.add(Commands.slash("giveaway", "Giveaways - prizes go straight onto the winners' Velo accounts").setDefaultPermissions(admin).addSubcommands(
+		commands.add(Commands.slash("giveaway", "Giveaways - prizes go straight onto the winners' QRX_ accounts").setDefaultPermissions(admin).addSubcommands(
 				new SubcommandData("start", "Start a giveaway").addOptions(
 						new OptionData(OptionType.STRING, "prize-type", "What they win", true).addChoice("✨ Cosmetic", "cosmetic")
-								.addChoice("🪙 Velo Coins", "coins").addChoice("⭐ Velo+ days", "plus"),
+								.addChoice("🪙 QRX_ Coins", "coins").addChoice("⭐ QRX_+ days", "plus"),
 						new OptionData(OptionType.STRING, "prize", "Cosmetic (type to search), number of coins, or number of days", true, true),
 						new OptionData(OptionType.STRING, "duration", "How long, e.g. 30m, 12h, 3d, 1w", true),
 						new OptionData(OptionType.INTEGER, "winners", "How many winners (default 1)", false).setRequiredRange(1, 20),
@@ -231,12 +231,12 @@ public final class VeloBot extends ListenerAdapter {
 		return option;
 	}
 
-	/** Testers get personal download links for the newest Velo Client Tester build (24 h, only for them). */
+	/** Testers get personal download links for the newest QRX_ Client Tester build (24 h, only for them). */
 	private void testerCommand(SlashCommandInteractionEvent event) {
 		boolean hasRole = event.getMember() != null && config.testerRoleId != null
 				&& event.getMember().getRoles().stream().anyMatch(r -> r.getId().equals(config.testerRoleId));
 		if (!hasRole) {
-			event.reply("The Velo Client Tester launcher is for members with the Tester role.").setEphemeral(true).queue();
+			event.reply("The QRX_ Client Tester launcher is for members with the Tester role.").setEphemeral(true).queue();
 			return;
 		}
 		event.deferReply(true).queue();
@@ -254,7 +254,7 @@ public final class VeloBot extends ListenerAdapter {
 					event.getHook().sendMessage("There's no tester build yet - you'll get one soon.").queue();
 					return;
 				}
-				StringBuilder text = new StringBuilder("**Velo Client Tester " + res.get("version").getAsString() + "** - your personal links (valid 24 h, don't share them):\n");
+				StringBuilder text = new StringBuilder("**QRX_ Client Tester " + res.get("version").getAsString() + "** - your personal links (valid 24 h, don't share them):\n");
 				String[][] names = {{"windows", "Windows"}, {"mac-arm", "macOS (Apple Silicon)"}, {"mac-intel", "macOS (Intel)"},
 						{"linux-deb", "Linux (.deb)"}, {"linux-tar", "Linux (other distros, .tar.gz)"}};
 				text.append("\n**Tester launcher** (recommended):");
@@ -280,7 +280,7 @@ public final class VeloBot extends ListenerAdapter {
 				}
 			} catch (ServerApi.ApiException e) {
 				event.getHook().sendMessage("not-tester".equals(e.getMessage())
-						? "Link your Minecraft account first with **/link** (code from Velo Client > Settings), then try /tester again in a few minutes."
+						? "Link your Minecraft account first with **/link** (code from QRX_ Client > Settings), then try /tester again in a few minutes."
 						: "Couldn't get your links: " + e.getMessage()).queue();
 			} catch (InterruptedException ignored) {
 				// shutting down
@@ -291,7 +291,7 @@ public final class VeloBot extends ListenerAdapter {
 	@Override
 	public void onSlashCommandInteraction(SlashCommandInteractionEvent event) {
 		if (!HomeGuild.is(event.getGuild())) {
-			event.reply("Velo's commands work on the Velo Client Discord - discord.gg/tGwn8RsMpv").setEphemeral(true).queue();
+			event.reply("QRX_'s commands work on the QRX_ Client Discord - qrx.invalid/discord").setEphemeral(true).queue();
 			return;
 		}
 		try {
@@ -323,7 +323,7 @@ public final class VeloBot extends ListenerAdapter {
 	@Override
 	public void onMessageReceived(MessageReceivedEvent event) {
 		if (!HomeGuild.is(event.getGuild())) {
-			return; // partner servers: the bot is just there (boosting them must never pay out Velo+)
+			return; // partner servers: the bot is just there (boosting them must never pay out QRX_+)
 		}
 		if (honeypot.onMessage(event) || boosters.onMessage(event)) {
 			return;
@@ -337,7 +337,7 @@ public final class VeloBot extends ListenerAdapter {
 		if (LINK_CODE.matcher(text).matches()) {
 			code = text;
 		} else {
-			// "here is my code VELO-AB12CD" - only the prefixed form inside other text (a bare 6-letter word could be anything)
+			// "here is my code QRX_-AB12CD" - only the prefixed form inside other text (a bare 6-letter word could be anything)
 			java.util.regex.Matcher inside = PREFIXED_CODE.matcher(text);
 			if (inside.find()) {
 				code = inside.group();
@@ -382,8 +382,8 @@ public final class VeloBot extends ListenerAdapter {
 		if (lastChatterHint.size() > 5000) {
 			lastChatterHint.clear();
 		}
-		String hint = "<#" + config.linkChannelId + "> is only for linking your account. In Velo Client open **Store → Copy link code**"
-				+ " and paste just the code (like `VELO-AB12CD`) there, or use **/link**. Questions? Open a ticket.";
+		String hint = "<#" + config.linkChannelId + "> is only for linking your account. In QRX_ Client open **Store → Copy link code**"
+				+ " and paste just the code (like `QRX_-AB12CD`) there, or use **/link**. Questions? Open a ticket.";
 		event.getAuthor().openPrivateChannel().flatMap(channel -> channel.sendMessage(hint)).queue(null, dmClosed ->
 				event.getChannel().sendMessage(event.getAuthor().getAsMention() + " " + hint)
 						.queue(message -> message.delete().queueAfter(12, java.util.concurrent.TimeUnit.SECONDS, null, e -> { }), e -> { }));
@@ -428,7 +428,7 @@ public final class VeloBot extends ListenerAdapter {
 	}
 
 	private static String linkedMessage(ServerApi.Linked linked) {
-		return "✅ Linked to **" + linked.username() + "**! The **Velo Neon** cloak is now in your cosmetics.";
+		return "✅ Linked to **" + linked.username() + "**! The **QRX_ Neon** cloak is now in your cosmetics.";
 	}
 
 	private void grantLinkedRole(Guild guild, net.dv8tion.jda.api.entities.Member member) {
@@ -451,7 +451,7 @@ public final class VeloBot extends ListenerAdapter {
 					event.getGuild().removeRoleFromMember(event.getMember(), role).queue(null, e -> { });
 				}
 			}
-			event.getHook().sendMessage(removed ? "Unlinked. The Velo Neon cloak is removed - link again any time." : "You weren't linked.").queue();
+			event.getHook().sendMessage(removed ? "Unlinked. The QRX_ Neon cloak is removed - link again any time." : "You weren't linked.").queue();
 			if (vip != null) {
 				vip.runNow();
 			}
@@ -644,7 +644,7 @@ public final class VeloBot extends ListenerAdapter {
 			case "webhooks" -> {
 				event.deferReply(true).queue();
 				event.getHook().setEphemeral(true);
-				StringBuilder out = new StringBuilder("Put these in the Velo server's settings (environment):\n");
+				StringBuilder out = new StringBuilder("Put these in the QRX_ server's settings (environment):\n");
 				List<Runnable> pending = new ArrayList<>();
 				int[] left = {0};
 				for (String[] pair : new String[][] {{"donations", "VELO_DISCORD_DONATIONS_WEBHOOK"}, {"reports", "VELO_DISCORD_REPORTS_WEBHOOK"},
@@ -654,7 +654,7 @@ public final class VeloBot extends ListenerAdapter {
 						continue;
 					}
 					left[0]++;
-					channel.createWebhook("Velo Client").queue(webhook -> {
+					channel.createWebhook("QRX_ Client").queue(webhook -> {
 						synchronized (out) {
 							out.append("`").append(pair[1]).append("=").append(webhook.getUrl()).append("`\n");
 							if (--left[0] == 0) {
@@ -670,7 +670,7 @@ public final class VeloBot extends ListenerAdapter {
 			case "vip-role" -> {
 				config.vipRoleId = event.getOption("role").getAsRole().getId();
 				config.save();
-				event.reply("<@&" + config.vipRoleId + "> is the VIP role now: Velo+ members (who linked their Discord) get it, and it's taken away when Velo+ ends. "
+				event.reply("<@&" + config.vipRoleId + "> is the VIP role now: QRX_+ members (who linked their Discord) get it, and it's taken away when QRX_+ ends. "
 						+ "Checked every minute. Move my role above it in the server settings.").setEphemeral(true).queue();
 				if (vip != null) {
 					vip.runNow();
@@ -679,7 +679,7 @@ public final class VeloBot extends ListenerAdapter {
 			case "og-role" -> {
 				config.ogRoleId = event.getOption("role").getAsRole().getId();
 				config.save();
-				event.reply("<@&" + config.ogRoleId + "> is the OG role now: everyone who got Velo in its first two weeks and linked their Discord gets it. "
+				event.reply("<@&" + config.ogRoleId + "> is the OG role now: everyone who got QRX_ in its first two weeks and linked their Discord gets it. "
 						+ "Checked every minute. Move my role above it in the server settings.").setEphemeral(true).queue();
 				if (vip != null) {
 					vip.runNow();
@@ -690,9 +690,9 @@ public final class VeloBot extends ListenerAdapter {
 				String level = event.getOption("level").getAsString();
 				config.staffRoles.put(role.getId(), level);
 				config.save();
-				String perks = level.equals("helper") ? "the Velo Staff cloak and Velo+ (no moderation tools)"
-						: "the Velo Staff cloak, Velo+ and `/velostaff` in game";
-				event.reply(role.getAsMention() + " now makes members Velo **" + switch (level) {
+				String perks = level.equals("helper") ? "the QRX_ Staff cloak and QRX_+ (no moderation tools)"
+						: "the QRX_ Staff cloak, QRX_+ and `/velostaff` in game";
+				event.reply(role.getAsMention() + " now makes members QRX_ **" + switch (level) {
 					case "manager" -> "managers";
 					case "admin" -> "admins";
 					case "helper" -> "helpers";
@@ -770,13 +770,13 @@ public final class VeloBot extends ListenerAdapter {
 					event.reply("Couldn't read bot-config.json: " + e.getMessage()).setEphemeral(true).queue();
 				}
 			}
-			case "show" -> event.replyEmbeds(new EmbedBuilder().setTitle("Velo bot settings").setColor(0xFF4D4D)
+			case "show" -> event.replyEmbeds(new EmbedBuilder().setTitle("QRX_ bot settings").setColor(0xFF4D4D)
 					.addField("Ticket category", config.ticketCategoryId == null ? "not set" : "<#" + config.ticketCategoryId + ">", true)
 					.addField("Ticket log", config.ticketLogChannelId == null ? "not set" : "<#" + config.ticketLogChannelId + ">", true)
 					.addField("Link-code channel", config.linkChannelId == null ? "not set" : "<#" + config.linkChannelId + ">", true)
 					.addField("Support role", config.supportRoleId == null ? "not set" : "<@&" + config.supportRoleId + ">", true)
 					.addField("Linked role", config.linkedRoleId == null ? "not set" : "<@&" + config.linkedRoleId + ">", true)
-					.addField("VIP role (Velo+)", config.vipRoleId == null ? "not set" : "<@&" + config.vipRoleId + ">", true)
+					.addField("VIP role (QRX_+)", config.vipRoleId == null ? "not set" : "<@&" + config.vipRoleId + ">", true)
 					.addField("OG role", config.ogRoleId == null ? "not set" : "<@&" + config.ogRoleId + ">", true)
 					.addField("Ticket types", String.valueOf(config.ticketTypes.size()), true).addField("Ping roles", String.valueOf(config.roles.size()), true)
 					.addField("Open tickets", String.valueOf(config.tickets.size()), true)
@@ -856,7 +856,7 @@ public final class VeloBot extends ListenerAdapter {
 
 	@Override
 	public void onUserContextInteraction(net.dv8tion.jda.api.events.interaction.command.UserContextInteractionEvent event) {
-		if (HomeGuild.is(event.getGuild()) && event.getName().equals("Velo: who is this?")) {
+		if (HomeGuild.is(event.getGuild()) && event.getName().equals("QRX_: who is this?")) {
 			staffCommands.context(event);
 		}
 	}

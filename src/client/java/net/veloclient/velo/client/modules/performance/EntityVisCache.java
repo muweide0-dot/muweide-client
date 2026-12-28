@@ -1,7 +1,7 @@
 package net.veloclient.velo.client.modules.performance;
 
 /**
- * Velo Turbo entity visibility cache (26.2+): each entity remembers its last frustum / culling answer together with
+ * QRX_ Turbo entity visibility cache (26.2+): each entity remembers its last frustum / culling answer together with
  * the camera and its own position at that moment. Vanilla asks every entity again every frame (renderer lookup,
  * distance, frustum box, Sodium's section check, EntityCulling) - 14% of a standing frame on the bench. When neither
  * the camera nor the entity moved and the answer is younger than 5 ms, it is reused: at high FPS nearly every check,

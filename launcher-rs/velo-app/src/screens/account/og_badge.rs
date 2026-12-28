@@ -26,11 +26,11 @@ pub fn show(ui: &mut Ui) {
     ui.set_wrap_text(title, true);
     let text = widgets::label(
         ui,
-        "You got Velo in its first two weeks - that makes you OG. As a thank-you, your account can show the gold OG badge next to your name instead of the normal one: in chat, the tab list and above your head, for every Velo player.",
+        "You got QRX_ in its first two weeks - that makes you OG. As a thank-you, your account can show the gold OG badge next to your name instead of the normal one: in chat, the tab list and above your head, for every QRX_ player.",
         &["error-dialog-message"],
     );
     ui.set_wrap_text(text, true);
-    let hint = widgets::label(ui, "It's your choice - switch any time on the Account page or in the game (Velo Network settings).", &["t-muted"]);
+    let hint = widgets::label(ui, "It's your choice - switch any time on the Account page or in the game (QRX_ Network settings).", &["t-muted"]);
     ui.set_wrap_text(hint, true);
     let use_it = widgets::button(ui, "Use the OG badge", &["buy-button"]);
     let keep = widgets::button(ui, "Keep the normal badge", &["ghost-button"]);

@@ -2,7 +2,7 @@ package net.veloclient.velo.client.mixin;
 
 import org.spongepowered.asm.mixin.Mixin;
 
-/** Velo Turbo entity replay: every handled packet makes the kept entity states stale ({@code EntityReplay}). */
+/** QRX_ Turbo entity replay: every handled packet makes the kept entity states stale ({@code EntityReplay}). */
 //? if >=26.2 && <26.3 {
 /*@Mixin(targets = "net.minecraft.network.PacketProcessor$ListenerAndPacket")
 public abstract class EntityReplayPacketMixin {

@@ -285,7 +285,7 @@ public final class PetModel {
 
 	/**
 	 * The pet {@code id}, loaded once; null if it isn't there or won't parse - and while its model is still coming from the
-	 * Velo server (RemoteAssets; asked again later, so the pet shows up once it's here).
+	 * QRX_ server (RemoteAssets; asked again later, so the pet shows up once it's here).
 	 */
 	public static synchronized PetModel load(String id) {
 		if (CACHE.containsKey(id)) {

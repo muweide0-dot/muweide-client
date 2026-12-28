@@ -1,4 +1,4 @@
-// The cape kit: everything the 0.9.97 HD capes share - the sharp chamfered 3D Velo logo, its glow and pulse, the ray
+// The cape kit: everything the 0.9.97 HD capes share - the sharp chamfered 3D QRX_ logo, its glow and pulse, the ray
 // march, the frame, the inside and the edges. A cape file sets its palette and hooks, then includes this file (the include line, see render_cape3d.py).
 //
 // The cape defines its constants and #defines before the include, its functions before or after it:

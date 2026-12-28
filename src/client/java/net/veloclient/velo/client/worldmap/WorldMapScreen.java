@@ -206,7 +206,7 @@ public final class WorldMapScreen extends VeloWindow {
 		int top = mapTop();
 		int bottom = mapBottom();
 
-		// not-yet-mapped parts: a dark tint you can look through, not a black hole (VELO-187)
+		// not-yet-mapped parts: a dark tint you can look through, not a black hole (QRX_-187)
 		VeloDraw.fillRounded(context, left, top, right - left, bottom - top, 8, 0xA00D0D12);
 		context.enableScissor(left, top, right, bottom);
 		MapStore store = store();
@@ -488,7 +488,7 @@ public final class WorldMapScreen extends VeloWindow {
 		if (clickTeleportAvailable()) {
 			toggles.add(new Object[] {"Click to teleport", clickTeleport, (Runnable) () -> clickTeleport = !clickTeleport});
 		}
-		// a dark glass strip behind the toggles: over the map they were too see-through to read (VELO-187)
+		// a dark glass strip behind the toggles: over the map they were too see-through to read (QRX_-187)
 		int stripLeft = rx;
 		for (Object[] toggle : toggles) {
 			stripLeft -= this.textRenderer.getWidth((String) toggle[0]) + 14 + 4;

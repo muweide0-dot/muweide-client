@@ -1,6 +1,6 @@
 #version 330
 
-// Velo GPU block displays on 26.1 (GpuBlockDisplays): vanilla's 26.1 entity vertex shader (core/entity, same switches)
+// QRX_ GPU block displays on 26.1 (GpuBlockDisplays): vanilla's 26.1 entity vertex shader (core/entity, same switches)
 // for block meshes stored once on the graphics card in their own model space (captured through the block feature
 // renderer's own quad writer with an identity pose and light 0). Per frame only the instances are uploaded; 26.1 has no
 // float texel buffers, so every draw reads a 64 KiB uniform window of them (VeloInstances) that starts at the draw's first

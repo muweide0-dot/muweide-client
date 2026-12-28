@@ -16,7 +16,7 @@ import net.veloclient.velo.module.SafetyTag;
 import java.util.List;
 
 /**
- * Mini Player: a small live 3D you on the HUD with your skin, armour and Velo cosmetics, like the paper doll in
+ * Mini Player: a small live 3D you on the HUD with your skin, armour and QRX_ cosmetics, like the paper doll in
  * Bedrock Edition. It copies your pose (sneaking, swimming, gliding, swinging) because it is drawn from your own player.
  * "When Moving" shows it only while you move or turn and fades it out after a moment, the way Bedrock does.
  *
@@ -65,7 +65,7 @@ public final class MiniPlayerModule extends AbstractModule implements HudModule,
 			return;
 		}
 		if (screen != null && !dollAllowedOver(screen)) {
-			// a screen that draws its own 3D player (inventory, Velo windows): a second one runs 26.2's Vulkan out of
+			// a screen that draws its own 3D player (inventory, QRX_ windows): a second one runs 26.2's Vulkan out of
 			// memory - the Mini Player just steps out of the way there (it used to show a stand-in sketch, which looked broken)
 			return;
 		}

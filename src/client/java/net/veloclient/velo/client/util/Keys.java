@@ -16,7 +16,7 @@ import org.lwjgl.glfw.GLFW;
  * are 1-based in SDL order (left 1, middle 2, right 3) and the modifier bits differ too. Never
  * write a raw number or a {@code GLFW.*} constant for a key or button - use these.
  *
- * <p>Velo's own settings stored GLFW codes before 26.3; {@link #fromStored} converts those
+ * <p>QRX_'s own settings stored GLFW codes before 26.3; {@link #fromStored} converts those
  * (see {@code ModuleStateStore} / {@code CommandKeybindStore}, which mark migrated files).
  */
 public final class Keys {
@@ -160,7 +160,7 @@ public final class Keys {
 		return '0' + d;
 	}
 
-	/** A key code Velo saved before 26.3 (GLFW) in this version's codes; unchanged before 26.3, -1 (unbound) becomes {@link #UNKNOWN}. */
+	/** A key code QRX_ saved before 26.3 (GLFW) in this version's codes; unchanged before 26.3, -1 (unbound) becomes {@link #UNKNOWN}. */
 	public static int fromStored(int glfwCode) {
 		if (glfwCode < 0) {
 			return UNKNOWN;

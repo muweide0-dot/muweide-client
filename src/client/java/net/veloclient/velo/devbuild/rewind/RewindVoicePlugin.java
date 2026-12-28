@@ -7,7 +7,7 @@ import de.maxhenkel.voicechat.api.events.EventRegistration;
 
 /**
  * Simple Voice Chat calls this (the "voicechat" entrypoint) when it's installed: the voices it plays and what your
- * microphone sends go to {@link RewindAudio} for Velo Rewind recordings. Nothing is changed - the audio is only copied.
+ * microphone sends go to {@link RewindAudio} for QRX_ Rewind recordings. Nothing is changed - the audio is only copied.
  */
 public final class RewindVoicePlugin implements VoicechatPlugin {
 

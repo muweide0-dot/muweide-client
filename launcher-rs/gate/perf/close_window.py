@@ -19,7 +19,7 @@ class Event(Union):
     _fields_ = [('type', c_int), ('client', Msg), ('pad', c_long * 24)]
 
 
-want = sys.argv[1] if len(sys.argv) > 1 else 'Velo'
+want = sys.argv[1] if len(sys.argv) > 1 else 'QRX_'
 d = x.XOpenDisplay(None)
 if not d:
     print('no X display'); sys.exit(2)

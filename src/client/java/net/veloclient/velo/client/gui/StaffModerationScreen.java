@@ -24,7 +24,7 @@ import java.util.Locale;
  * clips and public worlds here. A reported clip plays right in the screen (streamed from its link, with sound); one
  * decision - remove or dismiss - closes every report on it. Mods and up can also stop the owner sharing clips /
  * listing public worlds for a while. "Live worlds" lists every world hosted right now, to take one down without a
- * report. The owner panel (panel.velo-client.com) has the same tools plus the numbers.
+ * report. The owner panel (panel.qrx.invalid) has the same tools plus the numbers.
  */
 public final class StaffModerationScreen extends VeloWindow {
 
@@ -48,7 +48,7 @@ public final class StaffModerationScreen extends VeloWindow {
 	private long opened = System.nanoTime();
 
 	public StaffModerationScreen(Screen parent, String kind) {
-		super(Text.literal("Velo Staff · Reports"), 760, 460);
+		super(Text.literal("QRX_ Staff · Reports"), 760, 460);
 		returnTo(parent);
 		tab = "world".equals(kind) ? Tab.WORLDS : Tab.CLIPS;
 		reload();

@@ -1,5 +1,5 @@
 {
- "title": "Velo Client 1.6.2: Christmas is here",
+ "title": "QRX_ Client 1.6.2: Christmas is here",
  "summary": "The Advent calendar is open with new rewards, three 3D Christmas cloaks, two new emotes, Christmas wings, auras and pets in the Store - plus fixes for Instant Play, profile import and a startup crash.",
  "tag": "Update",
  "version": "1.6.2",
@@ -9,7 +9,7 @@
  "blocks": [
   {
    "type": "text",
-   "text": "**Velo Client 1.6.2** brings Christmas to Velo: every door of the Advent calendar has something behind it, and there's a lot new in the Store."
+   "text": "**QRX_ Client 1.6.2** brings Christmas to QRX_: every door of the Advent calendar has something behind it, and there's a lot new in the Store."
   },
   {
    "type": "heading",
@@ -18,9 +18,9 @@
   {
    "type": "list",
    "items": [
-    "One door a day - wings, cloaks, auras, pets, emotes, kill effects, Velo Coins and days of Velo+",
-    "Got the cosmetic already? You get its **price in Velo Coins** instead, with a message telling you so",
-    "Days of **Velo+ stack** on whatever Velo+ time you have, and they never use up the free trial",
+    "One door a day - wings, cloaks, auras, pets, emotes, kill effects, QRX_ Coins and days of QRX_+",
+    "Got the cosmetic already? You get its **price in QRX_ Coins** instead, with a message telling you so",
+    "Days of **QRX_+ stack** on whatever QRX_+ time you have, and they never use up the free trial",
     "Open all 24 doors for a bonus behind the last one"
    ]
   },
@@ -58,8 +58,8 @@
     "**Instant Play**: the waiting game no longer restarts every twenty seconds, and Play shows it right away. Profiles on VulkanMod aren't used for it (their window can't be hidden)",
     "**Profile import** is safer: an imported zip can only add files to its own profile",
     "A startup crash when a mod (FancyMenu) asked for the screen too early",
-    "**Velo Doctor** finds mod versions that really work together (Sodium and Better Block Entities, for one) and the launcher installs a build that fits your mods",
-    "The free Velo+ trial is kept when you only got Advent days"
+    "**QRX_ Doctor** finds mod versions that really work together (Sodium and Better Block Entities, for one) and the launcher installs a build that fits your mods",
+    "The free QRX_+ trial is kept when you only got Advent days"
    ]
   }
  ]

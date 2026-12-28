@@ -2,11 +2,11 @@ package net.veloclient.velo.devbuild.mixin;
 
 import org.spongepowered.asm.mixin.Mixin;
 
-// Velo Rewind: the clip's volume tracks (all audio, players, mobs, blocks, ...) scale the game's sounds while a replay plays.
+// QRX_ Rewind: the clip's volume tracks (all audio, players, mobs, blocks, ...) scale the game's sounds while a replay plays.
 //? if >=1.21.11 && <26.1 {
 import org.spongepowered.asm.mixin.Mixin;
 
-// Velo Rewind: the clip's volume tracks (all audio, players, mobs, blocks, ...) scale the game's sounds while a replay plays.
+// QRX_ Rewind: the clip's volume tracks (all audio, players, mobs, blocks, ...) scale the game's sounds while a replay plays.
 @Mixin(net.minecraft.client.sound.SoundSystem.class)
 public abstract class RewindSoundMixin {
 

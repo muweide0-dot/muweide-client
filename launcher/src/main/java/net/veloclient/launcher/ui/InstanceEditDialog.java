@@ -233,7 +233,7 @@ public final class InstanceEditDialog {
 				}
 			});
 		}
-		Label hint = new Label("Newest first - Velo picks the right loader (Fabric or Ornithe) for you.");
+		Label hint = new Label("Newest first - QRX_ picks the right loader (Fabric or Ornithe) for you.");
 		hint.getStyleClass().add("t-muted");
 		hint.setStyle("-fx-font-size: 12px;");
 		return new VBox(8, holder, hint);

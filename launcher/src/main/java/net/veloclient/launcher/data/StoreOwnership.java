@@ -2,7 +2,7 @@ package net.veloclient.launcher.data;
 
 import net.veloclient.launcher.social.StoreApi;
 
-/** Which store items you own - the Velo server's record. */
+/** Which store items you own - the QRX_ server's record. */
 public final class StoreOwnership {
 
 	private StoreOwnership() {

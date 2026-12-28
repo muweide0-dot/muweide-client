@@ -68,7 +68,7 @@ impl LauncherTheme {
     }
 }
 
-pub const VELO_DARK: &str = "Velo Dark";
+pub const VELO_DARK: &str = "QRX_ Dark";
 
 fn preset(name: &str, colors: [u32; 5], blur: f32, speed: f32) -> LauncherTheme {
     LauncherTheme {

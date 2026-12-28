@@ -11,7 +11,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 *///?}
 
 /**
- * Velo Shaders: hands the sun angle, sky colour and moon phase to the shaders, and - while the
+ * QRX_ Shaders: hands the sun angle, sky colour and moon phase to the shaders, and - while the
  * shader sky is on - skips vanilla's sun, moon, stars and sunrise fan, which the pack's sky shader
  * draws itself (procedural sun, phased moon, twinkling stars, aurora).
  */
@@ -35,6 +35,6 @@ public abstract class VeloShadersSkyMixin {
 *///?} else {
 @Mixin(targets = "net.minecraft.client.Minecraft")
 public abstract class VeloShadersSkyMixin {
-	// Velo Shaders: 26.2 only for now (VeloMixinPlugin skips it elsewhere).
+	// QRX_ Shaders: 26.2 only for now (VeloMixinPlugin skips it elsewhere).
 }
 //?}

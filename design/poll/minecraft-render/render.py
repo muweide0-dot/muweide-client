@@ -1,7 +1,7 @@
 from PIL import Image, ImageEnhance
 import os
 SP=os.path.dirname(os.path.abspath(__file__)); T=SP+'/assets/minecraft/textures/'
-OUT='/home/daviseib/Dokumente/VSCode/Velo Client/design/poll/style-c-minecraft.png'
+OUT='/home/daviseib/Dokumente/VSCode/QRX_ Client/design/poll/style-c-minecraft.png'
 W,H=534,300
 def img(p): return Image.open(T+p).convert('RGBA')
 # ---- font (ascii.png, 8x8 cells) ----
@@ -63,14 +63,14 @@ def tooltip(im,x,y,lines):
         t=j/(h-1); c=(int(80-40*t),0,int(255-128*t),255); im.putpixel((x+1,y+j),c); im.putpixel((x+w-2,y+j),c)
     for i,(s,col) in enumerate(lines): text(im,s,x+4,y+4+i*10+(1 if i else 0),col)
 
-# ---- scene: the normal Velo menu, just with Minecraft's font, buttons, tabs and list background ----
+# ---- scene: the normal QRX_ menu, just with Minecraft's font, buttons, tabs and list background ----
 def nine(im,spr,x,y,w,h,b=2):
     sw,sh=spr.size
     for (sx0,sx1,dx0,dx1) in [(0,b,x,x+b),(b,sw-b,x+b,x+w-b),(sw-b,sw,x+w-b,x+w)]:
         for (sy0,sy1,dy0,dy1) in [(0,b,y,y+b),(b,sh-b,y+b,y+h-b),(sh-b,sh,y+h-b,y+h)]:
             if dx1>dx0 and dy1>dy0:
                 im.alpha_composite(spr.crop((sx0,sy0,sx1,sy1)).resize((dx1-dx0,dy1-dy0),Image.NEAREST),(dx0,dy0))
-bg=Image.open('/home/daviseib/Dokumente/VSCode/Velo Client/design/poll/bg.jpg').convert('RGBA').resize((W,H))
+bg=Image.open('/home/daviseib/Dokumente/VSCode/QRX_ Client/design/poll/bg.jpg').convert('RGBA').resize((W,H))
 im=ImageEnhance.Brightness(bg).enhance(0.9)
 im.alpha_composite(Image.new('RGBA',(W,H),(16,16,16,120)))
 # tabs (like Create World), header separator

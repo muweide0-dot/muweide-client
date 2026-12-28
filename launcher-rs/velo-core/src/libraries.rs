@@ -68,7 +68,7 @@ fn one(env: &Env, library: &Value, parts: &[&str]) -> Option<Library> {
 
 /// LWJGL 3.4.1's core jar does every native memory access through the FFM API; the same release's `unsafe` build (what
 /// Mojang ships with 26.2) uses sun.misc.Unsafe. On 26.1 (which still lists the FFM one) that alone made the render thread
-/// ~3x slower once anything besides vanilla wrote through MemoryUtil (Velo's Vulkan renderer), and OpenGL +10% faster
+/// ~3x slower once anything besides vanilla wrote through MemoryUtil (QRX_'s Vulkan renderer), and OpenGL +10% faster
 /// flying too (bench 2026-12-03) - so the core jar is swapped for the official unsafe one, byte-identical to 26.2's.
 pub fn prefer_unsafe_lwjgl(libraries: &mut [Library], env: &Env) {
     const FFM: &str = "org/lwjgl/lwjgl/3.4.1/lwjgl-3.4.1.jar";

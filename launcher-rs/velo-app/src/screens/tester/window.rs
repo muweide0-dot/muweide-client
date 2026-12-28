@@ -49,7 +49,7 @@ pub fn open(app_: &Rc<App>, ui: &mut Ui) {
         return;
     }
     let version = crate::VERSION;
-    let brand = widgets::label(ui, "Velo Tester", &["tw-brand"]);
+    let brand = widgets::label(ui, "QRX_ Tester", &["tw-brand"]);
     let build = widgets::label(ui, &format!("BUILD {version}"), &["tw-build"]);
     let head = ui.vbox(3.0, &[brand, build]);
     ui.set_padding(head, (2.0, 10.0, 18.0, 10.0));
@@ -86,7 +86,7 @@ pub fn open(app_: &Rc<App>, ui: &mut Ui) {
     ui.add_class(root, "tw-root");
     ui.set_left(root, Some(nav));
     ui.set_center(root, Some(content));
-    let spec = WindowSpec { title: "Velo Client Tester - Testing".into(), width: 1120.0, height: 800.0, min_width: 860.0, min_height: 600.0, ..Default::default() };
+    let spec = WindowSpec { title: "QRX_ Client Tester - Testing".into(), width: 1120.0, height: 800.0, min_width: 860.0, min_height: 600.0, ..Default::default() };
     let win = ui.create_window(spec, root);
     crate::shell::tester_logging::watch(ui, win);
     // closing only hides it: the launcher shows the same window again

@@ -1,5 +1,5 @@
 // Snow Globe - a glass globe on a mahogany stand with a snowman, a lamp-lit cottage and snow-laden pines inside; the
-// highlights glide over the glass and the Velo plate on the stand catches the light. The picture is calm: the snow is
+// highlights glide over the glass and the QRX_ plate on the stand catches the light. The picture is calm: the snow is
 // stirred up by the game when the wearer jumps (SnowGlobeCapes), so none falls here.
 
 const vec3 GLOW = vec3(2.2, 1.5, 0.55);

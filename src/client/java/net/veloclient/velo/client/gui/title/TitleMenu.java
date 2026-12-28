@@ -27,12 +27,12 @@ import java.util.WeakHashMap;
 import java.util.function.Function;
 
 /**
- * The 0.9.7 title screen (left column over the panorama): Velo brand, a "Jump back in" card for your last server,
+ * The 0.9.7 title screen (left column over the panorama): QRX_ brand, a "Jump back in" card for your last server,
  * the menu as large Sora words that slide on hover, your profile and the small icon buttons at the bottom, and a
  * Store card bottom-right.
  *
  * <p>Other mods: every real button stays a real widget in the screen (mods anchor to vanilla's, see
- * TitleScreenMixin) - Velo only moves and paints them. Mod Menu's button always becomes a main "Mods" entry and
+ * TitleScreenMixin) - QRX_ only moves and paints them. Mod Menu's button always becomes a main "Mods" entry and
  * Replay Mod's / Flashback's viewer a "Replays" row (as icons nobody found them); other buttons a mod puts into
  * vanilla's centre column become extra rows under the menu, icon-only ones join the icon row. Essential's character
  * and side menu go right of the menu (see {@link EssentialAnchors}); the Store card hides when Essential is installed.
@@ -65,7 +65,7 @@ public final class TitleMenu {
 	static final Set<ClickableWidget> RESTYLED = Collections.newSetFromMap(new WeakHashMap<>());
 
 	/**
-	 * Whether {@code widget} is a real button Velo paints itself here - MenuWidgetDrawMixin skips vanilla's drawing of it
+	 * Whether {@code widget} is a real button QRX_ paints itself here - MenuWidgetDrawMixin skips vanilla's drawing of it
 	 * always, not only while vanilla renders the screen (anything drawing the widgets outside that made the vanilla
 	 * buttons flash in the middle when hovering ours - bug report, 2026-11-06).
 	 */
@@ -105,13 +105,13 @@ public final class TitleMenu {
 	private TitleMenu() {
 	}
 
-	/** Velo's own clickable entries, created with the screen (the mixin adds them as children). */
+	/** QRX_'s own clickable entries, created with the screen (the mixin adds them as children). */
 	public static List<ClickableWidget> createHotspots(Screen screen) {
 		try {
 			return createHotspotsUnsafe(screen);
 		} catch (RuntimeException | LinkageError e) {
 			broken = true;
-			org.slf4j.LoggerFactory.getLogger("velo-client").error("Velo title menu couldn't be built - showing the plain menu for this session", e);
+			org.slf4j.LoggerFactory.getLogger("velo-client").error("QRX_ title menu couldn't be built - showing the plain menu for this session", e);
 			return new ArrayList<>();
 		}
 	}
@@ -139,7 +139,7 @@ public final class TitleMenu {
 		});
 		discoverRow = new HotspotButton(Text.literal("Discover"),
 				() -> client.setScreen(net.veloclient.velo.client.gui.WorldHostScreen.discover(screen)));
-		logoSpot = new HotspotButton(Text.literal("Velo"), TitleMenu::logoClicked);
+		logoSpot = new HotspotButton(Text.literal("QRX_"), TitleMenu::logoClicked);
 		modsSpot = new HotspotButton(Text.literal("Mods & Packs"),
 				() -> client.setScreen(net.veloclient.velo.client.gui.window.PageTabs.modsPage(screen)));
 		List<ClickableWidget> out = new ArrayList<>(List.of(storeRow, jumpCard, storeCard, friends, discoverRow, accountPill, logoSpot, modsSpot));
@@ -166,7 +166,7 @@ public final class TitleMenu {
 
 	/** Call at the start of the screen's render: vanilla mustn't paint what we paint. */
 	public static void beforeVanilla() {
-		// Vanilla's buttons are only hidden when the Velo menu can really paint over them: before, a menu whose widgets
+		// Vanilla's buttons are only hidden when the QRX_ menu can really paint over them: before, a menu whose widgets
 		// never got created (another mod's init order, an error) left the title screen with no buttons at all.
 		if (broken || !ready()) {
 			return;
@@ -180,7 +180,7 @@ public final class TitleMenu {
 		return w.visible && MenuKit.inside(mouseX, mouseY, w.getX(), w.getY(), w.getWidth(), w.getHeight());
 	}
 
-	/** Set once the Velo menu threw: the rest of the session shows the plain menu (with every mod's buttons) instead of crashing. */
+	/** Set once the QRX_ menu threw: the rest of the session shows the plain menu (with every mod's buttons) instead of crashing. */
 	private static boolean broken;
 	private static int missingFrames;
 
@@ -216,7 +216,7 @@ public final class TitleMenu {
 			if (!broken && animatedFor != null && System.nanoTime() - openedAt > 2_000_000_000L && ++missingFrames > 120) {
 				// still no widgets two seconds after the screen opened: the plain menu for this session
 				broken = true;
-				org.slf4j.LoggerFactory.getLogger("velo-client").warn("Velo title menu never got its widgets - showing the plain menu for this session");
+				org.slf4j.LoggerFactory.getLogger("velo-client").warn("QRX_ title menu never got its widgets - showing the plain menu for this session");
 			}
 			for (ClickableWidget widget : RESTYLED) {
 				widget.visible = true;
@@ -232,7 +232,7 @@ public final class TitleMenu {
 			for (ClickableWidget widget : RESTYLED) {
 				widget.visible = true;
 			}
-			org.slf4j.LoggerFactory.getLogger("velo-client").error("Velo title menu failed - showing the plain menu for this session", e);
+			org.slf4j.LoggerFactory.getLogger("velo-client").error("QRX_ title menu failed - showing the plain menu for this session", e);
 		} finally {
 			MenuKit.accentOverride = -1;
 		}
@@ -335,7 +335,7 @@ public final class TitleMenu {
 			}
 			if (TitleScreenTheme.matchExtraIcon(TitleScreenTheme.TITLE_SIDE_ICONS, label) != null
 					|| label.isEmpty() && TitleScreenTheme.matchExtraIcon(TitleScreenTheme.TITLE_SIDE_ICON_CLASSES, className) != null) {
-				modRows.add(new Row(widget, Text.literal(label.toLowerCase(java.util.Locale.ROOT).contains("rewind") ? "Velo Rewind" : "Replays"),
+				modRows.add(new Row(widget, Text.literal(label.toLowerCase(java.util.Locale.ROOT).contains("rewind") ? "QRX_ Rewind" : "Replays"),
 						null, true, false, false));
 				continue;
 			}
@@ -387,7 +387,7 @@ public final class TitleMenu {
 		rows.addAll(quitIndex, modRows);
 
 		// ---- Layout ----
-		// Velo+ Customize: alignment, free offsets per part, word size/font/colours and button style (ScreenLook).
+		// QRX_+ Customize: alignment, free offsets per part, word size/font/colours and button style (ScreenLook).
 		ScreenLook.Title look = ScreenLook.title();
 		// Classic and Glass are the same title screen; only colours and materials differ
 		if (deck(look)) {
@@ -408,7 +408,7 @@ public final class TitleMenu {
 		int step = 0;
 		int contentLeft = Integer.MAX_VALUE;
 		int contentRight = 0;
-		Text brandTitle = large ? MenuKit.display("VELO CLIENT") : MenuKit.displaySm("VELO CLIENT");
+		Text brandTitle = large ? MenuKit.display("QRX_ CLIENT") : MenuKit.displaySm("QRX_ CLIENT");
 		int brandW = MenuKit.width(renderer, brandTitle) + (large ? 37 : 31);
 		int brandH = large ? 28 : 22;
 		if (look.brand) {
@@ -536,7 +536,7 @@ public final class TitleMenu {
 		boolean showName = showFooter && name != null && !name.isEmpty();
 		int online = onlineFriends();
 		Text nameText = MenuKit.uiBold(name == null ? "" : name);
-		Text friendsLine = MenuKit.ui(online < 0 ? "Velo Network offline" : online == 0 ? "No friends online"
+		Text friendsLine = MenuKit.ui(online < 0 ? "QRX_ Network offline" : online == 0 ? "No friends online"
 				: online + (online == 1 ? " friend online" : " friends online"));
 		boolean ownFriends = icons.stream().noneMatch(icon -> icon.key().equals("friends"));
 		// measured first, so the whole row can sit left, centred or right
@@ -620,7 +620,7 @@ public final class TitleMenu {
 		return true;
 	}
 
-	/** Customize (Velo+): the deck's text colour (-1 = white), set each frame. */
+	/** Customize (QRX_+): the deck's text colour (-1 = white), set each frame. */
 	private static int deckTextColor = -1;
 
 	private static int deckText(int fallback) {
@@ -746,7 +746,7 @@ public final class TitleMenu {
 		}
 		for (Row row : modRows) {
 			String label = row.label().getString();
-			boolean rewind = label.equals("Velo Rewind") || label.equals("Replays");
+			boolean rewind = label.equals("QRX_ Rewind") || label.equals("Replays");
 			round.add(new Segment(row.widget(), rewind ? "Replays" : label, rewind ? "video" : "cube"));
 		}
 
@@ -817,7 +817,7 @@ public final class TitleMenu {
 		int logo = Math.round(px(38));
 		MenuKit.logo(context, Math.round(px(30)), Math.round(px(49) - logo / 2f), logo);
 		placeLogoSpot(Math.round(px(30)), Math.round(px(49) - logo / 2f), logo);
-		d1Text(context, renderer, d1("Velo", "brand"), px(82), px(49), 25, white, 0);
+		d1Text(context, renderer, d1("QRX_", "brand"), px(82), px(49), 25, white, 0);
 		context.getMatrices().popMatrix();
 
 		// ---- top right: you, friends, Options, X ----
@@ -890,7 +890,7 @@ public final class TitleMenu {
 		// ---- versions, bottom-right (above vanilla's copyright line) ----
 		String mc = FabricLoader.getInstance().getModContainer("minecraft").map(c -> c.getMetadata().getVersion().getFriendlyString()).orElse("");
 		String version = VERSION.contains("+") ? VERSION.substring(0, VERSION.indexOf('+')) : VERSION;
-		Text versions = d1("Minecraft " + mc + " · Velo " + version, "label");
+		Text versions = d1("Minecraft " + mc + " · QRX_ " + version, "label");
 		d1Text(context, renderer, versions, width - MenuKit.width(renderer, versions) - px(26), height - 16, 11, 0x99FFFFFF, 2);
 
 		storeCard.place(0, 0, 0, 0, false);
@@ -1095,12 +1095,12 @@ public final class TitleMenu {
 				"you found it", "The logo stays gold until you close the game.", 3500, null, null, null));
 	}
 
-	/** Logo, "VELO CLIENT" and the version line; returns its height. */
+	/** Logo, "QRX_ CLIENT" and the version line; returns its height. */
 	private static int drawBrand(DrawContext context, TextRenderer renderer, int x, int y, boolean large) {
 		int logo = large ? 28 : 22;
 		MenuKit.logo(context, x, y, logo);
 		placeLogoSpot(x, y, logo);
-		Text title = large ? MenuKit.display("VELO CLIENT") : MenuKit.displaySm("VELO CLIENT");
+		Text title = large ? MenuKit.display("QRX_ CLIENT") : MenuKit.displaySm("QRX_ CLIENT");
 		MenuKit.text(context, renderer, title, x + logo + 9, y + (large ? 2 : 2), MenuKit.TEXT);
 		String mc = FabricLoader.getInstance().getModContainer("minecraft").map(c -> c.getMetadata().getVersion().getFriendlyString()).orElse("");
 		String version = VERSION.contains("+") ? VERSION.substring(0, VERSION.indexOf('+')) : VERSION;

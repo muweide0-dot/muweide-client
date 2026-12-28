@@ -1,7 +1,7 @@
 #ifndef VELO_VELO_SKY_GLSL
 #define VELO_VELO_SKY_GLSL
 
-// Velo Shaders - the procedural sky: colour gradient, sunsets, sun, phased moon, stars, aurora.
+// QRX_ Shaders - the procedural sky: colour gradient, sunsets, sun, phased moon, stars, aurora.
 // Vanilla only (needs VeloPack2/VeloPack3 from minecraft:globals.glsl); import velo_lib first.
 
 const float VELO_TAU = 6.2831853;

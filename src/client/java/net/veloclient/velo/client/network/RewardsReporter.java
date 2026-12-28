@@ -9,7 +9,7 @@ import net.minecraft.client.MinecraftClient;
  * (mob kills, blocks mined/placed, distance), the same ones the Statistics screen shows. Every two
  * minutes in a world it requests them, then reports how much each grew since the last snapshot.
  * The baseline resets whenever the world/server changes, so switching servers never counts as
- * progress. The Velo server caps every report to what's humanly possible and pays quests only
+ * progress. The QRX_ server caps every report to what's humanly possible and pays quests only
  * after it has seen enough real in-game time (see StoreService).
  */
 public final class RewardsReporter {

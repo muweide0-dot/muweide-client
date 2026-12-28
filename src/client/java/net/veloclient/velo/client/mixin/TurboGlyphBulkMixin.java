@@ -28,7 +28,7 @@ import org.lwjgl.system.MemoryUtil;
 *///?}
 
 /**
- * Velo Turbo (26.2+): text glyphs written in one go. Every letter of every text on screen (the whole HUD, chat, menus)
+ * QRX_ Turbo (26.2+): text glyphs written in one go. Every letter of every text on screen (the whole HUD, chat, menus)
  * went vertex by vertex through the builder - per vertex a begin/validate call, a matrix transform into a new vector
  * and, with Sodium, its copy path with a lock lookup and a thread-local stack per glyph: ~10 % of the render thread
  * with a normal HUD. Here a glyph (with its shadow and bold copies) reserves all its vertices at once and writes them

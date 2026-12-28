@@ -20,7 +20,7 @@ import java.util.stream.Stream;
  * The Addons are invite only: they're not in the launcher or on GitHub, the server hands the jar to the
  * players the owner picked. At every launch of a profile this
  * <ul>
- * <li>for a player with access who added them to the profile (opt-in, the Mods tab's Velo+ card): saves the signed proof the game
+ * <li>for a player with access who added them to the profile (opt-in, the Mods tab's QRX_+ card): saves the signed proof the game
  * checks ({@code config/velo-plus.json}) and updates the Addons jar for the profile's Minecraft version (an
  * {@code .jar.disabled} copy stays disabled);</li>
  * <li>for someone without access (or no longer): disables any Addons jar in the profile;</li>
@@ -34,7 +34,7 @@ public final class PlusAddons {
 
 	/** What a profile's mods folder has of the Addons. */
 	public enum State { NOT_INSTALLED, ENABLED, DISABLED,
-		/** Parked as {@code .jar.mismatch}: built for a different Velo Client version than this profile has. */
+		/** Parked as {@code .jar.mismatch}: built for a different QRX_ Client version than this profile has. */
 		MISMATCH }
 
 	public static State state(Path modsDir) {
@@ -61,7 +61,7 @@ public final class PlusAddons {
 			problem = "The Addons didn't arrive - try again in a minute.";
 		}
 		if (problem != null) {
-			LauncherLog.info("Velo+ Addons not added to " + modsDir + ": " + problem);
+			LauncherLog.info("QRX_+ Addons not added to " + modsDir + ": " + problem);
 		}
 		return problem;
 	}
@@ -101,7 +101,7 @@ public final class PlusAddons {
 				}
 			}
 		} catch (IOException e) {
-			LauncherLog.warn("Couldn't switch the Velo Client Addons", e);
+			LauncherLog.warn("Couldn't switch the QRX_ Client Addons", e);
 		}
 	}
 
@@ -112,7 +112,7 @@ public final class PlusAddons {
 				Files.deleteIfExists(jar);
 			}
 		} catch (IOException e) {
-			LauncherLog.warn("Couldn't remove the Velo Client Addons", e);
+			LauncherLog.warn("Couldn't remove the QRX_ Client Addons", e);
 		}
 	}
 
@@ -134,17 +134,17 @@ public final class PlusAddons {
 			access = status.has("addons") && status.get("addons").getAsBoolean();
 		} catch (Exception e) {
 			// offline / signed out: no change
-			return "Couldn't reach the Velo server (" + e.getMessage() + ") - check that you're online and signed in.";
+			return "Couldn't reach the QRX_ server (" + e.getMessage() + ") - check that you're online and signed in.";
 		}
 		if (member || access) {
-			// The signed proof the game checks offline (Velo+ perks, and the Addons claim).
+			// The signed proof the game checks offline (QRX_+ perks, and the Addons claim).
 			try {
 				JsonObject out = new JsonObject();
 				out.addProperty("token", StoreApi.plusToken().get("token").getAsString());
 				Files.createDirectories(VeloPaths.config());
 				Files.writeString(VeloPaths.config().resolve("velo-plus.json"), out.toString(), StandardCharsets.UTF_8);
 			} catch (Exception e) {
-				LauncherLog.warn("Couldn't fetch the Velo+ proof", e);
+				LauncherLog.warn("Couldn't fetch the QRX_+ proof", e);
 			}
 		}
 		try (Stream<Path> files = Files.list(modsDir)) {
@@ -193,16 +193,16 @@ public final class PlusAddons {
 				}
 			}
 			Files.write(dest, jar, StandardOpenOption.CREATE, StandardOpenOption.TRUNCATE_EXISTING);
-			LauncherLog.info("Installed Velo Client Addons for " + version.id());
+			LauncherLog.info("Installed QRX_ Client Addons for " + version.id());
 			return null;
 		} catch (Exception e) {
-			LauncherLog.warn("Couldn't sync the Velo Client Addons in " + modsDir, e);
+			LauncherLog.warn("Couldn't sync the QRX_ Client Addons in " + modsDir, e);
 			return "Couldn't install the Addons: " + e.getMessage();
 		}
 	}
 
 	/**
-	 * A locally built Addons jar that fits this profile's Velo Client stays when the server only has Addons for a
+	 * A locally built Addons jar that fits this profile's QRX_ Client stays when the server only has Addons for a
 	 * different client version (e.g. testing a new build before its Addons are published) - swapping it for the
 	 * server's copy would just park that one as a mismatch.
 	 */
@@ -234,8 +234,8 @@ public final class PlusAddons {
 	}
 
 	/**
-	 * The Addons are built for one exact Velo Client version (their fabric.mod.json pins it). When the server's Addons are older
-	 * or newer than the Velo Client in this profile - e.g. a new client is out but its Addons aren't released yet - Fabric
+	 * The Addons are built for one exact QRX_ Client version (their fabric.mod.json pins it). When the server's Addons are older
+	 * or newer than the QRX_ Client in this profile - e.g. a new client is out but its Addons aren't released yet - Fabric
 	 * refused to start the game at all. Such a jar is switched off instead (and back on once it matches again).
 	 */
 	static void disableMismatched(Path modsDir) {
@@ -260,7 +260,7 @@ public final class PlusAddons {
 				boolean matches = wanted == null || wanted.equals(client);
 				if (!matches && name.endsWith(".jar")) {
 					Files.move(jar, jar.resolveSibling(name + ".mismatch"), java.nio.file.StandardCopyOption.REPLACE_EXISTING);
-					LauncherLog.info("Switched off " + name + ": it needs Velo Client " + wanted + ", this profile has " + client);
+					LauncherLog.info("Switched off " + name + ": it needs QRX_ Client " + wanted + ", this profile has " + client);
 				}
 			}
 			// Parked earlier because of a mismatch and now matching again: back on.

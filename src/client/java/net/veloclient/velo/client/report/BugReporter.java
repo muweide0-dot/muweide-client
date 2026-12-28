@@ -26,8 +26,8 @@ import java.util.function.Consumer;
 
 /**
  * Collects what's needed to debug a problem (versions, system, GPU, where you were, mods, enabled
- * Velo modules, the end of the game log, and a crash report if there is one) and sends it with
- * the player's own description to the Velo server's report inbox.
+ * QRX_ modules, the end of the game log, and a crash report if there is one) and sends it with
+ * the player's own description to the QRX_ server's report inbox.
  */
 public final class BugReporter {
 
@@ -40,7 +40,7 @@ public final class BugReporter {
 	/** What will be sent, as readable "key: value" pairs (shown in the report screen). Call on the render thread. */
 	public static Map<String, String> system() {
 		Map<String, String> map = new LinkedHashMap<>();
-		map.put("Velo Client", version("velo-client"));
+		map.put("QRX_ Client", version("velo-client"));
 		map.put("Minecraft", version("minecraft"));
 		map.put("Fabric Loader", version("fabricloader"));
 		map.put("Fabric API", version("fabric-api"));
@@ -163,7 +163,7 @@ public final class BugReporter {
 				// 600 lines of idle threads after it pushed it (the one line that matters) out of the excerpt.
 				int dump = -1;
 				for (int i = lines.size() - 1; i >= Math.max(0, lines.size() - 5000); i--) {
-					if (lines.get(i).contains("Velo freeze watchdog:")) {
+					if (lines.get(i).contains("QRX_ freeze watchdog:")) {
 						dump = i;
 						break;
 					}
@@ -265,7 +265,7 @@ public final class BugReporter {
 				}
 				String base = VeloServerClient.serverBaseUrl();
 				if (base == null) {
-					throw new IllegalStateException("The Velo server is turned off (Velo Network module settings)");
+					throw new IllegalStateException("The QRX_ server is turned off (QRX_ Network module settings)");
 				}
 				HttpRequest.Builder request = HttpRequest.newBuilder(URI.create(base + "/v1/reports"))
 						.header("Content-Type", "application/json").timeout(Duration.ofSeconds(60))
@@ -285,7 +285,7 @@ public final class BugReporter {
 				}
 				MinecraftClient.getInstance().execute(() -> onSent.accept(id));
 			} catch (Exception e) {
-				String reason = e instanceof java.io.IOException ? "Couldn't reach the Velo server" : e.getMessage();
+				String reason = e instanceof java.io.IOException ? "Couldn't reach the QRX_ server" : e.getMessage();
 				MinecraftClient.getInstance().execute(() -> onError.accept(reason == null ? "Something went wrong" : reason));
 			}
 		});

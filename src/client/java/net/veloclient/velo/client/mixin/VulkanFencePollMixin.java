@@ -24,7 +24,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 *///?}
 
 /**
- * Velo Turbo fence poll (Vulkan 26.2+): every GPU fence vanilla checks (staged vertex buffer recycling, readbacks, the
+ * QRX_ Turbo fence poll (Vulkan 26.2+): every GPU fence vanilla checks (staged vertex buffer recycling, readbacks, the
  * submit throttle) ends in {@code awaitSubmitCompletion(index, timeout)}, which only short-cuts when the cached
  * "completed" index is already high enough and otherwise calls vkWaitSemaphores - a driver call even with a zero
  * timeout, made for every pending recycle on every buffer acquire (profiled 2026-11-11: the render thread sat in it

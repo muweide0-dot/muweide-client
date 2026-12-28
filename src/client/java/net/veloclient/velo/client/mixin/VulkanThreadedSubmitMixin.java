@@ -9,7 +9,7 @@ import org.spongepowered.asm.mixin.injection.At;
 *///?}
 
 /**
- * Threaded present, submit side: the end-of-frame submit's queue call (vkQueueSubmit2) runs on the Velo present
+ * Threaded present, submit side: the end-of-frame submit's queue call (vkQueueSubmit2) runs on the QRX_ present
  * thread (see {@link net.veloclient.velo.client.modules.performance.ThreadedPresent}). Only the submit the frame
  * hook marked is handed off; vanilla's own bookkeeping after it (submit index, waiting for the frame before last,
  * command pool reset) stays on the render thread and is unchanged - waiting on a timeline value whose submit is

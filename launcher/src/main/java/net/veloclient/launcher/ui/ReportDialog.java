@@ -17,7 +17,7 @@ import net.veloclient.launcher.social.StoreApi;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.Executors;
 
-/** Report a friend's messages to the Velo Client team: what it is, a note, and - only if ticked - the recent messages. */
+/** Report a friend's messages to the QRX_ Client team: what it is, a note, and - only if ticked - the recent messages. */
 public final class ReportDialog {
 
 	private static final String[][] CATEGORIES = {
@@ -80,7 +80,7 @@ public final class ReportDialog {
 				}
 			}, Executors.newVirtualThreadPerTaskExecutor()).thenAccept(error -> Platform.runLater(() -> {
 				if (error == null) {
-					status.setText("Thanks - the Velo Client team will look at it.");
+					status.setText("Thanks - the QRX_ Client team will look at it.");
 					send.setText("Sent");
 				} else {
 					status.setText(error);

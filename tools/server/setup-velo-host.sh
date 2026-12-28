@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# One-time (and re-runnable) setup of the Velo services on the shared Debian 12 server - run as root from the folder
+# One-time (and re-runnable) setup of the QRX_ services on the shared Debian 12 server - run as root from the folder
 # holding this repo's tools/server files:  sudo bash setup-velo-host.sh
 #
 # What it does (and doesn't touch):
@@ -53,7 +53,7 @@ install -d -m 750 -o velo-panel -g velo /var/lib/velo-panel
 install -d -m 750 -o root -g velo /etc/velo
 # Only the panel may read its accounts (password hashes + TOTP secrets): dir root 711, file velo-panel 400.
 install -d -m 711 -o root -g root /etc/velo-panel
-install -d -m 2775 -o root -g velo /var/www/velo-client.com
+install -d -m 2775 -o root -g velo /var/www/qrx.invalid
 
 echo "== nginx"
 install -m 644 "$HERE/nginx/velo.conf" /etc/nginx/conf.d/velo.conf

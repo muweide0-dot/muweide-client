@@ -245,7 +245,7 @@ final class ModerationService {
 			blocks.remove(uuid);
 		} else {
 			Block b = new Block();
-			b.reason = reason == null || reason.isBlank() ? "Breaking the Velo Client rules" : CloudBackupService.clean(reason, 200);
+			b.reason = reason == null || reason.isBlank() ? "Breaking the QRX_ Client rules" : CloudBackupService.clean(reason, 200);
 			b.by = by;
 			b.at = System.currentTimeMillis();
 			b.until = days > 0 ? b.at + days * 86_400_000L : 0;

@@ -32,8 +32,8 @@ import java.util.stream.Stream;
  * Your clips and screenshots, without leaving the game: a thumbnail grid per tab and a full viewer -
  * Clips Pro clips play right here with their sound ({@link ClipPlayerPanel}: drag the timeline's end handles to trim,
  * then save the trimmed part as a new clip or share just that part), older clips with pause, scrubbing and frame
- * stepping; the fight recap sits alongside when the clip came from a fight. Share (Velo+) gives a link to copy or send
- * to a Velo friend. Screenshots page with the arrow keys. Open folder and delete on both.
+ * stepping; the fight recap sits alongside when the clip came from a fight. Share (QRX_+) gives a link to copy or send
+ * to a QRX_ friend. Screenshots page with the arrow keys. Open folder and delete on both.
  */
 public final class MediaScreen extends VeloWindow implements net.veloclient.velo.client.gui.window.MenuPage {
 
@@ -190,7 +190,7 @@ public final class MediaScreen extends VeloWindow implements net.veloclient.velo
 		viewing = item;
 		confirmDelete = false;
 		lastUrl = null;
-		// Clips Pro clips are real videos with sound (FFmpeg plays them here); older clips are Velo's own MJPEG files.
+		// Clips Pro clips are real videos with sound (FFmpeg plays them here); older clips are QRX_'s own MJPEG files.
 		if (item.clip() && pro(item)) {
 			proPlayer = new ClipPlayerPanel(item.file().toString(), true);
 		} else if (item.clip()) {
@@ -208,7 +208,7 @@ public final class MediaScreen extends VeloWindow implements net.veloclient.velo
 	/** The share choices (copy the link, or send it to a friend) are open. */
 	private boolean sharePanel;
 
-	/** Copy link, or one click per friend (online first) to send it in Velo friends chat. */
+	/** Copy link, or one click per friend (online first) to send it in QRX_ friends chat. */
 	private void renderSharePanel(DrawContext context, int mouseX, int mouseY, int right, int top) {
 		String url = lastUrl != null ? lastUrl : net.veloclient.velo.client.clips.ClipShare.sharedUrl(viewing.meta());
 		if (url == null) {
@@ -430,9 +430,9 @@ public final class MediaScreen extends VeloWindow implements net.veloclient.velo
 		hits.add(VeloUi.pill(context, x + width - 100, y, 100, 20, "Open folder", 0, mouseX, mouseY,
 				() -> openFolder(clipsTab ? ClipRecorder.clipsDir() : net.veloclient.velo.client.util.ScreenshotFolder.dir())));
 		if (!clipsTab) {
-			// Where F2 saves: the normal Minecraft folder (default) or this Velo instance.
+			// Where F2 saves: the normal Minecraft folder (default) or this QRX_ instance.
 			boolean mcFolder = net.veloclient.velo.client.util.ScreenshotFolder.useMinecraftFolder();
-			hits.add(VeloUi.pill(context, x + width - 236, y, 130, 20, mcFolder ? "Save to: Minecraft" : "Save to: Velo", 0, mouseX, mouseY, () -> {
+			hits.add(VeloUi.pill(context, x + width - 236, y, 130, 20, mcFolder ? "Save to: Minecraft" : "Save to: QRX_", 0, mouseX, mouseY, () -> {
 				net.veloclient.velo.client.util.ScreenshotFolder.setUseMinecraftFolder(!mcFolder);
 				reload();
 			}));
@@ -522,11 +522,11 @@ public final class MediaScreen extends VeloWindow implements net.veloclient.velo
 		if (viewing.clip()) {
 			boolean member = net.veloclient.velo.client.namestyle.NameStyles.plus();
 			boolean trimmed = proPlayer != null && proPlayer.trimmed();
-			// Everyone can share: free at 720p30 for 30 days (up to 30 links), Velo+ at up to 1080p60 for 60 days (up to 100).
+			// Everyone can share: free at 720p30 for 30 days (up to 30 links), QRX_+ at up to 1080p60 for 60 days (up to 100).
 			String shareLabel = sharing ? "Sharing..." : trimmed ? "Share part" : "Share";
 			hits.add(iconPill(context, x + width - 324, y, 104, "share", shareLabel, 1, mouseX, mouseY, () -> {
 				if (!member && lastUrl == null && net.veloclient.velo.client.clips.ClipShare.sharedUrl(viewing.meta()) == null) {
-					status = "Sharing at 720p30 · online for 30 days · Velo+ shares in 1080p60 for 60 days";
+					status = "Sharing at 720p30 · online for 30 days · QRX_+ shares in 1080p60 for 60 days";
 				}
 				share();
 			}));
@@ -658,7 +658,7 @@ public final class MediaScreen extends VeloWindow implements net.veloclient.velo
 		view(screenshots.get(next));
 	}
 
-	/** "Online until 21 Dec - shared clips are deleted after 60 days" (Velo+ shares are kept two months). */
+	/** "Online until 21 Dec - shared clips are deleted after 60 days" (QRX_+ shares are kept two months). */
 	private static String retentionNote(JsonObject meta) {
 		long expires = meta != null && meta.has("shareExpires") ? meta.get("shareExpires").getAsLong() : 0;
 		int days = net.veloclient.velo.client.clips.core.ClipTools.DEFAULT_RETENTION_DAYS;

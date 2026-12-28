@@ -2,12 +2,12 @@ package net.veloclient.velo.devbuild.mixin;
 
 import org.spongepowered.asm.mixin.Mixin;
 
-// Velo Rewind backgrounds: without the world's sky / clouds / weather the frame shows the clear colour - set to green, blue
+// QRX_ Rewind backgrounds: without the world's sky / clouds / weather the frame shows the clear colour - set to green, blue
 // or black for a green screen (terrain goes in RewindChunkMixin / RewindSodiumChunkMixin).
 //? if >=1.21.11 && <26.1 {
 import org.spongepowered.asm.mixin.Mixin;
 
-// Velo Rewind backgrounds: without the world's sky / clouds / weather the frame shows the clear colour - set to green, blue
+// QRX_ Rewind backgrounds: without the world's sky / clouds / weather the frame shows the clear colour - set to green, blue
 // or black for a green screen (terrain goes in RewindChunkMixin / RewindSodiumChunkMixin).
 @Mixin(net.minecraft.client.render.WorldRenderer.class)
 public abstract class RewindBackgroundMixin {

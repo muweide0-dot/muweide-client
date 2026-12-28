@@ -28,7 +28,7 @@ import java.util.Map;
 
 /**
  * Media Player: whatever plays on this computer (Spotify, a browser tab, VLC...) through the OS media controls - a card
- * that slides in on every song change (or stays as a widget), and play/pause/skip/volume in the Velo menu. Never talks
+ * that slides in on every song change (or stays as a widget), and play/pause/skip/volume in the QRX_ menu. Never talks
  * to Spotify or any other service itself; covers come from the player, the same image the OS media flyout shows.
  *
  * <p>Look (2026-12-05): one family for the three styles - a rounded cover (a circle in the Pill), title over artist, a
@@ -98,7 +98,7 @@ public final class MediaPlayerModule extends AbstractModule implements HudModule
 
 	public MediaPlayerModule() {
 		super(ID, "Media Player", "Shows what's playing (Spotify, YouTube, any player) with its cover - always, or only briefly when the song changes - "
-				+ "and puts play, skip and volume controls in the Velo menu. Uses your system's media controls, so nothing to log into.",
+				+ "and puts play, skip and volume controls in the QRX_ menu. Uses your system's media controls, so nothing to log into.",
 				ModuleCategory.HUD, SafetyTag.ALWAYS_SAFE, true);
 	}
 
@@ -107,13 +107,13 @@ public final class MediaPlayerModule extends AbstractModule implements HudModule
 				.orElse(null);
 	}
 
-	/** Whether the Velo menu should show the playback controls. */
+	/** Whether the QRX_ menu should show the playback controls. */
 	public static boolean controlsInMenu() {
 		MediaPlayerModule m = get();
 		return m != null && m.isEnabled() && m.inMenu;
 	}
 
-	/** The tint the cover gives the player UI (or the Velo accent). */
+	/** The tint the cover gives the player UI (or the QRX_ accent). */
 	public static int tint() {
 		MediaPlayerModule m = get();
 		int accent = MenuKit.accent();
@@ -164,7 +164,7 @@ public final class MediaPlayerModule extends AbstractModule implements HudModule
 				new ConfigField.SliderField("Popup time", 2, 12, () -> popupSeconds, v -> popupSeconds = v, v -> Math.round(v) + " s"),
 				new ConfigField.ToggleField("Pop up on pause / resume", () -> onPause, v -> onPause = v),
 				new ConfigField.ToggleField("Colors from the cover", () -> coverColor, v -> coverColor = v),
-				new ConfigField.ToggleField("Controls in the Velo menu", () -> inMenu, v -> inMenu = v));
+				new ConfigField.ToggleField("Controls in the QRX_ menu", () -> inMenu, v -> inMenu = v));
 	}
 
 	// ---- Drawing ----
@@ -246,11 +246,11 @@ public final class MediaPlayerModule extends AbstractModule implements HudModule
 
 	/** The example song for the editor: playing, a third in, a title long enough to show the marquee. */
 	private static MediaState sampleState(long now) {
-		return new MediaState("spotify", "Midnight City Lights (Extended Mix)", "Velo Sessions", "", null, 214_000, 83_000, now, true, 0.8,
+		return new MediaState("spotify", "Midnight City Lights (Extended Mix)", "QRX_ Sessions", "", null, 214_000, 83_000, now, true, 0.8,
 				true, true, true);
 	}
 
-	/** The look's accent: the theme's red in Classic, the cover's colour, or the Velo accent. */
+	/** The look's accent: the theme's red in Classic, the cover's colour, or the QRX_ accent. */
 	private int accent(boolean sample) {
 		if (VeloStyle.classic()) {
 			return VeloStyle.classicAccent();
@@ -594,7 +594,7 @@ public final class MediaPlayerModule extends AbstractModule implements HudModule
 	private String textFont = "";
 
 	/**
-	 * Velo's Inter unless HUD Style picks a font: the HUD Style off must not mean the Minecraft pixel font here. Texts
+	 * QRX_'s Inter unless HUD Style picks a font: the HUD Style off must not mean the Minecraft pixel font here. Texts
 	 * are kept per string (titles and times repeat every frame).
 	 */
 	private Text text(String s, boolean bold) {

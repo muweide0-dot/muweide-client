@@ -14,13 +14,13 @@ import net.veloclient.velo.module.SafetyTag;
 import java.util.List;
 
 /**
- * Discord Rich Presence: "Playing Velo Client" with where you are - the menus, singleplayer, or the server (servers
- * with Velo Bridge set their own text, e.g. "In BedWars · Team Red"). Talks to the Discord app on this PC only; quietly
+ * Discord Rich Presence: "Playing QRX_ Client" with where you are - the menus, singleplayer, or the server (servers
+ * with QRX_ Bridge set their own text, e.g. "In BedWars · Team Red"). Talks to the Discord app on this PC only; quietly
  * waits while Discord isn't open.
  */
 public final class DiscordPresenceModule extends AbstractModule implements Configurable {
 
-	/** The "Velo Client" application on Discord. */
+	/** The "QRX_ Client" application on Discord. */
 	private static final String CLIENT_ID = "1560056398858027058";
 	private static boolean showServer = true;
 	private static boolean showWorldName;
@@ -28,7 +28,7 @@ public final class DiscordPresenceModule extends AbstractModule implements Confi
 	private volatile Thread worker;
 
 	public DiscordPresenceModule() {
-		super("discord-presence", "Discord Rich Presence", "Shows \"Playing Velo Client\" on Discord with where you are - the menus, a world or the server.",
+		super("discord-presence", "Discord Rich Presence", "Shows \"Playing QRX_ Client\" on Discord with where you are - the menus, a world or the server.",
 				ModuleCategory.QOL, SafetyTag.ALWAYS_SAFE, true);
 	}
 
@@ -134,14 +134,14 @@ public final class DiscordPresenceModule extends AbstractModule implements Confi
 		String server = ClientCompat.currentServerAddress();
 		ServerMappingsClient.Mapping mapped = showServer && server != null ? ServerMappingsClient.get(server) : null;
 		if (mapped != null && mapped.logo() != null) {
-			// a mapped server (github.com/velo345/server-mappings): its logo big, Velo small
+			// a mapped server (github.com/muweide0-dot/server-mappings): its logo big, QRX_ small
 			assets.addProperty("large_image", mapped.logo());
 			assets.addProperty("large_text", clip(mapped.largeText()));
-			assets.addProperty("small_image", "https://velo-client.com/assets/icon-512.png");
-			assets.addProperty("small_text", "Velo Client · Minecraft " + ClientCompat.minecraftVersion());
+			assets.addProperty("small_image", "https://qrx.invalid/assets/icon-512.png");
+			assets.addProperty("small_text", "QRX_ Client · Minecraft " + ClientCompat.minecraftVersion());
 		} else {
-			assets.addProperty("large_image", "https://velo-client.com/assets/icon-512.png");
-			assets.addProperty("large_text", "Velo Client · Minecraft " + ClientCompat.minecraftVersion());
+			assets.addProperty("large_image", "https://qrx.invalid/assets/icon-512.png");
+			assets.addProperty("large_text", "QRX_ Client · Minecraft " + ClientCompat.minecraftVersion());
 		}
 		a.add("assets", assets);
 		if (mapped != null && mapped.buttons() != null && mapped.buttons().isJsonArray() && !mapped.buttons().getAsJsonArray().isEmpty()) {
@@ -159,8 +159,8 @@ public final class DiscordPresenceModule extends AbstractModule implements Confi
 		} else if (showButton) {
 			JsonArray buttons = new JsonArray();
 			JsonObject get = new JsonObject();
-			get.addProperty("label", "Get Velo Client");
-			get.addProperty("url", "https://velo-client.com");
+			get.addProperty("label", "Get QRX_ Client");
+			get.addProperty("url", "https://qrx.invalid");
 			buttons.add(get);
 			a.add("buttons", buttons);
 		}
@@ -180,6 +180,6 @@ public final class DiscordPresenceModule extends AbstractModule implements Confi
 		return List.of(
 				new ConfigField.ToggleField("Show The Server You're On", () -> showServer, v -> showServer = v),
 				new ConfigField.ToggleField("Show Singleplayer World Names", () -> showWorldName, v -> showWorldName = v),
-				new ConfigField.ToggleField("\"Get Velo Client\" Button", () -> showButton, v -> showButton = v));
+				new ConfigField.ToggleField("\"Get QRX_ Client\" Button", () -> showButton, v -> showButton = v));
 	}
 }

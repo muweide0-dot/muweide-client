@@ -2,12 +2,12 @@ package net.veloclient.velo.devbuild.mixin;
 
 import org.spongepowered.asm.mixin.Mixin;
 
-// Velo Rewind: hidden name tags - cleared where every entity's render state is made (players' renderer overrides
+// QRX_ Rewind: hidden name tags - cleared where every entity's render state is made (players' renderer overrides
 // shouldShowName, so that hook alone missed them), together with the score line under the name.
 //? if >=1.21.11 && <26.1 {
 import org.spongepowered.asm.mixin.Mixin;
 
-// Velo Rewind: hidden name tags - cleared where every entity's render state is made (players' renderer overrides
+// QRX_ Rewind: hidden name tags - cleared where every entity's render state is made (players' renderer overrides
 // shouldShowName, so that hook alone missed them), together with the score line under the name.
 @Mixin(net.minecraft.client.render.entity.EntityRenderer.class)
 public abstract class RewindNameStateMixin {

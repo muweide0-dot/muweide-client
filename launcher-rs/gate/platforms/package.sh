@@ -71,7 +71,7 @@ if pack linux-x64 1.7.0; then ok "package linux-x64 (unchanged layout)"; else ba
 
 echo "== the macOS tester bundle"
 # (the stage folder of the last macos-arm64 run is the tester one; the check ran inside package-native.sh already)
-test -d "$W/out/stage-macos-arm64/Velo Client Tester.app/Contents" && ok "tester bundle named like the Java build's" || bad "tester bundle name"
+test -d "$W/out/stage-macos-arm64/QRX_ Client Tester.app/Contents" && ok "tester bundle named like the Java build's" || bad "tester bundle name"
 
 echo "== negative cases: each broken bundle must be refused"
 good=$W/out/install-macos-x64
@@ -79,8 +79,8 @@ mkdir -p "$W/neg"
 neg() { # <name> <how to break, a shell snippet run in the copy's Contents dir>
 	local name=$1 how=$2 copy=$W/neg/$1
 	rm -rf "$copy"; cp -R "$good" "$copy"
-	(cd "$copy/Velo Client Launcher.app/Contents" && eval "$how")
-	if python3 "$rs/packaging/check_package.py" "$copy" --platform macos-x64 --binary-rel "Velo Client Launcher.app/Contents/MacOS/velo-launcher" \
+	(cd "$copy/QRX_ Client Launcher.app/Contents" && eval "$how")
+	if python3 "$rs/packaging/check_package.py" "$copy" --platform macos-x64 --binary-rel "QRX_ Client Launcher.app/Contents/MacOS/velo-launcher" \
 		--stand-in --runtime --probe "$probe" ${sealed[@]+"${sealed[@]}"} >/dev/null 2>"$copy.err"; then
 		bad "negative '$name' was accepted"
 	else
@@ -112,15 +112,15 @@ for p in macos-arm64 macos-x64; do
 	out=$(HOME="$home" "$zipcheck" "$zipfile" 1.7.0 "$jdk" "$p" 2>&1) && accepted=1 || accepted=0
 	if [ $accepted = 1 ] && echo "$out" | grep -q "accepted; staged: true"; then ok "$p app zip accepted and staged"; else bad "$p app zip: $out"; continue; fi
 	hop=$home/.velo-client/launcher-native/1.7.0
-	if python3 "$rs/packaging/check_package.py" "$hop" --platform "$p" --binary-rel "Velo Client Launcher.app/Contents/MacOS/velo-launcher" --stand-in --probe "$probe" ${sealed[@]+"${sealed[@]}"}; then
+	if python3 "$rs/packaging/check_package.py" "$hop" --platform "$p" --binary-rel "QRX_ Client Launcher.app/Contents/MacOS/velo-launcher" --stand-in --probe "$probe" ${sealed[@]+"${sealed[@]}"}; then
 		ok "$p unpacked hop bundle passes check_package (layout and modes survive the zip)"
 	else bad "$p unpacked hop bundle"; fi
 	# the hop runs inside a .app, its Java is the installed bundle's
-	json=$("$probe" "$p" "$hop/Velo Client Launcher.app/Contents/MacOS/velo-launcher" "/Applications/Velo Client Launcher.app/Contents/MacOS/velo-launcher")
+	json=$("$probe" "$p" "$hop/QRX_ Client Launcher.app/Contents/MacOS/velo-launcher" "/Applications/QRX_ Client Launcher.app/Contents/MacOS/velo-launcher")
 	if echo "$json" | python3 -c "
 import json,sys; j=json.load(sys.stdin)
-assert j['resources'].endswith('Velo Client Launcher.app/Contents/Resources/resources'), j
-assert j['java_home']=='/Applications/Velo Client Launcher.app/Contents/Resources/runtime', j
+assert j['resources'].endswith('QRX_ Client Launcher.app/Contents/Resources/resources'), j
+assert j['java_home']=='/Applications/QRX_ Client Launcher.app/Contents/Resources/runtime', j
 assert j['packaged'] is True, j"; then ok "$p hop: own resources, installed bundle's runtime"; else bad "$p hop probe: $json"; fi
 done
 

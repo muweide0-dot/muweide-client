@@ -1,7 +1,7 @@
 package net.veloclient.velo.client.modules.performance;
 
 /**
- * Velo Turbo "Terrain Culling Window" (Sodium 0.9 on 26.2+): Sodium throws its render lists and its visibility search
+ * QRX_ Turbo "Terrain Culling Window" (Sodium 0.9 on 26.2+): Sodium throws its render lists and its visibility search
  * away whenever the camera changes at all, so while you move or turn it walks the whole section tree against the
  * frustum on the render thread EVERY frame (19% of the render thread in a flight over terrain, 2026-11-26 profile) and
  * keeps its async cull thread busy back to back.

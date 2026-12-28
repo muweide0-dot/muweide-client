@@ -194,11 +194,11 @@ public final class ShaderPackModule extends AbstractModule implements Configurab
 	}
 
 	private void install(LoadedPack pack) {
-		// Velo Shaders and a pack can't both own the frame
+		// QRX_ Shaders and a pack can't both own the frame
 		ModuleRegistry.get("velo-shaders").ifPresent(m -> {
 			if (m.isEnabled()) {
 				m.setEnabled(false);
-				NotificationOverlay.show(new NotificationOverlay.Toast(null, null, "Velo Shaders turned off",
+				NotificationOverlay.show(new NotificationOverlay.Toast(null, null, "QRX_ Shaders turned off",
 						"A shader pack is running instead.", 5000, null, null, null));
 			}
 		});
@@ -359,7 +359,7 @@ public final class ShaderPackModule extends AbstractModule implements Configurab
 						}
 					}
 				}
-			}, "Velo shader pack compile " + t);
+			}, "QRX_ shader pack compile " + t);
 			worker.setDaemon(true);
 			worker.setPriority(Thread.MIN_PRIORITY);
 			worker.start();

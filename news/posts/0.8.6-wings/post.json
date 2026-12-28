@@ -1,6 +1,6 @@
 {
   "title": "New collection: Shadows & Angels",
-  "summary": "Five pairs of real 3D wings that move with you - Shadowfang, Raven, Phoenix, Frost and Angelic. In the Velo Store now.",
+  "summary": "Five pairs of real 3D wings that move with you - Shadowfang, Raven, Phoenix, Frost and Angelic. In the QRX_ Store now.",
   "tag": "News",
   "accent": "#a25cff",
   "pinned": false,
@@ -43,7 +43,7 @@
     },
     {
       "type": "text",
-      "text": "Every pair has its own settings: **size**, **height**, **distance from your back**, **spread**, **flap speed** and **flap strength**. Other Velo Client players see your wings exactly the way you set them up."
+      "text": "Every pair has its own settings: **size**, **height**, **distance from your back**, **spread**, **flap speed** and **flap strength**. Other QRX_ Client players see your wings exactly the way you set them up."
     },
     {
       "type": "heading",
@@ -66,7 +66,7 @@
     {
       "type": "callout",
       "style": "success",
-      "text": "Wings are **Velo Coins** items - from **2,400 coins**. Open the **Store** in the launcher or from the pause menu to try them on."
+      "text": "Wings are **QRX_ Coins** items - from **2,400 coins**. Open the **Store** in the launcher or from the pause menu to try them on."
     }
   ]
 }

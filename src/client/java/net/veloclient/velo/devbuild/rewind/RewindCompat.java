@@ -1,6 +1,6 @@
 package net.veloclient.velo.devbuild.rewind;
 
-/** Velo Rewind: the few calls that differ between 26.1, 26.2 and 26.3. */
+/** QRX_ Rewind: the few calls that differ between 26.1, 26.2 and 26.3. */
 //? if >=1.21.11 && <26.1 {
 final class RewindCompat {
 

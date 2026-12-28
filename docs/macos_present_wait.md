@@ -1,4 +1,4 @@
-# macOS: where the render thread waits for the screen, and what Velo can do about it
+# macOS: where the render thread waits for the screen, and what QRX_ can do about it
 
 Research + plan, 2026-12-07. Nothing here was run on a Mac (the lab has none). Everything is either read from the
 decompiled 26.2 / 26.3 jars (`javap`), read from MoltenVK's source and the MoltenVK build that ships inside LWJGL, or
@@ -10,7 +10,7 @@ labelled "unverified". No speedup is claimed anywhere.
   1 % lows 88.5 -> 290.0, 0.1 % lows 52.4 -> 253.5; render-thread profile `semaphore_timedwait_trap` 2614.6 -> 0.0 and
   `mach_msg2_trap` 102.0 -> 44.1. Those traps are plain "thread parked in the kernel" frames. They say *where* the thread
   waited, not *what* it waited for.
-* **Velo's Linux/Windows decoupled present does not transfer to a Mac as it is.** On MoltenVK `vkAcquireNextImageKHR`
+* **QRX_'s Linux/Windows decoupled present does not transfer to a Mac as it is.** On MoltenVK `vkAcquireNextImageKHR`
   never waits and never answers `VK_NOT_READY`, so there is no "miss" to hook. The Metal drawable (`nextDrawable`, which
   parks in `semaphore_timedwait_trap` - see section 2) is taken later, inside the end-of-frame `vkQueueSubmit`, when MoltenVK
   encodes the blit into the swapchain image. (The old comment in `DecoupledPresent` gave a different, wrong reason for
@@ -28,7 +28,7 @@ labelled "unverified". No speedup is claimed anywhere.
 * **Not built:** anything that skips frames or touches Metal. Designs for it are in section 4, with the rule that makes them
   safe on MoltenVK.
 
-## 1. What Velo does on macOS today
+## 1. What QRX_ does on macOS today
 
 | Area | State | Evidence |
 |---|---|---|
@@ -38,7 +38,7 @@ labelled "unverified". No speedup is claimed anywhere.
 | Which renderer a Mac gets | **OpenGL by default.** `PreferredGraphicsApi.getBackendsToTry` is GL-first for DEFAULT; `AutoVulkan` never switches a Mac; the Rust launcher forces OpenGL on macOS for the own-renderer versions (`graphics.rs`: `cfg!(target_os = "macos") \|\| needs_opengl`). A Mac plays Vulkan only if the player picks it in the options. Whatever helps the Vulkan path therefore reaches opt-in players only. | `PreferredGraphicsApi`, `AutoVulkan.java`, `launcher-rs/velo-core/src/graphics.rs` |
 | MoltenVK in LWJGL 3.4.1 and 3.4.3 | Both `libMoltenVK.dylib` report version string 1.4.2 (`strings`); 3.4.3 is what 26.3 ships. The binary advertises `VK_KHR_present_id`, `VK_KHR_present_wait`, `VK_GOOGLE_display_timing`, `VK_EXT_swapchain_maintenance1` among its extension names (whether a given Mac exposes them is unverified). | extracted jars, scratch only |
 | Mojang knows about MoltenVK | `VulkanDevice` has `isIntegratedIntelMoltenVK` (vendor 0x8086) and picks direct buffers for it; `VulkanInstance` enables `VK_KHR_portability_enumeration` on OSX. | javap of 26.3 `VulkanDevice`, `VulkanInstance` |
-| Velo present features on Mac | Decoupled present: off (`DecoupledPresent.MAC`). Threaded present: `eligible()` needs decoupled -> off. Frames in flight: stays 2 (auto needs `eligible()`). So the Mac runs vanilla's present exactly. | `DecoupledPresent`, `ThreadedPresent`, `FramesInFlight` |
+| QRX_ present features on Mac | Decoupled present: off (`DecoupledPresent.MAC`). Threaded present: `eligible()` needs decoupled -> off. Frames in flight: stays 2 (auto needs `eligible()`). So the Mac runs vanilla's present exactly. | `DecoupledPresent`, `ThreadedPresent`, `FramesInFlight` |
 | Other Mac code in the game | ObjC calls from Java already exist: `WindowOcclusion` calls `objc_msgSend` through LWJGL `ObjCRuntime` + `JNI.callPPJ`, and takes the `NSWindow` from SDL's `SDL.window.cocoa.window` property. So reaching a `CAMetalLayer` from Java needs no compiler (section 4, D3). | `util/WindowOcclusion.java` |
 
 ## 2. The Vulkan present path, and where the two traps can come from
@@ -55,7 +55,7 @@ labelled "unverified". No speedup is claimed anywhere.
    main target into the swapchain image.
 4. `CommandEncoder.submit()`: ends the command buffer, signals a **timeline semaphore** (`submitSemaphore`, value
    `currentSubmitIndex`), submits, then `awaitSubmitCompletion(currentSubmitIndex - 2, 5 s)` = `vkWaitSemaphores` on the
-   timeline. So at most **two submits in flight**; this wait is the throttle (hard-coded 2; Velo's `FramesInFlight` makes it 3
+   timeline. So at most **two submits in flight**; this wait is the throttle (hard-coded 2; QRX_'s `FramesInFlight` makes it 3
    on 26.2 only).
 5. `GpuSurface.present()` (only `if isAcquired`): `vkQueuePresentKHR`, waiting on a per-image present semaphore.
 6. `FramerateLimiter.limitDisplayFPS`.
@@ -71,7 +71,7 @@ shipped dylib:
 * **Surface caps** (`MVKPhysicalDevice::getSurfaceCapabilities`): `minImageCount 2`, `maxImageCount 3` ("Metal supports 2 or
   3 concurrent CAMetalLayer drawables"). **Present modes** (`getSurfacePresentModes`): `FIFO`, plus `IMMEDIATE` when
   `presentModeImmediate`. Never `MAILBOX`.
-* **Swapchain create**: `layer.maximumDrawableCount = imageCount` (so vanilla's 3 = max; Velo's decoupled "4th image" would be
+* **Swapchain create**: `layer.maximumDrawableCount = imageCount` (so vanilla's 3 = max; QRX_'s decoupled "4th image" would be
   clamped to 3), `layer.displaySyncEnabled = (presentMode != IMMEDIATE)`, `layer.framebufferOnly = !(usage has any of
   TRANSFER_SRC/DST, SAMPLED, STORAGE)` -> **NO** here, because Minecraft asks for `TRANSFER_DST` (it blits). `opaque` follows
   compositeAlpha.
@@ -104,7 +104,7 @@ that stack; Apple documents a 1 s timeout). A `MTLSharedEvent` wait is the other
 | `mach_msg2_trap` | whole frame | present/commit/`nextDrawable` talk to WindowServer and the GPU driver over Mach IPC; and with `-XstartOnFirstThread` the render thread **is** the AppKit thread, so SDL's per-frame event pump also ends in `mach_msg` | cannot be split without caller frames |
 
 The chart's -100 % would fit "the `nextDrawable` / throttle wait no longer happens on the render thread", which can be true
-without any frame being shown sooner. The rival's FPS probably counts **rendered** frames (the same convention as Velo's own
+without any frame being shown sooner. The rival's FPS probably counts **rendered** frames (the same convention as QRX_'s own
 counter, see `DecoupledPresent.shownFps`), so +57 % may include frames that were never shown. This is unverified; it is why the
 log in section 6 records each call's wait separately and labels present calls honestly.
 
@@ -112,8 +112,8 @@ log in section 6 records each call's wait separately and labels present calls ho
 
 | Lever | Where | Expected effect | Risk | Verdict |
 |---|---|---|---|---|
-| `MVK_CONFIG_SYNCHRONOUS_QUEUE_SUBMITS=0` | launcher env (Vulkan only) | `nextDrawable` stall + MoltenVK's CPU encode move to a GCD thread; the render thread then parks only in vanilla's throttle (still bounded to 2 submits ahead). If drawable recycling is the limit, the wait **moves** (to the throttle) and FPS barely changes; if the limit is CPU encode + a bursty stall, lows may improve. | errors (device lost, OOM) reach the app late; +up to one frame of latency; pacing can get bumpier; Velo readbacks (Clips, Rewind) wait on fences/semaphores from other threads - not yet exercised on a Mac | **ship as a tester experiment (done, default OFF)** |
-| Request more images / different present mode in the game | mixin in `VulkanGpuSurface.configure` | none: vanilla already asks 3 (= max) and `IMMEDIATE` with VSync off; `MAILBOX` is not offered; Velo's 4th image is clamped | none | skip |
+| `MVK_CONFIG_SYNCHRONOUS_QUEUE_SUBMITS=0` | launcher env (Vulkan only) | `nextDrawable` stall + MoltenVK's CPU encode move to a GCD thread; the render thread then parks only in vanilla's throttle (still bounded to 2 submits ahead). If drawable recycling is the limit, the wait **moves** (to the throttle) and FPS barely changes; if the limit is CPU encode + a bursty stall, lows may improve. | errors (device lost, OOM) reach the app late; +up to one frame of latency; pacing can get bumpier; QRX_ readbacks (Clips, Rewind) wait on fences/semaphores from other threads - not yet exercised on a Mac | **ship as a tester experiment (done, default OFF)** |
+| Request more images / different present mode in the game | mixin in `VulkanGpuSurface.configure` | none: vanilla already asks 3 (= max) and `IMMEDIATE` with VSync off; `MAILBOX` is not offered; QRX_'s 4th image is clamped | none | skip |
 | `MVK_CONFIG_USE_METAL_ARGUMENT_BUFFERS`, `FAST_MATH_ENABLED`, `SWAPCHAIN_MIN_MAG_FILTER_USE_NEAREST` | env | already default-good (`1`, `2`, `1`); they affect shader/descriptor cost, not the present wait; the swapchain is never scaled | - | skip |
 | `MVK_CONFIG_VK_SEMAPHORE_SUPPORT_STYLE` | env | default `1` (MTLEvent where safe) is what the docs recommend; falls back to `0` on Rosetta2 / some NVIDIA | wrong value can deadlock multi-queue | skip |
 | `MVK_CONFIG_PREFILL_METAL_COMMAND_BUFFERS` | env | encodes at record time instead of submit; moves cost, not the drawable stall | documented artifacts with reset-after-record | skip |
@@ -137,11 +137,11 @@ but skip blit/present; late acquire before the blit; a worker thread takes the l
 * **Hard rule for any frame-skipping design on MoltenVK: every acquired image must be presented.** An acquire without a
   present leaves the image "unavailable" forever; the next acquires consume the other images and the third waits on a queued
   availability signal that nothing will fire - the GPU (or MoltenVK's inline CPU semaphore wait) hangs. So a skipped frame must
-  skip the **acquire**, not just the blit and present. Velo's non-waiting acquire already satisfies this on a miss (nothing
+  skip the **acquire**, not just the blit and present. QRX_'s non-waiting acquire already satisfies this on a miss (nothing
   acquired); a Mac design must decide to skip *before* acquiring.
 * Designs, cheapest first:
   * **D0 - MoltenVK's own async queue** (the env var above). No Java change. Moves the park, does not skip frames.
-  * **D1 - Velo's present worker on a Mac** (`ThreadedPresent`: end-of-frame submit + present on a worker): the same
+  * **D1 - QRX_'s present worker on a Mac** (`ThreadedPresent`: end-of-frame submit + present on a worker): the same
     effect as D0 but in Java; it also keeps vanilla's acquire/present pairing. Needs `eligible()` to allow Mac without decoupled
     present, and on 26.3 `ThreadedPresent`/`FramesInFlight` are not ported (they hurt lows there). Only worth it if D0 shows a
     gain but misbehaves (D0 offers no control over queue depth or error surfacing).

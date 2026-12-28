@@ -90,7 +90,7 @@ fn build(_app: &Rc<App>, ui: &mut Ui, session: &MinecraftSession) -> NodeId {
             ui.set_opacity(og, if on { 1.0 } else { 0.45 });
             toasts::show(ui, use_og, "check", "#f5f1f0", if on { "OG badge on - others see it within a minute" } else { "Normal badge again" });
         });
-        widgets::tooltip(ui, og, "OG - one of the first players of Velo");
+        widgets::tooltip(ui, og, "OG - one of the first players of QRX_");
         let og_box = ui.hbox(6.0, &[og, use_og]);
         ui.set_alignment(og_box, Pos::CenterLeft);
         ui.add(badge_row, og_box);
@@ -100,7 +100,7 @@ fn build(_app: &Rc<App>, ui: &mut Ui, session: &MinecraftSession) -> NodeId {
     ui.add_all(badge_row, &[java, microsoft]);
     let play = data::play_time(&env);
     let since = play.first_recorded_epoch_millis;
-    let since_text = if since > 0 { format!("  \u{b7}  Velo player since {}", date_format(since, "%B %Y")) } else { String::new() };
+    let since_text = if since > 0 { format!("  \u{b7}  QRX_ player since {}", date_format(since, "%B %Y")) } else { String::new() };
     let line = widgets::label(ui, &format!("Online{since_text}"), &["t-body"]);
     let locker = ui.button("Open Locker");
     let glyph = icons::icon(ui, "locker", 15.0, Rgba::web("#E4E4E8"));
@@ -134,7 +134,7 @@ fn build(_app: &Rc<App>, ui: &mut Ui, session: &MinecraftSession) -> NodeId {
         kpi(ui, "Time played", &duration(play.total_millis()), false),
         kpi(ui, "Sessions", &play.total_sessions().to_string(), false),
         kpi(ui, "Longest session", &duration(play.longest_session_millis), false),
-        kpi(ui, "Velo Coins", &if coins >= 0 { tiles::format(i64::from(coins)) } else { "-".into() }, true),
+        kpi(ui, "QRX_ Coins", &if coins >= 0 { tiles::format(i64::from(coins)) } else { "-".into() }, true),
     ];
     let kpis = ui.hbox(14.0, &kpi_nodes);
     for n in kpi_nodes {
@@ -333,7 +333,7 @@ fn fill_staff_panel(ui: &mut Ui, boxed: NodeId, status: Option<Value>) {
     let enrolled = flag("enrolled");
     let signed_in = flag("signedIn");
     let line = if !enrolled {
-        "Not set up - open staff.velo-client.com".to_string()
+        "Not set up - open staff.qrx.invalid".to_string()
     } else {
         let at = status.get("lastSignInAt").and_then(Value::as_i64).unwrap_or(0);
         let when = if at == 0 { "never".to_string() } else { date_format(at, "%b %-d, %H:%M") };
@@ -348,7 +348,7 @@ fn fill_staff_panel(ui: &mut Ui, boxed: NodeId, status: Option<Value>) {
             let mut dialog = crate::screens::dialogs::alert(ui, AlertType::Confirmation);
             dialog.title = "Staff panel".into();
             dialog.header_text = Some("Sign out of the staff panel?".into());
-            dialog.content_text = Some("Your session ends and your passkeys, password, pattern and authenticator for the panel are removed. Next time you open staff.velo-client.com you get a new code here and set it up again - on any device.".into());
+            dialog.content_text = Some("Your session ends and your passkeys, password, pattern and authenticator for the panel are removed. Next time you open staff.qrx.invalid you get a new code here and set it up again - on any device.".into());
             ui.show_alert(app().shell().win, dialog, move |ui, result| {
                 if !result.is_some_and(|b| b == ButtonType::ok()) {
                     return;

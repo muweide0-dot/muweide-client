@@ -74,7 +74,7 @@ public final class InputSamplerModule extends AbstractModule implements Configur
 	@Override
 	public void onEnable() {
 		// Reading GLFW off the main thread is unsupported; on Windows, and wherever Ixeris moves GLFW onto its own thread,
-		// it crashed the game natively (EXCEPTION_ACCESS_VIOLATION in this thread, Velo 1.5.0). The tick-start re-poll
+		// it crashed the game natively (EXCEPTION_ACCESS_VIOLATION in this thread, QRX_ 1.5.0). The tick-start re-poll
 		// below still works without it.
 		boolean windows = System.getProperty("os.name", "").toLowerCase(java.util.Locale.ROOT).contains("win");
 		if (!windows && !ixeris()) {

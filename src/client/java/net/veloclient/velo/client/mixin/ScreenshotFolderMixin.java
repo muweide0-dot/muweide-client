@@ -10,7 +10,7 @@ import net.veloclient.velo.client.util.ScreenshotFolder;
 
 /**
  * F2 screenshots into the normal Minecraft folder (or the instance, see ScreenshotFolder). Only the three-argument
- * save that the screenshot key uses is moved - named saves (Velo's tools, Rewind's API) keep the instance folder.
+ * save that the screenshot key uses is moved - named saves (QRX_'s tools, Rewind's API) keep the instance folder.
  */
 //? if <26.1 {
 @Mixin(net.minecraft.client.util.ScreenshotRecorder.class)

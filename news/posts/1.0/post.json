@@ -1,5 +1,5 @@
 {
- "title": "Velo Client 1.0 is here",
+ "title": "QRX_ Client 1.0 is here",
  "summary": "The full release: bodywear, kill effects, 14 new HD cloaks with real cloth physics, new wings and auras, a free cosmetic for you - plus shaders that finally get the Nether and End right, a cleaner Redstone Mode and smoother cloaks.",
  "tag": "Release",
  "version": "1.0",
@@ -9,7 +9,7 @@
  "blocks": [
   {
    "type": "text",
-   "text": "**Velo Client 1.0** - one free launcher and client with 108 modules, performance built in, and 3D cosmetics everyone sees. Thank you to everyone who played the betas, reported bugs and told us what to build. Here's everything that's new."
+   "text": "**QRX_ Client 1.0** - one free launcher and client with 108 modules, performance built in, and 3D cosmetics everyone sees. Thank you to everyone who played the betas, reported bugs and told us what to build. Here's everything that's new."
   },
   {
    "type": "callout",
@@ -27,7 +27,7 @@
   },
   {
    "type": "text",
-   "text": "A whole new cosmetic type: **42 items** you wear on your player - and everyone with Velo sees them."
+   "text": "A whole new cosmetic type: **42 items** you wear on your player - and everyone with QRX_ sees them."
   },
   {
    "type": "list",
@@ -100,7 +100,7 @@
   },
   {
    "type": "heading",
-   "text": "Velo Shaders"
+   "text": "QRX_ Shaders"
   },
   {
    "type": "list",
@@ -153,12 +153,12 @@
   {
    "type": "callout",
    "style": "info",
-   "text": "Velo Client 1.0 runs on **1.21.11, 26.1, 26.2 and 26.3**. Update the launcher and press Play - your profiles, modules and cosmetics come along."
+   "text": "QRX_ Client 1.0 runs on **1.21.11, 26.1, 26.2 and 26.3**. Update the launcher and press Play - your profiles, modules and cosmetics come along."
   },
   {
    "type": "button",
    "text": "Open the Store",
-   "url": "https://velo-client.com/store"
+   "url": "https://qrx.invalid/store"
   }
  ]
 }

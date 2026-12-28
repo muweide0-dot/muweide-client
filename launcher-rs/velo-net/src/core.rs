@@ -1,5 +1,5 @@
 //! What the Java classes reach through statics: folders, dev switches (`-Dvelo.*`), the UI thread, the current
-//! account's files (`data/VeloPaths`) and the Velo server address and session.
+//! account's files (`data/VeloPaths`) and the QRX_ server address and session.
 
 use std::path::PathBuf;
 use std::sync::{Arc, RwLock};
@@ -65,7 +65,7 @@ pub struct Core {
     pub env: EnvRef,
     pub props: Props,
     pub hooks: Arc<dyn Hooks>,
-    /// `LauncherSocial`'s server session; every Velo API sends it.
+    /// `LauncherSocial`'s server session; every QRX_ API sends it.
     token: RwLock<Option<String>>,
 }
 

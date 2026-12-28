@@ -70,7 +70,7 @@ final class VkStream {
 	private boolean rendering;
 	private VkGpuTextureView renderColor;
 	private VkGpuTextureView renderDepth;
-	/** Colour attachments 1.. of a multi-target pass (Velo's own extension), null for a plain pass. */
+	/** Colour attachments 1.. of a multi-target pass (QRX_'s own extension), null for a plain pass. */
 	private VkGpuTextureView[] renderExtra;
 	/** Counts rendering instances and command buffers, so bound state is known to be gone. */
 	long epoch = 1;

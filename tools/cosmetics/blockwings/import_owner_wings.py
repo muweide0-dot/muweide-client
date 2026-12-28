@@ -18,7 +18,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import bb2vmesh  # noqa: E402
 
-HINGE = (0.8, 19.2, 2.72)      # Velo's shoulder hinge (right wing), where the wing's own pivot goes
+HINGE = (0.8, 19.2, 2.72)      # QRX_'s shoulder hinge (right wing), where the wing's own pivot goes
 NAMES = {"wing_r": "wing_right", "wing_l": "wing_left"}
 
 

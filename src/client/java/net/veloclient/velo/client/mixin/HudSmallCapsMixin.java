@@ -14,7 +14,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.ModifyVariable;
 
 /**
- * Renders small caps across Velo's own HUD text (FPS counter, coordinates,
+ * Renders small caps across QRX_'s own HUD text (FPS counter, coordinates,
  * clock, scoreboard, waypoints, minimap labels, ...) when {@link
  * SmallCapsModule}'s HUD toggle is on. Targets the shared text-drawing
  * entry points every HUD module already calls ({@code DrawContext#drawText}/
@@ -25,11 +25,11 @@ import org.spongepowered.asm.mixin.injection.ModifyVariable;
  * including any added later, with zero per-module changes.
  *
  * <p>Gated by {@link SmallCapsModule#isHudRenderActive()}, a flag {@code
- * HudManager} sets only for the exact duration of each Velo HUD module's own
+ * HudManager} sets only for the exact duration of each QRX_ HUD module's own
  * {@code render(...)} call - {@code drawText}/{@code text} is called
  * constantly by vanilla itself (menus, tooltips, chat, the F3 screen, every
  * other mod's own HUD/GUI) and this must never touch any of that, only
- * Velo's own HUD elements while they're actually being drawn. The
+ * QRX_'s own HUD elements while they're actually being drawn. The
  * {@code String} and {@code Text}/{@code Component} overloads are covered
  * (what every current HUD module actually calls); the rarer pre-resolved
  * {@code OrderedText}/{@code FormattedCharSequence} overload is left alone -

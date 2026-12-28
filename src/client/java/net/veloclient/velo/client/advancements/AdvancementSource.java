@@ -9,7 +9,7 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * Feeds the Velo advancements screen: listens to the client's advancement data the same way
+ * Feeds the QRX_ advancements screen: listens to the client's advancement data the same way
  * vanilla's screen does (only one listener at a time - attach while the screen is open, detach on
  * close) and turns it into plain {@link Node}s and {@link Progress} the screen can draw. Also tells
  * the server which tab is being looked at, like vanilla.

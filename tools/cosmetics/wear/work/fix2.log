@@ -53,7 +53,7 @@ Fra:1 Mem:43.15M (Peak 43.15M) | Time:00:00.00 | Mem:1.71M, Peak:1.71M | Scene, 
 Fra:1 Mem:51.32M (Peak 51.32M) | Time:00:00.02 | Remaining:00:01.02 | Mem:9.73M, Peak:9.73M | Scene, ViewLayer | Sample 1/64
 Fra:1 Mem:54.70M (Peak 59.76M) | Time:00:02.17 | Mem:9.73M, Peak:9.73M | Scene, ViewLayer | Sample 64/64
 Fra:1 Mem:54.70M (Peak 59.76M) | Time:00:02.17 | Mem:9.73M, Peak:9.73M | Scene, ViewLayer | Finished
-Saved: '/home/daviseib/Dokumente/VSCode/Velo Client/server/cosmetics-seed/wear/cat_ears_preview.png'
+Saved: '/home/daviseib/Dokumente/VSCode/QRX_ Client/server/cosmetics-seed/wear/cat_ears_preview.png'
 Time: 00:02.30 (Saving: 00:00.13)
 
 Fra:1 Mem:77.05M (Peak 77.05M) | Time:00:02.48 | Mem:0.00M, Peak:0.00M | Scene | Synchronizing object | bunny_ears
@@ -112,7 +112,7 @@ Fra:1 Mem:43.15M (Peak 43.15M) | Time:00:00.01 | Mem:1.72M, Peak:1.72M | Scene, 
 Fra:1 Mem:51.32M (Peak 51.32M) | Time:00:00.05 | Remaining:00:02.88 | Mem:9.75M, Peak:9.75M | Scene, ViewLayer | Sample 1/64
 Fra:1 Mem:54.70M (Peak 59.76M) | Time:00:03.75 | Mem:9.75M, Peak:9.75M | Scene, ViewLayer | Sample 64/64
 Fra:1 Mem:54.70M (Peak 59.76M) | Time:00:03.75 | Mem:9.75M, Peak:9.75M | Scene, ViewLayer | Finished
-Saved: '/home/daviseib/Dokumente/VSCode/Velo Client/server/cosmetics-seed/wear/bunny_ears_preview.png'
+Saved: '/home/daviseib/Dokumente/VSCode/QRX_ Client/server/cosmetics-seed/wear/bunny_ears_preview.png'
 Time: 00:03.79 (Saving: 00:00.03)
 
 Fra:1 Mem:77.21M (Peak 77.21M) | Time:00:04.00 | Mem:0.00M, Peak:0.00M | Scene | Synchronizing object | fox_ears
@@ -171,7 +171,7 @@ Fra:1 Mem:43.25M (Peak 43.25M) | Time:00:00.02 | Mem:1.73M, Peak:1.73M | Scene, 
 Fra:1 Mem:51.43M (Peak 51.43M) | Time:00:00.11 | Remaining:00:05.35 | Mem:9.75M, Peak:9.75M | Scene, ViewLayer | Sample 1/64
 Fra:1 Mem:54.81M (Peak 59.87M) | Time:00:04.79 | Mem:9.75M, Peak:9.75M | Scene, ViewLayer | Sample 64/64
 Fra:1 Mem:54.81M (Peak 59.87M) | Time:00:04.79 | Mem:9.75M, Peak:9.75M | Scene, ViewLayer | Finished
-Saved: '/home/daviseib/Dokumente/VSCode/Velo Client/server/cosmetics-seed/wear/fox_ears_preview.png'
+Saved: '/home/daviseib/Dokumente/VSCode/QRX_ Client/server/cosmetics-seed/wear/fox_ears_preview.png'
 Time: 00:04.81 (Saving: 00:00.02)
 
 

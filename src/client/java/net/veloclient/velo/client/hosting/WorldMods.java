@@ -21,7 +21,7 @@ import java.util.Set;
  * Which mods a hosted world needs - only the ones that change the world itself (like Essential does): mods that own
  * entries in the game's registries (new blocks, items, mobs, effects...), which is exactly what a server turns you away
  * for. Client-only mods, server-side-only mods (Lithium, WorldEdit, AppleSkin...), libraries (also the ones a loader
- * generates for plain jars, like {@code org_jetbrains_annotations}), Minecraft, Fabric and Velo are ignored, and so are
+ * generates for plain jars, like {@code org_jetbrains_annotations}), Minecraft, Fabric and QRX_ are ignored, and so are
  * extra mods on the guest's side. Guests compare before joining; a difference opens the warning with
  * "Relaunch with matching mods" (the launcher fetches them from Modrinth by each jar's SHA-1).
  */
@@ -196,7 +196,7 @@ public final class WorldMods {
 		return new Diff(missing, different, new ArrayList<>(mine.values()));
 	}
 
-	/** Whether this game was started by the Velo launcher (its profiles live under the Velo folder) - only then can it relaunch. */
+	/** Whether this game was started by the QRX_ launcher (its profiles live under the QRX_ folder) - only then can it relaunch. */
 	public static boolean launchedByVelo() {
 		Path game = FabricLoader.getInstance().getGameDir().toAbsolutePath().normalize();
 		return game.startsWith(net.veloclient.velo.config.VeloPaths.root().resolve("instances").toAbsolutePath().normalize());

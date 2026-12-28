@@ -57,7 +57,7 @@ Fra:1 Mem:45.43M (Peak 45.43M) | Time:00:00.04 | Mem:3.06M, Peak:3.06M | Scene, 
 Fra:1 Mem:53.61M (Peak 53.61M) | Time:00:00.08 | Remaining:00:02.32 | Mem:11.09M, Peak:11.09M | Scene, ViewLayer | Sample 1/64
 Fra:1 Mem:56.99M (Peak 62.05M) | Time:00:05.03 | Mem:11.09M, Peak:11.09M | Scene, ViewLayer | Sample 64/64
 Fra:1 Mem:56.99M (Peak 62.05M) | Time:00:05.03 | Mem:11.09M, Peak:11.09M | Scene, ViewLayer | Finished
-Saved: '/home/daviseib/Dokumente/VSCode/Velo Client/server/cosmetics-seed/wear/sneakers_preview.png'
+Saved: '/home/daviseib/Dokumente/VSCode/QRX_ Client/server/cosmetics-seed/wear/sneakers_preview.png'
 Time: 00:05.37 (Saving: 00:00.31)
 
 Fra:1 Mem:77.56M (Peak 77.56M) | Time:00:05.64 | Mem:0.00M, Peak:0.00M | Scene | Synchronizing object | running_shoes
@@ -117,7 +117,7 @@ Fra:1 Mem:44.74M (Peak 44.74M) | Time:00:00.03 | Mem:2.69M, Peak:2.69M | Scene, 
 Fra:1 Mem:52.91M (Peak 52.91M) | Time:00:00.11 | Remaining:00:05.55 | Mem:10.72M, Peak:10.72M | Scene, ViewLayer | Sample 1/64
 Fra:1 Mem:56.29M (Peak 61.35M) | Time:00:05.86 | Mem:10.72M, Peak:10.72M | Scene, ViewLayer | Sample 64/64
 Fra:1 Mem:56.29M (Peak 61.35M) | Time:00:05.86 | Mem:10.72M, Peak:10.72M | Scene, ViewLayer | Finished
-Saved: '/home/daviseib/Dokumente/VSCode/Velo Client/server/cosmetics-seed/wear/running_shoes_preview.png'
+Saved: '/home/daviseib/Dokumente/VSCode/QRX_ Client/server/cosmetics-seed/wear/running_shoes_preview.png'
 Time: 00:05.91 (Saving: 00:00.03)
 
 Fra:1 Mem:77.70M (Peak 77.70M) | Time:00:06.31 | Mem:0.00M, Peak:0.00M | Scene | Synchronizing object | combat_boots
@@ -177,7 +177,7 @@ Fra:1 Mem:45.21M (Peak 45.21M) | Time:00:00.04 | Mem:2.95M, Peak:2.95M | Scene, 
 Fra:1 Mem:53.39M (Peak 53.39M) | Time:00:00.14 | Remaining:00:06.60 | Mem:10.97M, Peak:10.97M | Scene, ViewLayer | Sample 1/64
 Fra:1 Mem:56.77M (Peak 61.83M) | Time:00:03.32 | Mem:10.97M, Peak:10.97M | Scene, ViewLayer | Sample 64/64
 Fra:1 Mem:56.77M (Peak 61.83M) | Time:00:03.32 | Mem:10.97M, Peak:10.97M | Scene, ViewLayer | Finished
-Saved: '/home/daviseib/Dokumente/VSCode/Velo Client/server/cosmetics-seed/wear/combat_boots_preview.png'
+Saved: '/home/daviseib/Dokumente/VSCode/QRX_ Client/server/cosmetics-seed/wear/combat_boots_preview.png'
 Time: 00:03.33 (Saving: 00:00.01)
 
 

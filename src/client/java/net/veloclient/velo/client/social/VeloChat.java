@@ -3,7 +3,7 @@ package net.veloclient.velo.client.social;
 import net.minecraft.client.MinecraftClient;
 import net.veloclient.velo.client.pvp.PvpCompat;
 
-/** One-line replies from Velo's own commands, shown in chat only for you ("[Velo] ..."). */
+/** One-line replies from QRX_'s own commands, shown in chat only for you ("[QRX_] ..."). */
 public final class VeloChat {
 
 	private static final int TAG = 0xFFFF5A5A;
@@ -26,12 +26,12 @@ public final class VeloChat {
 			//? if <26.1 {
 			var player = MinecraftClient.getInstance().player;
 			if (player != null) {
-				player.sendMessage(PvpCompat.literal("[Velo] ", TAG).append(PvpCompat.literal(message, color)), false);
+				player.sendMessage(PvpCompat.literal("[QRX_] ", TAG).append(PvpCompat.literal(message, color)), false);
 			}
 			//?} else {
 			/*var player = net.minecraft.client.Minecraft.getInstance().player;
 			if (player != null) {
-				player.sendSystemMessage(PvpCompat.literal("[Velo] ", TAG).append(PvpCompat.literal(message, color)));
+				player.sendSystemMessage(PvpCompat.literal("[QRX_] ", TAG).append(PvpCompat.literal(message, color)));
 			}
 			*///?}
 		});

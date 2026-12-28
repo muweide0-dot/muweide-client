@@ -12,7 +12,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 *///?}
 
 /**
- * Velo Turbo: fonts reloaded - drop every remembered glyph list (see
+ * QRX_ Turbo: fonts reloaded - drop every remembered glyph list (see
  * {@link net.veloclient.velo.client.modules.performance.FontPrepareMemo}). 26.2+ (VeloMixinPlugin).
  */
 //? if >=1.21.10 && <26.1 {

@@ -185,7 +185,7 @@ pub fn ensure_default_profile(
                 value: Some(velo_core::instance::builtin_icons::DEFAULT.into()),
                 ..Default::default()
             };
-            let instance = velo_core::instance::store::create_new(env, "Velo Client", version.id, icon)?;
+            let instance = velo_core::instance::store::create_new(env, "QRX_ Client", version.id, icon)?;
             let id = instance.id.clone().unwrap_or_default();
             let mods = env.mods_dir(&id);
             crate::game_jars::install_into(env, server, &mods, &version)?;
@@ -229,7 +229,7 @@ fn instant_now() -> String {
     format!("{y:04}-{m:02}-{d:02}T{:02}:{:02}:{:02}.{:03}Z", seconds / 3600, seconds / 60 % 60, seconds % 60, day % 1000)
 }
 
-/// Eight seconds after the start, in the background: every idle profile gets this launcher's Velo jar. First the last
+/// Eight seconds after the start, in the background: every idle profile gets this launcher's QRX_ jar. First the last
 /// played profile's jar is downloaded when this launcher has none for it (release zips carry no game jars), so Play
 /// after an update starts at once. (The Doctor's warm-up that follows in Java belongs to velo-doctor.)
 pub fn refresh_profiles_later(env: EnvRef, server: std::sync::Arc<dyn crate::server::Server>) {

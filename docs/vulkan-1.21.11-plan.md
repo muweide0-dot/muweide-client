@@ -1,7 +1,7 @@
-# Velo's own Vulkan renderer for 1.21.11 (started 2026-11-29)
+# QRX_'s own Vulkan renderer for 1.21.11 (started 2026-11-29)
 
 Owner's goal: fastest 1.21.11 client. Gate to beat on the benchmark scene (RTX 3060, 1920x1080, RD16):
-772 FPS standing / 1388 flying (OneClient, Vulkan). Velo today: 487 / 1046 (OpenGL), 587 / 1202 (VulkanMod).
+772 FPS standing / 1388 flying (OneClient, Vulkan). QRX_ today: 487 / 1046 (OpenGL), 587 / 1202 (VulkanMod).
 
 ## Rules
 - Own code against Minecraft's public renderer interfaces. No code from other renderers or clients
@@ -22,20 +22,20 @@ Owner's goal: fastest 1.21.11 client. Gate to beat on the benchmark scene (RTX 3
   no relaxed rules): write our own block / push-constant versions. Compiling is not working: the device must reflect
   each module (spvc) for block offsets and sampler bindings, and map GL clip space (depth -1..1, Y up) to Vulkan's.
   Prove one real shader end to end (compile, reflect, pipeline, draw) before calling M1 done.
-- Direct GL elsewhere: Velo 2 classes (performance, rendering), IF 2 (framebuffer mixins), entityculling/waveycapes
+- Direct GL elsewhere: QRX_ 2 classes (performance, rendering), IF 2 (framebuffer mixins), entityculling/waveycapes
   2 GUI classes each, Iris is GL-only (keep OpenGL when Iris is present).
 - Bundle LWJGL 3.3.3 vulkan, shaderc, spvc, vma: about 5.9 MB shared + 3.7 MB Linux / 2.6 MB Windows natives.
 
 ## Before M1 code
 - List every GL call outside the replaced backend by class (Minecraft client/gl + client/texture leaks, Sodium
-  GlContextInfo / NvidiaWorkarounds / context-creation, MinecraftMixin, GlStateManagerMixin, Velo's 2 GL classes, IF,
+  GlContextInfo / NvidiaWorkarounds / context-creation, MinecraftMixin, GlStateManagerMixin, QRX_'s 2 GL classes, IF,
   EntityCulling, WaveyCapes GUI) and gate them; add a debug guard that names the caller of any GL call without context.
 
 ## Milestones
 - Right after M1: crude Sodium terrain pass FIRST (the real go/no-go); tell the owner early if it fails
 - M1 window, device, swapchain, clear + present (behind a flag)
 - M2 vanilla GUI and world without Sodium; pixel-compare with OpenGL (FrameDump / tour)
-- M3 Sodium terrain on Velo's device
+- M3 Sodium terrain on QRX_'s device
 - M4 speed: push descriptors, frames in flight, present thread, fence polling, pooled staging, outline skip,
   entity vertex writing. Gate: beat the numbers above, drawn AND shown (~/.cache/velo-bench/rival)
 - M5 safety: auto fallback to OpenGL after a failed start, OpenGL with Iris/GL-only mods/macOS, Doctor rule,
@@ -44,7 +44,7 @@ Owner's goal: fastest 1.21.11 client. Gate to beat on the benchmark scene (RTX 3
 ## Progress
 - 2026-11-29 step 1 done: docs/gl-calls.md. Minecraft needs GL outside the replaced backend only in RenderSystem.flipFrame
   and Window.setVsync; Sodium's startup helpers + MinecraftMixin fence + terrain shader classes; IF 2 framebuffer
-  mixins; Velo 3 spots.
+  mixins; QRX_ 3 spots.
 - 2026-11-29 step 2 done (docs/step2-proof.png): vulkan/java/.../core (VkCore, ShaderTranslator, ShaderCompiler) +
   vulkan/tools (ShaderCheck: all 34 vanilla shader pairs translate+compile; Step2Proof: position_color drawn on a
   NO_API window). Design confirmed: targets keep OpenGL memory layout (no viewport flip, front face CLOCKWISE), depth
@@ -68,7 +68,7 @@ Owner's goal: fastest 1.21.11 client. Gate to beat on the benchmark scene (RTX 3
     present + submit on their own thread (single queue was faster than two), scratch ring in system RAM (CPU much
     faster than BAR), small GPU-read data in BAR; pipeline variants keyed by the (mutable) blend state - Gnetum edits it.
   - Bench (rival harness, world-gen scene, RTX 3060 1080p RD16), median of 3 alternating, gradle stopped:
-    Velo Vulkan 955 standing / 1546 flying, OneClient 913 / 1495. Flying 1% low 433 vs 377; standing 1% low
+    QRX_ Vulkan 955 standing / 1546 flying, OneClient 913 / 1495. Flying 1% low 433 vs 377; standing 1% low
     334 vs 371 (BEHIND - next target). Start to world 13 s vs 18 s.
   - Tours Vulkan vs OpenGL pixel-identical: HUD, pause (Gnetum on and off), R-Shift, locker (3D), world map, pack
     editor, post effects; resize/fullscreen/vsync/F3+T/GUI scale hold; EntityCulling/WaveyCapes settings screens open.

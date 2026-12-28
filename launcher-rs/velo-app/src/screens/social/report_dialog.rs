@@ -1,4 +1,4 @@
-//! `ui/ReportDialog`: report a friend's messages to the Velo Client team - what it is, a note, and (only if ticked)
+//! `ui/ReportDialog`: report a friend's messages to the QRX_ Client team - what it is, a note, and (only if ticked)
 //! the recent messages.
 
 use crate::app::app;
@@ -77,7 +77,7 @@ pub fn show(ui: &mut Ui, uuid: &str, name: &str, context: &str) {
             move || store.report_player(&uuid, cat, &text, &context, history).map(|_| ()).map_err(|e| e.to_string()),
             move |ui, answer| match answer {
                 Ok(()) => {
-                    ui.set_text(status, "Thanks - the Velo Client team will look at it.");
+                    ui.set_text(status, "Thanks - the QRX_ Client team will look at it.");
                     ui.set_text(button, "Sent");
                 }
                 Err(error) => {

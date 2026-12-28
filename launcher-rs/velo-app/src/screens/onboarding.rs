@@ -81,7 +81,7 @@ pub fn maybe_start_pending_tour(_ui: &mut Ui) {
 }
 
 fn open(ui: &mut Ui, view: &Rc<View>) {
-    let brand = widgets::label(ui, "Velo Client", &["t-heading"]);
+    let brand = widgets::label(ui, "QRX_ Client", &["t-heading"]);
     let logo = ui.image_view(res::resource("logo.png", 128.0, 128.0));
     ui.set_fit_width(logo, 26.0);
     ui.set_preserve_ratio(logo, true);
@@ -202,7 +202,7 @@ fn render(ui: &mut Ui, view: &Rc<View>, animate: bool) {
 
 fn welcome(ui: &mut Ui, view: &Rc<View>) -> NodeId {
     let a = feature(ui, "zap", "Fast out of the box", "Performance mods and a tuned profile, ready to play.");
-    let b = feature(ui, "wings", "Cosmetics everyone sees", "Wings, cloaks and auras that show on every Velo player.");
+    let b = feature(ui, "wings", "Cosmetics everyone sees", "Wings, cloaks and auras that show on every QRX_ player.");
     let c = feature(ui, "friends", "Play together", "Friends, parties and one-click joining.");
     let features = ui.vbox(14.0, &[a, b, c]);
     let v = view.clone();
@@ -232,7 +232,7 @@ fn sign_in_step(ui: &mut Ui, view: &Rc<View>) -> NodeId {
             ui.add_classes(microsoft, &["primary-button", "button-lg"]);
             let v = view.clone();
             ui.on_action(microsoft, move |ui, _| sign_in(ui, &v));
-            let why = widgets::label(ui, "You need a Minecraft account to play. Signing in also turns on friends, cosmetics and Velo Coins.", &["t-body"]);
+            let why = widgets::label(ui, "You need a Minecraft account to play. Signing in also turns on friends, cosmetics and QRX_ Coins.", &["t-body"]);
             ui.set_wrap_text(why, true);
             let body = ui.vbox(16.0, &[why, microsoft]);
             (body, ghost(ui, "Skip for now", next_step))
@@ -240,7 +240,7 @@ fn sign_in_step(ui: &mut Ui, view: &Rc<View>) -> NodeId {
     };
     let back = back_button(ui, view);
     let foot = footer(ui, view, Some(back), next);
-    page(ui, "WELCOME TO VELO", "Sign in", "Your Microsoft account, the same one the Minecraft Launcher uses.", body, foot)
+    page(ui, "WELCOME TO QRX_", "Sign in", "Your Microsoft account, the same one the Minecraft Launcher uses.", body, foot)
 }
 
 fn v_last(view: &Rc<View>) -> bool {
@@ -249,7 +249,7 @@ fn v_last(view: &Rc<View>) -> bool {
 
 fn screens_step(ui: &mut Ui, view: &Rc<View>) -> NodeId {
     let cards = screen_style::cards(ui, Rc::new(|_, _| {}));
-    let later = widgets::label(ui, "You can switch any time in the game: R-Shift > Settings > Velo screens.", &["t-muted"]);
+    let later = widgets::label(ui, "You can switch any time in the game: R-Shift > Settings > QRX_ screens.", &["t-muted"]);
     ui.set_wrap_text(later, true);
     let body = ui.vbox(14.0, &[cards, later]);
     let v = view.clone();
@@ -265,10 +265,10 @@ fn screens_step(ui: &mut Ui, view: &Rc<View>) -> NodeId {
     );
     let back = back_button(ui, view);
     let foot = footer(ui, view, Some(back), go_on);
-    page(ui, "MENUS", "Velo menus or Minecraft's?", "How the title screen, server list, worlds and pause menu look in the game.", body, foot)
+    page(ui, "MENUS", "QRX_ menus or Minecraft's?", "How the title screen, server list, worlds and pause menu look in the game.", body, foot)
 }
 
-/// Glass or Classic for Velo's own in-game menus (R-Shift, Edit HUD, module settings): two real renders side by side.
+/// Glass or Classic for QRX_'s own in-game menus (R-Shift, Edit HUD, module settings): two real renders side by side.
 fn look_step(ui: &mut Ui, view: &Rc<View>) -> NodeId {
     let cards = menu_theme::cards(ui, Rc::new(|_, _| {}));
     let later = widgets::label(ui, "Same menus and buttons, only the style differs. Switch any time in the game: R-Shift > Settings > Menu look.", &["t-muted"]);
@@ -287,7 +287,7 @@ fn look_step(ui: &mut Ui, view: &Rc<View>) -> NodeId {
     );
     let back = back_button(ui, view);
     let foot = footer(ui, view, Some(back), go_on);
-    page(ui, "MENU LOOK", "Glass or Classic?", "How Velo's R-Shift menu and its windows look in the game.", body, foot)
+    page(ui, "MENU LOOK", "Glass or Classic?", "How QRX_'s R-Shift menu and its windows look in the game.", body, foot)
 }
 
 fn names(clients: &[String]) -> String {
@@ -404,7 +404,7 @@ fn code_step(ui: &mut Ui, view: &Rc<View>) -> NodeId {
                             *view.code_note.borrow_mut() = Some(if other.is_none() {
                                 "Code saved. Your 300 coins arrive after 2 hours of play.".into()
                             } else {
-                                "Saved. It's applied once the Velo server is reachable.".into()
+                                "Saved. It's applied once the QRX_ server is reachable.".into()
                             });
                             go(ui, &view, view.index.get() + 1);
                         }
@@ -416,7 +416,7 @@ fn code_step(ui: &mut Ui, view: &Rc<View>) -> NodeId {
     let r = redeem.clone();
     ui.on_action(apply, move |ui, _| r(ui));
     ui.on_action(field, move |ui, _| redeem(ui));
-    let how = widgets::label(ui, "A friend invited you? Enter their code and you both get Velo Coins once you've played 2 hours.", &["t-body"]);
+    let how = widgets::label(ui, "A friend invited you? Enter their code and you both get QRX_ Coins once you've played 2 hours.", &["t-body"]);
     ui.set_wrap_text(how, true);
     let form = ui.hbox(8.0, &[field, apply]);
     ui.set_alignment(form, Pos::CenterLeft);
@@ -451,7 +451,7 @@ fn done_step(ui: &mut Ui, view: &Rc<View>) -> NodeId {
         let row = summary(ui, true, &note);
         ui.add(list, row);
     }
-    let row = summary(ui, true, "Your Velo Client profile is ready on the newest version");
+    let row = summary(ui, true, "Your QRX_ Client profile is ready on the newest version");
     ui.add(list, row);
     let v = view.clone();
     let label = if view.import_chosen.get() { "Continue to import" } else { "Start playing" };
@@ -545,7 +545,7 @@ fn summary(ui: &mut Ui, ok: bool, text: &str) -> NodeId {
 
 fn make(ui: &mut Ui, sources: Vec<Source>) -> Rc<View> {
     // fast first start: sign in, Glass or Classic (the only setting asked), bring your stuff over (only when another
-    // client is there), Play. Velo screens stay on by default; the friend's code sits in the Getting started corner card.
+    // client is there), Play. QRX_ screens stay on by default; the friend's code sits in the Getting started corner card.
     if !screen_style::chosen() {
         screen_style::save(true);
     }

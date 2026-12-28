@@ -9,7 +9,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 *///?}
 
 /**
- * Velo Turbo GPU model meshes, the recording side: a model GpuModelMeshes takes is posed (setupAnim) but not written by
+ * QRX_ Turbo GPU model meshes, the recording side: a model GpuModelMeshes takes is posed (setupAnim) but not written by
  * vanilla's part walk this frame. 26.2+ (VeloMixinPlugin).
  */
 //? if >=26.2 {

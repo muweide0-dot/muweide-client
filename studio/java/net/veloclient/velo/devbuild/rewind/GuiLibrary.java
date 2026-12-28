@@ -573,7 +573,7 @@ final class GuiLibrary {
 		TypeStyle s = new TypeStyle();
 		Anim a = new Anim();
 		TypeStyle.apply(d, s, a);
-		s.text = "Velo";
+		s.text = "QRX_";
 		TypeRaster.Result r = TypeRaster.draw(s, a, new StudioProject.InOut(), new StudioProject.InOut(), 0.6, 3, 0, 40, 400, 200);
 		if (r != null) {
 			double k = Math.min(1, Math.min((pw - 8.0) / r.image().getWidth(), (ph - 4.0) / r.image().getHeight()));

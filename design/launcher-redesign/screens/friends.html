@@ -54,8 +54,8 @@
 <div class="low"><div class="card list" id="fr-list" data-in></div>
  <div class="card chat" data-in><div class="top" id="fr-top"></div><div class="msgs" id="fr-msgs" aria-live="polite"></div>
  <form id="fr-form"><button type="button" class="ib" id="fr-add" title="Share something" aria-label="Share something" data-i="plus"></button><label class="in"><input id="fr-in" maxlength="256" autocomplete="off"></label><button class="btn" id="fr-send" disabled>Send</button></form></div></div>
-<script>Velo.screen('friends',{init(root){
-const V=Velo,{$,$$,icon,data,anim,toast,menu}=V,S=V.state,F=data.friends,me=this,wait=ms=>new Promise(r=>setTimeout(r,ms));
+<script>QRX_.screen('friends',{init(root){
+const V=QRX_,{$,$$,icon,data,anim,toast,menu}=V,S=V.state,F=data.friends,me=this,wait=ms=>new Promise(r=>setTimeout(r,ms));
 const fr=n=>F.find(f=>f.name===n),sv=id=>data.servers.find(s=>s.id===id),esc=s=>s.replace(/[&<>"]/g,c=>`&#${c.charCodeAt(0)};`),head=h=>`<img class="px" data-a="head_${h}" alt="">`;
 const now=()=>new Date().toTimeString().slice(0,5),MICOFF=icon('mic').replace('</svg>','<path d="M4 4l16 16"/></svg>');
 /* ---- stage ---- */
@@ -121,7 +121,7 @@ Quackmire:[T('Good games yesterday','12:10',{me:1}),T('Rematch later? I want my 
 Violetta:[T('Which cloak for tonight?','14:11',{me:1}),T('This one, it matches your profile','14:12'),T('','14:12',{cloak:'wildfire'})],
 Hollowface:[T('Have to go, see you tomorrow','11:20')],cyanide77:[T('Can you send me your PvP config?','Yesterday'),T('Sure, I will export it later','Yesterday',{me:1})],Lanternjack:[T('Pumpkin head stays on all year','Friday')]};
 const RE={Mossbeard:['Nice, meet us at spawn','Bring golden apples if you have some','Haha, fair'],pinkpixel:['I will change the roof then','Come and look at it yourself','Thank you!'],Quackmire:['First to five?','Give me ten minutes, I am in a queue','Deal'],Violetta:['I am ready when you are','Send me the server and I will come along','Looks good on you']},nth={},typing={},draft={};
-const names={velo_neon:'Velo Neon',wildfire:'Wildfire'},cname=c=>data.names?.[c]||names[c]||c.split('_').map(w=>w[0].toUpperCase()+w.slice(1)).join(' ');
+const names={velo_neon:'QRX_ Neon',wildfire:'Wildfire'},cname=c=>data.names?.[c]||names[c]||c.split('_').map(w=>w[0].toUpperCase()+w.slice(1)).join(' ');
 const embed=m=>{if(m.srv){const s=sv(m.srv),art={luckysmp:'srv_luckysmp_warzone',mythicempire:'srv_mythicempire_hero',smtiers:'srv_smtiers_anchor'}[m.srv];return`<div class="em srv"><div class="pic" data-bg="${art}"></div><div class="ft"><img data-a="${s.icon}" alt=""><span class="c"><b>${s.name}</b><span class="mute num" style="font-size:12px">${s.players} playing</span></span><span class="sp"></span>${here(m.srv)?'<span class="mute">You are here</span>':`<button class="btn s" data-j="${m.srv}">Join</button>`}</div></div>`}
  if(m.cloak){const w=S.look.cloak===m.cloak;return`<div class="em clo"><img data-a="cloak_${m.cloak}" alt="${cname(m.cloak)} cloak"><div class="tx"><b>${cname(m.cloak)}</b><span class="mute">Cloak</span><span class="sp"></span><span class="r" style="gap:8px"><button class="btn s" data-w="${m.cloak}">${w?'Show':'Try on'}</button>${m.cloak.startsWith('own')?'':`<button class="btn s" data-st="${m.cloak}">Open in store</button>`}</span></div></div>`}
  if(m.shot)return`<button class="em shot" data-z="${m.shot}" title="View full size"><img data-a="${m.shot}" alt="Screenshot from ${pick}"></button>`;return esc(m.t)};

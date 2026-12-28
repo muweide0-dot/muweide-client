@@ -3,7 +3,7 @@ package net.veloclient.velo.client.network;
 import net.veloclient.velo.config.ConfigManager;
 
 /**
- * The OG badge (players from Velo's first two weeks - the server decides who): whether you show it instead of the
+ * The OG badge (players from QRX_'s first two weeks - the server decides who): whether you show it instead of the
  * normal badge (off by default, it's opt-in), whether the server said you may, and whether the launcher already said
  * thank you. Shared with the launcher through {@code ~/.velo-client/config/og-badge.json}.
  */

@@ -26,7 +26,7 @@ import java.util.function.Consumer;
 
 /**
  * Settings > Appearance: the launcher background (2026-11-25) - every pixel scene as a small live thumbnail, Custom
- * (Velo+, your own picture or GIF) and how dark the glass is. Changes apply at once.
+ * (QRX_+, your own picture or GIF) and how dark the glass is. Changes apply at once.
  */
 public final class BackdropPicker {
 
@@ -37,7 +37,7 @@ public final class BackdropPicker {
 
 		void pick(String id);
 
-		/** Custom: choose a picture (Velo+), or explain Velo+ to non-members. */
+		/** Custom: choose a picture (QRX_+), or explain QRX_+ to non-members. */
 		void custom();
 
 		double glassDarkness();

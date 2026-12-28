@@ -37,7 +37,7 @@ import java.util.concurrent.Executors;
  *   <li>a Store catalog id - every client ships that art bundled
  *       ({@link StoreItem#gifResource()}), so nothing is downloaded;</li>
  *   <li>{@code custom:<sha256>} - a cape that player imported and uploaded
- *       (see {@code CustomCapeUploader}), downloaded once from the Velo server,
+ *       (see {@code CustomCapeUploader}), downloaded once from the QRX_ server,
  *       checked against its hash, and cached on disk under
  *       {@code cache/remote-capes/}.</li>
  * </ul>
@@ -213,7 +213,7 @@ public final class RemoteCapeCache {
 	private static byte[] download(String hash) throws Exception {
 		String base = VeloServerClient.serverBaseUrl();
 		if (base == null) {
-			throw new IOException("No Velo server configured");
+			throw new IOException("No QRX_ server configured");
 		}
 		HttpRequest request = HttpRequest.newBuilder(URI.create(base + "/v1/cape/" + hash))
 				.timeout(Duration.ofSeconds(30))

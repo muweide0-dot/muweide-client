@@ -36,7 +36,7 @@ import java.util.Map;
 
 /**
  * Shown when Minecraft closes with an error: what went wrong in one line, and a one-click bug
- * report (crash report, log, mods, system info, plus an optional note from the player) to the Velo
+ * report (crash report, log, mods, system info, plus an optional note from the player) to the QRX_
  * team. Replaces the old plain error box for game crashes.
  */
 public final class CrashReportDialog {
@@ -172,8 +172,8 @@ public final class CrashReportDialog {
 		folder.getStyleClass().add("glass-button");
 		Path folderPath = crashFile != null ? crashFile.getParent() : InstancePaths.gameDir(instance.id()).resolve("logs");
 		folder.setOnAction(e -> openFolder(folderPath));
-		// When nothing else helps: put the current Velo mod (and, if wanted, the launcher) back fresh.
-		Button repair = new Button("Repair Velo");
+		// When nothing else helps: put the current QRX_ mod (and, if wanted, the launcher) back fresh.
+		Button repair = new Button("Repair QRX_");
 		repair.getStyleClass().add("glass-button");
 		repair.setOnAction(e -> RepairDialog.show(owner));
 		Region spacer = new Region();
@@ -221,7 +221,7 @@ public final class CrashReportDialog {
 			send.setDisable(true);
 			status.setText("Sending...");
 			NewsView.run(() -> NewsApi.sendReport(report), id -> {
-				status.setText("Thanks! Your report (#" + id + ") reached the Velo team.");
+				status.setText("Thanks! Your report (#" + id + ") reached the QRX_ team.");
 				send.setText("Sent");
 				markHandled(instance, crashFile);
 			}, error -> {
@@ -234,7 +234,7 @@ public final class CrashReportDialog {
 		VBox root = new VBox(14, header, askLabel, message, new VBox(6, includeLog, autoSend), what, actions, status);
 		{
 			try {
-			// Velo Doctor: what crashed it in plain words, fixes - and after fixing, straight back into the game.
+			// QRX_ Doctor: what crashed it in plain words, fixes - and after fixing, straight back into the game.
 			net.veloclient.launcher.doctor.Diagnosis diagnosis = net.veloclient.launcher.doctor.Doctor.afterCrash(instance, crashText, logText, exitCode);
 			doctorPanel[0] = DoctorPanel.create(instance, DoctorPanel.Mode.CRASH, diagnosis,
 					() -> net.veloclient.launcher.doctor.Doctor.afterCrash(instance, crashText, logText, exitCode), new DoctorPanel.Host() {
@@ -373,7 +373,7 @@ public final class CrashReportDialog {
 
 	private static Map<String, String> system(Instance instance, int exitCode) {
 		Map<String, String> map = new LinkedHashMap<>();
-		map.put("Velo Launcher", AppVersion.VERSION);
+		map.put("QRX_ Launcher", AppVersion.VERSION);
 		map.put("Minecraft", instance.mcVersion());
 		map.put("Profile", instance.name());
 		map.put("Exit code", String.valueOf(exitCode));
@@ -391,7 +391,7 @@ public final class CrashReportDialog {
 		}
 		for (String mod : mods(instance)) {
 			if (mod.toLowerCase(Locale.ROOT).startsWith("velo-client-")) {
-				map.put("Velo Client", mod.replaceFirst("(?i)^velo-client-", "").replaceFirst("\\.jar$", ""));
+				map.put("QRX_ Client", mod.replaceFirst("(?i)^velo-client-", "").replaceFirst("\\.jar$", ""));
 			}
 		}
 		return map;

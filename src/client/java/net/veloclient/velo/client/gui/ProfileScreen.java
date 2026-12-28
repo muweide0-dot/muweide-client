@@ -204,10 +204,10 @@ public final class ProfileScreen extends VeloWindow implements net.veloclient.ve
 		layoutContent();
 	}
 
-	/** Every module, setting and HUD position of the active profile back to Velo's defaults (after asking). */
+	/** Every module, setting and HUD position of the active profile back to QRX_'s defaults (after asking). */
 	private void resetActive(String name) {
 		this.client.setScreen(new VeloConfirmScreen(this, "Reset \"" + name + "\" to defaults?",
-				"All modules, their settings and your HUD layout in this profile go back to how Velo ships. Your other profiles stay.",
+				"All modules, their settings and your HUD layout in this profile go back to how QRX_ ships. Your other profiles stay.",
 				"Reset", () -> {
 					status = Text.literal(net.veloclient.velo.client.profile.VeloProfileStore.resetActiveToDefaults()
 							? "\"" + name + "\" is back to defaults" : "Try again in a moment");

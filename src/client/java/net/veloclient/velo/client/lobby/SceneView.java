@@ -98,7 +98,7 @@ final class SceneView {
 		parts[0] = upload(device, mesher.solid, "solid");
 		parts[1] = upload(device, mesher.cutout, "cutout");
 		parts[2] = upload(device, mesher.translucent, "translucent");
-		uniforms = device.createBuffer(() -> "Velo lobby uniforms", com.mojang.blaze3d.buffers.GpuBuffer.USAGE_UNIFORM | com.mojang.blaze3d.buffers.GpuBuffer.USAGE_COPY_DST, (long) UNIFORM_BYTES);
+		uniforms = device.createBuffer(() -> "QRX_ lobby uniforms", com.mojang.blaze3d.buffers.GpuBuffer.USAGE_UNIFORM | com.mojang.blaze3d.buffers.GpuBuffer.USAGE_COPY_DST, (long) UNIFORM_BYTES);
 		ByteBuffer corners = MemoryUtil.memAlloc(48);
 		try {
 			float[] c = {-1, -1, 0, 1, -1, 0, 1, 1, 0, -1, 1, 0};
@@ -106,13 +106,13 @@ final class SceneView {
 				corners.putFloat(v);
 			}
 			corners.flip();
-			skyVertices = device.createBuffer(() -> "Velo lobby sky", com.mojang.blaze3d.buffers.GpuBuffer.USAGE_VERTEX, corners);
+			skyVertices = device.createBuffer(() -> "QRX_ lobby sky", com.mojang.blaze3d.buffers.GpuBuffer.USAGE_VERTEX, corners);
 		} finally {
 			MemoryUtil.memFree(corners);
 		}
 		shadowSampler = device.createSampler(com.mojang.blaze3d.textures.AddressMode.CLAMP_TO_EDGE, com.mojang.blaze3d.textures.AddressMode.CLAMP_TO_EDGE,
 				com.mojang.blaze3d.textures.FilterMode.NEAREST, com.mojang.blaze3d.textures.FilterMode.NEAREST, 1, java.util.OptionalDouble.empty());
-		person = device.createBuffer(() -> "Velo lobby player", com.mojang.blaze3d.buffers.GpuBuffer.USAGE_VERTEX | com.mojang.blaze3d.buffers.GpuBuffer.USAGE_COPY_DST,
+		person = device.createBuffer(() -> "QRX_ lobby player", com.mojang.blaze3d.buffers.GpuBuffer.USAGE_VERTEX | com.mojang.blaze3d.buffers.GpuBuffer.USAGE_COPY_DST,
 				(long) LobbyPlayer.QUADS * 4 * SceneMesher.STRIDE);
 		shadow(null, 0);
 	}
@@ -124,7 +124,7 @@ final class SceneView {
 		}
 		ByteBuffer bytes = mesh.bytes.duplicate();
 		bytes.flip();
-		return new Part(device.createBuffer(() -> "Velo lobby " + label, com.mojang.blaze3d.buffers.GpuBuffer.USAGE_VERTEX, bytes), quads);
+		return new Part(device.createBuffer(() -> "QRX_ lobby " + label, com.mojang.blaze3d.buffers.GpuBuffer.USAGE_VERTEX, bytes), quads);
 	}
 
 	// Swaps the baked shadow (null: no shadows, a 1 x 1 map that never shades).
@@ -135,7 +135,7 @@ final class SceneView {
 			shadowTexture.close();
 		}
 		int size = baked == null ? 1 : baked.size;
-		shadowTexture = device.createTexture("Velo lobby shadow", com.mojang.blaze3d.textures.GpuTexture.USAGE_TEXTURE_BINDING
+		shadowTexture = device.createTexture("QRX_ lobby shadow", com.mojang.blaze3d.textures.GpuTexture.USAGE_TEXTURE_BINDING
 				| com.mojang.blaze3d.textures.GpuTexture.USAGE_COPY_DST, com.mojang.blaze3d.GpuFormat.R32_FLOAT, size, size, 1, 1);
 		ByteBuffer bytes = MemoryUtil.memAlloc(size * size * 4);
 		try {
@@ -483,7 +483,7 @@ final class SceneView {
 		parts[0] = upload(device, mesher.solid, "solid");
 		parts[1] = upload(device, mesher.cutout, "cutout");
 		parts[2] = upload(device, mesher.translucent, "translucent");
-		uniforms = device.createBuffer(() -> "Velo lobby uniforms", com.mojang.blaze3d.buffers.GpuBuffer.USAGE_UNIFORM | com.mojang.blaze3d.buffers.GpuBuffer.USAGE_COPY_DST, (long) UNIFORM_BYTES);
+		uniforms = device.createBuffer(() -> "QRX_ lobby uniforms", com.mojang.blaze3d.buffers.GpuBuffer.USAGE_UNIFORM | com.mojang.blaze3d.buffers.GpuBuffer.USAGE_COPY_DST, (long) UNIFORM_BYTES);
 		ByteBuffer corners = MemoryUtil.memAlloc(48);
 		try {
 			float[] c = {-1, -1, 0, 1, -1, 0, 1, 1, 0, -1, 1, 0};
@@ -491,13 +491,13 @@ final class SceneView {
 				corners.putFloat(v);
 			}
 			corners.flip();
-			skyVertices = device.createBuffer(() -> "Velo lobby sky", com.mojang.blaze3d.buffers.GpuBuffer.USAGE_VERTEX, corners);
+			skyVertices = device.createBuffer(() -> "QRX_ lobby sky", com.mojang.blaze3d.buffers.GpuBuffer.USAGE_VERTEX, corners);
 		} finally {
 			MemoryUtil.memFree(corners);
 		}
 		shadowSampler = device.createSampler(com.mojang.blaze3d.textures.AddressMode.CLAMP_TO_EDGE, com.mojang.blaze3d.textures.AddressMode.CLAMP_TO_EDGE,
 				com.mojang.blaze3d.textures.FilterMode.NEAREST, com.mojang.blaze3d.textures.FilterMode.NEAREST, 1, java.util.OptionalDouble.empty());
-		person = device.createBuffer(() -> "Velo lobby player", com.mojang.blaze3d.buffers.GpuBuffer.USAGE_VERTEX | com.mojang.blaze3d.buffers.GpuBuffer.USAGE_COPY_DST,
+		person = device.createBuffer(() -> "QRX_ lobby player", com.mojang.blaze3d.buffers.GpuBuffer.USAGE_VERTEX | com.mojang.blaze3d.buffers.GpuBuffer.USAGE_COPY_DST,
 				(long) LobbyPlayer.QUADS * 4 * SceneMesher.STRIDE);
 		shadow(null, 0);
 	}
@@ -509,7 +509,7 @@ final class SceneView {
 		}
 		ByteBuffer bytes = mesh.bytes.duplicate();
 		bytes.flip();
-		return new Part(device.createBuffer(() -> "Velo lobby " + label, com.mojang.blaze3d.buffers.GpuBuffer.USAGE_VERTEX, bytes), quads);
+		return new Part(device.createBuffer(() -> "QRX_ lobby " + label, com.mojang.blaze3d.buffers.GpuBuffer.USAGE_VERTEX, bytes), quads);
 	}
 
 	// Swaps the baked shadow (null: no shadows, a 1 x 1 map that never shades).
@@ -520,7 +520,7 @@ final class SceneView {
 			shadowTexture.close();
 		}
 		int size = baked == null ? 1 : baked.size;
-		shadowTexture = device.createTexture("Velo lobby shadow", com.mojang.blaze3d.textures.GpuTexture.USAGE_TEXTURE_BINDING
+		shadowTexture = device.createTexture("QRX_ lobby shadow", com.mojang.blaze3d.textures.GpuTexture.USAGE_TEXTURE_BINDING
 				| com.mojang.blaze3d.textures.GpuTexture.USAGE_COPY_DST, com.mojang.blaze3d.textures.TextureFormat.RGBA8, size, size, 1, 1);
 		ByteBuffer bytes = MemoryUtil.memAlloc(size * size * 4);
 		try {
@@ -676,7 +676,7 @@ final class SceneView {
 			most = Math.max(most, LobbyPlayer.QUADS);
 			var indices = com.mojang.blaze3d.systems.RenderSystem.getSequentialBuffer(com.mojang.blaze3d.vertex.VertexFormat.Mode.QUADS);
 			var indexBuffer = indices.getBuffer(Math.max(6, most * 6));
-			try (var pass = encoder.createRenderPass(() -> "Velo lobby", target.getColorTextureView(), java.util.OptionalInt.empty(),
+			try (var pass = encoder.createRenderPass(() -> "QRX_ lobby", target.getColorTextureView(), java.util.OptionalInt.empty(),
 					target.getDepthTextureView(), java.util.OptionalDouble.of(1.0))) {
 				pass.setIndexBuffer(indexBuffer, indices.type());
 				pass.setPipeline(sky);

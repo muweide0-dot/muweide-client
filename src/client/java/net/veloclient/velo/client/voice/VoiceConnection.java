@@ -20,7 +20,7 @@ import java.time.Duration;
 import java.util.Base64;
 
 /**
- * One encrypted voice session with the Velo relay: the HTTPS key exchange ({@code /v1/voice/join}), then a UDP
+ * One encrypted voice session with the QRX_ relay: the HTTPS key exchange ({@code /v1/voice/join}), then a UDP
  * socket with its own receive thread. Audio and keepalives go out sealed with the client->server key; everything
  * that arrives must open with the server->client key and pass the replay window, or it's ignored.
  */
@@ -67,7 +67,7 @@ final class VoiceConnection {
 	}
 
 	/**
-	 * Key exchange over HTTPS, then the UDP socket. {@code base}/{@code token}: the Velo API and the player's session
+	 * Key exchange over HTTPS, then the UDP socket. {@code base}/{@code token}: the QRX_ API and the player's session
 	 * (TLS authenticates the server, the token the player).
 	 */
 	static VoiceConnection open(HttpClient http, String base, String token, String kind, int flags, Listener listener) throws IOException {

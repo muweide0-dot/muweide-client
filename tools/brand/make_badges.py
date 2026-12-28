@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The name badges: Velo is the mark itself (make_logo.py), OG the mark in gold, Velo+ the mark with its plus
+"""The name badges: QRX_ is the mark itself (make_logo.py), OG the mark in gold, QRX_+ the mark with its plus
 (cosmetics/make_plus_badge.py), every other badge only its own sign.
 
     python3 tools/brand/make_badges.py      (rewrites the launcher's badges and the game's glyphs)

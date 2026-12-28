@@ -11,9 +11,9 @@ import java.util.Optional;
 
 /**
  * Shield cosmetics: a skin (texture, optional own cuboid model and glow animation) for the vanilla shield a player
- * holds or blocks with - Velo Store items {@code shield_<id>} from the server's catalog (nothing is bundled). Which one
+ * holds or blocks with - QRX_ Store items {@code shield_<id>} from the server's catalog (nothing is bundled). Which one
  * is equipped is saved per account in {@code cosmetics-shield.json} (shared with the launcher's Locker), goes out with
- * the Velo Network heartbeat and comes back with the online list, so other Velo players see it too.
+ * the QRX_ Network heartbeat and comes back with the online list, so other QRX_ players see it too.
  *
  * <p>A shield with a banner on it keeps its vanilla look: the banner is the player's own design and the skins have
  * their own outlines, so a pattern can't be layered on cleanly.

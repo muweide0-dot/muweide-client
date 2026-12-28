@@ -3,7 +3,7 @@ package net.veloclient.velo.client.report;
 import java.util.regex.Pattern;
 
 /**
- * Takes everything private out of the text Velo adds to a bug report by itself: tokens, keys, passwords, chat commands,
+ * Takes everything private out of the text QRX_ adds to a bug report by itself: tokens, keys, passwords, chat commands,
  * IP addresses, coordinates, user names in paths. All of that text goes through {@link #clean}. No game classes here:
  * tools/report/ReportScrubberCheck.java runs it alone.
  */

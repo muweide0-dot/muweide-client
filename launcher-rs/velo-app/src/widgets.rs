@@ -372,7 +372,7 @@ pub fn worn_badges(plus: bool) -> Vec<&'static str> {
 
 /// Badges side by side, as they stand in front of a name.
 pub fn badges_image(ui: &mut Ui, badges: &[&str], height: f64) -> NodeId {
-    // the Velo+ badge already carries the logo: never show it twice
+    // the QRX_+ badge already carries the logo: never show it twice
     let plus = badges.contains(&"plus");
     let images: Vec<NodeId> = badges.iter().filter(|b| !(plus && **b == "velo")).map(|b| badge_image(ui, b, height)).collect();
     let row = ui.hbox((height / 5.0).round(), &images);
@@ -415,7 +415,7 @@ pub fn switch_badge(badge: &'static str, on: bool, plus: bool) {
 }
 
 pub fn badge_image(ui: &mut Ui, badge: &str, height: f64) -> NodeId {
-    // one sign per badge, square; only Velo+ (logo and plus) is wider
+    // one sign per badge, square; only QRX_+ (logo and plus) is wider
     let ratio = if badge == "plus" { 1.5 } else { 1.0 };
     let image = res::resource(&format!("badges/{badge}.png"), (height * ratio * 2.0).round(), (height * 2.0).round());
     let view = ui.image_view(image);
@@ -425,7 +425,7 @@ pub fn badge_image(ui: &mut Ui, badge: &str, height: f64) -> NodeId {
     view
 }
 
-/// `NameTag`: badges and name above a player. A styled Velo+ name (`NamePreview`) is not ported yet: plain text.
+/// `NameTag`: badges and name above a player. A styled QRX_+ name (`NamePreview`) is not ported yet: plain text.
 pub fn name_tag(ui: &mut Ui, name: &str, badges: &[&str]) -> NodeId {
     let badge = badges_image(ui, badges, 18.0);
     let plain = label(ui, name, &["name-tag-plain"]);

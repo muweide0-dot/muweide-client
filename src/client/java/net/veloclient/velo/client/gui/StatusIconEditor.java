@@ -15,7 +15,7 @@ import java.util.Map;
 
 /**
  * Opens the {@link PixelEditorScreen} for a hearts / food / armor icon: three states (full, plus
- * optional half and empty), starting from Velo's built-in art in the module's color so you edit an
+ * optional half and empty), starting from QRX_'s built-in art in the module's color so you edit an
  * icon instead of facing a blank grid. Saved via {@link StatusBarIcons}.
  */
 public final class StatusIconEditor {
@@ -232,7 +232,7 @@ public final class StatusIconEditor {
 		};
 	}
 
-	/** Velo's own 9x9 art for a state, colored like the module draws it. */
+	/** QRX_'s own 9x9 art for a state, colored like the module draws it. */
 	static NativeImage builtIn(String kind, StatusBarIcons.State state, int color) {
 		NativeImage fill = read(kind + "_fill");
 		NativeImage detail = read(kind + "_detail");
@@ -290,7 +290,7 @@ public final class StatusIconEditor {
 		*///?}
 			return NativeImage.read(in);
 		} catch (Exception e) {
-			VeloClient.LOGGER.warn("Velo: couldn't read built-in icon {}", name, e);
+			VeloClient.LOGGER.warn("QRX_: couldn't read built-in icon {}", name, e);
 			return null;
 		}
 	}

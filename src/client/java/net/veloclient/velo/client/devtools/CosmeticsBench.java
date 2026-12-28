@@ -3,7 +3,7 @@ package net.veloclient.velo.client.devtools;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 
 /**
- * Dev-only ({@code -Dvelo.benchCosmetics=wings,aura,cloak}, e.g. "phoenix,ember,Velo Neon"; "none" for none): once in a
+ * Dev-only ({@code -Dvelo.benchCosmetics=wings,aura,cloak}, e.g. "phoenix,ember,QRX_ Neon"; "none" for none): once in a
  * world, holds the camera in third person (F5) and previews those cosmetics on your own player, so a profiling run can
  * compare F5 with and without them. A 4th part tries on bodywear ("head:top_hat+back:jetpack"), a 5th shows a pet.
  * {@code -Dvelo.benchCosmeticsLog=true} logs "[cosbench] fps" once a second, saves one screenshot and quits.

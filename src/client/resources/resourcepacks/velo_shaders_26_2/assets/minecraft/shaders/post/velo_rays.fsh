@@ -1,6 +1,6 @@
 #version 330
 
-// Velo Shaders, god rays at quarter resolution: march from each pixel towards the sun on screen and
+// QRX_ Shaders, god rays at quarter resolution: march from each pixel towards the sun on screen and
 // count how much open sky lies on the way.
 
 #moj_import <minecraft:globals.glsl>

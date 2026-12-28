@@ -8,7 +8,7 @@ import java.util.List;
 
 /**
  * Every statistic Minecraft's own Statistics screen shows - general (custom) stats, per-item and
- * per-mob - read from the numbers the server sends, as plain rows the Velo stats screen can sort
+ * per-mob - read from the numbers the server sends, as plain rows the QRX_ stats screen can sort
  * and search. All version-specific API lives here.
  */
 public final class StatsData {

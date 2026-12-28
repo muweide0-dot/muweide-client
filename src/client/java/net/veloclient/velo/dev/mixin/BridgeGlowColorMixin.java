@@ -5,7 +5,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
-/** A Velo Bridge teammate's outline takes the team color the server picked. */
+/** A QRX_ Bridge teammate's outline takes the team color the server picked. */
 //? if <26.1 {
 @Mixin(net.minecraft.entity.Entity.class)
 public abstract class BridgeGlowColorMixin {

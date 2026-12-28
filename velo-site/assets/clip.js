@@ -1,4 +1,4 @@
-// Clips Pro share page (rendered by the Velo server at /c/<id>): the Copy link button.
+// Clips Pro share page (rendered by the QRX_ server at /c/<id>): the Copy link button.
 document.getElementById("copy")?.addEventListener("click", async (e) => {
 	const button = e.currentTarget;
 	try {

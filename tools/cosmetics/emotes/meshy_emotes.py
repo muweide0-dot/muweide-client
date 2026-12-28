@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Gets emote animations from Meshy (needs MESHY_API_KEY in .env) for Velo Client's emote wheel.
+"""Gets emote animations from Meshy (needs MESHY_API_KEY in .env) for QRX_ Client's emote wheel.
 
     python3 tools/cosmetics/emotes/meshy_emotes.py steve            # writes work/steve.glb (the model Meshy rigs)
     python3 tools/cosmetics/emotes/meshy_emotes.py library [search]  # lists Meshy's animation library (free)

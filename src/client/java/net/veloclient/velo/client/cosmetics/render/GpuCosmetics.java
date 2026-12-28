@@ -12,7 +12,7 @@ package net.veloclient.velo.client.cosmetics.render;
  * prepare stage) {@link #record} notes the draw instead of writing vertices, and {@link #flush} (GpuCosmeticsMixin,
  * right after vanilla draws the custom feature groups) draws them through {@code velo-client:pipeline/cosmetic_cutout} -
  * vanilla's entity_cutout pipeline with {@code velo-client:core/cosmetic.vsh}, which applies the pose on the GPU (see the
- * shader) and keeps vanilla's fragment shader, so it looks the same. Offscreen passes (Velo Shaders' shadow map, GUI
+ * shader) and keeps vanilla's fragment shader, so it looks the same. Offscreen passes (QRX_ Shaders' shadow map, GUI
  * previews: a render target override is set) and anything that fails keep the CPU path; one failure turns the GPU path
  * off for the session.
  */
@@ -110,7 +110,7 @@ public final class GpuCosmetics {
 					if (dyn.buffer != null) {
 						dyn.buffer.close();
 					}
-					dyn.buffer = com.mojang.blaze3d.systems.RenderSystem.getDevice().createBuffer(() -> "Velo cosmetic (animated)",
+					dyn.buffer = com.mojang.blaze3d.systems.RenderSystem.getDevice().createBuffer(() -> "QRX_ cosmetic (animated)",
 							com.mojang.blaze3d.buffers.GpuBuffer.USAGE_VERTEX | com.mojang.blaze3d.buffers.GpuBuffer.USAGE_COPY_DST, (long) count * STRIDE);
 					dyn.quadCount = count / 4;
 				}
@@ -278,7 +278,7 @@ public final class GpuCosmetics {
 		try {
 			fill(bytes, quads, data, 8, 0, 3, data, 8, 6, null, scale, squeeze); // EmoteProps layout: x y z, nx ny nz, u v
 			bytes.flip();
-			var buffer = com.mojang.blaze3d.systems.RenderSystem.getDevice().createBuffer(() -> "Velo cosmetic mesh",
+			var buffer = com.mojang.blaze3d.systems.RenderSystem.getDevice().createBuffer(() -> "QRX_ cosmetic mesh",
 					com.mojang.blaze3d.buffers.GpuBuffer.USAGE_VERTEX, bytes);
 			return new GpuMesh(buffer, count / 4);
 		} finally {
@@ -314,7 +314,7 @@ public final class GpuCosmetics {
 		if (!failed) {
 			failed = true;
 			net.veloclient.velo.client.report.SessionEvents.gpuFailed("cosmetics", t);
-			net.veloclient.velo.VeloClient.LOGGER.error("Velo GPU cosmetics failed - back to the CPU path for this session", t);
+			net.veloclient.velo.VeloClient.LOGGER.error("QRX_ GPU cosmetics failed - back to the CPU path for this session", t);
 		}
 	}
 	*///?} else if >=26.3 && <26.4 {
@@ -340,7 +340,7 @@ public final class GpuCosmetics {
 	private static boolean pipelineReady() {
 		try {
 			if (com.mojang.blaze3d.systems.RenderSystem.getCompiledPipelineNullable(pipeline()) == null) {
-				fail(new IllegalStateException("Velo cosmetic pipeline doesn't compile (another mod or pack changed core/entity?)"));
+				fail(new IllegalStateException("QRX_ cosmetic pipeline doesn't compile (another mod or pack changed core/entity?)"));
 			}
 		} catch (Throwable t) {
 			fail(t);
@@ -402,7 +402,7 @@ public final class GpuCosmetics {
 				try {
 					fill(bytes, quads, data, 8, 0, 3, data, 8, 6, null, scale, squeeze); // EmoteProps layout: x y z, nx ny nz, u v
 					bytes.flip();
-					mesh = new GpuMesh(com.mojang.blaze3d.systems.RenderSystem.getDevice().createBuffer(() -> "Velo cosmetic mesh",
+					mesh = new GpuMesh(com.mojang.blaze3d.systems.RenderSystem.getDevice().createBuffer(() -> "QRX_ cosmetic mesh",
 							com.mojang.renderpearl.api.buffers.GpuBuffer.USAGE_VERTEX, bytes), quads.length / 4);
 				} finally {
 					org.lwjgl.system.MemoryUtil.memFree(bytes);
@@ -434,7 +434,7 @@ public final class GpuCosmetics {
 				if (dyn.buffer != null) {
 					dyn.buffer.close();
 				}
-				dyn.buffer = com.mojang.blaze3d.systems.RenderSystem.getDevice().createBuffer(() -> "Velo cosmetic (animated)",
+				dyn.buffer = com.mojang.blaze3d.systems.RenderSystem.getDevice().createBuffer(() -> "QRX_ cosmetic (animated)",
 						com.mojang.renderpearl.api.buffers.GpuBuffer.USAGE_VERTEX | com.mojang.renderpearl.api.buffers.GpuBuffer.USAGE_COPY_DST,
 						(long) count * STRIDE);
 				dyn.quadCount = count / 4;
@@ -546,7 +546,7 @@ public final class GpuCosmetics {
 		if (!failed) {
 			failed = true;
 			net.veloclient.velo.client.report.SessionEvents.gpuFailed("cosmetics", t);
-			net.veloclient.velo.VeloClient.LOGGER.error("Velo GPU cosmetics failed - back to the CPU path for this session", t);
+			net.veloclient.velo.VeloClient.LOGGER.error("QRX_ GPU cosmetics failed - back to the CPU path for this session", t);
 		}
 	}
 	*///?} else if >=26.4 {
@@ -572,7 +572,7 @@ public final class GpuCosmetics {
 	private static boolean pipelineReady() {
 		try {
 			if (com.mojang.blaze3d.systems.RenderSystem.getCompiledPipelineNullable(pipeline()) == null) {
-				fail(new IllegalStateException("Velo cosmetic pipeline doesn't compile (another mod or pack changed core/entity?)"));
+				fail(new IllegalStateException("QRX_ cosmetic pipeline doesn't compile (another mod or pack changed core/entity?)"));
 			}
 		} catch (Throwable t) {
 			fail(t);
@@ -634,7 +634,7 @@ public final class GpuCosmetics {
 				try {
 					fill(bytes, quads, data, 8, 0, 3, data, 8, 6, null, scale, squeeze); // EmoteProps layout: x y z, nx ny nz, u v
 					bytes.flip();
-					mesh = new GpuMesh(com.mojang.blaze3d.systems.RenderSystem.getDevice().createBuffer(() -> "Velo cosmetic mesh",
+					mesh = new GpuMesh(com.mojang.blaze3d.systems.RenderSystem.getDevice().createBuffer(() -> "QRX_ cosmetic mesh",
 							com.mojang.renderpearl.api.buffers.GpuBuffer.USAGE_VERTEX, bytes), quads.length / 4);
 				} finally {
 					org.lwjgl.system.MemoryUtil.memFree(bytes);
@@ -666,7 +666,7 @@ public final class GpuCosmetics {
 				if (dyn.buffer != null) {
 					dyn.buffer.close();
 				}
-				dyn.buffer = com.mojang.blaze3d.systems.RenderSystem.getDevice().createBuffer(() -> "Velo cosmetic (animated)",
+				dyn.buffer = com.mojang.blaze3d.systems.RenderSystem.getDevice().createBuffer(() -> "QRX_ cosmetic (animated)",
 						com.mojang.renderpearl.api.buffers.GpuBuffer.USAGE_VERTEX | com.mojang.renderpearl.api.buffers.GpuBuffer.USAGE_COPY_DST,
 						(long) count * STRIDE);
 				dyn.quadCount = count / 4;
@@ -775,7 +775,7 @@ public final class GpuCosmetics {
 		if (!failed) {
 			failed = true;
 			net.veloclient.velo.client.report.SessionEvents.gpuFailed("cosmetics", t);
-			net.veloclient.velo.VeloClient.LOGGER.error("Velo GPU cosmetics failed - back to the CPU path for this session", t);
+			net.veloclient.velo.VeloClient.LOGGER.error("QRX_ GPU cosmetics failed - back to the CPU path for this session", t);
 		}
 	}
 	*///?} else if >=1.21.11 && <26.1 {
@@ -864,7 +864,7 @@ public final class GpuCosmetics {
 					if (dyn.buffer != null) {
 						dyn.buffer.close();
 					}
-					dyn.buffer = com.mojang.blaze3d.systems.RenderSystem.getDevice().createBuffer(() -> "Velo cosmetic (animated)",
+					dyn.buffer = com.mojang.blaze3d.systems.RenderSystem.getDevice().createBuffer(() -> "QRX_ cosmetic (animated)",
 							com.mojang.blaze3d.buffers.GpuBuffer.USAGE_VERTEX | com.mojang.blaze3d.buffers.GpuBuffer.USAGE_COPY_DST, (long) count * STRIDE);
 					dyn.quadCount = count / 4;
 				}
@@ -950,7 +950,7 @@ public final class GpuCosmetics {
 			var target = ((net.veloclient.velo.client.mixin.GpuCosmeticsSetupAccessor) (Object) setup).velo$outputTarget().getFramebuffer();
 			int indexCount = draw.mesh().quadCount() * 6;
 			var indexBuffer = system.getIndexBuffer(indexCount);
-			try (var pass = com.mojang.blaze3d.systems.RenderSystem.getDevice().createCommandEncoder().createRenderPass(() -> "Velo cosmetics",
+			try (var pass = com.mojang.blaze3d.systems.RenderSystem.getDevice().createCommandEncoder().createRenderPass(() -> "QRX_ cosmetics",
 					target.getColorAttachmentView(), java.util.OptionalInt.empty(),
 					target.useDepthAttachment ? target.getDepthAttachmentView() : null, java.util.OptionalDouble.empty())) {
 				pass.setPipeline(blended ? glowPipeline() : pipeline());
@@ -977,7 +977,7 @@ public final class GpuCosmetics {
 		try {
 			var device = com.mojang.blaze3d.systems.RenderSystem.getDevice();
 			if (!device.precompilePipeline(type.getRenderPipeline().getBlendFunction().isPresent() ? glowPipeline() : pipeline()).isValid()) {
-				fail(new IllegalStateException("Velo cosmetic pipeline doesn't compile"));
+				fail(new IllegalStateException("QRX_ cosmetic pipeline doesn't compile"));
 			}
 		} catch (Throwable t) {
 			fail(t);
@@ -1027,7 +1027,7 @@ public final class GpuCosmetics {
 		try {
 			fill(bytes, quads, data, 8, 0, 3, data, 8, 6, null, scale, squeeze); // EmoteProps layout: x y z, nx ny nz, u v
 			bytes.flip();
-			var buffer = com.mojang.blaze3d.systems.RenderSystem.getDevice().createBuffer(() -> "Velo cosmetic mesh",
+			var buffer = com.mojang.blaze3d.systems.RenderSystem.getDevice().createBuffer(() -> "QRX_ cosmetic mesh",
 					com.mojang.blaze3d.buffers.GpuBuffer.USAGE_VERTEX, bytes);
 			return new GpuMesh(buffer, count / 4);
 		} finally {
@@ -1062,7 +1062,7 @@ public final class GpuCosmetics {
 		if (!failed) {
 			failed = true;
 			net.veloclient.velo.client.report.SessionEvents.gpuFailed("cosmetics", t);
-			net.veloclient.velo.VeloClient.LOGGER.error("Velo GPU cosmetics failed - back to the CPU path for this session", t);
+			net.veloclient.velo.VeloClient.LOGGER.error("QRX_ GPU cosmetics failed - back to the CPU path for this session", t);
 		}
 	}
 	//?} else {

@@ -22,7 +22,7 @@ import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.Executors;
 
 /**
- * Discover, on the Servers page: partner servers the Velo team lists, friends' hosted worlds you may join and public
+ * Discover, on the Servers page: partner servers the QRX_ team lists, friends' hosted worlds you may join and public
  * hosted worlds (World Hosting). Partner servers launch straight in; a hosted world launches a profile of its version
  * and the game joins it once it's signed in (see the game's {@code WorldHosting.pendingJoin}).
  */
@@ -54,7 +54,7 @@ public final class DiscoverView {
 		VBox box = new VBox(12);
 		Label title = new Label("Discover");
 		title.getStyleClass().add("t-title-sm");
-		Label sub = new Label("Partner servers and worlds hosted with Velo - no IPs, no port forwarding");
+		Label sub = new Label("Partner servers and worlds hosted with QRX_ - no IPs, no port forwarding");
 		sub.getStyleClass().add("t-muted");
 		box.getChildren().addAll(new VBox(2, title, sub));
 		javafx.scene.layout.Pane cards = row ? new HBox(12) : new FlowPane(12, 12);
@@ -133,7 +133,7 @@ public final class DiscoverView {
 					});
 					VBox publicCard = (VBox) card("PUBLIC", "#5aa9ff", w.get("name").getAsString(), text(w, "description", "Hosted by " + w.get("hostName").getAsString()),
 							w.get("version").getAsString() + "  ·  " + w.get("guests").getAsInt() + "/" + w.get("maxPlayers").getAsInt() + " playing", join);
-					// Report: what's wrong with it, one click - Velo staff look at it.
+					// Report: what's wrong with it, one click - QRX_ staff look at it.
 					javafx.scene.control.MenuButton report = new javafx.scene.control.MenuButton();
 					report.setGraphic(Icons.icon("flag", 14, javafx.scene.paint.Color.web("#A9A9B3")));
 					report.getStyleClass().add("ghost-button");
@@ -168,7 +168,7 @@ public final class DiscoverView {
 				return;
 			}
 			if (cards.getChildren().isEmpty()) {
-				Label none = new Label("Nothing to discover right now. With Velo+ you can host your own world for friends - or for everyone.");
+				Label none = new Label("Nothing to discover right now. With QRX_+ you can host your own world for friends - or for everyone.");
 				none.getStyleClass().add("t-muted");
 				none.setWrapText(true);
 				cards.getChildren().add(none);

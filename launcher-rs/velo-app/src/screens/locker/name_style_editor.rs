@@ -1,5 +1,5 @@
-//! `ui/NameStyleEditor`: Locker > Name Style (Velo+) - presets, effect, colours, speed, spread, font, icon, letter
-//! style and where it shows, with live previews. Every change is written to the file the game watches. Without Velo+
+//! `ui/NameStyleEditor`: Locker > Name Style (QRX_+) - presets, effect, colours, speed, spread, font, icon, letter
+//! style and where it shows, with live previews. Every change is written to the file the game watches. Without QRX_+
 //! you can try it, but it stays off.
 
 use super::{effects, name_preview, view};
@@ -103,9 +103,9 @@ fn chat_line(ui: &mut Ui, before: &str, name: Option<&str>, after: Option<&str>)
 
 fn note_text() -> &'static str {
     if !plus() {
-        "Name Styles are part of Velo+. Try anything here - it switches on once you're a member."
+        "Name Styles are part of QRX_+. Try anything here - it switches on once you're a member."
     } else if ENABLED.with(Cell::get) {
-        "On. Every Velo player sees your name like this - changes reach your running game right away."
+        "On. Every QRX_ player sees your name like this - changes reach your running game right away."
     } else {
         "Off. Switch it on at the top of the editor."
     }
@@ -246,7 +246,7 @@ pub fn panel(ui: &mut Ui, name: Option<&str>) -> NodeId {
     ui.set_hbar_policy(scroll, ScrollPolicy::Never);
     ui.set_vgrow(scroll, Priority::Always);
     let heading = widgets::label(ui, "Name Style", &["t-title-sm"]);
-    let tag = ui.label("VELO+");
+    let tag = ui.label("QRX_+");
     ui.set_style(tag, "-fx-background-color: #ff2d3c; -fx-background-radius: 6; -fx-padding: 1 6 1 6; -fx-font-size: 10px; -fx-font-weight: 900; -fx-text-fill: white;");
     let head = ui.hbox(8.0, &[heading, tag]);
     ui.set_alignment(head, Pos::CenterLeft);
@@ -307,7 +307,7 @@ fn sections(ui: &mut Ui, name: &str, redraw: &Refresh) -> Vec<NodeId> {
     let r = redraw.clone();
     ui.on_action(reset, move |ui, _| commit(ui, NameStyle::default(), Some(&r)));
     out.push(reset);
-    let hint = widgets::label(ui, "What you see of other players' name styles is set in game: Velo Network settings.", &["t-muted"]);
+    let hint = widgets::label(ui, "What you see of other players' name styles is set in game: QRX_ Network settings.", &["t-muted"]);
     ui.set_wrap_text(hint, true);
     out.push(hint);
     out
@@ -319,7 +319,7 @@ fn header_card(ui: &mut Ui, redraw: &Refresh) -> NodeId {
     let words = if plus() {
         format!("{} \u{b7} {}", current.effect.label(), name_style::FONTS[current.font.max(0) as usize].0)
     } else {
-        "Part of Velo+ - subscribe in the Store".into()
+        "Part of QRX_+ - subscribe in the Store".into()
     };
     let sub = widgets::label(ui, &words, &["t-muted"]);
     let text = ui.vbox(2.0, &[title, sub]);
@@ -336,7 +336,7 @@ fn header_card(ui: &mut Ui, redraw: &Refresh) -> NodeId {
         });
         toggle
     } else {
-        let locked = ui.label("Velo+ only");
+        let locked = ui.label("QRX_+ only");
         ui.set_style(locked, "-fx-text-fill: #ff7a7e; -fx-font-weight: bold;");
         locked
     };

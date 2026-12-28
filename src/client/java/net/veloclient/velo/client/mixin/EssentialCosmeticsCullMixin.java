@@ -13,7 +13,7 @@ import org.spongepowered.asm.mixin.injection.At;
  * busy spawn). Players that are not in view are never drawn this frame, so the walk only gets the players that are:
  * inside the camera's cull frustum (their box grown by 2 blocks for wings and other hanging geometry) or within 6 blocks,
  * plus the camera's own entity. A player coming into view is updated in the very frame it appears (the update runs before
- * the draw and the animations are time based). Hooked on the vanilla class (the Essential classes load after Velo's
+ * the draw and the animations are time based). Hooked on the vanilla class (the Essential classes load after QRX_'s
  * configs), priority 1500: after Essential's mixin has added the methods. Nothing happens without Essential
  * ({@code require = 0}). Off with -Dvelo.essentialCull=false.
  */

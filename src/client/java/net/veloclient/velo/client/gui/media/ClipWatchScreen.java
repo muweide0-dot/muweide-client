@@ -21,8 +21,8 @@ import java.util.List;
 import java.util.Locale;
 
 /**
- * Someone's shared clip (a velo-client.com/c/ link a friend sent), played in the game with its sound. Copy the link,
- * or report it to the Velo staff (what's wrong + a few words) when it breaks the rules.
+ * Someone's shared clip (a qrx.invalid/c/ link a friend sent), played in the game with its sound. Copy the link,
+ * or report it to the QRX_ staff (what's wrong + a few words) when it breaks the rules.
  */
 public final class ClipWatchScreen extends VeloWindow {
 
@@ -125,7 +125,7 @@ public final class ClipWatchScreen extends VeloWindow {
 			context.drawTextWithShadow(this.textRenderer, VeloUi.trim(status, width), x, contentBottom() - 10, statusColor);
 		} else if (!reporting) {
 			MenuKit.icon(context, "flag", x, contentBottom() - 11, 9, 0xFF6E6E78);
-			context.drawTextWithShadow(this.textRenderer, "Breaks the rules? Report it - Velo staff look at every report.", x + 13, contentBottom() - 10, 0xFF6E6E78);
+			context.drawTextWithShadow(this.textRenderer, "Breaks the rules? Report it - QRX_ staff look at every report.", x + 13, contentBottom() - 10, 0xFF6E6E78);
 		}
 	}
 

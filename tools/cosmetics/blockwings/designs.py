@@ -20,7 +20,7 @@ model.TPU = K / DU   # 2.85 texels a unit, like the reference
 TPU = model.TPU
 OUT = "#0b0910"
 ZC = 2.0             # the wing's plane, units behind the hinge
-LIFT = 2.5           # the reference's shoulder sits this much higher than Velo's hinge
+LIFT = 2.5           # the reference's shoulder sits this much higher than QRX_'s hinge
 
 
 def Sheet(w, h):

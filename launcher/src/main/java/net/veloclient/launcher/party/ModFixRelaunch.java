@@ -30,7 +30,7 @@ import java.util.concurrent.TimeUnit;
 import java.util.function.BiConsumer;
 
 /**
- * A server's mod hints, fixed (Velo Bridge "mod-rules" -> the game's "Remove/Add & relaunch"): the game leaves
+ * A server's mod hints, fixed (QRX_ Bridge "mod-rules" -> the game's "Remove/Add & relaunch"): the game leaves
  * {@code config/pending-mod-fix.json} (its folder, pid, Minecraft version, the server, jars to move away, Modrinth
  * projects to add) and closes. Once it has exited this moves the forbidden jars to {@code velo-disabled-mods/} next to
  * the mods folder (nothing is deleted - put them back any time), installs the recommended mods for that Minecraft
@@ -83,7 +83,7 @@ public final class ModFixRelaunch {
 				}
 			}
 			if (instance == null) {
-				Platform.runLater(() -> message.accept("Couldn't fix the mods", "That game didn't run from a Velo profile."));
+				Platform.runLater(() -> message.accept("Couldn't fix the mods", "That game didn't run from a QRX_ profile."));
 				return;
 			}
 			net.veloclient.launcher.launch.InstantPlay.release(instance.id());

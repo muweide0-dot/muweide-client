@@ -52,7 +52,7 @@ public final class InventoryScale {
 				blocker = "another mod";
 			}
 			if (blocker != null) {
-				net.veloclient.velo.VeloClient.LOGGER.info("[Velo] Inventory Size stays at 100% because of {}", blocker);
+				net.veloclient.velo.VeloClient.LOGGER.info("[QRX_] Inventory Size stays at 100% because of {}", blocker);
 			}
 		}
 		return blocker;
@@ -150,7 +150,7 @@ public final class InventoryScale {
 		//?}
 	}
 
-	/** Something Velo draws on top of a screen that has to sit on its slots. */
+	/** Something QRX_ draws on top of a screen that has to sit on its slots. */
 	public static void overlay(Object screen, DrawContext context, Runnable draw) {
 		float s = of(screen);
 		if (s == 1f) {

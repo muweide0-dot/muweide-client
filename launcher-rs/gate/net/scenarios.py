@@ -1,7 +1,7 @@
 """What the fake internet answers in each gate/net scenario, and what the throwaway home starts with."""
 import base64, hashlib, json
 
-API = r'api\.velo-client\.com'
+API = r'api\.qrx\.invalid'
 ME = '1' * 32
 DASHED = '2' * 8 + '-' + '2222-2222-2222-' + '2' * 12
 
@@ -241,7 +241,7 @@ def scenarios():
         root('instances/leader/mods/sodium.jar'): 'SODIUM',
         root('instances/leader/mods/lithium.jar'): 'LITHIUM',
         root('instances/leader/mods/custom.jar'): 'CUSTOM',
-        root('instances/leader/mods/velo-client-1.jar'): 'VELO',
+        root('instances/leader/mods/velo-client-1.jar'): 'QRX_',
         root('instances/leader/mods/Fabric-API-x.jar'): 'FAPI',
         root('instances/leader/mods/off.jar.disabled'): 'OFF',
         root('instances/mine/instance.json'): instance('mine', 'Mine <&>', '26.2', ramMaxMb=3000, extraJvmArgs='-Da=b'),
@@ -319,8 +319,8 @@ def scenarios():
         r(get + r'/v1/cosmetics/item\?id=cape_a\+b%26c', j({'name': 'A'})),
         r(get + r'/v1/cosmetics/item\?id=cape_x', j({'name': 'X'})),
         r(get + '/v1/cosmetics/file/abc123', j('GIFBYTES')),
-        r(post + r'/v1/clips/upload\?.*', j('{"id":"AbC123xyz9","url":"https:\\/\\/velo-client.com\\/c\\/AbC123xyz9","expiresAt":123}'),
-          j({'error': 'Velo+ only'}, 403)),
+        r(post + r'/v1/clips/upload\?.*', j('{"id":"AbC123xyz9","url":"https:\\/\\/qrx.invalid\\/c\\/AbC123xyz9","expiresAt":123}'),
+          j({'error': 'QRX_+ only'}, 403)),
         r(post + r'/v1/clips/thumb\?id=AbC123xyz9', j({})),
         r(post + '/v1/clips/report', j({})),
         r(r'GET sessionserver\.mojang\.com/session/minecraft/profile/' + '3' * 32,
@@ -364,9 +364,9 @@ def scenarios():
         r(post + '/v1/reports', j({'id': 'rep-2'})),
         r(post + '/v1/session/end-game', j({})),
     ])
-    ok = j({'id': 'AbC123xyz9', 'url': 'https://velo-client.com/c/AbC123xyz9', 'expiresAt': 4102444800000})
+    ok = j({'id': 'AbC123xyz9', 'url': 'https://qrx.invalid/c/AbC123xyz9', 'expiresAt': 4102444800000})
     out['share'] = dict(clips=['a.mp4', 'b.mp4'], http=[
-        r(post + r'/v1/clips/upload\?.*', ok, ok, j({'error': 'Velo+ only'}, 403)),
+        r(post + r'/v1/clips/upload\?.*', ok, ok, j({'error': 'QRX_+ only'}, 403)),
         r(post + r'/v1/clips/thumb\?id=AbC123xyz9', j({})),
     ])
     out['coop'] = dict(unordered=True, http=[])

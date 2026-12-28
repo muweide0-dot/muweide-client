@@ -77,13 +77,13 @@ final class PlusAddonsCard {
 				case NOT_INSTALLED -> "Not in this profile - Addons are opt-in: add them with one click (then kept up to date automatically).";
 				case ENABLED -> "In this profile and switched on.";
 				case DISABLED -> "In this profile, switched off.";
-				case MISMATCH -> "Waiting for Addons that fit this profile's Velo Client - they switch on by themselves once they're out.";
+				case MISMATCH -> "Waiting for Addons that fit this profile's QRX_ Client - they switch on by themselves once they're out.";
 			} + (lastProblem[0] == null ? "" : "\n" + lastProblem[0]));
 			if (state == PlusAddons.State.MISMATCH) {
 				CompletableFuture.supplyAsync(() -> PlusAddons.mismatch(modsDir), Executors.newVirtualThreadPerTaskExecutor())
 						.thenAccept(m -> Platform.runLater(() -> {
 							if (m != null && PlusAddons.state(modsDir) == PlusAddons.State.MISMATCH) {
-								detail.setText("Waiting: the newest Addons are built for Velo Client " + m[0] + ", this profile has " + m[1]
+								detail.setText("Waiting: the newest Addons are built for QRX_ Client " + m[0] + ", this profile has " + m[1]
 										+ ". They switch on by themselves once matching Addons are out.");
 							}
 						}));

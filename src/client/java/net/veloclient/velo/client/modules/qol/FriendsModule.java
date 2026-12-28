@@ -23,7 +23,7 @@ import java.util.List;
 /**
  * Friends &amp; messaging in game: the Friends key (default O) opens the friends menu - or, while a
  * popup is showing, whatever that popup is about - and this reports where you're playing to your
- * friends (unless you chose "appear offline", which the server enforces). Needs Velo Network.
+ * friends (unless you chose "appear offline", which the server enforces). Needs QRX_ Network.
  */
 public final class FriendsModule extends AbstractModule implements Configurable {
 

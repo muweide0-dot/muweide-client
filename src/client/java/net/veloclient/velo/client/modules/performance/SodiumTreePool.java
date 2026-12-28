@@ -7,7 +7,7 @@ import java.util.concurrent.ConcurrentLinkedQueue;
 import java.util.concurrent.atomic.AtomicInteger;
 
 /**
- * Velo Turbo - recycled Sodium cull trees. Every cull pass (Sodium's "Async Cull Thread", up to once per frame while the
+ * QRX_ Turbo - recycled Sodium cull trees. Every cull pass (Sodium's "Async Cull Thread", up to once per frame while the
  * camera moves) builds three section trees plus a portal forest for its ray occlusion test, each tree a fresh 32 KB
  * {@code long[4096]}. Profiled 2026-11-21 (26.2, flying): 17% of ALL bytes the game allocated were these arrays, and
  * 39 of the 41 frames over 8 ms were garbage-collector pauses - this was the biggest single source of that garbage.
@@ -122,7 +122,7 @@ public final class SodiumTreePool {
 			long now = System.nanoTime();
 			if (now - lastLog > 10_000_000_000L) {
 				lastLog = now;
-				net.veloclient.velo.VeloClient.LOGGER.info("Velo Sodium tree pool: {} reused, {} new arrays, {} passes held, {} free",
+				net.veloclient.velo.VeloClient.LOGGER.info("QRX_ Sodium tree pool: {} reused, {} new arrays, {} passes held, {} free",
 						REUSED.getAndSet(0), FRESH.getAndSet(0), TRACKED.size(), FREE_COUNT.get());
 			}
 		}

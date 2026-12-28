@@ -121,7 +121,7 @@ package net.veloclient.velo.client.devtools;
 	}
 
 	private static void log() {
-		StringBuilder sb = new StringBuilder(String.format(java.util.Locale.ROOT, "Velo GPU passes (avg us/frame, %.0f us total):", gpuNanos / 600e3));
+		StringBuilder sb = new StringBuilder(String.format(java.util.Locale.ROOT, "QRX_ GPU passes (avg us/frame, %.0f us total):", gpuNanos / 600e3));
 		TOTAL.entrySet().stream().sorted((a, b) -> Long.compare(b.getValue()[0], a.getValue()[0])).limit(40)
 				.forEach(e -> sb.append(String.format(java.util.Locale.ROOT, "%n  %7.1f us  %5.1f x  %s", e.getValue()[0] / 600e3,
 						e.getValue()[1] / 600.0, e.getKey())));

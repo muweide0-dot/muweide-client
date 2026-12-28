@@ -1,7 +1,7 @@
-"""Hand-built cover for the Velo Client 0.9.93 post (1600x976, the launcher's cover size).
+"""Hand-built cover for the QRX_ Client 0.9.93 post (1600x976, the launcher's cover size).
 
 Usage: python3 tools/news/make_cover_0_9_93.py <repo> <shader-screenshot.png> <out.jpg>  (needs Pillow). The shader
-shot is a real Velo Shaders screenshot (Cinematic preset at sunset); the Anti Coords Leak card is drawn.
+shot is a real QRX_ Shaders screenshot (Cinematic preset at sunset); the Anti Coords Leak card is drawn.
 """
 import sys
 from pathlib import Path
@@ -124,7 +124,7 @@ def main():
     glow(img, (1500, 780), 300, RED, 60)
     glow(img, (160, 940), 240, RED, 50)
 
-    # ---- Right: a real Velo Shaders frame ----
+    # ---- Right: a real QRX_ Shaders frame ----
     shot = Image.open(SHOT).convert("RGB")
     # the game window of a 2-monitor screenshot, without title bar and taskbar
     if shot.width > 3000:
@@ -140,7 +140,7 @@ def main():
     img.alpha_composite(rounded_image(shot, (sw, sh), 26), (box[0], box[1]))
     d = ImageDraw.Draw(img, "RGBA")
     d.rounded_rectangle(box, 26, outline=(255, 255, 255, 46), width=2)
-    pill(img, box[0] + 24, box[1] + 22, "VELO SHADERS", font("Inter-Bold.ttf", 17), (11, 11, 14, 170), (255, 255, 255, 60), TEXT, h=36)
+    pill(img, box[0] + 24, box[1] + 22, "QRX_ SHADERS", font("Inter-Bold.ttf", 17), (11, 11, 14, 170), (255, 255, 255, 60), TEXT, h=36)
     pill(img, box[0] + 24, box[3] - 58, "Cinematic preset", font("Inter-SemiBold.ttf", 17), (11, 11, 14, 170), (255, 255, 255, 50), TEXT_2, h=36)
 
     # ---- Anti Coords Leak card ----
@@ -185,7 +185,7 @@ def main():
     d = ImageDraw.Draw(img, "RGBA")
     logo = Image.open(REPO / "velo-site/assets/logo.png").convert("RGBA").resize((64, 64), Image.LANCZOS)
     img.alpha_composite(logo, (84, 82))
-    d.text((164, 114), "VELO CLIENT", font=font("Sora-Bold.ttf", 30), fill=TEXT, anchor="lm")
+    d.text((164, 114), "QRX_ CLIENT", font=font("Sora-Bold.ttf", 30), fill=TEXT, anchor="lm")
     gradient_text(img, (74, 170), "0.9.93", font("Sora-Bold.ttf", 176), (255, 255, 255), (240, 53, 61), halo=RED)
     x = pill(img, 90, 392, "NEW", font("Inter-ExtraBold.ttf", 20), RED + (255,), RED + (255,), (255, 255, 255, 255), h=40)
     pill(img, x, 392, "SHADERS BETA", font("Inter-ExtraBold.ttf", 20), AMBER + (255,), AMBER + (255,), (26, 18, 6, 255), h=40)

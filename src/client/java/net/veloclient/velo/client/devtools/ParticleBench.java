@@ -8,7 +8,7 @@ import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
  * dust, firework sparks, clouds, crits, villager sparkles) plus a burst every second (explosion emitters, a firework
  * burst), spawned client-side with a seeded random so every run sees the same storm. The scale multiplies the per-tick
  * counts (1 = about 9-11k live particles, under the 16384 cap of one particle group). The live count is logged every
- * 5 seconds ("Velo particle bench: N particles"). Combine with {@code -Dvelo.benchCrowd=60 -Dvelo.benchCrowdPlain=true}
+ * 5 seconds ("QRX_ particle bench: N particles"). Combine with {@code -Dvelo.benchCrowd=60 -Dvelo.benchCrowdPlain=true}
  * for a crowded lobby. 1.21.11 and 26.1+.
  */
 public final class ParticleBench {
@@ -51,7 +51,7 @@ public final class ParticleBench {
 				net.veloclient.velo.VeloClient.LOGGER.warn("particle bench screenshot failed", e);
 			}
 		});
-		net.veloclient.velo.VeloClient.LOGGER.info("Velo particle bench: shot {} (optimisations off: {})", file, net.veloclient.velo.client.util.PerfAB.offPhase);
+		net.veloclient.velo.VeloClient.LOGGER.info("QRX_ particle bench: shot {} (optimisations off: {})", file, net.veloclient.velo.client.util.PerfAB.offPhase);
 	}
 	*///?} else if >=26.1 {
 	/*private static void shot(net.minecraft.client.Minecraft client, String file) {
@@ -109,7 +109,7 @@ public final class ParticleBench {
 				}
 			}
 			if (ticks % 100 == 0) {
-				net.veloclient.velo.VeloClient.LOGGER.info("Velo particle bench: {} particles", client.particleEngine.countParticles());
+				net.veloclient.velo.VeloClient.LOGGER.info("QRX_ particle bench: {} particles", client.particleEngine.countParticles());
 			}
 			// -Dvelo.benchParticlesShot=<file prefix>: pixel check of the A/B optimisations (-Dvelo.perfAB=names). The game is frozen
 			// (/tick freeze, so the storm and the crowd stand still), then one picture with the optimisations on and one with them off.
@@ -169,7 +169,7 @@ public final class ParticleBench {
 				}
 			}
 			if (ticks % 100 == 0) {
-				net.veloclient.velo.VeloClient.LOGGER.info("Velo particle bench: {} particles", client.particleManager.getDebugString());
+				net.veloclient.velo.VeloClient.LOGGER.info("QRX_ particle bench: {} particles", client.particleManager.getDebugString());
 			}
 			//?}
 		});

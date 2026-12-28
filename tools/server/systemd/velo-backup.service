@@ -1,5 +1,5 @@
 [Unit]
-Description=Velo backup (server data, bot data, website)
+Description=QRX_ backup (server data, bot data, website)
 
 [Service]
 Type=oneshot

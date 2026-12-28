@@ -1,4 +1,4 @@
-"""Reads the chunks of a Velo Rewind recording: what the client saw on a server."""
+"""Reads the chunks of a QRX_ Rewind recording: what the client saw on a server."""
 import json
 import struct
 import zlib

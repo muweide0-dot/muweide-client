@@ -9,7 +9,7 @@ import net.veloclient.launcher.social.StoreApi;
 
 /**
  * One emote in the launcher's Store: your own skin doing it in 3D on a loop, with its particles, the price and Buy
- * (Velo Coins). Once it's yours, "Equip" puts it on your emote wheel (the game's B key) and "Take it off" takes it
+ * (QRX_ Coins). Once it's yours, "Equip" puts it on your emote wheel (the game's B key) and "Take it off" takes it
  * off again. Emotes are never free.
  */
 public final class EmoteDetailView {
@@ -71,7 +71,7 @@ public final class EmoteDetailView {
 		return ItemPage.build(host::goBack, host::openCoins, stage, null,
 				host.session() == null ? "Sign in to see it on your own skin" : "Drag to rotate  ·  scroll to zoom",
 				type.accent(), "Emotes", StoreTiles.Rarity.of(type.itemId(), price), type.name(), type.description(),
-				java.util.List.of("Hold B in game for your emote wheel", "Its own particles and sounds", "Seen by every Velo Client player"),
+				java.util.List.of("Hold B in game for your emote wheel", "Its own particles and sounds", "Seen by every QRX_ Client player"),
 				null, purchase);
 	}
 }

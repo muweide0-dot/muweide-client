@@ -18,7 +18,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * The Velo Browser window: a page over the game with a slim bar (back, forward, reload, home, the address field, hide,
+ * The QRX_ Browser window: a page over the game with a slim bar (back, forward, reload, home, the address field, hide,
  * fullscreen, close). Drag it by the bar, resize it from any edge or corner (it never gets smaller than 300 x 190), it
  * fades and scales in and out. Closed with Esc it keeps running - as a small picture-in-picture or hidden (audio
  * only), as the player chose - until the X closes the page for good.
@@ -44,7 +44,7 @@ public final class BrowserWindow {
 	/** Hidden by the eye button: only the sound goes on. */
 	static boolean hidden;
 	static float pipOpacity = 0.95f;
-	static String background = "Velo";
+	static String background = "QRX_";
 	static Path picture;
 	static final List<StartPage.Shortcut> SHORTCUTS = new ArrayList<>(StartPage.DEFAULTS);
 
@@ -121,11 +121,11 @@ public final class BrowserWindow {
 
 	/** {x, y, w, h} of the page inside the window. */
 	static int[] content(int[] r) {
-		// the page stops above the window's rounded bottom corners - its square corners stuck out of them (VELO-130)
+		// the page stops above the window's rounded bottom corners - its square corners stuck out of them (QRX_-130)
 		return new int[] {r[0], r[1] + BAR, r[2], Math.max(1, r[3] - BAR - radius())};
 	}
 
-	/** The window's corner radius: the glass menus' when Settings > Theme is Glass, so every Velo window looks alike. */
+	/** The window's corner radius: the glass menus' when Settings > Theme is Glass, so every QRX_ window looks alike. */
 	private static int radius() {
 		if (fullscreen) {
 			return 0;
@@ -164,7 +164,7 @@ public final class BrowserWindow {
 		int alpha = Math.round(255 * k);
 		int radius = radius();
 		boolean glass = net.veloclient.velo.client.gui.widget.VeloStyle.glass();
-		if (!fullscreen && !glass) {   // glass: no drop shadow, like the other Velo windows
+		if (!fullscreen && !glass) {   // glass: no drop shadow, like the other QRX_ windows
 			VeloDraw.shadow(context, r[0], r[1], r[2], r[3], radius, 18, 6, (Math.round(0x8C * k) << 24));
 		}
 		VeloDraw.fillRounded(context, r[0], r[1], r[2], r[3], radius, (Math.round(0xF7 * k) << 24) | 0x0C0A0A);

@@ -11,7 +11,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 *///?}
 
 /**
- * Velo Turbo "Leaf Culling Depth" (Sodium 0.9, 26.2+): a forest is mostly leaf quads, and every leaf block draws its faces
+ * QRX_ Turbo "Leaf Culling Depth" (Sodium 0.9, 26.2+): a forest is mostly leaf quads, and every leaf block draws its faces
  * towards neighbouring leaf blocks too - layers deep inside the canopy that are only seen through the holes of the layers
  * in front. With the slider at N a leaf face is only built when a non-leaf block is within N blocks in the face's
  * direction, so only the N outermost layers of a canopy keep their faces. Runs on Sodium's chunk build threads; 0 = off

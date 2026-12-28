@@ -27,7 +27,7 @@ import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.CopyOnWriteArrayList;
 
 /**
- * The launcher's connection to the Velo server's friends &amp; messaging (server: {@code
+ * The launcher's connection to the QRX_ server's friends &amp; messaging (server: {@code
  * SocialService}; the game has its own copy of this, {@code SocialClient}). The launcher signs in
  * as its own "launcher" session with the same Mojang join/hasJoined handshake the game uses - the
  * access token only ever goes to Mojang - so friends see you as "In the launcher" when you're not
@@ -37,7 +37,7 @@ import java.util.concurrent.CopyOnWriteArrayList;
  */
 public final class LauncherSocial {
 
-	public static final String DEFAULT_SERVER_URL = "https://api.velo-client.com";
+	public static final String DEFAULT_SERVER_URL = "https://api.qrx.invalid";
 	/** The official server's old address - a saved {@code network.json} still naming it follows the move. */
 	private static final java.util.Set<String> LEGACY_SERVER_URLS = java.util.Set.of("https://client.asteriasmp.net", "http://client.asteriasmp.net");
 
@@ -131,7 +131,7 @@ public final class LauncherSocial {
 
 	private static volatile boolean demo;
 
-	/** The launcher's Velo server session (null until signed in and verified). */
+	/** The launcher's QRX_ server session (null until signed in and verified). */
 	public static String sessionToken() {
 		return token;
 	}
@@ -191,7 +191,7 @@ public final class LauncherSocial {
 		if (newSession != null && !changed) {
 			return;
 		}
-		// Everything per account (Locker files, wallet, Velo+) follows the account that is signed in now.
+		// Everything per account (Locker files, wallet, QRX_+) follows the account that is signed in now.
 		VeloPaths.setAccount(newSession == null ? null : newSession.uuid());
 		StoreApi.resetForAccount();
 		token = null;
@@ -295,7 +295,7 @@ public final class LauncherSocial {
 		while (running) {
 			try {
 				if (baseUrl() == null) {
-					status = "Velo Network is disabled in network.json";
+					status = "QRX_ Network is disabled in network.json";
 					Thread.sleep(10_000);
 					continue;
 				}
@@ -308,7 +308,7 @@ public final class LauncherSocial {
 					// The website (or the staff panel) may have asked for a sign-in code while the launcher was closed.
 					fetchWebCode();
 					fetchStaffCode();
-					// Velo+ decides the Home background: re-check it with this session.
+					// QRX_+ decides the Home background: re-check it with this session.
 					StoreApi.refreshPlusInBackground();
 					publish(new Event("connected", null, null, null, null));
 				}
@@ -354,15 +354,15 @@ public final class LauncherSocial {
 				if (e.code == 401) {
 					token = null;
 				}
-				status = e.code >= 500 ? "The Velo server is down (HTTP " + e.code + ") - retrying" : "Velo server error (HTTP " + e.code + ")";
+				status = e.code >= 500 ? "The QRX_ server is down (HTTP " + e.code + ") - retrying" : "QRX_ server error (HTTP " + e.code + ")";
 				state = null;
 				publish(new Event("state", null, null, null, null));
 				sleep(e.code >= 500 ? 15_000 : 5_000);
 				since = 0;
 			} catch (Exception e) {
 				net.veloclient.launcher.Connectivity.reportFailure(e);
-				status = "Can't reach the Velo server - retrying";
-				LauncherLog.info("Velo social: " + e);
+				status = "Can't reach the QRX_ server - retrying";
+				LauncherLog.info("QRX_ social: " + e);
 				state = null;
 				publish(new Event("state", null, null, null, null));
 				sleep(15_000);
@@ -407,7 +407,7 @@ public final class LauncherSocial {
 		try {
 			fresh = refresher == null ? null : refresher.apply(current);
 		} catch (Exception e) {
-			LauncherLog.info("Velo social: token refresh failed: " + e);
+			LauncherLog.info("QRX_ social: token refresh failed: " + e);
 		}
 		if (fresh == null) {
 			status = "Your sign-in expired - sign in again";
@@ -448,7 +448,7 @@ public final class LauncherSocial {
 	}
 
 	/**
-	 * velo-client.com asked for a sign-in code ("Send code to my launcher"): fetches it and publishes a
+	 * qrx.invalid asked for a sign-in code ("Send code to my launcher"): fetches it and publishes a
 	 * {@code web_code} event whose {@code fromName} is the 6-digit code - LauncherApp shows it in a dialog.
 	 */
 	private static void fetchWebCode() {
@@ -459,7 +459,7 @@ public final class LauncherSocial {
 					publish(new Event("web_code", null, null, null, result.get("code").getAsString()));
 				}
 			} catch (Exception e) {
-				LauncherLog.info("Velo website code: " + e);
+				LauncherLog.info("QRX_ website code: " + e);
 			}
 		}, "velo-web-code");
 		thread.setDaemon(true);
@@ -467,7 +467,7 @@ public final class LauncherSocial {
 	}
 
 	/**
-	 * staff.velo-client.com asked for a first sign-in code: fetches it and publishes a {@code staff_code} event whose
+	 * staff.qrx.invalid asked for a first sign-in code: fetches it and publishes a {@code staff_code} event whose
 	 * {@code fromName} is the code - LauncherApp shows it right away.
 	 */
 	private static void fetchStaffCode() {
@@ -478,7 +478,7 @@ public final class LauncherSocial {
 					publish(new Event("staff_code", null, null, null, result.get("code").getAsString()));
 				}
 			} catch (Exception e) {
-				LauncherLog.info("Velo staff panel code: " + e);
+				LauncherLog.info("QRX_ staff panel code: " + e);
 			}
 		}, "velo-staff-code");
 		thread.setDaemon(true);
@@ -490,7 +490,7 @@ public final class LauncherSocial {
 		try {
 			return token == null ? null : getJson("/v1/staffpanel/launcher-status", Duration.ofSeconds(10));
 		} catch (Exception e) {
-			LauncherLog.info("Velo staff panel status: " + e);
+			LauncherLog.info("QRX_ staff panel status: " + e);
 			return null;
 		}
 	}
@@ -498,7 +498,7 @@ public final class LauncherSocial {
 	/** Signs out of the staff panel everywhere and wipes its sign-in, so it can be set up on another device. */
 	public static void staffPanelSignOut() throws Exception {
 		if (token == null) {
-			throw new IllegalStateException("Not connected to the Velo Network yet");
+			throw new IllegalStateException("Not connected to the QRX_ Network yet");
 		}
 		postJson("/v1/staffpanel/launcher-signout", new JsonObject(), token);
 	}
@@ -747,7 +747,7 @@ public final class LauncherSocial {
 				try {
 					listener.accept(event);
 				} catch (RuntimeException e) {
-					LauncherLog.info("Velo social listener failed: " + e);
+					LauncherLog.info("QRX_ social listener failed: " + e);
 				}
 			}
 		});
@@ -835,7 +835,7 @@ public final class LauncherSocial {
 		return CompletableFuture.supplyAsync(() -> {
 			try {
 				if (token == null) {
-					return "Not connected to the Velo server";
+					return "Not connected to the QRX_ server";
 				}
 				postJson(path, body, token);
 				return null;
@@ -855,9 +855,9 @@ public final class LauncherSocial {
 			} catch (RuntimeException ignored) {
 				// HTML error page from a proxy.
 			}
-			return status.code >= 500 ? "The Velo server is unavailable right now" : "Request failed (HTTP " + status.code + ")";
+			return status.code >= 500 ? "The QRX_ server is unavailable right now" : "Request failed (HTTP " + status.code + ")";
 		}
-		return "Couldn't reach the Velo server";
+		return "Couldn't reach the QRX_ server";
 	}
 
 	static final class HttpStatus extends Exception {

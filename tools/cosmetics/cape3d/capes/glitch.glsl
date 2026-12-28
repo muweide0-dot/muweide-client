@@ -1,4 +1,4 @@
-// Glitch - the sharp Velo logo on a dead-black screen that keeps breaking: mostly calm with a faint chromatic fringe,
+// Glitch - the sharp QRX_ logo on a dead-black screen that keeps breaking: mostly calm with a faint chromatic fringe,
 // then in bursts the picture tears - slices jump sideways, red, green and blue split apart, corrupt blocks flash.
 
 const vec3 GLOW = vec3(0.5, 1.6, 2.4);

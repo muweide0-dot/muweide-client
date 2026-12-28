@@ -12,12 +12,12 @@ import java.util.function.LongPredicate;
 /**
  * What the last starts on Vulkan did, so a machine it doesn't work on ends up on OpenGL by itself:
  * <ul>
- * <li>a start that crashed before drawing: OpenGL until the next Velo update (if Vulkan has worked here before, two in a row);
+ * <li>a start that crashed before drawing: OpenGL until the next QRX_ update (if Vulkan has worked here before, two in a row);
  * <li>a crash or lost graphics device later on: the next start uses OpenGL, the one after tries again; two such failures
- * without a good session in between: OpenGL until the next Velo update.
+ * without a good session in between: OpenGL until the next QRX_ update.
  * </ul>
  * A game that is closed normally counts as neither. A game that just vanished (nothing ran on the way out) is a crash for
- * Velo's own renderer ({@code strict}); for the game's own Vulkan (26.2+) it is one only with a Java crash file, else a
+ * QRX_'s own renderer ({@code strict}); for the game's own Vulkan (26.2+) it is one only with a Java crash file, else a
  * player ending a hanging start twice. Plain Java: it runs before Minecraft does.
  */
 public final class VulkanState {
@@ -73,7 +73,7 @@ public final class VulkanState {
 		String off = p.getProperty("off");
 		String why = null;
 		if (off != null) {
-			why = off + " (OpenGL until the next Velo update; pick Vulkan again under Graphics API to retry now)";
+			why = off + " (OpenGL until the next QRX_ update; pick Vulkan again under Graphics API to retry now)";
 		} else if (p.getProperty("skip") != null) {
 			why = "the last session on Vulkan crashed (" + p.getProperty("skip") + "): OpenGL this time, Vulkan is tried again next start";
 			p.remove("skip");

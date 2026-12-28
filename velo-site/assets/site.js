@@ -1,4 +1,4 @@
-/* velo-client.com - motion and the bits of live data. No dependencies. Everything degrades to a static page. */
+/* qrx.invalid - motion and the bits of live data. No dependencies. Everything degrades to a static page. */
 "use strict";
 document.documentElement.classList.add("js");
 
@@ -70,7 +70,7 @@ if ("ResizeObserver" in window) {
 }
 
 // ---- Backdrop on every page: a fine dot grid that drifts with the scroll, a slow soft light wave passing through it, and the
-// dots near the cursor brighten, grow a little and turn Velo red. One canvas (DPR <= 2), ~30 fps, nothing when hidden. ----
+// dots near the cursor brighten, grow a little and turn QRX_ red. One canvas (DPR <= 2), ~30 fps, nothing when hidden. ----
 let drawWorld = null;
 (() => {
 	const c = $("[data-px]");
@@ -633,8 +633,8 @@ $$("[data-cosmetic]").forEach(async (slot) => {
 	} catch (e) { /* keeps the static fallback picture */ }
 });
 
-// ---- Player skins (served by the Velo server, so browsers never talk to Mojang) ----
-/** A player's face (with hat layer), served by the Velo server. */
+// ---- Player skins (served by the QRX_ server, so browsers never talk to Mojang) ----
+/** A player's face (with hat layer), served by the QRX_ server. */
 window.velo.headUrl = (who) => `${API}/v1/skins/${encodeURIComponent(who)}/head.png`;
 window.velo.skinUrl = (who) => `${API}/v1/skins/${encodeURIComponent(who)}/skin.png`;
 window.velo.skinMeta = (who) => fetch(`${API}/v1/skins/${encodeURIComponent(who)}/meta`).then((r) => (r.ok ? r.json() : null)).catch(() => null);
@@ -752,13 +752,13 @@ $$(".tilt-big").forEach((frame) => {
 			el("div", { class: "sac-copy" },
 				el("span", { class: "eyebrow" }, "Your download has started"),
 				el("h2", { id: "sac-h" }, "Windows blocked the installer?"),
-				el("p", {}, "Smart App Control on Windows 11 can stop new apps that aren't in Microsoft's list yet. If it blocks Velo Client, switch it off like in the video:"),
+				el("p", {}, "Smart App Control on Windows 11 can stop new apps that aren't in Microsoft's list yet. If it blocks QRX_ Client, switch it off like in the video:"),
 				el("ol", { class: "sac-steps" },
 					el("li", {}, el("span", {}, "Open ", el("b", {}, "Windows Security"), " from the Start menu.")),
 					el("li", {}, el("span", {}, el("b", {}, "App & browser control"), " → ", el("b", {}, "Smart App Control settings"), ".")),
 					el("li", {}, el("span", {}, "Choose ", el("b", {}, "Off"), " and confirm with ", el("b", {}, "Yes"), ".")),
 					el("li", {}, el("span", {}, "Run the installer again."))),
-				el("p", { class: "sac-note" }, "Velo Client is open source and every release is scanned on ", el("a", { href: "/#safety" }, "VirusTotal"), "."),
+				el("p", { class: "sac-note" }, "QRX_ Client is open source and every release is scanned on ", el("a", { href: "/#safety" }, "VirusTotal"), "."),
 				el("div", { class: "sac-acts" }, el("button", { type: "button", class: "btn btn-primary btn-sm", onclick: close }, "Got it"), again)),
 			el("div", { class: "sac-media" }, video));
 		dlg.addEventListener("click", (e) => { if (e.target === dlg) close(); }); // the backdrop

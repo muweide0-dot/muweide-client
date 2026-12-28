@@ -16,7 +16,7 @@ import java.util.Map;
  *
  * <p>Layout: vanilla's 64 x 32 cape template, at {@code scale} texture pixels per template pixel. The outside of the
  * cloak (what others see on your back) is (1, 1) 10 x 16, the inside (12, 1), its edges around those, and the elytra
- * wing box at (22, 0) - (46, 22). Everything else is never drawn. Velo+ animated cloaks are GIFs of the same layout.
+ * wing box at (22, 0) - (46, 22). Everything else is never drawn. QRX_+ animated cloaks are GIFs of the same layout.
  */
 public final class CapeArt {
 
@@ -24,7 +24,7 @@ public final class CapeArt {
 	public static final int LAYOUT_HEIGHT = 32;
 	/** Largest still cloak texture the game and the server take ("2K", 32 texture pixels per template pixel). */
 	public static final int MAX_WIDTH = 2048;
-	/** Largest animated cloak (Velo+): 1024 px, the most detail games show animated cloaks at (Store ones included). */
+	/** Largest animated cloak (QRX_+): 1024 px, the most detail games show animated cloaks at (Store ones included). */
 	public static final int MAX_ANIMATED_WIDTH = 1024;
 	/** The server's limits for animated cloaks: frames, and decoded pixels over all frames of the 22 x 17 corner kept. */
 	public static final int MAX_FRAMES = 128;
@@ -70,7 +70,7 @@ public final class CapeArt {
 		COMBINED,
 		/** OptiFine's 46 x 22 cloak layout (cloak + elytra, no padding). */
 		OPTIFINE,
-		/** Just the used 22 x 17 corner of the layout (how Velo stores animated cloaks). */
+		/** Just the used 22 x 17 corner of the layout (how QRX_ stores animated cloaks). */
 		REGION,
 		/** An ordinary picture: needs converting. */
 		IMAGE
@@ -630,7 +630,7 @@ public final class CapeArt {
 	}
 
 	/**
-	 * The animated cloak (Velo+) to upload for a GIF: a GIF that already is a valid cloak and fits the server's limits is
+	 * The animated cloak (QRX_+) to upload for a GIF: a GIF that already is a valid cloak and fits the server's limits is
 	 * kept byte for byte; otherwise every frame is normalized ({@code asIs}) or converted, frames are thinned to the
 	 * budget, and the size steps down until the file fits the upload limit.
 	 */

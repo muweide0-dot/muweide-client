@@ -1,4 +1,4 @@
-//! `launch/TesterUpdate`: the tester launcher updates itself from the Velo server.
+//! `launch/TesterUpdate`: the tester launcher updates itself from the QRX_ server.
 
 use crate::update_service::{compare, Updater};
 use crate::{app_update, log};

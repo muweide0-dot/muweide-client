@@ -26,7 +26,7 @@ import java.util.concurrent.Executors;
 
 /**
  * The "Fabric 0.19.5" chip in the profile banner: click it to run the profile on another Fabric Loader build (newest
- * first, Velo's tested one marked). Applies on the next start; the Doctor checks mods against the chosen one.
+ * first, QRX_'s tested one marked). Applies on the next start; the Doctor checks mods against the chosen one.
  */
 final class LoaderPicker {
 
@@ -60,7 +60,7 @@ final class LoaderPicker {
 		scroll.setFitToWidth(true);
 		scroll.setMaxHeight(320);
 		scroll.getStyleClass().add("scroll-pane");
-		Label note = new Label("Applies on the next start. Velo is tested with " + version.fabricLoaderVersion() + ".");
+		Label note = new Label("Applies on the next start. QRX_ is tested with " + version.fabricLoaderVersion() + ".");
 		note.getStyleClass().add("t-muted");
 		note.setWrapText(true);
 		// Fabric API below the loader: the version in this profile, newer and older builds to switch to

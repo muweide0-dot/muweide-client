@@ -1,6 +1,6 @@
 {
- "title": "Velo Client 1.2.6: item farms without the lag",
- "summary": "Thousands of dropped items no longer tank your FPS: Velo groups them and shows how many there are. Plus a safer main menu and fixes for hangs and memory errors.",
+ "title": "QRX_ Client 1.2.6: item farms without the lag",
+ "summary": "Thousands of dropped items no longer tank your FPS: QRX_ groups them and shows how many there are. Plus a safer main menu and fixes for hangs and memory errors.",
  "tag": "Update",
  "version": "1.2.6",
  "accent": "#e0262e",
@@ -9,7 +9,7 @@
  "blocks": [
   {
    "type": "text",
-   "text": "**Velo Client 1.2.6** goes after the biggest FPS killer on farm servers: piles of dropped items. Also in it: a main menu that can't break any more, and fixes for Windows hangs and memory errors."
+   "text": "**QRX_ Client 1.2.6** goes after the biggest FPS killer on farm servers: piles of dropped items. Also in it: a main menu that can't break any more, and fixes for Windows hangs and memory errors."
   },
   {
    "type": "heading",
@@ -23,7 +23,7 @@
   {
    "type": "list",
    "items": [
-    "When lots of items are around, Velo switches to **item farm mode**: items close to you stay fully detailed, further away they are grouped and drawn once",
+    "When lots of items are around, QRX_ switches to **item farm mode**: items close to you stay fully detailed, further away they are grouped and drawn once",
     "A **count label** (x37) shows how many items each group holds",
     "**Max Drawn Items** (default 1000) caps how many are drawn at all",
     "Far-away items also update less often on your PC",
@@ -51,7 +51,7 @@
    "type": "list",
    "items": [
     "The whole HUD is reused when nothing changed",
-    "Velo tests by itself whether Gnetum's HUD caching actually helps on your PC and turns it off if it doesn't",
+    "QRX_ tests by itself whether Gnetum's HUD caching actually helps on your PC and turns it off if it doesn't",
     "Entity visibility checks are cached (Vulkan)"
    ]
   },
@@ -62,7 +62,7 @@
   {
    "type": "list",
    "items": [
-    "Black or broken main menu: if the Velo title screen or panorama fails (GPU drivers, other mods), Minecraft's own menu shows instead",
+    "Black or broken main menu: if the QRX_ title screen or panorama fails (GPU drivers, other mods), Minecraft's own menu shows instead",
     "Game hanging on Windows with 1.21.x: Ixeris is no longer installed there, and the Doctor offers to turn it off",
     "\"Could not reserve enough space\" and invalid memory settings: the Doctor explains it and sets fitting RAM"
    ]

@@ -116,7 +116,7 @@ public final class ShaderCache {
 			Files.write(temp, bytes);
 			Files.move(temp, file, StandardCopyOption.REPLACE_EXISTING, StandardCopyOption.ATOMIC_MOVE);
 		} catch (IOException e) {
-			VeloClient.LOGGER.debug("Velo shader cache: couldn't write {}", file, e);
+			VeloClient.LOGGER.debug("QRX_ shader cache: couldn't write {}", file, e);
 		}
 	}
 

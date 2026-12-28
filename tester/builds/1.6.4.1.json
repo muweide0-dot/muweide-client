@@ -1,5 +1,5 @@
 {
-	"title": "Velo 1.6.4.1: more FPS in busy areas, Christmas, Anti Crasher, shield fixes",
+	"title": "QRX_ 1.6.4.1: more FPS in busy areas, Christmas, Anti Crasher, shield fixes",
 	"summary": "Big FPS round for busy servers (lots of players, mobs and holograms), the Christmas mode, the Anti Crasher and a lot of fixes. Start at the top. Broken? Press \"Broken - report it\", say what you did, your version and GPU, and attach a screenshot or clip.",
 	"changes": [
 		"More FPS in busy areas: crowds, mob farms, holograms and lobbies (spawn of a big server went from about 760 to 1170 FPS in our test)",
@@ -10,7 +10,7 @@
 		"Anti Crasher: blocks crash packets and packet floods from servers",
 		"All shield skins in the Store now cost about half",
 		"Size LOD (off by default): far players and mobs drawn lighter",
-		"Wild pets that roam servers with Velo Bridge",
+		"Wild pets that roam servers with QRX_ Bridge",
 		"Crash with the Vitrail shader mod on 26.3 fixed",
 		"Launcher crash on very small windows fixed",
 		"Singleplayer crash with the Anti Crasher fixed",

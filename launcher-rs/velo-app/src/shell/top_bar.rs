@@ -58,7 +58,7 @@ impl TopBar {
         let logo = ui.image_view(res::resource("logo.png", 44.0, 44.0));
         ui.set_fit_width(logo, 22.0);
         ui.set_fit_height(logo, 22.0);
-        let word = widgets::label(ui, "Velo", &["v-brand"]);
+        let word = widgets::label(ui, "QRX_", &["v-brand"]);
         let brand = ui.hbox(9.0, &[logo, word]);
         ui.set_alignment(brand, Pos::CenterLeft);
         ui.add_class(brand, "v-brand-chip");
@@ -125,7 +125,7 @@ impl TopBar {
         ui.set_min_width(coins, USE_PREF_SIZE);
         let open_coins = host.open_coins;
         ui.on_action(coins, move |ui, _| open_coins(ui));
-        widgets::tooltip(ui, coins, "Velo Coins");
+        widgets::tooltip(ui, coins, "QRX_ Coins");
 
         let bell = icon_button(ui, "bell", "Notifications");
         let open = host.open_notifications;

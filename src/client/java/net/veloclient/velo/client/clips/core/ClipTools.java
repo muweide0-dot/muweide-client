@@ -28,7 +28,7 @@ import java.util.zip.ZipInputStream;
  * Clip work with FFmpeg that the game and the launcher share (plain Java - the launcher build copies this package):
  * finding or fetching FFmpeg, reading a clip's length/size/audio, trimming, squeezing a clip for a share link and
  * uploading it. FFmpeg is a separate program under its own licence, fetched from the public builds into
- * {@code <velo root>/tools/ffmpeg/} - never shipped with Velo.
+ * {@code <velo root>/tools/ffmpeg/} - never shipped with QRX_.
  */
 public final class ClipTools {
 
@@ -57,7 +57,7 @@ public final class ClipTools {
 
 	// ---- Finding FFmpeg ----
 
-	/** The FFmpeg in {@code toolsDir} (Velo's own download) or on the PATH, or null. */
+	/** The FFmpeg in {@code toolsDir} (QRX_'s own download) or on the PATH, or null. */
 	public static Path findFfmpeg(Path toolsDir) {
 		Path own = toolsDir.resolve(windows() ? "ffmpeg.exe" : "ffmpeg");
 		if (Files.isExecutable(own) && works(own.toString())) {
@@ -259,12 +259,12 @@ public final class ClipTools {
 
 	// ---- Sharing ----
 
-	/** What the Velo server answered for an upload: the link and when it's deleted (0 when it didn't say). */
+	/** What the QRX_ server answered for an upload: the link and when it's deleted (0 when it didn't say). */
 	public record Shared(String id, String url, long expiresAt) {
 	}
 
 	/**
-	 * Uploads an already compressed MP4 to the Velo server ({@code POST /v1/clips/upload}, Velo+ only) with its
+	 * Uploads an already compressed MP4 to the QRX_ server ({@code POST /v1/clips/upload}, QRX_+ only) with its
 	 * thumbnail; throws with the server's message on refusal.
 	 */
 	public static Shared upload(HttpClient http, String baseUrl, String token, Path mp4, Path thumbnail, Map<String, String> meta)
@@ -312,7 +312,7 @@ public final class ClipTools {
 		}
 	}
 
-	/** The clip id in a share link ({@code https://velo-client.com/c/<id>}), or null. */
+	/** The clip id in a share link ({@code https://qrx.invalid/c/<id>}), or null. */
 	public static String shareId(String url) {
 		Matcher m = Pattern.compile("velo-client\\.com/c/([0-9A-Za-z]{10})\\b").matcher(url == null ? "" : url);
 		return m.find() ? m.group(1) : null;

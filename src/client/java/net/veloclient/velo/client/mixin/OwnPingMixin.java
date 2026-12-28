@@ -5,7 +5,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-/** Reads the server's echo of Velo's ping request (OwnPing) - your real ping; vanilla's own handling runs as normal. */
+/** Reads the server's echo of QRX_'s ping request (OwnPing) - your real ping; vanilla's own handling runs as normal. */
 //? if <26.1 {
 @Mixin(net.minecraft.client.network.ClientPlayNetworkHandler.class)
 public abstract class OwnPingMixin {

@@ -154,7 +154,7 @@ fn rebuild(ui: &mut Ui, view: &Handle) {
     view.invite.set(None);
     let mut kids: Vec<NodeId> = invites.iter().map(|i| invite_card(ui, view, i)).collect();
     if offline {
-        kids.push(hint(ui, &format!("Sign in and connect to the Velo server to use parties. {}", social.status())));
+        kids.push(hint(ui, &format!("Sign in and connect to the QRX_ server to use parties. {}", social.status())));
     } else if let Some(party) = &party {
         kids.push(top_row(ui, view, party));
         kids.push(members(ui, view, party));

@@ -13,7 +13,7 @@ import java.util.Set;
  * 26.3 moved the renderer to {@code com.mojang.renderpearl}; the Vulkan mixins have a 26.3 branch
  * each. {@code ONLY_26_2} lists the dev-only probes that don't (barrier probes, surface timing).
  *
- * <p>Also skips the vanilla-terrain mixins when Sodium is installed (it always is with the Velo
+ * <p>Also skips the vanilla-terrain mixins when Sodium is installed (it always is with the QRX_
  * launcher): Sodium replaces vanilla's chunk renderer, so those hooks would never run - and
  * {@code ChunkSlicePrepMixin} collided with Sodium's own wrap of {@code prepareChunkRenders}, which
  * logged an InvalidInjectionException on every launch.
@@ -30,7 +30,7 @@ public final class VeloMixinPlugin implements IMixinConfigPlugin {
 	/** Patch vanilla's own terrain path, which Sodium replaces wholesale. */
 	private static final Set<String> VANILLA_TERRAIN = Set.of("ChunkSlicePrepMixin", "SectionMeshSlotsMixin", "UberBufferSlotsMixin");
 
-	/** Velo Turbo mixins with a 1.21.11 branch (2026-11-24): allowed there like on the Vulkan-era versions. */
+	/** QRX_ Turbo mixins with a 1.21.11 branch (2026-11-24): allowed there like on the Vulkan-era versions. */
 	private static final Set<String> PORTED_1_21_11 = Set.of("TurboSodiumCacheCleanupMixin", "VulkanFrameProfileMixin",
 			"TurboSodiumRegionUpdateMixin", "TurboSodiumSpriteMarksMixin", "TurboSodiumFlatMovingMixin", "TurboFarmItemTickMixin",
 			"TurboFarmLightMixin", "TurboPacketHandleInvoker", "TurboPacketPacingMixin", "TurboPacketLightPacingMixin",
@@ -39,9 +39,9 @@ public final class VeloMixinPlugin implements IMixinConfigPlugin {
 			"TurboSodiumParticleWriteMixin", "TurboEntityDisplayCullMixin", "TurboEntityVisFieldsMixin", "TurboEntityVisibilityMixin",
 			"GpuCosmeticsMixin", "GpuCosmeticsLayerAccessor", "GpuCosmeticsSetupAccessor", "FenceBatchMixin", "FenceBatchFlipMixin",
 			"TurboEntityModelMeshMixin", "TurboEntityPartAccessor", "TurboEntityHeldDrawMixin", "TurboEntityHeldMeshMixin", "TurboEntityBlockDisplayMixin",
-			// 2026-12-05: shader packs on Velo's Vulkan (Sodium 0.8.15): face codes and the pack's shadow pass, as on 26.1
+			// 2026-12-05: shader packs on QRX_'s Vulkan (Sodium 0.8.15): face codes and the pack's shadow pass, as on 26.1
 			"VeloFoliageSodiumMixin", "VeloFluidSodiumMixin", "VeloBlockRenderContextAccessor", "VeloShadowSodiumMixin", "VeloShadowTargetMixin",
-			// Velo Shaders' screen passes: the extended Globals block
+			// QRX_ Shaders' screen passes: the extended Globals block
 			"VeloShadersGlobalsMixin");
 	/** GPU entities on 1.21.10 (2026-12-03). */
 	private static final Set<String> PORTED_1_21_10 = Set.of("TurboEntityModelMeshMixin", "TurboEntityPartAccessor", "TurboEntityHeldDrawMixin", "TurboEntityHeldMeshMixin",
@@ -63,7 +63,7 @@ public final class VeloMixinPlugin implements IMixinConfigPlugin {
 			"VeloFoliageSodiumMixin", "VeloFluidSodiumMixin", "VeloBlockRenderContextAccessor",
 			// and its shadow program: Sodium 0.8's meshes once more (RenderSectionManager.renderLayer, DefaultChunkRenderer batches)
 			"VeloShadowSodiumMixin", "VeloShadowTargetMixin",
-			// Velo Shaders' screen passes: the extended Globals block
+			// QRX_ Shaders' screen passes: the extended Globals block
 			"VeloShadersGlobalsMixin");
 
 	private static final Set<String> DROPPED = Set.of(System.getProperty("velo.dropMixins", "").split(","));
@@ -107,7 +107,7 @@ public final class VeloMixinPlugin implements IMixinConfigPlugin {
 		if ((simpleName.equals("TurboEntityTypeAccessor") || simpleName.equals("TurboEntitySetupAccessor")) && !mc261) {
 			return false;
 		}
-		// Shader packs' screen passes on Velo's Vulkan renderer (26.1, 1.21.11)
+		// Shader packs' screen passes on QRX_'s Vulkan renderer (26.1, 1.21.11)
 		if (simpleName.equals("VkPackFramesMixin") && !mc261 && !mc1211) {
 			return false;
 		}
@@ -125,7 +125,7 @@ public final class VeloMixinPlugin implements IMixinConfigPlugin {
 			return false;
 		}
 		// Instant Play's hidden window: VulkanMod replaces the window code it hooks (an @Overwrite), and Mixin then refuses
-		// the hook - the game didn't start at all for VulkanMod players (VELO-211, 11 crashes). Without it the game just
+		// the hook - the game didn't start at all for VulkanMod players (QRX_-211, 11 crashes). Without it the game just
 		// isn't kept hidden.
 		if ((simpleName.equals("ParkedWindowMixin") || simpleName.equals("ParkedShowWindowMixin"))
 				&& net.fabricmc.loader.api.FabricLoader.getInstance().isModLoaded("vulkanmod")) {
@@ -144,7 +144,7 @@ public final class VeloMixinPlugin implements IMixinConfigPlugin {
 		if (simpleName.startsWith("GpuCosmetics") && !hasVulkan) {
 			return false;
 		}
-		// Velo Shaders: the Vulkan versions (26.2 and 26.3).
+		// QRX_ Shaders: the Vulkan versions (26.2 and 26.3).
 		if ((simpleName.startsWith("VeloShaders") || simpleName.startsWith("VeloShadow") || simpleName.startsWith("VeloSodium")
 				|| simpleName.startsWith("VeloFoliage") || simpleName.startsWith("VeloBlockRender") || simpleName.startsWith("VeloFluid"))
 				&& !hasVulkan) {
@@ -164,11 +164,11 @@ public final class VeloMixinPlugin implements IMixinConfigPlugin {
 				.flatMap(mod -> mod.findPath("net/caffeinemc/mods/sodium/client/gl/shader/ShaderLoader.class")).isEmpty()) {
 			return false;
 		}
-		// Velo Turbo culling that reads Sodium's section tree: Vulkan-era versions with Sodium only.
+		// QRX_ Turbo culling that reads Sodium's section tree: Vulkan-era versions with Sodium only.
 		if (simpleName.startsWith("TurboSodium") && !(sodium && hasVulkan)) {
 			return false;
 		}
-		// dev A/B across runs: -Dvelo.dropMixins=Name,Name leaves these Velo mixins out
+		// dev A/B across runs: -Dvelo.dropMixins=Name,Name leaves these QRX_ mixins out
 		if (DROPPED.contains(simpleName)) {
 			return false;
 		}

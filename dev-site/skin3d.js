@@ -1,5 +1,5 @@
 /*
- * Try-on viewer for velo-client.com: a Minecraft player with 3D skin layers (every overlay pixel a small voxel, like
+ * Try-on viewer for qrx.invalid: a Minecraft player with 3D skin layers (every overlay pixel a small voxel, like
  * the launcher), wearing a cape (animated GIF, frame by frame), real 3D wings from their .vmesh (flapping around the
  * hinge, like in game), an aura or an emote (the player does it, with its effects). three.js, self-hosted. Exposes
  * window.velo.player3d(container, options).
@@ -534,7 +534,7 @@ function particleSprite(kind) {
  * keeps the pair's texture with a glint passing over it. The data is the game's own (tools/cosmetics/living_wings.py:
  * <id>_living.bin "VLW5" - per half and vertex how far along its blade, its gloss row and its glint phase, per triangle
  * crown or blade), next to this file in wings-living/. Null when the pair isn't living or anything doesn't fit the mesh -
- * then it simply stays still (also on dev.velo-client.com, which has no wings-living/).
+ * then it simply stays still (also on dev.qrx.invalid, which has no wings-living/).
  */
 const LIVING_WINGS = new Set(["hellblade", "voidcleaver", "emerald_reaper", "eclipse", "frostblade"]);
 async function loadLivingWings(itemId, halves) {

@@ -8,7 +8,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
-/** A Velo cloak replaces the vanilla cape texture (the vanilla cape model and physics draw it). */
+/** A QRX_ cloak replaces the vanilla cape texture (the vanilla cape model and physics draw it). */
 @Mixin(ClientPlayerEntity.class)
 public abstract class ClientPlayerEntityMixin {
 

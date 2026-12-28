@@ -21,13 +21,13 @@ import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
 
 /**
- * Velo Network on 1.8.9, the same protocol as the modern client: sign in with the Mojang join / hasJoined handshake
+ * QRX_ Network on 1.8.9, the same protocol as the modern client: sign in with the Mojang join / hasJoined handshake
  * (the access token only ever goes to Mojang), send a heartbeat with the equipped cloak every 20 s, and read who else
  * is online every 5 s. Everything runs on one background thread.
  */
 public final class VeloNetwork {
 
-	public static final String DEFAULT_SERVER = "https://api.velo-client.com";
+	public static final String DEFAULT_SERVER = "https://api.qrx.invalid";
 	public static final HttpClient HTTP = HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(10))
 			.followRedirects(HttpClient.Redirect.NORMAL).build();
 	private static final long AUTH_RETRY_MILLIS = 120_000;
@@ -89,7 +89,7 @@ public final class VeloNetwork {
 		}
 	}
 
-	/** The server from {@code config/network.json} (shared with the modern client); null = Velo Network off. */
+	/** The server from {@code config/network.json} (shared with the modern client); null = QRX_ Network off. */
 	public static String base() {
 		JsonObject config = Json.read(VeloPaths.config().resolve("network.json"));
 		String url = config == null || !config.has("serverUrl") ? DEFAULT_SERVER : Json.string(config, "serverUrl");
@@ -119,7 +119,7 @@ public final class VeloNetwork {
 		try {
 			String[] account = account();
 			if (account == null) {
-				status = "Offline account - sign in with a Microsoft account to use Velo Network";
+				status = "Offline account - sign in with a Microsoft account to use QRX_ Network";
 				return;
 			}
 			if (sessionToken != null && !account[0].equals(signedInUuid)) {
@@ -174,12 +174,12 @@ public final class VeloNetwork {
 			status = "Connected";
 			warned = false;
 		} catch (Exception e) {
-			status = e instanceof HttpStatus h && h.code >= 500 ? "Velo server is down (HTTP " + h.code + ")"
+			status = e instanceof HttpStatus h && h.code >= 500 ? "QRX_ server is down (HTTP " + h.code + ")"
 					: String.valueOf(e.getMessage()).startsWith("Mojang rejected")
-					? "Your Minecraft session expired - restart the game from the launcher" : "Can't reach the Velo server";
+					? "Your Minecraft session expired - restart the game from the launcher" : "Can't reach the QRX_ server";
 			if (!warned) {
 				warned = true;
-				VeloLegacy.LOGGER.warn("Velo Network: {} ({})", status, e.toString());
+				VeloLegacy.LOGGER.warn("QRX_ Network: {} ({})", status, e.toString());
 			}
 		}
 	}
@@ -213,12 +213,12 @@ public final class VeloNetwork {
 		verify.addProperty("kind", "game");
 		String token = Json.string(post("/v1/session/verify", verify, 15), "sessionToken");
 		if (token == null) {
-			throw new java.io.IOException("No session token from the Velo server");
+			throw new java.io.IOException("No session token from the QRX_ server");
 		}
 		signedInUuid = account[0];
 		sessionToken = token;
 		nextAuth = 0;
-		VeloLegacy.LOGGER.info("Velo Network: signed in as {}", account[1]);
+		VeloLegacy.LOGGER.info("QRX_ Network: signed in as {}", account[1]);
 	}
 
 	private static void poll() {
@@ -242,7 +242,7 @@ public final class VeloNetwork {
 			}
 			VeloUsers.replaceAll(entries);
 		} catch (Exception e) {
-			VeloLegacy.LOGGER.debug("Velo Network online poll failed", e);
+			VeloLegacy.LOGGER.debug("QRX_ Network online poll failed", e);
 		}
 	}
 
@@ -267,7 +267,7 @@ public final class VeloNetwork {
 			} catch (Exception ignored) {
 				// not JSON
 			}
-			return code >= 500 ? "Velo server is down (HTTP " + code + ")" : "The Velo server said no (HTTP " + code + ")";
+			return code >= 500 ? "QRX_ server is down (HTTP " + code + ")" : "The QRX_ server said no (HTTP " + code + ")";
 		}
 	}
 
@@ -275,7 +275,7 @@ public final class VeloNetwork {
 	static JsonObject publicGet(String path) throws Exception {
 		String base = base();
 		if (base == null) {
-			throw new Async.NotConnected("Velo Network is turned off");
+			throw new Async.NotConnected("QRX_ Network is turned off");
 		}
 		HttpResponse<String> response = HTTP.send(HttpRequest.newBuilder(URI.create(base + path)).header("Accept", "application/json")
 				.timeout(Duration.ofSeconds(20)).GET().build(), HttpResponse.BodyHandlers.ofString(java.nio.charset.StandardCharsets.UTF_8));
@@ -293,7 +293,7 @@ public final class VeloNetwork {
 		String token = sessionToken;
 		String base = base();
 		if (token == null || base == null) {
-			throw new Async.NotConnected(account() == null ? "Offline account - sign in with a Microsoft account" : "Not connected to Velo Network yet");
+			throw new Async.NotConnected(account() == null ? "Offline account - sign in with a Microsoft account" : "Not connected to QRX_ Network yet");
 		}
 		HttpRequest.Builder request = HttpRequest.newBuilder(URI.create(base + path)).header("Accept", "application/json")
 				.header("Authorization", "Bearer " + token).timeout(Duration.ofSeconds(timeoutSeconds));

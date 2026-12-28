@@ -39,11 +39,11 @@ import java.util.zip.ZipInputStream;
 import java.util.zip.ZipOutputStream;
 
 /**
- * Velo+ Cloud Sync: your Velo setup on every PC, with restore points on the Velo server.
+ * QRX_+ Cloud Sync: your QRX_ setup on every PC, with restore points on the QRX_ server.
  *
  * <p><b>What's in a backup.</b> Module settings and HUD layouts (every saved profile), server auto-profiles, crosshairs,
- * waypoints, loadouts, theme, keybinds (Velo's own and the {@code key_} lines of {@code options.txt}) and the other
- * Velo settings in {@link #CONFIG_FILES}. Never account or sign-in files, proofs or caches.
+ * waypoints, loadouts, theme, keybinds (QRX_'s own and the {@code key_} lines of {@code options.txt}) and the other
+ * QRX_ settings in {@link #CONFIG_FILES}. Never account or sign-in files, proofs or caches.
  *
  * <p><b>Syncing.</b> {@code config/cloud-sync.json} remembers the hash of what was last synced. After sign-in the game
  * compares: only the cloud changed -> it's pulled; only this PC changed -> it's pushed; both -> this PC wins and the
@@ -75,7 +75,7 @@ public final class CloudSync {
 	 */
 	private static final Set<String> OLD_GLOBAL_ACCOUNT_FILES = Set.of("cosmetics-aura.json", "cosmetics-cape.json", "cosmetics-wings.json",
 			"name-style.json", "loadout-active.txt");
-	/** Whole folders under the Velo root that travel. */
+	/** Whole folders under the QRX_ root that travel. */
 	private static final String[] FOLDERS = {"saved-profiles", "profiles", "crosshairs"};
 	private static final String KEYBINDS = "minecraft/keybinds.txt";
 	private static final long MAX_FILE_BYTES = 1024 * 1024;
@@ -406,7 +406,7 @@ public final class CloudSync {
 		String base = VeloServerClient.serverBaseUrl();
 		String token = VeloServerClient.sessionToken();
 		if (base == null || token == null) {
-			throw new IllegalStateException("Not connected to the Velo Network yet");
+			throw new IllegalStateException("Not connected to the QRX_ Network yet");
 		}
 		return HttpRequest.newBuilder(URI.create(base + path)).timeout(Duration.ofSeconds(30)).header("Authorization", "Bearer " + token);
 	}

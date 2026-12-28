@@ -23,7 +23,7 @@ a{color:#FF6B6F}a:hover{color:#ff8a8d}
 <div style="position:absolute;left:210px;top:90px;width:860px;height:540px;display:flex;background:#110E0F;border:1px solid rgba(255,255,255,.07);border-radius:14px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.55)">
 
 <nav aria-label="Sections" style="width:64px;flex:none;background:#0D0B0B;border-right:1px solid rgba(255,255,255,.05);display:flex;flex-direction:column;align-items:center;padding:14px 0;gap:6px">
-<svg width="26" height="26" viewBox="0 0 24 24" role="img" aria-label="Velo" style="margin-bottom:12px"><path d="M3 5l5 0 4 9 4-9 5 0-7 15h-4z" fill="#D7262D"></path></svg>
+<svg width="26" height="26" viewBox="0 0 24 24" role="img" aria-label="QRX_" style="margin-bottom:12px"><path d="M3 5l5 0 4 9 4-9 5 0-7 15h-4z" fill="#D7262D"></path></svg>
 <sc-for list="{{rail}}" as="r" hint-placeholder-count="7">
 <button class="velo-rail-btn" aria-label="{{r.label}}" title="{{r.label}}" onClick="{{r.pick}}" style="{{r.style}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{r.icon}}"></path></svg></button>
 </sc-for>
@@ -108,7 +108,7 @@ class Component extends DCLogic {
         toggle: (e) => { if (e) e.stopPropagation(); this.setState({ on: { ...on, [m[0]]: !active } }); }
       };
     });
-    const railItems = [['Modules', I.grid], ['Locker', I.locker], ['Friends', I.friends], ['Clips', I.clips], ['Velo Rewind', I.rewind], ['Map', I.map], ['Store', I.store]];
+    const railItems = [['Modules', I.grid], ['Locker', I.locker], ['Friends', I.friends], ['Clips', I.clips], ['QRX_ Rewind', I.rewind], ['Map', I.map], ['Store', I.store]];
     const rail = railItems.map((r, i) => ({
       label: r[0], icon: r[1], pick: () => this.setState({ rail: i }),
       style: 'width:44px;height:44px;border:0;border-radius:10px;display:flex;align-items:center;justify-content:center;cursor:pointer;'

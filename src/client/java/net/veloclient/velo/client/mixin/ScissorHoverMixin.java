@@ -9,7 +9,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 /**
  * Hover inside scrolled/clipped areas under a scaled pose. Vanilla stores the scissor rect already transformed by
- * the pose but tests the untransformed mouse point against it, so in dense Velo windows (and while a window
+ * the pose but tests the untransformed mouse point against it, so in dense QRX_ windows (and while a window
  * animates) widgets in a scroll region lost their hover everywhere but near the top-left corner. Map the point
  * through the pose first - only in dense windows, where the mouse really is in pose units.
  */
@@ -25,7 +25,7 @@ public abstract class ScissorHoverMixin {
 	/*@Inject(method = "containsPointInScissor", at = @At("HEAD"), cancellable = true)
 	*///?}
 	private void velo$mapThroughPose(int x, int y, CallbackInfoReturnable<Boolean> cir) {
-		// Only dense Velo windows hand widgets the mouse in pose units; elsewhere (other mods' scaled UIs) the point is
+		// Only dense QRX_ windows hand widgets the mouse in pose units; elsewhere (other mods' scaled UIs) the point is
 		// already in screen units and mapping it again would break their hover. Resized inventories are in pose units too.
 		if (velo$mapping || !net.veloclient.velo.client.gui.window.DenseGui.active()
 				&& net.veloclient.velo.client.modules.qol.InventoryScale.drawing() == 1f) {

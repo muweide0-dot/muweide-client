@@ -1,4 +1,4 @@
-//! VELO-240 (launcher 1.6.1, Ornithe 1.8.9 profile): ViaVersion without ViaFabric. The dependency fix installed
+//! QRX_-240 (launcher 1.6.1, Ornithe 1.8.9 profile): ViaVersion without ViaFabric. The dependency fix installed
 //! ViaFabric's Legacy Fabric build ("+legacy", listed on Modrinth under "fabric"), the game crashed in its entrypoint,
 //! and the Doctor looped Update / Turn off / Turn on. Built from that report's mod list and crash; Modrinth is a
 //! hand-written fixture, no network.
@@ -37,7 +37,7 @@ Caused by: java.lang.IllegalStateException: ViaFabric sub-mod didn't load correc
 \t... 7 more
 ";
 
-/// The report's mods (minus Velo's own jar, which the test can't build), id and version from their file names.
+/// The report's mods (minus QRX_'s own jar, which the test can't build), id and version from their file names.
 const OTHER_MODS: [(&str, &str, &str); 9] = [
     ("Ksyxis-1.4.6.jar", "ksyxis", "1.4.6"),
     ("Sarcio-1.2.0.jar", "sarcio", "1.2.0"),
@@ -136,7 +136,7 @@ fn setup(name: &str, mc: &str, with_ornithe: bool, viafabric: Option<&str>) -> S
         java_home: PathBuf::from("/nonexistent"),
         java_feature: 25,
     });
-    let instance = Instance { id: Some("p".into()), name: Some("Velo Client (1.8.9)".into()), mc_version: Some(mc.into()), ..Default::default() };
+    let instance = Instance { id: Some("p".into()), name: Some("QRX_ Client (1.8.9)".into()), mc_version: Some(mc.into()), ..Default::default() };
     let mods = env.mods_dir("p");
     std::fs::create_dir_all(&mods).unwrap();
     for (file, id, v) in OTHER_MODS {
@@ -157,7 +157,7 @@ fn setup(name: &str, mc: &str, with_ornithe: bool, viafabric: Option<&str>) -> S
     let mut ctx = Context::new(env);
     ctx.machine = Arc::new(|| Machine { total_mb: 7917, available_mb: 3567 });
     ctx.modrinth = fake.clone();
-    ctx.server = Arc::new(Server::default); // never talk to Velo's server
+    ctx.server = Arc::new(Server::default); // never talk to QRX_'s server
     Setup { ctx, instance, fake, mods }
 }
 

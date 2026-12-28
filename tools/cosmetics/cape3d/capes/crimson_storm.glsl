@@ -1,4 +1,4 @@
-// Crimson Storm - blood-red storm clouds and rain; red lightning splits the sky behind the sharp Velo logo twice a loop.
+// Crimson Storm - blood-red storm clouds and rain; red lightning splits the sky behind the sharp QRX_ logo twice a loop.
 
 const vec3 GLOW = vec3(2.2, 0.12, 0.1);
 const vec3 HOT = vec3(2.6, 1.4, 1.2);

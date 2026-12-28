@@ -36,7 +36,7 @@ classpath = f'{app}/launcher.jar:{gson}:{app}/webp-imageio-0.1.6.jar'
 javafx = ':'.join(str(p) for p in app.glob('javafx-*.jar'))
 classes = work / 'classes'
 # The reference jar can be built from an older tree than the one Rust is ported from: the launch package comes from the
-# source tree, and both sides get the marker of a Velo jar that brings its own Vulkan renderer (1.21.11).
+# source tree, and both sides get the marker of a QRX_ jar that brings its own Vulkan renderer (1.21.11).
 sources = sorted((here.parent.parent / 'launcher/src/main/java/net/veloclient/launcher/launch').glob('*.java'))
 subprocess.run([str(java_home / 'bin/javac'), '-nowarn', '-d', str(classes), '-cp', f'{classpath}:{javafx}', str(here / 'Launch.java'), *map(str, sources)],
                check=True)

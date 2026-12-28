@@ -10,7 +10,7 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
 /**
- * Everything the Velo server list needs from vanilla's multiplayer screen, in one place per game version: its server
+ * Everything the QRX_ server list needs from vanilla's multiplayer screen, in one place per game version: its server
  * list (servers.dat), the pinger, joining, and the hidden vanilla list (selected so vanilla's Edit / Delete act on the
  * right server). The list itself only sees {@link Server} - name, address, MOTD, players, ping, icon.
  */
@@ -36,7 +36,7 @@ public final class ServerCompat {
 	}
 
 	/**
-	 * Vanilla's list of each screen, remembered: Velo takes it out of the screen's widgets, and looking it up among them
+	 * Vanilla's list of each screen, remembered: QRX_ takes it out of the screen's widgets, and looking it up among them
 	 * afterwards found nothing - Join / Edit / Delete never got a selection (caught before release, 2026-11-29). Weak on
 	 * both sides (the list holds its screen).
 	 */

@@ -13,10 +13,10 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 /**
- * Pulls the Velo Client Addons from the latest release of the <b>private</b> GitHub repo
- * ({@code VELO_PLUS_GITHUB_REPO}, e.g. {@code velo345/velo-client-plus}) into the {@link AddonStore}, using a
+ * Pulls the QRX_ Client Addons from the latest release of the <b>private</b> GitHub repo
+ * ({@code VELO_PLUS_GITHUB_REPO}, e.g. {@code muweide0-dot/muweide-client-plus}) into the {@link AddonStore}, using a
  * read-only token ({@code VELO_PLUS_GITHUB_TOKEN}). Release assets are named
- * {@code velo-addons-<version>+<minecraft>.jar}. This is how Velo+ members get their download without
+ * {@code velo-addons-<version>+<minecraft>.jar}. This is how QRX_+ members get their download without
  * having - or needing - any access to that repo: they ask the server (through the launcher), the server
  * hands over the jar it fetched. Runs hourly and on demand ({@code POST /v1/admin/addons/sync}).
  */

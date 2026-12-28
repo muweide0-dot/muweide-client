@@ -15,7 +15,7 @@ import net.veloclient.velo.client.network.CloakLibraryClient;
 
 /**
  * One cloak in the Locker's Community tab: the server's front still (never the full GIF in a grid), its name, who made
- * it and how many wear it. Animated ones carry the sparkle; without Velo+ they're locked. Click wears it, right-click
+ * it and how many wear it. Animated ones carry the sparkle; without QRX_+ they're locked. Click wears it, right-click
  * reports it.
  */
 public final class VeloCommunityCloakTile extends ClickableWidget {

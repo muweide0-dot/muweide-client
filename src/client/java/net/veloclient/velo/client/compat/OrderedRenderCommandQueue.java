@@ -9,7 +9,7 @@ import net.minecraft.client.util.math.MatrixStack;
 
 /^*
  * 1.21.1 draws immediately (the render command queue came in 1.21.9): the same calls, written straight into the frame's
- * buffers, so Velo's renderers submit the same way on every version.
+ * buffers, so QRX_'s renderers submit the same way on every version.
  ^/
 public final class OrderedRenderCommandQueue {
 

@@ -70,7 +70,7 @@ public final class SaleUi {
 	private static String what(JsonObject sale) {
 		boolean coins = !sale.has("coins") || sale.get("coins").getAsBoolean();
 		boolean plus = !sale.has("plus") || sale.get("plus").getAsBoolean();
-		return coins && plus ? "Velo Coins & Velo+" : coins ? "every coin pack" : "Velo+";
+		return coins && plus ? "QRX_ Coins & QRX_+" : coins ? "every coin pack" : "QRX_+";
 	}
 
 	private static String clock(long millis) {
@@ -275,7 +275,7 @@ public final class SaleUi {
 		off.setMinWidth(Region.USE_PREF_SIZE);
 		HBox big = new HBox(12, num, off);
 		big.setAlignment(Pos.BOTTOM_LEFT);
-		Label sub = new Label("Half price on " + what(sale) + " - the biggest deal Velo runs this year. Ends with Cyber Monday.");
+		Label sub = new Label("Half price on " + what(sale) + " - the biggest deal QRX_ runs this year. Ends with Cyber Monday.");
 		sub.setWrapText(true);
 		sub.setStyle("-fx-text-fill: #C9C9D1; -fx-font-size: 15px;");
 		Label countdown = new Label(countdownText(sale));
@@ -298,7 +298,7 @@ public final class SaleUi {
 		Runnable[] close = new Runnable[1];
 		if (biggest != null && biggest.has("fullPrice") && !biggest.get("fullPrice").isJsonNull()) {
 			int coins = biggest.get("coins").getAsInt() + biggest.get("bonus").getAsInt();
-			deals.getChildren().add(deal("sparkles", String.format(Locale.ROOT, "%,d Velo Coins", coins), biggest.get("fullPrice").getAsDouble(),
+			deals.getChildren().add(deal("sparkles", String.format(Locale.ROOT, "%,d QRX_ Coins", coins), biggest.get("fullPrice").getAsDouble(),
 					biggest.get("price").getAsDouble(), symbol, () -> {
 						close[0].run();
 						openCoins.run();
@@ -306,7 +306,7 @@ public final class SaleUi {
 		}
 		JsonObject plus = catalog.has("plus") && catalog.get("plus").isJsonObject() ? catalog.getAsJsonObject("plus") : null;
 		if (plus != null && plus.has("fullPrice") && !plus.get("fullPrice").isJsonNull()) {
-			deals.getChildren().add(deal("crown", "Velo+ · your first month", plus.get("fullPrice").getAsDouble(), plus.get("price").getAsDouble(), symbol, () -> {
+			deals.getChildren().add(deal("crown", "QRX_+ · your first month", plus.get("fullPrice").getAsDouble(), plus.get("price").getAsDouble(), symbol, () -> {
 				close[0].run();
 				openPlus.run();
 			}));

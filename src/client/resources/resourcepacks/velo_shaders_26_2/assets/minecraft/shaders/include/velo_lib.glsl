@@ -1,6 +1,6 @@
 #version 330
 
-// Velo Shaders - terrain functions shared by vanilla's and Sodium's chunk shaders.
+// QRX_ Shaders - terrain functions shared by vanilla's and Sodium's chunk shaders.
 // Needs VeloSun, VeloCam, VeloSky and VeloPack from a globals block (both packs' globals.glsl).
 // Vertex shaders #define VELO_VERTEX before importing (the rest uses dFdx/dFdy).
 // Settings arrive as 8-bit values packed four to a uint (VeloShadersModule.writeGlobals);
@@ -56,7 +56,7 @@ uint velo_dimension() {
     return (velo_extra() >> 16u) & 15u;
 }
 
-// Dev cost A/B ("no chunk lighting"): bit 20 of VeloSun.z skips Velo's terrain lighting.
+// Dev cost A/B ("no chunk lighting"): bit 20 of VeloSun.z skips QRX_'s terrain lighting.
 bool velo_ab_flat() {
     return ((velo_extra() >> 20u) & 1u) != 0u;
 }
@@ -226,7 +226,7 @@ vec3 velo_light_dir() {
 
 
 // The chunk meshes carry vanilla's fixed face shading in their vertex colour (top 1.0, north/south 0.8, east/west 0.6,
-// bottom 0.5). Velo lights each face by the real sun, so that shade came on top and every side face ended up far too
+// bottom 0.5). QRX_ lights each face by the real sun, so that shade came on top and every side face ended up far too
 // dark (the "dull" look). Axis-aligned faces get it divided out again; ambient occlusion in the colour stays.
 // Plants (crossed quads, not axis-aligned) and the nether (vanilla shades it differently) are left alone.
 vec3 velo_unshade(vec3 tint, vec3 n) {
@@ -238,7 +238,7 @@ vec3 velo_unshade(vec3 tint, vec3 n) {
     return min(tint / shade, vec3(1.0));
 }
 
-// ---- Velo light model --------------------------------------------------------------------------
+// ---- QRX_ light model --------------------------------------------------------------------------
 // The chunk shaders light every texel themselves (instead of vanilla's colourless lightmap):
 // ambient sky light + sunlight (moonlight) + block light, each with its own colour per time of day.
 // The sunlight share goes out in alpha so the light pass removes exactly that part in shadow -

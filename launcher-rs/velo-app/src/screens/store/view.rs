@@ -1,5 +1,5 @@
-//! `ui/StoreView` and `LauncherApp.showStore`: Featured (the current collection, categories, daily picks, Velo+ and
-//! coins, auras, emotes, cloaks), a tab per kind, Bundles, Velo+ and the Wishlist. The collection banner shows the
+//! `ui/StoreView` and `LauncherApp.showStore`: Featured (the current collection, categories, daily picks, QRX_+ and
+//! coins, auras, emotes, cloaks), a tab per kind, Bundles, QRX_+ and the Wishlist. The collection banner shows the
 //! pair's picture (the 3D showcase needs `Wings3D`, not ported).
 
 use super::{art, item_pages, sale, tiles, web_code};
@@ -49,7 +49,7 @@ const PAGES: [(Page, &str); 12] = [
     (Page::Pets, "Pets"),
     (Page::Shields, "Shields"),
     (Page::Bundles, "Bundles"),
-    (Page::Plus, "Velo+"),
+    (Page::Plus, "QRX_+"),
 ];
 
 thread_local! {
@@ -724,7 +724,7 @@ fn compact_hero(ui: &mut Ui, collection: Option<&wings::Collection>, list: &[win
     ui.set_alignment(tag_row, Pos::CenterLeft);
     let name = widgets::label(ui, collection.map_or("Wings", |c| c.name.as_str()), &["t-display"]);
     ui.set_style(name, "-fx-font-size: 32px;");
-    let words = collection.map_or("Animated 3D wings every Velo player sees.", |c| c.description.as_str());
+    let words = collection.map_or("Animated 3D wings every QRX_ player sees.", |c| c.description.as_str());
     let description = widgets::label(ui, words, &["t-body"]);
     ui.set_wrap_text(description, true);
     let thumbs = ui.flow(8.0, 8.0, &[]);
@@ -775,7 +775,7 @@ fn featured_hero(ui: &mut Ui, collection: Option<&wings::Collection>, list: Rc<V
     ui.set_alignment(tag_row, Pos::CenterLeft);
     let name = widgets::label(ui, collection.map_or("Wings", |c| c.name.as_str()), &["t-display"]);
     ui.set_style(name, "-fx-font-size: 56px;");
-    let description = widgets::label(ui, collection.map_or("Animated 3D wings every Velo player sees.", |c| c.description.as_str()), &["t-body"]);
+    let description = widgets::label(ui, collection.map_or("Animated 3D wings every QRX_ player sees.", |c| c.description.as_str()), &["t-body"]);
     ui.set_style(description, "-fx-font-size: 15px;");
     ui.set_wrap_text(description, true);
     ui.set_max_width(description, 440.0);
@@ -1000,7 +1000,7 @@ fn tile_for(ui: &mut Ui, item_id: &str) -> Option<NodeId> {
     Some(art::cape_tile(ui, &item, move |ui| item_pages::show_cape(&app(), ui, &again)))
 }
 
-/// Velo+ teaser on the left, coin packs on the right.
+/// QRX_+ teaser on the left, coin packs on the right.
 fn plus_and_coins_row(ui: &mut Ui) -> NodeId {
     let badge = ui.image_view(res::resource("velo-plus-badge.png", 96.0, 60.0));
     let pitch = widgets::label(ui, "Monthly coins, the Addons and the + badge", &["t-heading"]);
@@ -1009,7 +1009,7 @@ fn plus_and_coins_row(ui: &mut Ui) -> NodeId {
     let sub = widgets::label(ui, "Plus the VIP Discord role. Cancel any time.", &["t-body"]);
     let pitch_box = ui.vbox(6.0, &[pitch, sub]);
     ui.set_hgrow(pitch_box, Priority::Always);
-    let get = widgets::button(ui, "Get Velo+", &["primary-button"]);
+    let get = widgets::button(ui, "Get QRX_+", &["primary-button"]);
     ui.set_min_width(get, USE_PREF_SIZE);
     ui.on_action(get, |ui, _| go(ui, Page::Plus));
     let plus = if stage::world() {
@@ -1028,7 +1028,7 @@ fn plus_and_coins_row(ui: &mut Ui) -> NodeId {
     ui.on_mouse_clicked(plus, |ui, _| go(ui, Page::Plus));
     ui.set_hgrow(plus, Priority::Always);
 
-    let coins_title = widgets::label(ui, "Velo Coins", &["t-heading"]);
+    let coins_title = widgets::label(ui, "QRX_ Coins", &["t-heading"]);
     let packs = ui.hbox(10.0, &[]);
     let coins = ui.vbox(14.0, &[coins_title, packs]);
     ui.add_class(coins, "card");
@@ -1806,18 +1806,18 @@ fn aura_grid(ui: &mut Ui, list: &[auras::AuraType], min_tile: f64) -> NodeId {
     grid
 }
 
-// ---- Velo+ ----
+// ---- QRX_+ ----
 
-/// What Velo+ adds: (icon, title, text).
+/// What QRX_+ adds: (icon, title, text).
 const PLUS_FEATURES: [(&str, &str, &str); 8] = [
     ("globe", "World Hosting", "Play your singleplayer world with friends from anywhere - no port forwarding. Invite friends, share a code or go public in Discover. Friends join free."),
     ("download", "Cloud Sync & restore points", "Settings, HUD layouts, profiles, waypoints and keybinds on every PC. Roll back to any of 30 restore points."),
     ("clips", "Clips Pro", "A 2-5 minute replay buffer at 1080p60 with sound, automatic clips on kills and wins, share links (kept 60 days) and sending clips to friends."),
     ("sparkles", "Name Styles", "21 animated effects, your colours, 9 fonts and icons - on your name in chat, the tab list and above your head."),
-    ("cape", "Animated custom cloaks", "Import your own GIF cloak and every Velo player sees it move."),
+    ("cape", "Animated custom cloaks", "Import your own GIF cloak and every QRX_ player sees it move."),
     ("image", "Your Home background", "Put your own picture or animated GIF on the launcher's Home screen instead of the island - always scaled to fill the card."),
-    ("gift", "Velo Coins every month", "Spend them on wings, cloaks and auras in the Store."),
-    ("crown", "The + badge & VIP role", "A red plus next to your name for every Velo player, and the VIP role on Discord."),
+    ("gift", "QRX_ Coins every month", "Spend them on wings, cloaks and auras in the Store."),
+    ("crown", "The + badge & VIP role", "A red plus next to your name for every QRX_ player, and the VIP role on Discord."),
 ];
 
 fn padded(ui: &mut Ui, node: NodeId) -> NodeId {
@@ -1838,7 +1838,7 @@ fn date_of(millis: i64) -> String {
     chrono::DateTime::from_timestamp_millis(millis).map(|t| t.with_timezone(&chrono::Local).format("%Y-%m-%d").to_string()).unwrap_or_default()
 }
 
-/// Velo+: the pitch, price and subscribe button on the left, Free vs Velo+ on the right, the perks underneath.
+/// QRX_+: the pitch, price and subscribe button on the left, Free vs QRX_+ on the right, the perks underneath.
 fn plus_page(ui: &mut Ui) -> NodeId {
     let badge = ui.image_view(res::resource("velo-plus-badge.png", 120.0, 72.0));
     let headline = widgets::label(ui, "Play more.\nUnlock everything.", &["t-display"]);
@@ -1857,7 +1857,7 @@ fn plus_page(ui: &mut Ui) -> NodeId {
     ui.set_alignment(price_row, Pos::BaselineLeft);
     let status = ui.label("");
     ui.set_style(status, "-fx-text-fill: -velo-green; -fx-font-family: 'Geist SemiBold';");
-    let subscribe = widgets::button(ui, "Subscribe to Velo+", &["primary-button", "button-lg"]);
+    let subscribe = widgets::button(ui, "Subscribe to QRX_+", &["primary-button", "button-lg"]);
     ui.set_disable(subscribe, true);
     // the yearly plan (shown once the server says there is one)
     let yearly = widgets::button(ui, "Yearly", &["button-lg"]);
@@ -1881,22 +1881,22 @@ fn plus_page(ui: &mut Ui) -> NodeId {
     ui.set_column_constraints(table, vec![c0, c1.clone(), c1]);
     let what_head = widgets::label(ui, "What you get", &["t-strong"]);
     let free_head = muted(ui, "Free");
-    let plus_head = widgets::label(ui, "Velo+", &["badge", "badge-new"]);
+    let plus_head = widgets::label(ui, "QRX_+", &["badge", "badge-new"]);
     ui.set_style(plus_head, "-fx-font-size: 11px; -fx-padding: 3 10 3 10;");
     let head = padded(ui, what_head);
     for (column, node) in [head, free_head, plus_head].into_iter().enumerate() {
         ui.grid_add(table, node, column, 0, 1, 1);
     }
     let rows = [
-        ("Velo Client, launcher, free cosmetics", "Everything you have today", true),
-        ("Velo Coins every month", "Spend on wings, cloaks and auras", false),
+        ("QRX_ Client, launcher, free cosmetics", "Everything you have today", true),
+        ("QRX_ Coins every month", "Spend on wings, cloaks and auras", false),
         ("World Hosting", "Your world for friends from anywhere, no port forwarding", false),
         ("Cloud Sync & Clips Pro", "Backups on every PC, 1080p60 clips with share links", false),
         ("Name Styles & animated cloaks", "Animated names, your own GIF cloak", false),
         ("Your Home background", "Your own picture or GIF in the launcher", false),
-        ("The Velo+ badge", "In chat, tab list and above your head", false),
+        ("The QRX_+ badge", "In chat, tab list and above your head", false),
         ("VIP role in the Discord", "Given automatically once linked", false),
-        ("Keeps Velo independent", "Built by a small team", false),
+        ("Keeps QRX_ independent", "Built by a small team", false),
     ];
     let mut coins_row = None;
     for (i, (title, detail, in_free)) in rows.into_iter().enumerate() {
@@ -1958,7 +1958,7 @@ fn plus_page(ui: &mut Ui) -> NodeId {
         ui.set_max_height(card, MAX);
         ui.grid_add(perks, card, i % columns, i / columns, 1, 1);
     }
-    let show_plus = ui.check_box("Show the + of Velo+ on my badge");
+    let show_plus = ui.check_box("Show the + of QRX_+ on my badge");
     ui.set_selected(show_plus, badges::plus_show(&app().env));
     ui.on_action(show_plus, move |ui, _| {
         let on = ui.is_selected(show_plus);
@@ -1970,7 +1970,7 @@ fn plus_page(ui: &mut Ui) -> NodeId {
     let addons = ui.vbox(14.0, &[perks, show_plus]);
     let addon_section = section(ui, "What's included", None, addons);
 
-    // accounts that never had Velo+ get it free for a week first - one trial per account, no payment involved
+    // accounts that never had QRX_+ get it free for a week first - one trial per account, no payment involved
     let trial = Rc::new(Cell::new(false));
     let trial_days = Rc::new(Cell::new(7i64));
     let store = app().net.store.clone();
@@ -1983,7 +1983,7 @@ fn plus_page(ui: &mut Ui) -> NodeId {
                 return;
             }
             let Some(r) = result else {
-                ui.set_text(price, "Velo+");
+                ui.set_text(price, "QRX_+");
                 ui.set_text(per, "Sign in to see the price");
                 return;
             };
@@ -2007,14 +2007,14 @@ fn plus_page(ui: &mut Ui) -> NodeId {
                 ui.set_style(price, "-fx-font-size: 36px;-fx-text-fill: #FF6B6F;");
             }
             if let Some(label) = coins_row {
-                ui.set_text(label, &format!("{} Velo Coins every month", tiles::format(coins)));
+                ui.set_text(label, &format!("{} QRX_ Coins every month", tiles::format(coins)));
             }
             if flag("plus") {
                 let until = r.get("until").and_then(Value::as_i64).unwrap_or(0);
                 let text = if until > 7_258_118_400_000 {
-                    "You're Velo+  \u{b7}  forever".to_string()
+                    "You're QRX_+  \u{b7}  forever".to_string()
                 } else {
-                    format!("You're Velo+  \u{b7}  active until {}", date_of(until))
+                    format!("You're QRX_+  \u{b7}  active until {}", date_of(until))
                 };
                 ui.set_text(status, &text);
                 ui.set_text(subscribe, "Extend / manage");
@@ -2050,7 +2050,7 @@ fn plus_page(ui: &mut Ui) -> NodeId {
             move |ui, json| {
                 ui.set_disable(yearly, false);
                 widgets::open_external(json.get("checkoutUrl").and_then(Value::as_str).unwrap_or(""));
-                ui.set_text(message, "Finish the payment in your browser - a year of Velo+ switches on within a minute.");
+                ui.set_text(message, "Finish the payment in your browser - a year of QRX_+ switches on within a minute.");
             },
             move |ui, error| {
                 ui.set_disable(yearly, false);
@@ -2070,11 +2070,11 @@ fn plus_page(ui: &mut Ui) -> NodeId {
                 move |ui, json| {
                     trial.set(false);
                     let until = json.get("until").and_then(Value::as_i64).unwrap_or(0);
-                    ui.set_text(status, &format!("Velo+ trial  \u{b7}  active until {}", date_of(until)));
+                    ui.set_text(status, &format!("QRX_+ trial  \u{b7}  active until {}", date_of(until)));
                     ui.set_text(subscribe, "Subscribe");
                     ui.set_disable(subscribe, false);
                     ui.set_shown(show_plus, true);
-                    ui.set_text(message, &format!("Velo+ is on for {days} days - restart the game to use it everywhere."));
+                    ui.set_text(message, &format!("QRX_+ is on for {days} days - restart the game to use it everywhere."));
                 },
                 move |ui, error| {
                     ui.set_disable(subscribe, false);
@@ -2090,7 +2090,7 @@ fn plus_page(ui: &mut Ui) -> NodeId {
             move |ui, json| {
                 ui.set_disable(subscribe, false);
                 widgets::open_external(json.get("checkoutUrl").and_then(Value::as_str).unwrap_or(""));
-                ui.set_text(message, "Finish the payment in your browser - Velo+ switches on within a minute.");
+                ui.set_text(message, "Finish the payment in your browser - QRX_+ switches on within a minute.");
             },
             move |ui, error| {
                 ui.set_disable(subscribe, false);
@@ -2111,7 +2111,7 @@ fn welcome_gift_banner(ui: &mut Ui) -> NodeId {
     let icon = ui.stack(&[glyph]);
     widgets::fixed(ui, icon, 48.0, 48.0);
     ui.set_style(icon, "-fx-background-color: rgba(247,192,74,0.18); -fx-background-radius: 12;");
-    let title = widgets::label(ui, "Welcome to Velo 1.0 - pick one cosmetic, free", &["t-strong"]);
+    let title = widgets::label(ui, "Welcome to QRX_ 1.0 - pick one cosmetic, free", &["t-strong"]);
     ui.set_style(title, "-fx-font-size: 16px;");
     let until = chrono::DateTime::from_timestamp_millis(app().net.store.welcome_gift_until())
         .map(|t| t.with_timezone(&chrono::Local).format("%-d %B").to_string())
@@ -2130,14 +2130,14 @@ fn welcome_gift_banner(ui: &mut Ui) -> NodeId {
     boxed
 }
 
-const PUBLIC_DISCORD: &str = "https://discord.gg/tGwn8RsMpv";
+const PUBLIC_DISCORD: &str = "https://qrx.invalid/discord";
 
 pub fn discord_banner(ui: &mut Ui) -> NodeId {
     let glyph = icons::icon(ui, "link", 20.0, Rgba::web("#8EA1FF"));
     let icon = ui.stack(&[glyph]);
     widgets::fixed(ui, icon, 46.0, 46.0);
     ui.set_style(icon, "-fx-background-color: rgba(88,101,242,0.18); -fx-background-radius: 12;");
-    let title = widgets::label(ui, "Join the Velo Discord \u{b7} free Velo Neon cloak", &["t-strong"]);
+    let title = widgets::label(ui, "Join the QRX_ Discord \u{b7} free QRX_ Neon cloak", &["t-strong"]);
     ui.set_style(title, "-fx-font-size: 17px;");
     let status = muted(
         ui,

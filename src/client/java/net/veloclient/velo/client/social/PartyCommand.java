@@ -15,11 +15,11 @@ import java.util.Locale;
 import java.util.concurrent.CompletableFuture;
 
 /**
- * Makes {@code /party} a real (client) command while you're in a Velo party, so chat no longer paints it red
+ * Makes {@code /party} a real (client) command while you're in a QRX_ party, so chat no longer paints it red
  * as an unknown command, and Tab completes party members' names. It still behaves like before ({@link
  * PartyChat}): the server's own party subcommands ({@code invite}, {@code leave}...) are deliberately not
- * accepted here, so they fall through to the server; and with no Velo party the command isn't there at all.
- * Party chat goes through the Velo server, so it works on any server (or none).
+ * accepted here, so they fall through to the server; and with no QRX_ party the command isn't there at all.
+ * Party chat goes through the QRX_ server, so it works on any server (or none).
  */
 public final class PartyCommand {
 

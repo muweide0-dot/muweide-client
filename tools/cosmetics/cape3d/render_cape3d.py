@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Real-3D animated capes: each cape is a GLSL scene (capes/<id>.glsl) ray-marched on the GPU - extruded Velo logo,
+"""Real-3D animated capes: each cape is a GLSL scene (capes/<id>.glsl) ray-marched on the GPU - extruded QRX_ logo,
 metal chains, glass, lit and reflecting - supersampled, bloomed and tonemapped, then laid into the vanilla cape
 layout (64 x 32 cape pixels at 32 px each = 2048 x 1024; the game and launcher crop and scale any 2:1 layout).
 
@@ -67,7 +67,7 @@ def logo_sdf(size=1024, margin=0.12, path=None):
 TEXT_W, TEXT_H = 2048, 256
 
 
-def text_sdf(text="VELO CLIENT", spacing=0.32):
+def text_sdf(text="QRX_ CLIENT", spacing=0.32):
 	"""Signed distance to a spaced-out wordmark in Sora Bold, in units of the texture's width (centred, fits 90%)."""
 	font = ImageFont.truetype(str(ROOT / "src/client/resources/assets/velo-client/font/sora_bold.ttf"), 150)
 	widths = [font.getlength(ch) for ch in text]
@@ -127,7 +127,7 @@ class Renderer:
 		# a cape id, or a path to a .glsl scene kept outside the repo (private one-offs)
 		scene_path = Path(cape_id) if cape_id.endswith(".glsl") else HERE / "capes" / f"{cape_id}.glsl"
 		scene = scene_path.read_text()
-		# `// @logo "file.png"` swaps the Velo logo for another picture (its alpha is the silhouette), relative to the scene
+		# `// @logo "file.png"` swaps the QRX_ logo for another picture (its alpha is the silhouette), relative to the scene
 		lm = re.search(r'//\s*@logo\s+"([^"]+)"', scene)
 		logo_path = (scene_path.parent / lm.group(1)) if lm else None
 		# `#include "kit.glsl"` pulls in a shared file (only one level, enough for the kit).
@@ -154,9 +154,9 @@ class Renderer:
 		self.logo_rgb.use(1)
 		self.set("uLogoArt", 1)
 		if "uText" in self.prog:
-			# A scene picks its wordmark with a `// @text "STAFF"` line (default VELO CLIENT).
+			# A scene picks its wordmark with a `// @text "STAFF"` line (default QRX_ CLIENT).
 			m = re.search(r'//\s*@text\s+"([^"]+)"', scene)
-			tsdf = text_sdf(m.group(1) if m else "VELO CLIENT")
+			tsdf = text_sdf(m.group(1) if m else "QRX_ CLIENT")
 			self.text = self.ctx.texture((TEXT_W, TEXT_H), 1, tsdf.tobytes(), dtype="f4")
 			self.text.filter = (moderngl.LINEAR, moderngl.LINEAR)
 			self.text.repeat_x = self.text.repeat_y = False

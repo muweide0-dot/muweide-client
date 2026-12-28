@@ -26,10 +26,10 @@ import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.CopyOnWriteArrayList;
 
 /**
- * Velo Client's side of Velo Bridge (the server plugin). On joining a server it says hello on {@code velo:bridge}
- * with the Velo / Minecraft version and the Velo modules that are on (only the public client modules - never add-ons);
+ * QRX_ Client's side of QRX_ Bridge (the server plugin). On joining a server it says hello on {@code velo:bridge}
+ * with the QRX_ / Minecraft version and the QRX_ modules that are on (only the public client modules - never add-ons);
  * a server with the plugin answers with its name, mod hints, modules it switches off, presence, teammates, waypoints,
- * UI and effects. Everything the server shows is labelled "From &lt;server&gt;" so it can't be mistaken for Velo itself.
+ * UI and effects. Everything the server shows is labelled "From &lt;server&gt;" so it can't be mistaken for QRX_ itself.
  * Leaving the server forgets all of it and gives switched-off modules back.
  */
 public final class VeloBridgeClient {
@@ -78,7 +78,7 @@ public final class VeloBridgeClient {
 			try {
 				handle(JsonParser.parseString(json).getAsJsonObject());
 			} catch (RuntimeException e) {
-				VeloClient.LOGGER.debug("Velo Bridge: bad message", e);
+				VeloClient.LOGGER.debug("QRX_ Bridge: bad message", e);
 			}
 		});
 		ClientPlayConnectionEvents.JOIN.register((handler, sender, client) -> helloSent = false);
@@ -347,13 +347,13 @@ public final class VeloBridgeClient {
 		return true;
 	}
 
-	/** Whether this server allows pictures on notes (Velo Bridge "notes.images"; true without the plugin). */
+	/** Whether this server allows pictures on notes (QRX_ Bridge "notes.images"; true without the plugin). */
 	public static boolean notesImages() {
 		JsonObject p = notesPolicy;
 		return p == null || !p.has("images") || p.get("images").getAsBoolean();
 	}
 
-	/** Whether this server allows whiteboards on notes (Velo Bridge "notes.whiteboards"; true without the plugin). */
+	/** Whether this server allows whiteboards on notes (QRX_ Bridge "notes.whiteboards"; true without the plugin). */
 	public static boolean notesWhiteboards() {
 		JsonObject p = notesPolicy;
 		return p == null || !p.has("whiteboards") || p.get("whiteboards").getAsBoolean();
@@ -423,7 +423,7 @@ public final class VeloBridgeClient {
 		return s == null ? "" : s.length() > max ? s.substring(0, max) : s;
 	}
 
-	/** Once ever: tell the player Velo Bridge servers see their mod list, and where to switch that off. */
+	/** Once ever: tell the player QRX_ Bridge servers see their mod list, and where to switch that off. */
 	private static void modListNotice() {
 		if (!ServerHudModule.shareMods()) {
 			return;
@@ -440,7 +440,7 @@ public final class VeloBridgeClient {
 		}
 		net.minecraft.client.MinecraftClient.getInstance().execute(() -> net.veloclient.velo.client.social.NotificationOverlay.show(
 				new net.veloclient.velo.client.social.NotificationOverlay.Toast(null, null, "This server sees your mod list",
-						"Velo Bridge servers get it for their mod rules. Switch it off: Server HUD settings.", 9000, null, null, null)));
+						"QRX_ Bridge servers get it for their mod rules. Switch it off: Server HUD settings.", 9000, null, null, null)));
 	}
 
 	/** The player's own mods as {id, name, file name} (lowercase), for the mod hints. */

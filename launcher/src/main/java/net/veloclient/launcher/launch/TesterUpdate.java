@@ -12,7 +12,7 @@ import java.nio.file.Path;
 import java.util.function.Consumer;
 
 /**
- * The Velo Client Tester launcher updates itself from the Velo server (tester builds are never public GitHub
+ * The QRX_ Client Tester launcher updates itself from the QRX_ server (tester builds are never public GitHub
  * releases): the newest build's app zip for this platform is downloaded with the tester's session and unpacked like
  * the installer-free update ({@link AppUpdate#installZip}) - the next start runs it. Only in a tester (dev) build.
  */

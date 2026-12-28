@@ -203,7 +203,7 @@ public final class LyricsStyle {
 			s.enter = "Rise"; s.exit = "Fade"; s.perLetter = true; s.idle = "Float"; s.showNext = true;
 			s.beatSync = true;
 		});
-		preset("Velo Red", s -> {
+		preset("QRX_ Red", s -> {
 			sky(s, 105, 20, 1.05);
 			s.font = "Archivo"; s.textCase = "UPPERCASE"; s.spacing = 0.8; s.colorMode = "Gradient"; s.color = 0xFFFFFFFF; s.color2 = 0xFFFFDDE0;
 			s.glow = true; s.glowColor = 0xFFE0262E; s.glowSize = 1.0; s.glowStrength = 0.6;

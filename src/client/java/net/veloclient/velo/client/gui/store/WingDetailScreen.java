@@ -19,7 +19,7 @@ import java.util.List;
 
 /**
  * One pair of wings: you wearing them in 3D (drag to turn, scroll to zoom), how they move - idle,
- * walking, flying, gliding, sneaking, swimming - the price and Buy (Velo Coins) or Equip, and how you
+ * walking, flying, gliding, sneaking, swimming - the price and Buy (QRX_ Coins) or Equip, and how you
  * wear this pair: size, height, distance from your back, spread, flap speed and strength. Each pair
  * keeps its own settings; they're saved right away, so you can tune a pair before buying it.
  */
@@ -107,12 +107,12 @@ public final class WingDetailScreen extends net.veloclient.velo.client.gui.windo
 		}
 		if (owned) {
 			WingsManager.equip(type.id());
-			status = "Equipped - other Velo Client players see them too";
+			status = "Equipped - other QRX_ Client players see them too";
 			layoutContent();
 			return;
 		}
 		if (!StoreClient.connected()) {
-			status = "Connect to Velo Network first (in a world with a Microsoft account)";
+			status = "Connect to QRX_ Network first (in a world with a Microsoft account)";
 			return;
 		}
 		busy = true;

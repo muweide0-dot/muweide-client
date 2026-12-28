@@ -184,7 +184,7 @@ public final class PvpCompat {
 		*///?}
 	}
 
-	/** On your side: the same scoreboard team as you (minigame teams), or in your Velo party. */
+	/** On your side: the same scoreboard team as you (minigame teams), or in your QRX_ party. */
 	public static boolean isTeammate(Entity entity) {
 		LivingEntity self = localPlayer();
 		if (self == null || entity == null) {

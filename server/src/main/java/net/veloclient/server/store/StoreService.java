@@ -16,7 +16,7 @@ import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.Function;
 
 /**
- * The Velo Coins economy, authoritative on the server: balances, owned cosmetics, real-money coin
+ * The QRX_ Coins economy, authoritative on the server: balances, owned cosmetics, real-money coin
  * packs (Tebex), owner admin tools, and the free-coins side (daily login streak, daily quests,
  * rewarded ads). Clients only ever display what this returns - nothing a client stores locally
  * can create coins or items.
@@ -105,7 +105,7 @@ public final class StoreService {
 	public interface PurchaseListener {
 		void coinsPurchased(StoreDatabase.Order order, String username, int balance);
 
-		/** Someone started (or renewed) Velo+. */
+		/** Someone started (or renewed) QRX_+. */
 		default void plusStarted(String uuid, String username) {
 		}
 	}
@@ -275,7 +275,7 @@ public final class StoreService {
 	public record PackView(String id, int coins, int bonus, double price, Double fullPrice) {
 	}
 
-	/** Velo+ as offered (for visitors who aren't signed in - the website shows the live price). */
+	/** QRX_+ as offered (for visitors who aren't signed in - the website shows the live price). */
 	public record PlusOffer(double price, int monthlyCoins, int periodDays, int trialDays, double yearlyPrice, Double fullPrice, Double fullYearlyPrice) {
 	}
 
@@ -311,7 +311,7 @@ public final class StoreService {
 	}
 
 	/**
-	 * Tries the sale coupon on throwaway baskets (a coin pack, the monthly Velo+) every few minutes while the sale runs:
+	 * Tries the sale coupon on throwaway baskets (a coin pack, the monthly QRX_+) every few minutes while the sale runs:
 	 * only what Tebex really discounts by the promised percent is shown and charged cheaper.
 	 */
 	public void refreshSale() {
@@ -333,7 +333,7 @@ public final class StoreService {
 				plus = check != null && check.ok() && check.percent() >= sale.percent - 1;
 			}
 			if (coins != saleCoinsOk || plus != salePlusOk) {
-				System.out.println("[store] Sale " + sale.id + ": coin packs " + (coins ? "LIVE" : "off") + ", Velo+ " + (plus ? "LIVE" : "off")
+				System.out.println("[store] Sale " + sale.id + ": coin packs " + (coins ? "LIVE" : "off") + ", QRX_+ " + (plus ? "LIVE" : "off")
 						+ " (coupon " + sale.tebexCoupon + ")");
 			}
 			saleCoinsOk = coins;
@@ -356,7 +356,7 @@ public final class StoreService {
 		return saleRunning() && config.sale.coins && saleCoinsOk ? config.sale.percent : 0;
 	}
 
-	/** Percent off the first Velo+ payment right now (0 = full price). */
+	/** Percent off the first QRX_+ payment right now (0 = full price). */
 	public int salePlusPercent() {
 		refreshSaleSoon();
 		return saleRunning() && config.sale.plus && salePlusOk ? config.sale.percent : 0;
@@ -490,7 +490,7 @@ public final class StoreService {
 		int price = missing == full ? bundle.price() : Math.max(10, (int) Math.round((double) bundle.price() * missing / full / 10.0) * 10);
 		switch (db.buyItems(uuid, bundle.items(), price, "bundle:" + bundleId)) {
 			case ALREADY_OWNED -> throw new StoreException(409, "You already own everything in " + bundle.name());
-			case INSUFFICIENT_COINS -> throw new StoreException(402, "Not enough Velo Coins - " + bundle.name() + " costs " + price);
+			case INSUFFICIENT_COINS -> throw new StoreException(402, "Not enough QRX_ Coins - " + bundle.name() + " costs " + price);
 			default -> {
 			}
 		}
@@ -517,14 +517,14 @@ public final class StoreService {
 			}
 		}
 		if (recipient == null) {
-			throw new StoreException(404, to.trim() + " hasn't used Velo Client yet");
+			throw new StoreException(404, to.trim() + " hasn't used QRX_ Client yet");
 		}
 		if (recipient.equals(uuid)) {
 			throw new StoreException(400, "That's you - buy it instead");
 		}
 		switch (db.giftItem(uuid, recipient, itemId, item.price())) {
 			case ALREADY_OWNED -> throw new StoreException(409, to.trim() + " already owns " + item.name());
-			case INSUFFICIENT_COINS -> throw new StoreException(402, "Not enough Velo Coins - " + item.name() + " costs " + item.price());
+			case INSUFFICIENT_COINS -> throw new StoreException(402, "Not enough QRX_ Coins - " + item.name() + " costs " + item.price());
 			default -> {
 			}
 		}
@@ -735,7 +735,7 @@ public final class StoreService {
 				welcome ? config.welcomeGift.until : advent ? config.advent.pickUntil : 0, welcome ? "welcome" : advent ? "advent" : null);
 	}
 
-	// ---- Velo+ ----
+	// ---- QRX_+ ----
 
 	private final Map<String, Long> plusCache = new ConcurrentHashMap<>();
 
@@ -749,11 +749,11 @@ public final class StoreService {
 			plusCache.keySet().retainAll(fresh.keySet());
 			plusCache.putAll(fresh);
 		} catch (Exception e) {
-			System.out.println("[store] Couldn't load Velo+ memberships: " + e.getMessage());
+			System.out.println("[store] Couldn't load QRX_+ memberships: " + e.getMessage());
 		}
 	}
 
-	/** Staff of Velo Client have Velo+ for as long as they're staff (set by the server app). */
+	/** Staff of QRX_ Client have QRX_+ for as long as they're staff (set by the server app). */
 	private volatile java.util.function.Predicate<String> staffLookup = uuid -> false;
 
 	public void setStaffLookup(java.util.function.Predicate<String> lookup) {
@@ -789,7 +789,7 @@ public final class StoreService {
 	private static final int RENEWAL_GRACE_DAYS = 3;
 
 	/**
-	 * Adds a month (or {@code days}) of Velo+ and pays out the monthly coins if they're due.
+	 * Adds a month (or {@code days}) of QRX_+ and pays out the monthly coins if they're due.
 	 *
 	 * <p>A Tebex subscription bills by the calendar (the same day each month or year - 28 to 31 days apart), so its
 	 * payment makes the membership last until one calendar month / year from now plus {@link #RENEWAL_GRACE_DAYS}, not
@@ -841,13 +841,13 @@ public final class StoreService {
 		return adminLookup(meUuid, meName, ref[0]);
 	}
 
-	/** Owner: ends someone's Velo+ now. */
+	/** Owner: ends someone's QRX_+ now. */
 	public void endPlus(String uuid) throws Exception {
 		db.endPlus(uuid);
 		loadPlus();
 	}
 
-	/** Pays the monthly Velo Coins to every active member whose last payout is a month ago (or never) - run hourly and after a grant. */
+	/** Pays the monthly QRX_ Coins to every active member whose last payout is a month ago (or never) - run hourly and after a grant. */
 	public synchronized void plusSweep() {
 		try {
 			long now = clock.millis();
@@ -868,7 +868,7 @@ public final class StoreService {
 				}
 			}
 		} catch (Exception e) {
-			System.out.println("[store] Velo+ coin payout failed: " + e.getMessage());
+			System.out.println("[store] QRX_+ coin payout failed: " + e.getMessage());
 		}
 	}
 
@@ -876,7 +876,7 @@ public final class StoreService {
 	}
 
 	/**
-	 * The welcome coins: an account whose very first Velo sign-in ({@code firstSeen}) is inside the offer's window (since
+	 * The welcome coins: an account whose very first QRX_ sign-in ({@code firstSeen}) is inside the offer's window (since
 	 * launch, no end) gets the bonus coins once. Called after every verified sign-in and once at start for everyone who
 	 * missed it; does nothing for accounts that already got it.
 	 */
@@ -975,7 +975,7 @@ public final class StoreService {
 		return Map.of("coins", bonus.coins, "from", bonus.from, "until", bonus.until);
 	}
 
-	/** Whether this account can still start the free trial: never had Velo+ (Advent calendar days don't count), once per account. */
+	/** Whether this account can still start the free trial: never had QRX_+ (Advent calendar days don't count), once per account. */
 	public boolean trialAvailable(String uuid) {
 		if (uuid == null || config.plus.trialDays <= 0) {
 			return false;
@@ -987,15 +987,15 @@ public final class StoreService {
 		}
 	}
 
-	/** Starts the free Velo+ trial ({@code plus.trialDays}); refused for anyone who had Velo+ before. Returns the new end. */
+	/** Starts the free QRX_+ trial ({@code plus.trialDays}); refused for anyone who had QRX_+ before. Returns the new end. */
 	public long startTrial(String uuid, String username) throws Exception {
 		if (!trialAvailable(uuid)) {
-			throw new StoreException(409, "The free trial is for accounts that never had Velo+ - and only once");
+			throw new StoreException(409, "The free trial is for accounts that never had QRX_+ - and only once");
 		}
 		db.touchWallet(uuid, username);
 		long until = db.extendPlus(uuid, config.plus.trialDays, "trial", "trial:" + uuid, null);
 		loadPlus();
-		System.out.println("[store] Velo+ trial started for " + username + " (" + uuid + ")");
+		System.out.println("[store] QRX_+ trial started for " + username + " (" + uuid + ")");
 		return until;
 	}
 
@@ -1003,17 +1003,17 @@ public final class StoreService {
 		return plusCheckout(uuid, username, false);
 	}
 
-	/** Starts the monthly or (with {@code yearly}) the yearly Velo+ subscription checkout. */
+	/** Starts the monthly or (with {@code yearly}) the yearly QRX_+ subscription checkout. */
 	public PlusCheckoutView plusCheckout(String uuid, String username, boolean yearly) throws Exception {
 		if (!checkoutEnabled()) {
 			throw new StoreException(503, "Subscriptions aren't set up on this server yet");
 		}
 		if (yearly && config.plus.yearlyPrice <= 0) {
-			throw new StoreException(400, "There is no yearly Velo+ right now");
+			throw new StoreException(400, "There is no yearly QRX_+ right now");
 		}
 		long packageId = config.tebexPackage(yearly ? "plus_year" : "plus_month");
 		if (packageId == 0) {
-			throw new StoreException(503, "Velo+ isn't set up in the Tebex webstore yet");
+			throw new StoreException(503, "QRX_+ isn't set up in the Tebex webstore yet");
 		}
 		if (salePlusPercent() > 0) {
 			try {
@@ -1022,7 +1022,7 @@ public final class StoreService {
 			} catch (Exception e) {
 				salePlusOk = false;
 				saleCheckedAt = clock.millis();
-				System.out.println("[store] Velo+ sale checkout failed: " + e.getMessage());
+				System.out.println("[store] QRX_+ sale checkout failed: " + e.getMessage());
 				throw new StoreException(503, "The " + config.sale.name + " price couldn't be applied right now - try again in a minute");
 			}
 		}
@@ -1053,7 +1053,7 @@ public final class StoreService {
 		}
 		switch (db.buyItem(uuid, itemId, item.price())) {
 			case ALREADY_OWNED -> throw new StoreException(409, "You already own " + item.name());
-			case INSUFFICIENT_COINS -> throw new StoreException(402, "Not enough Velo Coins - " + item.name() + " costs " + item.price());
+			case INSUFFICIENT_COINS -> throw new StoreException(402, "Not enough QRX_ Coins - " + item.name() + " costs " + item.price());
 			default -> {
 			}
 		}
@@ -1138,7 +1138,7 @@ public final class StoreService {
 		return new CodeView(code.code(), code.partner(), code.percent(), true);
 	}
 
-	/** A coin pack checkout, with a partner code (its coupon or creator code goes on the Tebex basket; never on Velo+). */
+	/** A coin pack checkout, with a partner code (its coupon or creator code goes on the Tebex basket; never on QRX_+). */
 	public CheckoutView checkout(String uuid, String username, String packId, String codeInput) throws Exception {
 		PartnerCodes.Code code = null;
 		if (codeInput != null && !codeInput.isBlank()) {
@@ -1269,7 +1269,7 @@ public final class StoreService {
 				continue;
 			}
 			if (custom.has("velo_plus") && custom.has("velo_uuid")) {
-				// The Velo+ subscription: a month, then the coins and perks follow from the membership.
+				// The QRX_+ subscription: a month, then the coins and perks follow from the membership.
 				String plusUuid = custom.get("velo_uuid").getAsString();
 				String plusName = custom.has("velo_username") ? custom.get("velo_username").getAsString() : null;
 				String reference = subject.has("recurring_payment_reference") ? subject.get("recurring_payment_reference").getAsString() : null;
@@ -1279,7 +1279,7 @@ public final class StoreService {
 				if (paid >= 0) {
 					db.setPlusPrice(plusTxn, paid, paidCurrency);
 				}
-				System.out.println("[store] Velo+ " + (yearly ? "year" : "month") + " for " + plusUuid + " (" + txn + ")");
+				System.out.println("[store] QRX_+ " + (yearly ? "year" : "month") + " for " + plusUuid + " (" + txn + ")");
 				PurchaseListener listener = purchaseListener;
 				if (listener != null) {
 					listener.plusStarted(plusUuid, plusName == null ? db.username(plusUuid) : plusName);
@@ -1318,7 +1318,7 @@ public final class StoreService {
 	}
 
 	/**
-	 * A Velo+ renewal reported as a recurring-payment event: matched to the member by the first payment's
+	 * A QRX_+ renewal reported as a recurring-payment event: matched to the member by the first payment's
 	 * transaction / the recurring reference, and counted once per webhook delivery.
 	 */
 	private void handleRenewal(com.google.gson.JsonObject subject, String eventId) throws Exception {
@@ -1341,11 +1341,11 @@ public final class StoreService {
 			if (uuid != null) {
 				int days = db.plusPaymentDays(key) >= 300 ? config.plus.yearDays : config.plus.periodDays;
 				grantPlus(uuid, db.username(uuid), days, "tebex", "renew:" + eventId, keys.get(0));
-				System.out.println("[store] Velo+ renewed for " + uuid);
+				System.out.println("[store] QRX_+ renewed for " + uuid);
 				return;
 			}
 		}
-		System.out.println("[store] Velo+ renewal event " + eventId + " didn't match a member (" + keys + ")");
+		System.out.println("[store] QRX_+ renewal event " + eventId + " didn't match a member (" + keys + ")");
 	}
 
 	private void reverse(String txn, String status) throws Exception {
@@ -1355,7 +1355,7 @@ public final class StoreService {
 		String plusMember = db.reversePlusPayment(txn);
 		if (plusMember != null) {
 			loadPlus();
-			System.out.println("[store] " + status + " on " + txn + " - Velo+ days taken back from " + plusMember);
+			System.out.println("[store] " + status + " on " + txn + " - QRX_+ days taken back from " + plusMember);
 		}
 		int reversed = db.reverseByTransaction(txn, status);
 		if (reversed > 0) {
@@ -1390,7 +1390,7 @@ public final class StoreService {
 				hasAddons(ref[0]));
 	}
 
-	/** Owner: gives {@code days} of Velo+ (more than 0), or ends it ({@code days} 0 or less). */
+	/** Owner: gives {@code days} of QRX_+ (more than 0), or ends it ({@code days} 0 or less). */
 	public PlayerView adminPlus(String meUuid, String meName, String target, int days) throws Exception {
 		String[] ref = requireOwnerAndResolve(meUuid, meName, target);
 		if (days > 3650) {
@@ -1404,19 +1404,19 @@ public final class StoreService {
 		return adminLookup(meUuid, meName, ref[0]);
 	}
 
-	/** "Forever" Velo+: the membership's end date (31 Dec 9999). Clients show anything past {@link #FOREVER_FROM} as forever. */
+	/** "Forever" QRX_+: the membership's end date (31 Dec 9999). Clients show anything past {@link #FOREVER_FROM} as forever. */
 	public static final long FOREVER = 253402214400000L;
 	/** Memberships ending after this (year 2200) count as forever. */
 	public static final long FOREVER_FROM = 7258118400000L;
 
-	/** Owner: Velo+ that never ends (staff, partners, giveaways); ending it works like for anyone else. */
+	/** Owner: QRX_+ that never ends (staff, partners, giveaways); ending it works like for anyone else. */
 	public PlayerView adminPlusForever(String meUuid, String meName, String target) throws Exception {
 		String[] ref = requireOwnerAndResolve(meUuid, meName, target);
 		db.touchWallet(ref[0], ref[1]);
 		db.extendPlus(ref[0], 0, "owner:" + meName + ":forever", null, null, FOREVER);
 		loadPlus();
 		plusSweep();
-		System.out.println("[store] " + meName + " gave " + ref[1] + " Velo+ forever");
+		System.out.println("[store] " + meName + " gave " + ref[1] + " QRX_+ forever");
 		return adminLookup(meUuid, meName, ref[0]);
 	}
 
@@ -1560,7 +1560,7 @@ public final class StoreService {
 			throw new StoreException(409, "Already claimed today - come back tomorrow");
 		}
 		if (!view.loginClaimable()) {
-			throw new StoreException(409, "Play for " + config.rewards.loginMinOnlineMinutes + " minutes with Velo Client today first");
+			throw new StoreException(409, "Play for " + config.rewards.loginMinOnlineMinutes + " minutes with QRX_ Client today first");
 		}
 		db.claimLogin(uuid, view.day(), view.loginCoins());
 		return rewards(uuid);

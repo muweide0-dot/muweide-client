@@ -64,7 +64,7 @@ public final class ServerRulesDialog {
 			note.setWrapText(true);
 			body.getChildren().add(note);
 		}
-		Label disclaimer = new Label("These rules are collected by Velo and can be wrong - you can always play anyway.");
+		Label disclaimer = new Label("These rules are collected by QRX_ and can be wrong - you can always play anyway.");
 		disclaimer.getStyleClass().add("t-muted");
 		disclaimer.setWrapText(true);
 		CheckBox hide = new CheckBox("Don't warn me for " + p.name() + " again");

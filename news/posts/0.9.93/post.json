@@ -1,5 +1,5 @@
 {
-  "title": "Velo Client 0.9.93: Velo Shaders (Beta)",
+  "title": "QRX_ Client 0.9.93: QRX_ Shaders (Beta)",
   "summary": "Shaders that run on Minecraft's new Vulkan renderer: real sun shadows, volumetric clouds, coloured light, a new sky and water - with 8 presets and every detail configurable. Plus Anti Coords Leak, Anti Deepslate and a pile of 26.3 fixes.",
   "tag": "Update",
   "version": "0.9.93",
@@ -9,16 +9,16 @@
   "blocks": [
     {
       "type": "heading",
-      "text": "Velo Shaders (Beta)"
+      "text": "QRX_ Shaders (Beta)"
     },
     {
       "type": "text",
-      "text": "Iris and OptiFine-style shader packs can't run on Minecraft's new Vulkan renderer. Velo Shaders can: they're built for it, with **Sodium**, on **26.2 and 26.3**. Turn them on under Rendering > **Velo Shaders**."
+      "text": "Iris and OptiFine-style shader packs can't run on Minecraft's new Vulkan renderer. QRX_ Shaders can: they're built for it, with **Sodium**, on **26.2 and 26.3**. Turn them on under Rendering > **QRX_ Shaders**."
     },
     {
       "type": "image",
       "image": "file:images/shaders-sunset.jpg",
-      "caption": "Velo Shaders, Cinematic preset"
+      "caption": "QRX_ Shaders, Cinematic preset"
     },
     {
       "type": "list",
@@ -40,13 +40,13 @@
       "items": [
         "**8 presets**: Realistic, Cinematic, Golden Hour, Fantasy, Moody, Clear, Vanilla+ and Performance. Nights stay readable in all of them.",
         "**Every detail is a setting**: shadows, fog, sky colours, sun and moon size, clouds, water colour, bloom, contrast and more - start from a preset and make it yours.",
-        "**Off means off**: with Velo Shaders turned off nothing of them runs, your FPS is exactly what it was."
+        "**Off means off**: with QRX_ Shaders turned off nothing of them runs, your FPS is exactly what it was."
       ]
     },
     {
       "type": "callout",
       "style": "warning",
-      "text": "**Beta:** Velo Shaders are brand new custom Vulkan shaders and not perfect yet. Needs 26.2 or 26.3 with Sodium (the launcher installs it). Tell us what looks off - it gets better with every update."
+      "text": "**Beta:** QRX_ Shaders are brand new custom Vulkan shaders and not perfect yet. Needs 26.2 or 26.3 with Sodium (the launcher installs it). Tell us what looks off - it gets better with every update."
     },
     {
       "type": "heading",

@@ -1,6 +1,6 @@
 /*
- * Velo Library: map art and pixel art / text generators. Everything runs in the browser - the picture never leaves it
- * unless you press "Load in Velo" or "Share". Output is a real .litematic (NBT + gzip written here).
+ * QRX_ Library: map art and pixel art / text generators. Everything runs in the browser - the picture never leaves it
+ * unless you press "Load in QRX_" or "Share". Output is a real .litematic (NBT + gzip written here).
  */
 (() => {
 	"use strict";
@@ -182,7 +182,7 @@
 		w.int("SubVersion", 1);
 		w.int("MinecraftDataVersion", 4325);
 		w.compound("Metadata", () => {
-			w.string("Name", name); w.string("Author", author || "velo-client.com"); w.string("Description", "Made with velo-client.com/library");
+			w.string("Name", name); w.string("Author", author || "qrx.invalid"); w.string("Description", "Made with qrx.invalid/library");
 			w.int("RegionCount", 1); w.int("TotalVolume", n); w.int("TotalBlocks", total); w.long("TimeCreated", now); w.long("TimeModified", now);
 			w.compound("EnclosingSize", () => { w.int("x", sx); w.int("y", sy); w.int("z", sz); });
 		});
@@ -252,7 +252,7 @@
 				for (let i = 0; i < last.bytes.length; i += 32768) bin += String.fromCharCode(...last.bytes.subarray(i, i + 32768));
 				const preview = $("#result").toDataURL("image/png").split(",")[1];
 				const r = await fetch("/v1/schematics/upload", { method: "POST", headers: { "Content-Type": "application/json", Authorization: "Bearer " + L.token() },
-					body: JSON.stringify({ title, description: root.dataset.tool === "mapart" ? "Map art made with velo-client.com/library/mapart" : "Pixel art made with velo-client.com/library/pixelart",
+					body: JSON.stringify({ title, description: root.dataset.tool === "mapart" ? "Map art made with qrx.invalid/library/mapart" : "Pixel art made with qrx.invalid/library/pixelart",
 						tags: [root.dataset.tool === "mapart" ? "map art" : "pixel art"], fileName: last.name + ".litematic", file: btoa(bin), preview }) });
 				const d = await r.json().catch(() => ({}));
 				if (!r.ok) throw new Error(d.error || "HTTP " + r.status);
@@ -404,7 +404,7 @@
 	}
 	let pixelRun = 0;
 	function pixelart() {
-		const st = { source: "image", width: 64, orient: "wall", dither: "none", sets: new Set(["wool", "concrete"]), text: "VELO", font: "800 64px Archivo", textBlock: "red_concrete", bg: "", outline: "black_concrete" };
+		const st = { source: "image", width: 64, orient: "wall", dither: "none", sets: new Set(["wool", "concrete"]), text: "QRX_", font: "800 64px Archivo", textBlock: "red_concrete", bg: "", outline: "black_concrete" };
 		const colorCache = {};
 		let image = null;
 		const run = debounce(generate, 300);

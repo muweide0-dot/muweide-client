@@ -35,11 +35,11 @@ import java.util.WeakHashMap;
 public final class PauseMenu {
 
 	/**
-	 * A recorder's live status for the pause menu ("REC 1:23", "Paused 0:40") - set by Velo Rewind; null shows nothing.
+	 * A recorder's live status for the pause menu ("REC 1:23", "Paused 0:40") - set by QRX_ Rewind; null shows nothing.
 	 */
 	public static volatile java.util.function.Supplier<String> recordingStatus = () -> null;
 
-	// This frame's recording buttons (a recorder mod's or Velo Rewind's), part of the icon row.
+	// This frame's recording buttons (a recorder mod's or QRX_ Rewind's), part of the icon row.
 	private static final List<ClickableWidget> recordWidgets = new ArrayList<>();
 	private static final List<String> recordIcons = new ArrayList<>();
 
@@ -65,7 +65,7 @@ public final class PauseMenu {
 	private static final Set<ClickableWidget> RESTYLED = Collections.newSetFromMap(new WeakHashMap<>());
 
 	/**
-	 * Whether {@code widget} is a real button Velo paints itself here - MenuWidgetDrawMixin skips vanilla's drawing of it
+	 * Whether {@code widget} is a real button QRX_ paints itself here - MenuWidgetDrawMixin skips vanilla's drawing of it
 	 * always, not only while vanilla renders the screen (anything drawing the widgets outside that made the vanilla
 	 * buttons flash in the middle when hovering ours - bug report, 2026-11-06).
 	 */
@@ -102,7 +102,7 @@ public final class PauseMenu {
 	public static List<ClickableWidget> createHotspots(Screen screen) {
 		openedAt = System.nanoTime();
 		MinecraftClient client = MinecraftClient.getInstance();
-		veloMenu = new HotspotButton(Text.literal("Velo menu"), () -> client.setScreen(new net.veloclient.velo.client.gui.drawer.VeloDrawerScreen()));
+		veloMenu = new HotspotButton(Text.literal("QRX_ menu"), () -> client.setScreen(new net.veloclient.velo.client.gui.drawer.VeloDrawerScreen()));
 		store = new HotspotButton(Text.literal("Store"), () -> client.setScreen(new StoreScreen(screen)));
 		locker = new HotspotButton(Text.literal("Locker"), () -> client.setScreen(net.veloclient.velo.client.gui.CapeEquipScreen.open(screen, 1)));
 		friends = new HotspotButton(Text.literal("Friends"), () -> client.setScreen(new FriendsScreen(screen)));
@@ -150,7 +150,7 @@ public final class PauseMenu {
 		}
 		float open = Math.min(1f, (System.nanoTime() - openedAt) / 320_000_000f);
 		float eased = 1f - (float) Math.pow(1f - open, 3);
-		// Customize: how dark (100 = Velo's default, up to twice as dark), the tint, and the side the menu is on
+		// Customize: how dark (100 = QRX_'s default, up to twice as dark), the tint, and the side the menu is on
 		ScreenLook.Pause look = ScreenLook.pause();
 		float k = look.dim / 100f;
 		// one flat dim over the whole game (no gradient): the glass rows carry their own contrast
@@ -320,7 +320,7 @@ public final class PauseMenu {
 		ClickableWidget back = byKey.get("menu.returnToGame");
 		ClickableWidget leave = byKey.containsKey("menu.disconnect") ? byKey.get("menu.disconnect") : byKey.get("menu.returnToMenu");
 		List<Row> rows = new ArrayList<>();
-		rows.add(new Row(veloMenu, "Velo menu", "grid", MenuInfo.menuKey()));
+		rows.add(new Row(veloMenu, "QRX_ menu", "grid", MenuInfo.menuKey()));
 		if (byKey.containsKey("menu.options")) {
 			rows.add(new Row(byKey.get("menu.options"), label(byKey.get("menu.options")), "sliders", null));
 		}
@@ -521,8 +521,8 @@ public final class PauseMenu {
 	/** A row's words: the real button's label, also through a stand-in. */
 	private static String label(ClickableWidget widget) {
 		ClickableWidget real = widget instanceof HotspotButton hotspot && hotspot.forward() != null ? hotspot.forward() : widget;
-		// a server pack's picture characters are dropped (VELO-185); a label made only of them reads vanilla's English
-		String key = KEY_OF.get(real);   // null for Velo's own and mods' buttons - Map.ofEntries throws on a null key
+		// a server pack's picture characters are dropped (QRX_-185); a label made only of them reads vanilla's English
+		String key = KEY_OF.get(real);   // null for QRX_'s own and mods' buttons - Map.ofEntries throws on a null key
 		return MenuKit.plainLabel(real.getMessage().getString(), key == null ? "" : ENGLISH.getOrDefault(key, ""));
 	}
 

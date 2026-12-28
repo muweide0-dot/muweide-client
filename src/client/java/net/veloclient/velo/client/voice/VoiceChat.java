@@ -18,7 +18,7 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * Velo party voice: join a party and you're in voice. A supervisor thread connects when you're in a party with
+ * QRX_ party voice: join a party and you're in voice. A supervisor thread connects when you're in a party with
  * someone (and voice is on), keeps the encrypted session alive, reconnects with backoff and leaves when the party
  * does. The capture thread runs the microphone chain ({@link VoiceProcessor}) and sends Opus frames while you talk
  * (voice activity or push to talk); {@link VoicePlayback} plays everyone else. Minecraft-free: the game side plugs
@@ -26,7 +26,7 @@ import java.util.Map;
  */
 public final class VoiceChat {
 
-	static final Logger LOG = LoggerFactory.getLogger("Velo voice");
+	static final Logger LOG = LoggerFactory.getLogger("QRX_ voice");
 
 	/** What voice needs from the rest of the client. */
 	public interface Env {
@@ -281,7 +281,7 @@ public final class VoiceChat {
 			try {
 				step();
 			} catch (Throwable t) {
-				LOG.warn("Velo voice: supervisor step failed", t);
+				LOG.warn("QRX_ voice: supervisor step failed", t);
 			}
 			try {
 				Thread.sleep(200);
@@ -324,7 +324,7 @@ public final class VoiceChat {
 				leaveSent = false;
 				lastKeepalive = 0;
 				lastError = null;
-				LOG.info("Velo voice: joined party voice");
+				LOG.info("QRX_ voice: joined party voice");
 			} catch (VoiceConnection.JoinException ex) {
 				lastError = ex.getMessage();
 				link = Link.ERROR;
@@ -461,7 +461,7 @@ public final class VoiceChat {
 			encoder.setPacketLossPercent(8);
 			encoder.setSignalType(OpusSignal.OPUS_SIGNAL_VOICE);
 		} catch (Exception e) {
-			LOG.warn("Velo voice: no encoder", e);
+			LOG.warn("QRX_ voice: no encoder", e);
 			mic.shutdown();
 			micOpen = false;
 			captureRunning = false;
@@ -507,7 +507,7 @@ public final class VoiceChat {
 		} catch (InterruptedException e) {
 			Thread.currentThread().interrupt();
 		} catch (Exception e) {
-			LOG.warn("Velo voice: microphone stopped", e);
+			LOG.warn("QRX_ voice: microphone stopped", e);
 		} finally {
 			mic.shutdown();
 			micOpen = false;

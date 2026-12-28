@@ -2,7 +2,7 @@ package net.veloclient.velo.client.clips;
 
 import java.nio.ByteBuffer;
 
-/** Public door to the clip recorder's frame readback (bottom-up RGBA, asynchronous) - Velo Rewind's video export uses it. */
+/** Public door to the clip recorder's frame readback (bottom-up RGBA, asynchronous) - QRX_ Rewind's video export uses it. */
 public final class FrameCapture {
 
 	public interface Sink {

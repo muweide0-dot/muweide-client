@@ -55,7 +55,7 @@ import java.util.Set;
 import java.util.UUID;
 
 /**
- * Velo Bridge: the server side of Velo Client. Players using Velo say hello on the {@code velo:bridge} channel when
+ * QRX_ Bridge: the server side of QRX_ Client. Players using QRX_ say hello on the {@code velo:bridge} channel when
  * they join; from then on the server can send them its mod hints, disabled modules, presence, teammates, waypoints,
  * native UI and effects (see {@link VeloBridge}). Everyone else never notices the plugin is there.
  */
@@ -107,8 +107,8 @@ public final class VeloBridgePlugin extends JavaPlugin implements Listener, Plug
 		// Presence placeholders (online count...) change: refresh every minute.
 		Tasks.globalRepeating(this::refreshPresence, 20 * 60, 20 * 60);
 		Tasks.globalRepeating(() -> Tasks.async(this::heartbeat), 20 * 30, 20 * 60 * 5);
-		getLogger().info("Velo Bridge " + getDescription().getVersion() + " ready" + (Tasks.folia() ? " (Folia)" : "")
-				+ " - docs: https://dev.velo-client.com");
+		getLogger().info("QRX_ Bridge " + getDescription().getVersion() + " ready" + (Tasks.folia() ? " (Folia)" : "")
+				+ " - docs: https://dev.qrx.invalid");
 	}
 
 	@Override
@@ -172,20 +172,20 @@ public final class VeloBridgePlugin extends JavaPlugin implements Listener, Plug
 		List<String> disabled = getConfig().getStringList("disabled-modules");
 		Set<String> clashing = new LinkedHashSet<>(velo.activeModules());
 		clashing.retainAll(disabled);
-		// Quiet by default: no chat line for every Velo player. Opt in with notify.on-join (all joins) or
+		// Quiet by default: no chat line for every QRX_ player. Opt in with notify.on-join (all joins) or
 		// notify.on-disabled-modules (only when someone joins with modules this server switched off).
 		boolean everyJoin = getConfig().getBoolean("notify.on-join", false);
 		boolean onClash = getConfig().getBoolean("notify.on-disabled-modules", false) && !clashing.isEmpty();
 		if (everyJoin || onClash) {
-			notifyStaff(ChatColor.AQUA + "[Velo] " + ChatColor.WHITE + player.getName() + ChatColor.GRAY + " joined with Velo " + velo.veloVersion()
+			notifyStaff(ChatColor.AQUA + "[QRX_] " + ChatColor.WHITE + player.getName() + ChatColor.GRAY + " joined with QRX_ " + velo.veloVersion()
 					+ (clashing.isEmpty() ? "" : " - switched off here: " + String.join(", ", clashing)));
 		}
 		if (getConfig().getBoolean("notify.log-joins", false)) {
-			getLogger().info(player.getName() + " joined with Velo " + velo.veloVersion());
+			getLogger().info(player.getName() + " joined with QRX_ " + velo.veloVersion());
 		}
 	}
 
-	/** The mod list the player's Velo reported (players can switch that off): log it and look for forbidden mods. */
+	/** The mod list the player's QRX_ reported (players can switch that off): log it and look for forbidden mods. */
 	private void modLog(Player player, VeloPlayer velo, JsonObject hello) {
 		if (!hello.has("mods") || !getConfig().getBoolean("mod-log.enabled", true)) {
 			return;
@@ -208,8 +208,8 @@ public final class VeloBridgePlugin extends JavaPlugin implements Listener, Plug
 		String name = player.getName();
 		Tasks.async(() -> ModLog.log(getDataFolder().toPath(), name, velo.veloVersion(), mods, detected));
 		if (!detected.isEmpty()) {
-			String line = ChatColor.RED + "[Velo] " + ChatColor.WHITE + name + ChatColor.GRAY + " joined with " + ChatColor.YELLOW + String.join(", ", detected)
-					+ ChatColor.DARK_GRAY + " (reported by their Velo client)";
+			String line = ChatColor.RED + "[QRX_] " + ChatColor.WHITE + name + ChatColor.GRAY + " joined with " + ChatColor.YELLOW + String.join(", ", detected)
+					+ ChatColor.DARK_GRAY + " (reported by their QRX_ client)";
 			if (getConfig().getBoolean("notify.on-detection", false)) {
 				notifyStaff(line);
 			}
@@ -227,7 +227,7 @@ public final class VeloBridgePlugin extends JavaPlugin implements Listener, Plug
 		Bukkit.getPluginManager().callEvent(new VeloModulesChangeEvent(player, before.activeModules(), now));
 	}
 
-	/** Everything a Velo player needs from the config, right after hello. */
+	/** Everything a QRX_ player needs from the config, right after hello. */
 	private void sendSetup(Player player) {
 		JsonObject welcome = Protocol.message("welcome");
 		welcome.addProperty("protocol", Protocol.VERSION);
@@ -324,7 +324,7 @@ public final class VeloBridgePlugin extends JavaPlugin implements Listener, Plug
 		return getConfig().getString("server.name", "Server");
 	}
 
-	/** After reload / a panel change: everything to every Velo player again. */
+	/** After reload / a panel change: everything to every QRX_ player again. */
 	private void resendAll() {
 		registerMenuCommands();
 		HudElements.resendAll();
@@ -486,7 +486,7 @@ public final class VeloBridgePlugin extends JavaPlugin implements Listener, Plug
 				.replace("%world%", player.getWorld().getName());
 	}
 
-	// ---- Stats for the Velo partner list ----
+	// ---- Stats for the QRX_ partner list ----
 
 	private void heartbeat() {
 		if (!getConfig().getBoolean("stats", true)) {
@@ -506,7 +506,7 @@ public final class VeloBridgePlugin extends JavaPlugin implements Listener, Plug
 		counts.forEach(versions::addProperty);
 		body.add("versions", versions);
 		try {
-			HTTP.send(HttpRequest.newBuilder(URI.create("https://api.velo-client.com/v1/bridge/heartbeat")).timeout(Duration.ofSeconds(10))
+			HTTP.send(HttpRequest.newBuilder(URI.create("https://api.qrx.invalid/v1/bridge/heartbeat")).timeout(Duration.ofSeconds(10))
 					.header("Content-Type", "application/json").POST(HttpRequest.BodyPublishers.ofString(body.toString())).build(),
 					HttpResponse.BodyHandlers.discarding());
 		} catch (Exception ignored) {
@@ -519,7 +519,7 @@ public final class VeloBridgePlugin extends JavaPlugin implements Listener, Plug
 	@EventHandler
 	public void onJoin(PlayerJoinEvent event) {
 		Player p = event.getPlayer();
-		// Velo players say hello within a second or two; the rest count as "other" joins for the panel.
+		// QRX_ players say hello within a second or two; the rest count as "other" joins for the panel.
 		Tasks.forPlayerLater(p, () -> {
 			if (p.isOnline() && !Players.isVelo(p.getUniqueId())) {
 				panel.joined(new Panel.Join(p.getName(), "", "", System.currentTimeMillis(), !p.hasPlayedBefore()));
@@ -557,12 +557,12 @@ public final class VeloBridgePlugin extends JavaPlugin implements Listener, Plug
 			return true;
 		}
 		if (args.length == 0 || args[0].equalsIgnoreCase("help")) {
-			sender.sendMessage(ChatColor.AQUA + "Velo Bridge " + getDescription().getVersion() + ChatColor.GRAY + " - dev.velo-client.com");
+			sender.sendMessage(ChatColor.AQUA + "QRX_ Bridge " + getDescription().getVersion() + ChatColor.GRAY + " - dev.qrx.invalid");
 			for (String line : new String[] {"reload", "players", "toast <player|*> <title> | <text>", "countdown <player|*> <seconds> <label>",
 					"shake <player|*> [intensity 0-1]", "tint <player|*> <#hex> <seconds>", "vignette <player|*> <#hex> <seconds>",
 					"progress <player|*> <0-1> <label>", "waypointat <player|*> <x> <y> <z> <label>", "team <#hex> <seconds> <player> <player>...",
 					"waypoint <player|*> <label>  (at your position)", "clear <player|*>", "transfer <player> <target|host[:port]>", "ping <player>",
-					"panel  (link to your owner panel on dev.velo-client.com)", "menu <id> [player]", "cutscene record <id> | point | save | play <id> [player|*] | stop [player|*] | list",
+					"panel  (link to your owner panel on dev.qrx.invalid)", "menu <id> [player]", "cutscene record <id> | point | save | play <id> [player|*] | stop [player|*] | list",
 					"zone pos1 | pos2 | create <id> <sound> [volume]", "music <player|*> <sound> [volume] | stop", "mods <player>", "notes list [player] | remove <id> | clear <player>"}) {
 				sender.sendMessage(ChatColor.GRAY + "/velobridge " + line);
 			}
@@ -572,12 +572,12 @@ public final class VeloBridgePlugin extends JavaPlugin implements Listener, Plug
 			case "reload" -> {
 				reloadConfig();
 				resendAll();
-				sender.sendMessage(ChatColor.GREEN + "Velo Bridge reloaded and re-sent to " + Players.all().size() + " Velo players.");
+				sender.sendMessage(ChatColor.GREEN + "QRX_ Bridge reloaded and re-sent to " + Players.all().size() + " QRX_ players.");
 			}
 			case "players" -> {
-				sender.sendMessage(ChatColor.AQUA + "" + Players.all().size() + " of " + Bukkit.getOnlinePlayers().size() + " players use Velo:");
+				sender.sendMessage(ChatColor.AQUA + "" + Players.all().size() + " of " + Bukkit.getOnlinePlayers().size() + " players use QRX_:");
 				for (VeloPlayer v : Players.all()) {
-					sender.sendMessage(ChatColor.GRAY + " " + v.name() + " - Velo " + v.veloVersion() + " (" + v.minecraftVersion() + "), modules: "
+					sender.sendMessage(ChatColor.GRAY + " " + v.name() + " - QRX_ " + v.veloVersion() + " (" + v.minecraftVersion() + "), modules: "
 							+ (v.activeModules().isEmpty() ? "-" : String.join(", ", v.activeModules())));
 				}
 			}
@@ -668,7 +668,7 @@ public final class VeloBridgePlugin extends JavaPlugin implements Listener, Plug
 				}
 				List<String> hosts = new ArrayList<>();
 				targets.getKeys(false).forEach(k -> hosts.add(targets.getString(k)));
-				VeloBridge.pings(p, hosts).thenAccept(r -> sender.sendMessage(ChatColor.AQUA + p.getName() + " → " + (r.isEmpty() ? "no answer (not on Velo?)" : r)));
+				VeloBridge.pings(p, hosts).thenAccept(r -> sender.sendMessage(ChatColor.AQUA + p.getName() + " → " + (r.isEmpty() ? "no answer (not on QRX_?)" : r)));
 			}
 			case "panel" -> {
 				if (!getConfig().getBoolean("panel.enabled", true)) {
@@ -679,11 +679,11 @@ public final class VeloBridgePlugin extends JavaPlugin implements Listener, Plug
 				Tasks.async(() -> {
 					Panel.CompletableLink link = panel.link();
 					if (link.url() == null) {
-						sender.sendMessage(ChatColor.RED + "Velo panel: " + link.error());
+						sender.sendMessage(ChatColor.RED + "QRX_ panel: " + link.error());
 						return;
 					}
 					if (sender instanceof Player p) {
-						var text = new net.md_5.bungee.api.chat.TextComponent("[Velo] Open your owner panel (link works 15 minutes, only once)");
+						var text = new net.md_5.bungee.api.chat.TextComponent("[QRX_] Open your owner panel (link works 15 minutes, only once)");
 						text.setColor(net.md_5.bungee.api.ChatColor.AQUA);
 						text.setUnderlined(true);
 						text.setClickEvent(new net.md_5.bungee.api.chat.ClickEvent(net.md_5.bungee.api.chat.ClickEvent.Action.OPEN_URL, link.url()));

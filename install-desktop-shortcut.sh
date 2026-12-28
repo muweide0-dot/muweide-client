@@ -2,7 +2,7 @@
 # Linux/macOS installer - see install-desktop-shortcut.ps1 for the Windows
 # equivalent.
 #
-# Installs a "Velo Client Launcher" entry in the desktop application menu
+# Installs a "QRX_ Client Launcher" entry in the desktop application menu
 # (and a double-clickable icon on the actual Desktop folder, wherever the
 # current locale/XDG config points that at - e.g. ~/Schreibtisch on a German
 # system, not just literally "~/Desktop") that runs launch-launcher.sh from
@@ -16,8 +16,8 @@ ICON="$REPO_DIR/Logo.png"
 
 DESKTOP_ENTRY="[Desktop Entry]
 Type=Application
-Name=Velo Client Launcher
-Comment=Launch Minecraft with your Velo Client mod profiles
+Name=QRX_ Client Launcher
+Comment=Launch Minecraft with your QRX_ Client mod profiles
 Exec=\"$LAUNCH_SCRIPT\"
 Icon=$ICON
 Terminal=false

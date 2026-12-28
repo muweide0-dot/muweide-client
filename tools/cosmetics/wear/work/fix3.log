@@ -55,7 +55,7 @@ Fra:1 Mem:42.58M (Peak 42.58M) | Time:00:00.02 | Mem:1.41M, Peak:1.41M | Scene, 
 Fra:1 Mem:50.75M (Peak 50.75M) | Time:00:00.06 | Remaining:00:02.97 | Mem:9.43M, Peak:9.43M | Scene, ViewLayer | Sample 1/64
 Fra:1 Mem:54.13M (Peak 59.20M) | Time:00:02.22 | Mem:9.43M, Peak:9.43M | Scene, ViewLayer | Sample 64/64
 Fra:1 Mem:54.13M (Peak 59.20M) | Time:00:02.22 | Mem:9.43M, Peak:9.43M | Scene, ViewLayer | Finished
-Saved: '/home/daviseib/Dokumente/VSCode/Velo Client/server/cosmetics-seed/wear/diver_watch_preview.png'
+Saved: '/home/daviseib/Dokumente/VSCode/QRX_ Client/server/cosmetics-seed/wear/diver_watch_preview.png'
 Time: 00:02.33 (Saving: 00:00.10)
 
 Fra:1 Mem:76.99M (Peak 76.99M) | Time:00:02.51 | Mem:0.00M, Peak:0.00M | Scene | Synchronizing object | gold_watch
@@ -114,7 +114,7 @@ Fra:1 Mem:42.51M (Peak 42.51M) | Time:00:00.02 | Mem:1.41M, Peak:1.41M | Scene, 
 Fra:1 Mem:50.68M (Peak 50.68M) | Time:00:00.08 | Remaining:00:03.86 | Mem:9.43M, Peak:9.43M | Scene, ViewLayer | Sample 1/64
 Fra:1 Mem:54.06M (Peak 59.12M) | Time:00:03.51 | Mem:9.43M, Peak:9.43M | Scene, ViewLayer | Sample 64/64
 Fra:1 Mem:54.06M (Peak 59.12M) | Time:00:03.52 | Mem:9.43M, Peak:9.43M | Scene, ViewLayer | Finished
-Saved: '/home/daviseib/Dokumente/VSCode/Velo Client/server/cosmetics-seed/wear/gold_watch_preview.png'
+Saved: '/home/daviseib/Dokumente/VSCode/QRX_ Client/server/cosmetics-seed/wear/gold_watch_preview.png'
 Time: 00:03.54 (Saving: 00:00.02)
 
 Fra:1 Mem:76.64M (Peak 76.64M) | Time:00:03.70 | Mem:0.00M, Peak:0.00M | Scene | Synchronizing object | smartwatch
@@ -173,7 +173,7 @@ Fra:1 Mem:41.96M (Peak 41.96M) | Time:00:00.01 | Mem:1.22M, Peak:1.22M | Scene, 
 Fra:1 Mem:50.14M (Peak 50.14M) | Time:00:00.07 | Remaining:00:03.54 | Mem:9.25M, Peak:9.25M | Scene, ViewLayer | Sample 1/64
 Fra:1 Mem:53.51M (Peak 58.58M) | Time:00:02.85 | Mem:9.25M, Peak:9.25M | Scene, ViewLayer | Sample 64/64
 Fra:1 Mem:53.51M (Peak 58.58M) | Time:00:02.85 | Mem:9.25M, Peak:9.25M | Scene, ViewLayer | Finished
-Saved: '/home/daviseib/Dokumente/VSCode/Velo Client/server/cosmetics-seed/wear/smartwatch_preview.png'
+Saved: '/home/daviseib/Dokumente/VSCode/QRX_ Client/server/cosmetics-seed/wear/smartwatch_preview.png'
 Time: 00:02.86 (Saving: 00:00.00)
 
 Fra:1 Mem:76.81M (Peak 76.81M) | Time:00:02.93 | Mem:0.00M, Peak:0.00M | Scene | Synchronizing object | digital_watch
@@ -229,7 +229,7 @@ Fra:1 Mem:42.11M (Peak 42.11M) | Time:00:00.00 | Mem:1.26M, Peak:1.26M | Scene, 
 Fra:1 Mem:50.28M (Peak 50.28M) | Time:00:00.01 | Remaining:00:00.74 | Mem:9.29M, Peak:9.29M | Scene, ViewLayer | Sample 1/64
 Fra:1 Mem:53.66M (Peak 58.72M) | Time:00:01.05 | Mem:9.29M, Peak:9.29M | Scene, ViewLayer | Sample 64/64
 Fra:1 Mem:53.66M (Peak 58.72M) | Time:00:01.05 | Mem:9.29M, Peak:9.29M | Scene, ViewLayer | Finished
-Saved: '/home/daviseib/Dokumente/VSCode/Velo Client/server/cosmetics-seed/wear/digital_watch_preview.png'
+Saved: '/home/daviseib/Dokumente/VSCode/QRX_ Client/server/cosmetics-seed/wear/digital_watch_preview.png'
 Time: 00:01.06 (Saving: 00:00.00)
 
 Fra:1 Mem:77.12M (Peak 77.12M) | Time:00:01.13 | Mem:0.00M, Peak:0.00M | Scene | Synchronizing object | leather_watch
@@ -285,7 +285,7 @@ Fra:1 Mem:42.37M (Peak 42.37M) | Time:00:00.00 | Mem:1.33M, Peak:1.33M | Scene, 
 Fra:1 Mem:50.55M (Peak 50.55M) | Time:00:00.01 | Remaining:00:00.75 | Mem:9.36M, Peak:9.36M | Scene, ViewLayer | Sample 1/64
 Fra:1 Mem:53.93M (Peak 58.99M) | Time:00:01.11 | Mem:9.36M, Peak:9.36M | Scene, ViewLayer | Sample 64/64
 Fra:1 Mem:53.93M (Peak 58.99M) | Time:00:01.11 | Mem:9.36M, Peak:9.36M | Scene, ViewLayer | Finished
-Saved: '/home/daviseib/Dokumente/VSCode/Velo Client/server/cosmetics-seed/wear/leather_watch_preview.png'
+Saved: '/home/daviseib/Dokumente/VSCode/QRX_ Client/server/cosmetics-seed/wear/leather_watch_preview.png'
 Time: 00:01.12 (Saving: 00:00.00)
 
 

@@ -39,7 +39,7 @@ import java.util.concurrent.Executors;
 import java.util.function.Consumer;
 
 /**
- * "Switch to Velo Client": a three-step page - pick the launcher you came from (the ones found on this PC light up), pick what
+ * "Switch to QRX_ Client": a three-step page - pick the launcher you came from (the ones found on this PC light up), pick what
  * to bring, pick where it goes - then one button. Same work as {@link ClientImport}, just friendly for someone new.
  */
 public final class ClientImportView {
@@ -106,11 +106,11 @@ public final class ClientImportView {
 	}
 
 	/**
-	 * @param installLoaderJars puts Velo Client + Fabric API into a freshly created profile
+	 * @param installLoaderJars puts QRX_ Client + Fabric API into a freshly created profile
 	 * @param openProfile shows a profile when the import is done
 	 */
 	public static Node build(Runnable onBack, Consumer<Instance> installLoaderJars, Consumer<Instance> openProfile) {
-		Label title = new Label("Switch to Velo Client");
+		Label title = new Label("Switch to QRX_ Client");
 		title.getStyleClass().add("page-title");
 		Label subtitle = new Label("Bring your keybinds, servers and mods along in a few clicks.");
 		subtitle.getStyleClass().add("page-subtitle");
@@ -458,7 +458,7 @@ public final class ClientImportView {
 
 		/**
 		 * The source's mods: names at once, then Modrinth's titles and icons as they're found - a spinner while it looks,
-		 * the Velo icon for a mod it doesn't know.
+		 * the QRX_ icon for a mod it doesn't know.
 		 */
 		Node modList(ClientImport.Source source) {
 			FlowPane grid = new FlowPane(6, 6);

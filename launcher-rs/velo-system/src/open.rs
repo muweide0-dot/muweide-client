@@ -33,7 +33,7 @@ mod tests {
 
     #[test]
     fn what_each_system_runs() {
-        let url = "https://velo-client.com/?a=1&b=2";
+        let url = "https://qrx.invalid/?a=1&b=2";
         assert_eq!(command(Os::Windows, url), ["rundll32", "url.dll,FileProtocolHandler", url]);
         assert_eq!(command(Os::Windows, "C:\\Users\\a\\AppData\\Roaming\\VeloClient"), ["explorer", "C:\\Users\\a\\AppData\\Roaming\\VeloClient"]);
         assert_eq!(command(Os::Mac { arm: true }, url), ["open", url]);

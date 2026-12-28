@@ -11,7 +11,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 /**
- * Velo's Vulkan renderer is the default. This is the half of the decision that needs no graphics library, taken before
+ * QRX_'s Vulkan renderer is the default. This is the half of the decision that needs no graphics library, taken before
  * any class of the game is loaded, so a start that stays on OpenGL gets none of the renderer's mixins. The graphics card
  * is asked later, when the window is made.
  */

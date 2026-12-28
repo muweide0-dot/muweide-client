@@ -34,7 +34,7 @@ public final class FarmBench {
 			}
 			if (ticks % 200 == 0) {
 				var running = client.getSingleplayerServer();
-				net.veloclient.velo.VeloClient.LOGGER.info("Velo farm bench: farm mode active = {}, server tick {} ms",
+				net.veloclient.velo.VeloClient.LOGGER.info("QRX_ farm bench: farm mode active = {}, server tick {} ms",
 						net.veloclient.velo.client.modules.performance.AntiFarmLagModule.active(),
 						running == null ? -1f : running.getCurrentSmoothedTickTime());
 			}
@@ -88,7 +88,7 @@ public final class FarmBench {
 					}
 				}
 			});
-			net.veloclient.velo.VeloClient.LOGGER.info("Velo farm bench: 120 cells placed, Anti Farm Lag {}", mode);
+			net.veloclient.velo.VeloClient.LOGGER.info("QRX_ farm bench: 120 cells placed, Anti Farm Lag {}", mode);
 			*///?}
 		});
 	}

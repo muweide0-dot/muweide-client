@@ -1,7 +1,7 @@
 #!/bin/bash
 # Try the Rust launcher on your screen.
 #   ./try.sh            safe: a fresh made-up home (~/.cache/velo-rs-try/home), nothing of yours is touched; sign in there if you like
-#   ./try.sh --real     your Velo Client Tester data (~/.velo-client-dev: account, profiles, skins). Close the Java tester launcher first.
+#   ./try.sh --real     your QRX_ Client Tester data (~/.velo-client-dev: account, profiles, skins). Close the Java tester launcher first.
 #   ./try.sh --software same, but force the CPU renderer (what a VM without OpenGL gets)
 # Builds target/release/velo-launcher if it is missing or older than the sources (about 4 minutes the first time).
 set -eu

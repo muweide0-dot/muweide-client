@@ -12,9 +12,9 @@ import java.util.Optional;
 import java.util.Set;
 
 /**
- * LiveSwitch by urivo (preinstalled with Velo, turns mods on and off while the game runs). Velo only talks to its public
+ * LiveSwitch by urivo (preinstalled with QRX_, turns mods on and off while the game runs). QRX_ only talks to its public
  * API ({@code dev.liveswitch.api}), and by reflection: the mod is not part of this repository, may be missing, and gets
- * its own updates. Anything unexpected - another API version, an exception - switches Velo's use of it off for the
+ * its own updates. Anything unexpected - another API version, an exception - switches QRX_'s use of it off for the
  * session and the plain Mods page takes over. All calls on the render thread, except the mod list: LiveSwitch reads every
  * jar in the mods folder for it, so pages use the snapshot from {@link #refreshAsync}.
  */
@@ -22,11 +22,11 @@ public final class LiveSwitchBridge {
 
 	private static final int API_VERSION = 1;
 
-	/** Mods Velo itself works with: it decides things about them at start, so they only change from the launcher. */
+	/** Mods QRX_ itself works with: it decides things about them at start, so they only change from the launcher. */
 	private static final Set<String> VELOS_OWN = Set.of("velo-client", "velo-addons", "sodium", "iris", "vulkanmod", "nvidium",
 			"liveswitch", "distanthorizons", "essential", "essential-container", "essential-loader", "gnetum", "immediatelyfast", "ixeris");
 
-	public static final String VELOS_REASON = "Velo works with this mod - switch it in the launcher while the game is closed.";
+	public static final String VELOS_REASON = "QRX_ works with this mod - switch it in the launcher while the game is closed.";
 
 	/** {@code file}: read from another profile's mods folder, not part of the running game. */
 	public record Entry(String id, String name, String version, String description, String state, boolean live, List<String> reasons,
@@ -61,7 +61,7 @@ public final class LiveSwitchBridge {
 	private LiveSwitchBridge() {
 	}
 
-	/** Whether Velo can use LiveSwitch right now. */
+	/** Whether QRX_ can use LiveSwitch right now. */
 	public static boolean usable() {
 		if (broken || !FabricLoader.getInstance().isModLoaded("liveswitch")) {
 			return false;
@@ -72,7 +72,7 @@ public final class LiveSwitchBridge {
 				int version = apiClass.getField("API_VERSION").getInt(null);
 				if (version != API_VERSION) {
 					broken = true;
-					VeloClient.LOGGER.info("[Velo] LiveSwitch speaks API {} (Velo knows {}): using its own screen", version, API_VERSION);
+					VeloClient.LOGGER.info("[QRX_] LiveSwitch speaks API {} (QRX_ knows {}): using its own screen", version, API_VERSION);
 					return false;
 				}
 				api = apiClass.getMethod("get").invoke(null);
@@ -84,7 +84,7 @@ public final class LiveSwitchBridge {
 		return true;
 	}
 
-	/** Asks LiveSwitch to leave the mods Velo depends on alone (also in its own screen and commands). */
+	/** Asks LiveSwitch to leave the mods QRX_ depends on alone (also in its own screen and commands). */
 	@SuppressWarnings("unchecked")
 	public static void guard() {
 		if (guarded || !usable()) {
@@ -103,7 +103,7 @@ public final class LiveSwitchBridge {
 								}
 							}
 						} catch (Throwable t) {
-							VeloClient.LOGGER.warn("[Velo] Couldn't check a LiveSwitch request", t);
+							VeloClient.LOGGER.warn("[QRX_] Couldn't check a LiveSwitch request", t);
 						}
 						return null;
 					}
@@ -114,7 +114,7 @@ public final class LiveSwitchBridge {
 						return proxy == args[0];
 					}
 					default -> {
-						return "Velo LiveSwitch guard";
+						return "QRX_ LiveSwitch guard";
 					}
 				}
 			});
@@ -189,7 +189,7 @@ public final class LiveSwitchBridge {
 				} while (before != switches);
 			} catch (Throwable t) {
 				// not fail(): a clash with a switch running right now must not turn LiveSwitch off for the session
-				VeloClient.LOGGER.warn("[Velo] Couldn't read LiveSwitch's mod list", t);
+				VeloClient.LOGGER.warn("[QRX_] Couldn't read LiveSwitch's mod list", t);
 				scannedAt = switches;   // keep the old list; try again when it is old, not every frame
 			} finally {
 				snapshotAt = System.currentTimeMillis();
@@ -338,7 +338,7 @@ public final class LiveSwitchBridge {
 	private static void fail(Throwable t) {
 		if (!broken) {
 			broken = true;
-			VeloClient.LOGGER.warn("[Velo] LiveSwitch didn't behave as expected - Velo leaves it alone for this session", t);
+			VeloClient.LOGGER.warn("[QRX_] LiveSwitch didn't behave as expected - QRX_ leaves it alone for this session", t);
 		}
 	}
 }

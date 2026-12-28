@@ -1,7 +1,7 @@
 // Clockwork - the inside of a watch: brass gears (capes/clockwork.py) meshing tooth for tooth as they turn, ruby
 // jewels at their arbours, a balance wheel swinging back and forth on its hairspring, a glint sliding over the brass,
 // all on a dark plate finished with perlage, engraved and screwed down.
-// @text "VELO CLIENT"
+// @text "QRX_ CLIENT"
 
 const vec3 GLOW = vec3(2.2, 1.4, 0.5);
 const vec3 HOT = vec3(2.6, 2.2, 1.5);

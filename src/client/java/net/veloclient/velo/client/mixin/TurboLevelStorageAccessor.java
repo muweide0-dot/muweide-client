@@ -5,7 +5,7 @@ import org.spongepowered.asm.mixin.Mixin;
 /*import org.spongepowered.asm.mixin.gen.Accessor;
 *///?}
 
-/** The level's own submit storage (Velo static displays add their instances to that frame). 26.2+. */
+/** The level's own submit storage (QRX_ static displays add their instances to that frame). 26.2+. */
 //? if >=26.2 {
 /*@Mixin(net.minecraft.client.renderer.LevelRenderer.class)
 public interface TurboLevelStorageAccessor {

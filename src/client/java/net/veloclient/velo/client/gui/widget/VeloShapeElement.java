@@ -30,7 +30,7 @@ import net.minecraft.client.renderer.state.gui.GuiElementRenderState;
  * Vanilla files every GUI element into a layer tree by testing its bounds against every element
  * already placed (GuiRenderState#findAppropriateNode) - quadratic in the element count. A rounded
  * panel drawn as a dozen-plus separate fill() rows paid that test a dozen-plus times, which made
- * Velo's HUD and menus one of the biggest CPU costs of a frame. Submitting the whole shape as a
+ * QRX_'s HUD and menus one of the biggest CPU costs of a frame. Submitting the whole shape as a
  * single element pays it once and produces the exact same pixels (the GUI mesh is plain quads,
  * so one element can carry any number of them).
  */
@@ -122,7 +122,7 @@ record VeloShapeElement(Matrix3x2fc pose, float[] xy, int[] colors, int quadCoun
 	@Override
 	public void buildVertices(VertexConsumer vertices) {
 		int count = quadCount * 4;
-		// Velo Turbo: all vertices in one reservation, transformed inline (was a begin/validate/Vector2f per vertex).
+		// QRX_ Turbo: all vertices in one reservation, transformed inline (was a begin/validate/Vector2f per vertex).
 		if (vertices instanceof net.veloclient.velo.client.util.BulkVertexSink sink) {
 			long p = sink.velo$reservePositionColorVertices(count);
 			if (p != -1L) {

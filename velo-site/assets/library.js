@@ -1,5 +1,5 @@
 /*
- * Velo Library (velo-client.com/library): every tool page. The page's <div class="lib" data-tool="..."> picks the tool; all data
+ * QRX_ Library (qrx.invalid/library): every tool page. The page's <div class="lib" data-tool="..."> picks the tool; all data
  * comes from the Library API on the same origin (/v2/...). Community presets sit under each tool.
  */
 (() => {
@@ -265,15 +265,15 @@
 			["Skin & name lookup", "player", "Skin, cape, model, name and skin history for any Java player — plus whether a name is free.", "/library/player", "/v2/head/MHF_Steve.png?size=64", "/v2/player/:name"],
 			["Pose renders", "player", "Any player (or your own skin file) in any pose and angle, with 3D skin layers — PNG or animated GIF.", "/library/render", "/v2/item/armor_stand.png?size=64", "/v2/render/:name"],
 			["Item icons", "assets", "Every item and block icon by name or old numeric id, straight from the newest game version.", "/library/items", "/v2/item/diamond_sword.png?size=64", "/v2/item/:id.png"],
-			["Map art generator", "player", "Any picture as map art - flat or staircase, 1×1 to 4×4 maps, your own block palette, material list, loads straight into Velo.", "/library/mapart", "/v2/item/filled_map.png?size=64", ".litematic"],
+			["Map art generator", "player", "Any picture as map art - flat or staircase, 1×1 to 4×4 maps, your own block palette, material list, loads straight into QRX_.", "/library/mapart", "/v2/item/filled_map.png?size=64", ".litematic"],
 			["Pixel art & text", "player", "Pictures and lettering as blocks with real texture colours - wall or floor, any size, wool to stone.", "/library/pixelart", "/v2/item/painting.png?size=64", ".litematic"],
 			["Community schematics", "player", "Browse and download builds and redstone from the community - or share your .veloschem / .litematic with an automatic 3D preview.", "/library/schematics", "/v2/item/redstone.png?size=64", "/v1/schematics"],
 			["Pack hosting", "server", "Host a resource pack: direct link, SHA-1 and ready server.properties lines.", "/library/packs", "/v2/item/painting.png?size=64", "/v2/packs"],
 			["MOTD designer", "server", "MiniMessage with live server-list preview, item and head icons, every export format.", "/library/motd", "/v2/item/name_tag.png?size=64", "/v2/motd/render.png"],
-			["HUD designer", "player", "Draw your own crosshair, hearts, hunger and armor icons in the browser - one command puts them in Velo.", "/library/hud", "/v2/sprite/heart/full.png", "/velo import"],
+			["HUD designer", "player", "Draw your own crosshair, hearts, hunger and armor icons in the browser - one command puts them in QRX_.", "/library/hud", "/v2/sprite/heart/full.png", "/velo import"],
 			["Animated TAB & colours", "text", "Gradients and animations for TAB, scoreboards and holograms, and a colour picker with every format.", "/library/tab", "/v2/item/glow_ink_sac.png?size=64", "/v2/gradient"],
 			["Banner designer", "player", "Design Minecraft banners layer by layer with every pattern and dye — loom-ready, with /give commands and community designs.", "/library/banner", "/v2/mcbanner.png?base=red&layers=stripe_top.white,circle.yellow,border.black&scale=2", "/v2/mcbanner.png"],
-			["Server mappings", "server", "Your server's name, logo and banner in every Velo player's Discord status. Sign up in two minutes.", "/library/servers", "/v2/item/name_tag.png?size=64", "/v2/servers"],
+			["Server mappings", "server", "Your server's name, logo and banner in every QRX_ player's Discord status. Sign up in two minutes.", "/library/servers", "/v2/item/name_tag.png?size=64", "/v2/servers"],
 			["Server status", "server", "Ping any Java server: players, version, MOTD, icon, latency and the last 24 hours.", "/library/server", "/v2/item/compass.png?size=64", "/v2/server/:address"],
 			["Spark analyzer", "server", "Paste a spark profile link and see which plugins and settings cost your server the most.", "/library/spark", "/v2/item/clock.png?size=64", "/v2/spark/:id"],
 			["Flags generator", "server", "JVM start flags for your RAM, server software (Paper, Folia, Purpur, Velocity, Fabric) and OS.", "/library/flags", "/v2/item/redstone.png?size=64", "/v2/flags"],
@@ -329,7 +329,7 @@
 					el("a", { class: "lib-btn", href: p.skin || "/v2/skin/" + p.uuid + ".png", download: p.name + ".png" }, "Download skin"),
 					el("a", { class: "lib-btn", href: "/library/render?name=" + p.name }, "Render in a pose"),
 					el("button", { type: "button", class: "lib-btn", onclick: () => copy(p.giveHead, "Command copied") }, "Copy /give head"),
-					el("a", { class: "lib-btn red", href: "/store" }, "Try Velo cosmetics")));
+					el("a", { class: "lib-btn red", href: "/store" }, "Try QRX_ cosmetics")));
 			const names = el("div", { class: "lib-box" }, ...p.names.map((n, i) => el("div", { style: { display: "grid", gridTemplateColumns: "40px 1fr auto", gap: "14px", padding: "12px 18px",
 				borderTop: i ? "1px solid var(--line)" : "0" } }, el("span", { class: "lib-muted" }, String(p.names.length - i).padStart(2, "0")), el("strong", {}, n.name),
 				el("span", { class: "lib-muted" }, i === 0 ? "current" : "seen " + fmtDate(n.seen)))));
@@ -425,18 +425,18 @@
 					customUrl = URL.createObjectURL(blob);
 					img.src = customUrl;
 				} catch (e) { $("#err").textContent = e.message; }
-				urlBox.textContent = "POST https://velo-client.com/v2/render/custom.png?" + p + "  (body: your skin PNG)";
+				urlBox.textContent = "POST https://qrx.invalid/v2/render/custom.png?" + p + "  (body: your skin PNG)";
 				return;
 			}
 			img.src = url();
-			urlBox.textContent = "https://velo-client.com" + url();
+			urlBox.textContent = "https://qrx.invalid" + url();
 		}, 250);
 		img.addEventListener("error", () => { $("#err").textContent = "Couldn't render that - check the name."; });
 		const draw = () => {
 			pills(poses, POSES.map((p) => [p, p[0].toUpperCase() + p.slice(1)]), st.pose, (k) => { st.pose = k; draw(); refresh(); });
 			drawJoints();
 			pills($("#sizes"), [[128, "128"], [256, "256"], [512, "512"], [1024, "1024"], [2048, "2048"]], st.size, (k) => { st.size = k; draw(); refresh(); });
-			pills($("#bgs"), [["", "None"], ["#0e0e12", "Dark"], ["#e0262e", "Velo red"], ["#7fb6ff", "Sky"], ["#ffffff", "White"]], st.bg, (k) => { st.bg = k; draw(); refresh(); });
+			pills($("#bgs"), [["", "None"], ["#0e0e12", "Dark"], ["#e0262e", "QRX_ red"], ["#7fb6ff", "Sky"], ["#ffffff", "White"]], st.bg, (k) => { st.bg = k; draw(); refresh(); });
 			pills($("#model"), [["auto", "From account"], ["false", "Classic"], ["true", "Slim"]], st.slim, (k) => { st.slim = k; draw(); refresh(); });
 			$("#yawv").textContent = st.yaw + "°";
 			$("#pitchv").textContent = st.pitch + "°";
@@ -469,7 +469,7 @@
 	};
 
 	tools.motd = () => {
-		const st = { l1: "<gradient:#ff6b73:#f4b82e><bold>VELO NETWORK</bold></gradient> <gray>· <white>1.8 – 26.3", l2: "<sprite:items:item/mace> <yellow>Mace PvP</yellow> <dark_gray>|</dark_gray> <sprite:items:item/totem_of_undying> <aqua>Season 4 is live", tab: "mm", name: "Velo Network", icon: "grass_block" };
+		const st = { l1: "<gradient:#ff6b73:#f4b82e><bold>QRX_ NETWORK</bold></gradient> <gray>· <white>1.8 – 26.3", l2: "<sprite:items:item/mace> <yellow>Mace PvP</yellow> <dark_gray>|</dark_gray> <sprite:items:item/totem_of_undying> <aqua>Season 4 is live", tab: "mm", name: "QRX_ Network", icon: "grass_block" };
 		const l1 = $("#l1"), l2 = $("#l2"), lines = $("#lines"), out = $("#out");
 		const draw = () => {
 			lines.replaceChildren(...[...parseMM(st.l1).slice(0, 1), ...parseMM(st.l2).slice(0, 1)].map(renderLine));
@@ -530,7 +530,7 @@
 	};
 
 	tools.tab = () => {
-		const st = { text: "VELO NETWORK", stops: ["#ff6b73", "#f4b82e", "#e0262e"], mode: "wave", interval: 120, frames: 20, frame: 0, fmt: "tab", pick: "#e0262e", bold: true };
+		const st = { text: "QRX_ NETWORK", stops: ["#ff6b73", "#f4b82e", "#e0262e"], mode: "wave", interval: 120, frames: 20, frame: 0, fmt: "tab", pick: "#e0262e", bold: true };
 		const at = (t) => {
 			t = ((t % 1) + 1) % 1;
 			const loop = st.stops.concat([st.stops[0]]);
@@ -567,7 +567,7 @@
 			if (st.fmt === "mm") return Array.from({ length: n }, (_, f) => frame(f, "mm")).join("\n");
 			if (st.fmt === "legacy") return Array.from({ length: n }, (_, f) => frame(f, "legacy")).join("\n");
 			if (st.fmt === "static") return "<gradient:" + st.stops.join(":") + ">" + (st.bold ? "<bold>" : "") + st.text + "</gradient>";
-			return "https://velo-client.com/v2/gradient?" + new URLSearchParams({ text: st.text, colors: st.stops.map((s) => s.slice(1)).join(","), mode: st.mode, frames: st.frames, format: "tab", bold: st.bold });
+			return "https://qrx.invalid/v2/gradient?" + new URLSearchParams({ text: st.text, colors: st.stops.map((s) => s.slice(1)).join(","), mode: st.mode, frames: st.frames, format: "tab", bold: st.bold });
 		};
 		const draw = () => {
 			$("#stops").replaceChildren(...st.stops.map((hex, i) => el("label", { class: "lib-box", style: { display: "flex", alignItems: "center", gap: "8px", padding: "6px 10px 6px 6px" } },
@@ -606,7 +606,7 @@
 		loop();
 		presets("tab", {
 			current: () => ({ text: st.text, stops: st.stops, mode: st.mode, interval: st.interval, frames: st.frames, bold: st.bold }),
-			apply: (d) => { Object.assign(st, { text: String(d.text || "Velo").slice(0, 64), stops: (d.stops || []).filter((s) => /^#[0-9a-f]{6}$/i.test(s)).slice(0, 8), mode: d.mode || "wave",
+			apply: (d) => { Object.assign(st, { text: String(d.text || "QRX_").slice(0, 64), stops: (d.stops || []).filter((s) => /^#[0-9a-f]{6}$/i.test(s)).slice(0, 8), mode: d.mode || "wave",
 				interval: Math.max(50, Math.min(500, +d.interval || 120)), frames: Math.max(6, Math.min(40, +d.frames || 20)), bold: !!d.bold, frame: 0 });
 				if (st.stops.length < 2) st.stops = ["#ff6b73", "#f4b82e"];
 				$("#text").value = st.text; $("#speed").value = st.interval; $("#nframes").value = st.frames; $("#bold").checked = st.bold; draw(); },
@@ -645,8 +645,8 @@
 		const refresh = debounce(() => {
 			$("#err").textContent = "";
 			img.src = url();
-			const full = "https://velo-client.com" + url();
-			$("#codes").textContent = `URL:\n${full}\n\nHTML:\n<a href="https://velo-client.com/library/server?address=${st.address}"><img src="${full}" alt="${st.address || "server"}"></a>\n\nBBCode:\n[url=https://velo-client.com/library/server?address=${st.address}][img]${full}[/img][/url]\n\nMarkdown:\n[![${st.address || "server"}](${full})](https://velo-client.com/library/server?address=${st.address})`;
+			const full = "https://qrx.invalid" + url();
+			$("#codes").textContent = `URL:\n${full}\n\nHTML:\n<a href="https://qrx.invalid/library/server?address=${st.address}"><img src="${full}" alt="${st.address || "server"}"></a>\n\nBBCode:\n[url=https://qrx.invalid/library/server?address=${st.address}][img]${full}[/img][/url]\n\nMarkdown:\n[![${st.address || "server"}](${full})](https://qrx.invalid/library/server?address=${st.address})`;
 		}, 350);
 		img.addEventListener("error", () => { $("#err").textContent = "Couldn't draw that banner - check the address and options."; });
 		const bind = (id, key, kind = "value", transform = (v) => v) => {
@@ -673,7 +673,7 @@
 		for (const k of ["c1", "c2", "accent"]) $("#" + k).addEventListener("input", (e) => { st[k] = e.target.value; refresh(); });
 		for (const [id, key] of [["glow", "glow"], ["players", "players"], ["ping", "ping"], ["version", "version"], ["showaddr", "showAddress"], ["animate", "animate"]]) bind(id, key, "checked");
 		$$("[data-tex]").forEach((b) => b.addEventListener("click", () => { st.texture = b.dataset.tex; $("#texture").value = st.texture; refresh(); }));
-		$("#copy").addEventListener("click", () => copy("https://velo-client.com" + url(), "Banner URL copied"));
+		$("#copy").addEventListener("click", () => copy("https://qrx.invalid" + url(), "Banner URL copied"));
 		draw();
 		refresh();
 		presets("banner", {
@@ -770,7 +770,7 @@
 			$("#give").textContent = give;
 			$("#give2").textContent = give2;
 			$("#items-needed").textContent = items.length ? "Loom: you also need " + items.map((x) => x.replace(/_/g, " ")).join(", ") + "." : "Every layer works in a plain loom with dyes.";
-			$("#apiurl").textContent = "https://velo-client.com/v2/mcbanner.png?base=" + st.base + "&layers=" + spec() + "&scale=8";
+			$("#apiurl").textContent = "https://qrx.invalid/v2/mcbanner.png?base=" + st.base + "&layers=" + spec() + "&scale=8";
 		}
 		// pattern grid: each pattern previewed in the chosen colour on the current base
 		async function grid() {
@@ -1664,7 +1664,7 @@
 				if (!list.length) { grid.replaceChildren(el("div", { class: "lib-empty", style: { gridColumn: "1 / -1" } }, "No item called “" + q.value.trim() + "”.")); return; }
 				// 120 at a time - 400 icons at once ran a phone page to 27 000 px and through the anonymous icon budget
 				const tile = (it) => el("button", { type: "button", class: "lib-box", title: it.id, style: { display: "flex", flexDirection: "column", alignItems: "center", gap: "6px",
-					padding: "12px 6px 8px", cursor: "pointer", color: "var(--text)" }, onclick: () => copy("https://velo-client.com/v2/item/" + it.id + ".png?size=" + size, "Icon URL copied") },
+					padding: "12px 6px 8px", cursor: "pointer", color: "var(--text)" }, onclick: () => copy("https://qrx.invalid/v2/item/" + it.id + ".png?size=" + size, "Icon URL copied") },
 				el("img", { src: "/v2/item/" + it.id + ".png?size=64", alt: it.name, class: "lib-px", style: { width: "48px", height: "48px" }, loading: "lazy" }),
 				el("span", { style: { fontSize: "12px", textAlign: "center", lineHeight: 1.3 } }, it.name),
 				el("span", { class: "lib-muted", style: { font: "500 10px var(--mono)", wordBreak: "break-all" } }, it.id));

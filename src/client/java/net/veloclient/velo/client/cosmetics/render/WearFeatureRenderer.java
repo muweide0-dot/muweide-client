@@ -9,7 +9,7 @@ import org.joml.Vector3f;
 /**
  * Draws bodywear ({@link WearManager}) on players: each item rides on its bone of the player model (head, body, an arm
  * or both legs), so it follows walking, sneaking and looking around. Yours show for you, other players' when they run
- * Velo Client (their choice comes with the online list). Hats and ears sit on top of a helmet, shoes give way to boots; on slim
+ * QRX_ Client (their choice comes with the online list). Hats and ears sit on top of a helmet, shoes give way to boots; on slim
  * skins arm items are squeezed to the thinner arm. Chains swing a little as you move; glasses, masks and back items can sit a little lower or higher, glasses and masks nearer or further.
  *
  * <p>Meshes are in the bone's space in skin pixels (y down, the face towards -z); each triangle goes out as a quad with
@@ -256,7 +256,7 @@ public final class WearFeatureRenderer extends net.minecraft.client.render.entit
 	/** How far (blocks) back items move out while a cloak is worn: about two skin pixels, so the cloth hangs between body and pack. */
 	private static final float BACK_CLOAK_SHIFT = 2f / 16f;
 
-	/** Whether a Velo cloak is drawn on this wearer (yours, the Locker's try-on or another Velo player's, and no elytra over it). */
+	/** Whether a QRX_ cloak is drawn on this wearer (yours, the Locker's try-on or another QRX_ player's, and no elytra over it). */
 	private static boolean velo$cloak(boolean self, Object player) {
 		//? if <26.1 {
 		var p = (net.minecraft.entity.player.PlayerEntity) player;

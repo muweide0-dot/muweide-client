@@ -1,5 +1,5 @@
-/* Home "Monolith": the VELO intro, the launcher that lifts apart, the sideways game gallery, the video carousel and the
-   Velo+ tabs. Scroll effects run in site.js's single frame loop (velo.onFrame) and write transform/opacity only. */
+/* Home "Monolith": the QRX_ intro, the launcher that lifts apart, the sideways game gallery, the video carousel and the
+   QRX_+ tabs. Scroll effects run in site.js's single frame loop (velo.onFrame) and write transform/opacity only. */
 "use strict";
 (() => {
 	const $ = (s, r = document) => r.querySelector(s);
@@ -9,7 +9,7 @@
 	const root = document.documentElement;
 	const onFrame = (fn) => (window.velo && window.velo.onFrame ? window.velo.onFrame(fn) : addEventListener("scroll", () => fn(scrollY), { passive: true }));
 
-	// ---- Intro, once per session (~2.5 s): dark blocks break away in a wave, VELO filled with the render shows, then the
+	// ---- Intro, once per session (~2.5 s): dark blocks break away in a wave, QRX_ filled with the render shows, then the
 	// camera flies into the letters. intro-gate.js (in <head>) sets intro-play before the first paint. ----
 	const word = $("[data-hero-word]");
 	const heroImg = $("[data-hero-img]");
@@ -200,7 +200,7 @@
 })();
 
 
-// ---- Velo+ tabs: [data-tabs] holds the panes, [data-tabs-control] of the same name the buttons ----
+// ---- QRX_+ tabs: [data-tabs] holds the panes, [data-tabs-control] of the same name the buttons ----
 (() => {
 	const $ = (q, r = document) => r.querySelector(q);
 	const $$ = (q, r = document) => [...r.querySelectorAll(q)];
@@ -300,7 +300,7 @@
 		.then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
 		.then((data) => {
 			let list = ((data && data.videos) || []).filter((x) => x && x.id && /^[\w-]{6,20}$/.test(x.id));
-			// Our own channel, plus creators' videos only when their title is about Velo.
+			// Our own channel, plus creators' videos only when their title is about QRX_.
 			list = list.filter((x) => x.own || /velo/i.test(x.title || ""));
 			if (!list.length || !el) return;
 			box.replaceChildren(...list.map(card));

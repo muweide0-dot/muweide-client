@@ -31,7 +31,7 @@ const MIXIN_MOD: &str = r"(?i)(?:Mixin apply for mod|from mod|mod) ([a-z0-9_\-]+
 const MIXIN_CONFIG: &str = r"([\w\-.]+\.mixins?\.json)";
 /// A mod's mixin broke a class loaded while joining a world: only the log names the mod.
 const MIXIN_APPLY_FAILED: &str = r"Mixin \[[\w\-.]+:[\w.$]+ from mod ([a-z0-9_\-]+)\][^\n]*FAILED during APPLY";
-/// Two mods redirecting the same call: the loser's failure is printed under a WARN (e.g. Velo's parallel block-state
+/// Two mods redirecting the same call: the loser's failure is printed under a WARN (e.g. QRX_'s parallel block-state
 /// warm-up), the crash report only shows "Could not initialize class" afterwards.
 const MIXIN_CRITICAL: &str = r"Critical injection failure:[^\n]*? from mod ([a-z0-9_\-]+) failed injection check";
 /// `java.lang.VerifyError: ...` then "Location:" and the method on the next line.
@@ -41,7 +41,7 @@ const DEPTH_SIZE_MISMATCH: &str = "Depth texture: size does not match expected a
 const MISSING_CLASS: &str = r"(?:NoClassDefFoundError|ClassNotFoundException): ([\w/$.]+)";
 const CLASS_VERSION: &str = r"([\w/$.]+) has been compiled by a more recent version of the Java Runtime \(class file version (\d+)";
 const VULKAN: &str = r"(?i)(VK_ERROR_\w+|vkCreate\w+ failed|Vulkan (?:device|instance|initiali[sz]ation) (?:lost|failed)|VulkanException)";
-/// A crash inside Velo's own Vulkan renderer (1.21.11).
+/// A crash inside QRX_'s own Vulkan renderer (1.21.11).
 const OWN_VULKAN: &str = r"net\.veloclient\.velo\.vk\.(?:mc|core)\.|Vulkan [\w ]+ failed: -\d+";
 const OPENGL_DRIVER: &str = r"(?i)(GLFW error 6554[23]|WGL: The driver does not appear to support OpenGL|OpenGL 3\.\d+ (?:is )?not supported|Couldn't set pixel format)";
 const ENTRYPOINT: &str = r"entrypoint stage '\w+' due to errors, provided by '([a-z0-9_\-]+)'";
@@ -61,7 +61,7 @@ const VERSION_NUMBER: &str = r"\d+(?:\.\d+)*(?:[-+][\w.]+)?";
 const LOG_NOISE: &str = r"^\[[\d:.]+\] \[[^\]]*/(?:WARN|INFO|DEBUG|TRACE)\]";
 /// A stack trace's own lines.
 /// Thread-dump headers ("Render thread" RUNNABLE) count too: a freeze watchdog prints every thread under one WARN, and
-/// the idle Velo threads in it made every such log say "Velo Client crashed".
+/// the idle QRX_ threads in it made every such log say "QRX_ Client crashed".
 const TRACE_LINE: &str = r#"^(?:\s+at |\s*\.\.\. \d+ more|Caused by: |Suppressed: |\s+Suppressed: |[\w.$]+(?:Exception|Error|Throwable)(?::|$)|"[^"]+"\s)"#;
 /// Another launcher's names for unpacked nested libraries: group_artifact-version-hash.jar.
 const LUNAR_LIBRARY: &str = r"^(?:[a-z0-9]+(_[a-z0-9.\-]+)+-.+-[0-9a-f]{15,16}\.jar)\z";
@@ -140,7 +140,7 @@ pub fn analyze(ctx: &Context, snapshot: &Snapshot, crash: Option<&str>, log: Opt
         let fits = half.min(if free > 0 { free as f64 * 0.8 } else { half }).max(1024.0) as i32 / 256 * 256;
         let mut fixes = vec![Fix::new(
             "Use automatic memory",
-            Some("Velo picks an amount that fits your PC and learns what it needs"),
+            Some("QRX_ picks an amount that fits your PC and learns what it needs"),
             vec![Action::SetMemory { max_mb: 0 }],
         )];
         if let Some(ram) = snapshot.ram_max_mb.filter(|&ram| fits < ram) {
@@ -192,7 +192,7 @@ pub fn analyze(ctx: &Context, snapshot: &Snapshot, crash: Option<&str>, log: Opt
         issues.push(crash_issue(
             "oom-zgc",
             "Minecraft ran out of memory with ZGC",
-            "Velo used the ZGC garbage collector for smoother frames, but it needs more memory than this PC had free. G1 uses noticeably less - frames stay smooth enough and the game fits.",
+            "QRX_ used the ZGC garbage collector for smoother frames, but it needs more memory than this PC had free. G1 uses noticeably less - frames stay smooth enough and the game fits.",
             vec![Fix::new("Use the G1 garbage collector", Some("Less memory, all profiles (Settings > Memory)"), vec![Action::UseG1])],
         ));
     }
@@ -225,7 +225,7 @@ pub fn analyze(ctx: &Context, snapshot: &Snapshot, crash: Option<&str>, log: Opt
             "mixinextras-loader",
             "This Fabric Loader is too old for your mods",
             format!("Fabric Loader {loader_ran} ships a MixinExtras that breaks on some mods' code. 0.19.5 fixes it."),
-            vec![Fix::new("Use Fabric Loader 0.19.5", Some("Velo's tested version"), vec![Action::SetLoader { version: Some("0.19.5".into()) }])],
+            vec![Fix::new("Use Fabric Loader 0.19.5", Some("QRX_'s tested version"), vec![Action::SetLoader { version: Some("0.19.5".into()) }])],
         ));
     }
 
@@ -242,9 +242,9 @@ pub fn analyze(ctx: &Context, snapshot: &Snapshot, crash: Option<&str>, log: Opt
         }
     }
 
-    // a mod calling OpenGL while Velo's Vulkan renderer runs ends the process with LWJGL's "No context is current"
+    // a mod calling OpenGL while QRX_'s Vulkan renderer runs ends the process with LWJGL's "No context is current"
     let own_vulkan_crash = re!(OWN_VULKAN).is_match(&trace)
-        || text.contains("Rendering with Velo's Vulkan renderer") && text.contains("No context is current");
+        || text.contains("Rendering with QRX_'s Vulkan renderer") && text.contains("No context is current");
     if (re!(VULKAN).is_match(text) || own_vulkan_crash) && graphics::supported(mc) && snapshot.graphics_api != graphics::OPENGL {
         issues.push(crash_issue(
             "vulkan-crash",
@@ -292,7 +292,7 @@ pub fn analyze(ctx: &Context, snapshot: &Snapshot, crash: Option<&str>, log: Opt
 
     // Who's to blame: a failing mixin names its mod outright; otherwise the first mod frame on the stack.
     // The crash report's "Mixins in Stacktrace" list names every mixin applied to a class on the stack, not a failing
-    // one: with Velo's Sodium mixins listed first, Better Block Entities' own NoSuchMethodError blamed Velo (6c6957c957a7).
+    // one: with QRX_'s Sodium mixins listed first, Better Block Entities' own NoSuchMethodError blamed QRX_ (6c6957c957a7).
     let failing = without_mixin_listing(&trace);
     let mut culprit: Option<Arc<ModInfo>> = re!(MIXIN_CONFIG).captures_iter(&failing).find_map(|c| mixin_owner(snapshot, group(&c, 1)));
     // "Could not execute entrypoint stage 'main' due to errors, provided by 'voicechat'" names the mod outright.
@@ -303,7 +303,7 @@ pub fn analyze(ctx: &Context, snapshot: &Snapshot, crash: Option<&str>, log: Opt
         culprit = re!(MIXIN_MOD).captures_iter(&trace).find_map(|c| snapshot.enabled_by_id(group(&c, 1)).cloned());
     }
     // A VerifyError names the broken method under "Location:", not as a frame: a mixin handler there carries its mod's
-    // id ("DefaultFluidRenderer.modifyReturnValue$enl000$meteor-client$..." - VELO-251 blamed Sodium).
+    // id ("DefaultFluidRenderer.modifyReturnValue$enl000$meteor-client$..." - QRX_-251 blamed Sodium).
     if culprit.is_none() {
         culprit = re!(VERIFY_LOCATION).captures(&trace).and_then(|c| {
             re!(MIXIN_HANDLER).captures(group(&c, 1)).and_then(|h| snapshot.enabled_by_id(group(&h, 1)).filter(|m| !managed_id(m.id.as_deref())).cloned())
@@ -327,7 +327,7 @@ pub fn analyze(ctx: &Context, snapshot: &Snapshot, crash: Option<&str>, log: Opt
         culprit = stack_culprit(&trace, &by_package, snapshot);
     }
     let outdated = mixins_for_other_minecraft(snapshot, &trace);
-    // VELO-269: Hydrogen's dynamic resolution ("resolution scaling engaged, world drawn at 1805x1015") leaves the depth
+    // QRX_-269: Hydrogen's dynamic resolution ("resolution scaling engaged, world drawn at 1805x1015") leaves the depth
     // texture at window size and the next render pass refuses the pair. The stack shows whoever drew next (Gnetum's
     // hand wrapper, vanilla), and Dynamic FPS got blamed and turned off for nothing.
     if text.contains(DEPTH_SIZE_MISMATCH) {
@@ -391,7 +391,7 @@ pub fn analyze(ctx: &Context, snapshot: &Snapshot, crash: Option<&str>, log: Opt
         if is_velo(culprit) {
             issues.push(crash_issue(
                 "culprit-velo",
-                "Velo Client crashed",
+                "QRX_ Client crashed",
                 "This one is on us. Send the report below so we can fix it - it includes everything we need.",
                 Vec::new(),
             ));
@@ -404,7 +404,7 @@ pub fn analyze(ctx: &Context, snapshot: &Snapshot, crash: Option<&str>, log: Opt
                 vec![rules::off(culprit)],
             ));
         } else if rules::other_loader_build(snapshot, culprit) {
-            // an "update" would fetch the next build for the wrong loader (VELO-240)
+            // an "update" would fetch the next build for the wrong loader (QRX_-240)
             issues.push(crash_issue(
                 format!("culprit:{}", s(&culprit.id)),
                 format!("{name} is made for another mod loader"),
@@ -493,7 +493,7 @@ fn mixin_config_clash(snapshot: &Snapshot, text: &str, issues: &mut Vec<Issue>) 
 
 /// Minecraft's own class misses one of Minecraft's own methods or fields: a mixin built for another version put the call
 /// there, and the stack only shows who happened to use that class (BUG-261: "Old Potions" for 1.20.6 on 1.21.11 broke
-/// every potion icon, and Velo's shulker preview got the blame). The jar's name says which version it is for.
+/// every potion icon, and QRX_'s shulker preview got the blame). The jar's name says which version it is for.
 fn mixins_for_other_minecraft(snapshot: &Snapshot, trace: &str) -> Vec<(Arc<ModInfo>, String)> {
     if !re!(MISSING_IN_VANILLA).is_match(trace) {
         return Vec::new();
@@ -627,7 +627,7 @@ fn fabric_resolution(snapshot: &Snapshot, text: &str, issues: &mut Vec<Issue>) {
                 format!("dep-version:{mod_id}:java"),
                 format!("{mod_name} needs Java {wanted}"),
                 format!(
-                    "It only runs on {wanted_words} of Java, the game had Java {present}. Velo starts the next launch with the Java the mod accepts when it can; a newer version of the mod fixes it for good."
+                    "It only runs on {wanted_words} of Java, the game had Java {present}. QRX_ starts the next launch with the Java the mod accepts when it can; a newer version of the mod fixes it for good."
                 ),
                 fixes,
             ));
@@ -796,15 +796,15 @@ fn native_crash(ctx: &Context, snapshot: &Snapshot, text: &str, log: Option<&str
         issues.push(crash_issue(
             "native-oom",
             "Your PC ran out of memory",
-            "Windows / Linux couldn't give Minecraft more memory - close other programs, or let Velo pick a smaller amount.",
-            vec![Fix::new("Use automatic memory", Some("Velo picks an amount that fits your free memory"), vec![Action::SetMemory { max_mb: 0 }])],
+            "Windows / Linux couldn't give Minecraft more memory - close other programs, or let QRX_ pick a smaller amount.",
+            vec![Fix::new("Use automatic memory", Some("QRX_ picks an amount that fits your free memory"), vec![Action::SetMemory { max_mb: 0 }])],
         ));
         return;
     }
     let lib = re!(r"Problematic frame:\s*\R#\s*\S+\s+\[([^+\]]+)").captures(text).map(|c| group(&c, 1).to_lowercase()).unwrap_or_default();
     // Java itself died reading the class-sharing archive the launcher keeps per profile (velo-cds-*.jsa,
-    // -XX:+AutoCreateSharedArchive): VELO-270, SIGSEGV in LambdaProxyClassDictionary::find_lambda_proxy_class while
-    // Velo's class warm-up linked lambdas. A fresh archive is written on the next start.
+    // -XX:+AutoCreateSharedArchive): QRX_-270, SIGSEGV in LambdaProxyClassDictionary::find_lambda_proxy_class while
+    // QRX_'s class warm-up linked lambdas. A fresh archive is written on the next start.
     if re!(r"^(?:lib)?jvm\.(?:so|dll|dylib)\z").is_match(&lib)
         && re!(r"(?m)^#?\s*V\s+\[(?:lib)?jvm[^\]]*\]\s+(?:LambdaProxyClassDictionary|LambdaProxyClassArchive|SystemDictionaryShared|DynamicArchive|FileMapInfo|AOTMetaspace|MetaspaceShared|ArchiveHeapLoader)")
             .is_match(text)
@@ -829,7 +829,7 @@ fn native_crash(ctx: &Context, snapshot: &Snapshot, text: &str, log: Option<&str
     if intel_minimized_blit(&lib, text) {
         // Old Intel OpenGL drivers (ig7/ig8/ig9icd64.dll) crash in glBlitFramebuffer / the buffer swap when the window got
         // minimized while the frame rendered - alt-tab out of (exclusive) fullscreen. The mod skips the blit then (from 1.6.3,
-        // VulkanEraGlMinimizedMixin); before that borderless fullscreen avoids the minimize. Real cases: VELO-113 (6 crashes,
+        // VulkanEraGlMinimizedMixin); before that borderless fullscreen avoids the minimize. Real cases: QRX_-113 (6 crashes,
         // Intel HD 5500 on 26.3 and HD 4600 on 26.2, all at the same driver address in glBlitFramebuffer).
         let mc = mc(&snapshot.instance);
         fixes.push(if velo_core::mods::compare_versions(mc, "26.3").is_ge() {
@@ -853,7 +853,7 @@ fn native_crash(ctx: &Context, snapshot: &Snapshot, text: &str, log: Option<&str
             "The Intel graphics driver crashed on Alt+Tab",
             format!(
                 "The crash happened inside {lib} while the game window was being minimized (Alt+Tab or the Windows key out of fullscreen) - \
-                 a known bug in older Intel graphics drivers. The next Velo update avoids it; until then play in borderless fullscreen. \
+                 a known bug in older Intel graphics drivers. The next QRX_ update avoids it; until then play in borderless fullscreen. \
                  Updating the Intel graphics driver helps too."
             ),
             fixes,
@@ -861,7 +861,7 @@ fn native_crash(ctx: &Context, snapshot: &Snapshot, text: &str, log: Option<&str
         return;
     }
     let other =if snapshot.graphics_api == graphics::OPENGL { graphics::VULKAN } else { graphics::OPENGL };
-    // (1.21.11 has Vulkan only with Velo's own renderer in its jar)
+    // (1.21.11 has Vulkan only with QRX_'s own renderer in its jar)
     let can_switch = graphics::supported(mc(&snapshot.instance)) && (other == graphics::OPENGL || graphics::available(&ctx.env, mc(&snapshot.instance)));
     if can_switch && !(no_vulkan && other == graphics::VULKAN) {
         fixes.push(Fix::new(
@@ -943,7 +943,7 @@ fn game_files(snapshot: &Snapshot, text: &str, issues: &mut Vec<Issue>) {
         issues.push(crash_issue(
             "fabric-cache",
             "Fabric's game files are broken",
-            "Fabric couldn't finish preparing Minecraft (low memory or disk space, or an antivirus took its temporary file). Velo clears them and Fabric builds them again on the next start - add the VeloClient folder to your antivirus exceptions if this keeps happening.",
+            "Fabric couldn't finish preparing Minecraft (low memory or disk space, or an antivirus took its temporary file). QRX_ clears them and Fabric builds them again on the next start - add the VeloClient folder to your antivirus exceptions if this keeps happening.",
             vec![Fix::new("Rebuild Fabric's game files", Some("Takes a minute on the next start"), vec![Action::ClearFabricCache])],
         ));
     }
@@ -955,7 +955,7 @@ fn game_files(snapshot: &Snapshot, text: &str, issues: &mut Vec<Issue>) {
         issues.push(crash_issue(
             "essential-files",
             "Essential's files are incomplete",
-            "Essential couldn't find its own files (a download that broke off, or an antivirus removed one). Velo empties Essential's folder and Essential downloads them again on the next start.",
+            "Essential couldn't find its own files (a download that broke off, or an antivirus removed one). QRX_ empties Essential's folder and Essential downloads them again on the next start.",
             vec![Fix::new("Download Essential's files again", Some("Takes a moment on the next start"), vec![Action::ClearEssentialCache])],
         ));
     }
@@ -965,12 +965,12 @@ fn game_files(snapshot: &Snapshot, text: &str, issues: &mut Vec<Issue>) {
         issues.push(crash_issue(
             "essential-locked",
             "Essential's files are locked",
-            "Essential couldn't replace one of its own files because another program has it open - usually a second Minecraft running the same profile, or an antivirus scanning it. Close other Minecraft windows; Velo then empties Essential's folder and Essential downloads it again on the next start. Add the VeloClient folder to your antivirus exceptions if it happens again.",
+            "Essential couldn't replace one of its own files because another program has it open - usually a second Minecraft running the same profile, or an antivirus scanning it. Close other Minecraft windows; QRX_ then empties Essential's folder and Essential downloads it again on the next start. Add the VeloClient folder to your antivirus exceptions if it happens again.",
             vec![Fix::new("Download Essential's files again", Some("Close other Minecraft windows first"), vec![Action::ClearEssentialCache])],
         ));
     }
     if let Some(gone) = re!(MOD_FILE_GONE).captures(&trace).filter(|_| {
-        // discovery (ModResolutionException) or Knot adding the jar to the class path (VELO-304)
+        // discovery (ModResolutionException) or Knot adding the jar to the class path (QRX_-304)
         trace.contains("ModResolutionException") || trace.contains("LoaderUtil.normalizeExistingPath")
     }) {
         issues.push(crash_issue(
@@ -987,7 +987,7 @@ fn game_files(snapshot: &Snapshot, text: &str, issues: &mut Vec<Issue>) {
             issues.push(crash_issue(
                 "vulkanmod-renderer",
                 "VulkanMod's renderer didn't start",
-                "VulkanMod switches Fabric's block renderer off and brings its own, but its own one never started - the game crashed drawing the first block. Turn VulkanMod off to play - Velo doesn't need it.",
+                "VulkanMod switches Fabric's block renderer off and brings its own, but its own one never started - the game crashed drawing the first block. Turn VulkanMod off to play - QRX_ doesn't need it.",
                 vec![Fix::new("Turn VulkanMod off", None, vec![Action::Disable { file: vulkan.file.clone(), name: vulkan.display_name() }])],
             ));
         }

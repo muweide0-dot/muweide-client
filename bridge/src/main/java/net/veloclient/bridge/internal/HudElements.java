@@ -15,8 +15,8 @@ import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.Supplier;
 
 /**
- * Server HUD elements from the config ({@code hud:}), refreshed once a second for every Velo player. Only changes are
- * sent. Velo shows them in its "Server HUD" element, which players can move in the HUD editor.
+ * Server HUD elements from the config ({@code hud:}), refreshed once a second for every QRX_ player. Only changes are
+ * sent. QRX_ shows them in its "Server HUD" element, which players can move in the HUD editor.
  *
  * <pre>
  * hud:

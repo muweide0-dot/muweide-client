@@ -15,7 +15,7 @@ import net.veloclient.velo.client.theme.Theme;
 import net.veloclient.velo.client.theme.ThemeManager;
 
 /**
- * Base for every Velo panel: a floating, draggable, glass-styled window
+ * Base for every QRX_ panel: a floating, draggable, glass-styled window
  * instead of a full-screen vanilla menu. Subclasses lay their widgets out
  * relative to {@link #contentX()}/{@link #contentY()} inside
  * {@link #layoutContent()}, which is re-invoked whenever the window moves so
@@ -49,7 +49,7 @@ public abstract class VeloWindow extends Screen {
 	private float springRise;
 	private Runnable onClosed;
 	private Screen returnScreen;
-	/** The last frame any Velo window drew - a window opening right after one is a hand-off, not a fresh open. */
+	/** The last frame any QRX_ window drew - a window opening right after one is a hand-off, not a fresh open. */
 	private static long lastWindowFrameNanos;
 	/** Set by a header tab: the next window takes over in place (see {@link PageTabs#open}). */
 	static boolean switchingTabs;
@@ -528,7 +528,7 @@ public abstract class VeloWindow extends Screen {
 	}
 	*///?}
 
-	// Before 1.21.5 vanilla draws the background (blur + darkening) from super.render - which a Velo window calls AFTER
+	// Before 1.21.5 vanilla draws the background (blur + darkening) from super.render - which a QRX_ window calls AFTER
 	// its content, so the blur frosted the window's own cards and section titles (seen on 1.21.4). The background is
 	// drawn first instead (renderBackgroundFirst), the later call does nothing; Classic has no blur at all in a world.
 	//? if <1.21.5 {
@@ -716,7 +716,7 @@ public abstract class VeloWindow extends Screen {
 		return windowX + PADDING + shellInset();
 	}
 
-	/** True for the pages of the one-window Velo menu (dev build): shared frame and rail, see {@link MenuShell}. */
+	/** True for the pages of the one-window QRX_ menu (dev build): shared frame and rail, see {@link MenuShell}. */
 	protected final boolean shell() {
 		// 2026-11-24: no rail any more - the R-Shift menu is the navigation; every page is its own glass window
 		return false;
@@ -918,7 +918,7 @@ public abstract class VeloWindow extends Screen {
 			openProgress = 1f;
 		}
 		if (!openDecided) {
-			// Opened straight from another Velo window (a rail tab, a sub-page): no second open animation - the
+			// Opened straight from another QRX_ window (a rail tab, a sub-page): no second open animation - the
 			// window just stays put and the new page fades in, instead of the whole menu bouncing on every switch.
 			openDecided = true;
 			boolean tab = switchingTabs && !warming;
@@ -936,7 +936,7 @@ public abstract class VeloWindow extends Screen {
 			switchingTabs = false;
 			lastWindowFrameNanos = frameNanos;
 		}
-		// Velo+ Customize: the menu's look and motion (ScreenLook.Menu); the defaults are Velo's own
+		// QRX_+ Customize: the menu's look and motion (ScreenLook.Menu); the defaults are QRX_'s own
 		net.veloclient.velo.client.gui.title.ScreenLook.Menu look = net.veloclient.velo.client.gui.title.ScreenLook.menu();
 		if (closing && (returnScreen instanceof VeloWindow || returnScreen instanceof net.veloclient.velo.client.gui.drawer.VeloDrawerScreen)) {
 			// back to the window / menu underneath: switch right away (the R-Shift menu's glass morphs back from here)
@@ -1159,7 +1159,7 @@ public abstract class VeloWindow extends Screen {
 		}
 		if (style.equals("glass")) {
 			// a soft sheen across the top, like frosted glass catching light - kept inside the rounded corners (a plain
-			// rectangle showed square corners over the round ones, VELO-130)
+			// rectangle showed square corners over the round ones, QRX_-130)
 			int sheenBottom = windowY + Math.min(windowHeight, 90);
 			int split = Math.min(sheenBottom, windowY + radius);
 			int top = Math.round(0x14 * openProgress);
@@ -1928,7 +1928,7 @@ public abstract class VeloWindow extends Screen {
 	}
 
 	/**
-	 * True for windows that open with a spring (the Velo menu): a quick fade with a slight overshoot in scale on the
+	 * True for windows that open with a spring (the QRX_ menu): a quick fade with a slight overshoot in scale on the
 	 * way in, a short ease-in shrink on the way out. Time-based, so it looks the same at any frame rate.
 	 */
 	protected boolean springAnimation() {
@@ -1952,7 +1952,7 @@ public abstract class VeloWindow extends Screen {
 		}
 		String kind = closing ? look.close : look.open;
 		if (kind.equals("spring")) {
-			// Velo's own, just at another speed
+			// QRX_'s own, just at another speed
 			long shift = (long) ((now - (closing ? closingAtNanos : openedAtNanos)) * (look.speed - 1f));
 			long realOpen = openedAtNanos;
 			long realClose = closingAtNanos;
@@ -2054,7 +2054,7 @@ public abstract class VeloWindow extends Screen {
 
 	/**
 	 * Closes with the normal scale-down animation but always lands on
-	 * gameplay, no matter how many Velo screens deep this one is nested
+	 * gameplay, no matter how many QRX_ screens deep this one is nested
 	 * (e.g. a module's settings screen returns to the main panel by
 	 * default) - used by the panel-toggle keybind, which should back all
 	 * the way out in one press rather than pop just one level.

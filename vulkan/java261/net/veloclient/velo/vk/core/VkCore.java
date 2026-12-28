@@ -84,7 +84,7 @@ public final class VkCore implements AutoCloseable {
 				throw new IllegalStateException("no Vulkan loader / surface support on this system");
 			}
 			VkApplicationInfo app = VkApplicationInfo.calloc(stack).sType$Default()
-					.pApplicationName(stack.UTF8("Velo Client"))
+					.pApplicationName(stack.UTF8("QRX_ Client"))
 					.apiVersion(VK13.VK_API_VERSION_1_3);
 			VkInstanceCreateInfo info = VkInstanceCreateInfo.calloc(stack).sType$Default()
 					.pApplicationInfo(app);

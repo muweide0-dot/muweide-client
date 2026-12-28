@@ -503,7 +503,7 @@ public final class Lobby {
 		focusTarget = Math.max(0.2f, Math.min(0.88f, screenX));
 	}
 
-	/** Slot 0 is always you. 1-3: party members; null uuid clears the slot. The skin and Velo cosmetics load by uuid. */
+	/** Slot 0 is always you. 1-3: party members; null uuid clears the slot. The skin and QRX_ cosmetics load by uuid. */
 	public static void slot(int slot, UUID uuid, String name) {
 	}
 
@@ -577,7 +577,7 @@ public final class Lobby {
 
 	//? if >=26.1 {
 	/*private static final java.util.concurrent.ExecutorService LOADER = java.util.concurrent.Executors.newSingleThreadExecutor(r -> {
-		Thread t = new Thread(r, "Velo lobby load");
+		Thread t = new Thread(r, "QRX_ lobby load");
 		t.setDaemon(true);
 		t.setPriority(Thread.MIN_PRIORITY);
 		return t;
@@ -632,7 +632,7 @@ public final class Lobby {
 		broken = true;
 		prepared = null;
 		dispose();
-		net.veloclient.velo.VeloClient.LOGGER.warn("[Velo] Lobby is off for this session", e);
+		net.veloclient.velo.VeloClient.LOGGER.warn("[QRX_] Lobby is off for this session", e);
 	}
 
 	private static SceneShadow bake(SceneData data, float[][] shapes, boolean[] leaves, int style) {
@@ -676,7 +676,7 @@ public final class Lobby {
 				}
 				failedKey = key;
 				loadingKey = null;
-				net.veloclient.velo.VeloClient.LOGGER.warn("[Velo] Lobby place {} can't be built", id, e);
+				net.veloclient.velo.VeloClient.LOGGER.warn("[QRX_] Lobby place {} can't be built", id, e);
 			}
 		});
 	}
@@ -700,7 +700,7 @@ public final class Lobby {
 				rebaked = new Rebaked(key, bake(data, shapes, leaves, style), style);
 			} catch (RuntimeException | LinkageError e) {
 				rebaked = new Rebaked(key, null, style);
-				net.veloclient.velo.VeloClient.LOGGER.warn("[Velo] Lobby shadows can't be baked", e);
+				net.veloclient.velo.VeloClient.LOGGER.warn("[QRX_] Lobby shadows can't be baked", e);
 			}
 		});
 	}

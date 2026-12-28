@@ -374,7 +374,7 @@ final class ChipAudio {
 	/**
 	 * A looping tune in the retro style, but warmer than raw chiptune: a soft pad, a bass, an arpeggio, a lead voice
 	 * (flute, bell, pluck, organ or pulse), drums in one of a few styles, and a circular echo for space. Every place in
-	 * Velo World gets its own (forest, Ashlands, Frostpeaks, caves, each dungeon, each boss).
+	 * QRX_ World gets its own (forest, Ashlands, Frostpeaks, caves, each dungeon, each boss).
 	 */
 	private static float[] compose(String name) {
 		Track tr = track(name);

@@ -1,4 +1,4 @@
-/* Velo Panel. Plain JS, no dependencies. Every value from the server goes into the page as text (never innerHTML). */
+/* QRX_ Panel. Plain JS, no dependencies. Every value from the server goes into the page as text (never innerHTML). */
 "use strict";
 
 const state = { me: null, csrf: null, timers: [], route: "", catalog: null };
@@ -479,7 +479,7 @@ function table(headers, rows, onRow) {
 
 const kindPill = (kind) => h("span", { class: "pill " + (kind === "game" ? "red" : kind === "launcher" ? "blue" : "aqua") }, kind === "game" ? "In game" : kind === "launcher" ? "Launcher" : "Website");
 const initials = (name) => h("span", { class: "avatar", style: "width:28px;height:28px;font-size:12px;border-radius:8px", "aria-hidden": "true" }, (name || "?").slice(0, 1).toUpperCase());
-/** The player's face from their skin (the Velo server fetches and caches it); their initial if that fails. */
+/** The player's face from their skin (the QRX_ server fetches and caches it); their initial if that fails. */
 const playerHead = (uuid, name, size = 28) => /^[0-9a-f]{32}$/.test(uuid || "")
 	? h("img", { class: "head", src: `/api/velo/skins/${uuid}/head.png`, alt: "", width: size, height: size, style: `width:${size}px;height:${size}px`, loading: "lazy",
 		onerror: (e) => e.target.replaceWith(initials(name)) })
@@ -548,7 +548,7 @@ if ("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js").cat
 	// Solved in the background while you type, so signing in doesn't wait for it.
 	let powPromise = solveChallenge().catch(() => null);
 	$app.replaceChildren(h("main", { class: "login" }, h("div", { class: "login-card" },
-		h("div", { class: "login-brand" }, h("img", { src: "/logo.png", alt: "" }), h("div", {}, h("b", {}, "VELO PANEL"), h("span", {}, "Owner sign-in · panel.velo-client.com"))),
+		h("div", { class: "login-brand" }, h("img", { src: "/logo.png", alt: "" }), h("div", {}, h("b", {}, "QRX_ PANEL"), h("span", {}, "Owner sign-in · panel.qrx.invalid"))),
 		form)));
 }
 
@@ -593,9 +593,9 @@ function deviceName() {
 // ---- Shell & routing ----
 
 const PAGES = [
-	["Velo", [["overview", "Overview"], ["perf", "Performance"], ["players", "Players"], ["store", "Store"], ["countries", "Countries"], ["socials", "Socials"]]],
+	["QRX_", [["overview", "Overview"], ["perf", "Performance"], ["players", "Players"], ["store", "Store"], ["countries", "Countries"], ["socials", "Socials"]]],
 	["Moderation", [["monitor", "Monitoring"], ["clips", "Clips"], ["worlds", "Public worlds"], ["notes", "World notes"], ["uploads", "Cloak uploads"], ["capes", "Custom capes"], ["stafflog", "Staff log"]]],
-	["Owner tools", [["cosmetics", "Cosmetics"], ["news", "News"], ["reports", "Reports"], ["doctor", "Launcher Doctor"], ["serverrules", "Server mod rules"], ["bridge", "Velo Bridge servers"], ["partners", "Partner servers"], ["codes", "Partner codes"], ["updates", "Required update"], ["addons", "Addons"]]],
+	["Owner tools", [["cosmetics", "Cosmetics"], ["news", "News"], ["reports", "Reports"], ["doctor", "Launcher Doctor"], ["serverrules", "Server mod rules"], ["bridge", "QRX_ Bridge servers"], ["partners", "Partner servers"], ["codes", "Partner codes"], ["updates", "Required update"], ["addons", "Addons"]]],
 	["Machine", [["server", "Server"], ["files", "Files"], ["activity", "Activity log"]]],
 	["", [["account", "Account"]]],
 ];
@@ -619,7 +619,7 @@ function shell() {
 		for (const [id, label] of list) nav.append(h("a", { href: "#/" + id, "data-id": id }, icon(id), label));
 	}
 	const side = h("aside", { class: "side" },
-		h("div", { class: "brand" }, h("img", { src: "/logo.png", alt: "" }), h("div", {}, h("b", {}, "VELO"), h("small", {}, "Owner panel"))),
+		h("div", { class: "brand" }, h("img", { src: "/logo.png", alt: "" }), h("div", {}, h("b", {}, "QRX_"), h("small", {}, "Owner panel"))),
 		nav,
 		h("div", { class: "side-foot" },
 			h("div", { class: "me" }, h("span", { class: "avatar" }, state.me.username.slice(0, 1).toUpperCase()), state.me.username),
@@ -643,7 +643,7 @@ function route(side, main) {
 	const live = h("span", { class: "live", id: "live" }, h("i"), "Live");
 	const body = h("div", { class: "page" });
 	main.replaceChildren(h("header", { class: "top" }, h("div", { style: "display:flex;gap:12px;align-items:center" }, menu, h("div", {}, h("h1", {}, TITLES[page]), h("p", { id: "subtitle" }, ""))), live), body);
-	document.title = TITLES[page] + " · Velo Panel";
+	document.title = TITLES[page] + " · QRX_ Panel";
 	Promise.resolve(RENDER[page](body)).catch((e) => { if (e.status !== 401) body.replaceChildren(errorBox(e)); });
 }
 
@@ -694,7 +694,7 @@ RENDER.overview = async (root) => {
 			online: kpi("Online now", "online", st.onlineNow.game, fmt, t.online),
 			active: kpi("Active today", "trend", st.dau, fmt, t.active),
 			peak: kpi("Peak online", "overview", st.peakOnline24h, fmt, t.peak),
-			plus: kpi("Velo+ members", "plus", money ? money.plusMembers : 0, fmt, t.plus),
+			plus: kpi("QRX_+ members", "plus", money ? money.plusMembers : 0, fmt, t.plus),
 			revenue: kpi("Revenue", "coins", money ? money.revenue : 0, euro, t.revenue),
 		};
 		kpis.replaceChildren(...Object.values(ui.kpi));
@@ -709,10 +709,10 @@ RENDER.overview = async (root) => {
 			card("Players online", "Last 48 hours, sampled every 5 minutes", legend([["In game", "var(--series-1)"], ["Launcher", "var(--series-2)"], ["Website", "var(--series-3)"]]), ui.online),
 			h("div", { class: "grid cols-2" },
 				card("Unique players over time", "Every Minecraft account that ever signed in, counted once", range, ui.total),
-				card("Daily active players", "Players who used Velo that day (game or launcher)", null, ui.active)),
+				card("Daily active players", "Players who used QRX_ that day (game or launcher)", null, ui.active)),
 			h("div", { class: "grid cols-2" },
-				card("New players per day", "First sign-in with Velo", null, ui.fresh),
-				card("Coins spent in the Store", "Per day, in Velo Coins", null, ui.coins)));
+				card("New players per day", "First sign-in with QRX_", null, ui.fresh),
+				card("Coins spent in the Store", "Per day, in QRX_ Coins", null, ui.coins)));
 		const c = sys.current || { cpu: 0, memUsed: 0, memTotal: 1 };
 		ui.cpu = meter("CPU", c.cpu, 100, null, c.cpu.toFixed(0) + "% of " + sys.cores + " cores");
 		ui.mem = meter("Memory", c.memUsed, c.memTotal);
@@ -761,7 +761,7 @@ RENDER.overview = async (root) => {
 			velo("admin/panel/store?days=" + overviewDays).catch(() => null),
 			api("/api/system"),
 			api("/api/services").catch(() => ({ services: [] })),
-		]).catch((e) => { setLive(false, "Velo server unreachable"); throw e; });
+		]).catch((e) => { setLive(false, "QRX_ server unreachable"); throw e; });
 		if (!root.isConnected) return; // the page was left while this loaded
 		setLive(true, `Live · ${st.onlineNow.game} in game`);
 		subtitle("Updated " + new Date().toLocaleTimeString());
@@ -802,12 +802,12 @@ RENDER.players = async (root) => {
 			const key = JSON.stringify(sessions);
 			if (key === lastSessions && body.firstChild) return;
 			lastSessions = key;
-			body.replaceChildren(table(["Player", "App", "Status", "Cosmetics", "Velo+"], sessions.map((x) => [
+			body.replaceChildren(table(["Player", "App", "Status", "Cosmetics", "QRX_+"], sessions.map((x) => [
 				h("span", { class: "player" }, playerHead(x.uuid, x.username), x.username),
 				kindPill(x.kind),
 				x.idle ? h("span", { class: "pill" }, "Idle") : h("span", { class: "pill good" }, h("i"), "Active"),
 				h("span", { class: "muted small" }, [x.capeId, x.wingsId && "wings " + x.wingsId.split(";")[0], x.auraId && "aura " + x.auraId.split(";")[0]].filter(Boolean).join(" · ") || "–"),
-				x.plus ? h("span", { class: "pill red" }, "Velo+") : "–",
+				x.plus ? h("span", { class: "pill red" }, "QRX_+") : "–",
 			]), (i) => openPlayer(sessions[i].uuid)));
 		} else {
 			lastSessions = "";
@@ -830,7 +830,7 @@ async function catalog() {
 	return state.catalog;
 }
 
-const BAN_SERVICES = [["network", "Whole Velo Network", "Can't sign in at all: no friends, cosmetics, Store or rewards"], ["friends", "Friends & chat", "Friends, messages and presence"],
+const BAN_SERVICES = [["network", "Whole QRX_ Network", "Can't sign in at all: no friends, cosmetics, Store or rewards"], ["friends", "Friends & chat", "Friends, messages and presence"],
 	["parties", "Parties", "Creating and joining parties"], ["capes", "Custom capes", "Uploading and showing a custom cape"]];
 
 async function openPlayer(target) {
@@ -894,21 +894,21 @@ async function openPlayer(target) {
 				h("div", { class: "art", style: "aspect-ratio:1/.8" }, cosmeticArt(it, 6)),
 				h("div", { class: "body" }, h("b", { style: "font-size:13px" }, it.name), h("div", { class: "meta" }, h("span", { class: "muted small" }, it.type), take)));
 		});
-		// ---- Velo+ ----
+		// ---- QRX_+ ----
 		const days = h("input", { type: "number", value: "30", "aria-label": "Days" });
-		const plusBtn = h("button", { class: "btn primary shrink", type: "button" }, "Give Velo+ days");
-		const endBtn = h("button", { class: "btn danger shrink", type: "button" }, "End Velo+");
-		plusBtn.onclick = () => busy(plusBtn, async () => { await velo("admin/store/plus", { body: { target: v.uuid, days: parseInt(days.value, 10) || 30 } }); render(await velo("admin/store/lookup", { body: { target: v.uuid } })); toast("Velo+ extended"); });
-		const foreverBtn = h("button", { class: "btn shrink", type: "button" }, "Velo+ forever");
+		const plusBtn = h("button", { class: "btn primary shrink", type: "button" }, "Give QRX_+ days");
+		const endBtn = h("button", { class: "btn danger shrink", type: "button" }, "End QRX_+");
+		plusBtn.onclick = () => busy(plusBtn, async () => { await velo("admin/store/plus", { body: { target: v.uuid, days: parseInt(days.value, 10) || 30 } }); render(await velo("admin/store/lookup", { body: { target: v.uuid } })); toast("QRX_+ extended"); });
+		const foreverBtn = h("button", { class: "btn shrink", type: "button" }, "QRX_+ forever");
 		foreverBtn.onclick = async () => {
-			if (!(await confirmBox("Velo+ forever for " + v.username + "?", "Their membership never runs out (monthly coins included) until you end it here.", "Give forever", false))) return;
-			await busy(foreverBtn, async () => { await velo("admin/store/plus", { body: { target: v.uuid, forever: true } }); render(await velo("admin/store/lookup", { body: { target: v.uuid } })); toast("Velo+ forever"); });
+			if (!(await confirmBox("QRX_+ forever for " + v.username + "?", "Their membership never runs out (monthly coins included) until you end it here.", "Give forever", false))) return;
+			await busy(foreverBtn, async () => { await velo("admin/store/plus", { body: { target: v.uuid, forever: true } }); render(await velo("admin/store/lookup", { body: { target: v.uuid } })); toast("QRX_+ forever"); });
 		};
 		endBtn.onclick = async () => {
-			if (!(await confirmBox("End Velo+?", "This ends " + (v.username || "the player") + "'s membership right now."))) return;
-			await busy(endBtn, async () => { await velo("admin/store/plus", { body: { target: v.uuid, days: 0 } }); render(await velo("admin/store/lookup", { body: { target: v.uuid } })); toast("Velo+ ended"); });
+			if (!(await confirmBox("End QRX_+?", "This ends " + (v.username || "the player") + "'s membership right now."))) return;
+			await busy(endBtn, async () => { await velo("admin/store/plus", { body: { target: v.uuid, days: 0 } }); render(await velo("admin/store/lookup", { body: { target: v.uuid } })); toast("QRX_+ ended"); });
 		};
-		// ---- Addons (invite only, separate from Velo+) ----
+		// ---- Addons (invite only, separate from QRX_+) ----
 		const addonsBtn = h("button", { class: v.addons ? "btn danger shrink" : "btn primary shrink", type: "button" }, v.addons ? "Take away access" : "Give access");
 		addonsBtn.onclick = async () => {
 			if (v.addons && !(await confirmBox("Take away the Addons?", "They're switched off in " + (v.username || "the player") + "'s profiles at the next launch."))) return;
@@ -919,7 +919,7 @@ async function openPlayer(target) {
 			h("div", { class: "grid kpis" },
 				kpi("Coins", "coins", v.balance, fmt),
 				kpi("Items owned", "cosmetics", v.owned.length, fmt),
-				h("div", { class: "card kpi" }, h("div", { class: "label" }, icon("plus"), "Velo+"), h("div", { class: "value", style: "font-size:20px" }, plus ? "Member" : "No"), h("div", { class: "sub" }, plus ? (forever ? "forever" : "until " + when(v.plusUntil)) : "–")),
+				h("div", { class: "card kpi" }, h("div", { class: "label" }, icon("plus"), "QRX_+"), h("div", { class: "value", style: "font-size:20px" }, plus ? "Member" : "No"), h("div", { class: "sub" }, plus ? (forever ? "forever" : "until " + when(v.plusUntil)) : "–")),
 				h("div", { class: "card kpi" }, h("div", { class: "label" }, icon("online"), "Status"),
 					h("div", { class: "value", style: "font-size:20px" }, live.length ? "Online" : "Offline"),
 					h("div", { class: "sub" }, live.length ? live.map((x) => x.kind).join(" + ") : staffView && staffView.level ? "Staff: " + staffView.level : "–"))),
@@ -930,7 +930,7 @@ async function openPlayer(target) {
 			card("Owned items", v.owned.length + " cosmetics", null,
 				v.owned.length ? h("div", { class: "items", style: "grid-template-columns:repeat(auto-fill,minmax(150px,1fr));margin-bottom:14px" }, ownedTiles) : h("p", { class: "muted" }, "None yet"),
 				h("div", { class: "row" }, itemSel, grantBtn, allBtn)),
-			card("Velo+", plus ? (forever ? "Active forever" : "Active until " + when(v.plusUntil)) : "Not a member", null, h("div", { class: "row" }, days, plusBtn, forever ? null : foreverBtn, plus ? endBtn : null)),
+			card("QRX_+", plus ? (forever ? "Active forever" : "Active until " + when(v.plusUntil)) : "Not a member", null, h("div", { class: "row" }, days, plusBtn, forever ? null : foreverBtn, plus ? endBtn : null)),
 			card("Addons", v.addons ? "Has access" : "No access - only players you pick see the Addons anywhere", null, h("div", { class: "row" }, addonsBtn)),
 			staffView && staffView.reports > 0 ? h("div", { class: "notice" }, `${staffView.reports} player report(s) against ${v.username} - `, h("a", { href: "#/reports", onclick: () => dlg.close() }, "open Reports")) : null,
 			card("Ledger", "Last 30 coin changes", null, table(["When", "Reason", "Ref", "num:Change", "num:Balance"], v.ledger.map((l) => [
@@ -968,7 +968,7 @@ function staffCard(v, sv, refresh) {
 		? h("div", { class: "error-box" }, h("b", {}, "Banned from " + ban.services.map((x) => (BAN_SERVICES.find((b) => b[0] === x) || [x, x])[1]).join(", ")),
 			h("div", { class: "small" }, (ban.until ? "until " + when(ban.until) : "permanently") + " · by " + (ban.by || "?") + " · " + when(ban.at) + (ban.reason ? " · “" + ban.reason + "”" : "")))
 		: h("div", { class: "notice" }, "No active ban.");
-	return card("Moderation", "Bans from Velo online services", h("span", { class: "pill " + (active ? "bad" : "good") }, h("i"), active ? "Banned" : "In good standing"),
+	return card("Moderation", "Bans from QRX_ online services", h("span", { class: "pill " + (active ? "bad" : "good") }, h("i"), active ? "Banned" : "In good standing"),
 		h("div", { class: "grid", style: "gap:14px" }, status,
 			h("div", { style: "display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px" }, checks),
 			h("div", { class: "row" }, days, reason, banBtn, liftBtn)));
@@ -1035,15 +1035,15 @@ RENDER.store = async (root) => {
 		const byDay = Object.fromEntries(m.daily.map((d) => [d.day, d]));
 		root.replaceChildren(
 			h("div", { class: "grid kpis" },
-				kpi("Revenue", "coins", m.revenue, euro, `${euro(m.revenueInRange)} in ${storeDays} days · coins ${euro(m.revenueCoins || 0)} · Velo+ ${euro(m.revenuePlus || 0)}`, true),
-				kpi("Paid orders", "store", m.paidOrders + (m.plusPayments || 0), fmt, `${fmt(m.paidOrders)} coin packs · ${fmt(m.plusPayments || 0)} Velo+` + (m.reversedOrders ? " · " + m.reversedOrders + " refunded" : "")),
-				kpi("Velo+ members", "plus", m.plusMembers, fmt),
+				kpi("Revenue", "coins", m.revenue, euro, `${euro(m.revenueInRange)} in ${storeDays} days · coins ${euro(m.revenueCoins || 0)} · QRX_+ ${euro(m.revenuePlus || 0)}`, true),
+				kpi("Paid orders", "store", m.paidOrders + (m.plusPayments || 0), fmt, `${fmt(m.paidOrders)} coin packs · ${fmt(m.plusPayments || 0)} QRX_+` + (m.reversedOrders ? " · " + m.reversedOrders + " refunded" : "")),
+				kpi("QRX_+ members", "plus", m.plusMembers, fmt),
 				kpi("Store purchases", "cosmetics", m.itemPurchases, fmt, compact(m.coinsSpent) + " coins spent"),
 				kpi("Coins in wallets", "coins", m.coinsInCirculation, compact, fmt(m.wallets) + " player wallets · owners not counted"),
 				kpi("Coins sold", "trend", m.coinsSold, compact)),
 			h("div", { class: "stack" },
 				h("div", { class: "grid cols-2" },
-					card("Revenue per day", "Coin packs + Velo+ (Tebex)", seg([[7, "7d"], [30, "30d"], [90, "90d"], [365, "1y"]], storeDays, (d) => { storeDays = d; draw(); }),
+					card("Revenue per day", "Coin packs + QRX_+ (Tebex)", seg([[7, "7d"], [30, "30d"], [90, "90d"], [365, "1y"]], storeDays, (d) => { storeDays = d; draw(); }),
 						barChart({ name: "Revenue", data: days.map((d) => ({ label: dayLabel(d), value: byDay[d] ? byDay[d].revenue : 0 })), yFormat: euro })),
 					card("Coins spent per day", "Items and bundles bought with coins", null,
 						barChart({ name: "Coins spent", color: "var(--series-2)", data: days.map((d) => ({ label: dayLabel(d), value: byDay[d] ? byDay[d].coinsSpent : 0 })), yFormat: compact }))),
@@ -1233,7 +1233,7 @@ RENDER.news = async (root) => {
 		const add = h("button", { class: "btn primary", type: "button", onclick: () => editPost(null, draw) }, icon("plus"), "New post");
 		const addPoll = h("button", { class: "btn", type: "button", onclick: () => editPoll(draw) }, icon("plus"), "New poll");
 		root.replaceChildren(
-			card("Posts", "Shown in the launcher's News and on velo-client.com", add, table(["Title", "Tag", "Version", "State", "Updated"], feed.posts.map((p) => [
+			card("Posts", "Shown in the launcher's News and on qrx.invalid", add, table(["Title", "Tag", "Version", "State", "Updated"], feed.posts.map((p) => [
 				h("b", {}, p.title), p.tag || "–", p.version || "–",
 				h("span", { style: "display:flex;gap:6px" }, h("span", { class: "pill " + (p.published ? "good" : "warn") }, p.published ? "Published" : "Draft"), p.pinned ? h("span", { class: "pill red" }, "Pinned") : null),
 				ago(p.updatedAt || p.createdAt)]), (i) => editPost(feed.posts[i], draw))),
@@ -1492,23 +1492,23 @@ function openDoctorRule(r, reload) {
 	};
 }
 
-// ---- Velo Bridge servers ----
+// ---- QRX_ Bridge servers ----
 
 RENDER.bridge = async (root) => {
 	const draw = async () => {
 		const o = await velo("admin/bridge/servers");
-		subtitle(o.onlineServers + " servers online with Velo Bridge · " + fmt(o.veloPlayersNow) + " Velo players on them now");
+		subtitle(o.onlineServers + " servers online with QRX_ Bridge · " + fmt(o.veloPlayersNow) + " QRX_ players on them now");
 		const live = (s) => Date.now() - s.lastSeen < 15 * 60 * 1000;
 		const versions = Object.entries(o.versions || {}).sort((a, b) => b[1] - a[1]);
 		root.replaceChildren(
 			h("div", { class: "grid kpis" },
-				kpi("Servers online", "bridge", o.onlineServers, fmt, "running Velo Bridge right now"),
-				kpi("Velo players on them", "players", o.veloPlayersNow, fmt, "across all Bridge servers"),
+				kpi("Servers online", "bridge", o.onlineServers, fmt, "running QRX_ Bridge right now"),
+				kpi("QRX_ players on them", "players", o.veloPlayersNow, fmt, "across all Bridge servers"),
 				kpi("Known servers", "server", o.servers.length, fmt, "seen in the last 30 days")),
-			versions.length ? card("Velo versions on Bridge servers", "What players are on right now", null,
+			versions.length ? card("QRX_ versions on Bridge servers", "What players are on right now", null,
 				h("div", { class: "row" }, versions.map(([v, c]) => h("span", { class: "pill" }, v + " · " + c)))) : null,
 			card("Servers", "Anonymous numbers the plugin reports every 5 minutes - no player names", null,
-				table(["Server", "Status", "num:Velo / online", "num:Peak Velo", "Software", "Minecraft", "Plugin", "Last seen"], o.servers.map((s) => [
+				table(["Server", "Status", "num:QRX_ / online", "num:Peak QRX_", "Software", "Minecraft", "Plugin", "Last seen"], o.servers.map((s) => [
 					h("div", {}, h("b", {}, s.name || "(unnamed)"), h("div", { class: "muted small" }, s.ip || "")),
 					h("span", { class: "pill " + (live(s) ? "good" : "") }, live(s) ? "online" : "offline"),
 					fmt(s.velo) + " / " + fmt(s.online), fmt(s.peakVelo), h("span", { class: "muted small" }, s.software || "–"),
@@ -1750,7 +1750,7 @@ function serviceButton(x, action, cls, refresh) {
 	const b = h("button", { class: "btn small " + (cls || ""), type: "button" }, label);
 	b.onclick = async () => {
 		if (action !== "start" && !(await confirmBox(label + " " + x.unit + "?",
-			x.unit === "velo-server" ? "Players lose their connection to Velo for a few seconds." : x.self ? "The panel reloads in a few seconds." : "The service will be " + action + "ed.", label))) return;
+			x.unit === "velo-server" ? "Players lose their connection to QRX_ for a few seconds." : x.self ? "The panel reloads in a few seconds." : "The service will be " + action + "ed.", label))) return;
 		await busy(b, async () => { const r = await api("/api/services/action", { body: { unit: x.unit, action } }); toast(x.unit + ": " + r.result); });
 		setTimeout(() => refresh().catch(() => {}), x.self ? 4000 : 800);
 	};
@@ -1813,7 +1813,7 @@ RENDER.files = async (root) => {
 			h("button", { class: "btn small", type: "button", onclick: () => openFile(r, join(prompt("New file name") || ""), draw, true) }, icon("file"), "New file"),
 		];
 		root.replaceChildren(
-			h("div", { class: "notice", style: "margin-bottom:16px" }, "Edits go live straight away. The Velo server keeps some files in memory (social.json, staff.json, store.json…) - restart velo-server after editing those, and download a backup first."),
+			h("div", { class: "notice", style: "margin-bottom:16px" }, "Edits go live straight away. The QRX_ server keeps some files in memory (social.json, staff.json, store.json…) - restart velo-server after editing those, and download a backup first."),
 			card("Files", r.path, h("div", { style: "display:flex;gap:8px;flex-wrap:wrap;align-items:center" }, rootSel, ...actions),
 				h("div", { style: "margin-bottom:12px" }, crumbs),
 				table(["Name", "num:Size", "Modified", "Owner", ""], entries.map((e) => {
@@ -1919,7 +1919,7 @@ RENDER.account = async (root) => {
 			table(["Address", "Browser", "Signed in", "Last active"], me.sessions.map((x) => [h("span", { class: "mono" }, x.ip), h("span", { class: "muted small" }, x.userAgent), when(x.createdAt), ago(x.lastSeen)]))),
 		h("div", { class: "stack" }, card("Security", "", null, h("ul", { style: "margin:0;padding-left:18px;color:var(--text-2);display:grid;gap:6px" },
 			h("li", {}, "Sign-in needs your password and a one-time code from your authenticator app; each code works once."),
-			h("li", {}, "A passkey replaces both, but only with your fingerprint, face or device PIN; it only works on panel.velo-client.com."),
+			h("li", {}, "A passkey replaces both, but only with your fingerprint, face or device PIN; it only works on panel.qrx.invalid."),
 			h("li", {}, "5 failed tries block the network for 15 minutes; 10 lock the account for 15 minutes."),
 			h("li", {}, "Add or reset an account on the server: sudo velo-panel-adduser <name>."),
 			h("li", {}, "Every change is written to the activity log.")))));
@@ -1965,7 +1965,7 @@ RENDER.monitor = async (root) => {
 		}
 		const m = o.machine;
 		rows.replaceChildren(h("div", { class: "grid cols-2" },
-			card("Velo server", `Up ${duration(m.uptimeMs / 1000)} · ${m.threads} threads · load ${m.load >= 0 ? m.load.toFixed(2) : "–"} on ${m.cpus} CPUs`, null,
+			card("QRX_ server", `Up ${duration(m.uptimeMs / 1000)} · ${m.threads} threads · load ${m.load >= 0 ? m.load.toFixed(2) : "–"} on ${m.cpus} CPUs`, null,
 				h("div", { class: "grid", style: "gap:14px" }, meter("Java heap", m.heapUsed, m.heapMax), meter("Clip storage", o.clips.usedBytes, o.clips.maxBytes),
 					h("p", { class: "muted small" }, bytes(m.diskFree) + " free on the data disk"))),
 			card("Needs a look", "Everything waiting for staff", null, h("div", { class: "grid", style: "gap:10px" },
@@ -1978,7 +1978,7 @@ RENDER.monitor = async (root) => {
 					h("p", { class: "muted small" }, `${fmt(o.clips.last24h)} today · ${fmt(o.clips.last7d)} this week · ${fmt(o.clips.last30d)} this month · ${fmt(o.clips.views)} views`))));
 	};
 	await draw();
-	every(15000, () => draw().catch(() => setLive(false, "Velo server unreachable")));
+	every(15000, () => draw().catch(() => setLive(false, "QRX_ server unreachable")));
 };
 
 RENDER.clips = async (root) => {
@@ -2249,7 +2249,7 @@ RENDER.capes = async (root) => {
 		if (!root.isConnected) return;
 		subtitle(`${fmt(data.total)} custom capes · ${fmt(data.animated)} animated`);
 		const pick = seg([["unreviewed", "To review"], ["animated", "Animated"], ["all", "All"]], filter, (f) => { filter = f; draw(); });
-		body.replaceChildren(card("Custom capes", "Uploaded by players (animated ones are Velo+). Keep marks one reviewed; Remove also bans that exact image.", pick,
+		body.replaceChildren(card("Custom capes", "Uploaded by players (animated ones are QRX_+). Keep marks one reviewed; Remove also bans that exact image.", pick,
 			h("div", { class: "clip-grid" }, data.capes.length ? data.capes.map((c) => {
 				const keep = h("button", { class: "btn small", type: "button" }, "Keep");
 				const del = h("button", { class: "btn small danger", type: "button" }, "Remove");
@@ -2328,7 +2328,7 @@ function cloakUploadsPage(root, capeBase) {
 						h("img", { class: "upload-front", src: capeBase + "thumb/" + c.hash, alt: "Front of " + c.name, loading: "lazy", title: "Click to enlarge", onclick: zoom }),
 						h("img", { class: "upload-sheet", src: art, alt: "Texture of " + c.name, loading: "lazy", title: "Click to enlarge", onclick: zoom })),
 					h("div", { class: "clip-meta" },
-						h("div", { class: "row", style: "gap:6px;align-items:center" }, h("b", {}, c.name), c.animated ? h("span", { class: "pill aqua", title: "Animated (Velo+)" }, "✦ Animated") : null, statusPill(c)),
+						h("div", { class: "row", style: "gap:6px;align-items:center" }, h("b", {}, c.name), c.animated ? h("span", { class: "pill aqua", title: "Animated (QRX_+)" }, "✦ Animated") : null, statusPill(c)),
 						h("span", { class: "muted small" }, "by " + c.username + " · " + ago(c.at) + " · " + bytes(c.size) + (c.shared ? " · shared" : " · not shared") + (c.worn ? " · worn by " + fmt(c.worn) : "")),
 						c.status === "rejected" && c.reason ? h("span", { class: "muted small" }, "Reason: " + c.reason) : null,
 						c.reports ? h("div", { class: "notice" }, c.reports + (c.reports === 1 ? " report" : " reports") + (c.reportReasons.filter(Boolean).length ? ": " + c.reportReasons.filter(Boolean).slice(-3).join(" · ") : "")) : null,
@@ -2341,7 +2341,7 @@ function cloakUploadsPage(root, capeBase) {
 
 RENDER.uploads = (root) => cloakUploadsPage(root, "/api/velo/cape/");
 
-// Partner codes: players enter one in the Store and pay less for coin packs (never Velo+); every paid order counts for the code.
+// Partner codes: players enter one in the Store and pay less for coin packs (never QRX_+); every paid order counts for the code.
 function editCode(c, partners, reload) {
 	const isNew = !c;
 	c = c || { code: "", partner: "", partnerId: null, active: true, note: "", tebexCode: null };
@@ -2384,12 +2384,12 @@ RENDER.codes = async (root) => {
 		if (!root.isConnected) return;
 		const money = new Intl.NumberFormat(undefined, { style: "currency", currency: data.currency || "EUR" });
 		const total = data.codes.reduce((a, c) => ({ orders: a.orders + c.stats.orders, revenue: a.revenue + c.stats.revenue, month: a.month + c.stats.orders30d }), { orders: 0, revenue: 0, month: 0 });
-		subtitle(`${data.codes.length} code${data.codes.length === 1 ? "" : "s"} · coin packs only, never Velo+`);
+		subtitle(`${data.codes.length} code${data.codes.length === 1 ? "" : "s"} · coin packs only, never QRX_+`);
 		const add = h("button", { class: "btn primary small", type: "button", onclick: () => editCode(null, partners, load) }, icon("plus"), "New code");
 		const rows = data.codes.map((c) => {
 			const edit = h("button", { class: "btn small", type: "button", onclick: () => editCode(c, partners, load) }, "Edit");
 			const copy = h("button", { class: "btn small ghost", type: "button", title: "Copy the Store link with this code", onclick: async () => {
-				await navigator.clipboard.writeText("https://velo-client.com/store?code=" + encodeURIComponent(c.code) + "#coins"); toast("Link copied");
+				await navigator.clipboard.writeText("https://qrx.invalid/store?code=" + encodeURIComponent(c.code) + "#coins"); toast("Link copied");
 			} }, "Copy link");
 			const del = h("button", { class: "btn small danger", type: "button" }, "Delete");
 			del.onclick = async () => {
@@ -2414,7 +2414,7 @@ RENDER.codes = async (root) => {
 		body.replaceChildren(
 			h("div", { class: "kpis" }, kpi("Orders with a code", "store", total.orders, fmt, fmt(total.month) + " in the last 30 days"),
 				kpi("Paid with codes", "coins", total.revenue, (n) => money.format(n), "after discounts")),
-			card("Partner codes", "Players type a code in the Store (website or launcher) or open a code link. Make each code in Tebex with the same name - a Coupon (discount) or a Creator code (discount + share for the partner); the panel finds out which. Velo+ subscriptions never take codes.", add,
+			card("Partner codes", "Players type a code in the Store (website or launcher) or open a code link. Make each code in Tebex with the same name - a Coupon (discount) or a Creator code (discount + share for the partner); the panel finds out which. QRX_+ subscriptions never take codes.", add,
 				data.codes.length ? table(["Code", "Tebex", "Orders", "Paid", "Last used", ""], rows) : h("p", { class: "muted" }, "No codes yet - add the first one.")));
 	};
 	await load();
@@ -2605,7 +2605,7 @@ const PERF_AREA = { "terrain": "Terrain and world passes", "entities": "Entities
 	"sky-weather": "Sky and weather", "lighting": "Lighting", "post-effects": "Post effects", "cosmetics": "Cosmetics", "network": "Network", "sound": "Sound", "driver-submit": "Driver: sending work to the GPU", "window-events": "Window events",
 	"frame-other": "Other frame work", "other": "Other game code" };
 const PERF_API = { "player-choice": "Player chose OpenGL", "blocking-mod": "A mod needs OpenGL", "gpu-not-accepted": "GPU not accepted", "vulkan-failed": "Vulkan failed to start",
-	"next-start": "Switches at the next start", "not-switched": "Not switched yet", "switched-off": "Auto Vulkan switched off", "not-enabled": "Velo Vulkan not turned on",
+	"next-start": "Switches at the next start", "not-switched": "Not switched yet", "switched-off": "Auto Vulkan switched off", "not-enabled": "QRX_ Vulkan not turned on",
 	"no-vulkan-on-version": "No Vulkan on this Minecraft version", "macos": "macOS" };
 const PERF_LIMIT = { cpu: "CPU limited", gpu: "GPU limited", mixed: "Both", capped: "Capped" };
 
@@ -2620,7 +2620,7 @@ function perfShares(list, label, when) {
 
 /** "What costs FPS": the cards under the per-version table. */
 function perfDetail(d, velov, pickVersion) {
-	const version = h("select", { "aria-label": "Velo version" }, h("option", { value: "" }, "All Velo versions"),
+	const version = h("select", { "aria-label": "QRX_ version" }, h("option", { value: "" }, "All QRX_ versions"),
 		d.veloVersions.map((v) => h("option", { value: v, selected: v === velov ? "" : null }, v)));
 	version.addEventListener("change", () => pickVersion(version.value));
 	const limits = Object.entries(d.limits).map(([k, n]) => `${PERF_LIMIT[k] || k}: ${n}`).join(" · ");
@@ -2636,7 +2636,7 @@ function perfDetail(d, velov, pickVersion) {
 	return [head,
 		h("div", { class: "grid cols-2" },
 			card("Mods", "Time spent inside each mod's code. \"minecraft\" is the unmodded game.", null, perfShares(d.modCost, null, true)),
-			card("Velo's own parts", "Module id, or the Velo class (velo:Name) or added code (velo:@name) where no module owns it", null, perfShares(d.veloCost, null, true))),
+			card("QRX_'s own parts", "Module id, or the QRX_ class (velo:Name) or added code (velo:@name) where no module owns it", null, perfShares(d.veloCost, null, true))),
 		h("div", { class: "grid cols-2" },
 			card("Smoothness", `Medians of ${fmt(sm.reports)} uncapped sessions (${fmt(sm.cappedReports)} capped ones left out)`, null,
 				table(["What", "num:Median"], [["Average FPS", num(sm.fps)], ["1% low FPS", num(sm.fps1)], ["0.1% low FPS", num(sm.fps01)],
@@ -2645,7 +2645,7 @@ function perfDetail(d, velov, pickVersion) {
 			card("Vulkan-capable PCs still on OpenGL", api.capable ? `${api.openGl} of ${api.capable} PCs with a capable graphics card (${Math.round((api.openGl / api.capable) * 100)}%)` : "No reports yet", null,
 				table(["Why", "num:PCs"], reasons.map(([k, n]) => [PERF_API[k] || k, fmt(n)])),
 				Object.keys(api.blockers).length ? h("p", { class: "muted small" }, "Blocking mods: " + Object.entries(api.blockers).map(([k, n]) => `${k} (${n})`).join(", ")) : null)),
-		h("div", { class: "grid cols-2" }, compare("Mods that go with low FPS", d.modsVsFps), compare("Velo modules that go with low FPS", d.modulesVsFps)),
+		h("div", { class: "grid cols-2" }, compare("Mods that go with low FPS", d.modsVsFps), compare("QRX_ modules that go with low FPS", d.modulesVsFps)),
 		card("Hottest methods", "Where the game thread was when sampled (waiting left out). Samples land at safe points, so a name can stand for the loop around it: trust the areas above first. @mod.name is code a mod put into a game method; 1.21.x method names are intermediary (method_123).", null, perfShares(d.hot, null, true))];
 }
 
@@ -2684,7 +2684,7 @@ RENDER.perf = async (root) => {
 			seg([["0", "Uncapped FPS"], ["1", "All sessions"]], capped ? "1" : "0", (v) => { capped = v === "1"; draw(); }));
 		const v = r.versions;
 		subtitle(v.reduce((a, x) => a + x.reports, 0) + " reports");
-		body.replaceChildren(table(["Velo", "num:Reports", "num:Installs", "num:Start-up", "num:FPS", "num:1% low", "num:Slowest 5% FPS", "num:Heap in menu", "First report"], v.map((x, i) => {
+		body.replaceChildren(table(["QRX_", "num:Reports", "num:Installs", "num:Start-up", "num:FPS", "num:1% low", "num:Slowest 5% FPS", "num:Heap in menu", "First report"], v.map((x, i) => {
 			const prev = v[i + 1];
 			return [
 				h("b", {}, x.velo),
@@ -2889,7 +2889,7 @@ RENDER.countries = async (root) => {
 		const from = key === "today" ? data.today : key === "d7" ? daysAgo(data.today, 6) : key === "d30" ? daysAgo(data.today, 29) : "";
 		const est = data.estimatedDays.filter((d) => d >= from);
 		note.textContent = (key === "today" ? "Unique players today per country (UTC days). " : "Player-days: each day's unique players added up (someone playing on 5 days counts 5 times). ")
-			+ (est.length ? `${est.length} day${est.length > 1 ? "s" : ""} in this range (${est[0]}${est.length > 1 ? " – " + est[est.length - 1] : ""}) are estimated from the server logs (unique addresses of Velo apps, not accounts). ` : "")
+			+ (est.length ? `${est.length} day${est.length > 1 ? "s" : ""} in this range (${est[0]}${est.length > 1 ? " – " + est[est.length - 1] : ""}) are estimated from the server logs (unique addresses of QRX_ apps, not accounts). ` : "")
 			+ (data.liveSince ? `Live counting since ${data.liveSince}.` : "Live counting starts with the next sign-ins.")
 			+ (data.geoipLoaded ? "" : " The country table isn't loaded yet.");
 

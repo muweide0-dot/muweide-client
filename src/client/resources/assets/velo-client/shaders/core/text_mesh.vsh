@@ -1,6 +1,6 @@
 #version 330
 
-// Velo Turbo GPU text (GpuTextMeshes): vanilla's core/text vertex shader, except that the text is stored once in its own
+// QRX_ Turbo GPU text (GpuTextMeshes): vanilla's core/text vertex shader, except that the text is stored once in its own
 // space instead of being re-posed and re-written on the CPU every frame:
 //   ModelViewMat = view * pose   (positions)
 //   TextureMat   = pose          (camera-relative world space, what vanilla's CPU-posed vertices carried: fog distances)

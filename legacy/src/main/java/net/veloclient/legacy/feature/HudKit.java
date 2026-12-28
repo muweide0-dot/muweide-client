@@ -6,7 +6,7 @@ import net.veloclient.legacy.ui.VFont;
 
 /**
  * HUD Style on 1.8.9 (same module, id {@code hud-style}, as on the modern versions): one font, background, accent and
- * text shadow for every Velo HUD element. HUD text goes through here: Inter by default, Minecraft's font only when picked.
+ * text shadow for every QRX_ HUD element. HUD text goes through here: Inter by default, Minecraft's font only when picked.
  * Coordinates are HUD units; {@code y} is the top of the line like Minecraft's {@code drawWithShadow} (9 units high).
  */
 public final class HudKit {
@@ -27,7 +27,7 @@ public final class HudKit {
 	public static final class HudStyle extends LegacyModule {
 		static HudStyle instance;
 		final Setting.Choice font = add(new Setting.Choice("Font", "Inter", FONTS));
-		final Setting.Choice background = add(new Setting.Choice("Look", "Velo", "Velo", "Glass", "Solid", "None"));
+		final Setting.Choice background = add(new Setting.Choice("Look", "QRX_", "QRX_", "Glass", "Solid", "None"));
 		final Setting.Color accent = add(new Setting.Color("Accent", 0xFFEE243E));
 		final Setting.Toggle shadow = add(new Setting.Toggle("Text Shadow", true));
 		final Setting.Toggle rounded = add(new Setting.Toggle("Rounded Corners", true));
@@ -65,7 +65,7 @@ public final class HudKit {
 
 	public static boolean shadow() {
 		HudStyle s = style();
-		return s == null || s.shadow.value && !velo();   // the Velo plate reads clean without a text shadow
+		return s == null || s.shadow.value && !velo();   // the QRX_ plate reads clean without a text shadow
 	}
 
 	private static VFont font(String file) {
@@ -119,7 +119,7 @@ public final class HudKit {
 	private static final int MUTED = 0xFFB4B4BE;
 	private static final String[] UNITS = {" FPS", " CPS", " ms"};
 
-	/** "247 FPS" in the Velo look: a bolder value, a small muted unit (or label in front, "XYZ 1 2 3"). */
+	/** "247 FPS" in the QRX_ look: a bolder value, a small muted unit (or label in front, "XYZ 1 2 3"). */
 	public static int statWidth(Minecraft mc, String s) {
 		return stat(mc, s, 0, 0, 0, false);
 	}
@@ -190,10 +190,10 @@ public final class HudKit {
 
 	public static boolean velo() {
 		HudStyle s = style();
-		return s != null && s.background.is("Velo");
+		return s != null && s.background.is("QRX_");
 	}
 
-	/** The Velo plate: flat ink, no edge. The slanted accent only separates the members of a card. */
+	/** The QRX_ plate: flat ink, no edge. The slanted accent only separates the members of a card. */
 	private static void plate(float x, float y, float w, float h, float r) {
 		Gfx.round(x, y, w, h, r, PLATE);
 	}
@@ -203,7 +203,7 @@ public final class HudKit {
 		if (column) {
 			Gfx.rect(x + 6, y, length - 12, 1f / Gfx.dev, 0x22FFFFFF);
 		} else {
-			// drawn in thin steps, each a bit further left: the lean of the Velo mark
+			// drawn in thin steps, each a bit further left: the lean of the QRX_ mark
 			int steps = 10;
 			float th = length - 8;
 			Gfx.hold();
@@ -217,7 +217,7 @@ public final class HudKit {
 		}
 	}
 
-	/** The panel behind an element in the style's look (Velo, glass, solid; plain dark without HUD Style). */
+	/** The panel behind an element in the style's look (QRX_, glass, solid; plain dark without HUD Style). */
 	public static void panel(float x, float y, float w, float h) {
 		HudStyle s = style();
 		if (inCard) {
@@ -231,7 +231,7 @@ public final class HudKit {
 			return;
 		}
 		float r = s.rounded.value ? Math.min(h / 2f, 6f) : 1.5f;
-		if (s.background.is("Velo")) {
+		if (s.background.is("QRX_")) {
 			plate(x, y, w, h, Math.min(r, 4f));
 			return;
 		}
@@ -287,7 +287,7 @@ public final class HudKit {
 		return 0xFF000000 | Gfx.lerp(a, b, t) & 0xFFFFFF;
 	}
 
-	/** A legend on a keycap or a mouse button: always a Velo font, flat, its capitals centred on (cx, cy). */
+	/** A legend on a keycap or a mouse button: always a QRX_ font, flat, its capitals centred on (cx, cy). */
 	public static void legend(Minecraft mc, String str, float cx, float cy, int color) {
 		String file = file();
 		VFont f = font(file != null ? file : "inter_semibold");

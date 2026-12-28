@@ -7,10 +7,10 @@ import java.io.IOException;
 import java.util.Map;
 
 /**
- * Signing in on velo-client.com (the web Store): the launcher asks for a 6-digit code ({@code /v1/web/code}, with its
+ * Signing in on qrx.invalid (the web Store): the launcher asks for a 6-digit code ({@code /v1/web/code}, with its
  * own session - it already proved who you are through Mojang), you type it on the website, which swaps it once for
  * a web session ({@code /v1/web/login}). That token then works with the normal Store routes (wallet, buy, coin and
- * Velo+ checkout). Codes last 5 minutes; logins are rate limited per IP so codes can't be guessed.
+ * QRX_+ checkout). Codes last 5 minutes; logins are rate limited per IP so codes can't be guessed.
  */
 final class WebRoutes {
 
@@ -49,7 +49,7 @@ final class WebRoutes {
 	static void register(HttpServer server, SessionRegistry registry, SocialService social, SkinService skins, WebMicrosoftLogin microsoft) {
 		RateLimiter limiter = new RateLimiter();
 		// "Sign in with Microsoft": the page asks where to send the browser (start), Microsoft sends it back to
-		// velo-client.com/auth/microsoft/callback, and that page hands code + state over (finish) for a web session.
+		// qrx.invalid/auth/microsoft/callback, and that page hands code + state over (finish) for a web session.
 		server.createContext("/v1/web/microsoft/config", exchange -> VeloServerApp.handle(exchange, "GET", ex ->
 				JsonHttp.writeJson(ex, 200, Map.of("enabled", microsoft.enabled()))));
 		server.createContext("/v1/web/microsoft/start", exchange -> VeloServerApp.handle(exchange, "POST", ex -> {
@@ -80,7 +80,7 @@ final class WebRoutes {
 			WebMicrosoftLogin.Profile profile = done.getKey();
 			StaffService.Ban ban = VeloServerApp.staff == null ? null : VeloServerApp.staff.banFor(profile.uuid(), "network");
 			if (ban != null) {
-				JsonHttp.writeJson(ex, 403, Map.of("code", "banned", "error", "This account is banned from the Velo Network"
+				JsonHttp.writeJson(ex, 403, Map.of("code", "banned", "error", "This account is banned from the QRX_ Network"
 						+ (ban.reason == null || ban.reason.isBlank() ? "" : ": " + ban.reason)));
 				return;
 			}
@@ -123,7 +123,7 @@ final class WebRoutes {
 		server.createContext("/v1/web/pending", exchange -> VeloServerApp.handle(exchange, "GET", ex -> {
 			SessionRegistry.Session session = registry.session(JsonHttp.bearerToken(ex));
 			if (session == null || SessionRegistry.KIND_WEB.equals(session.kind())) {
-				JsonHttp.writeError(ex, 401, "Sign in to the Velo launcher first");
+				JsonHttp.writeError(ex, 401, "Sign in to the QRX_ launcher first");
 				return;
 			}
 			// Launchers from before the staff panel show a staff panel code the website-code way.
@@ -184,7 +184,7 @@ final class WebRoutes {
 		server.createContext("/v1/web/code", exchange -> VeloServerApp.handle(exchange, "POST", ex -> {
 			SessionRegistry.Session session = registry.session(JsonHttp.bearerToken(ex));
 			if (session == null || SessionRegistry.KIND_WEB.equals(session.kind())) {
-				JsonHttp.writeError(ex, 401, "Sign in to the Velo launcher first");
+				JsonHttp.writeError(ex, 401, "Sign in to the QRX_ launcher first");
 				return;
 			}
 			if (limiter.tryAcquire(session.uuid(), "web-code", CODE_LIMIT) > 0) {

@@ -1,7 +1,7 @@
 package net.veloclient.velo.client.util;
 
 /**
- * Velo Turbo (26.1+): the render states of display entities, recycled. Vanilla makes a new state (and for block displays a
+ * QRX_ Turbo (26.1+): the render states of display entities, recycled. Vanilla makes a new state (and for block displays a
  * new block model state with its lists) for every entity every frame; a server spawn holds hundreds of block, text and
  * item displays, so that was an eighth of all garbage there. Every field of these three states is written again on each
  * extraction (checked against 26.2's bytecode), so an old one can simply be filled again.

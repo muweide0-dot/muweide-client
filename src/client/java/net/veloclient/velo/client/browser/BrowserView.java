@@ -23,7 +23,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * One Velo Browser page, drawn off-screen by Chromium into a texture the game shows anywhere (the browser window, the
+ * One QRX_ Browser page, drawn off-screen by Chromium into a texture the game shows anywhere (the browser window, the
  * hidden audio mode, a World Note canvas). Chromium paints on the render thread while {@link CefRuntime#pump} runs;
  * the pixels are converted (BGRA to RGBA) right there and uploaded once per frame in {@link #texture}.
  */

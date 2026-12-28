@@ -16,7 +16,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 *///?}
 
 /**
- * Velo Turbo packet pacing. The client handles every queued packet once per frame, and the server sends chunks in
+ * QRX_ Turbo packet pacing. The client handles every queued packet once per frame, and the server sends chunks in
  * batches: a batch of chunk packets (parse, light sources, light engine, rebuild scheduling) all landed in one frame
  * - that was where the 1% lows went while moving (22% of slow-frame time vs 1.5% on average).
  * On the render thread, packets are now handled until a per-frame time budget is used up (3/4 of a recent frame,

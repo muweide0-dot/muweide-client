@@ -13,7 +13,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
  * ({@code essential$getTransform}, a method Essential's own mixin adds to the vanilla {@code AvatarRenderer}), which
  * builds and extracts a complete new render state of the player and runs the model's animation, just to read the root
  * rotation back out: about 2.3 % of the render thread at a busy spawn (JFR). Hooked from the vanilla class side (the
- * Essential classes themselves load after Velo's mixin configs): while a standing or crouching player keeps the same body
+ * Essential classes themselves load after QRX_'s mixin configs): while a standing or crouching player keeps the same body
  * yaw and scale, the answer (a fresh matrix every time, only ever read by the caller) is reused for a few frames.
  * Priority 1500: applied after Essential's mixin has added the method. Nothing happens without Essential
  * ({@code require = 0}); render thread only.

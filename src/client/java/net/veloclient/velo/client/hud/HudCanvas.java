@@ -1,7 +1,7 @@
 package net.veloclient.velo.client.hud;
 
 /**
- * Velo Turbo HUD canvas (26.2+): the whole HUD is drawn into its own transparent texture only when it was rebuilt
+ * QRX_ Turbo HUD canvas (26.2+): the whole HUD is drawn into its own transparent texture only when it was rebuilt
  * (HudFrameCache records it at 120-360 Hz), and every other frame the world just gets ONE textured quad of that
  * texture. Before, every frame between recordings still handed ~hundreds of remembered elements back to the GUI
  * extractor, sorted them, built their vertices and uploaded/drew them again - ~20% of the render thread with a busy HUD
@@ -283,11 +283,11 @@ public final class HudCanvas {
 			rendering = true;
 			// clear to transparent, then the normal GUI pass draws into the texture (the mixin swaps its target)
 			//? if >=26.4 {
-			/^com.mojang.blaze3d.systems.RenderSystem.getDevice().createCommandEncoder().createRenderPass(() -> "Velo HUD canvas clear",
+			/^com.mojang.blaze3d.systems.RenderSystem.getDevice().createCommandEncoder().createRenderPass(() -> "QRX_ HUD canvas clear",
 					net.minecraft.client.renderer.RenderPassLayouts.COLOR_ONLY, target.getColorTextureView(),
 					java.util.Optional.of(new org.joml.Vector4f(0.0F))).close();
 			^///?} else {
-			com.mojang.blaze3d.systems.RenderSystem.getDevice().createCommandEncoder().createRenderPass(() -> "Velo HUD canvas clear",
+			com.mojang.blaze3d.systems.RenderSystem.getDevice().createCommandEncoder().createRenderPass(() -> "QRX_ HUD canvas clear",
 					target.getColorTextureView(), java.util.Optional.of(new org.joml.Vector4f(0.0F)), null, java.util.OptionalDouble.empty()).close();
 			//?}
 			renderer.render();
@@ -479,7 +479,7 @@ public final class HudCanvas {
 			}
 			if (target == null || target.textureWidth != main.textureWidth || target.textureHeight != main.textureHeight) {
 				if (target == null) {
-					target = new net.minecraft.client.gl.SimpleFramebuffer("Velo HUD canvas", main.textureWidth, main.textureHeight, true);
+					target = new net.minecraft.client.gl.SimpleFramebuffer("QRX_ HUD canvas", main.textureWidth, main.textureHeight, true);
 				} else {
 					target.resize(main.textureWidth, main.textureHeight);
 				}

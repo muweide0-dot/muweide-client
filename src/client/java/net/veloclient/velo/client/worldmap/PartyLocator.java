@@ -8,9 +8,9 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * Live position sharing with your Velo party: you switch it on in the world map, then your party sees you
+ * Live position sharing with your QRX_ party: you switch it on in the world map, then your party sees you
  * as an arrow on their map. Off by default - and off again every time you join a different party (or leave
- * one). Only members who also run Velo Client see it; nothing is sent while it is off.
+ * one). Only members who also run QRX_ Client see it; nothing is sent while it is off.
  */
 public final class PartyLocator {
 

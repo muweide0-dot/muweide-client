@@ -10,7 +10,7 @@ import java.util.List;
 import java.util.Random;
 
 /**
- * Wild pets a Velo Bridge server places in its world ("wild_pets"): each habitat is a pet, a centre, a radius, a count
+ * Wild pets a QRX_ Bridge server places in its world ("wild_pets"): each habitat is a pet, a centre, a radius, a count
  * and a way of moving (walk, swim, fly). Every wild pet is a normal {@link PetBrain} following an invisible "owner" that
  * strolls between valid spots of its habitat - so it walks, idles, turns and does its tricks with its real animation.
  * Right-click one to make it do its trick. Purely local: nothing is sent back, the server pays nothing.

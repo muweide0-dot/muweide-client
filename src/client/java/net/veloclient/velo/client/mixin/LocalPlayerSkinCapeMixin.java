@@ -26,7 +26,7 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 /**
- * Reports the equipped Velo cape (and its bundled elytra texture, if it has
+ * Reports the equipped QRX_ cape (and its bundled elytra texture, if it has
  * one - see {@link CapeManager#elytraTextureIdentifier}) as the local
  * player's own vanilla skin textures.
  *
@@ -36,8 +36,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
  * renderer just reads this same accessor (confirmed by reading its real,
  * decompiled source). {@link net.veloclient.velo.client.cosmetics.render.CapeFeatureRenderer}
  * skips registering its own render layer whenever Wavey Capes is present, so
- * this is the only place a Velo cape gets attached to the local player in
- * that case - the rest of the time (Wavey Capes absent) Velo's own
+ * this is the only place a QRX_ cape gets attached to the local player in
+ * that case - the rest of the time (Wavey Capes absent) QRX_'s own
  * ClothCape-driven render layer handles the cape directly instead.
  *
  * <p>The elytra field, unlike the cape one, is touched unconditionally
@@ -78,8 +78,8 @@ public abstract class LocalPlayerSkinCapeMixin {
 		}
 		CapeDefinition definition = equipped.get();
 		boolean overrideCape = net.veloclient.velo.client.modules.cosmetics.CapeCosmeticsModule.waveyActive();
-		// A Velo cloak is worn: the Minecraft (Mojang / Migrator) cape goes, else both were drawn on top of each other
-		// (owner 1.5.1). Only kept when the Velo cloak itself rides in that cape slot (Wavey Capes).
+		// A QRX_ cloak is worn: the Minecraft (Mojang / Migrator) cape goes, else both were drawn on top of each other
+		// (owner 1.5.1). Only kept when the QRX_ cloak itself rides in that cape slot (Wavey Capes).
 		boolean hideCape = !overrideCape;
 		var elytraTexture = ((AbstractClientPlayerEntity) (Object) this).getEquippedStack(net.minecraft.entity.EquipmentSlot.CHEST).getItem()
 				== net.minecraft.item.Items.ELYTRA ? CapeManager.elytraTextureIdentifier(definition) : java.util.Optional.<Identifier>empty();
@@ -121,8 +121,8 @@ public abstract class LocalPlayerSkinCapeMixin {
 		if ((Object) this == MinecraftClient.getInstance().player) {
 			equipped = CapeManager.renderCape();
 		} else {
-			// Other Velo players: with Wavey Capes installed our own render layer is off, so their
-			// Velo cape has to come through here too - otherwise nobody else's cape ever showed.
+			// Other QRX_ players: with Wavey Capes installed our own render layer is off, so their
+			// QRX_ cape has to come through here too - otherwise nobody else's cape ever showed.
 			// Without it only their elytra is touched (their cape art on the wings).
 			AbstractClientPlayerEntity self = (AbstractClientPlayerEntity) (Object) this;
 			equipped = net.veloclient.velo.client.cosmetics.RemoteCapeCache.resolve(
@@ -133,9 +133,9 @@ public abstract class LocalPlayerSkinCapeMixin {
 		}
 		CapeDefinition definition = equipped.get();
 		boolean overrideCape = net.veloclient.velo.client.modules.cosmetics.CapeCosmeticsModule.waveyActive();
-		// Wavey Capes installed but Velo picked to draw: report no cape, or Wavey would draw one on top of ours.
-		// A Velo cloak is worn: the Minecraft (Mojang / Migrator) cape goes, else both were drawn on top of each other
-		// (owner 1.5.1). Only kept when the Velo cloak itself rides in that cape slot (Wavey Capes).
+		// Wavey Capes installed but QRX_ picked to draw: report no cape, or Wavey would draw one on top of ours.
+		// A QRX_ cloak is worn: the Minecraft (Mojang / Migrator) cape goes, else both were drawn on top of each other
+		// (owner 1.5.1). Only kept when the QRX_ cloak itself rides in that cape slot (Wavey Capes).
 		boolean hideCape = !overrideCape;
 		// Only painted while an elytra is actually worn (it is re-made from the cape art every animation frame).
 		var elytraTexture = ((AbstractClientPlayerEntity) (Object) this).getEquippedStack(net.minecraft.entity.EquipmentSlot.CHEST).getItem()
@@ -212,9 +212,9 @@ public abstract class LocalPlayerSkinCapeMixin {
 		}
 		CapeDefinition definition = equipped.get();
 		boolean overrideCape = net.veloclient.velo.client.modules.cosmetics.CapeCosmeticsModule.waveyActive();
-		// Wavey Capes installed but Velo picked to draw: report no cape, or Wavey would draw one on top of ours.
-		// A Velo cloak is worn: the Minecraft (Mojang / Migrator) cape goes, else both were drawn on top of each other
-		// (owner 1.5.1). Only kept when the Velo cloak itself rides in that cape slot (Wavey Capes).
+		// Wavey Capes installed but QRX_ picked to draw: report no cape, or Wavey would draw one on top of ours.
+		// A QRX_ cloak is worn: the Minecraft (Mojang / Migrator) cape goes, else both were drawn on top of each other
+		// (owner 1.5.1). Only kept when the QRX_ cloak itself rides in that cape slot (Wavey Capes).
 		boolean hideCape = !overrideCape;
 		var elytraTexture = ((AbstractClientPlayer) (Object) this).getItemBySlot(net.minecraft.world.entity.EquipmentSlot.CHEST).getItem()
 				== net.minecraft.world.item.Items.ELYTRA ? CapeManager.elytraTextureIdentifier(definition) : java.util.Optional.<Identifier>empty();

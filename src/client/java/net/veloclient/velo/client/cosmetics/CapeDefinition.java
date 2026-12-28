@@ -17,7 +17,7 @@ package net.veloclient.velo.client.cosmetics;
  * <p>{@code sourceItemId}, if non-null, is the {@code StoreItem#id()} this
  * cape was bought as (see {@code StorePurchase}) - null for anything
  * user-imported. This is what {@code VeloServerClient} publishes as the
- * equipped cape when syncing with a Velo Client server: other clients
+ * equipped cape when syncing with a QRX_ Client server: other clients
  * already have the same built-in Store art bundled, so broadcasting this
  * catalog id (rather than {@code id}, which is a random UUID assigned at
  * import time and means nothing on anyone else's client) is enough for them

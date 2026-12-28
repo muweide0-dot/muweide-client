@@ -152,7 +152,7 @@ public record Diagnosis(List<Issue> issues, String crashSignature, String crashS
 			}
 		}
 
-		/** Launches the profile with this Fabric Loader build from now on ({@code null} = Velo's tested one). */
+		/** Launches the profile with this Fabric Loader build from now on ({@code null} = QRX_'s tested one). */
 		record SetLoader(String version) implements Action {
 			public String key() {
 				return "loader:" + version;

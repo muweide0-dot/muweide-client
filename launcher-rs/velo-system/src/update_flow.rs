@@ -129,9 +129,9 @@ pub fn run_update(updater: &Updater, release: &Release, status: Status, progress
     }
     if launcher && updater.run_installer(release, status, progress)? {
         let line = match updater.os {
-            Os::Windows => "Installing - Velo Client closes and starts again by itself when it's done.",
-            Os::Mac { .. } => "Drag Velo Client Launcher into Applications (replace the old one) - Velo Client closes.",
-            Os::Linux { .. } => "Installed - restarting Velo Client...",
+            Os::Windows => "Installing - QRX_ Client closes and starts again by itself when it's done.",
+            Os::Mac { .. } => "Drag QRX_ Client Launcher into Applications (replace the old one) - QRX_ Client closes.",
+            Os::Linux { .. } => "Installed - restarting QRX_ Client...",
         };
         if matches!(updater.os, Os::Linux { .. }) {
             updater.relaunch();
@@ -139,7 +139,7 @@ pub fn run_update(updater: &Updater, release: &Release, status: Status, progress
         return Ok(Outcome::Quit { status: Some(line.into()) });
     }
     let done = if launcher && updater.handed_to_package_app.load(Ordering::SeqCst) {
-        "Opened the update in your package installer - install it there, then start Velo again.".into()
+        "Opened the update in your package installer - install it there, then start QRX_ again.".into()
     } else if launcher {
         format!("Mod updated. This system has no launcher installer - get it from {}", release.page_url)
     } else if !updater.packaged() {

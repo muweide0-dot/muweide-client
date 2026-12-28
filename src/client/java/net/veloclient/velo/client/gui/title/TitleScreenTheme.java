@@ -217,7 +217,7 @@ public final class TitleScreenTheme {
 
 	private static final Identifier LOGO_TEXTURE = Identifier.of("velo-client", "textures/icon/logo.png");
 	private static final int LOGO_SOURCE_SIZE = 500;
-	/** The Velo brand red, sampled straight from logo.png - the "VELO CLIENT" wordmark always uses this, never the active theme's accent color, so it stays recognizable as the Velo brand regardless of what theme is selected. */
+	/** The QRX_ brand red, sampled straight from logo.png - the "QRX_ CLIENT" wordmark always uses this, never the active theme's accent color, so it stays recognizable as the QRX_ brand regardless of what theme is selected. */
 	private static final int LOGO_RED = 0xFFF24759;
 	/** Vanilla's own main-menu button width (its {@code ButtonWidget.DEFAULT_WIDTH}) - matched instead of stretching toward the screen edges, which is what made buttons look oversized at high/Auto GUI Scale (a small scaled screen has little margin, so "screenWidth - 40" was nearly the full width). */
 	private static final int BUTTON_WIDTH = 200;
@@ -378,10 +378,10 @@ public final class TitleScreenTheme {
 	private static boolean backgroundFailed;
 
 	/**
-	 * Draws Velo's background; false (and vanilla's panorama for the rest of the session) when that failed - a driver or
+	 * Draws QRX_'s background; false (and vanilla's panorama for the rest of the session) when that failed - a driver or
 	 * a mod breaking it must leave a working title screen, not a broken or black one.
 	 */
-	/** Velo+ Customize: your own title background (picture or GIF). */
+	/** QRX_+ Customize: your own title background (picture or GIF). */
 	private static final LookPicture TITLE_PICTURE = new LookPicture("title");
 
 	public static boolean tryDrawPanorama(DrawContext context, int screenWidth, int screenHeight) {
@@ -435,7 +435,7 @@ public final class TitleScreenTheme {
 			return true;
 		} catch (RuntimeException | LinkageError e) {
 			backgroundFailed = true;
-			org.slf4j.LoggerFactory.getLogger("velo-client").error("Velo title background failed - using Minecraft's for this session", e);
+			org.slf4j.LoggerFactory.getLogger("velo-client").error("QRX_ title background failed - using Minecraft's for this session", e);
 			return false;
 		}
 	}
@@ -457,7 +457,7 @@ public final class TitleScreenTheme {
 		return lobbyShown;
 	}
 
-	/** A still picture of Velo's own place: when the 3D one is switched off or can't be shown here. */
+	/** A still picture of QRX_'s own place: when the 3D one is switched off or can't be shown here. */
 	private static final Identifier STILL = Identifier.of("velo-client", "textures/gui/title_place.png");
 	private static final int STILL_W = 1280, STILL_H = 720;
 
@@ -471,7 +471,7 @@ public final class TitleScreenTheme {
 
 	/**
 	 * Edge fades, the Customize dim, and the dark fade behind the menu - on the side the menu is (Customize), as strong
-	 * as chosen (100 = Velo's default).
+	 * as chosen (100 = QRX_'s default).
 	 */
 	private static void drawShade(DrawContext context, int screenWidth, int screenHeight, ScreenLook.Title look) {
 		//? if >=26.2 {
@@ -624,10 +624,10 @@ public final class TitleScreenTheme {
 		}
 	}
 
-	/** Logo + "VELO CLIENT" wordmark (custom title font) + version pill, top-anchored at {@code topY} - see {@link #brandingTop} for how that's kept in sync with the button stack beneath it. */
+	/** Logo + "QRX_ CLIENT" wordmark (custom title font) + version pill, top-anchored at {@code topY} - see {@link #brandingTop} for how that's kept in sync with the button stack beneath it. */
 	public static void drawBranding(DrawContext context, TextRenderer textRenderer, int screenWidth, int topY) {
 		Theme theme = ThemeManager.active();
-		Text title = titleFont("VELO CLIENT");
+		Text title = titleFont("QRX_ CLIENT");
 		int scale = 2;
 		int titleWidth = textRenderer.getWidth(title) * scale;
 		int logoSize = 28;
@@ -649,7 +649,7 @@ public final class TitleScreenTheme {
 	}
 
 	/**
-	 * The escape menu header: the Velo logo/wordmark, at real title
+	 * The escape menu header: the QRX_ logo/wordmark, at real title
 	 * size/weight (matching {@link #drawBranding}'s treatment, not a small
 	 * watermark line) so it actually reads as this screen's title.
 	 *
@@ -662,7 +662,7 @@ public final class TitleScreenTheme {
 	 * there is nothing left that needs covering.
 	 */
 	public static void drawCompactBranding(DrawContext context, TextRenderer textRenderer, int screenWidth, int y) {
-		Text title = titleFont("VELO CLIENT");
+		Text title = titleFont("QRX_ CLIENT");
 		int scale = 2;
 		int titleWidth = textRenderer.getWidth(title) * scale;
 		int logoSize = 24;

@@ -16,7 +16,7 @@ public final class StoreAssets {
 			.map(c -> c.getMetadata().getVersion().getFriendlyString()).orElse("dev");
 	private static final java.util.Set<String> LOADING = java.util.concurrent.ConcurrentHashMap.newKeySet();
 	private static final java.util.concurrent.ExecutorService LOADER = java.util.concurrent.Executors.newSingleThreadExecutor(r -> {
-		Thread thread = new Thread(r, "Velo store cloak loader");
+		Thread thread = new Thread(r, "QRX_ store cloak loader");
 		thread.setDaemon(true);
 		return thread;
 	});

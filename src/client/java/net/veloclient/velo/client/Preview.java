@@ -2,7 +2,7 @@ package net.veloclient.velo.client;
 
 /**
  * Unreleased features that need hooks in existing code (interface sounds, the title track, the first-start guide, the
- * one-window Velo menu, new module settings) stay switched off until they ship: {@link #ON} is only true in a dev build,
+ * one-window QRX_ menu, new module settings) stay switched off until they ship: {@link #ON} is only true in a dev build,
  * which packs the marker class from src/dev. Flip a feature to always-on when it moves to production.
  */
 public final class Preview {

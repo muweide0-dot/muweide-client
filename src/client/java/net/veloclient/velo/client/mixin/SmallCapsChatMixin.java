@@ -42,12 +42,12 @@ import org.spongepowered.asm.mixin.injection.ModifyVariable;
  *
  * <p>Runs at a lower {@code priority} than {@code ChatHudMixin} (900 vs. the
  * default 1000 - lower applies first) so this transforms the raw message
- * BEFORE the Velo badge gets prepended, not after. Getting this backwards
+ * BEFORE the QRX_ badge gets prepended, not after. Getting this backwards
  * was a real, confirmed bug: flattening the badge-prefixed text down to one
  * plain literal (this mixin's own {@code message.getString()}) collapses
  * the badge glyph and the message onto the badge's own custom-font style,
  * turning the badge into an unreadable tofu/box - small caps should only
- * ever touch the actual chat text, never Velo's own UI glyphs. Applying
+ * ever touch the actual chat text, never QRX_'s own UI glyphs. Applying
  * first avoids the badge existing yet at all when this runs.
  */
 //? if <26.1 {

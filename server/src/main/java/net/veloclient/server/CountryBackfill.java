@@ -20,7 +20,7 @@ import java.util.zip.GZIPInputStream;
 
 /**
  * One-off seed for the Countries page: streams the API's nginx access log(s) and counts, per day, the unique client
- * addresses that look like Velo apps (Java HTTP client / Velo launcher user agents on {@code /v1/} routes), resolved to
+ * addresses that look like QRX_ apps (Java HTTP client / QRX_ launcher user agents on {@code /v1/} routes), resolved to
  * a country. Stored as estimates ({@code country_estimates}) - an address isn't a player (NAT, changing addresses,
  * launcher + game on one connection), so the panel marks these days "estimated". Addresses stay in memory only and are
  * never printed or written.
@@ -41,7 +41,7 @@ public final class CountryBackfill {
 	private CountryBackfill() {
 	}
 
-	/** A counted request: {@code [ip, yyyy-mm-dd]}, or null when the line isn't a Velo app request. */
+	/** A counted request: {@code [ip, yyyy-mm-dd]}, or null when the line isn't a QRX_ app request. */
 	static String[] parse(String line) {
 		int sp = line.indexOf(' ');
 		int lb = line.indexOf('[', sp);

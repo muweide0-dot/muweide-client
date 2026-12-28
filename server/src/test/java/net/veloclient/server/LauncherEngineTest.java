@@ -86,7 +86,7 @@ class LauncherEngineTest {
 			put(tester, v, "velo-client-tester-" + v + "-app-" + p + ".zip");
 			put(tester, v, "velo-client-tester-" + v + "-native-" + p + ".zip");
 		}
-		put(tester, v, "Velo.Client.Tester-" + v + ".exe");
+		put(tester, v, "QRX_.Client.Tester-" + v + ".exe");
 		put(tester, v, "velo-client-tester_" + v + "_amd64.deb");
 		put(tester, v, "velo-client-tester-" + v + "-macos-arm64.dmg");
 		put(tester, v, "velo-client-tester-" + v + "-native-macos-arm64.dmg");
@@ -97,7 +97,7 @@ class LauncherEngineTest {
 		assertEquals(4, engines.get("java").size());
 		assertEquals(List.of("linux-x64", "macos-arm64", "macos-x64", "windows-x64"), engines.get("native").stream().sorted().toList());
 
-		assertEquals("Velo.Client.Tester-" + v + ".exe", tester.newestInstaller("windows").getFileName().toString());
+		assertEquals("QRX_.Client.Tester-" + v + ".exe", tester.newestInstaller("windows").getFileName().toString());
 		assertNull(tester.newestInstaller("native-windows"), "no native Windows installer: a native tester there starts from the Java one");
 		assertEquals("velo-client-tester_" + v + "_amd64.deb", tester.newestInstaller("linux-deb").getFileName().toString());
 		assertEquals("velo-client-tester-" + v + "-native-amd64.deb", tester.newestInstaller("native-linux-deb").getFileName().toString());

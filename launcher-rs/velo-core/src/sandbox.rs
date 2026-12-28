@@ -31,7 +31,7 @@ pub fn run_if_asked() {
         Ok(true) => std::process::exit(0),
         Ok(false) => {}
         Err(e) => {
-            eprintln!("[Velo sandbox] {e:#}");
+            eprintln!("[QRX_ sandbox] {e:#}");
             std::process::exit(1);
         }
     }
@@ -42,8 +42,8 @@ pub fn run_if_asked() {
             .ok_or_else(|| anyhow!("no start file"))
             .and_then(|file| run(Path::new(&file)))
             .unwrap_or_else(|e| {
-                eprintln!("[Velo sandbox] The sandbox could not start the game: {e:#}");
-                eprintln!("[Velo sandbox] Turn Sandbox off in this profile's settings to play without it.");
+                eprintln!("[QRX_ sandbox] The sandbox could not start the game: {e:#}");
+                eprintln!("[QRX_ sandbox] Turn Sandbox off in this profile's settings to play without it.");
                 1
             });
         std::process::exit(code);
@@ -87,7 +87,7 @@ fn parts(args: &[String], game_dir: &Path, private: &Path) -> Result<Parts> {
             natives = Some(PathBuf::from(path));
             continue;
         }
-        // Velo's own shared folder (accounts, saved profiles) stays outside: the sandboxed game gets an empty one
+        // QRX_'s own shared folder (accounts, saved profiles) stays outside: the sandboxed game gets an empty one
         if arg.starts_with("-Dvelo.home=") {
             jvm.push(format!("-Dvelo.home={}", private.join("velo").display()));
             continue;
@@ -147,7 +147,7 @@ fn run(file: &Path) -> Result<i32> {
         game.stderr = SandboxStdio::Inherit;
         let command = setup_minecraft_command(game).await.context("preparing the sandbox")?;
         let mut child = sandbox.spawn(command).await.context("starting Java in the sandbox")?;
-        eprintln!("[Velo sandbox] The game runs in the sandbox: it can only change files in its profile folder");
+        eprintln!("[QRX_ sandbox] The game runs in the sandbox: it can only change files in its profile folder");
         let status = child.wait().await?;
         Ok(status.code().unwrap_or(1))
     })

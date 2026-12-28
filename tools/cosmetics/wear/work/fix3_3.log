@@ -57,7 +57,7 @@ Fra:1 Mem:58.25M (Peak 58.25M) | Time:00:00.00 | Mem:1.31M, Peak:1.31M | Scene, 
 Fra:1 Mem:66.42M (Peak 66.42M) | Time:00:00.02 | Remaining:00:00.93 | Mem:9.33M, Peak:9.33M | Scene, ViewLayer | Sample 1/64
 Fra:1 Mem:69.80M (Peak 74.86M) | Time:00:01.22 | Mem:9.33M, Peak:9.33M | Scene, ViewLayer | Sample 64/64
 Fra:1 Mem:69.80M (Peak 74.86M) | Time:00:01.22 | Mem:9.33M, Peak:9.33M | Scene, ViewLayer | Finished
-Saved: '/home/daviseib/Dokumente/VSCode/Velo Client/server/cosmetics-seed/wear/digital_watch_preview.png'
+Saved: '/home/daviseib/Dokumente/VSCode/QRX_ Client/server/cosmetics-seed/wear/digital_watch_preview.png'
 Time: 00:01.35 (Saving: 00:00.12)
 
 Fra:1 Mem:77.14M (Peak 77.14M) | Time:00:01.50 | Mem:0.00M, Peak:0.00M | Scene | Synchronizing object | leather_watch
@@ -120,7 +120,7 @@ Fra:1 Mem:58.48M (Peak 58.48M) | Time:00:00.00 | Mem:1.37M, Peak:1.37M | Scene, 
 Fra:1 Mem:66.65M (Peak 66.65M) | Time:00:00.02 | Remaining:00:01.02 | Mem:9.39M, Peak:9.39M | Scene, ViewLayer | Sample 1/64
 Fra:1 Mem:70.03M (Peak 75.09M) | Time:00:01.34 | Mem:9.39M, Peak:9.39M | Scene, ViewLayer | Sample 64/64
 Fra:1 Mem:70.03M (Peak 75.09M) | Time:00:01.34 | Mem:9.39M, Peak:9.39M | Scene, ViewLayer | Finished
-Saved: '/home/daviseib/Dokumente/VSCode/Velo Client/server/cosmetics-seed/wear/leather_watch_preview.png'
+Saved: '/home/daviseib/Dokumente/VSCode/QRX_ Client/server/cosmetics-seed/wear/leather_watch_preview.png'
 Time: 00:01.35 (Saving: 00:00.00)
 
 Fra:1 Mem:77.19M (Peak 77.19M) | Time:00:01.46 | Mem:0.00M, Peak:0.00M | Scene | Synchronizing object | sandals
@@ -187,7 +187,7 @@ Fra:1 Mem:58.72M (Peak 58.72M) | Time:00:00.01 | Mem:1.54M, Peak:1.54M | Scene, 
 Fra:1 Mem:66.90M (Peak 66.90M) | Time:00:00.09 | Remaining:00:04.88 | Mem:9.57M, Peak:9.57M | Scene, ViewLayer | Sample 1/64
 Fra:1 Mem:70.27M (Peak 75.34M) | Time:00:04.40 | Mem:9.57M, Peak:9.57M | Scene, ViewLayer | Sample 64/64
 Fra:1 Mem:70.27M (Peak 75.34M) | Time:00:04.40 | Mem:9.57M, Peak:9.57M | Scene, ViewLayer | Finished
-Saved: '/home/daviseib/Dokumente/VSCode/Velo Client/server/cosmetics-seed/wear/sandals_preview.png'
+Saved: '/home/daviseib/Dokumente/VSCode/QRX_ Client/server/cosmetics-seed/wear/sandals_preview.png'
 Time: 00:04.43 (Saving: 00:00.02)
 
 

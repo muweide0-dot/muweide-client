@@ -1,14 +1,14 @@
-# Velo Client server
+# QRX_ Client server
 
-The small backend that lets Velo Client users see *each other*: the "which
+The small backend that lets QRX_ Client users see *each other*: the "which
 client is this player using" badge (previously only ever shown next to your
 own name - see `VeloBadge`'s doc) and each other's equipped cosmetic cape now
-work for other Velo Client users too, as long as everyone involved is
+work for other QRX_ Client users too, as long as everyone involved is
 pointed at the same server.
 
 ## What it does
 
-- Tracks who's currently online with Velo Client running (in memory only -
+- Tracks who's currently online with QRX_ Client running (in memory only -
   nothing is written to disk, nothing survives a restart, and that's fine:
   "online right now" isn't meaningful data to keep around).
 - Verifies identity the same way real Minecraft servers do: your access
@@ -21,12 +21,12 @@ pointed at the same server.
   without needing to download anyone's texture.
 - Stores players' own **custom capes** (imported PNG) so everyone else on
   the server sees them too. The mod uploads your equipped custom cape once
-  (the "Share Custom Cape" toggle on the Velo Network module, on by default);
+  (the "Share Custom Cape" toggle on the QRX_ Network module, on by default);
   other clients download it once and cache it. Uploads are decoded and
   re-encoded server-side, content-addressed by SHA-256, and kept on disk in
   the data directory, so they survive restarts. Limits: PNG up to 2048x1024
   (2:1 cape, or 1:1 cape+elytra, width a multiple of 64); 6 MB per upload; one
-  custom cape per account. Animated (GIF) capes are refused - they're Velo Store
+  custom cape per account. Animated (GIF) capes are refused - they're QRX_ Store
   items, shared by item id and only shown for players who own them.
 - **Friends & messaging** (`/v1/social/*`, see `SocialService.java`): friend
   requests by username or UUID, accept/deny, unfriend, block (blocked players
@@ -53,7 +53,7 @@ pointed at the same server.
   with the player's message, versions, system, mods, log tail and crash report) - signing in is
   optional, limited to 4 per 10 minutes / 20 per day per player or IP. Owners (`VELO_OWNERS`)
   write posts/polls and read reports in the launcher's News tab; scripts can use the
-  `X-Velo-Admin-Token: $VELO_ADMIN_TOKEN` header on the `/v1/admin/news/*` and
+  `X-QRX_-Admin-Token: $VELO_ADMIN_TOKEN` header on the `/v1/admin/news/*` and
   `/v1/admin/reports*` endpoints instead.
 
 ## Running it
@@ -111,7 +111,7 @@ curl http://localhost:8787/v1/health
 ```ini
 # /etc/systemd/system/velo-server.service
 [Unit]
-Description=Velo Client server
+Description=QRX_ Client server
 After=network.target
 
 [Service]
@@ -247,17 +247,17 @@ curl -I https://velo.yourdomain.com/v1/health
 Then point the mod at `https://velo.yourdomain.com` instead of the bare
 `http://host:8787` address (see the client-side setup below).
 
-### velo-client.com (the official setup): one script
+### qrx.invalid (the official setup): one script
 
 The official server runs nginx + certbot for both the website and the API. With the DNS records for
-`velo-client.com`, `www.velo-client.com` and `api.velo-client.com` pointing at the box, run from the repo:
+`qrx.invalid`, `www.qrx.invalid` and `api.qrx.invalid` pointing at the box, run from the repo:
 
 ```bash
 sudo CERTBOT_EMAIL=you@example.com tools/server/setup-domains.sh            # add --with-legacy while client.asteriasmp.net still exists
 ```
 
-It installs `tools/server/nginx/*.conf`, gets the certificates, creates `/var/www/velo-client.com` and sets
-`VELO_PUBLIC_URL=https://api.velo-client.com` on `velo-server.service`. The website is then uploaded from your PC
+It installs `tools/server/nginx/*.conf`, gets the certificates, creates `/var/www/qrx.invalid` and sets
+`VELO_PUBLIC_URL=https://api.qrx.invalid` on `velo-server.service`. The website is then uploaded from your PC
 with `velo-site/deploy.sh user@server`. The manual steps below are the same thing by hand.
 
 ### Already running nginx? Use that instead
@@ -271,10 +271,10 @@ box:
 **1. Add a server block** for the domain (swap in your real one):
 
 ```nginx
-# /etc/nginx/sites-available/api.velo-client.com
+# /etc/nginx/sites-available/api.qrx.invalid
 server {
 	listen 80;
-	server_name api.velo-client.com;
+	server_name api.qrx.invalid;
 
 	# News images are up to 12 MB (capes 6 MB) - nginx's default limit is 1 MB.
 	client_max_body_size 16m;
@@ -292,7 +292,7 @@ server {
 **2. Enable it and reload nginx:**
 
 ```bash
-sudo ln -s /etc/nginx/sites-available/api.velo-client.com /etc/nginx/sites-enabled/
+sudo ln -s /etc/nginx/sites-available/api.qrx.invalid /etc/nginx/sites-enabled/
 sudo nginx -t   # sanity-checks the config before touching anything live
 sudo systemctl reload nginx
 ```
@@ -302,7 +302,7 @@ you've already certbot'd on this box - if you've used `sudo certbot --nginx`
 before, this is nothing new, just a new `-d`):
 
 ```bash
-sudo certbot --nginx -d api.velo-client.com
+sudo certbot --nginx -d api.qrx.invalid
 ```
 
 Certbot edits that server block in place to add the `listen 443 ssl`
@@ -312,7 +312,7 @@ already set up from your previous certificates - nothing new to schedule.
 Check it worked:
 
 ```bash
-curl -I https://api.velo-client.com/v1/health
+curl -I https://api.qrx.invalid/v1/health
 # HTTP/1.1 200 (or 2 200) with a valid certificate
 ```
 
@@ -323,7 +323,7 @@ needed, clean it up so it stops trying (and failing) to restart:
 sudo systemctl disable --now caddy
 ```
 
-## Velo Coins store (real payments, daily rewards, ads)
+## QRX_ Coins store (real payments, daily rewards, ads)
 
 The server is the only place coins and owned cosmetics exist: balances, purchases, orders and an
 append-only coin ledger live in `store.db` (SQLite) in the data directory. Prices, coin packs and
@@ -337,7 +337,7 @@ Clients only display what the server answers, so editing local files can't creat
 
 Tebex takes the payment (cards, PayPal, paysafecard, ...), handles VAT/sales tax, refunds and
 chargebacks, and pays out to you - you don't need your own VAT registration in every EU country.
-Velo uses the **Tebex Checkout API**, where the server defines each coin pack and price itself
+QRX_ uses the **Tebex Checkout API**, where the server defines each coin pack and price itself
 (Lunar Client's store runs on the same API).
 
 1. Create an account and a project at <https://creator.tebex.io>. Pick the currency you want
@@ -375,8 +375,8 @@ lower; that's fine to start with.
 
 ### 3. Owners
 
-`VELO_OWNERS` lists who gets the owner tools (launcher: *Velo Coins -> Owner tools*; in game:
-*Velo Coins* screen): give/take coins, give/remove cosmetics, look up a player's balance and
+`VELO_OWNERS` lists who gets the owner tools (launcher: *QRX_ Coins -> Owner tools*; in game:
+*QRX_ Coins* screen): give/take coins, give/remove cosmetics, look up a player's balance and
 ledger. Comma-separated Minecraft UUIDs (recommended - names can change) or usernames.
 
 ### 4. Environment
@@ -385,7 +385,7 @@ ledger. Comma-separated Minecraft UUIDs (recommended - names can change) or user
 |---|---|
 | `VELO_PUBLIC_URL` | Public https address of this server, e.g. `https://client.example.net` (needed for checkout return pages and the ad page) |
 | `VELO_OWNERS` | Owner accounts, e.g. `069a79f444e94726a5befca90e38aaf5,Velo2k` |
-| `TEBEX_PUBLIC_TOKEN` | The Tebex webstore's public token, Headless API (enables buying coins and Velo+; package ids in StoreConfig / store.json `tebexPackages`) |
+| `TEBEX_PUBLIC_TOKEN` | The Tebex webstore's public token, Headless API (enables buying coins and QRX_+; package ids in StoreConfig / store.json `tebexPackages`) |
 | `TEBEX_WEBHOOK_SECRET` | Verifies Tebex webhooks (required for coins to be credited) |
 | `AYET_PLACEMENT_ID` / `AYET_ADSLOT` / `AYET_API_KEY` | Rewarded ads (ayeT-Studios placement id, rewarded-video adslot name, publisher API key) |
 
@@ -451,7 +451,7 @@ python3 tools/cosmetics/publish_wings.py <id>   # needs VELO_SERVER_URL + VELO_A
 doesn't have yet is added on start (existing items are never overwritten, so your edits stay).
 Endpoints: `GET /v1/cosmetics/catalog` (store + what you own; everything for owners),
 `GET /v1/cosmetics/item?id=`, `GET /v1/cosmetics/file/<sha256>`, and the owner-only
-`/v1/admin/cosmetics{,/item,/file,/collection,/featured}` (owner session or `X-Velo-Admin-Token`).
+`/v1/admin/cosmetics{,/item,/file,/collection,/featured}` (owner session or `X-QRX_-Admin-Token`).
 
 ## Discord (linking, donations, bug reports)
 
@@ -459,21 +459,21 @@ Environment variables (all optional):
 
 | Variable | What |
 |---|---|
-| `VELO_DISCORD_INVITE` | your Discord invite link, shown next to the link code in Velo Client |
+| `VELO_DISCORD_INVITE` | your Discord invite link, shown next to the link code in QRX_ Client |
 | `VELO_DISCORD_DONATIONS_WEBHOOK` | channel webhook: every paid Tebex coin pack is announced with the buyer's skin (mc-heads.net), what they wear (needs them in game), their collection, and their wings' picture (needs `VELO_PUBLIC_URL`) |
 | `VELO_DISCORD_REPORTS_WEBHOOK` | channel webhook: every bug / crash report |
 | `VELO_DISCORD_PLAYER_REPORTS_WEBHOOK` | channel webhook (staff only): every player report from friends / party chat, with the attached messages if the reporter agreed |
 
-Linking: a signed-in player asks `POST /v1/discord/code` (Velo Client does) and pastes the copied code in the
+Linking: a signed-in player asks `POST /v1/discord/code` (QRX_ Client does) and pastes the copied code in the
 Discord channel configured with `/setup link-channel`. The bot deletes the code message before redeeming it
-at `POST /v1/admin/discord/link`, which records the link in `discord-links.json` and gives **Velo Neon**
+at `POST /v1/admin/discord/link`, which records the link in `discord-links.json` and gives **QRX_ Neon**
 (`cape_velo_neon`, `unlock: "discord"` - such an item is never sold, whatever its status). The bot and server
 must use the same `VELO_ADMIN_TOKEN`; a 403 from the link endpoint means those values do not match. See `bot/README.md`.
 
 ## Staff, service bans and player reports
 
 Staff come from Discord roles: the bot posts the list to `POST /v1/admin/staff/sync` (admin token) every 5 minutes;
-it's kept in `staff.json`. Staff get `cape_velo_staff` and count as Velo+ while they're staff. Levels:
+it's kept in `staff.json`. Staff get `cape_velo_staff` and count as QRX_+ while they're staff. Levels:
 
 - **mod** - `/velostaff <player>` in game: `POST /v1/staff/lookup`, `POST /v1/staff/censor-cape` (removes and bans a custom cape).
 - **admin** (and owners) - also `POST /v1/staff/ban` / `unban` (online-service bans: friends, custom capes, parties; with
@@ -482,14 +482,14 @@ it's kept in `staff.json`. Staff get `cape_velo_staff` and count as Velo+ while 
 Players report friend / party chat with `POST /v1/social/report` (6 per hour); the last 25 messages are attached only
 when they tick the box. Each report goes to `VELO_DISCORD_PLAYER_REPORTS_WEBHOOK`. Chats aren't monitored.
 
-The bot also uses `POST /v1/admin/discord/booster` (14 days Velo+ and `cape_booster`, once per boost),
-`POST /v1/admin/discord/grant` (giveaway prizes: coins, Velo+ days or an item) and the public
+The bot also uses `POST /v1/admin/discord/booster` (14 days QRX_+ and `cape_booster`, once per boost),
+`POST /v1/admin/discord/grant` (giveaway prizes: coins, QRX_+ days or an item) and the public
 `GET /v1/cosmetics/card?id=` (a picture of a cosmetic for embeds).
 
-## Velo+ (subscription)
+## QRX_+ (subscription)
 
-Velo+ = the Velo badge with a red plus, the VIP Discord role, **monthly Velo Coins** (`plus.monthlyCoins` in
-`store.json`, default 2000, price 9.99 EUR) and the Velo+ features below. A membership is just an end date per player
+QRX_+ = the QRX_ badge with a red plus, the VIP Discord role, **monthly QRX_ Coins** (`plus.monthlyCoins` in
+`store.json`, default 2000, price 9.99 EUR) and the QRX_+ features below. A membership is just an end date per player
 (`store.db`, table `plus`): the Tebex subscription extends it by a month per payment (`POST /v1/plus/checkout`
 creates the basket; `payment.completed` and `recurring-payment.renewed` webhooks extend it, a refund takes the days
 back), and the owner can give or end it by days in the launcher (Store > Owner panel > Players). The coins are paid
@@ -498,21 +498,21 @@ hourly-checked, once per 30 days of membership. Members' badge flag rides on `/v
 | Variable | What |
 |---|---|
 | `VELO_PLUS_SIGNING_KEY` | Ed25519 private key (PKCS#8, base64): signs the proof (`GET /v1/plus/token`, valid up to a week) the game checks offline. The matching public key is built into the mod (`assets/velo-client/plus/public.key`) |
-| `VELO_SITE_URL` | where share links point (default `https://velo-client.com`) |
-| `VELO_RELAY_PORT` / `VELO_RELAY_HOST` | World Hosting relay: TCP port (default `25600`, must be open in the firewall - it is **not** HTTP and doesn't go through Caddy/nginx) and the host name clients connect to (default `api.velo-client.com`) |
+| `VELO_SITE_URL` | where share links point (default `https://qrx.invalid`) |
+| `VELO_RELAY_PORT` / `VELO_RELAY_HOST` | World Hosting relay: TCP port (default `25600`, must be open in the firewall - it is **not** HTTP and doesn't go through Caddy/nginx) and the host name clients connect to (default `api.qrx.invalid`) |
 
-**Velo+ features on the server** (all `PlusFeatureRoutes`):
+**QRX_+ features on the server** (all `PlusFeatureRoutes`):
 
 - **Name Styles** - the game sends `nameStyle` (`1|effect|speed|flags|colors|icon|where`) with its heartbeat; it's strictly
   validated (`SessionRegistry.normalizeNameStyle`) and only passed on in `/v1/online` for members.
 - **Cloud Sync** - `CloudBackupService`, `<data>/cloud/<uuid>/`: 30 restore points / 20 MB per member, zips checked (no
   path tricks, no zip bombs), kept 90 days after a membership ends.
 - **Clips Pro share links** - `ClipShareService`, `<data>/clips/`: MP4 uploads streamed to disk (120 MB per clip, 1 GB and
-  100 clips per member; the game re-encodes them small first), served at `velo-client.com/c/<id>` (page with Discord/OG
+  100 clips per member; the game re-encodes them small first), served at `qrx.invalid/c/<id>` (page with Discord/OG
   embed tags, `/c/<id>.mp4` with HTTP ranges). nginx needs `location ^~ /c/` on the site and a 128 MB body limit on
   `/v1/clips/upload` (see `tools/server/nginx/velo.conf`). Deleted 30 days after a membership ends.
 - **Animated custom capes** - GIF custom capes are accepted from members and only shown while they're members.
-- **World Hosting** - `WorldHostService`: a member's world registry plus the TCP relay. Guests need no Velo+. Access is
+- **World Hosting** - `WorldHostService`: a member's world registry plus the TCP relay. Guests need no QRX_+. Access is
   checked before a ticket is handed out (invited / friend / party / let in after a knock / public). Public worlds are
   listed at `GET /v1/worlds/public` (Discover). Nothing is persisted - an open world lives as long as its host's link.
 - **Partner servers** - `PartnerServers`, `<data>/partners.json`, edited in Owner panel > Partner servers, listed at
@@ -526,8 +526,8 @@ try a subscription in Tebex's test mode first (a manual grant from the Owner pan
 
 ## Configuring the mod to use your server
 
-The mod ships already pointed at Velo Client's own official server
-(`https://api.velo-client.com`) with the "Velo Network" module on by
+The mod ships already pointed at QRX_ Client's own official server
+(`https://api.qrx.invalid`) with the "QRX_ Network" module on by
 default - **no setup needed** for that case, nothing to create by hand.
 
 Only touch this if you're running your own server instead (e.g. testing
@@ -547,9 +547,9 @@ locally, or a different community's deployment):
    Point every player who should see each other at the **same** `serverUrl`.
    To opt out entirely, set it to an empty string (`""`) - the module then
    stays a genuine no-op regardless of whether it's toggled on.
-3. Restart the game, or toggle the "Velo Network" module off/on in the mod
+3. Restart the game, or toggle the "QRX_ Network" module off/on in the mod
    menu (Cosmetics category) to reload it without restarting.
-4. Badges and capes for other online Velo Client users using the same server
+4. Badges and capes for other online QRX_ Client users using the same server
    should now appear within about 30-45 seconds of joining a world together.
 
 ## API (for reference)
@@ -598,7 +598,7 @@ curl -X POST https://velo.yourdomain.com/v1/admin/cape/remove \
 
 ## Moving to another server
 
-`tools/server/migrate.sh` moves everything in one go - the data directory (coins, Velo+, ownership, friends, capes,
+`tools/server/migrate.sh` moves everything in one go - the data directory (coins, QRX_+, ownership, friends, capes,
 cosmetics, news, reports, Discord links; `store.db` is snapshotted consistently when `sqlite3` is installed), the server's
 and the Discord bot's settings and secrets, both jars, their systemd units and the Caddy config:
 

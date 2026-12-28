@@ -11,12 +11,12 @@ import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 
 /**
- * Inside Velo menus, input fields get the Velo look (recessed rounded box, accent ring when
- * focused) instead of vanilla's gray beveled sprite - every Velo screen benefits without each one
- * drawing its own field background. Outside Velo menus vanilla's sprite is drawn untouched.
+ * Inside QRX_ menus, input fields get the QRX_ look (recessed rounded box, accent ring when
+ * focused) instead of vanilla's gray beveled sprite - every QRX_ screen benefits without each one
+ * drawing its own field background. Outside QRX_ menus vanilla's sprite is drawn untouched.
  *
  * <p>Also: a borderless field (screens that draw their own box around it) puts its text at the
- * very top of the widget in vanilla; inside Velo menus it's shifted to the vertical center.
+ * very top of the widget in vanilla; inside QRX_ menus it's shifted to the vertical center.
  */
 //? if <1.21.5 {
 /*// 1.21.1: this feature hooks a render system that came later - left out on 1.21.1.

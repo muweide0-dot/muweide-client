@@ -1,7 +1,7 @@
 package net.veloclient.velo.client.compat;
 
 //? if <1.21.5 {
-/*/^* 1.21.1 stand-in for 1.21.9's mouse click event (only what Velo reads from it). ^/
+/*/^* 1.21.1 stand-in for 1.21.9's mouse click event (only what QRX_ reads from it). ^/
 public record Click(double x, double y, int button) {
 
 	private static long lastTime;

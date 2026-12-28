@@ -76,7 +76,7 @@ public final class ClassWarmup {
 					// a class for another Minecraft version or an optional mod - it will never be needed here
 				}
 			}
-			VeloClient.LOGGER.info("Velo class warm-up: {} classes in {} ms", loaded, (System.nanoTime() - started) / 1_000_000);
+			VeloClient.LOGGER.info("QRX_ class warm-up: {} classes in {} ms", loaded, (System.nanoTime() - started) / 1_000_000);
 		} catch (InterruptedException e) {
 			Thread.currentThread().interrupt();
 		}

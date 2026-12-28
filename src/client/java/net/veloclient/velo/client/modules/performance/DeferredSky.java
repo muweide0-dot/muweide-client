@@ -1,7 +1,7 @@
 package net.veloclient.velo.client.modules.performance;
 
 /**
- * Velo Turbo deferred sky (26.2 Vulkan): the overworld sky is drawn after the opaque world instead of before it.
+ * QRX_ Turbo deferred sky (26.2 Vulkan): the overworld sky is drawn after the opaque world instead of before it.
  *
  * <p>Vanilla paints the sky disc, the sunrise fan, sun, moon and stars over the whole screen first and then draws the
  * terrain over most of it - every covered sky pixel is wasted GPU work (~25 us/frame on the bench, more than the
@@ -9,7 +9,7 @@ package net.veloclient.velo.client.modules.performance;
  * before anything translucent (water, clouds, particles still blend over the finished sky). For that run the
  * projection's z row is zeroed, so every sky fragment sits exactly on the far plane (reversed Z: depth 0), and the sky
  * pipelines get twins that test depth >= stored without writing it: only pixels nothing was drawn on become sky.
- * Colors and fog come from positions, not depth, so the result looks the same. Off with Velo Shaders and in the End.
+ * Colors and fog come from positions, not depth, so the result looks the same. Off with QRX_ Shaders and in the End.
  *
  * <p>Opt-in ({@code -Dvelo.deferredSky=true}): slower on the bench scene - kept for scenes with little visible sky.
  */

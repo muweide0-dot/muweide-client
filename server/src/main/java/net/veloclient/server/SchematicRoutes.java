@@ -94,7 +94,7 @@ final class SchematicRoutes {
 						return;
 					}
 					e.getResponseHeaders().set("Content-Disposition", "attachment; filename=\"" + file[1] + "\"");
-					e.getResponseHeaders().set("X-Velo-File-Name", (String) file[1]);
+					e.getResponseHeaders().set("X-QRX_-File-Name", (String) file[1]);
 					JsonHttp.writeBytes(e, 200, "application/octet-stream", (byte[]) file[0], "no-store");
 				});
 				case "vote" -> VeloServerApp.handle(ex, "POST", e -> {
@@ -121,7 +121,7 @@ final class SchematicRoutes {
 	private static SessionRegistry.Session gameSession(HttpExchange exchange, SessionRegistry registry) throws java.io.IOException {
 		SessionRegistry.Session session = registry.session(JsonHttp.bearerToken(exchange));
 		if (session == null) {
-			JsonHttp.writeError(exchange, 401, "Sign in to Velo Network first (start the game with a Microsoft account)");
+			JsonHttp.writeError(exchange, 401, "Sign in to QRX_ Network first (start the game with a Microsoft account)");
 		}
 		return session;
 	}

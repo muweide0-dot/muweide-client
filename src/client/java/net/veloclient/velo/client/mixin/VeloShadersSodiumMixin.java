@@ -14,9 +14,9 @@ import java.nio.ByteBuffer;
 *///?}
 
 /**
- * Velo Shaders with Sodium: Sodium draws terrain with its own shaders and its own globals block
+ * QRX_ Shaders with Sodium: Sodium draws terrain with its own shaders and its own globals block
  * ({@code u_Globals}, 184 bytes used of a 256-byte slot). The spare tail from offset 192 carries
- * the first 64 bytes of Velo's shader data (VeloSun, VeloCam, VeloSky, VeloPack) - the pack's
+ * the first 64 bytes of QRX_'s shader data (VeloSun, VeloCam, VeloSky, VeloPack) - the pack's
  * {@code sodium:globals.glsl} declares them there. Copied from this frame's vanilla Globals data.
  *
  * <p>Sodium 0.9.4 added a vec3 camera offset and uses 200 bytes: only 56 are left, so there the sky colour and rain
@@ -99,6 +99,6 @@ public abstract class VeloShadersSodiumMixin {
 *///?} else {
 @Mixin(targets = "net.minecraft.client.Minecraft")
 public abstract class VeloShadersSodiumMixin {
-	// Velo Shaders: 26.2 only for now (VeloMixinPlugin skips it elsewhere).
+	// QRX_ Shaders: 26.2 only for now (VeloMixinPlugin skips it elsewhere).
 }
 //?}

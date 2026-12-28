@@ -16,7 +16,7 @@ import java.util.Map;
  * <li>{@code POST /v1/reports} - send a bug/crash report (signing in is optional)</li>
  * <li>{@code POST /v1/admin/news/{post,post/delete,poll,poll/delete,image}}, {@code GET /v1/admin/reports},
  * {@code GET /v1/admin/reports/get}, {@code POST /v1/admin/reports/{status,delete}} - owner only (an owner
- * session, or the {@code X-Velo-Admin-Token} header for scripts)</li>
+ * session, or the {@code X-QRX_-Admin-Token} header for scripts)</li>
  * </ul>
  */
 final class NewsRoutes {
@@ -169,10 +169,10 @@ final class NewsRoutes {
 	private static void admin(HttpServer server, SessionRegistry registry, StoreService store, String adminToken, String path, String method,
 			Admin handler) {
 		server.createContext(path, exchange -> VeloServerApp.handle(exchange, method, ex -> {
-			String header = ex.getRequestHeaders().getFirst("X-Velo-Admin-Token");
+			String header = ex.getRequestHeaders().getFirst("X-QRX_-Admin-Token");
 			if (adminToken != null && header != null && java.security.MessageDigest.isEqual(
 					adminToken.getBytes(java.nio.charset.StandardCharsets.UTF_8), header.getBytes(java.nio.charset.StandardCharsets.UTF_8))) {
-				handler.handle(ex, "Velo Team");
+				handler.handle(ex, "QRX_ Team");
 				return;
 			}
 			SessionRegistry.Session session = registry.session(JsonHttp.bearerToken(ex));

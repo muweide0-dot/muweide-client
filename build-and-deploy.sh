@@ -15,8 +15,8 @@
 # Fabric Loader refuse to load whichever one doesn't match the game version
 # currently selected in the launcher.
 #
-# The "Velo Client Addons" jar (Velo+ modules; source in the private submodule src/addon) is
-# deployed alongside it only with --addons (default: velo-client alone, what a player without Velo+ gets). The addons are never attached to
+# The "QRX_ Client Addons" jar (QRX_+ modules; source in the private submodule src/addon) is
+# deployed alongside it only with --addons (default: velo-client alone, what a player without QRX_+ gets). The addons are never attached to
 # the public GitHub releases - see tools/release/publish_addons.py.
 set -euo pipefail
 
@@ -42,16 +42,16 @@ echo "Deployed $(basename "$JAR") -> $DEST"
 
 rm -f /home/daviseib/.minecraft/mods/velo-addons-*.jar
 if [[ "$DEPLOY_ADDONS" == 1 ]]; then
-	# The Addons (Velo+) are built from the private submodule src/addon - skipped when it isn't checked out.
+	# The Addons (QRX_+) are built from the private submodule src/addon - skipped when it isn't checked out.
 	ADDONS_JAR=$(ls -t versions/26.2/build/libs/velo-addons-*.jar 2>/dev/null | grep -v sources | grep -v -- "-dev+" | head -1 || true)
 	if [[ -n "$ADDONS_JAR" ]]; then
 		cp "$ADDONS_JAR" "/home/daviseib/.minecraft/mods/$(basename "$ADDONS_JAR")"
-		echo "Deployed $(basename "$ADDONS_JAR") (Velo+ add-on) -> /home/daviseib/.minecraft/mods/"
+		echo "Deployed $(basename "$ADDONS_JAR") (QRX_+ add-on) -> /home/daviseib/.minecraft/mods/"
 	else
-		echo "No Velo Client Addons built (src/addon submodule not checked out) - skipped"
+		echo "No QRX_ Client Addons built (src/addon submodule not checked out) - skipped"
 	fi
 fi
-# Also into the Velo launcher's "asteriasmp" profile. The launcher rewrites the profile's velo-client jar on every
+# Also into the QRX_ launcher's "asteriasmp" profile. The launcher rewrites the profile's velo-client jar on every
 # launch from updates/gamejars/26.2.jar (when cache.properties' version is at least the launcher's), so the dev jar
 # goes there too; the addons go in as dev-velo-addons-26.2.jar, a name the launcher's addon sync leaves alone.
 PROFILE_MODS="$HOME/.velo-client/instances/19328a5f-4795-4ebf-953e-9fd951c98611/mods"

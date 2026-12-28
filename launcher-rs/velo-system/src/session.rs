@@ -11,7 +11,7 @@ use velo_core::env::Env;
 
 const KEPT_RUNS: usize = 10;
 const DAY: i64 = 86_400_000;
-const FREEZE: &str = "Velo freeze watchdog:";
+const FREEZE: &str = "QRX_ freeze watchdog:";
 
 /// One run of a profile. Never holds arguments' values, only the names of the player's own JVM flags.
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
@@ -493,7 +493,7 @@ mod tests {
     }
 
     fn dump() -> String {
-        "[12:00:00] [Velo freeze watchdog/WARN]: Velo freeze watchdog: the game hasn't drawn a frame or ticked for 10 s - where every thread is (render thread first):\n\n\
+        "[12:00:00] [QRX_ freeze watchdog/WARN]: QRX_ freeze watchdog: the game hasn't drawn a frame or ticked for 10 s - where every thread is (render thread first):\n\n\
          \"Render thread\" RUNNABLE\n\tat org.lwjgl.opengl.GL11C.nglDrawElements(Native Method)\n\n\"main\" WAITING\n\tat java.lang.Object.wait(Native Method)\n"
             .into()
     }

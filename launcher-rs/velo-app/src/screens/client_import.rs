@@ -635,7 +635,7 @@ const TILE_GAP: f64 = 14.0;
 
 /// `ClientImportView.build`.
 pub fn build(ui: &mut Ui, on_back: Rc<dyn Fn(&mut Ui)>, open_profile: Open) -> NodeId {
-    let title = widgets::label(ui, "Switch to Velo Client", &["page-title"]);
+    let title = widgets::label(ui, "Switch to QRX_ Client", &["page-title"]);
     let back = kit::back_button(ui, "Home", Some(on_back));
     let header = ui.hbox(14.0, &[back, title]);
     ui.set_alignment(header, Pos::CenterLeft);

@@ -12,7 +12,7 @@ import net.veloclient.velo.client.cosmetics.wear.WearTint;
 
 /**
  * One bodywear item in the launcher's Store: you wearing it in 3D (tried on while the page is open), the price and Buy
- * (Velo Coins) or Wear, and its colour for recolourable items - saved for the game right away.
+ * (QRX_ Coins) or Wear, and its colour for recolourable items - saved for the game right away.
  */
 public final class WearDetailView {
 
@@ -71,7 +71,7 @@ public final class WearDetailView {
 		return ItemPage.build(host::goBack, host::openCoins, stage, null, "Drag to turn it", type.accent(), "Bodywear · " + slotName,
 				StoreTiles.Rarity.of(type.itemId(), price), type.name(), type.description(),
 				java.util.List.of("One per slot - wear a hat, glasses, a chain, a watch, shoes and a backpack at once",
-						type.tintable() ? "Recolour it to any colour" : "Modelled in full 3D", "Seen by every Velo Client player"), extra, purchase);
+						type.tintable() ? "Recolour it to any colour" : "Modelled in full 3D", "Seen by every QRX_ Client player"), extra, purchase);
 	}
 
 	/** The colour: its own, a quick pick or any colour from the picker ({@code WearTint} codes, the same as the game). */

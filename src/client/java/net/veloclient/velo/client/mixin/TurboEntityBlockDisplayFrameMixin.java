@@ -10,7 +10,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 *///?}
 
 /**
- * Velo GPU block displays: when vanilla is done preparing a frame (no pass open yet), new block states are captured
+ * QRX_ GPU block displays: when vanilla is done preparing a frame (no pass open yet), new block states are captured
  * through the dispatcher's own block model renderers and the frame's displays are uploaded. 26.2 and 26.3 (VeloMixinPlugin).
  */
 //? if >=26.2 {

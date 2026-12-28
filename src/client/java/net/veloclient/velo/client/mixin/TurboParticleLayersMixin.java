@@ -2,7 +2,7 @@ package net.veloclient.velo.client.mixin;
 
 import org.spongepowered.asm.mixin.Mixin;
 
-/** Velo Turbo - GPU particles (26.2+): the particle state's layer map, for {@code GpuParticles}. */
+/** QRX_ Turbo - GPU particles (26.2+): the particle state's layer map, for {@code GpuParticles}. */
 //? if >=26.2 {
 /*@Mixin(net.minecraft.client.renderer.state.level.QuadParticleRenderState.class)
 public abstract class TurboParticleLayersMixin implements net.veloclient.velo.client.modules.performance.ParticleLayers {

@@ -1,7 +1,7 @@
 package net.veloclient.velo.devbuild.rewind;
 
 /**
- * Velo Rewind - recording (26.2+): every packet the game handles while recording is queued for {@link RewindWriter} (the
+ * QRX_ Rewind - recording (26.2+): every packet the game handles while recording is queued for {@link RewindWriter} (the
  * object only - encoding happens on the writer's thread), in the exact order the game applies them. The start of each
  * segment (start / resume) gets a snapshot of the world as the client knows it, so a recording can begin mid-game; the
  * recorder's own player - which the server never echoes back - is written as packets every tick (position, head, entity
@@ -65,7 +65,7 @@ public final class RewindRecorder {
 
 	private enum State { IDLE, RECORDING, PAUSED }
 
-	private static final org.slf4j.Logger LOG = org.slf4j.LoggerFactory.getLogger("Velo Rewind");
+	private static final org.slf4j.Logger LOG = org.slf4j.LoggerFactory.getLogger("QRX_ Rewind");
 
 	private static volatile State state = State.IDLE;
 	// The clientbound protocols the connection uses right now (the play one is bound to the server's registries).
@@ -125,7 +125,7 @@ public final class RewindRecorder {
 		return state == State.PAUSED;
 	}
 
-	// The play protocol the connection uses now (Velo Rewind's playback decodes with it).
+	// The play protocol the connection uses now (QRX_ Rewind's playback decodes with it).
 	public static NetworkState<?> playProtocol() {
 		return playProtocol;
 	}
@@ -215,13 +215,13 @@ public final class RewindRecorder {
 		if (state == State.RECORDING) {
 			writer.endSegment();
 			state = State.PAUSED;
-			say("Velo Rewind paused");
+			say("QRX_ Rewind paused");
 		} else if (state == State.PAUSED && !switching) {
 			resnapshot = false;
 			writer.beginSegment();
 			snapshot();
 			state = State.RECORDING;
-			say("Velo Rewind recording");
+			say("QRX_ Rewind recording");
 		}
 	}
 
@@ -234,7 +234,7 @@ public final class RewindRecorder {
 			return;
 		}
 		if (login == null || playProtocol == null) {
-			say("Velo Rewind: rejoin the world once to record it");
+			say("QRX_ Rewind: rejoin the world once to record it");
 			return;
 		}
 		try {
@@ -243,8 +243,8 @@ public final class RewindRecorder {
 			fileName = java.time.LocalDateTime.now().format(java.time.format.DateTimeFormatter.ofPattern("yyyy-MM-dd_HH-mm-ss"));
 			writer = new RewindWriter(dir.resolve(fileName + ".vrewind"), RewindRecorder::encode);
 		} catch (Exception e) {
-			LOG.warn("Couldn't start a Velo Rewind recording", e);
-			say("Velo Rewind couldn't start: " + e.getMessage());
+			LOG.warn("Couldn't start a QRX_ Rewind recording", e);
+			say("QRX_ Rewind couldn't start: " + e.getMessage());
 			return;
 		}
 		writer.start();
@@ -268,7 +268,7 @@ public final class RewindRecorder {
 			}
 		};
 		RewindAudio.started();
-		say("Velo Rewind recording");
+		say("QRX_ Rewind recording");
 	}
 
 	// The meta fields about where / who recorded (also written when recording starts, for crash recovery).
@@ -302,7 +302,7 @@ public final class RewindRecorder {
 		state = State.IDLE;
 		w.endSegment();
 		Path file = w.finishBlocking(metaFields(MinecraftClient.getInstance()), 15_000);
-		LOG.info("Velo Rewind: saved {} as the game closed", file);
+		LOG.info("QRX_ Rewind: saved {} as the game closed", file);
 	}
 
 	private static void stop() {
@@ -319,10 +319,10 @@ public final class RewindRecorder {
 		String meta = metaFields(mc);
 		switching = false;
 		resnapshot = false;
-		say("Velo Rewind saving...");
+		say("QRX_ Rewind saving...");
 		w.finish(meta, file -> mc.execute(() -> {
 			if (file == null) {
-				say("Velo Rewind couldn't save: " + w.error());
+				say("QRX_ Rewind couldn't save: " + w.error());
 				return;
 			}
 			// Saved already under its date; now ask for a name (in game, or on the title / server list after leaving).
@@ -338,9 +338,9 @@ public final class RewindRecorder {
 						lastFile = to;
 					}
 				} catch (Exception e) {
-					LOG.warn("Velo Rewind: couldn't name the recording {}", named, e);
+					LOG.warn("QRX_ Rewind: couldn't name the recording {}", named, e);
 				}
-				say("Velo Rewind saved");
+				say("QRX_ Rewind saved");
 				return;
 			}
 			RewindSaveScreen.open(file);
@@ -378,7 +378,7 @@ public final class RewindRecorder {
 			resnapshot = false;
 			writer.beginSegment();
 			snapshot();
-			say("Velo Rewind: following you to this server");
+			say("QRX_ Rewind: following you to this server");
 		}
 		if (thumbIn >= 0) {
 			// The library's picture: the world without the HUD - hidden for the frame the screenshot reads.
@@ -447,7 +447,7 @@ public final class RewindRecorder {
 					Files.deleteIfExists(tmp);
 				}
 			} catch (Exception e) {
-				LOG.warn("Velo Rewind: no thumbnail", e);
+				LOG.warn("QRX_ Rewind: no thumbnail", e);
 			}
 		});
 	}
@@ -504,7 +504,7 @@ public final class RewindRecorder {
 	}
 
 	private static void shot(MinecraftClient mc, String name) {
-		net.minecraft.client.util.ScreenshotRecorder.saveScreenshot(mc.runDirectory, name, mc.getFramebuffer(), 1, msg -> LOG.info("Velo Rewind test shot {}", name));
+		net.minecraft.client.util.ScreenshotRecorder.saveScreenshot(mc.runDirectory, name, mc.getFramebuffer(), 1, msg -> LOG.info("QRX_ Rewind test shot {}", name));
 	}
 
 	public static void verify(Path file) {
@@ -513,7 +513,7 @@ public final class RewindRecorder {
 		int ticks = 0;
 		int bad = 0;
 		try (RewindReader reader = new RewindReader(file)) {
-			LOG.info("Velo Rewind verify {}: meta {}", file.getFileName(), reader.meta());
+			LOG.info("QRX_ Rewind verify {}: meta {}", file.getFileName(), reader.meta());
 			for (int k = 0; ; k++) {
 				try (RewindReader.Frames f = reader.open("config-" + k + ".bin")) {
 					if (f == null) {
@@ -538,9 +538,9 @@ public final class RewindRecorder {
 				}
 			}
 		} catch (Exception e) {
-			LOG.warn("Velo Rewind verify failed", e);
+			LOG.warn("QRX_ Rewind verify failed", e);
 		}
-		LOG.info("Velo Rewind verify: {} frames, {} ticks, {} undecodable, packets {}", frames, ticks, bad, counts);
+		LOG.info("QRX_ Rewind verify: {} frames, {} ticks, {} undecodable, packets {}", frames, ticks, bad, counts);
 	}
 
 	@SuppressWarnings({"unchecked", "rawtypes"})
@@ -706,7 +706,7 @@ public final class RewindRecorder {
 				writer.packet(net.minecraft.network.packet.s2c.play.TeamS2CPacket.updateTeam(team, true), playProtocol);
 			}
 		} catch (RuntimeException e) {
-			LOG.warn("Velo Rewind: no boss bars / scoreboard in the snapshot", e);
+			LOG.warn("QRX_ Rewind: no boss bars / scoreboard in the snapshot", e);
 		}
 		if (level.isRaining()) {
 			writer.packet(new GameStateChangeS2CPacket(GameStateChangeS2CPacket.RAIN_STARTED, 0f), playProtocol);
@@ -714,7 +714,7 @@ public final class RewindRecorder {
 			writer.packet(new GameStateChangeS2CPacket(GameStateChangeS2CPacket.THUNDER_GRADIENT_CHANGED, level.getThunderGradient(1f)), playProtocol);
 		}
 		writer.snapshotEnd();
-		LOG.info("Velo Rewind snapshot: {} chunks, {} entities in {} ms", chunks, entities, (System.nanoTime() - t0) / 1_000_000);
+		LOG.info("QRX_ Rewind snapshot: {} chunks, {} entities in {} ms", chunks, entities, (System.nanoTime() - t0) / 1_000_000);
 	}
 
 	private static java.lang.reflect.Field bossEventsField;
@@ -786,7 +786,7 @@ public final class RewindRecorder {
 			}
 			entriesField.set(packet, entries);
 		} catch (ReflectiveOperationException e) {
-			LOG.warn("Velo Rewind: couldn't write the player list", e);
+			LOG.warn("QRX_ Rewind: couldn't write the player list", e);
 		}
 		return packet;
 	}
@@ -815,7 +815,7 @@ public final class RewindRecorder {
 			out.accept(bytes);
 		} catch (Throwable t) {
 			if (FAILED.add(packet.getClass().getName())) {
-				LOG.warn("Velo Rewind can't record {}: {}", packet.getClass().getSimpleName(), t.toString());
+				LOG.warn("QRX_ Rewind can't record {}: {}", packet.getClass().getSimpleName(), t.toString());
 			}
 		} finally {
 			buf.release();
@@ -925,7 +925,7 @@ public final class RewindRecorder {
 
 	private enum State { IDLE, RECORDING, PAUSED }
 
-	private static final org.slf4j.Logger LOG = org.slf4j.LoggerFactory.getLogger("Velo Rewind");
+	private static final org.slf4j.Logger LOG = org.slf4j.LoggerFactory.getLogger("QRX_ Rewind");
 
 	private static volatile State state = State.IDLE;
 	// The clientbound protocols the connection uses right now (the play one is bound to the server's registries).
@@ -985,7 +985,7 @@ public final class RewindRecorder {
 		return state == State.PAUSED;
 	}
 
-	// The play protocol the connection uses now (Velo Rewind's playback decodes with it).
+	// The play protocol the connection uses now (QRX_ Rewind's playback decodes with it).
 	public static ProtocolInfo<?> playProtocol() {
 		return playProtocol;
 	}
@@ -1075,13 +1075,13 @@ public final class RewindRecorder {
 		if (state == State.RECORDING) {
 			writer.endSegment();
 			state = State.PAUSED;
-			say("Velo Rewind paused");
+			say("QRX_ Rewind paused");
 		} else if (state == State.PAUSED && !switching) {
 			resnapshot = false;
 			writer.beginSegment();
 			snapshot();
 			state = State.RECORDING;
-			say("Velo Rewind recording");
+			say("QRX_ Rewind recording");
 		}
 	}
 
@@ -1094,7 +1094,7 @@ public final class RewindRecorder {
 			return;
 		}
 		if (login == null || playProtocol == null) {
-			say("Velo Rewind: rejoin the world once to record it");
+			say("QRX_ Rewind: rejoin the world once to record it");
 			return;
 		}
 		try {
@@ -1103,8 +1103,8 @@ public final class RewindRecorder {
 			fileName = java.time.LocalDateTime.now().format(java.time.format.DateTimeFormatter.ofPattern("yyyy-MM-dd_HH-mm-ss"));
 			writer = new RewindWriter(dir.resolve(fileName + ".vrewind"), RewindRecorder::encode);
 		} catch (Exception e) {
-			LOG.warn("Couldn't start a Velo Rewind recording", e);
-			say("Velo Rewind couldn't start: " + e.getMessage());
+			LOG.warn("Couldn't start a QRX_ Rewind recording", e);
+			say("QRX_ Rewind couldn't start: " + e.getMessage());
 			return;
 		}
 		writer.start();
@@ -1128,7 +1128,7 @@ public final class RewindRecorder {
 			}
 		};
 		RewindAudio.started();
-		say("Velo Rewind recording");
+		say("QRX_ Rewind recording");
 	}
 
 	// The meta fields about where / who recorded (also written when recording starts, for crash recovery).
@@ -1162,7 +1162,7 @@ public final class RewindRecorder {
 		state = State.IDLE;
 		w.endSegment();
 		Path file = w.finishBlocking(metaFields(Minecraft.getInstance()), 15_000);
-		LOG.info("Velo Rewind: saved {} as the game closed", file);
+		LOG.info("QRX_ Rewind: saved {} as the game closed", file);
 	}
 
 	private static void stop() {
@@ -1179,10 +1179,10 @@ public final class RewindRecorder {
 		String meta = metaFields(mc);
 		switching = false;
 		resnapshot = false;
-		say("Velo Rewind saving...");
+		say("QRX_ Rewind saving...");
 		w.finish(meta, file -> mc.execute(() -> {
 			if (file == null) {
-				say("Velo Rewind couldn't save: " + w.error());
+				say("QRX_ Rewind couldn't save: " + w.error());
 				return;
 			}
 			// Saved already under its date; now ask for a name (in game, or on the title / server list after leaving).
@@ -1198,9 +1198,9 @@ public final class RewindRecorder {
 						lastFile = to;
 					}
 				} catch (Exception e) {
-					LOG.warn("Velo Rewind: couldn't name the recording {}", named, e);
+					LOG.warn("QRX_ Rewind: couldn't name the recording {}", named, e);
 				}
-				say("Velo Rewind saved");
+				say("QRX_ Rewind saved");
 				return;
 			}
 			RewindSaveScreen.open(file);
@@ -1238,7 +1238,7 @@ public final class RewindRecorder {
 			resnapshot = false;
 			writer.beginSegment();
 			snapshot();
-			say("Velo Rewind: following you to this server");
+			say("QRX_ Rewind: following you to this server");
 		}
 		if (thumbIn >= 0) {
 			// The library's picture: the world without the HUD - hidden for the frame the screenshot reads.
@@ -1303,7 +1303,7 @@ public final class RewindRecorder {
 					Files.deleteIfExists(tmp);
 				}
 			} catch (Exception e) {
-				LOG.warn("Velo Rewind: no thumbnail", e);
+				LOG.warn("QRX_ Rewind: no thumbnail", e);
 			}
 		});
 	}
@@ -1360,7 +1360,7 @@ public final class RewindRecorder {
 	}
 
 	private static void shot(Minecraft mc, String name) {
-		net.minecraft.client.Screenshot.grab(mc.gameDirectory, name, RewindCompat.renderTarget(mc), 1, msg -> LOG.info("Velo Rewind test shot {}", name));
+		net.minecraft.client.Screenshot.grab(mc.gameDirectory, name, RewindCompat.renderTarget(mc), 1, msg -> LOG.info("QRX_ Rewind test shot {}", name));
 	}
 
 	public static void verify(Path file) {
@@ -1369,7 +1369,7 @@ public final class RewindRecorder {
 		int ticks = 0;
 		int bad = 0;
 		try (RewindReader reader = new RewindReader(file)) {
-			LOG.info("Velo Rewind verify {}: meta {}", file.getFileName(), reader.meta());
+			LOG.info("QRX_ Rewind verify {}: meta {}", file.getFileName(), reader.meta());
 			for (int k = 0; ; k++) {
 				try (RewindReader.Frames f = reader.open("config-" + k + ".bin")) {
 					if (f == null) {
@@ -1394,9 +1394,9 @@ public final class RewindRecorder {
 				}
 			}
 		} catch (Exception e) {
-			LOG.warn("Velo Rewind verify failed", e);
+			LOG.warn("QRX_ Rewind verify failed", e);
 		}
-		LOG.info("Velo Rewind verify: {} frames, {} ticks, {} undecodable, packets {}", frames, ticks, bad, counts);
+		LOG.info("QRX_ Rewind verify: {} frames, {} ticks, {} undecodable, packets {}", frames, ticks, bad, counts);
 	}
 
 	@SuppressWarnings({"unchecked", "rawtypes"})
@@ -1562,7 +1562,7 @@ public final class RewindRecorder {
 				writer.packet(net.minecraft.network.protocol.game.ClientboundSetPlayerTeamPacket.createAddOrModifyPacket(team, true), playProtocol);
 			}
 		} catch (RuntimeException e) {
-			LOG.warn("Velo Rewind: no boss bars / scoreboard in the snapshot", e);
+			LOG.warn("QRX_ Rewind: no boss bars / scoreboard in the snapshot", e);
 		}
 		if (level.isRaining()) {
 			writer.packet(new ClientboundGameEventPacket(ClientboundGameEventPacket.START_RAINING, 0f), playProtocol);
@@ -1570,7 +1570,7 @@ public final class RewindRecorder {
 			writer.packet(new ClientboundGameEventPacket(ClientboundGameEventPacket.THUNDER_LEVEL_CHANGE, level.getThunderLevel(1f)), playProtocol);
 		}
 		writer.snapshotEnd();
-		LOG.info("Velo Rewind snapshot: {} chunks, {} entities in {} ms", chunks, entities, (System.nanoTime() - t0) / 1_000_000);
+		LOG.info("QRX_ Rewind snapshot: {} chunks, {} entities in {} ms", chunks, entities, (System.nanoTime() - t0) / 1_000_000);
 	}
 
 	private static java.lang.reflect.Field bossEventsField;
@@ -1637,7 +1637,7 @@ public final class RewindRecorder {
 			}
 			entriesField.set(packet, entries);
 		} catch (ReflectiveOperationException e) {
-			LOG.warn("Velo Rewind: couldn't write the player list", e);
+			LOG.warn("QRX_ Rewind: couldn't write the player list", e);
 		}
 		return packet;
 	}
@@ -1666,7 +1666,7 @@ public final class RewindRecorder {
 			out.accept(bytes);
 		} catch (Throwable t) {
 			if (FAILED.add(packet.getClass().getName())) {
-				LOG.warn("Velo Rewind can't record {}: {}", packet.getClass().getSimpleName(), t.toString());
+				LOG.warn("QRX_ Rewind can't record {}: {}", packet.getClass().getSimpleName(), t.toString());
 			}
 		} finally {
 			buf.release();

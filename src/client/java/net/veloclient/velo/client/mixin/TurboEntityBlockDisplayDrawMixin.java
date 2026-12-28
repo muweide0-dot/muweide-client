@@ -9,7 +9,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 *///?}
 
 /**
- * Velo GPU block displays, the drawing side: right after vanilla's solid features of the frame; the frame's displays
+ * QRX_ GPU block displays, the drawing side: right after vanilla's solid features of the frame; the frame's displays
  * are dropped when vanilla closes it. 26.2 opens a pass of its own there; 26.3 draws into the pass vanilla's solid
  * features ran in. 26.2 and 26.3 (VeloMixinPlugin).
  */
@@ -56,7 +56,7 @@ public abstract class TurboEntityBlockDisplayDrawMixin {
 		net.veloclient.velo.client.modules.performance.GpuBlockDisplays.draw(submitNodeStorage, pass);
 	}
 
-	// Velo static displays: frozen text displays go where vanilla's text goes: after its text and custom geometry, before its
+	// QRX_ static displays: frozen text displays go where vanilla's text goes: after its text and custom geometry, before its
 	// translucent blocks and items. Those write depth - text drawn after them vanished behind a translucent display.
 	@Inject(method = "executeTranslucent", at = @At(value = "INVOKE",
 			target = "Lnet/minecraft/client/renderer/SubmitNodeStorage;getSubmitsPerOrder()Lit/unimi/dsi/fastutil/ints/Int2ObjectAVLTreeMap;", ordinal = 1), require = 0)

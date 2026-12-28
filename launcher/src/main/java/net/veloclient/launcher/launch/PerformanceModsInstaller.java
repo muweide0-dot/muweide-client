@@ -58,7 +58,7 @@ public final class PerformanceModsInstaller {
 		MODS.put("entityculling", "entityculling");
 		MODS.put("immediatelyfast", "immediatelyfast");
 		MODS.put("modernfix", "modernfix");
-		// Added 2026-11-05 after an A/B on 26.2 (same world, Velo + the mods above): Gnetum spreads HUD drawing over
+		// Added 2026-11-05 after an A/B on 26.2 (same world, QRX_ + the mods above): Gnetum spreads HUD drawing over
 		// frames (Vulkan +24%, OpenGL +9%), Ixeris polls window/input events off the render thread (with Gnetum:
 		// Vulkan +29%, OpenGL +19%). ScalableLux (-4%), Optimized Block Entities and AsyncLogger showed no gain there.
 		MODS.put("gnetum", "gnetum");
@@ -67,8 +67,8 @@ public final class PerformanceModsInstaller {
 		MODS.put("cull-fewer-leaves", "cull-fewer-leaves");
 		// Registers the render thread with Windows' "Games" scheduler class (MMCSS); does nothing elsewhere.
 		MODS.put("windows-priority-boost", "windows-priority-boost");
-		// Added 2026-11-05 after a second 26.2 A/B (Chalet house, Velo + everything above, two rounds each): these five
-		// together loaded cleanly next to Velo and cost nothing (1707 vs 1662 FPS, inside run-to-run noise); their gains
+		// Added 2026-11-05 after a second 26.2 A/B (Chalet house, QRX_ + everything above, two rounds each): these five
+		// together loaded cleanly next to QRX_ and cost nothing (1707 vs 1662 FPS, inside run-to-run noise); their gains
 		// are in places that scene doesn't hit. BadOptimizations: CPU work outside rendering. Better Block Entities:
 		// chests/signs/beds baked into the chunk mesh (needs Sodium). Particle Core: particle culling and batching
 		// (needs Fabric Language Kotlin + Fzzy Config, installed just before it). Krypton: leaner network stack.
@@ -81,11 +81,11 @@ public final class PerformanceModsInstaller {
 		MODS.put("krypton", "krypton");
 		MODS.put("fast-ip-ping", "fastipping");
 		// C2ME (parallel chunk generation) was added here on 2026-11-06 and taken out again the same day: never measured
-		// next to Velo, it only helps singleplayer world generation (nothing on servers, where most players are) and it
-		// is still marked experimental upstream. Only mods that won an A/B against Velo get installed automatically.
-		// Not performance: physics for capes (Velo Client detects it and hands it Velo's capes). Fetched from Modrinth like the rest, never bundled.
+		// next to QRX_, it only helps singleplayer world generation (nothing on servers, where most players are) and it
+		// is still marked experimental upstream. Only mods that won an A/B against QRX_ get installed automatically.
+		// Not performance: physics for capes (QRX_ Client detects it and hands it QRX_'s capes). Fetched from Modrinth like the rest, never bundled.
 		MODS.put("wavey-capes", "waveycapes");
-		// Mod Menu isn't installed any more: Velo's own Mods page lists every mod and opens their settings (2026-11-05).
+		// Mod Menu isn't installed any more: QRX_'s own Mods page lists every mod and opens their settings (2026-11-05).
 	}
 
 	/**
@@ -132,7 +132,7 @@ public final class PerformanceModsInstaller {
 	private static final Map<String, String> CLASHES = Map.of("cull-fewer-leaves", "moreculling", "sarcio", "zirconium",
 			"gnetum", "vulkanmod");
 
-	/** Installed by older launchers, now part of Velo: removed again unless another mod needs them. */
+	/** Installed by older launchers, now part of QRX_: removed again unless another mod needs them. */
 	private static final Map<String, String> RETIRED = Map.of("modmenu", "modmenu", "placeholder-api", "placeholder-api");
 
 	/** Modrinth's project id for Fabric API - always satisfied here. */
@@ -155,15 +155,15 @@ public final class PerformanceModsInstaller {
 		public java.util.Set<String> seen = new java.util.LinkedHashSet<>();
 		/** Opt-in, per profile (profile settings): Distant Horizons for LOD terrain far past the render distance. */
 		public boolean distantHorizons = false;
-		/** The Distant Horizons jar Velo put in the mods folder (null: none of ours), and which game version it's for. */
+		/** The Distant Horizons jar QRX_ put in the mods folder (null: none of ours), and which game version it's for. */
 		public String distantHorizonsFile;
 		public String distantHorizonsGameVersion;
-		/** The C2ME jar Velo installed because the in-game "C2ME (Experimental)" module asked for it, and its game version. */
+		/** The C2ME jar QRX_ installed because the in-game "C2ME (Experimental)" module asked for it, and its game version. */
 		public String c2meFile;
 		public String c2meGameVersion;
 		public String alternateCurrentFile;
 		public String alternateCurrentGameVersion;
-		/** Vulkan on 1.21.11 (GraphicsApi.viaVulkanMod): the VulkanMod jar Velo installed and its game version. */
+		/** Vulkan on 1.21.11 (GraphicsApi.viaVulkanMod): the VulkanMod jar QRX_ installed and its game version. */
 		public String vulkanModFile;
 		public String vulkanModGameVersion;
 		/** Jars set aside (renamed .disabled) because they can't run next to VulkanMod - put back when OpenGL is picked again. */
@@ -261,7 +261,7 @@ public final class PerformanceModsInstaller {
 					Files.deleteIfExists(modsDir.resolve(fileName));
 					Files.deleteIfExists(modsDir.resolve(fileName + ".disabled"));
 					state.installed.remove(retired.getKey());
-					LauncherLog.info("Removed " + fileName + " - Velo's Mods page does what it did");
+					LauncherLog.info("Removed " + fileName + " - QRX_'s Mods page does what it did");
 				}
 			}
 			Set<String> presentModIds = installedModIds(modsDir);
@@ -440,7 +440,7 @@ public final class PerformanceModsInstaller {
 	 * own render API on 26.2+, so it works on Vulkan as well as OpenGL.
 	 *
 	 * <p>On: installs the build for this game version (swapping ours when the profile changed version). Off: removes only
-	 * the jar Velo installed - a Distant Horizons the player added themselves is never touched either way.
+	 * the jar QRX_ installed - a Distant Horizons the player added themselves is never touched either way.
 	 */
 	private static void syncDistantHorizons(State state, Path modsDir, GameVersion version) {
 		try {
@@ -474,7 +474,7 @@ public final class PerformanceModsInstaller {
 	/**
 	 * Vulkan for 1.21.11 (2026-11-28): that version only renders through OpenGL, so picking
 	 * Vulkan in the profile installs VulkanMod and sets aside (renames {@code .disabled}) every mod that can't run next to it -
-	 * Sodium and its add-ons, ImmediatelyFast, Gnetum, Iris... Picking OpenGL again removes Velo's VulkanMod and puts exactly
+	 * Sodium and its add-ons, ImmediatelyFast, Gnetum, Iris... Picking OpenGL again removes QRX_'s VulkanMod and puts exactly
 	 * those files back. True when this launch runs VulkanMod.
 	 */
 	private static boolean syncVulkanMod(String instanceId, State state, Path modsDir, GameVersion version) {
@@ -490,7 +490,7 @@ public final class PerformanceModsInstaller {
 				Files.deleteIfExists(ours);
 				Files.deleteIfExists(modsDir.resolve(state.vulkanModFile + ".disabled"));
 				LauncherLog.info("Removed " + state.vulkanModFile + (stale ? " - the profile now runs another version"
-						: GraphicsApi.ownRenderer(version.id()) ? " - Velo's own Vulkan renderer does it now" : " - back on OpenGL"));
+						: GraphicsApi.ownRenderer(version.id()) ? " - QRX_'s own Vulkan renderer does it now" : " - back on OpenGL"));
 				state.vulkanModFile = null;
 				state.vulkanModGameVersion = null;
 				ours = null;
@@ -555,8 +555,8 @@ public final class PerformanceModsInstaller {
 	/**
 	 * A mod the player opts into from the game (C2ME, Alternate Current): its module writes {@code key=true/false} to
 	 * {@code config/velo-client/experimental-mods.properties} in the profile's game folder; the next launch installs it
-	 * for this version or removes the copy Velo installed. A copy the player added themselves is never touched.
-	 * {@code file}/{@code gameVersion} are what Velo installed so far; {@code store} records the new state.
+	 * for this version or removes the copy QRX_ installed. A copy the player added themselves is never touched.
+	 * {@code file}/{@code gameVersion} are what QRX_ installed so far; {@code store} records the new state.
 	 */
 	private static void syncOptIn(String instanceId, String key, String slug, String modId, String label, Path modsDir, GameVersion version,
 			String file, String gameVersion, java.util.function.BiConsumer<String, String> store) {
@@ -596,8 +596,8 @@ public final class PerformanceModsInstaller {
 	}
 
 	/**
-	 * Velo's starting config for a mod it just installed, only when the player has none yet. Gnetum: no "HUD FPS"
-	 * counter of its own on screen (Velo has its FPS display).
+	 * QRX_'s starting config for a mod it just installed, only when the player has none yet. Gnetum: no "HUD FPS"
+	 * counter of its own on screen (QRX_ has its FPS display).
 	 */
 	private static void writeDefaultConfig(String slug, Path gameDir) {
 		// A full file (Gnetum's own defaults, one value changed): a partial one could leave its other settings unset.

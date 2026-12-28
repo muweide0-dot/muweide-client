@@ -18,7 +18,7 @@ import java.util.List;
 import java.util.Locale;
 
 /**
- * "Server HUD": what a Velo Bridge server places on the HUD - text (coins, rank), bars (boss health, quest progress),
+ * "Server HUD": what a QRX_ Bridge server places on the HUD - text (coins, rank), bars (boss health, quest progress),
  * timers (event countdown) and pictures - as one stack of cards the player moves in the HUD editor. Its settings also
  * hold the player's choices for the other server features: music, cutscenes and sharing the mod list.
  */
@@ -34,7 +34,7 @@ public final class ServerHudModule extends AbstractModule implements HudModule, 
 	private int sampleHeight = 64;
 
 	public ServerHudModule() {
-		super("server-hud", "Server HUD", "Shows what Velo Bridge servers put on your HUD (quests, timers, boss bars). Also: server music, cutscenes, mod list sharing.",
+		super("server-hud", "Server HUD", "Shows what QRX_ Bridge servers put on your HUD (quests, timers, boss bars). Also: server music, cutscenes, mod list sharing.",
 				ModuleCategory.HUD, SafetyTag.ALWAYS_SAFE, false);
 		instance = this;
 	}
@@ -47,7 +47,7 @@ public final class ServerHudModule extends AbstractModule implements HudModule, 
 		return instance == null || instance.cutscenes;
 	}
 
-	/** Servers with Velo Bridge see your mod list (for their mod hints and logs) unless you switch it off. */
+	/** Servers with QRX_ Bridge see your mod list (for their mod hints and logs) unless you switch it off. */
 	static boolean shareMods() {
 		return instance == null || instance.shareMods;
 	}

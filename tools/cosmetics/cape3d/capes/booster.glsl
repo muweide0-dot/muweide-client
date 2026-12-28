@@ -1,4 +1,4 @@
-// Booster (for Discord server boosters) - the Velo logo cut with hard chamfers, its edges glowing pink to violet;
+// Booster (for Discord server boosters) - the QRX_ logo cut with hard chamfers, its edges glowing pink to violet;
 // below it a brilliant-cut gem turning one facet per loop, sparkles rising round it, a dark plum background.
 
 const vec2 LOGO_C = vec2(0.0, 0.8);

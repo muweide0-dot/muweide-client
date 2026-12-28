@@ -63,7 +63,7 @@ final class StoreThumbs {
 				try (java.io.InputStream in = Files.newInputStream(file)) {
 					thumb.image = ImageIO.read(in);
 				} catch (Exception e) {
-					VeloLegacy.LOGGER.debug("Velo Store: preview {} unreadable", sha, e);
+					VeloLegacy.LOGGER.debug("QRX_ Store: preview {} unreadable", sha, e);
 				}
 			});
 		}

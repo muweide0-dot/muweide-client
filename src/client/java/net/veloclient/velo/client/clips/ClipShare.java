@@ -18,8 +18,8 @@ import java.util.function.Consumer;
 
 /**
  * Clip share links, for everyone: squeezes a clip down hard on your PC first ({@link ProClipRecorder#compressForSharing}:
- * AV1 + Opus - free players at 720p30 and at most the last minute, Velo+ at up to 1080p60 and the last 2 minutes), uploads it
- * to the Velo server and hands back {@code https://velo-client.com/c/<id>}, which plays in any browser and embeds in Discord.
+ * AV1 + Opus - free players at 720p30 and at most the last minute, QRX_+ at up to 1080p60 and the last 2 minutes), uploads it
+ * to the QRX_ server and hands back {@code https://qrx.invalid/c/<id>}, which plays in any browser and embeds in Discord.
  * The link is kept in the clip's sidecar, so sharing it again just copies it.
  */
 public final class ClipShare {
@@ -136,7 +136,7 @@ public final class ClipShare {
 		String base = VeloServerClient.serverBaseUrl();
 		String token = VeloServerClient.sessionToken();
 		if (base == null || token == null) {
-			throw new IllegalStateException("Not connected to the Velo Network yet");
+			throw new IllegalStateException("Not connected to the QRX_ Network yet");
 		}
 		return HttpRequest.newBuilder(URI.create(base + path)).timeout(Duration.ofMinutes(15)).header("Authorization", "Bearer " + token);
 	}

@@ -35,7 +35,7 @@ public final class ModModule extends LegacyModule {
 		this.modId = modId;
 	}
 
-	/** The mods in the mods folder, Velo's own parts and libraries left out. Read once per game start. */
+	/** The mods in the mods folder, QRX_'s own parts and libraries left out. Read once per game start. */
 	public static List<LegacyModule> list() {
 		if (mods != null) {
 			return mods;
@@ -104,7 +104,7 @@ public final class ModModule extends LegacyModule {
 		}
 	}
 
-	/** The jars the launcher installs itself (the renderer and speed mods): part of Velo, not the player's to switch. */
+	/** The jars the launcher installs itself (the renderer and speed mods): part of QRX_, not the player's to switch. */
 	private static java.util.Set<String> managed() {
 		java.util.Set<String> out = new java.util.HashSet<>();
 		try (var in = Files.newBufferedReader(FabricLoader.getInstance().getGameDir().resolve("velo-performance-mods.json"))) {
@@ -129,7 +129,7 @@ public final class ModModule extends LegacyModule {
 			enabled = on;
 		} catch (Exception e) {
 			// Windows keeps a running game's jars locked: the switch stays (the launcher can do it with the game closed)
-			net.veloclient.legacy.VeloLegacy.LOGGER.warn("Velo: couldn't switch {}", jar.getFileName(), e);
+			net.veloclient.legacy.VeloLegacy.LOGGER.warn("QRX_: couldn't switch {}", jar.getFileName(), e);
 		}
 	}
 
@@ -155,7 +155,7 @@ public final class ModModule extends LegacyModule {
 								Minecraft.getInstance().openScreen(s);
 							}
 						} catch (Exception e) {
-							net.veloclient.legacy.VeloLegacy.LOGGER.warn("Velo: couldn't open {}'s settings", modId, e);
+							net.veloclient.legacy.VeloLegacy.LOGGER.warn("QRX_: couldn't open {}'s settings", modId, e);
 						}
 					});
 				}

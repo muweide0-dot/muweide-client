@@ -15,8 +15,8 @@ import org.spongepowered.asm.mixin.Unique;
 //?}
 
 /**
- * Velo Turbo - GPU particles: the frame's particle quads are built by the graphics card. See
- * {@code GpuParticles}; whenever it declines, the game's own path (with Velo's direct write) runs unchanged.
+ * QRX_ Turbo - GPU particles: the frame's particle quads are built by the graphics card. See
+ * {@code GpuParticles}; whenever it declines, the game's own path (with QRX_'s direct write) runs unchanged.
  */
 //? if >=1.21.9 && <26.1 {
 @Mixin(BillboardParticleSubmittable.class)

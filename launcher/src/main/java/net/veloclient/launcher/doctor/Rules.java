@@ -23,7 +23,7 @@ import java.util.Set;
  */
 final class Rules {
 
-	/** Fabric API and its modules are put in by the launcher for every profile; Velo's own jars too. */
+	/** Fabric API and its modules are put in by the launcher for every profile; QRX_'s own jars too. */
 	private static boolean managed(String id) {
 		return id.equals("fabric") || id.equals("fabric-api") || id.startsWith("fabric-") && !id.equals("fabric-language-kotlin")
 				|| id.equals("velo-client") || id.equals("velo-addons");
@@ -61,10 +61,10 @@ final class Rules {
 						"It isn't a readable mod file (a download that broke off, most likely). The game can't start with it.",
 						fix("Remove it", "Moved to the profile's backups", new Action.Remove(mod.file(), file))));
 				case FORGE, NEOFORGE -> issues.add(issue("wrong-loader:" + file, Severity.CRASH, file + " is a " + (mod.problem() == ModScanner.Problem.FORGE ? "Forge" : "NeoForge") + " mod",
-						"Velo profiles run Fabric - this mod needs a different loader and stops the game from starting. Look for its Fabric version on Modrinth.",
+						"QRX_ profiles run Fabric - this mod needs a different loader and stops the game from starting. Look for its Fabric version on Modrinth.",
 						fix("Turn it off", null, new Action.Disable(mod.file(), file)), fix("Remove it", null, new Action.Remove(mod.file(), file))));
 				case QUILT_ONLY -> issues.add(issue("wrong-loader:" + file, Severity.CRASH, file + " only works on Quilt",
-						"Velo profiles run Fabric. This mod needs Quilt and stops the game from starting.",
+						"QRX_ profiles run Fabric. This mod needs Quilt and stops the game from starting.",
 						fix("Turn it off", null, new Action.Disable(mod.file(), file))));
 				case NO_METADATA -> issues.add(issue("not-a-mod:" + file, Severity.TIP, file + " isn't a Fabric mod",
 						"Fabric ignores it, so it does nothing here.", fix("Turn it off", null, new Action.Disable(mod.file(), file))));
@@ -137,7 +137,7 @@ final class Rules {
 								"Minecraft " + s.instance().mcVersion() + " runs on Java " + s.javaMajor() + ".",
 								fix("Update " + name, null, new Action.Update(mod.file(), name, mod.id(), true)), off(mod)));
 						case "fabricloader", "fabric-loader" -> issues.add(issue("wrong-loader-version:" + mod.id(), Severity.CRASH,
-								name + " needs Fabric Loader " + want, "Velo uses Fabric Loader " + s.loaderVersion() + " - this version of the mod expects another one.",
+								name + " needs Fabric Loader " + want, "QRX_ uses Fabric Loader " + s.loaderVersion() + " - this version of the mod expects another one.",
 								fix("Update " + name, null, new Action.Update(mod.file(), name, mod.id(), true)), off(mod)));
 						default -> {
 							ModScanner.ModInfo depMod = s.enabledById(id);
@@ -182,18 +182,18 @@ final class Rules {
 			}
 			String builtin = VeloBuiltins.featureFor(mod.id(), mod.name());
 			if (builtin != null) {
-				issues.add(issue("velo-has:" + mod.id(), Severity.TIP, "Velo already has " + builtin,
-						name + " does what Velo's " + builtin + " already does - running both can double up or clash.", off(mod)));
+				issues.add(issue("velo-has:" + mod.id(), Severity.TIP, "QRX_ already has " + builtin,
+						name + " does what QRX_'s " + builtin + " already does - running both can double up or clash.", off(mod)));
 			}
 		}
 
-		// Mods that draw their own capes over everyone's: the player's Velo cloak (store, Discord reward, imported) never
-		// shows (bug report 2026-11-20: Cosmetica hid an imported cloak and Velo Neon).
+		// Mods that draw their own capes over everyone's: the player's QRX_ cloak (store, Discord reward, imported) never
+		// shows (bug report 2026-11-20: Cosmetica hid an imported cloak and QRX_ Neon).
 		for (String[] capes : CAPE_OVERRIDERS) {
 			ModScanner.ModInfo mod = s.enabledById(capes[0]);
 			if (mod != null) {
-				issues.add(issue("cape-override:" + capes[0], Severity.PROBLEM, mod.displayName() + " hides your Velo cloak",
-						mod.displayName() + " " + capes[1] + " - your Velo cloak (and everyone else's) doesn't show while it's on.", off(mod)));
+				issues.add(issue("cape-override:" + capes[0], Severity.PROBLEM, mod.displayName() + " hides your QRX_ cloak",
+						mod.displayName() + " " + capes[1] + " - your QRX_ cloak (and everyone else's) doesn't show while it's on.", off(mod)));
 			}
 		}
 
@@ -237,7 +237,7 @@ final class Rules {
 			if (s.ramMaxMb() < 2048 && modCount > 30) {
 				issues.add(issue("memory-low", Severity.PROBLEM, "Not enough memory for " + modCount + " mods",
 						"Only " + s.ramMaxMb() + " MB is set - big mod lists run out and crash.",
-						fix("Use automatic memory", "Velo picks the right amount for your PC and mods", new Action.SetMemory(0))));
+						fix("Use automatic memory", "QRX_ picks the right amount for your PC and mods", new Action.SetMemory(0))));
 			} else if (physicalMb > 0 && s.ramMaxMb() > physicalMb * 0.8) {
 				issues.add(issue("memory-high", Severity.PROBLEM, "Memory is set higher than your PC can give",
 						s.ramMaxMb() + " MB of " + physicalMb + " MB - the system starts swapping and the game stutters or crashes.",

@@ -86,7 +86,7 @@ public final class StoreItemDetailView {
 		return ItemPage.build(host::goBack, host::openCoins, stage, null,
 				host.session() == null ? null : "Drag to rotate  ·  scroll to zoom",
 				"#5aa9ff", "Cloaks", StoreTiles.Rarity.of(item.id(), price), item.name(), item.description(),
-				List.of("Animated, with real cloth physics in-game", "Seen by every Velo Client player", "Works with elytra and wings"), null, purchase);
+				List.of("Animated, with real cloth physics in-game", "Seen by every QRX_ Client player", "Works with elytra and wings"), null, purchase);
 	}
 
 	/** {@link StorePurchase#buy} imports the cape under a fresh library id (not the catalog item's own id), so equipping the just-bought item has to look that library entry back up by name. */

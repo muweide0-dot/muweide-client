@@ -12,7 +12,7 @@ import org.joml.Vector3f;
  * Draws equipped 3D wings on players, Lunar-style: attached to the body (so they follow sneaking
  * and turning), drawn together with any cape (they sit just outside it), animated by
  * {@link WingAnimator} from how the player moves. Your own wings show for you; other players' show
- * when they run Velo Client on the same Velo Network server (their choice comes with the online
+ * when they run QRX_ Client on the same QRX_ Network server (their choice comes with the online
  * list). Hidden while an elytra is worn.
  *
  * <p>Each triangle goes out as a quad with its last corner repeated, since the entity render types

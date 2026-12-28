@@ -16,7 +16,7 @@ import java.util.List;
 /**
  * The pause menu's quick toggles: your favourite modules (pinned, a few useful ones to start with) and the ones
  * you switched most recently. Saved in {@code quick-toggles.json}; toggling saves the active profile like the
- * Velo menu does.
+ * QRX_ menu does.
  */
 public final class QuickToggles {
 
@@ -104,7 +104,7 @@ public final class QuickToggles {
 		save();
 	}
 
-	/** Remembers a module someone just switched (from any Velo menu). */
+	/** Remembers a module someone just switched (from any QRX_ menu). */
 	public static void touch(String id) {
 		data().recent.remove(id);
 		data().recent.add(0, id);

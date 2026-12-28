@@ -189,7 +189,7 @@ final class ReportService {
 		}
 		Message m = new Message();
 		m.from = "team";
-		m.name = teamName == null || teamName.isBlank() ? "Velo team" : clip(teamName, 32);
+		m.name = teamName == null || teamName.isBlank() ? "QRX_ team" : clip(teamName, 32);
 		m.text = clean;
 		m.at = System.currentTimeMillis();
 		report.thread.add(m);
@@ -372,7 +372,7 @@ final class ReportService {
 	}
 
 	private static Summary summary(Report r) {
-		String version = r.system == null ? null : r.system.get("Velo Client");
+		String version = r.system == null ? null : r.system.get("QRX_ Client");
 		String minecraft = r.system == null ? null : r.system.get("Minecraft");
 		String message = r.message == null ? "" : r.message.length() > 160 ? r.message.substring(0, 160) + "..." : r.message;
 		String[] signature = signature(r);
@@ -437,14 +437,14 @@ final class ReportService {
 
 	/**
 	 * A game that froze and was closed (exit -805306369) has no crash report, and its log's last exception is some
-	 * harmless ERROR from earlier (pack metadata, a font file) - that grouped one freeze under many titles (VELO-267,
-	 * 273, 275). When the Velo freeze watchdog's dump comes after every exception, group by the render thread's frames.
+	 * harmless ERROR from earlier (pack metadata, a font file) - that grouped one freeze under many titles (QRX_-267,
+	 * 273, 275). When the QRX_ freeze watchdog's dump comes after every exception, group by the render thread's frames.
 	 */
 	static String[] freezeSignature(String log) {
 		if (log == null) {
 			return null;
 		}
-		int dump = log.lastIndexOf("Velo freeze watchdog:");
+		int dump = log.lastIndexOf("QRX_ freeze watchdog:");
 		if (dump < 0) {
 			return null;
 		}

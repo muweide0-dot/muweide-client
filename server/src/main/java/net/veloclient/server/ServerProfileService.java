@@ -21,7 +21,7 @@ import java.util.UUID;
 /**
  * Mod rules for known servers, set by the owner in the owner panel ({@code data/server-profiles.json}): which mods a
  * server recommends and which it doesn't allow, matched by address. Launchers download them and only WARN - players
- * can always start anyway and hide the warning per server (false positives happen). Servers running the Velo plugin
+ * can always start anyway and hide the warning per server (false positives happen). Servers running the QRX_ plugin
  * send their own rules instead; these are for the ones that don't.
  */
 final class ServerProfileService {
@@ -155,7 +155,7 @@ final class ServerProfileService {
 
 	private static void admin(HttpServer server, String adminToken, String path, String method, Handler handler) {
 		server.createContext(path, exchange -> VeloServerApp.handle(exchange, method, ex -> {
-			String header = ex.getRequestHeaders().getFirst("X-Velo-Admin-Token");
+			String header = ex.getRequestHeaders().getFirst("X-QRX_-Admin-Token");
 			if (adminToken == null || header == null || !java.security.MessageDigest.isEqual(
 					adminToken.getBytes(StandardCharsets.UTF_8), header.getBytes(StandardCharsets.UTF_8))) {
 				JsonHttp.writeError(ex, 403, "Forbidden");

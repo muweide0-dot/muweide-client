@@ -120,7 +120,7 @@ public final class BetterF3Module extends AbstractModule implements Configurable
 	private static boolean gWasDown;
 
 	/**
-	 * F3+B / F3+G also toggle Velo's own Hitbox Visualizer / Chunk Borders modules (vanilla still
+	 * F3+B / F3+G also toggle QRX_'s own Hitbox Visualizer / Chunk Borders modules (vanilla still
 	 * handles its own toggles), so the familiar shortcuts work for the nicer overlays. Every tick.
 	 */
 	public static void tickShortcuts() {
@@ -144,7 +144,7 @@ public final class BetterF3Module extends AbstractModule implements Configurable
 		net.veloclient.velo.module.ModuleRegistry.get(id).ifPresent(m -> m.setEnabled(!m.isEnabled()));
 	}
 
-	/** Whether F3+B / F3+G should also toggle Velo's Hitbox Visualizer / Chunk Borders modules. */
+	/** Whether F3+B / F3+G should also toggle QRX_'s Hitbox Visualizer / Chunk Borders modules. */
 	public boolean linkShortcuts() {
 		return isEnabled() && linkShortcuts;
 	}
@@ -223,7 +223,7 @@ public final class BetterF3Module extends AbstractModule implements Configurable
 				rows = systemRows();
 			} else {
 				MinecraftClient client = MinecraftClient.getInstance();
-				title = "Velo F3";
+				title = "QRX_ F3";
 				subtitle = net.fabricmc.loader.api.FabricLoader.getInstance().getModContainer("minecraft")
 						.map(c -> c.getMetadata().getVersion().getFriendlyString()).orElse("");
 				rows = WorldInfo.inWorld() ? gameRows(client) : List.<String[]>of(new String[] {"", "Join a world for more"});
@@ -242,7 +242,7 @@ public final class BetterF3Module extends AbstractModule implements Configurable
 
 		@Override
 		public int width() {
-			// Measured in the HUD font the panel is drawn with (the HUD editor itself uses the Velo UI font).
+			// Measured in the HUD font the panel is drawn with (the HUD editor itself uses the QRX_ UI font).
 			net.veloclient.velo.client.gui.VeloFonts.beginHud();
 			try {
 				return panelWidth(title, subtitle, rows);
@@ -439,7 +439,7 @@ public final class BetterF3Module extends AbstractModule implements Configurable
 				v -> Math.round(v * 100) + "%"));
 		fields.add(new ConfigField.ToggleField("Vanilla Style: Line Backgrounds", () -> lineBackground, v -> lineBackground = v));
 		fields.add(new ConfigField.HeaderField("Shortcuts"));
-		fields.add(new ConfigField.ToggleField("F3+B / F3+G Also Toggle Velo Hitboxes & Chunk Borders", () -> linkShortcuts, v -> linkShortcuts = v));
+		fields.add(new ConfigField.ToggleField("F3+B / F3+G Also Toggle QRX_ Hitboxes & Chunk Borders", () -> linkShortcuts, v -> linkShortcuts = v));
 		fields.add(new ConfigField.HeaderField("Rows"));
 		for (String[] row : ROWS) {
 			String id = row[0];

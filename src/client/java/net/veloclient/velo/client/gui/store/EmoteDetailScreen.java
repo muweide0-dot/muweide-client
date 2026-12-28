@@ -17,7 +17,7 @@ import net.veloclient.velo.client.network.StoreClient;
 import java.util.List;
 
 /**
- * One emote: you doing it in 3D on a loop (with its sounds and particles), the price and Buy (Velo Coins) - and once
+ * One emote: you doing it in 3D on a loop (with its sounds and particles), the price and Buy (QRX_ Coins) - and once
  * it's yours, which wheel slot it sits in (1-8) and "Play now".
  */
 public final class EmoteDetailScreen extends net.veloclient.velo.client.gui.window.VeloPopup {
@@ -89,7 +89,7 @@ public final class EmoteDetailScreen extends net.veloclient.velo.client.gui.wind
 			return;
 		}
 		if (!StoreClient.connected()) {
-			status = "Connect to Velo Network first (in a world with a Microsoft account)";
+			status = "Connect to QRX_ Network first (in a world with a Microsoft account)";
 			return;
 		}
 		busy = true;

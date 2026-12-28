@@ -29,7 +29,7 @@ public final class SharpFrame {
 	private static int texH;
 	/**
 	 * VulkanMod (1.21.x Vulkan, launcher toggle): it replaces the framebuffers this copies from, and the copies came back
-	 * stale every other frame - every Velo menu's background flickered (owner, 2026-11-28). No copies there: menus draw
+	 * stale every other frame - every QRX_ menu's background flickered (owner, 2026-11-28). No copies there: menus draw
 	 * live with the real blur every frame.
 	 */
 	private static final boolean VULKANMOD = net.fabricmc.loader.api.FabricLoader.getInstance().isModLoaded("vulkanmod");
@@ -184,13 +184,13 @@ public final class SharpFrame {
 			int w = main.getWidth(0);
 			int h = main.getHeight(0);
 			if (tex == null || w != texW || h != texH) {
-				var gpu = com.mojang.blaze3d.systems.RenderSystem.getDevice().createTexture(() -> "Velo glass sharp frame",
+				var gpu = com.mojang.blaze3d.systems.RenderSystem.getDevice().createTexture(() -> "QRX_ glass sharp frame",
 						GpuTexture.USAGE_COPY_DST | GpuTexture.USAGE_TEXTURE_BINDING,
 						main.getFormat(), w, h, 1, 1);
 				Tex made = new Tex(gpu);
 				MinecraftClient.getInstance().getTextureManager().registerTexture(ID, made);
 				tex = made;
-				var gpu2 = com.mojang.blaze3d.systems.RenderSystem.getDevice().createTexture(() -> "Velo glass blurred frame",
+				var gpu2 = com.mojang.blaze3d.systems.RenderSystem.getDevice().createTexture(() -> "QRX_ glass blurred frame",
 						GpuTexture.USAGE_COPY_DST | GpuTexture.USAGE_TEXTURE_BINDING,
 						main.getFormat(), w, h, 1, 1);
 				Tex made2 = new Tex(gpu2);
@@ -228,7 +228,7 @@ public final class SharpFrame {
 		int w = main.getWidth(0);
 		int h = main.getHeight(0);
 		if (hudTex == null || w != hudW || h != hudH) {
-			var gpu = com.mojang.blaze3d.systems.RenderSystem.getDevice().createTexture(() -> "Velo HUD frost",
+			var gpu = com.mojang.blaze3d.systems.RenderSystem.getDevice().createTexture(() -> "QRX_ HUD frost",
 					GpuTexture.USAGE_COPY_DST | GpuTexture.USAGE_TEXTURE_BINDING, main.getFormat(), w, h, 1, 1);
 			Tex made = new Tex(gpu);
 			MinecraftClient.getInstance().getTextureManager().registerTexture(HUD_ID, made);
@@ -556,13 +556,13 @@ public final class SharpFrame {
 		// frame pixels per gui pixel: exactly the GUI scale. The rounded-up gui size doesn't divide the frame evenly when the
 		// window isn't a multiple of the scale (1009 px tall at scale 4 = 253 gui px -> 3.988): the copy came out stretched
 		// by up to 3 px, and every other frame (live game / copy, the blur pacer) the game behind the menu jumped up and
-		// down - "shaking", "seizure" (VELO-214, VELO-217)
+		// down - "shaking", "seizure" (QRX_-214, QRX_-217)
 		// ... but only when the copy really is the window's size: with display scaling (Wayland/Windows 150 %) or another
 		// render size the frame isn't GUI-scale x gui size, and sampling at the GUI scale ran past its edges - stretched
-		// stripes right and below every Velo window (reported twice 2026-11-28). The reported framebuffer size isn't
+		// stripes right and below every QRX_ window (reported twice 2026-11-28). The reported framebuffer size isn't
 		// trustworthy there, so the copy is checked against the gui size itself: the gui size is the frame size / scale,
 		// rounded up, so a window-sized copy lies in ((gui - 1) * scale, gui * scale]. Anything else: plain ratio.
-		// Velo windows draw denser than the GUI scale (DenseGui): there one unit is effectiveScale() frame pixels - using the
+		// QRX_ windows draw denser than the GUI scale (DenseGui): there one unit is effectiveScale() frame pixels - using the
 		// GUI scale ran past the frame's edges (the stripes)
 		float scale = net.veloclient.velo.client.gui.window.DenseGui.active() ? net.veloclient.velo.client.gui.window.DenseGui.effectiveScale()
 				: net.veloclient.velo.client.util.ClientCompat.guiScale();

@@ -5,7 +5,7 @@ import net.veloclient.velo.client.theme.Theme;
 import net.veloclient.velo.client.theme.ThemeManager;
 
 /**
- * Design tokens shared by every Velo widget, all derived from the active {@link Theme} so custom
+ * Design tokens shared by every QRX_ widget, all derived from the active {@link Theme} so custom
  * themes keep working: layered surfaces (window, card, raised), hairline borders, accent tints,
  * and the press/hover motion helpers. Keeping them in one place is what makes the menus read as
  * one consistent design instead of each widget picking its own grays.
@@ -40,7 +40,7 @@ public final class VeloStyle {
 		return 0xFF151618;
 	}
 
-	/** Classic: the red of the theme (Velo red by default) - toggles, the selected pill, the Edit HUD card. */
+	/** Classic: the red of the theme (QRX_ red by default) - toggles, the selected pill, the Edit HUD card. */
 	public static int classicAccent() {
 		return theme().accentStart() | 0xFF000000;
 	}

@@ -17,7 +17,7 @@ import java.util.Map;
 import java.util.WeakHashMap;
 
 /**
- * The Velo look for vanilla buttons and the title and pause screens. The vanilla widgets stay (ids, click handling and
+ * The QRX_ look for vanilla buttons and the title and pause screens. The vanilla widgets stay (ids, click handling and
  * buttons added by other mods keep working); only where they sit and how they are drawn changes.
  */
 public final class VeloStyle {

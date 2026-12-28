@@ -9,7 +9,7 @@ import java.util.List;
 import java.util.Locale;
 
 /**
- * The Velo Browser's start page, built here and handed to Chromium as a data: URL (no request leaves the PC for it):
+ * The QRX_ Browser's start page, built here and handed to Chromium as a data: URL (no request leaves the PC for it):
  * a search box (Google), shortcut tiles (letters on brand colours - no favicon lookups) and the background the player
  * picked. One grid that reflows from a tiny window to fullscreen.
  */
@@ -32,7 +32,7 @@ public final class StartPage {
 			new Shortcut("Wiki", "https://minecraft.wiki", "#3C8527"));
 
 	/** Background presets (CSS); "picture" uses the player's own file. */
-	public static final List<String> BACKGROUNDS = List.of("Velo", "Midnight", "Sunset", "Ocean", "Forest", "Plain", "Picture");
+	public static final List<String> BACKGROUNDS = List.of("QRX_", "Midnight", "Sunset", "Ocean", "Forest", "Plain", "Picture");
 
 	private StartPage() {
 	}
@@ -127,13 +127,13 @@ public final class StartPage {
 				.p{font-size:clamp(10px,1.1vw,12px);opacity:.62;text-align:center;max-width:520px;line-height:1.5}
 				@media (max-height:260px){h1,.p{display:none}}
 				</style></head><body><div class=w>
-				<h1>Velo <b>Browser</b></h1>
+				<h1>QRX_ <b>Browser</b></h1>
 				<form action="https://www.google.com/search" onsubmit="return go(this)"><input name=q placeholder="Search Google or type an address" autofocus autocomplete=off><button type=submit aria-label=Search><svg viewBox="0 0 24 24" fill=none stroke=currentColor stroke-width=2.6 stroke-linecap=round><circle cx=10.5 cy=10.5 r=6.5 /><path d="M15.5 15.5 21 21"/></svg></button></form>
 				<script>function go(f){var v=f.q.value.trim();if(!v)return false;
 				if(/^[a-z]+:\\/\\//i.test(v)){location.href=v;return false}
 				if(!/\\s/.test(v)&&/^[\\w-]+(\\.[\\w-]+)+(:\\d+)?(\\/.*)?$/.test(v)){location.href="https://"+v;return false}return true}</script>
 				<div class=g>%s</div>
-				<div class=p>Private: Velo saves nothing - no history, no cookies, no logins, no cache. Close the game and it's all gone.</div>
+				<div class=p>Private: QRX_ saves nothing - no history, no cookies, no logins, no cache. Close the game and it's all gone.</div>
 				</div></body></html>
 				""".formatted(css(background, picture), String.join("", tiles));
 	}

@@ -1,11 +1,11 @@
-// Sodium's globals plus Velo Shaders' data in the slot's spare tail (VeloShadersSodiumMixin, offset 192; 200 from Sodium 0.9.4).
+// Sodium's globals plus QRX_ Shaders' data in the slot's spare tail (VeloShadersSodiumMixin, offset 192; 200 from Sodium 0.9.4).
 layout(std140) uniform u_Globals {
     mat4 u_ProjectionMatrix;
     mat4 u_ModelViewMatrix;
 
     vec4 u_FogColor;
 #ifndef USE_FOG
-    vec3 u_CameraOffset; // Sodium 0.9.4+, the first without USE_FOG: Velo's data below starts at offset 200
+    vec3 u_CameraOffset; // Sodium 0.9.4+, the first without USE_FOG: QRX_'s data below starts at offset 200
 #endif
     vec2 u_EnvironmentFog;
     vec2 u_RenderFog;

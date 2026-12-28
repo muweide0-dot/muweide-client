@@ -17,27 +17,27 @@ import java.util.Set;
 import java.util.UUID;
 
 /**
- * The Velo Client team and what they can do. Staff levels come from the Discord bot (whoever holds a staff role and linked their
+ * The QRX_ Client team and what they can do. Staff levels come from the Discord bot (whoever holds a staff role and linked their
  * account; owners always count as admins):
  * <ul>
- *   <li><b>helper</b> - on the team: the staff cape and Velo+, no moderation tools;</li>
+ *   <li><b>helper</b> - on the team: the staff cape and QRX_+, no moderation tools;</li>
  *   <li><b>mod</b> and up - look players up and censor a custom cape (it's removed and that exact image can't be used again);</li>
  *   <li><b>admin</b> and up - ban a player from online services (friends &amp; messages, custom capes, parties) for a while or for good,
  *   and review the chat reports players send;</li>
  *   <li><b>manager</b> (and the owner) - everything, plus every punishment on record and the team itself: change levels, add and
  *   remove staff (through their Discord roles), reset someone's staff panel sign-in.</li>
  * </ul>
- * Staff have Velo+ and the Velo Staff cape for as long as they're staff. Reports carry up to 25 recent messages only when the
+ * Staff have QRX_+ and the QRX_ Staff cape for as long as they're staff. Reports carry up to 25 recent messages only when the
  * reporter ticked that box. Everything persists in {@code staff.json}.
  */
 final class StaffService {
 
-	/** On the team (staff cape, Velo+) without any moderation tools. */
+	/** On the team (staff cape, QRX_+) without any moderation tools. */
 	static final String HELPER = "helper";
 	static final String MOD = "mod";
 	static final String ADMIN = "admin";
 	static final String MANAGER = "manager";
-	/** "network" locks the account out of the whole Velo Network (sign-in refused), the others one feature each. */
+	/** "network" locks the account out of the whole QRX_ Network (sign-in refused), the others one feature each. */
 	static final Set<String> SERVICES = Set.of("friends", "capes", "parties", "network", "voice");
 	static final Set<String> CATEGORIES = Set.of("spam", "scam", "insult", "harassment", "inappropriate", "other");
 	static final String STAFF_CAPE = "cape_velo_staff";
@@ -228,7 +228,7 @@ final class StaffService {
 				ban.services.add(s);
 			}
 		}
-		ban.reason = reason == null || reason.isBlank() ? "Breaking the Velo Client rules" : reason.strip();
+		ban.reason = reason == null || reason.isBlank() ? "Breaking the QRX_ Client rules" : reason.strip();
 		ban.by = by;
 		ban.at = System.currentTimeMillis();
 		ban.until = days > 0 ? ban.at + days * 86_400_000L : 0;
@@ -253,7 +253,7 @@ final class StaffService {
 			String what = switch (service) {
 				case "friends" -> "the friends system";
 				case "capes" -> "custom cloaks";
-				case "network" -> "the Velo Network";
+				case "network" -> "the QRX_ Network";
 				case "voice" -> "voice chat";
 				default -> "parties";
 			};

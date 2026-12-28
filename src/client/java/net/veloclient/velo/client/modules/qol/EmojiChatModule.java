@@ -10,7 +10,7 @@ import java.util.List;
 
 /**
  * Emoji in chat, like Discord: emoji show as colour pictures (Twemoji), {@code :shortcodes:} turn into emoji when you
- * send them (so everyone sees a real emoji, Velo or not), and typing {@code :na} lists matching emoji - Tab picks one.
+ * send them (so everyone sees a real emoji, QRX_ or not), and typing {@code :na} lists matching emoji - Tab picks one.
  * See util/EmojiData, util/EmojiStyler, EmojiChatMixin, EmojiSendMixin, EmojiSuggestMixin.
  */
 public final class EmojiChatModule extends AbstractModule implements Configurable {

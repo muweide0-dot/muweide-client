@@ -35,7 +35,7 @@ import org.joml.Matrix4f;
 
 /**
  * The pack's {@code shadow} program in a shadow pass of its own: Sodium's solid and cut-out chunk meshes are drawn once
- * more (same path as Velo Shaders' sun shadow map, {@code VeloShadowSodiumMixin}) with the pack's program and the pack's
+ * more (same path as QRX_ Shaders' sun shadow map, {@code VeloShadowSodiumMixin}) with the pack's program and the pack's
  * shadow matrices into {@code shadowtex0} (depth, GL convention 0 near .. 1 far) and {@code shadowcolor0/1}. The pack's
  * screen passes and terrain programs then sample real shadows instead of "lit everywhere".
  */
@@ -109,10 +109,10 @@ final class PackShadow {
 		}
 		GpuDevice device = RenderSystem.getDevice();
 		int usage = GpuTexture.USAGE_TEXTURE_BINDING | GpuTexture.USAGE_RENDER_ATTACHMENT | GpuTexture.USAGE_COPY_DST;
-		depth = device.createTexture("Velo shader pack shadowtex", usage, GpuFormat.D32_FLOAT, size, size, 1, 1);
+		depth = device.createTexture("QRX_ shader pack shadowtex", usage, GpuFormat.D32_FLOAT, size, size, 1, 1);
 		depthView = device.createTextureView(depth);
 		for (int i = 0; i < 2; i++) {
-			color[i] = device.createTexture("Velo shader pack shadowcolor" + i, usage, colorFormats[i], size, size, 1, 1);
+			color[i] = device.createTexture("QRX_ shader pack shadowcolor" + i, usage, colorFormats[i], size, size, 1, 1);
 			colorView[i] = device.createTextureView(color[i]);
 		}
 	}
@@ -153,7 +153,7 @@ final class PackShadow {
 	}
 
 	RenderPass openPass(CommandEncoder encoder) {
-		PackGpu.Desc d = PackGpu.desc(() -> "Velo shader pack shadow");
+		PackGpu.Desc d = PackGpu.desc(() -> "QRX_ shader pack shadow");
 		int[] outs = outputs();
 		for (int b : outs) {
 			d.withColorAttachment(colorView[b]);
@@ -293,8 +293,8 @@ final class PackShadow {
 		}
 		if (ubo == null) {
 			int sizeBytes = Math.max(16, Std140.roundUp(program.uniformBlockSize(), 16));
-			ubo = new MappableRingBuffer(() -> "Velo shader pack shadow", GpuBuffer.USAGE_UNIFORM | GpuBuffer.USAGE_MAP_WRITE, sizeBytes);
-			extra = new MappableRingBuffer(() -> "Velo shader pack shadow extra", GpuBuffer.USAGE_UNIFORM | GpuBuffer.USAGE_MAP_WRITE, 80);
+			ubo = new MappableRingBuffer(() -> "QRX_ shader pack shadow", GpuBuffer.USAGE_UNIFORM | GpuBuffer.USAGE_MAP_WRITE, sizeBytes);
+			extra = new MappableRingBuffer(() -> "QRX_ shader pack shadow extra", GpuBuffer.USAGE_UNIFORM | GpuBuffer.USAGE_MAP_WRITE, 80);
 		}
 		return b.build();
 	}

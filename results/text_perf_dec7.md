@@ -67,7 +67,7 @@ scrambling and Emoji Chat run through the unchanged `prepareText` / `addMessage`
 Not pixel-compared: F3 itself (its numbers change every frame; it uses the same string path as the parity screen), small caps, Anti Coords Leak while hiding.
 
 ## Name Style animation lag: root cause and evidence
-Cause: `NameStyleGlyphMixin` works out each styled letter's colour *while the text is prepared*. `FontPrepareMemo` (Velo Turbo) keeps the prepared glyph list per text object
+Cause: `NameStyleGlyphMixin` works out each styled letter's colour *while the text is prepared*. `FontPrepareMemo` (QRX_ Turbo) keeps the prepared glyph list per text object
 and hands it out again, so the colour frozen into it only moved when the memo was missed: the tab list rebuilds a row's name Component every 500 ms (`TabListCache`) -> the
 animation stepped at ~2 Hz; a chat line (same sequence object for as long as it exists) stayed frozen until it scrolled, faded or was evicted -> "every few seconds".
 Name tags rebuild their components each frame, which is why only chat and tab list showed it.

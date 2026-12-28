@@ -10,10 +10,10 @@
 #   tools/release/go.sh engine [java|both|native] [release|tester]
 #                                  show / flip THE launcher switch (tools/release/launcher-engine.json; docs/rust-launcher-switch.md)
 #   tools/release/go.sh park       mode native / both: keep the OTHER engine's installers on the server (dl/java/v<v>/ resp. dl/native/v<v>/)
-#   tools/release/go.sh mirror     copy every asset to the Velo server (dl/v<v>/) + verify the download links
+#   tools/release/go.sh mirror     copy every asset to the QRX_ server (dl/v<v>/) + verify the download links
 #   tools/release/go.sh policy     show what the server tells launchers now (minimum / message / engine / testerEngine); the flip itself
 #                                  is the staff panel (Updates > Launcher engine) - docs/rust-launcher-release-checklist.md
-#   tools/release/go.sh addons     publish the Velo+ add-ons (private repo) and sync the server
+#   tools/release/go.sh addons     publish the QRX_+ add-ons (private repo) and sync the server
 #   tools/release/go.sh site       bump velo-site/site.config.json, deploy the website, commit + push the bump
 #
 # Owner posts: news/posts/<v>/ (import in the launcher's News editor) and news/posts/<v>/discord.md.
@@ -21,7 +21,7 @@
 set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")/../.."
 V=$(grep -E '^mod\.version' stonecutter.properties.toml | sed -E 's/.*"([^"]+)".*/\1/')
-REPO=velo345/velo-client
+REPO=muweide0-dot/muweide-client
 TAG="v$V"
 NOTES="news/posts/$V/github-release.md"
 LEGACY=$(ls "$HOME"/.cache/velo-dl/v*/velo-client-1.2.0+mc1.8.9.jar 2>/dev/null | tail -1)
@@ -48,13 +48,13 @@ check() {
 	[[ "$(git rev-parse HEAD)" == "$(git rev-parse origin/main)" ]] || { echo "HEAD is not origin/main (push first)"; bad=1; }
 	[[ -z "$(git status --porcelain --untracked-files=no)" ]] || { echo "tracked files have uncommitted changes:"; git status --short --untracked-files=no; bad=1; }
 	# a release with a trailer: every media link in the Discord text must answer
-	for m in $(grep -oE 'https://velo-client\.com/dl/media/[^ )>]+' "news/posts/$V/discord.md" 2>/dev/null || true); do
+	for m in $(grep -oE 'https://qrx\.invalid/dl/media/[^ )>]+' "news/posts/$V/discord.md" 2>/dev/null || true); do
 		curl -sfI "$m" >/dev/null || { echo "media link is down: $m"; bad=1; }
 	done
 	# art that left the jars (wings, pets, emotes, title, skyboxes): manifests current, nothing bundled, all on the live server
 	python3 tools/assets/remote_assets.py --check || bad=1
-	python3 tools/assets/remote_assets.py --live https://api.velo-client.com || bad=1
-	for u in https://api.velo-client.com/v1/update-policy; do curl -sf "$u" >/dev/null || { echo "$u is down"; bad=1; }; done
+	python3 tools/assets/remote_assets.py --live https://api.qrx.invalid || bad=1
+	for u in https://api.qrx.invalid/v1/update-policy; do curl -sf "$u" >/dev/null || { echo "$u is down"; bad=1; }; done
 	# the Java zips are named after launcher/build.gradle's launcherAppVersion, the native ones after the tag: they must be the same
 	LV=$(grep -E '^def launcherAppVersion' launcher/build.gradle | sed -E 's/.*\?: "([^"]+)".*/\1/')
 	[[ "$LV" == "$V" ]] || { echo "launcher/build.gradle launcherAppVersion is '$LV', the release is $V (bump it: the Java and native zips would get different names)"; bad=1; }
@@ -67,7 +67,7 @@ release() {
 	git tag "$TAG"
 	git push origin "$TAG"
 	local assets=($(jars) "$LEGACY" "$SERVER_JAR")
-	gh release create "$TAG" --repo "$REPO" --latest --title "Velo Client $V" --notes-file "$NOTES" "${assets[@]}"
+	gh release create "$TAG" --repo "$REPO" --latest --title "QRX_ Client $V" --notes-file "$NOTES" "${assets[@]}"
 	echo "release created; CI is attaching the installers (10-20 min): tools/release/go.sh ci"
 }
 
@@ -84,15 +84,15 @@ ci() {
 mirror() {
 	tools/release/mirror_release.sh "$V"
 	for f in $($ASSETS expected --version "$V" --mode "$MODE" | grep -v AppImage) "velo-client-$V+26.2.jar"; do
-		code=$(curl -s -o /dev/null -w "%{http_code}" -I "https://velo-client.com/dl/$TAG/$(printf %s "$f" | sed 's/+/%2B/g')")
+		code=$(curl -s -o /dev/null -w "%{http_code}" -I "https://qrx.invalid/dl/$TAG/$(printf %s "$f" | sed 's/+/%2B/g')")
 		echo "$code $f"
 	done
-	curl -s https://velo-client.com/dl/releases.json | grep -c "\"$TAG\"" | sed 's/^/releases.json mentions the tag: /'
+	curl -s https://qrx.invalid/dl/releases.json | grep -c "\"$TAG\"" | sed 's/^/releases.json mentions the tag: /'
 }
 
 # Keeps the installers the release does NOT carry (see release_assets.py): mode native -> the Java ones (the way back), mode both -> the
 # native ones (testers / opt-ins). From the workflow artifacts of the tag's run. Never part of the GitHub release, never mirrored by
-# mirror_release.sh (it only prunes v*/ folders), so a rollback installer is always at https://velo-client.com/dl/java/v<v>/.
+# mirror_release.sh (it only prunes v*/ folders), so a rollback installer is always at https://qrx.invalid/dl/java/v<v>/.
 park() {
 	local id name dir pat target=${PARK_TARGET:-velo-brand}
 	[[ "$MODE" == java ]] && { echo "mode java: nothing to park"; return 0; }
@@ -102,9 +102,9 @@ park() {
 	gh run download "$id" --repo "$REPO" --pattern "$pat" --dir "$dir"
 	# the Java artifacts hold the whole jpackage-dist (zips are on the release already): installers only
 	find "$dir" -type f \( -name '*.exe' -o -name '*.deb' -o -name '*.dmg' -o -name '*.tar.gz' -o -name '*.AppImage' \) -print0 | xargs -0 -r -I{} cp {} "$dir/"
-	ssh "$target" "mkdir -p /var/www/velo-client.com/dl/$name/v$V"
-	find "$dir" -maxdepth 1 -type f \( -name '*.exe' -o -name '*.deb' -o -name '*.dmg' -o -name '*.tar.gz' -o -name '*.AppImage' \) -exec rsync -t --chmod=F664 {} "$target:/var/www/velo-client.com/dl/$name/v$V/" \;
-	echo "parked the $name installers at https://velo-client.com/dl/$name/v$V/"
+	ssh "$target" "mkdir -p /var/www/qrx.invalid/dl/$name/v$V"
+	find "$dir" -maxdepth 1 -type f \( -name '*.exe' -o -name '*.deb' -o -name '*.dmg' -o -name '*.tar.gz' -o -name '*.AppImage' \) -exec rsync -t --chmod=F664 {} "$target:/var/www/qrx.invalid/dl/$name/v$V/" \;
+	echo "parked the $name installers at https://qrx.invalid/dl/$name/v$V/"
 }
 
 # THE switch. go.sh engine -> shows it; go.sh engine native [tester] -> sets it (a commit and a tag decide, nothing else).
@@ -121,7 +121,7 @@ PY
 	echo "$which engine -> $value (commit $ENGINE_FILE, then tag as usual)"
 }
 
-policy() { curl -sf https://api.velo-client.com/v1/update-policy | python3 -m json.tool; }
+policy() { curl -sf https://api.qrx.invalid/v1/update-policy | python3 -m json.tool; }
 
 addons() { python3 tools/release/publish_addons.py; }
 
@@ -137,12 +137,12 @@ r["version"] = v
 if mode == "native":
     # the native launcher's installers carry the Java build's names, except that the WiX .exe does not exist any more: the Windows
     # button is the Inno Setup one (release_assets.py native_installers); the tarball unpacks to velo-client-launcher/velo-launcher
-    r["launcherExe"] = f"Velo-Client-Setup-{v}.exe"
+    r["launcherExe"] = f"QRX_-Client-Setup-{v}.exe"
     r["launcherTarRun"] = "./velo-client-launcher/velo-launcher"
 else:
-    r["launcherExe"] = f"Velo.Client.Launcher-{v}.exe"
-    r["launcherTarRun"] = './"Velo Client Launcher/bin/Velo Client Launcher"'
-r["installerExe"] = f"Velo-Client-Setup-{v}.exe"   # the website's big Windows button
+    r["launcherExe"] = f"QRX_.Client.Launcher-{v}.exe"
+    r["launcherTarRun"] = './"QRX_ Client Launcher/bin/QRX_ Client Launcher"'
+r["installerExe"] = f"QRX_-Client-Setup-{v}.exe"   # the website's big Windows button
 r["launcherDeb"] = f"velo-client-launcher_{v}_amd64.deb"
 r["launcherTar"] = f"velo-client-launcher-{v}-linux-x64.tar.gz"
 r["launcherDmgArm"] = f"velo-client-launcher-{v}-macos-arm64.dmg"
@@ -155,7 +155,7 @@ print("site.config.json ->", v)
 PY
 	velo-site/deploy.sh velo-brand
 	git add velo-site/site.config.json
-	git commit -q -m "Website: Velo Client $V download links"
+	git commit -q -m "Website: QRX_ Client $V download links"
 	git push origin main
 }
 

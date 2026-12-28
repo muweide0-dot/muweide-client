@@ -10,7 +10,7 @@ import java.util.Map;
 import java.util.SplittableRandom;
 
 /**
- * Every block and item of Velo World: ids, rules (hardness, tool tiers, damage, armor), crafting, and the 16x16 pixel
+ * Every block and item of QRX_ World: ids, rules (hardness, tool tiers, damage, armor), crafting, and the 16x16 pixel
  * art - all drawn here in code in the launcher's dusk palette. Ids 0-63 are blocks (placeable), 64+ are items.
  */
 final class Items {

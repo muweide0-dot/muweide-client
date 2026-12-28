@@ -16,7 +16,7 @@ import java.nio.file.Path;
  * That option makes name tag glyphs reuse the last vertex builder while their render type stays the same - but
  * Essential draws its name tag icon in between, which moves the shared builder onto the icon's draw. The rest of the
  * name then went into the icon's draw: players' names showed as a blue box or vanished, randomly, and only on clients
- * that ship ImmediatelyFast (Velo). Everything else in the file is left as it is.
+ * that ship ImmediatelyFast (QRX_). Everything else in the file is left as it is.
  */
 public final class ImmediatelyFastConfig {
 

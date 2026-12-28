@@ -103,7 +103,7 @@ public final class CustomImageModule extends AbstractModule implements HudModule
 	private static String importFile(Path source) throws Exception {
 		java.awt.image.BufferedImage read = javax.imageio.ImageIO.read(source.toFile());
 		if (read == null) {
-			throw new IllegalArgumentException("Not a picture Velo can read (use PNG, JPG, GIF or BMP)");
+			throw new IllegalArgumentException("Not a picture QRX_ can read (use PNG, JPG, GIF or BMP)");
 		}
 		int w = read.getWidth();
 		int h = read.getHeight();
@@ -145,7 +145,7 @@ public final class CustomImageModule extends AbstractModule implements HudModule
 				status = e.getMessage() == null ? "Couldn't import that picture" : e.getMessage();
 				VeloClient.LOGGER.warn("Custom Image: import failed", e);
 			}
-		}, "Velo HUD image import");
+		}, "QRX_ HUD image import");
 		thread.setDaemon(true);
 		thread.start();
 	}

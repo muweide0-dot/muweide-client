@@ -23,7 +23,7 @@ final class VkFormats {
 	}
 
 	/**
-	 * Velo's own colour formats by their OpenGL names (as shader packs give them): {vulkan format, bytes per texel},
+	 * QRX_'s own colour formats by their OpenGL names (as shader packs give them): {vulkan format, bytes per texel},
 	 * or null for a name this doesn't know.
 	 */
 	static int[] named(String name) {

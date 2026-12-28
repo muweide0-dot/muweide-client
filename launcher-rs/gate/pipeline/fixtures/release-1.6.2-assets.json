@@ -1,5 +1,5 @@
 {
- "_": "asset names of the real v1.6.2 release (https://velo-client.com/dl/releases.json, 2026-12-01): today's mode java must pass on them",
+ "_": "asset names of the real v1.6.2 release (https://qrx.invalid/dl/releases.json, 2026-12-01): today's mode java must pass on them",
  "tag_name": "v1.6.2",
  "assets": [
   {
@@ -48,13 +48,13 @@
    "name": "velo-client-launcher_1.6.2_amd64.deb"
   },
   {
-   "name": "Velo-Client-Setup-1.6.2.exe"
+   "name": "QRX_-Client-Setup-1.6.2.exe"
   },
   {
    "name": "velo-server.jar"
   },
   {
-   "name": "Velo.Client.Launcher-1.6.2.exe"
+   "name": "QRX_.Client.Launcher-1.6.2.exe"
   }
  ]
 }

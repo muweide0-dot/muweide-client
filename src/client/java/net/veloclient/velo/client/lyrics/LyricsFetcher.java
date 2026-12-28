@@ -41,7 +41,7 @@ final class LyricsFetcher {
 	private static final HttpClient HTTP = HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(8))
 			.followRedirects(HttpClient.Redirect.NORMAL).build();
 	private static final Pattern TAG = Pattern.compile("\\[(\\d{1,3}):(\\d{1,2})(?:[.:](\\d{1,3}))?]");
-	private static final String AGENT = "Velo Client Lyrics (https://velo-client.com)";
+	private static final String AGENT = "QRX_ Client Lyrics (https://qrx.invalid)";
 
 	private LyricsFetcher() {
 	}

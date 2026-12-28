@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Turns a Blockbench model of a piece of bodywear (.bbmodel, "Generic Model") into Velo Client's bodywear files.
+"""Turns a Blockbench model of a piece of bodywear (.bbmodel, "Generic Model") into QRX_ Client's bodywear files.
 
     python3 tools/cosmetics/blockwear/bb2vprop.py tools/cosmetics/blockwear/models/<id>.bbmodel [more.bbmodel ...]
 

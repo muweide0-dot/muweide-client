@@ -18,7 +18,7 @@ import java.util.WeakHashMap;
  * attacking. Windows itself knows the real button state ({@link WindowFront#mouseButtonDown}); after two ticks of
  * disagreement the binding is released, exactly as if the release had arrived.
  *
- * <p>Bindings held on purpose by code (Velo+ helpers, the Rewind AI API) register via {@link #external} and are left
+ * <p>Bindings held on purpose by code (QRX_+ helpers, the Rewind AI API) register via {@link #external} and are left
  * alone. Other systems keep their own input handling.
  */
 public final class StuckButtons {

@@ -4,7 +4,7 @@ package net.veloclient.velo.client.modules.rendering;
  * Bridge between Sodium's terrain renderer (VeloShadowTargetMixin, VeloFoliageSodiumMixin) and the experimental shader
  * pack runtime (dev builds, 26.2): while a pack's terrain program runs, Sodium's opaque and translucent terrain is drawn
  * with the pack's pipeline into several colour targets (the pack's G-buffer), and the chunk meshes carry each quad's
- * face direction and Velo's block codes in the vertex alpha. Types are plain Objects so this compiles on every version;
+ * face direction and QRX_'s block codes in the vertex alpha. Types are plain Objects so this compiles on every version;
  * only 26.2 calls it.
  */
 public final class ShaderPackTerrain {

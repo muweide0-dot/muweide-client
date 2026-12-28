@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Velo Client 1.0 cosmetics release, in one go on a running server:
+"""QRX_ Client 1.0 cosmetics release, in one go on a running server:
 
   1. puts every cape from server/cosmetics-seed that the server doesn't have yet (the new HD capes) on it,
   2. swaps in the redrawn art (GIF, plus the Dragon Eye's gaze atlas) for capes the server already has,
@@ -27,7 +27,7 @@ HOLD_BACK_IDS = {"wear_santa_hat"}   # Christmas items outside that collection
 
 
 def live_items(base, token):
-	request = urllib.request.Request(base.rstrip("/") + "/v1/admin/cosmetics", headers={"X-Velo-Admin-Token": token})
+	request = urllib.request.Request(base.rstrip("/") + "/v1/admin/cosmetics", headers={"X-QRX_-Admin-Token": token})
 	with urllib.request.urlopen(request, timeout=60) as response:
 		return {i["id"]: i for i in json.loads(response.read())["items"]}
 

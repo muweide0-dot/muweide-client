@@ -14,7 +14,7 @@ flavour="${2:-}"
 dir="$here/packaging/aur"; [ "$flavour" = native ] && dir="$here/packaging/aur-native"
 echo "AUR package flavour: $flavour ($dir)"
 asset="velo-client-launcher-${version}-linux-x64.tar.gz"
-url="https://github.com/velo345/velo-client/releases/download/v${version}/${asset}"
+url="https://github.com/muweide0-dot/muweide-client/releases/download/v${version}/${asset}"
 
 tmp="$(mktemp -d)"
 trap 'rm -rf "$tmp"' EXIT

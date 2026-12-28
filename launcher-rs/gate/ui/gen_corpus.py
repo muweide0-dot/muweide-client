@@ -7,7 +7,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 CSS = os.path.join(HERE, '../../../launcher/src/main/resources/net/veloclient/launcher/launcher.css')
 THEME = ("-velo-background: rgba(12,10,10,1.000); -velo-surface: rgba(24,10,16,0.670); -velo-surface-2: rgba(255,255,255,0.07);"
          " -velo-accent: rgba(215,38,45,1.000); -velo-accent-start: rgba(215,38,45,1.000);")
-LOREM = "Fabric profile with Sodium, Iris and every Velo module switched on, played today for two hours and a bit more."
+LOREM = "Fabric profile with Sodium, Iris and every QRX_ module switched on, played today for two hours and a bit more."
 
 
 def n(t, c=None, children=None, **kw):
@@ -81,7 +81,7 @@ def tile(name, rarity, price):
 def store():
     tiles = [tile(x, 'RARE', '1,200') for x in ('Dragon Eye', 'Aurora', 'A very long cosmetic name that gets cut off here', 'Neon', 'Frost')]
     pills = n('HBox', spacing=8, children=[L('Owned', 'pill pill-green', graphic=box(12, 12)), L('Not for sale', 'pill pill-grey', graphic=box(12, 12)),
-                                          L('NEW', 'badge badge-new'), L('Velo+', 'badge')])
+                                          L('NEW', 'badge badge-new'), L('QRX_+', 'badge')])
     flow = n('FlowPane', hgap=14, vgap=14, children=tiles)
     content = n('VBox', spacing=18, padding=[24, 32, 22, 32], children=[L('Store', 'page-title'), pills, flow])
     return scene('store', 900, 700, n('StackPane', 'root', children=[n('ScrollPane', fitW=True, hbar='NEVER', content=content)]))
@@ -115,13 +115,13 @@ def nav():
         item(True), item(), item(), item(), item(), n('Region', vgrow='ALWAYS'), item(), item(),
         n('Button', setc=['button', 'nav-account'], graphic=n('StackPane', minW=32, minH=32, maxW=32, maxH=32), m=[6, 0, 0, 0])])
     rail = n('VBox', 'sidebar-rail', spacing=2, minW=220, prefW=220, maxW=220, children=[
-        n('HBox', spacing=10, alignment='CENTER_LEFT', padding=[2, 10, 20, 10], children=[box(26, 26), L('VELO', 'sidebar-brand')]),
+        n('HBox', spacing=10, alignment='CENTER_LEFT', padding=[2, 10, 20, 10], children=[box(26, 26), L('QRX_', 'sidebar-brand')]),
         B('Home', 'sidebar-nav sidebar-nav-active', graphic=box(18, 18), maxW='max'),
         B('Library', 'sidebar-nav', graphic=box(18, 18), maxW='max'),
         B('Testing', 'sidebar-nav sidebar-testing', graphic=box(18, 18), maxW='max'),
         n('Region', 'sidebar-divider'), n('Region', vgrow='ALWAYS'),
         n('HBox', 'sidebar-strip', children=[
-            n('VBox', 'sidebar-strip-cell', spacing=5, hgrow='ALWAYS', children=[L('VELO+', 't-overline sidebar-plus-label'), L('Active', 'sidebar-strip-value')]),
+            n('VBox', 'sidebar-strip-cell', spacing=5, hgrow='ALWAYS', children=[L('QRX_+', 't-overline sidebar-plus-label'), L('Active', 'sidebar-strip-value')]),
             n('VBox', 'sidebar-strip-cell', spacing=5, hgrow='ALWAYS', children=[L('COINS', 't-overline'), L('4,250', 'sidebar-strip-value')])])])
     return scene('nav', 900, 760, n('BorderPane', 'root', children=[
         n('HBox', slot='left', spacing=24, padding=[16, 0, 16, 16], children=[bar, rail]),
@@ -142,7 +142,7 @@ def text():
                'settings-row-hint', 'field-label', 'home-greet-name', 'home-greet-over', 'badge', 'kbd', 'section-title', 'stat-value', 'coins-pill-text']
     kids = []
     for c in classes:
-        kids.append(L('Velo Client — 1.6.1 Ägq', c))
+        kids.append(L('QRX_ Client — 1.6.1 Ägq', c))
         kids.append(L(LOREM, c, wrap=True, maxW=330))
         kids.append(L(LOREM, c, maxW=170))
     return scene('text', 1000, 1900, n('VBox', 'root', spacing=4, padding=16, fill=False, children=kids))
@@ -247,7 +247,7 @@ def css_sweep():
         for i, chain in enumerate(chains[start:start + per]):
             last = chain[-1]
             is_button = any('button' in c or c in ('chip', 'nav-item', 'sidebar-nav') for c in last)
-            leaf = lambda t, extra=[]: n(t, extra + last, text='Velo 1.21 Ag')
+            leaf = lambda t, extra=[]: n(t, extra + last, text='QRX_ 1.21 Ag')
             first = leaf('Button', ['button']) if is_button else leaf('Label', ['label'])
             other = leaf('Label', ['label']) if is_button else leaf('Button', ['button'])
             holder = n('VBox', last, children=[L('first line'), L('second')])

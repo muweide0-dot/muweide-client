@@ -67,8 +67,8 @@ class PlusFeaturesTest {
 		assertTrue(Files.exists(clips.video(clip.id())));
 		assertThrows(ApiError.class, () -> clips.delete("f".repeat(32), clip.id(), false), "someone else's clip");
 		assertThrows(ApiError.class, () -> clips.upload(ME, "Me", meta, new ByteArrayInputStream("no".getBytes()), 2, true), "not an mp4");
-		String html = PlusFeatureRoutes.ClipPage.render(clip, "https://velo-client.com");
-		assertTrue(html.contains("og:video\" content=\"https://velo-client.com/c/" + clip.id() + ".mp4"));
+		String html = PlusFeatureRoutes.ClipPage.render(clip, "https://qrx.invalid");
+		assertTrue(html.contains("og:video\" content=\"https://qrx.invalid/c/" + clip.id() + ".mp4"));
 		assertFalse(html.contains("<b>Ace</b>"), "titles are escaped");
 		clips.countView(clip.id());
 		assertEquals(1, clips.get(clip.id()).views());

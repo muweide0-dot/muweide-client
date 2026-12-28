@@ -2,7 +2,7 @@ package net.veloclient.velo.client.mixin;
 
 import org.spongepowered.asm.mixin.Mixin;
 
-/** Velo Turbo - particle math on several cores: the layers of a submittable, so blocks can be put together. */
+/** QRX_ Turbo - particle math on several cores: the layers of a submittable, so blocks can be put together. */
 //? if >=1.21.9 && <26.1 {
 @Mixin(net.minecraft.client.particle.BillboardParticleSubmittable.class)
 public abstract class ParallelParticlesOutputMixin implements net.veloclient.velo.client.modules.performance.ParallelParticles.Output {

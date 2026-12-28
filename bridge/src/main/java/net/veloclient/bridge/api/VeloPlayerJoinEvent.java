@@ -4,7 +4,7 @@ import org.bukkit.entity.Player;
 import org.bukkit.event.Event;
 import org.bukkit.event.HandlerList;
 
-/** A player using Velo Client joined and said hello - from here on every {@link VeloBridge} call reaches them. */
+/** A player using QRX_ Client joined and said hello - from here on every {@link VeloBridge} call reaches them. */
 public final class VeloPlayerJoinEvent extends Event {
 
 	private static final HandlerList HANDLERS = new HandlerList();

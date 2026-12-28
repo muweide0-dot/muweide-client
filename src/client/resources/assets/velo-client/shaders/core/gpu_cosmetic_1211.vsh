@@ -1,6 +1,6 @@
 #version 330
 
-// Velo cosmetics kept on the GPU on 1.21.11 (GpuCosmetics): vanilla's entity vertex shader with the same switches
+// QRX_ cosmetics kept on the GPU on 1.21.11 (GpuCosmetics): vanilla's entity vertex shader with the same switches
 // (PER_FACE_LIGHTING for entity_cutout_no_cull; EMISSIVE + NO_OVERLAY + NO_CARDINAL_LIGHTING for eyes), except that the
 // mesh is stored once in its own space instead of being re-posed on the CPU every frame:
 //   ModelViewMat = view * pose   (positions)

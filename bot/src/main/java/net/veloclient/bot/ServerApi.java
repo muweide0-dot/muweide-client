@@ -9,7 +9,7 @@ import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.time.Duration;
 
-/** The Velo server's Discord endpoints (admin token): link codes, unlinking, boosts, giveaway prizes and the staff list. */
+/** The QRX_ server's Discord endpoints (admin token): link codes, unlinking, boosts, giveaway prizes and the staff list. */
 final class ServerApi {
 
 	/** An answer to show the Discord user as it is. */
@@ -41,15 +41,15 @@ final class ServerApi {
 		return new Linked(answer.get("uuid").getAsString(), answer.get("username").getAsString());
 	}
 
-	/** A linked Discord account: whether its Minecraft account has an active Velo+ right now. */
-	/** {@code og}: got Velo in its first two weeks (the OG badge). */
+	/** A linked Discord account: whether its Minecraft account has an active QRX_+ right now. */
+	/** {@code og}: got QRX_ in its first two weeks (the OG badge). */
 	record LinkInfo(String discordId, String uuid, String username, boolean plus, boolean og) {
 	}
 
 	java.util.List<LinkInfo> links() throws ApiException {
 		try {
 			HttpRequest request = HttpRequest.newBuilder(URI.create(baseUrl + "/v1/admin/discord/links")).timeout(Duration.ofSeconds(15))
-					.header("X-Velo-Admin-Token", adminToken).GET().build();
+					.header("X-QRX_-Admin-Token", adminToken).GET().build();
 			HttpResponse<String> response = HTTP.send(request, HttpResponse.BodyHandlers.ofString());
 			if (response.statusCode() / 100 != 2) {
 				throw new ApiException(errorMessage(response.statusCode()));
@@ -64,7 +64,7 @@ final class ServerApi {
 		} catch (ApiException e) {
 			throw e;
 		} catch (Exception e) {
-			throw new ApiException("Couldn't reach the Velo server");
+			throw new ApiException("Couldn't reach the QRX_ server");
 		}
 	}
 
@@ -102,7 +102,7 @@ final class ServerApi {
 				a.has("days") ? a.get("days").getAsInt() : 0);
 	}
 
-	/** Gives a linked member coins, Velo+ days or an item; returns their Minecraft name, or null if they aren't linked. */
+	/** Gives a linked member coins, QRX_+ days or an item; returns their Minecraft name, or null if they aren't linked. */
 	String grant(String discordId, String type, String value, String note) throws ApiException {
 		JsonObject body = new JsonObject();
 		body.addProperty("discordId", discordId);
@@ -113,7 +113,7 @@ final class ServerApi {
 		return bool(a, "linked") ? a.get("username").getAsString() : null;
 	}
 
-	/** Sends the full staff list (Discord id to "mod"/"admin"); the server hands out or takes back the staff cape and Velo+. */
+	/** Sends the full staff list (Discord id to "mod"/"admin"); the server hands out or takes back the staff cape and QRX_+. */
 	JsonObject syncStaff(java.util.Map<String, String> levels) throws ApiException {
 		com.google.gson.JsonArray members = new com.google.gson.JsonArray();
 		levels.forEach((id, level) -> {
@@ -127,7 +127,7 @@ final class ServerApi {
 		return post("/v1/admin/staff/sync", body);
 	}
 
-	/** Sends everyone with a Velo+ role (Discord id to "partner"/"creator"); the server gives or ends their free Velo+. */
+	/** Sends everyone with a QRX_+ role (Discord id to "partner"/"creator"); the server gives or ends their free QRX_+. */
 	JsonObject syncPlusRoles(java.util.Map<String, String> roles) throws ApiException {
 		com.google.gson.JsonArray members = new com.google.gson.JsonArray();
 		roles.forEach((id, role) -> {
@@ -279,7 +279,7 @@ final class ServerApi {
 
 	// ---- /staff commands (BotStaffRoutes on the server) ----
 
-	/** A player by linked Discord id or Minecraft name / UUID: link, Velo+, coins, cosmetics, badges, ban. */
+	/** A player by linked Discord id or Minecraft name / UUID: link, QRX_+, coins, cosmetics, badges, ban. */
 	JsonObject staffProfile(String discordId, String target) throws ApiException {
 		JsonObject body = new JsonObject();
 		body.addProperty("discordId", discordId);
@@ -304,7 +304,7 @@ final class ServerApi {
 	private JsonObject post(String path, JsonObject body) throws ApiException {
 		try {
 			HttpRequest request = HttpRequest.newBuilder(URI.create(baseUrl + path)).timeout(Duration.ofSeconds(15))
-					.header("Content-Type", "application/json").header("X-Velo-Admin-Token", adminToken)
+					.header("Content-Type", "application/json").header("X-QRX_-Admin-Token", adminToken)
 					.POST(HttpRequest.BodyPublishers.ofString(body.toString())).build();
 			HttpResponse<String> response = HTTP.send(request, HttpResponse.BodyHandlers.ofString());
 			JsonObject json;
@@ -324,14 +324,14 @@ final class ServerApi {
 			Thread.currentThread().interrupt();
 			throw new ApiException("Interrupted");
 		} catch (Exception e) {
-			throw new ApiException("Couldn't reach the Velo server");
+			throw new ApiException("Couldn't reach the QRX_ server");
 		}
 	}
 
 	private static String errorMessage(int status) {
 		if (status == 403) {
-			return "The Velo server rejected the bot's admin token (HTTP 403). Check that VELO_ADMIN_TOKEN matches on the bot and server.";
+			return "The QRX_ server rejected the bot's admin token (HTTP 403). Check that VELO_ADMIN_TOKEN matches on the bot and server.";
 		}
-		return "The Velo server answered HTTP " + status;
+		return "The QRX_ server answered HTTP " + status;
 	}
 }

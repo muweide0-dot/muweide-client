@@ -7,8 +7,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Bakes the glyphs of Velo's menu fonts and loads its menu icons ahead of time, a little per tick after joining a
- * world. The first R-Shift menu of a session took a 60+ ms frame (later ones under 1 ms): every letter of every Velo
+ * Bakes the glyphs of QRX_'s menu fonts and loads its menu icons ahead of time, a little per tick after joining a
+ * world. The first R-Shift menu of a session took a 60+ ms frame (later ones under 1 ms): every letter of every QRX_
  * font size it uses was rasterised, and hundreds of icons were read from the jar, in that one frame. Measured 2026-11-21 with the spike recorder (devtools scene "spikes").
  *
  * <p>Only the variants this window can use right now (the GUI scale's and the denser menu scale's), one font per tick,

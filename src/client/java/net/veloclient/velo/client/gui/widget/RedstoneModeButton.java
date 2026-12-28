@@ -9,7 +9,7 @@ import net.minecraft.client.gui.widget.ClickableWidget;
 import net.minecraft.text.Text;
 import net.minecraft.util.Identifier;
 
-/** The "Redstone Mode" card at the bottom left of the Velo menu: a redstone-red button with icon, name and key hint. */
+/** The "Redstone Mode" card at the bottom left of the QRX_ menu: a redstone-red button with icon, name and key hint. */
 public final class RedstoneModeButton extends ClickableWidget {
 
 	private static final Identifier ICON = Identifier.of("velo-client", "textures/icon/rm/redstone.png");

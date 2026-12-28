@@ -62,7 +62,7 @@ public final class LauncherSettings {
 		 * taking a little more CPU from other programs. See {@code WindowsProcessBoost}.
 		 */
 		public boolean processBoost = true;
-		/** When this player first started Velo (epoch ms, 0 = not known yet): their Velo birthday (party hat on Home). */
+		/** When this player first started QRX_ (epoch ms, 0 = not known yet): their QRX_ birthday (party hat on Home). */
 		public long firstStartedAt;
 		/** Linux: start the game in an invisible display (kwin_wayland --virtual or xvfb-run) while AI Access is on. */
 		public boolean aiHidden;
@@ -74,13 +74,13 @@ public final class LauncherSettings {
 		public boolean partyFollowLaunches = true;
 		/** Home's Ridgeline backdrop moves (drifting hills, stars, moon). Off = a still picture, a little less CPU. */
 		public boolean animateHomeBackground = true;
-		/** The glass launcher's backdrop: a PixelScenes id, or "custom" (Velo+, the HomeBackground picture). */
+		/** The glass launcher's backdrop: a PixelScenes id, or "custom" (QRX_+, the HomeBackground picture). */
 		public String backdrop = "sunset";
 		/** False until the player picks a background in Settings (the default can change until then). */
 		public boolean backdropPicked;
 		/** How dark the glass panels are (0.15 clear .. 0.85 almost solid). */
 		public double glassDarkness = 0.45;
-		/** Velo+ custom backdrop: blur and dim, 0..1. */
+		/** QRX_+ custom backdrop: blur and dim, 0..1. */
 		public double customBlur = 0.3;
 		public double customDim = 0.35;
 		/** System check kinds (finding titles) that no longer interrupt a launch. */

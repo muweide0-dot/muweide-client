@@ -18,7 +18,7 @@ import java.util.Map;
 import java.util.function.Function;
 
 /**
- * The one-window Velo menu (dev build): every {@link MenuPage} draws in the same frame (same size, same spot - dragging
+ * The one-window QRX_ menu (dev build): every {@link MenuPage} draws in the same frame (same size, same spot - dragging
  * moves all of them) with this icon rail on the left. Picking a rail entry swaps the page inside: the rail stays where it
  * is, its highlight glides to the new entry and the new page slides in from the direction you moved - no second window
  * popping up.
@@ -54,7 +54,7 @@ public final class MenuShell {
 	private MenuShell() {
 	}
 
-	/** Every place the Velo menu can go (the drawer's dock and More menu use these too). */
+	/** Every place the QRX_ menu can go (the drawer's dock and More menu use these too). */
 	public static List<Entry> entries() {
 		List<Entry> out = new ArrayList<>();
 		out.add(new Entry("modules", "grid", "Modules", false, p -> new net.veloclient.velo.client.gui.drawer.VeloDrawerScreen().full()));

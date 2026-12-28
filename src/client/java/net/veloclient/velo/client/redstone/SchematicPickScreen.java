@@ -125,7 +125,7 @@ public final class SchematicPickScreen extends VeloWindow {
 				String name = file.getFileName().toString();
 				boolean velo = name.endsWith(".veloschem");
 				context.drawTextWithShadow(this.textRenderer, VeloUi.trim(name, w - 80), x + 6, rowY + 6, 0xFFFFFFFF);
-				String tag = velo ? "Velo" : "Litematica";
+				String tag = velo ? "QRX_" : "Litematica";
 				context.drawTextWithShadow(this.textRenderer, tag, x + w - 6 - this.textRenderer.getWidth(tag), rowY + 6, velo ? 0xFF8FB8FF : 0xFFFFC53D);
 				int clipTop = Math.max(rowY, top);
 				int clipBottom = Math.min(rowY + 20, bottom);

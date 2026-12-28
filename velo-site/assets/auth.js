@@ -1,4 +1,4 @@
-/* /auth/microsoft/callback: Microsoft sends the browser here with ?code&state (or ?error). The code goes to the Velo server
+/* /auth/microsoft/callback: Microsoft sends the browser here with ?code&state (or ?error). The code goes to the QRX_ server
    (which finishes the Microsoft -> Xbox -> Minecraft sign-in and hands back a web session), then back to where the sign-in began. */
 "use strict";
 (() => {
@@ -67,7 +67,7 @@
 			data = await res.json().catch(() => ({}));
 			ok = res.ok && data.token;
 		} catch (e) {
-			data = { error: "Couldn't reach Velo - check your connection and try again." };
+			data = { error: "Couldn't reach QRX_ - check your connection and try again." };
 		}
 		if (!ok) return fail(data.code || "error", data.error || "Something went wrong - please try again.");
 		try {
@@ -76,7 +76,7 @@
 			localStorage.setItem("velo.web.uuid", data.uuid);
 			localStorage.setItem("velo.web.lastName", data.username);
 		} catch (e) {
-			return fail("error", "Your browser blocks site storage, so it can't stay signed in. Allow it for velo-client.com and try again.");
+			return fail("error", "Your browser blocks site storage, so it can't stay signed in. Allow it for qrx.invalid and try again.");
 		}
 		const head = $("[data-auth-head]");
 		head.src = "/v1/skins/" + encodeURIComponent(data.uuid) + "/head.png";

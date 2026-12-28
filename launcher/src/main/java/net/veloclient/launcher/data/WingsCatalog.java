@@ -29,7 +29,7 @@ import java.util.Optional;
 
 /**
  * The 3D wings: the ones bundled from the mod's own assets (see the launcher's bundleWingAssets
- * task), updated and extended by the Velo server's cosmetics catalog - new pairs, prices, what's in
+ * task), updated and extended by the QRX_ server's cosmetics catalog - new pairs, prices, what's in
  * the store right now - so a new pair needs no launcher update. Server-only art is downloaded to the
  * same {@code cache/cosmetics/files/} the game uses. Also which pair is equipped and how each one is
  * worn - written to the same {@code config/cosmetics-wings.json} the game reads.

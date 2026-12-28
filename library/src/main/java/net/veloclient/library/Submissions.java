@@ -28,9 +28,9 @@ import java.util.Set;
 import java.util.regex.Pattern;
 
 /**
- * "Add your server" on velo-client.com, written to the GitHub repo: the owner gets a code, puts it in their MOTD for a
+ * "Add your server" on qrx.invalid, written to the GitHub repo: the owner gets a code, puts it in their MOTD for a
  * moment (proof they run the server), fills in name, logo and links, and the Library opens a pull request on
- * github.com/velo345/server-mappings with the files (LIBRARY_GITHUB_TOKEN: a token with contents + pull request write
+ * github.com/muweide0-dot/server-mappings with the files (LIBRARY_GITHUB_TOKEN: a token with contents + pull request write
  * on that repo). Without a token the entries wait in a queue for the owner.
  */
 final class Submissions {
@@ -333,9 +333,9 @@ final class Submissions {
 			java.nio.file.Files.write(folder.resolve("banner.png"), banner);
 			git(work, "add", "-A");
 			String title = (update ? "Update " : "Add ") + meta.get("name").getAsString();
-			String body = "Submitted on velo-client.com by **" + by + "** - ownership checked: the verification code was in the MOTD of `"
+			String body = "Submitted on qrx.invalid by **" + by + "** - ownership checked: the verification code was in the MOTD of `"
 					+ meta.get("primaryAddress").getAsString() + "`.\n\nAddresses: " + meta.getAsJsonArray("addresses");
-			git(work, "-c", "user.name=Velo Library", "-c", "user.email=library@velo-client.com", "commit", "-q", "-m", title, "-m", body);
+			git(work, "-c", "user.name=QRX_ Library", "-c", "user.email=library@qrx.invalid", "commit", "-q", "-m", title, "-m", body);
 			git(work, "push", "-q", "origin", "HEAD:refs/heads/" + branch);
 			return branch;
 		} finally {
@@ -385,7 +385,7 @@ final class Submissions {
 		pr.addProperty("title", (update ? "Update " : "Add ") + meta.get("name").getAsString());
 		pr.addProperty("head", branch);
 		pr.addProperty("base", "main");
-		pr.addProperty("body", "Submitted on velo-client.com by **" + by + "** - ownership checked: the verification code was in the MOTD of `"
+		pr.addProperty("body", "Submitted on qrx.invalid by **" + by + "** - ownership checked: the verification code was in the MOTD of `"
 				+ meta.get("primaryAddress").getAsString() + "`.\n\nAddresses: " + meta.getAsJsonArray("addresses"));
 		return gh("POST", "/repos/" + repo + "/pulls", pr).get("html_url").getAsString();
 	}

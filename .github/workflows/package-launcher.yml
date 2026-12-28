@@ -1,6 +1,6 @@
 name: Package Launcher
 
-# Builds a single native installer for the Velo Client Launcher on each OS via
+# Builds a single native installer for the QRX_ Client Launcher on each OS via
 # jpackage (see launcher/build.gradle's jpackageDist task) - jpackage can't
 # cross-compile, so this has to run on a real instance of each target OS
 # rather than all from one machine. Triggered manually (to build/inspect
@@ -72,7 +72,7 @@ jobs:
         if: runner.os == 'Windows'
         run: choco install wixtoolset -y
 
-      # Velo-Client-Setup-<version>.exe, the branded installer for new players (packaging/windows/velo-setup.iss)
+      # QRX_-Client-Setup-<version>.exe, the branded installer for new players (packaging/windows/velo-setup.iss)
       - name: Install Inno Setup
         if: runner.os == 'Windows'
         run: choco install innosetup -y
@@ -111,9 +111,9 @@ jobs:
           if [ "$MODE" = native ]; then
             files=(launcher/build/jpackage-dist/*-app-*.zip)
             # Java launchers installed with jpackage's .exe (not Inno) only count a release as a launcher update when it has
-            # that .exe ("Velo.Client.Launcher-<v>.exe" on GitHub) - without it they loop in the forced-update popup (1.6.3).
+            # that .exe ("QRX_.Client.Launcher-<v>.exe" on GitHub) - without it they loop in the forced-update popup (1.6.3).
             # No name clash with the native installers, and the update itself still goes through the app zip.
-            if [ "${{ runner.os }}" = Windows ]; then files+=(launcher/build/jpackage-dist/Velo\ Client\ Launcher-*.exe); fi
+            if [ "${{ runner.os }}" = Windows ]; then files+=(launcher/build/jpackage-dist/QRX_\ Client\ Launcher-*.exe); fi
           else
             files=(${{ matrix.asset-glob }})
           fi

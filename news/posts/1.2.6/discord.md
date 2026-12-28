@@ -1,9 +1,9 @@
-# 🚀 Velo Client 1.2.6 is out!
+# 🚀 QRX_ Client 1.2.6 is out!
 
 **Item farms without the lag**, plus everything from 1.2.5: Pack Library, one-click Repair and a launcher that updates properly.
 
 **📦 Item farm mode** (Anti Farm Lag)
-Lots of items lying around or drifting in water? Velo **groups them** and shows a **count over each group** (x37).
+Lots of items lying around or drifting in water? QRX_ **groups them** and shows a **count over each group** (x37).
 • **97 → 408 FPS** with ~3000 items
 • **Max Drawn Items**: 1000 by default, adjustable
 • Labels your way: **font, background, size**, or off
@@ -11,14 +11,14 @@ Lots of items lying around or drifting in water? Velo **groups them** and shows 
 **🎨 Pack Library**
 **Modrinth resource packs right in the game**: Resource Packs → **Get packs**. One click on Install, done.
 
-**🛠️ Repair Velo**
+**🛠️ Repair QRX_**
 Something broken? **Settings → Repair** (also in the crash window) puts everything back fresh. Worlds and settings stay untouched.
 
 **⚡ Faster**
-• **+17% FPS on Vulkan**: Velo skips invisible full-screen layers
+• **+17% FPS on Vulkan**: QRX_ skips invisible full-screen layers
 • Smarter HUD caching
 
-**📦 Switching to Velo**
+**📦 Switching to QRX_**
 • **Import from OneClient**
 • Imports bring your **worlds** by default
 
@@ -35,5 +35,5 @@ Something broken? **Settings → Repair** (also in the crash window) puts everyt
 • Launcher buttons under the taskbar
 • Lots more from your bug reports 💙
 
-📥 **Download:** https://velo-client.com/download
+📥 **Download:** https://qrx.invalid/download
 The launcher updates itself, just open it!

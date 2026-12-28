@@ -21,7 +21,7 @@ The pack format is defined by what the GL fixed-function era exposed. On 26.2:
 | `colortex0..15` with per-buffer formats (`RGBA16F` ...) and ping-pong flipping | blaze3d can create any `GpuFormat` texture and MRT render passes (up to 8 colour targets) | `PackTargets`: two textures per used buffer (main/alt), flipped after each pass that writes them, as packs expect |
 | `sampler2DShadow` + `shadow2D` | samplers must be plain 2D/cube | translator turns them into `sampler2D` + manual compare helpers |
 | gbuffers programs replace the fixed pipeline for terrain/entities/... | terrain comes from Sodium's own shaders, entities from vanilla core shaders, single colour attachment | phase 2 (see below) |
-| shadow pass with the pack's own (often distorted) projection | Velo already renders a sun shadow map through Sodium | phase 2: run the pack's `shadow` program in that pass |
+| shadow pass with the pack's own (often distorted) projection | QRX_ already renders a sun shadow map through Sodium | phase 2: run the pack's `shadow` program in that pass |
 
 ## Pieces
 
@@ -46,17 +46,17 @@ source set for 26.2 only (like `vulkan/` for 1.21.11). Production jars do not co
      `shadowtex0/1`, `shadowcolor0/1`, `noisetex`, `watershadow`.
 5. `PackCompiler` - runs the translated source through MC's own `GlslCompiler` path (`GpuDevice.precompilePipeline`
    with our `ShaderSource`) and, offline, through LWJGL shaderc with the same options (coverage tool).
-6. `PackRuntime` (26.2) - after `LevelRenderer.render` (where Velo Shaders' light pass runs, before the hand):
+6. `PackRuntime` (26.2) - after `LevelRenderer.render` (where QRX_ Shaders' light pass runs, before the hand):
    copy main colour -> `colortex0`, convert depth -> `depthtex0/1`, run `deferred*`, `composite*` and `final` as
    full-screen MRT passes, write the result back to the main target. One `VeloPackUniforms` buffer per frame.
 7. `ShaderPackModule` (dev) - picks a pack, shows its status line (running / partial / unsupported + reason) and turns
-   Velo Shaders off while a pack runs (both own the frame).
+   QRX_ Shaders off while a pack runs (both own the frame).
 
 ## Fail-safe rules
 
 - Everything before the first frame (load, preprocess, translate, compile) runs in a try/catch; any failure = the pack is
   rejected with the first error, nothing is installed.
-- A pass that throws at draw time disables the pack for the session (same rule as Velo Shaders' post passes).
+- A pass that throws at draw time disables the pack for the session (same rule as QRX_ Shaders' post passes).
 - Packs whose lighting needs G-buffer data we cannot provide yet (deferred/composite read `colortex1+` written only by
   `gbuffers_*`) are reported as "partial"; the module only runs them when the user explicitly allows partial packs.
 
@@ -64,8 +64,8 @@ source set for 26.2 only (like `vulkan/` for 1.21.11). Production jars do not co
 
 1. Translator + coverage tool against real packs (offline, shaderc). Post programs on the runtime with a test pack.
 2. `gbuffers_terrain`/`gbuffers_water` through Sodium (extra colour attachments on Sodium's pass, pack vertex inputs
-   from Sodium's vertex format, `mc_Entity` from `block.properties` through the per-vertex code Velo already writes)
-   and the pack's `shadow` program in Velo's shadow-map pass.
+   from Sodium's vertex format, `mc_Entity` from `block.properties` through the per-vertex code QRX_ already writes)
+   and the pack's `shadow` program in QRX_'s shadow-map pass.
 3. Entities, hand, particles, sky, clouds, weather `gbuffers_*` through vanilla core-shader overrides.
 
 ## Coverage (2026-12-03 evening, phases 1 + 2)
@@ -74,7 +74,7 @@ What runs: screen passes (begin/prepare before the terrain, deferred before the 
 level), the terrain programs on Sodium (`gbuffers_terrain`/fallbacks for solid + cutout, `gbuffers_water` for
 translucent) and the pack's `shadow` program in its own Sodium shadow pass (shadowtex0/1, shadowcolor0/1), with the
 pack's G-buffer targets, every standard uniform, custom uniforms, custom textures (`texture.noise`,
-`texture.<stage>.<buffer>` PNGs), depthtex0/1, `mc_Entity` for the blocks Velo marks and `clouds=off`. What doesn't
+`texture.<stage>.<buffer>` PNGs), depthtex0/1, `mc_Entity` for the blocks QRX_ marks and `clouds=off`. What doesn't
 yet: entity, block-entity, hand, sky, cloud, weather, particle and beacon programs (vanilla draws those - entities
 look vanilla-lit inside the pack's picture), compute, geometry stages, image load/store, `sampler3D`, per-buffer
 scale, `dh_*`, raw (.dat) textures, 26.3. Pipelines compile synchronously when a pack is picked (Complementary:
@@ -90,7 +90,7 @@ excluded):
 
 | pack (local copies, never shipped) | status shown | what it looks like | frame |
 |---|---|---|---|
-| Velo test pack (ours) | READY | correct (fog, grade, vignette, custom uniform) | - |
+| QRX_ test pack (ours) | READY | correct (fog, grade, vignette, custom uniform) | - |
 | Complementary Reimagined r5.10 | PARTIAL | right: lighting, shadows, light shafts, reflections, its sky/clouds, sunsets | 7.1 ms |
 | Sildur's Vibrant 2.02 Extreme | READY | land, sky, clouds, shadows and god rays right; water still pale/white (open, see notes) | 4.8 ms |
 | MakeUp Ultra Fast 9.6b | READY | right: lighting, shadows, water reflections, sky | 4.1 ms |
@@ -106,29 +106,29 @@ cloudHeight was 0; varyings are matched by name; water read the attachment it dr
 
 ## Versions (2026-12-05, branch shaders-allvk)
 
-| version | Vulkan path | Velo Shaders | shader packs |
+| version | Vulkan path | QRX_ Shaders | shader packs |
 |---|---|---|---|
 | 26.2 | vanilla Vulkan | yes | everything in this doc |
 | 26.3 | vanilla Vulkan (renderpearl) | yes | screen passes + terrain, water, shadow (shaders-allvk2), entity/block-entity/hand and weather programs (shaders-allvk3); none run in game yet. Sky (opt-in on 26.2 too) and particle programs not yet; OIT (Fabulous) translucent draws stay the game's |
-| 26.1 | Velo's own Vulkan (vulkan/java261, -Dvelo.vulkan) | screen passes only (shaders-allvk3): grade/bloom and the light chain without the sun shadow map; also on OpenGL | screen passes + terrain, water and shadow programs through Velo-VK's SodiumTerrain + entity/block entity/hand/particle/weather programs (and the sky, opt-in -Dvelo.packSky as on 26.2) through `VeloVkExtras.passHook` (shaders-allvk3, not run in game yet). Refused without Velo's Vulkan |
-| 1.21.11 | Velo's own Vulkan (vulkan/java) or VulkanMod mode | screen passes only, as on 26.1 (also on OpenGL) | as on 26.1 (shaders-allvk3, Yarn copy of the runtime; not run in game yet); not with VulkanMod (refused) |
+| 26.1 | QRX_'s own Vulkan (vulkan/java261, -Dvelo.vulkan) | screen passes only (shaders-allvk3): grade/bloom and the light chain without the sun shadow map; also on OpenGL | screen passes + terrain, water and shadow programs through QRX_-VK's SodiumTerrain + entity/block entity/hand/particle/weather programs (and the sky, opt-in -Dvelo.packSky as on 26.2) through `VeloVkExtras.passHook` (shaders-allvk3, not run in game yet). Refused without QRX_'s Vulkan |
+| 1.21.11 | QRX_'s own Vulkan (vulkan/java) or VulkanMod mode | screen passes only, as on 26.1 (also on OpenGL) | as on 26.1 (shaders-allvk3, Yarn copy of the runtime; not run in game yet); not with VulkanMod (refused) |
 | 1.21.1-1.21.10 | VulkanMod mode only | no | no |
 
 Below 1.21.11 a stand-in module `velo-shaders-info` (VeloShadersInfoModule) explains it in the R-Shift menu and never turns on.
 
-26.1 / 1.21.11 on Velo's own Vulkan (shaders-allvk2):
-- Velo-VK device extension `vulkan/java*/.../mc/VeloVkExtras` (public): `createTexture(label, usage, glFormatName, w, h, mips)`
+26.1 / 1.21.11 on QRX_'s own Vulkan (shaders-allvk2):
+- QRX_-VK device extension `vulkan/java*/.../mc/VeloVkExtras` (public): `createTexture(label, usage, glFormatName, w, h, mips)`
   for float and other formats (RGBA16F, RGBA32F, R11F_G11F_B10F, RGB10_A2, R16F, R32F, RG16F, integer formats...; the game
   sees RGBA8, the real texel size is kept for uploads/readback), `usable(format, blend)` falls back to a format the card can
   draw into, `openPass(colors[], clears[][], depth, clearDepth)` = one dynamic-rendering instance with N colour attachments
   (pipeline variants keyed by the format tuple), `blendOff(pipeline, mask)` per-target blending, `clearColor(texture, rgba)`.
-- Velo-VK's ShaderTranslator now keeps explicit `layout(location = N)` on fragment outputs and varyings (packs' translated
+- QRX_-VK's ShaderTranslator now keeps explicit `layout(location = N)` on fragment outputs and varyings (packs' translated
   sources), sizes matrix varyings, splits `uniform sampler2D a, b;`, and its main wrapper is `velo_vk_main` (packs already
-  have a `velo_main`). Screen passes of 11 packs through ShaderTranslator + Velo-VK's shaderc options: 131/137 compile; the
+  have a `velo_main`). Screen passes of 11 packs through ShaderTranslator + QRX_-VK's shaderc options: 131/137 compile; the
   6 failures are translator-side (Bliss sunVec redefinition / precision overload, Photon struct varyings overlapping
   locations, Nostalgia textureGather on a shadow sampler, SDV composite11 texCoord): the current CoverageTool (26.2 path)
   fails on the same 6 with the same errors (checked 2026-12-05; the cov-*.txt files in velo-shaders-work/out are older).
-  Vanilla 26.1 + Sodium 0.8 + Velo core shaders: old vs new ShaderTranslator output identical apart from the main rename
+  Vanilla 26.1 + Sodium 0.8 + QRX_ core shaders: old vs new ShaderTranslator output identical apart from the main rename
   (32 pairs). Pack screen passes declare at most 18 descriptors (push-descriptor limit is usually 32).
 - 26.1 runtime = the shared tree Synced into `build/generated/shaderpack261` with `shaderpack/renames-26.1.txt`: 26.2-only
   types (GpuFormat, BindGroupLayout, ColorTargetState, RenderPipeline builder, GpuDevice/RenderSystem/CommandEncoder/
@@ -136,26 +136,26 @@ Below 1.21.11 a stand-in module `velo-shaders-info` (VeloShadersInfoModule) expl
   26.1's API + VeloVkExtras; three 26.1 call renames are in the same file. PackTerrain/PackShadow/PackEntities are stand-ins
   there (PackEntities still is; PackGpu.GEOMETRY = true since shaders-allvk3). Frame hooks: `VkPackFramesMixin` (26.1 only) calls VeloShaderPasses' 26.1 branch
   (light after the level, afterHand, catch-up before the outline) and captures the sky state for the sun uniforms.
-  `PackGpu.available()/UNAVAILABLE`: a pack is refused without Velo's Vulkan renderer.
+  `PackGpu.available()/UNAVAILABLE`: a pack is refused without QRX_'s Vulkan renderer.
 - For shaders-r5: new shared-code rules - `PackGpu.mainFormat()` instead of the main target's `getFormat()`;
   `PackGpu.available()` is checked before install. New 26.2 API in shared runtime files needs a compat stand-in (or a
   PackGpu call) for 26.1, and `:26.1:compileDevJava` joins the merge check. r5's raw-Vulkan files (PackVk & co) would need
-  Velo-VK's VkCore on 26.1 - exclude them there with stand-ins like on 26.3.
+  QRX_-VK's VkCore on 26.1 - exclude them there with stand-ins like on 26.3.
 - Terrain/water/shadow on 26.1 (shaders-allvk3): `SodiumTerrain.PackPrograms` (vulkan/java261) - the pack runtime hands
-  Velo-VK's Sodium 0.8 terrain {vertex, fragment} per pass (26.2's TerrainWrapper over Sodium 0.8's own `chunk_vertex.glsl`
+  QRX_-VK's Sodium 0.8 terrain {vertex, fragment} per pass (26.2's TerrainWrapper over Sodium 0.8's own `chunk_vertex.glsl`
   + `chunk_matrices.glsl`, `#define USE_VERTEX_COMPRESSION`; region offset/time stay loose uniforms, SodiumTerrain makes
   them push constants), the colour targets per pass (main colour + G-buffer, several attachments in one dynamic rendering)
   and its samplers/blocks by name (recorded through compat `RenderPass.recorder`). Shadow: `VeloShadowSodiumMixin`'s 26.1
   branch (RenderSectionManager.renderLayer HEAD, solid layer) redraws Sodium's meshes from `VeloShadowLists` (26.1 branch)
   with the pack's shadow matrices while `SodiumTerrain.shadowPass` is set: the shadow program draws into shadowcolor0/1 +
-  shadowtex0 (the wrapper's z remap is dropped - Velo-VK remaps GL depth itself), nothing else is drawn in that pass.
+  shadowtex0 (the wrapper's z remap is dropped - QRX_-VK remaps GL depth itself), nothing else is drawn in that pass.
   `VeloShadowTargetMixin` 26.1 branch: own batches, no block-face culling in the shadow pass. Face/material codes: the
   Sodium vertex mixins (VeloFoliage/VeloFluid/VeloBlockRenderContextAccessor) now apply on 26.1 too (Sodium 0.8 has the
-  same BlockRenderer/DefaultFluidRenderer shape). Offline (`VKT`: wrapper -> SodiumTerrain's loose-to-block -> Velo-VK
+  same BlockRenderer/DefaultFluidRenderer shape). Offline (`VKT`: wrapper -> SodiumTerrain's loose-to-block -> QRX_-VK
   ShaderTranslator -> shaderc) over 14 packs: terrain/water 30/39, shadow 12/12; the 9 failures are already in the pack
   translator's output (Bliss `FlatNormals` and SDV `noisetex` declarations missing, Nostalgia/VanillaPlus `textureGather` on a
   plain sampler2D) - translator-side, same on 26.2.
-- Entity programs on 26.1 and 1.21.11 (shaders-allvk3): no PreparedRenderType hook there - Velo-VK itself has the hook.
+- Entity programs on 26.1 and 1.21.11 (shaders-allvk3): no PreparedRenderType hook there - QRX_-VK itself has the hook.
   `VeloVkExtras.passHook` (vulkan/java and vulkan/java261): `opening()` runs before a game pass without clears opens (no
   pass open: the pack maps its uniform blocks there once per frame, and the sky's first pass runs the frame's G-buffer
   clear/begin passes); `pipeline()` sees every `setPipeline` of a game pass and may return a `Swap` (our pipeline + the
@@ -167,17 +167,17 @@ Below 1.21.11 a stand-in module `velo-shaders-info` (VeloShadersInfoModule) expl
   buffer they also write stay vanilla (no copy inside a game pass). `shaderpack/java1211/.../PackEntities` (Yarn) and
   `shaderpack/java261/.../PackEntities` (Mojmap) are twins - change both. Fabulous graphics: entities draw into the
   entity target, not the main one - nothing is swapped there (vanilla look). With -Dvelo.packSky every game pass's label
-  is looked up (string per pass on 1.21.11) - opt-in only. Offline: CoverageTool + a Velo-VK translate/shaderc step
+  is looked up (string per pass on 1.21.11) - opt-in only. Offline: CoverageTool + a QRX_-VK translate/shaderc step
   (scratch copy, 512 KB LWJGL stack as in game), after the r5 merge: 80/80 wrapped entity/particle/weather/sky pairs and
   83/83 screen passes of 6 packs (Complementary, BSL, Bliss, MakeUp, AstraLex, Kappa) compile.
-- Everything else on 26.1/1.21.11 (shaders-allvk3, 2026-12-05): Velo-VK (vulkan/java + vulkan/java261, same edits) has
+- Everything else on 26.1/1.21.11 (shaders-allvk3, 2026-12-05): QRX_-VK (vulkan/java + vulkan/java261, same edits) has
   compute pipelines (`VeloVkExtras.compute/dispatch`, push descriptors by name from the device slots, full barriers around
   the dispatch), STORAGE_IMAGE / STORAGE_BUFFER descriptor kinds (graphics, compute and SodiumTerrain; every buffer gets
   STORAGE usage, so packs' bufferObjects are real storage buffers), 3D images/views (`createTexture(..., depth, mips,
   storage)`, blank 3D/storage fallbacks), raw uploads (`VeloVkExtras.upload`), and a geometry stage (ShaderTranslator
   translate(vertex, geometry, fragment): the .gsh keeps the pack translator's explicit locations and maps the clip depth at
   every EmitVertex; terrain pipeline only, i.e. the shadow program - RVoxels). shaderpack/java261 PackVk/PackCompute are
-  real now (also renamed into 1.21.11); PackGpu.LIMITS is empty. Offline over 15 packs through Velo-VK: entity 177/177,
+  real now (also renamed into 1.21.11); PackGpu.LIMITS is empty. Offline over 15 packs through QRX_-VK: entity 177/177,
   screen 193/194, compute 13/13, RVoxels shadow vsh+gsh+fsh OK (the two left are pack-translator errors:
   physics_ocean_shadow, clrwl_shadow_distort.csh). Device features: geometryShader, fragment/vertex stores, extended
   storage formats when the card has them (a .gsh on a card without geometry shaders fails that program only).
@@ -196,7 +196,7 @@ Below 1.21.11 a stand-in module `velo-shaders-info` (VeloShadersInfoModule) expl
   same PackPrograms hook as 26.1 (Sodium 0.8.15); the Sodium vertex/shadow mixins have 1.21.11 branches (Sodium mixins
   don't remap: the game's types in their targets are intermediary names, e.g. `class_11515` = BlockRenderLayer,
   `class_1058` = Sprite). Fog start/end on 1.21.11 are vanilla's render-distance fog worked out from the view distance.
-- Velo Shaders on 26.1 and 1.21.11 (shaders-allvk3): the screen passes only (`VeloShadersModule.SCREEN_PASSES_ONLY`): the
+- QRX_ Shaders on 26.1 and 1.21.11 (shaders-allvk3): the screen passes only (`VeloShadersModule.SCREEN_PASSES_ONLY`): the
   grade chain (bloom, exposure, contrast, saturation, tint, vignette) and the light chain (AO, sunlight, clouds, god rays,
   fog; no sun shadow map - `shadowMapActive()` is false, 1x1 stand-ins for the two shadow textures). Post chain format,
   post shaders and the Globals block are the same as 26.2's, so `build.gradle.kts` builds a built-in pack
@@ -261,10 +261,10 @@ Why not more (blockers):
   (attachment count/format must match). Needs a hook where 26.3 opens the solid phase pass, or drawing Sodium's meshes a second
   time into our own pass (like the 26.3 shadow map does, before the frame graph). Entities: no drawFromBuffer on 26.3.
 - 26.1 / 1.21.11 (before shaders-allvk2's VeloVkExtras): their render API has one colour attachment per pass and
-  only RGBA8/RED8/RED8I/DEPTH32 textures - packs need MRT + float buffers. Velo-VK keeps GL conventions (forward Z, GL clip
-  depth remapped in the vertex shader, bottom-up rows) and re-translates GL shaders; Sodium 0.8 there is redirected to Velo-VK's
-  own terrain (SodiumTerrain), not Sodium 0.9's renderer Velo Shaders hooks. A port = Velo Shaders' terrain/shadow hooks in
-  SodiumTerrain + an MRT/float extension in Velo-VK's device, i.e. a new feature, not plumbing.
+  only RGBA8/RED8/RED8I/DEPTH32 textures - packs need MRT + float buffers. QRX_-VK keeps GL conventions (forward Z, GL clip
+  depth remapped in the vertex shader, bottom-up rows) and re-translates GL shaders; Sodium 0.8 there is redirected to QRX_-VK's
+  own terrain (SodiumTerrain), not Sodium 0.9's renderer QRX_ Shaders hooks. A port = QRX_ Shaders' terrain/shadow hooks in
+  SodiumTerrain + an MRT/float extension in QRX_-VK's device, i.e. a new feature, not plumbing.
 - VulkanMod mode: VulkanMod replaces the device and Sodium is parked - nothing to hook.
 
 ## Progress notes (successor: read this first)
@@ -273,7 +273,7 @@ Why not more (blockers):
 - Dev tooling: ShaderBench configs `pack=<name>[+partial][+view=<buf>@<point>]` show one buffer instead of the frame
   (`<buf>` = colortex index, `m` = the game's colour target, `d0`/`d1` = converted depth; `<point>` = a pass name,
   `gbuffers` = after the opaque terrain, `level` = before the first composite pass, `end`). `-Dvelo.packDumpUniforms=true`
-  logs every uniform value at frame 400. Velo Shaders configs take `#<n>` for a fixed cost A/B phase
+  logs every uniform value at frame 400. QRX_ Shaders configs take `#<n>` for a fixed cost A/B phase
   (`VeloShadersModule.AB_NAMES`; 4 no grade, 6 no shader sky, 7 no chunk lighting, 8 shaders inert).
 - Uniforms: every standard name now has a real value (cloudHeight was 0 = clouds in the ground; dimension, heights,
   player state, atlas size, eye position ...).
@@ -360,12 +360,12 @@ of game classes for the offline tools) and the 26.3 2D raw-texture upload.
 Worktree `velo-shaders2`, branch `shaders-r4` (from merge-dec1). Runs `r4a`..`r4h` in `~/.cache/velo-shaders-work/out`
 (plans `plan-r4*.properties`), contact sheets in the session scratchpad / report below.
 
-- **GPU entities vs packs**: Velo Turbo's GPU entities (`GpuModelMeshes`) and block displays drew past the pack's
+- **GPU entities vs packs**: QRX_ Turbo's GPU entities (`GpuModelMeshes`) and block displays drew past the pack's
   entity programs - mobs vanished in MakeUp/Sildur's and left lake-bed holes (their depth without the pack's colour).
-  Both now step aside while `ShaderPackTerrain.entities` is set. They also skip while Velo Shaders run (Velo's entity
+  Both now step aside while `ShaderPackTerrain.entities` is set. They also skip while QRX_ Shaders run (QRX_'s entity
   shaders don't match the GPU path's inputs: it failed once and stayed off for the session), and a twin that fails to
-  compile while the Velo Shaders pack is still loaded (module switching) is no longer a session-long failure.
-- **VELO-253 (Velo Shaders clouds over every block)**: reproduced with a waypoint beam (`!waypoint:<dx>:<dz>` scene
+  compile while the QRX_ Shaders pack is still loaded (module switching) is no longer a session-long failure.
+- **QRX_-253 (QRX_ Shaders clouds over every block)**: reproduced with a waypoint beam (`!waypoint:<dx>:<dz>` scene
   command). 26.2's level renderer clears the main depth before its always-on-top gizmo pass (waypoint beams, Redstone
   Mode boxes, debug renderers); the light pass then saw sky everywhere. `VeloShadersDepthKeepMixin` copies the depth
   right before that pass and `VeloShaderPasses.light` puts it back (26.3: asks the level renderer for its separate
@@ -394,13 +394,13 @@ Worktree `velo-shaders2`, branch `shaders-r4` (from merge-dec1). Runs `r4a`..`r4
   Next, first verify the measurement: a debug water output with a constant, unmistakable colour, and make
   `view=<buf>@<pass>` show alpha (colortex5's alpha after deferred1 and at the water). Do not hunt a binding bug the
   trace already rules out.
-- **Velo Shaders <-> packs**: turning Velo Shaders on turns a running pack off (the pack used to keep the frame);
-  ShaderBench now really re-enables Velo Shaders after a pack config. Toggle test (item 8, `r4f`): Velo Shaders ->
-  4 packs -> Velo Shaders -> off gives the same picture as before each switch (face codes rebuilt correctly).
+- **QRX_ Shaders <-> packs**: turning QRX_ Shaders on turns a running pack off (the pack used to keep the frame);
+  ShaderBench now really re-enables QRX_ Shaders after a pack config. Toggle test (item 8, `r4f`): QRX_ Shaders ->
+  4 packs -> QRX_ Shaders -> off gives the same picture as before each switch (face codes rebuilt correctly).
 - **Compile hitch**: cold first pick of Complementary in a session: SPIR-V off-thread 9-16 s with the normal picture,
   then pipeline creation with one ~0.8-2 s render-thread step (the driver; the log now names the slowest pipeline).
   Warm (SPIR-V on disk): ready in 0.4-0.6 s, longest step <= 15 ms, renderer creation ~110 ms.
-- **Velo Shaders Low**: lake_sunset off 0.642 ms, Low 1.407 ms = **+0.765 ms** (was +0.82). Split: grade 0.155,
+- **QRX_ Shaders Low**: lake_sunset off 0.642 ms, Low 1.407 ms = **+0.765 ms** (was +0.82). Split: grade 0.155,
   shader sky 0.166 (was 0.222 - the Milky Way's fbm uses 3 octaves on Low), chunk lighting ~0.3, inert ~0.13.
 - **26.3 port: not started this round** (the facade plan under "Not done yet" stands; a full day).
 - Report sheets: `~/.cache/velo-shaders-work/out/report/r4_*.png` (velo253_beam, toggle, mobs, lake_sunset, forest,
@@ -462,7 +462,7 @@ Proposal: fix Complementary's water, then a tester-only switch on 26.2 (not a re
 - (superseded by round 3, kept for the record) **Entity / hand / block-entity programs (phase 3).** Vanilla draws them with its `core/entity` pipelines: one colour
   attachment, samplers Sampler0-2 only, uniform blocks DynamicTransforms/Projection/Fog/Globals/Lighting. Plan:
   (1) put the pack's uniform values into the tail of vanilla's Globals block (VeloShadersGlobalsMixin already grows it;
-  append the program's `VeloPackUniforms` members at fixed offsets after Velo's data and have the translator emit them
+  append the program's `VeloPackUniforms` members at fixed offsets after QRX_'s data and have the translator emit them
   as members of `Globals`), (2) serve translated `gbuffers_entities`/`gbuffers_hand` sources for `minecraft:core/entity`
   through a ShaderManager source hook while a pack runs and clear the pipeline cache on start/stop, (3) wrap the vertex
   stage for vanilla's entity format (Position, Color, UV0, UV1 overlay, UV2 light, Normal) like TerrainWrapper does for
@@ -497,6 +497,6 @@ Proposal: fix Complementary's water, then a tester-only switch on 26.2 (not a re
   `4@deferred1` (scene before water) is right; its deferred sky panorama `6@deferred` (what the water reflects, x3)
   comes out dark navy with the sun disc, so the white is most likely its screen-space reflection (`funReflections`
   in gbuffers_water reading colortex4/depth) - next: a copy of the pack that outputs `reflection.rgb`/`fresnel`.
-- Velo Shaders Low at lake_sunset (the old +0.97 ms scene): +0.84 ms (off 0.641 / Low 1.480 ms). Split: shaders inert
+- QRX_ Shaders Low at lake_sunset (the old +0.97 ms scene): +0.84 ms (off 0.641 / Low 1.480 ms). Split: shaders inert
   (module on, vanilla paths) +0.13, grade chain ~0.17, chunk lighting + water ~0.32, the rest (vertex work, sky) ~0.2.
   The grade chain can't fold into the chunk shaders (Sodium's globals have no room for the grade settings).

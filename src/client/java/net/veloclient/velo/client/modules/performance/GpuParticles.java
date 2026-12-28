@@ -1,7 +1,7 @@
 package net.veloclient.velo.client.modules.performance;
 
 /**
- * Velo Turbo "GPU Particles" (1.21.10 and newer): the graphics card turns each particle into its quad. The game keeps a
+ * QRX_ Turbo "GPU Particles" (1.21.10 and newer): the graphics card turns each particle into its quad. The game keeps a
  * frame's particles as flat arrays (12 floats and 2 ints each) and then rotates, converts and writes four vertices per
  * particle on the render thread; here those arrays are copied to the card as they are - no loop over the particles - and a
  * vertex shader does the rest ({@code core/particle_gpu*}). Fragment shader, blending, depth and order are vanilla's.
@@ -31,9 +31,9 @@ public final class GpuParticles {
 		if (gateReason == null) {
 			gateReason = gate();
 			if (gateReason.isEmpty()) {
-				net.veloclient.velo.VeloClient.LOGGER.info("[Velo] GPU particles on ({} per draw)", ParticlePack.window);
+				net.veloclient.velo.VeloClient.LOGGER.info("[QRX_] GPU particles on ({} per draw)", ParticlePack.window);
 			} else {
-				net.veloclient.velo.VeloClient.LOGGER.info("[Velo] GPU particles off: {}", gateReason);
+				net.veloclient.velo.VeloClient.LOGGER.info("[QRX_] GPU particles off: {}", gateReason);
 			}
 		}
 		return gateReason.isEmpty() && !packShaders();
@@ -78,7 +78,7 @@ public final class GpuParticles {
 			String foreign = ParticlePack.foreignMixin(store.getClass());
 			if (foreign != null) {
 				gateReason = foreign;
-				net.veloclient.velo.VeloClient.LOGGER.info("[Velo] GPU particles off: {}", foreign);
+				net.veloclient.velo.VeloClient.LOGGER.info("[QRX_] GPU particles off: {}", foreign);
 			}
 		}
 		return gateReason != null && gateReason.isEmpty();
@@ -139,7 +139,7 @@ public final class GpuParticles {
 			}
 			packShaders = replaced;
 			if (replaced) {
-				net.veloclient.velo.VeloClient.LOGGER.info("[Velo] GPU particles: a pack replaces the particle shaders - particles stay on the normal path");
+				net.veloclient.velo.VeloClient.LOGGER.info("[QRX_] GPU particles: a pack replaces the particle shaders - particles stay on the normal path");
 			}
 		}
 		return packShaders;
@@ -174,8 +174,8 @@ public final class GpuParticles {
 		private void send() {
 			var device = com.mojang.blaze3d.systems.RenderSystem.getDevice();
 			at = (at + 1) % RING;
-			com.mojang.blaze3d.buffers.GpuBuffer quads = ensure(0, pack.quadBytes(), "Velo GPU particle quads");
-			com.mojang.blaze3d.buffers.GpuBuffer extra = ensure(1, pack.extraBytes(), "Velo GPU particle colours");
+			com.mojang.blaze3d.buffers.GpuBuffer quads = ensure(0, pack.quadBytes(), "QRX_ GPU particle quads");
+			com.mojang.blaze3d.buffers.GpuBuffer extra = ensure(1, pack.extraBytes(), "QRX_ GPU particle colours");
 			pack.copy();
 			var encoder = device.createCommandEncoder();
 			encoder.writeToBuffer(quads.slice(0, pack.total * ParticlePack.QUAD_BYTES), pack.quads);
@@ -183,7 +183,7 @@ public final class GpuParticles {
 			if (zeros == null) {
 				var empty = org.lwjgl.system.MemoryUtil.memCalloc(ParticlePack.window * 4 * 12);
 				try {
-					zeros = device.createBuffer(() -> "Velo GPU particle zeros", com.mojang.blaze3d.buffers.GpuBuffer.USAGE_VERTEX, empty);
+					zeros = device.createBuffer(() -> "QRX_ GPU particle zeros", com.mojang.blaze3d.buffers.GpuBuffer.USAGE_VERTEX, empty);
 				} finally {
 					org.lwjgl.system.MemoryUtil.memFree(empty);
 				}
@@ -294,9 +294,9 @@ public final class GpuParticles {
 		if (gateReason == null) {
 			gateReason = gate();
 			if (gateReason.isEmpty()) {
-				net.veloclient.velo.VeloClient.LOGGER.info("[Velo] GPU particles on ({} per draw)", ParticlePack.window);
+				net.veloclient.velo.VeloClient.LOGGER.info("[QRX_] GPU particles on ({} per draw)", ParticlePack.window);
 			} else {
-				net.veloclient.velo.VeloClient.LOGGER.info("[Velo] GPU particles off: {}", gateReason);
+				net.veloclient.velo.VeloClient.LOGGER.info("[QRX_] GPU particles off: {}", gateReason);
 			}
 		}
 		return gateReason.isEmpty() && !packShaders();
@@ -341,7 +341,7 @@ public final class GpuParticles {
 			String foreign = ParticlePack.foreignMixin(store.getClass());
 			if (foreign != null) {
 				gateReason = foreign;
-				net.veloclient.velo.VeloClient.LOGGER.info("[Velo] GPU particles off: {}", foreign);
+				net.veloclient.velo.VeloClient.LOGGER.info("[QRX_] GPU particles off: {}", foreign);
 			}
 		}
 		return gateReason != null && gateReason.isEmpty();
@@ -398,7 +398,7 @@ public final class GpuParticles {
 			}
 			packShaders = replaced;
 			if (replaced) {
-				net.veloclient.velo.VeloClient.LOGGER.info("[Velo] GPU particles: a pack replaces the particle shaders - particles stay on the normal path");
+				net.veloclient.velo.VeloClient.LOGGER.info("[QRX_] GPU particles: a pack replaces the particle shaders - particles stay on the normal path");
 			}
 		}
 		return packShaders;
@@ -433,8 +433,8 @@ public final class GpuParticles {
 		private void send() {
 			var device = com.mojang.blaze3d.systems.RenderSystem.getDevice();
 			at = (at + 1) % RING;
-			com.mojang.blaze3d.buffers.GpuBuffer quads = ensure(0, pack.quadBytes(), "Velo GPU particle quads");
-			com.mojang.blaze3d.buffers.GpuBuffer extra = ensure(1, pack.extraBytes(), "Velo GPU particle colours");
+			com.mojang.blaze3d.buffers.GpuBuffer quads = ensure(0, pack.quadBytes(), "QRX_ GPU particle quads");
+			com.mojang.blaze3d.buffers.GpuBuffer extra = ensure(1, pack.extraBytes(), "QRX_ GPU particle colours");
 			pack.copy();
 			var encoder = device.createCommandEncoder();
 			encoder.writeToBuffer(quads.slice(0, pack.total * ParticlePack.QUAD_BYTES), pack.quads);
@@ -442,7 +442,7 @@ public final class GpuParticles {
 			if (zeros == null) {
 				var empty = org.lwjgl.system.MemoryUtil.memCalloc(ParticlePack.window * 4 * 12);
 				try {
-					zeros = device.createBuffer(() -> "Velo GPU particle zeros", com.mojang.blaze3d.buffers.GpuBuffer.USAGE_VERTEX, empty);
+					zeros = device.createBuffer(() -> "QRX_ GPU particle zeros", com.mojang.blaze3d.buffers.GpuBuffer.USAGE_VERTEX, empty);
 				} finally {
 					org.lwjgl.system.MemoryUtil.memFree(empty);
 				}
@@ -541,9 +541,9 @@ public final class GpuParticles {
 		if (gateReason == null) {
 			gateReason = gate();
 			if (gateReason.isEmpty()) {
-				net.veloclient.velo.VeloClient.LOGGER.info("[Velo] GPU particles on ({} per draw)", ParticlePack.window);
+				net.veloclient.velo.VeloClient.LOGGER.info("[QRX_] GPU particles on ({} per draw)", ParticlePack.window);
 			} else {
-				net.veloclient.velo.VeloClient.LOGGER.info("[Velo] GPU particles off: {}", gateReason);
+				net.veloclient.velo.VeloClient.LOGGER.info("[QRX_] GPU particles off: {}", gateReason);
 			}
 		}
 		return gateReason.isEmpty() && !packShaders();
@@ -587,7 +587,7 @@ public final class GpuParticles {
 			String foreign = ParticlePack.foreignMixin(store.getClass());
 			if (foreign != null) {
 				gateReason = foreign;
-				net.veloclient.velo.VeloClient.LOGGER.info("[Velo] GPU particles off: {}", foreign);
+				net.veloclient.velo.VeloClient.LOGGER.info("[QRX_] GPU particles off: {}", foreign);
 			}
 		}
 		return gateReason != null && gateReason.isEmpty();
@@ -650,7 +650,7 @@ public final class GpuParticles {
 			}
 			packShaders = replaced;
 			if (replaced) {
-				net.veloclient.velo.VeloClient.LOGGER.info("[Velo] GPU particles: a pack replaces the particle shaders - particles stay on the normal path");
+				net.veloclient.velo.VeloClient.LOGGER.info("[QRX_] GPU particles: a pack replaces the particle shaders - particles stay on the normal path");
 			}
 		}
 		return packShaders;
@@ -684,8 +684,8 @@ public final class GpuParticles {
 		private void send() {
 			var device = com.mojang.blaze3d.systems.RenderSystem.getDevice();
 			at = (at + 1) % RING;
-			com.mojang.blaze3d.buffers.GpuBuffer quads = ensure(0, pack.quadBytes(), "Velo GPU particle quads");
-			com.mojang.blaze3d.buffers.GpuBuffer extra = ensure(1, pack.extraBytes(), "Velo GPU particle colours");
+			com.mojang.blaze3d.buffers.GpuBuffer quads = ensure(0, pack.quadBytes(), "QRX_ GPU particle quads");
+			com.mojang.blaze3d.buffers.GpuBuffer extra = ensure(1, pack.extraBytes(), "QRX_ GPU particle colours");
 			pack.copy();
 			var encoder = device.createCommandEncoder();
 			encoder.writeToBuffer(quads.slice(0, pack.total * ParticlePack.QUAD_BYTES), pack.quads);
@@ -693,7 +693,7 @@ public final class GpuParticles {
 			if (zeros == null) {
 				var empty = org.lwjgl.system.MemoryUtil.memCalloc(ParticlePack.window * 4 * 12);
 				try {
-					zeros = device.createBuffer(() -> "Velo GPU particle zeros", com.mojang.blaze3d.buffers.GpuBuffer.USAGE_VERTEX, empty);
+					zeros = device.createBuffer(() -> "QRX_ GPU particle zeros", com.mojang.blaze3d.buffers.GpuBuffer.USAGE_VERTEX, empty);
 				} finally {
 					org.lwjgl.system.MemoryUtil.memFree(empty);
 				}
@@ -802,9 +802,9 @@ public final class GpuParticles {
 		if (gateReason == null) {
 			gateReason = gate();
 			if (gateReason.isEmpty()) {
-				net.veloclient.velo.VeloClient.LOGGER.info("[Velo] GPU particles on ({} per draw)", ParticlePack.window);
+				net.veloclient.velo.VeloClient.LOGGER.info("[QRX_] GPU particles on ({} per draw)", ParticlePack.window);
 			} else {
-				net.veloclient.velo.VeloClient.LOGGER.info("[Velo] GPU particles off: {}", gateReason);
+				net.veloclient.velo.VeloClient.LOGGER.info("[QRX_] GPU particles off: {}", gateReason);
 			}
 		}
 		return gateReason.isEmpty() && !packShaders();
@@ -847,7 +847,7 @@ public final class GpuParticles {
 			String foreign = ParticlePack.foreignMixin(store.getClass());
 			if (foreign != null) {
 				gateReason = foreign;
-				net.veloclient.velo.VeloClient.LOGGER.info("[Velo] GPU particles off: {}", foreign);
+				net.veloclient.velo.VeloClient.LOGGER.info("[QRX_] GPU particles off: {}", foreign);
 			}
 		}
 		return gateReason != null && gateReason.isEmpty();
@@ -913,7 +913,7 @@ public final class GpuParticles {
 			}
 			packShaders = replaced;
 			if (replaced) {
-				net.veloclient.velo.VeloClient.LOGGER.info("[Velo] GPU particles: a pack replaces the particle shaders - particles stay on the normal path");
+				net.veloclient.velo.VeloClient.LOGGER.info("[QRX_] GPU particles: a pack replaces the particle shaders - particles stay on the normal path");
 			}
 		}
 		return packShaders;
@@ -947,8 +947,8 @@ public final class GpuParticles {
 		private void send() {
 			var device = com.mojang.blaze3d.systems.RenderSystem.getDevice();
 			at = (at + 1) % RING;
-			com.mojang.renderpearl.api.buffers.GpuBuffer quads = ensure(0, pack.quadBytes(), "Velo GPU particle quads");
-			com.mojang.renderpearl.api.buffers.GpuBuffer extra = ensure(1, pack.extraBytes(), "Velo GPU particle colours");
+			com.mojang.renderpearl.api.buffers.GpuBuffer quads = ensure(0, pack.quadBytes(), "QRX_ GPU particle quads");
+			com.mojang.renderpearl.api.buffers.GpuBuffer extra = ensure(1, pack.extraBytes(), "QRX_ GPU particle colours");
 			pack.copy();
 			var encoder = device.createCommandEncoder();
 			encoder.writeToBuffer(quads.slice(0, pack.total * ParticlePack.QUAD_BYTES), pack.quads);
@@ -956,7 +956,7 @@ public final class GpuParticles {
 			if (zeros == null) {
 				var empty = org.lwjgl.system.MemoryUtil.memCalloc(ParticlePack.window * 4 * 12);
 				try {
-					zeros = device.createBuffer(() -> "Velo GPU particle zeros", com.mojang.renderpearl.api.buffers.GpuBuffer.USAGE_VERTEX, empty);
+					zeros = device.createBuffer(() -> "QRX_ GPU particle zeros", com.mojang.renderpearl.api.buffers.GpuBuffer.USAGE_VERTEX, empty);
 				} finally {
 					org.lwjgl.system.MemoryUtil.memFree(empty);
 				}
@@ -1070,9 +1070,9 @@ public final class GpuParticles {
 		if (gateReason == null) {
 			gateReason = gate();
 			if (gateReason.isEmpty()) {
-				net.veloclient.velo.VeloClient.LOGGER.info("[Velo] GPU particles on ({} per draw)", ParticlePack.window);
+				net.veloclient.velo.VeloClient.LOGGER.info("[QRX_] GPU particles on ({} per draw)", ParticlePack.window);
 			} else {
-				net.veloclient.velo.VeloClient.LOGGER.info("[Velo] GPU particles off: {}", gateReason);
+				net.veloclient.velo.VeloClient.LOGGER.info("[QRX_] GPU particles off: {}", gateReason);
 			}
 		}
 		return gateReason.isEmpty() && !packShaders();
@@ -1116,7 +1116,7 @@ public final class GpuParticles {
 			String foreign = ParticlePack.foreignMixin(store.getClass());
 			if (foreign != null) {
 				gateReason = foreign;
-				net.veloclient.velo.VeloClient.LOGGER.info("[Velo] GPU particles off: {}", foreign);
+				net.veloclient.velo.VeloClient.LOGGER.info("[QRX_] GPU particles off: {}", foreign);
 			}
 		}
 		return gateReason != null && gateReason.isEmpty();
@@ -1182,7 +1182,7 @@ public final class GpuParticles {
 			}
 			packShaders = replaced;
 			if (replaced) {
-				net.veloclient.velo.VeloClient.LOGGER.info("[Velo] GPU particles: a pack replaces the particle shaders - particles stay on the normal path");
+				net.veloclient.velo.VeloClient.LOGGER.info("[QRX_] GPU particles: a pack replaces the particle shaders - particles stay on the normal path");
 			}
 		}
 		return packShaders;
@@ -1216,8 +1216,8 @@ public final class GpuParticles {
 		private void send() {
 			var device = com.mojang.blaze3d.systems.RenderSystem.getDevice();
 			at = (at + 1) % RING;
-			com.mojang.renderpearl.api.buffers.GpuBuffer quads = ensure(0, pack.quadBytes(), "Velo GPU particle quads");
-			com.mojang.renderpearl.api.buffers.GpuBuffer extra = ensure(1, pack.extraBytes(), "Velo GPU particle colours");
+			com.mojang.renderpearl.api.buffers.GpuBuffer quads = ensure(0, pack.quadBytes(), "QRX_ GPU particle quads");
+			com.mojang.renderpearl.api.buffers.GpuBuffer extra = ensure(1, pack.extraBytes(), "QRX_ GPU particle colours");
 			pack.copy();
 			var encoder = device.createCommandEncoder();
 			encoder.writeToBuffer(quads.slice(0, pack.total * ParticlePack.QUAD_BYTES), pack.quads);
@@ -1225,7 +1225,7 @@ public final class GpuParticles {
 			if (zeros == null) {
 				var empty = org.lwjgl.system.MemoryUtil.memCalloc(ParticlePack.window * 4 * 12);
 				try {
-					zeros = device.createBuffer(() -> "Velo GPU particle zeros", com.mojang.renderpearl.api.buffers.GpuBuffer.USAGE_VERTEX, empty);
+					zeros = device.createBuffer(() -> "QRX_ GPU particle zeros", com.mojang.renderpearl.api.buffers.GpuBuffer.USAGE_VERTEX, empty);
 				} finally {
 					org.lwjgl.system.MemoryUtil.memFree(empty);
 				}

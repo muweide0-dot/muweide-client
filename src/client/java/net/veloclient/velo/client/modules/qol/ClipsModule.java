@@ -34,7 +34,7 @@ public final class ClipsModule extends AbstractModule implements Configurable {
 	private String fps = "24";
 	private String resolution = "720p";
 	private double quality = 75;
-	// Clips Pro (Velo+): a real video buffer through FFmpeg.
+	// Clips Pro (QRX_+): a real video buffer through FFmpeg.
 	private static final List<String> PRO_QUALITY = List.of("Balanced", "High", "Max");
 	private boolean pro = true;
 	private double proMinutes = 3;
@@ -50,10 +50,10 @@ public final class ClipsModule extends AbstractModule implements Configurable {
 	private int plusCheck;
 
 	public ClipsModule() {
-		super("clips", "Clips", "Save the last 30 seconds of gameplay with one key (F8). Velo+ Clips Pro: 2-5 minutes at 1080p60, auto clips and share links.",
+		super("clips", "Clips", "Save the last 30 seconds of gameplay with one key (F8). QRX_+ Clips Pro: 2-5 minutes at 1080p60, auto clips and share links.",
 				ModuleCategory.QOL, SafetyTag.ALWAYS_SAFE, false);
 		ClientTickEvents.END_CLIENT_TICK.register(client -> {
-			// Velo+ is only known once you're signed in: switch to Clips Pro (or back) when that changes.
+			// QRX_+ is only known once you're signed in: switch to Clips Pro (or back) when that changes.
 			if (isEnabled() && pro && ++plusCheck % 100 == 0) {
 				boolean plus = net.veloclient.velo.client.namestyle.NameStyles.plus();
 				if (plus != net.veloclient.velo.client.clips.ProClipRecorder.active()) {
@@ -106,7 +106,7 @@ public final class ClipsModule extends AbstractModule implements Configurable {
 		});
 	}
 
-	/** Clips Pro when it's on and you're Velo+; else the graphics card encoder when there is one; else the in-memory buffer. */
+	/** Clips Pro when it's on and you're QRX_+; else the graphics card encoder when there is one; else the in-memory buffer. */
 	private void apply() {
 		boolean usePro = isEnabled() && pro && net.veloclient.velo.client.namestyle.NameStyles.plus();
 		if (isEnabled() && !usePro && graphicsEncoder && hardware == 0) {
@@ -146,10 +146,10 @@ public final class ClipsModule extends AbstractModule implements Configurable {
 	public List<ConfigField> configFields() {
 		return List.of(
 				KeybindConfig.field("Save Clip Key", SAVE_KEY),
-				new ConfigField.ToggleField("Clips Pro (Velo+)", () -> pro, v -> {
+				new ConfigField.ToggleField("Clips Pro (QRX_+)", () -> pro, v -> {
 					pro = v;
 					if (v && !net.veloclient.velo.client.namestyle.NameStyles.plus()) {
-						NotificationOverlay.show(new NotificationOverlay.Toast(null, null, "Clips Pro is part of Velo+",
+						NotificationOverlay.show(new NotificationOverlay.Toast(null, null, "Clips Pro is part of QRX_+",
 								"A 2-5 minute 1080p60 buffer, auto clips and share links. Get it in the Store.", 5000, null, null, null));
 					}
 					apply();
@@ -216,10 +216,10 @@ public final class ClipsModule extends AbstractModule implements Configurable {
 					quality = Math.round(v);
 					apply();
 				}, v -> (int) Math.round(v) + "%"),
-				// F2: the normal Minecraft folder (default) or this Velo instance - shared with the launcher (screenshots.json).
-				new ConfigField.ChoiceField(SCREENSHOTS_FOLDER, List.of("Minecraft Folder", "Velo Instance"),
-						() -> net.veloclient.velo.client.util.ScreenshotFolder.useMinecraftFolder() ? "Minecraft Folder" : "Velo Instance",
-						v -> net.veloclient.velo.client.util.ScreenshotFolder.setUseMinecraftFolder(!"Velo Instance".equals(v))));
+				// F2: the normal Minecraft folder (default) or this QRX_ instance - shared with the launcher (screenshots.json).
+				new ConfigField.ChoiceField(SCREENSHOTS_FOLDER, List.of("Minecraft Folder", "QRX_ Instance"),
+						() -> net.veloclient.velo.client.util.ScreenshotFolder.useMinecraftFolder() ? "Minecraft Folder" : "QRX_ Instance",
+						v -> net.veloclient.velo.client.util.ScreenshotFolder.setUseMinecraftFolder(!"QRX_ Instance".equals(v))));
 	}
 
 	private static final String SCREENSHOTS_FOLDER = "Screenshots Folder";

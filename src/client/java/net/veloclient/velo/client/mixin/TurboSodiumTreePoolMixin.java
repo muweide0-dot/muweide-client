@@ -14,7 +14,7 @@ import net.veloclient.velo.client.modules.performance.SodiumTreePool;
 *///?}
 
 /**
- * Velo Turbo: a Sodium cull tree built inside a cull pass takes its 32 KB array from {@link
+ * QRX_ Turbo: a Sodium cull tree built inside a cull pass takes its 32 KB array from {@link
  * net.veloclient.velo.client.modules.performance.SodiumTreePool} instead of allocating a new one (the constructor's
  * {@code new long[4096]} becomes {@code new long[0]}, the pooled array goes in at the end of the constructor). Outside
  * a cull pass nothing changes. Only with Sodium on 26.2+ (VeloMixinPlugin).

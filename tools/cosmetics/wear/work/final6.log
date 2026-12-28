@@ -62,7 +62,7 @@ Fra:1 Mem:59.18M (Peak 59.18M) | Time:00:00.02 | Mem:1.64M, Peak:1.64M | Scene, 
 Fra:1 Mem:67.36M (Peak 67.36M) | Time:00:00.16 | Remaining:00:08.61 | Mem:9.66M, Peak:9.66M | Scene, ViewLayer | Sample 1/64
 Fra:1 Mem:70.74M (Peak 75.80M) | Time:00:06.23 | Mem:9.66M, Peak:9.66M | Scene, ViewLayer | Sample 64/64
 Fra:1 Mem:70.74M (Peak 75.80M) | Time:00:06.23 | Mem:9.66M, Peak:9.66M | Scene, ViewLayer | Finished
-Saved: '/home/daviseib/Dokumente/VSCode/Velo Client/server/cosmetics-seed/wear/backpack_preview.png'
+Saved: '/home/daviseib/Dokumente/VSCode/QRX_ Client/server/cosmetics-seed/wear/backpack_preview.png'
 Time: 00:06.38 (Saving: 00:00.14)
 
 Fra:1 Mem:77.23M (Peak 77.23M) | Time:00:06.52 | Mem:0.00M, Peak:0.00M | Scene | Synchronizing object | jetpack
@@ -128,7 +128,7 @@ Fra:1 Mem:59.03M (Peak 59.03M) | Time:00:00.04 | Mem:1.58M, Peak:1.58M | Scene, 
 Fra:1 Mem:67.21M (Peak 67.21M) | Time:00:00.21 | Remaining:00:10.76 | Mem:9.60M, Peak:9.60M | Scene, ViewLayer | Sample 1/64
 Fra:1 Mem:70.58M (Peak 75.65M) | Time:00:08.34 | Mem:9.60M, Peak:9.60M | Scene, ViewLayer | Sample 64/64
 Fra:1 Mem:70.58M (Peak 75.65M) | Time:00:08.35 | Mem:9.60M, Peak:9.60M | Scene, ViewLayer | Finished
-Saved: '/home/daviseib/Dokumente/VSCode/Velo Client/server/cosmetics-seed/wear/jetpack_preview.png'
+Saved: '/home/daviseib/Dokumente/VSCode/QRX_ Client/server/cosmetics-seed/wear/jetpack_preview.png'
 Time: 00:08.41 (Saving: 00:00.05)
 
 Fra:1 Mem:77.11M (Peak 77.11M) | Time:00:08.91 | Mem:0.00M, Peak:0.00M | Scene | Synchronizing object | teddy_backpack
@@ -194,7 +194,7 @@ Fra:1 Mem:58.87M (Peak 58.87M) | Time:00:00.02 | Mem:1.53M, Peak:1.53M | Scene, 
 Fra:1 Mem:67.04M (Peak 67.04M) | Time:00:00.09 | Remaining:00:04.16 | Mem:9.55M, Peak:9.55M | Scene, ViewLayer | Sample 1/64
 Fra:1 Mem:70.42M (Peak 75.49M) | Time:00:06.11 | Mem:9.55M, Peak:9.55M | Scene, ViewLayer | Sample 64/64
 Fra:1 Mem:70.42M (Peak 75.49M) | Time:00:06.11 | Mem:9.55M, Peak:9.55M | Scene, ViewLayer | Finished
-Saved: '/home/daviseib/Dokumente/VSCode/Velo Client/server/cosmetics-seed/wear/teddy_backpack_preview.png'
+Saved: '/home/daviseib/Dokumente/VSCode/QRX_ Client/server/cosmetics-seed/wear/teddy_backpack_preview.png'
 Time: 00:06.17 (Saving: 00:00.05)
 
 Fra:1 Mem:77.46M (Peak 77.46M) | Time:00:06.54 | Mem:0.00M, Peak:0.00M | Scene | Synchronizing object | quiver
@@ -259,7 +259,7 @@ Fra:1 Mem:58.81M (Peak 58.81M) | Time:00:00.03 | Mem:1.42M, Peak:1.42M | Scene, 
 Fra:1 Mem:66.99M (Peak 66.99M) | Time:00:00.12 | Remaining:00:05.92 | Mem:9.45M, Peak:9.45M | Scene, ViewLayer | Sample 1/64
 Fra:1 Mem:70.37M (Peak 75.43M) | Time:00:04.28 | Mem:9.45M, Peak:9.45M | Scene, ViewLayer | Sample 64/64
 Fra:1 Mem:70.37M (Peak 75.43M) | Time:00:04.28 | Mem:9.45M, Peak:9.45M | Scene, ViewLayer | Finished
-Saved: '/home/daviseib/Dokumente/VSCode/Velo Client/server/cosmetics-seed/wear/quiver_preview.png'
+Saved: '/home/daviseib/Dokumente/VSCode/QRX_ Client/server/cosmetics-seed/wear/quiver_preview.png'
 Time: 00:04.30 (Saving: 00:00.01)
 
 Fra:1 Mem:77.08M (Peak 77.08M) | Time:00:04.40 | Mem:0.00M, Peak:0.00M | Scene | Synchronizing object | katana_back
@@ -321,7 +321,7 @@ Fra:1 Mem:58.62M (Peak 58.62M) | Time:00:00.00 | Mem:1.41M, Peak:1.41M | Scene, 
 Fra:1 Mem:66.80M (Peak 66.80M) | Time:00:00.02 | Remaining:00:00.93 | Mem:9.44M, Peak:9.44M | Scene, ViewLayer | Sample 1/64
 Fra:1 Mem:70.18M (Peak 75.24M) | Time:00:01.80 | Mem:9.44M, Peak:9.44M | Scene, ViewLayer | Sample 64/64
 Fra:1 Mem:70.18M (Peak 75.24M) | Time:00:01.80 | Mem:9.44M, Peak:9.44M | Scene, ViewLayer | Finished
-Saved: '/home/daviseib/Dokumente/VSCode/Velo Client/server/cosmetics-seed/wear/katana_back_preview.png'
+Saved: '/home/daviseib/Dokumente/VSCode/QRX_ Client/server/cosmetics-seed/wear/katana_back_preview.png'
 Time: 00:01.83 (Saving: 00:00.02)
 
 

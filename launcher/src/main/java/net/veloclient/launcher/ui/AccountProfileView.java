@@ -49,7 +49,7 @@ import java.util.stream.Stream;
 
 /**
  * Your profile (the account badge's destination): a turning 3D model of your skin wearing your
- * equipped cape, your identity, and stats - time played through Velo, your most played profiles,
+ * equipped cape, your identity, and stats - time played through QRX_, your most played profiles,
  * what's set up locally, and totals from Minecraft's own statistics across every singleplayer
  * world in every profile.
  */
@@ -138,7 +138,7 @@ public final class AccountProfileView {
 				og.setOpacity(useOg.isSelected() ? 1 : 0.45);
 				Toasts.show(useOg, useOg.isSelected() ? "OG badge on - others see it within a minute" : "Normal badge again");
 			});
-			javafx.scene.control.Tooltip.install(og, new javafx.scene.control.Tooltip("OG - one of the first players of Velo"));
+			javafx.scene.control.Tooltip.install(og, new javafx.scene.control.Tooltip("OG - one of the first players of QRX_"));
 			HBox ogBox = new HBox(6, og, useOg);
 			ogBox.setAlignment(Pos.CENTER_LEFT);
 			badges.getChildren().add(ogBox);
@@ -149,7 +149,7 @@ public final class AccountProfileView {
 		microsoft.getStyleClass().addAll("badge", "badge-grey");
 		badges.getChildren().addAll(java, microsoft);
 		long since = PlayTimeStore.get().firstRecordedEpochMillis;
-		Label line = new Label("Online" + (since > 0 ? "  ·  Velo player since "
+		Label line = new Label("Online" + (since > 0 ? "  ·  QRX_ player since "
 				+ DateTimeFormatter.ofPattern("MMMM yyyy", Locale.ENGLISH).withZone(ZoneId.systemDefault()).format(Instant.ofEpochMilli(since)) : ""));
 		line.getStyleClass().add("t-body");
 		Region dot = new Region();
@@ -194,7 +194,7 @@ public final class AccountProfileView {
 				kpi("Time played", duration(PlayTimeStore.totalMillis()), false),
 				kpi("Sessions", String.valueOf(PlayTimeStore.totalSessions()), false),
 				kpi("Longest session", duration(play.longestSessionMillis), false),
-				kpi("Velo Coins", coins >= 0 ? StoreTiles.format(coins) : "-", true));
+				kpi("QRX_ Coins", coins >= 0 ? StoreTiles.format(coins) : "-", true));
 		kpis.getChildren().forEach(n -> HBox.setHgrow(n, Priority.ALWAYS));
 
 		// ---- Most played, what you wear, connections ----
@@ -369,7 +369,7 @@ public final class AccountProfileView {
 		boolean signedIn = status.get("signedIn").getAsBoolean();
 		String line;
 		if (!enrolled) {
-			line = "Not set up - open staff.velo-client.com";
+			line = "Not set up - open staff.qrx.invalid";
 		} else {
 			long at = status.get("lastSignInAt").getAsLong();
 			String when = at == 0 ? "never" : DateTimeFormatter.ofPattern("MMM d, HH:mm", Locale.ENGLISH).withZone(ZoneId.systemDefault()).format(Instant.ofEpochMilli(at));
@@ -387,7 +387,7 @@ public final class AccountProfileView {
 				confirm.setTitle("Staff panel");
 				confirm.setHeaderText("Sign out of the staff panel?");
 				confirm.setContentText("Your session ends and your passkeys, password, pattern and authenticator for the panel are removed. "
-						+ "Next time you open staff.velo-client.com you get a new code here and set it up again - on any device.");
+						+ "Next time you open staff.qrx.invalid you get a new code here and set it up again - on any device.");
 				DialogStyling.apply(confirm);
 				confirm.showAndWait().filter(b -> b == ButtonType.OK).ifPresent(b -> {
 					out.setDisable(true);

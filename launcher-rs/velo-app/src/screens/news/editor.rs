@@ -146,7 +146,7 @@ fn field(ui: &mut Ui, ed: &Rc<Editor>, prompt: &str, key: &'static str) -> NodeI
 }
 
 fn rebuild_basics(ui: &mut Ui, ed: &Rc<Editor>) {
-    let title = field(ui, ed, "Title - e.g. \"Velo Client 0.8.4 is here\"", "title");
+    let title = field(ui, ed, "Title - e.g. \"QRX_ Client 0.8.4 is here\"", "title");
     let summary = ui.text_area(text(&ed.post.borrow(), "summary").unwrap_or(""));
     ui.set_prompt_text(summary, "One or two sentences for the banner and the post card");
     ui.set_wrap_text(summary, true);
@@ -507,7 +507,7 @@ fn upload(ui: &mut Ui, ed: &Rc<Editor>, file: PathBuf, on_uploaded: Rc<dyn Fn(&m
 
 /// Loads a prepared post (JSON). `file:...` image references are uploaded first.
 fn import_post(ui: &mut Ui, ed: &Rc<Editor>) {
-    let chooser = FileChooser::new("Import a post file").filter("Velo post", &["*.json"]);
+    let chooser = FileChooser::new("Import a post file").filter("QRX_ post", &["*.json"]);
     let e = ed.clone();
     ui.show_open_dialog(chooser, move |ui, file| {
         let Some(file) = file else { return };

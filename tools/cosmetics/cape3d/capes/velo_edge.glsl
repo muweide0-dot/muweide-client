@@ -1,4 +1,4 @@
-// "Edge" - the Velo logo cut with hard chamfers from dark glass, its edges burning ice-blue with a pulse of light
+// "Edge" - the QRX_ logo cut with hard chamfers from dark glass, its edges burning ice-blue with a pulse of light
 // racing through them, a few sharp shards drifting round it, a dark, quiet background.
 
 const vec2 LOGO_C = vec2(0.0, 0.8);

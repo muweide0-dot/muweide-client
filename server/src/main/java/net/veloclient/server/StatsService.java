@@ -125,7 +125,7 @@ final class StatsService {
 		return out;
 	}
 
-	/** When this account first signed in to Velo (0 if unknown). */
+	/** When this account first signed in to QRX_ (0 if unknown). */
 	synchronized long firstSeen(String uuid) {
 		try (PreparedStatement ps = connection.prepareStatement("SELECT first_seen FROM players WHERE uuid = ?")) {
 			ps.setString(1, uuid);
@@ -455,7 +455,7 @@ final class StatsService {
 		}
 	}
 
-	/** Distinct players active today (UTC) in any Velo app - the public "today" number on the launcher's Home. */
+	/** Distinct players active today (UTC) in any QRX_ app - the public "today" number on the launcher's Home. */
 	synchronized long activeToday() throws SQLException {
 		return scalar("SELECT COUNT(DISTINCT uuid) FROM active_days WHERE kind != 'web' AND day = '" + LocalDate.now(ZoneOffset.UTC) + "'");
 	}

@@ -2,7 +2,7 @@
 /*package org.lwjgl.glfw;
 
 /^*
- * 26.3 only: Minecraft dropped GLFW for SDL, but the Velo Browser's native code (java-cef) looks up GLFW's key, button
+ * 26.3 only: Minecraft dropped GLFW for SDL, but the QRX_ Browser's native code (java-cef) looks up GLFW's key, button
  * and modifier numbers on this class for every mouse and key event - without it every click, scroll and key into a page
  * was silently dropped. Only the constants it reads, with GLFW's real values; never present where real GLFW ships.
  ^/

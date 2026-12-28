@@ -54,7 +54,7 @@ Fra:1 Mem:42.50M (Peak 42.50M) | Time:00:00.00 | Mem:1.44M, Peak:1.44M | Scene, 
 Fra:1 Mem:50.67M (Peak 50.67M) | Time:00:00.02 | Remaining:00:01.04 | Mem:9.47M, Peak:9.47M | Scene, ViewLayer | Sample 1/64
 Fra:1 Mem:54.05M (Peak 59.12M) | Time:00:02.06 | Mem:9.47M, Peak:9.47M | Scene, ViewLayer | Sample 64/64
 Fra:1 Mem:54.05M (Peak 59.12M) | Time:00:02.07 | Mem:9.47M, Peak:9.47M | Scene, ViewLayer | Finished
-Saved: '/home/daviseib/Dokumente/VSCode/Velo Client/server/cosmetics-seed/wear/snapback_preview.png'
+Saved: '/home/daviseib/Dokumente/VSCode/QRX_ Client/server/cosmetics-seed/wear/snapback_preview.png'
 Time: 00:02.58 (Saving: 00:00.50)
 
 Fra:1 Mem:77.03M (Peak 77.03M) | Time:00:02.89 | Mem:0.00M, Peak:0.00M | Scene | Synchronizing object | beanie
@@ -113,7 +113,7 @@ Fra:1 Mem:42.55M (Peak 42.55M) | Time:00:00.02 | Mem:1.44M, Peak:1.44M | Scene, 
 Fra:1 Mem:50.72M (Peak 50.72M) | Time:00:00.06 | Remaining:00:02.55 | Mem:9.46M, Peak:9.46M | Scene, ViewLayer | Sample 1/64
 Fra:1 Mem:54.10M (Peak 59.17M) | Time:00:03.17 | Mem:9.46M, Peak:9.46M | Scene, ViewLayer | Sample 64/64
 Fra:1 Mem:54.10M (Peak 59.17M) | Time:00:03.17 | Mem:9.46M, Peak:9.46M | Scene, ViewLayer | Finished
-Saved: '/home/daviseib/Dokumente/VSCode/Velo Client/server/cosmetics-seed/wear/beanie_preview.png'
+Saved: '/home/daviseib/Dokumente/VSCode/QRX_ Client/server/cosmetics-seed/wear/beanie_preview.png'
 Time: 00:03.20 (Saving: 00:00.02)
 
 Fra:1 Mem:76.84M (Peak 76.84M) | Time:00:03.40 | Mem:0.00M, Peak:0.00M | Scene | Synchronizing object | cowboy_hat
@@ -172,7 +172,7 @@ Fra:1 Mem:42.50M (Peak 42.50M) | Time:00:00.01 | Mem:1.42M, Peak:1.42M | Scene, 
 Fra:1 Mem:50.67M (Peak 50.67M) | Time:00:00.05 | Remaining:00:02.59 | Mem:9.45M, Peak:9.45M | Scene, ViewLayer | Sample 1/64
 Fra:1 Mem:54.05M (Peak 59.11M) | Time:00:02.61 | Mem:9.45M, Peak:9.45M | Scene, ViewLayer | Sample 64/64
 Fra:1 Mem:54.05M (Peak 59.11M) | Time:00:02.61 | Mem:9.45M, Peak:9.45M | Scene, ViewLayer | Finished
-Saved: '/home/daviseib/Dokumente/VSCode/Velo Client/server/cosmetics-seed/wear/cowboy_hat_preview.png'
+Saved: '/home/daviseib/Dokumente/VSCode/QRX_ Client/server/cosmetics-seed/wear/cowboy_hat_preview.png'
 Time: 00:02.62 (Saving: 00:00.01)
 
 

@@ -17,7 +17,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 *///?}
 
 /**
- * Block model memo (TNT Optimizer's switch, and always with Velo Turbo since 2026-11-21): block-shaped entities (primed TNT, falling blocks, block displays, minecart contents
+ * Block model memo (TNT Optimizer's switch, and always with QRX_ Turbo since 2026-11-21): block-shaped entities (primed TNT, falling blocks, block displays, minecart contents
  * ...) rebuild their block model every frame - the model set lookup plus the whole Fabric model pipeline (quads into a
  * mutable view and back). Profiled 2026-11-11 in a TNT farm: 60 primed TNT cost 7% of the render thread. The result
  * only depends on the block state and the display context (the model seed is a constant), so the first build is
@@ -50,7 +50,7 @@ public abstract class TurboBlockModelCacheMixin {
 	@Inject(method = "update", at = @At("HEAD"), cancellable = true)
 	private void velo$fromMemo(BlockModelRenderState state, BlockState block, BlockDisplayContext context, CallbackInfo ci) {
 		velo$recording = false;
-		// TNT Optimizer's switch, or Velo Turbo (block displays: server spawns are built from hundreds of them)
+		// TNT Optimizer's switch, or QRX_ Turbo (block displays: server spawns are built from hundreds of them)
 		if (!ON || AB && net.veloclient.velo.client.util.PerfAB.offPhase || !(net.veloclient.velo.client.modules.performance.TntOptimizerModule.reuseModels()
 				|| net.veloclient.velo.client.modules.performance.PerformanceBoostModule.turbo)
 				|| !com.mojang.blaze3d.systems.RenderSystem.isOnRenderThread()) {
@@ -222,7 +222,7 @@ public abstract class TurboBlockModelCacheMixin {
 	@Inject(method = "update", at = @At("HEAD"), cancellable = true)
 	private void velo$fromMemo(BlockModelRenderState state, BlockState block, BlockDisplayContext context, CallbackInfo ci) {
 		velo$recording = false;
-		// TNT Optimizer's switch, or Velo Turbo (block displays: server spawns are built from hundreds of them)
+		// TNT Optimizer's switch, or QRX_ Turbo (block displays: server spawns are built from hundreds of them)
 		if (!ON || AB && net.veloclient.velo.client.util.PerfAB.offPhase || !(net.veloclient.velo.client.modules.performance.TntOptimizerModule.reuseModels()
 				|| net.veloclient.velo.client.modules.performance.PerformanceBoostModule.turbo)
 				|| !com.mojang.blaze3d.systems.RenderSystem.isOnRenderThread()) {

@@ -15,7 +15,7 @@ import java.util.Set;
 
 /**
  * API keys and "who is this" for writes (presets, pack uploads). A visitor proves who they are with their
- * velo-client.com sign-in (the web Store session, kept by velo-server). The Library asks velo-server once
+ * qrx.invalid sign-in (the web Store session, kept by velo-server). The Library asks velo-server once
  * ({@code /v1/web/me}, {@code /v1/plus/status}) and remembers the answer for 10 minutes - and it never asks more than a
  * few times a second in total, so a flood here can't become load on velo-server. If velo-server doesn't answer, the
  * visitor is simply treated as signed out; nothing here waits on it for long.
@@ -76,11 +76,11 @@ final class Accounts {
 		return null;
 	}
 
-	/** The signed-in visitor (velo-client.com session in the Authorization header), or a 401. */
+	/** The signed-in visitor (qrx.invalid session in the Authorization header), or a 401. */
 	User requireUser(Http h) {
 		User u = user(h);
 		if (u == null) {
-			throw new Http.Fail(401, "Sign in on velo-client.com first (top right, with your launcher code)");
+			throw new Http.Fail(401, "Sign in on qrx.invalid first (top right, with your launcher code)");
 		}
 		return u;
 	}

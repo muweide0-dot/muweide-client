@@ -1,6 +1,6 @@
 {
- "title": "Velo Client 0.9.95: Redstone Mode, refined",
- "summary": "A Copy tool, cleaner Move and Stack, a redesigned Schematics panel and real water flow in schematic previews. Plus a free 7-day Velo+ trial, yearly Velo+, new emote prices and a launch-week gift of 1,000 coins.",
+ "title": "QRX_ Client 0.9.95: Redstone Mode, refined",
+ "summary": "A Copy tool, cleaner Move and Stack, a redesigned Schematics panel and real water flow in schematic previews. Plus a free 7-day QRX_+ trial, yearly QRX_+, new emote prices and a launch-week gift of 1,000 coins.",
  "tag": "Update",
  "version": "0.9.95",
  "accent": "#ff3b44",
@@ -37,14 +37,14 @@
   },
   {
    "type": "heading",
-   "text": "Velo+: try it free"
+   "text": "QRX_+: try it free"
   },
   {
    "type": "list",
    "items": [
-    "**7 days of Velo+ for free** - once per account that never had Velo+. No payment details, nothing renews by itself. Start it in the launcher's Store, in game or on velo-client.com.",
-    "**Yearly Velo+**: a whole year in one payment, about 17% less than paying monthly - with 2,000 coins every month as usual.",
-    "**Launch week gift**: everyone who signs in to Velo for the first time between November 1 and 8 gets **1,000 Velo Coins** right away."
+    "**7 days of QRX_+ for free** - once per account that never had QRX_+. No payment details, nothing renews by itself. Start it in the launcher's Store, in game or on qrx.invalid.",
+    "**Yearly QRX_+**: a whole year in one payment, about 17% less than paying monthly - with 2,000 coins every month as usual.",
+    "**Launch week gift**: everyone who signs in to QRX_ for the first time between November 1 and 8 gets **1,000 QRX_ Coins** right away."
    ]
   },
   {
@@ -62,9 +62,9 @@
   {
    "type": "list",
    "items": [
-    "**Velo Shaders**: clouds no longer draw over glass, leaves and everything else when you're above the cloud layer.",
+    "**QRX_ Shaders**: clouds no longer draw over glass, leaves and everything else when you're above the cloud layer.",
     "**Launcher**: the short black flicker is gone - the launcher had too little graphics memory for its pages and kept throwing pictures away.",
-    "**Pause menu**: the server icon shows for servers joined directly, through a partner card or 'Jump back in', and behind proxies - Velo asks the server itself when it has to and remembers it.",
+    "**Pause menu**: the server icon shows for servers joined directly, through a partner card or 'Jump back in', and behind proxies - QRX_ asks the server itself when it has to and remembers it.",
     "**Emote wheel**: holding the emote key no longer opens and closes the wheel over and over."
    ]
   }

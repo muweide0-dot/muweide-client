@@ -12,7 +12,7 @@ import net.veloclient.velo.client.gui.title.MenuKit;
 import net.veloclient.velo.module.Module;
 
 /**
- * A module in the Velo menu (2026-11 redesign, same look as the launcher): one slim row - a quiet icon tile whose icon
+ * A module in the QRX_ menu (2026-11 redesign, same look as the launcher): one slim row - a quiet icon tile whose icon
  * turns the accent colour while the module is on, the name, its category tag and a switch on the right. Click the
  * switch to turn it on or off, anywhere else to open its settings page (with the live preview). Addons take their
  * group's colour.

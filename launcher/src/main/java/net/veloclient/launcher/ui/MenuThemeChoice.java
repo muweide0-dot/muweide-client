@@ -22,8 +22,8 @@ import java.nio.file.Path;
 import java.util.function.Consumer;
 
 /**
- * Glass or Classic for Velo's in-game menus (R-Shift, Edit HUD, module settings, every Velo window), 2026-12-03. Asked in
- * the first setup and once for players who had Velo before. Saved in {@code config/menu-theme.json}
+ * Glass or Classic for QRX_'s in-game menus (R-Shift, Edit HUD, module settings, every QRX_ window), 2026-12-03. Asked in
+ * the first setup and once for players who had QRX_ before. Saved in {@code config/menu-theme.json}
  * ({@code {"theme": "glass" | "classic", "chosen": true}}), which the game reads live (gui/glass/MenuTheme). No file = Glass.
  * Same file and wording as the Rust launcher's screens/menu_theme.rs.
  */
@@ -134,7 +134,7 @@ public final class MenuThemeChoice {
 				+ (selected ? "-velo-accent" : "rgba(255,255,255,0.08)") + ";");
 	}
 
-	/** Once, for players who had Velo before the choice existed. Closing it keeps Glass (marked as answered). */
+	/** Once, for players who had QRX_ before the choice existed. Closing it keeps Glass (marked as answered). */
 	public static void askOnce(Window owner) {
 		if (chosen()) {
 			return;
@@ -146,7 +146,7 @@ public final class MenuThemeChoice {
 		dialog.getDialogPane().getButtonTypes().add(ButtonType.CLOSE);
 		Label heading = new Label("Pick your menu look");
 		heading.getStyleClass().add("error-dialog-title");
-		Label sub = new Label("Velo's in-game menus (R-Shift, Edit HUD, module settings) now come in two looks. Same menus, same buttons - "
+		Label sub = new Label("QRX_'s in-game menus (R-Shift, Edit HUD, module settings) now come in two looks. Same menus, same buttons - "
 				+ "only the style changes. You can switch any time in the game: R-Shift > Settings > Menu look.");
 		sub.getStyleClass().add("t-muted");
 		sub.setWrapText(true);

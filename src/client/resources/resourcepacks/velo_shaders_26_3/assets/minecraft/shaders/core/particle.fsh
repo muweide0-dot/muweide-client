@@ -34,7 +34,7 @@ void main() {
     if (color.a < 0.1) {
         discard;
     }
-    // Velo Shaders: glowing particles (flames, lava drips, soul fire, end rods... sit at full block
+    // QRX_ Shaders: glowing particles (flames, lava drips, soul fire, end rods... sit at full block
     // light) shine brighter, so the bloom picks them up.
     if (velo_on() && veloBlockLight > 0.93) {
         float peak = max(color.r, max(color.g, color.b));

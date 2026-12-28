@@ -35,7 +35,7 @@ import java.util.concurrent.ConcurrentHashMap;
  * 2048x1024 (2x height for the combined cape+elytra layout), and much smaller for animated capes
  * because every frame is held decoded in each viewer's memory.
  *
- * <p>Animated (GIF) custom capes are a Velo+ perk: only members can upload one, and it's only shown
+ * <p>Animated (GIF) custom capes are a QRX_+ perk: only members can upload one, and it's only shown
  * (and served) while its owner is a member - otherwise they fall back to no custom cape.
  */
 final class CapeStore {
@@ -119,7 +119,7 @@ final class CapeStore {
 		}
 	}
 
-	/** The custom cape {@code uuid} shows, or null; an animated one only while they're a Velo+ member. */
+	/** The custom cape {@code uuid} shows, or null; an animated one only while they're a QRX_+ member. */
 	String hashFor(String uuid, boolean plus) {
 		StoredCape cape = byUuid.get(uuid);
 		return cape == null || "gif".equals(cape.type()) && !plus ? null : cape.hash();
@@ -160,7 +160,7 @@ final class CapeStore {
 		byte[] normalized;
 		if (isGif(bytes)) {
 			if (!plus) {
-				throw new RejectedUpload(403, "Animated custom cloaks are part of Velo+");
+				throw new RejectedUpload(403, "Animated custom cloaks are part of QRX_+");
 			}
 			validateGif(bytes);
 			normalized = bytes;

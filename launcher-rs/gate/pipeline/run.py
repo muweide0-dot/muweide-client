@@ -174,7 +174,7 @@ def step_package():
             check(f"  .deb{' (tester)' if tester else ''}: package name {pkg}, version {ver}, amd64 (upgrades the Java package in place)",
                   f"Package: {pkg}" in info and f"Version: {ver}" in info and "Architecture: amd64" in info, info)
             check(f"  .deb{' (tester)' if tester else ''}: launcher, manifest, old bin/ wrapper, desktop entry, icon",
-                  all(x in files for x in (f"./opt/{pkg}/velo-launcher", f"./opt/{pkg}/velo-launcher-app.json", f"./opt/{pkg}/bin/Velo Client {'Tester' if tester else 'Launcher'}",
+                  all(x in files for x in (f"./opt/{pkg}/velo-launcher", f"./opt/{pkg}/velo-launcher-app.json", f"./opt/{pkg}/bin/QRX_ Client {'Tester' if tester else 'Launcher'}",
                                            f"./usr/share/applications/{pkg}.desktop", f"./usr/share/icons/hicolor/256x256/apps/{pkg}.png", f"./opt/{pkg}/resources/")), files[-600:])
         check(f"  AppDir{' (tester)' if tester else ''}: AppRun, desktop file, icon", all((out / "AppDir" / x).exists() for x in ("AppRun", f"{pkg}.desktop", f"{pkg}.png", "usr/bin/velo-launcher")))
     # the release folder as CI's collect step makes it; installers only CI can build (Inno, hdiutil, appimagetool) are named placeholders
@@ -363,7 +363,7 @@ def step_hop():
         res = {}
         if stage:
             shutil.copy2(use or zip_, home / "hop.zip")      # installZip deletes the zip it unpacked
-            res = run_java(home, "linux-x64", "install", str(home / "hop.zip"), V, props=["-Djpackage.app-path=/opt/velo/bin/Velo Client Launcher"])
+            res = run_java(home, "linux-x64", "install", str(home / "hop.zip"), V, props=["-Djpackage.app-path=/opt/velo/bin/QRX_ Client Launcher"])
         root = Path(res["root"]) if res else None
         if root is None:
             root = Path(run_java(home, "linux-x64", "engine")["root"])
@@ -378,7 +378,7 @@ def step_hop():
         return home, root
 
     def hop(home, *a, props=(), env_extra=None):
-        res = run_java(home, "linux-x64", "hop", *a, props=["-Djpackage.app-path=/opt/velo/bin/Velo Client Launcher", *props], env_extra=env_extra)
+        res = run_java(home, "linux-x64", "hop", *a, props=["-Djpackage.app-path=/opt/velo/bin/QRX_ Client Launcher", *props], env_extra=env_extra)
         args_file = home / "hop-args.txt"
         return res, (args_file.read_text().splitlines() if args_file.exists() else None)
 
@@ -388,7 +388,7 @@ def step_hop():
     home, root = fresh("policy", policy="native")
     res, got = hop(home, "--launch", "pvp")
     check("server says native (cached policy): hops, child gets the arguments, --app-hop, --installed-exe, -Dvelo.fromJava, -Dvelo.installedJava",
-          res.get("hopped") is True and got is not None and got[:2] == ["--launch", "pvp"] and f"--app-hop={V}" in got and "--installed-exe=/opt/velo/bin/Velo Client Launcher" in got
+          res.get("hopped") is True and got is not None and got[:2] == ["--launch", "pvp"] and f"--app-hop={V}" in got and "--installed-exe=/opt/velo/bin/QRX_ Client Launcher" in got
           and "-Dvelo.fromJava=true" in got and any(x.startswith("-Dvelo.installedJava=") for x in got), f"{res} {got}")
     check("  the boot marker booting-<v> = 1 is written (the native launcher's started() clears it)", (root / f"booting-{V}").read_text() == "1")
     home, root = fresh("file-beats-policy", engine_file="java", policy="native")
@@ -447,7 +447,7 @@ LINUX_PROPS = {"jpackage.app-path": "{HOME}/app/bin/velo-launcher", "os.name": "
 
 
 def gh_asset(name, body, i, version=V):
-    return G.asset(name, body, i, url=f"https://github.com/velo345/velo-client/releases/download/v{version}/{name}")
+    return G.asset(name, body, i, url=f"https://github.com/muweide0-dot/muweide-client/releases/download/v{version}/{name}")
 
 
 def release_listing(mode, bodies):
@@ -456,7 +456,7 @@ def release_listing(mode, bodies):
     for i, n in enumerate(sorted(RA.expected(V, mode)), 1):
         assets.append(gh_asset(n, bodies.get(n, f"placeholder {n}".encode()), i))
     rel = G.release(f"v{V}", assets)
-    rel.update({"name": f"Velo Client {V}", "published_at": "2026-12-02T10:00:00Z"})   # fields GitHub has and the mirror copies
+    rel.update({"name": f"QRX_ Client {V}", "published_at": "2026-12-02T10:00:00Z"})   # fields GitHub has and the mirror copies
     return [rel]
 
 
@@ -489,9 +489,9 @@ def step_updaters():
         # 1. the installer each OS's updater would take, from GitHub's list
         for label, extra, expect_name in (
                 ("linux", {"jpackage.app-path": "{BIN}/velo-launcher", "os.name": "Linux"}, RA.installer_pick(sorted(RA.expected(V, mode)), "linux-x64")),
-                ("windows-wix", {"jpackage.app-path": "/p/Velo/Velo Client Launcher.exe", "os.name": "Windows 11"}, RA.installer_pick(sorted(RA.expected(V, mode)), "windows-x64", False)),
-                ("mac-arm", {"jpackage.app-path": "/Applications/Velo", "os.name": "Mac OS X", "os.arch": "aarch64"}, RA.installer_pick(sorted(RA.expected(V, mode)), "macos-arm64")),
-                ("mac-x64", {"jpackage.app-path": "/Applications/Velo", "os.name": "Mac OS X", "os.arch": "x86_64"}, RA.installer_pick(sorted(RA.expected(V, mode)), "macos-x64"))):
+                ("windows-wix", {"jpackage.app-path": "/p/QRX_/QRX_ Client Launcher.exe", "os.name": "Windows 11"}, RA.installer_pick(sorted(RA.expected(V, mode)), "windows-x64", False)),
+                ("mac-arm", {"jpackage.app-path": "/Applications/QRX_", "os.name": "Mac OS X", "os.arch": "aarch64"}, RA.installer_pick(sorted(RA.expected(V, mode)), "macos-arm64")),
+                ("mac-x64", {"jpackage.app-path": "/Applications/QRX_", "os.name": "Mac OS X", "os.arch": "x86_64"}, RA.installer_pick(sorted(RA.expected(V, mode)), "macos-x64"))):
             name = f"pipeline-{mode}-check-{label}"
             G.checkS(name, G.ok(listing), extra)
             res = both_sides(name, G.S[name])
@@ -501,12 +501,12 @@ def step_updaters():
         name = f"pipeline-{mode}-check-mirror"
         G.checkS(name, {G.GITHUB: [{"status": 403, "body": "limit"}], G.MIRROR: [{"body": json.dumps(mirror)}]}, {"jpackage.app-path": "{BIN}/velo-launcher", "os.name": "Linux"})
         res = both_sides(name, G.S[name])
-        check(f"  {name}: all download URLs of the mirror point at velo-client.com/dl/v{V}/", all(a["browser_download_url"].startswith(f"https://velo-client.com/dl/v{V}/") for a in mirror[0]["assets"]))
+        check(f"  {name}: all download URLs of the mirror point at qrx.invalid/dl/v{V}/", all(a["browser_download_url"].startswith(f"https://qrx.invalid/dl/v{V}/") for a in mirror[0]["assets"]))
         # 3. the installer-free update: each launcher downloads ITS zip (the real native one for Rust) and unpacks it
         def data(side, listing=listing):
             zname = java_name if side == "java" else native_name
             zbytes = java_zip if side == "java" else native_real
-            routes = {G.GITHUB: [{"body": json.dumps(listing)}], f"https://velo-client.com/dl/v{V}/{zname}": [{"base64": G.b64(zbytes)}]}
+            routes = {G.GITHUB: [{"body": json.dumps(listing)}], f"https://qrx.invalid/dl/v{V}/{zname}": [{"base64": G.b64(zbytes)}]}
             return {"routes": routes, "properties": G.pre_props(**props)}
         name = f"pipeline-{mode}-prepare"
         G.scenario(name, "prepare", data=data, files={}, tools=["dpkg"], binary=True)

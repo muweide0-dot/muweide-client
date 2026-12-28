@@ -29,8 +29,8 @@ public final class HeartsModule extends AbstractModule implements Configurable {
 	private static final Identifier OUTLINE = Identifier.of("velo-client", "textures/gui/hud/heart_outline.png");
 	private static final Identifier DETAIL = Identifier.of("velo-client", "textures/gui/hud/heart_detail.png");
 	private static final String VANILLA = "Vanilla Recolored";
-	private static final String VELO = "Velo Style";
-	private static final List<String> STYLES = List.of(VANILLA, VELO, "Custom Drawing");
+	private static final String QRX_ = "QRX_ Style";
+	private static final List<String> STYLES = List.of(VANILLA, QRX_, "Custom Drawing");
 
 	private String style = VANILLA;
 	/** Step aside when the server's resource pack restyles or hides this bar (MCC Island and others). */
@@ -75,7 +75,7 @@ public final class HeartsModule extends AbstractModule implements Configurable {
 			return false;
 		}
 		module.variant = custom ? effectVariant(player) : StatusBarIcons.Variant.NORMAL;
-		module.vanillaLook = !custom && !module.style.equals(VELO);
+		module.vanillaLook = !custom && !module.style.equals(QRX_);
 		module.hardcore = module.vanillaLook && isHardcore();
 		// Vanilla's parameter names are misleading: "lastHealth" is the player's CURRENT health (what the hearts fill to) and
 		// "health" is the delayed value that only catches up after a second without damage (the white damage flash goes up to it).
@@ -254,9 +254,9 @@ public final class HeartsModule extends AbstractModule implements Configurable {
 				new ConfigField.ChoiceField("Style", STYLES, () -> style, v -> style = "Recolored".equals(v) ? VANILLA : v),
 				new ConfigField.ColorField("Heart Color", () -> heartColor, v -> heartColor = v, false),
 				new ConfigField.ColorField("Absorption Color", () -> absorptionColor, v -> absorptionColor = v, false),
-				new ConfigField.ColorField("Empty Heart Color (Velo Style)", () -> emptyColor, v -> emptyColor = v, true),
-				new ConfigField.ColorField("Outline Color (Velo Style)", () -> outlineColor, v -> outlineColor = v, true),
-				new ConfigField.ToggleField("Keep Vanilla Look When Poisoned/Withered/Frozen (Velo & Recolored)", () -> vanillaForEffects, v -> vanillaForEffects = v),
+				new ConfigField.ColorField("Empty Heart Color (QRX_ Style)", () -> emptyColor, v -> emptyColor = v, true),
+				new ConfigField.ColorField("Outline Color (QRX_ Style)", () -> outlineColor, v -> outlineColor = v, true),
+				new ConfigField.ToggleField("Keep Vanilla Look When Poisoned/Withered/Frozen (QRX_ & Recolored)", () -> vanillaForEffects, v -> vanillaForEffects = v),
 				new ConfigField.ActionButtonField("Draw Custom Heart...", () -> {
 					style = "Custom Drawing";
 					net.veloclient.velo.client.gui.StatusIconEditor.openFromSettings(KIND, "Heart", heartColor);

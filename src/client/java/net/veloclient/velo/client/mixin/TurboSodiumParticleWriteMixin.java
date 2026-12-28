@@ -26,7 +26,7 @@ import org.spongepowered.asm.mixin.Unique;
 *///?}
 
 /**
- * Velo Turbo - particle direct write (Sodium): Sodium writes each particle quad by opening a MemoryStack frame
+ * QRX_ Turbo - particle direct write (Sodium): Sodium writes each particle quad by opening a MemoryStack frame
  * ({@code MemoryStack.stackPush()} = a ThreadLocal lookup), building the 4 vertices in it and pushing them. With the
  * tens of thousands of particles of a TNT array that ThreadLocal lookup alone was ~21% of the render thread (profiled
  * 2026-11-11). This writes the same 4 vertices (same corners, UVs, ABGR colour and light as Sodium) into one reused
@@ -44,11 +44,11 @@ public abstract class TurboSodiumParticleWriteMixin {
 	@Unique
 	private static final boolean LAYER_REDIRECT = !"false".equals(System.getProperty("velo.particleLayerRedirect"));
 	@Unique
-	private static final Quaternionf VELO$Q = new Quaternionf();
+	private static final Quaternionf QRX_$Q = new Quaternionf();
 	@Unique
-	private static final Vector3f VELO$V = new Vector3f();
+	private static final Vector3f QRX_$V = new Vector3f();
 	@Unique
-	private static final float[] VELO$C = new float[12];
+	private static final float[] QRX_$C = new float[12];
 	@Unique
 	private static final boolean QUAD_VERIFY = Boolean.getBoolean("velo.particleQuadVerify");
 	@Unique
@@ -115,7 +115,7 @@ public abstract class TurboSodiumParticleWriteMixin {
 		}
 	}
 
-	// vanilla's own call for every particle (the layer lambda), wrapped at the call site: Velo's direct write skips the
+	// vanilla's own call for every particle (the layer lambda), wrapped at the call site: QRX_'s direct write skips the
 	// call; off or not writable, original (and any other mod's wrap of this call) draws it
 	@com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation(method = "method_74753", require = 0, at = @org.spongepowered.asm.mixin.injection.At(value = "INVOKE",
 			target = "Lnet/minecraft/client/particle/BillboardParticleSubmittable;drawFace(Lnet/minecraft/client/render/VertexConsumer;FFFFFFFFFFFFII)V"))
@@ -154,14 +154,14 @@ public abstract class TurboSodiumParticleWriteMixin {
 		long p = velo$scratch + (long) velo$batched * 4L * ParticleVertex.STRIDE;
 		if (QUAD_MATH && !(QUAD_MATH_AB && net.veloclient.velo.client.util.PerfAB.offPhase)) {
 			// the rotation is built once per quad, the four corners are adds (bit-identical positions)
-			float[] c = VELO$C;
+			float[] c = QRX_$C;
 			net.veloclient.velo.client.util.ParticleQuadMath.corners(c, qx, qy, qz, qw, size, x, y, z);
 			if (QUAD_VERIFY) {
 				// dev check (-Dvelo.particleQuadVerify=true): the four corners against JOML's per-corner rotation
-				Quaternionf vq = VELO$Q.set(qx, qy, qz, qw);
+				Quaternionf vq = QRX_$Q.set(qx, qy, qz, qw);
 				float[][] cs = {{1f, -1f}, {1f, 1f}, {-1f, 1f}, {-1f, -1f}};
 				for (int k = 0; k < 4; k++) {
-					Vector3f v = VELO$V.set(cs[k][0], cs[k][1], 0f).rotate(vq).mul(size).add(x, y, z);
+					Vector3f v = QRX_$V.set(cs[k][0], cs[k][1], 0f).rotate(vq).mul(size).add(x, y, z);
 					if (Float.floatToIntBits(v.x) != Float.floatToIntBits(c[k * 3]) || Float.floatToIntBits(v.y) != Float.floatToIntBits(c[k * 3 + 1])
 							|| Float.floatToIntBits(v.z) != Float.floatToIntBits(c[k * 3 + 2])) {
 						velo$quadBad++;
@@ -176,7 +176,7 @@ public abstract class TurboSodiumParticleWriteMixin {
 			ParticleVertex.put(p + 2L * ParticleVertex.STRIDE, c[6], c[7], c[8], u0, v0, abgr, light);
 			ParticleVertex.put(p + 3L * ParticleVertex.STRIDE, c[9], c[10], c[11], u0, v1, abgr, light);
 		} else {
-			Quaternionf q = VELO$Q.set(qx, qy, qz, qw);
+			Quaternionf q = QRX_$Q.set(qx, qy, qz, qw);
 			velo$corner(p, q, 1f, -1f, size, x, y, z, u1, v1, abgr, light);
 			velo$corner(p + ParticleVertex.STRIDE, q, 1f, 1f, size, x, y, z, u1, v0, abgr, light);
 			velo$corner(p + 2L * ParticleVertex.STRIDE, q, -1f, 1f, size, x, y, z, u0, v0, abgr, light);
@@ -201,7 +201,7 @@ public abstract class TurboSodiumParticleWriteMixin {
 	@Unique
 	private static void velo$corner(long ptr, Quaternionf q, float cx, float cy, float size, float x, float y, float z, float u, float v,
 			int abgr, int light) {
-		Vector3f p = VELO$V.set(cx, cy, 0f).rotate(q).mul(size).add(x, y, z);
+		Vector3f p = QRX_$V.set(cx, cy, 0f).rotate(q).mul(size).add(x, y, z);
 		ParticleVertex.put(ptr, p.x, p.y, p.z, u, v, abgr, light);
 	}
 }
@@ -215,11 +215,11 @@ public abstract class TurboSodiumParticleWriteMixin {
 	@Unique
 	private static final boolean LAYER_REDIRECT = !"false".equals(System.getProperty("velo.particleLayerRedirect"));
 	@Unique
-	private static final Quaternionf VELO$Q = new Quaternionf();
+	private static final Quaternionf QRX_$Q = new Quaternionf();
 	@Unique
-	private static final Vector3f VELO$V = new Vector3f();
+	private static final Vector3f QRX_$V = new Vector3f();
 	@Unique
-	private static final float[] VELO$C = new float[12];
+	private static final float[] QRX_$C = new float[12];
 	@Unique
 	private static final boolean QUAD_VERIFY = Boolean.getBoolean("velo.particleQuadVerify");
 	@Unique
@@ -274,7 +274,7 @@ public abstract class TurboSodiumParticleWriteMixin {
 		}
 	}
 
-	// vanilla's own call for every particle (the layer lambda), wrapped at the call site: Velo's direct write skips the
+	// vanilla's own call for every particle (the layer lambda), wrapped at the call site: QRX_'s direct write skips the
 	// call; off or not writable, original (and any other mod's wrap of this call) draws it
 	@com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation(method = "lambda$buildLayer$0", require = 0, at = @org.spongepowered.asm.mixin.injection.At(value = "INVOKE",
 			target = "Lnet/minecraft/client/renderer/state/level/QuadParticleRenderState;renderRotatedQuad(Lcom/mojang/blaze3d/vertex/VertexConsumer;FFFFFFFFFFFFII)V"))
@@ -313,14 +313,14 @@ public abstract class TurboSodiumParticleWriteMixin {
 		long p = velo$scratch + (long) velo$batched * 4L * ParticleVertex.STRIDE;
 		if (QUAD_MATH && !(QUAD_MATH_AB && net.veloclient.velo.client.util.PerfAB.offPhase)) {
 			// the rotation is built once per quad, the four corners are adds (bit-identical positions)
-			float[] c = VELO$C;
+			float[] c = QRX_$C;
 			net.veloclient.velo.client.util.ParticleQuadMath.corners(c, qx, qy, qz, qw, size, x, y, z);
 			if (QUAD_VERIFY) {
 				// dev check (-Dvelo.particleQuadVerify=true): the four corners against JOML's per-corner rotation
-				Quaternionf vq = VELO$Q.set(qx, qy, qz, qw);
+				Quaternionf vq = QRX_$Q.set(qx, qy, qz, qw);
 				float[][] cs = {{1f, -1f}, {1f, 1f}, {-1f, 1f}, {-1f, -1f}};
 				for (int k = 0; k < 4; k++) {
-					Vector3f v = VELO$V.set(cs[k][0], cs[k][1], 0f).rotate(vq).mul(size).add(x, y, z);
+					Vector3f v = QRX_$V.set(cs[k][0], cs[k][1], 0f).rotate(vq).mul(size).add(x, y, z);
 					if (Float.floatToIntBits(v.x) != Float.floatToIntBits(c[k * 3]) || Float.floatToIntBits(v.y) != Float.floatToIntBits(c[k * 3 + 1])
 							|| Float.floatToIntBits(v.z) != Float.floatToIntBits(c[k * 3 + 2])) {
 						velo$quadBad++;
@@ -335,7 +335,7 @@ public abstract class TurboSodiumParticleWriteMixin {
 			ParticleVertex.put(p + 2L * ParticleVertex.STRIDE, c[6], c[7], c[8], u0, v0, abgr, light);
 			ParticleVertex.put(p + 3L * ParticleVertex.STRIDE, c[9], c[10], c[11], u0, v1, abgr, light);
 		} else {
-			Quaternionf q = VELO$Q.set(qx, qy, qz, qw);
+			Quaternionf q = QRX_$Q.set(qx, qy, qz, qw);
 			velo$corner(p, q, 1f, -1f, size, x, y, z, u1, v1, abgr, light);
 			velo$corner(p + ParticleVertex.STRIDE, q, 1f, 1f, size, x, y, z, u1, v0, abgr, light);
 			velo$corner(p + 2L * ParticleVertex.STRIDE, q, -1f, 1f, size, x, y, z, u0, v0, abgr, light);
@@ -360,7 +360,7 @@ public abstract class TurboSodiumParticleWriteMixin {
 	@Unique
 	private static void velo$corner(long ptr, Quaternionf q, float cx, float cy, float size, float x, float y, float z, float u, float v,
 			int abgr, int light) {
-		Vector3f p = VELO$V.set(cx, cy, 0f).rotate(q).mul(size).add(x, y, z);
+		Vector3f p = QRX_$V.set(cx, cy, 0f).rotate(q).mul(size).add(x, y, z);
 		ParticleVertex.put(ptr, p.x, p.y, p.z, u, v, abgr, light);
 	}
 }

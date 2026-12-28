@@ -18,7 +18,7 @@ pub(crate) fn lock() -> MutexGuard<'static, ()> {
     JARS.lock().unwrap_or_else(|e| e.into_inner())
 }
 
-/// Release launchers carry no game jars: the Velo jar of the version about to be played is downloaded here when this
+/// Release launchers carry no game jars: the QRX_ jar of the version about to be played is downloaded here when this
 /// launcher has none for it (mirror first, GitHub after, resumable, size + SHA-256 checked) into `updates/gamejars`.
 /// Ok(true): downloaded now. Ok(false): nothing to do, or no release has a jar for this version (old versions only).
 pub fn ensure(updater: &Updater, version: &GameVersion, phase: &dyn Fn(&str), progress: Progress) -> Result<bool> {
@@ -26,7 +26,7 @@ pub fn ensure(updater: &Updater, version: &GameVersion, phase: &dyn Fn(&str), pr
     if !velo_core::mods::needs_download(env, version.id) {
         return Ok(false);
     }
-    phase(&format!("Downloading Velo Client for Minecraft {}...", version.id));
+    phase(&format!("Downloading QRX_ Client for Minecraft {}...", version.id));
     let _jars = lock();
     if !velo_core::mods::needs_download(env, version.id) {
         return Ok(false); // a prefetch got it while this waited
@@ -36,7 +36,7 @@ pub fn ensure(updater: &Updater, version: &GameVersion, phase: &dyn Fn(&str), pr
             log::info(format!("No release has a velo-client jar for Minecraft {} - launching without it", version.id));
             return Ok(false);
         }
-        bail!("No Velo Client release has a jar for Minecraft {}", version.id);
+        bail!("No QRX_ Client release has a jar for Minecraft {}", version.id);
     };
     updater.log(&format!("Game jar for {}: {} from release {release} ({} bytes)", version.id, asset.name, asset.size));
     std::fs::create_dir_all(updater.game_jars_dir())?;
@@ -46,8 +46,8 @@ pub fn ensure(updater: &Updater, version: &GameVersion, phase: &dyn Fn(&str), pr
 }
 
 /// Play's download when the launcher has no jar for the profile's version, then the jar goes into the profile. When the
-/// download can't be done (offline, both servers down) the profile keeps the Velo jar it has, or gets an older
-/// download; only with no Velo jar anywhere is that an error.
+/// download can't be done (offline, both servers down) the profile keeps the QRX_ jar it has, or gets an older
+/// download; only with no QRX_ jar anywhere is that an error.
 pub fn fetch_for_play(updater: &Updater, server: &dyn Server, mods_dir: &Path, version: &GameVersion, listener: &dyn velo_core::launch::Listener) -> Result<()> {
     let env = &updater.env;
     // (a prefetch that finished meanwhile makes `ensure` a no-op; the jar still goes into the profile below)
@@ -61,17 +61,17 @@ pub fn fetch_for_play(updater: &Updater, server: &dyn Server, mods_dir: &Path, v
         Ok(_) => {}
         Err(e) => {
             if velo_jars(mods_dir).is_ok_and(|jars| !jars.is_empty()) {
-                log::warn(format!("Couldn't download the Velo jar for {} - starting with the one the profile has", version.id), Some(&e));
+                log::warn(format!("Couldn't download the QRX_ jar for {} - starting with the one the profile has", version.id), Some(&e));
                 return Ok(());
             }
             if let Some(stale) = velo_core::mods::stale_jar_path(env, version.id) {
-                log::warn(format!("Couldn't download the Velo jar for {} - using an older download", version.id), Some(&e));
+                log::warn(format!("Couldn't download the QRX_ jar for {} - using an older download", version.id), Some(&e));
                 std::fs::create_dir_all(mods_dir)?;
                 std::fs::copy(stale, mods_dir.join(format!("velo-client-{}.jar", version.id)))?;
                 return Ok(());
             }
             return Err(e.context(format!(
-                "Couldn't download Velo Client for Minecraft {} - check your internet connection and press Play again",
+                "Couldn't download QRX_ Client for Minecraft {} - check your internet connection and press Play again",
                 version.id
             )));
         }
@@ -80,7 +80,7 @@ pub fn fetch_for_play(updater: &Updater, server: &dyn Server, mods_dir: &Path, v
 }
 
 /// At every start, in the background (so also right after a launcher update, whose zip has no game jars): the last
-/// played profile's Velo jar is fetched when this launcher has none for it, so Play starts at once.
+/// played profile's QRX_ jar is fetched when this launcher has none for it, so Play starts at once.
 pub fn prefetch_last_played(env: &EnvRef, server: Arc<dyn Server>) {
     if env.dev {
         return;
@@ -101,9 +101,9 @@ pub fn prefetch_last_played(env: &EnvRef, server: Arc<dyn Server>) {
     }
     let updater = Updater::new(env.clone(), None, server);
     match ensure(&updater, &version, &|_| {}, &|_| {}) {
-        Ok(true) => log::info(format!("Downloaded the Velo jar for Minecraft {} in the background", version.id)),
+        Ok(true) => log::info(format!("Downloaded the QRX_ jar for Minecraft {} in the background", version.id)),
         Ok(false) => {}
-        Err(e) => log::info(format!("Background download of the Velo jar for {} failed - Play tries again: {e:#}", version.id)),
+        Err(e) => log::info(format!("Background download of the QRX_ jar for {} failed - Play tries again: {e:#}", version.id)),
     }
 }
 
@@ -126,8 +126,8 @@ pub fn install_into(env: &Env, server: &dyn Server, mods_dir: &Path, version: &G
     velo_core::mods::install_client_jar(env, mods_dir, version)
 }
 
-/// Whether `install_into` would leave this profile's mods folder exactly as it is: the Velo jar there is the one that
-/// would be installed, no older Velo jar sits beside it and there are no Addons (those can be switched on, off or
+/// Whether `install_into` would leave this profile's mods folder exactly as it is: the QRX_ jar there is the one that
+/// would be installed, no older QRX_ jar sits beside it and there are no Addons (those can be switched on, off or
 /// replaced). Play asks this before ending an Instant Play game that waits for the profile.
 pub fn is_current(env: &Env, mods_dir: &Path, version: &GameVersion) -> bool {
     let jar_name = format!("velo-client-{}.jar", version.id);
@@ -163,7 +163,7 @@ fn velo_jars(mods_dir: &Path) -> std::io::Result<Vec<PathBuf>> {
     Ok(out)
 }
 
-/// Brings every profile that already has a Velo jar up to this launcher's one. Running profiles are left alone.
+/// Brings every profile that already has a QRX_ jar up to this launcher's one. Running profiles are left alone.
 /// Call on a background thread.
 pub fn refresh_profiles(env: &Env) {
     let mut jars: Vec<(&str, Option<Vec<u8>>)> = Vec::new();
@@ -180,7 +180,7 @@ pub fn refresh_profiles(env: &Env) {
             }
             let installed = velo_jars(&mods_dir)?;
             if installed.is_empty() {
-                return Ok(false); // no Velo in it (yet): Play decides
+                return Ok(false); // no QRX_ in it (yet): Play decides
             }
             let index = match jars.iter().position(|(v, _)| *v == version.id) {
                 Some(i) => i,
@@ -210,9 +210,9 @@ pub fn refresh_profiles(env: &Env) {
             Ok(true)
         })();
         match updated {
-            Ok(true) => log::info(format!("Updated the Velo jar of profile {name}")),
+            Ok(true) => log::info(format!("Updated the QRX_ jar of profile {name}")),
             Ok(false) => {}
-            Err(e) => log::warn(format!("Couldn't update the Velo jar of profile {name} - Play will"), Some(&e)),
+            Err(e) => log::warn(format!("Couldn't update the QRX_ jar of profile {name} - Play will"), Some(&e)),
         }
     }
 }
@@ -221,7 +221,7 @@ pub fn refresh_profiles(env: &Env) {
 mod tests {
     use super::*;
 
-    /// The Velo server's releases.json and its files, with byte ranges; every request is noted.
+    /// The QRX_ server's releases.json and its files, with byte ranges; every request is noted.
     struct Mirror {
         files: Vec<(String, Vec<u8>)>,
         asked: Mutex<Vec<String>>,
@@ -315,12 +315,12 @@ mod tests {
         assert!(velo_core::mods::needs_download(&hotfix.env, "26.2"));
         assert!(ensure(&hotfix, &v26, &|_| {}, &|_| {}).unwrap());
         assert!(!velo_core::mods::needs_download(&hotfix.env, "26.2"));
-        // offline with no jar anywhere: a clear error, not a game without Velo
+        // offline with no jar anywhere: a clear error, not a game without QRX_
         let (mut offline, _) = updater(&root.join("fresh"), "1.7.0");
         offline.http = Arc::new(Mirror { files: vec![], asked: Mutex::new(Vec::new()) });
         let fresh_mods = root.join("fresh-mods");
         let err = fetch_for_play(&offline, &crate::server::Offline, &fresh_mods, &v26, &velo_core::launch::Silent).unwrap_err();
-        assert!(format!("{err:#}").contains("Couldn't download Velo Client for Minecraft 26.2"), "{err:#}");
+        assert!(format!("{err:#}").contains("Couldn't download QRX_ Client for Minecraft 26.2"), "{err:#}");
         std::fs::remove_dir_all(root).unwrap();
     }
 
@@ -341,7 +341,7 @@ mod tests {
         std::fs::write(mods.join("velo-client-1.21.11.jar"), b"new").unwrap();
         assert!(is_current(&env, &mods, &version), "same build");
         std::fs::write(mods.join("velo-client-1.21.10.jar"), b"new").unwrap();
-        assert!(!is_current(&env, &mods, &version), "older Velo jar beside it");
+        assert!(!is_current(&env, &mods, &version), "older QRX_ jar beside it");
         std::fs::remove_file(mods.join("velo-client-1.21.10.jar")).unwrap();
         std::fs::write(mods.join("velo-addons-1.21.11.jar.disabled"), b"a").unwrap();
         assert!(!is_current(&env, &mods, &version), "Addons present");

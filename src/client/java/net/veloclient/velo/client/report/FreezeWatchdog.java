@@ -81,7 +81,7 @@ public final class FreezeWatchdog {
 
 	private static void dump(int stalled) {
 		StringBuilder b = new StringBuilder();
-		b.append("Velo freeze watchdog: the game hasn't drawn a frame or ticked for ").append(stalled)
+		b.append("QRX_ freeze watchdog: the game hasn't drawn a frame or ticked for ").append(stalled)
 				.append(" s - where every thread is (render thread first):\n");
 		Map<Thread, StackTraceElement[]> all = Thread.getAllStackTraces();
 		if (renderThread != null && all.containsKey(renderThread)) {

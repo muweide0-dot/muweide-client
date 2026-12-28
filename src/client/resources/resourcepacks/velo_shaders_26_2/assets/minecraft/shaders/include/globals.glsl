@@ -1,6 +1,6 @@
 #version 330
 
-// Vanilla's Globals block plus Velo Shaders' data (VeloShadersGlobalsMixin appends it every frame).
+// Vanilla's Globals block plus QRX_ Shaders' data (VeloShadersGlobalsMixin appends it every frame).
 layout(std140) uniform Globals {
     ivec3 CameraBlockPos;
     vec3 CameraOffset;

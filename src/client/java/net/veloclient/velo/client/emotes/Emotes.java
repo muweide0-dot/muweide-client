@@ -8,7 +8,7 @@ import java.util.function.BiConsumer;
 
 /**
  * Who is playing which emote, and the blended pose for a player right now (read by EmotePoseMixin while the player
- * model is set up). Your own emotes start here and go out with the Velo heartbeat as {@code "id;seq"}; other Velo
+ * model is set up). Your own emotes start here and go out with the QRX_ heartbeat as {@code "id;seq"}; other QRX_
  * players' emotes come back with the online list and start when they arrive (a few seconds late, but complete).
  *
  * <p>An emote whose animation is still downloading waits and starts the moment it's there. A preview (Store, Locker,

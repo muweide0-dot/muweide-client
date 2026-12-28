@@ -1,17 +1,17 @@
 # ─────────────────────────────────────────────────────────────────────────────
-#  Velo Bridge - https://dev.velo-client.com
-#  Everything here only reaches players using Velo Client. Other players are
+#  QRX_ Bridge - https://dev.qrx.invalid
+#  Everything here only reaches players using QRX_ Client. Other players are
 #  never affected, and nothing here can kick or ban anyone.
 # ─────────────────────────────────────────────────────────────────────────────
 
 server:
   # Shown on everything the server sends ("From <name>"), so players always know
-  # a message came from your server and not from Velo Client itself.
+  # a message came from your server and not from QRX_ Client itself.
   name: "My Server"
   # Accent color for your toasts, countdowns and progress bars (hex).
   color: "#5aa9ff"
 
-# Mod hints. Velo checks the player's mods ON THEIR PC and only shows a warning -
+# Mod hints. QRX_ checks the player's mods ON THEIR PC and only shows a warning -
 # nothing is enforced and the player can hide it for your server.
 mod-rules:
   # Ready-made lists: cheat-clients (Wurst, Meteor, Glazed, LiquidBounce, ...),
@@ -21,7 +21,7 @@ mod-rules:
   forbid:
     # - { match: id, value: "freecam", label: "Freecam" }
   # Ready-made recommendations (players see only the ones they DON'T have yet, and can add them with one click
-  # in Velo - the game restarts and rejoins): performance, voice-chat, emotes, shaders
+  # in QRX_ - the game restarts and rejoins): performance, voice-chat, emotes, shaders
   recommend-presets: []
   recommend:
     # - { match: modrinth, value: "simple-voice-chat", label: "Simple Voice Chat" }
@@ -29,24 +29,24 @@ mod-rules:
 
 # Chat lines for staff (permission velobridge.notify). Everything is quiet by default.
 notify:
-  # a line for every player who joins with Velo
+  # a line for every player who joins with QRX_
   on-join: false
   # a line when someone joins with modules you switched off below
   on-disabled-modules: false
-  # one console line per Velo join
+  # one console line per QRX_ join
   log-joins: false
-  # a line when someone joins with a mod from your forbid lists (their Velo reports their mod list;
+  # a line when someone joins with a mod from your forbid lists (their QRX_ reports their mod list;
   # always written to the console and to mod-logs/ either way)
   on-detection: false
 
-# Which mods Velo players join with, one line per join in plugins/VeloBridge/mod-logs/<date>.log and
-# as "Mods used" in your owner panel. Players can switch the reporting off in Velo (it's on by default).
+# Which mods QRX_ players join with, one line per join in plugins/VeloBridge/mod-logs/<date>.log and
+# as "Mods used" in your owner panel. Players can switch the reporting off in QRX_ (it's on by default).
 mod-log:
   enabled: true
 
-# Velo Client modules switched OFF while playing here. Unlike mod hints this IS
+# QRX_ Client modules switched OFF while playing here. Unlike mod hints this IS
 # enforced (you decided it, there are no false positives). Players see which
-# modules your server turned off. Module ids: https://dev.velo-client.com/modules
+# modules your server turned off. Module ids: https://dev.qrx.invalid/modules
 disabled-modules:
   # - freelook
   # - minimap-radar
@@ -62,13 +62,13 @@ presence:
 precache-packs:
   # - { id: "7a5d6c1e-0000-0000-0000-000000000001", url: "https://example.com/pack.zip", sha1: "0123456789abcdef0123456789abcdef01234567" }
 
-# Servers players may be transferred to (/velobridge transfer, API). Velo also
+# Servers players may be transferred to (/velobridge transfer, API). QRX_ also
 # warms up the connection to these so the switch is faster.
 transfer-targets:
   # lobby: "lobby.example.com:25565"
   # survival: "survival.example.com"
 
-# World Notes (Velo's floating notes) on your server.
+# World Notes (QRX_'s floating notes) on your server.
 notes:
   enabled: true
   max-per-player: 20
@@ -79,9 +79,9 @@ notes:
   # Areas where nobody can place notes.
   blocked-areas:
     # - { name: "Spawn", world: "world", x1: -100, z1: -100, x2: 100, z2: 100 }
-  # Server-wide notes: every Velo player can pin notes everyone here sees (Velo's notes are otherwise only shared
+  # Server-wide notes: every QRX_ player can pin notes everyone here sees (QRX_'s notes are otherwise only shared
   # with friends). Stored in plugins/VeloBridge/server-notes.json - remove them in /velobridge panel or with
-  # /velobridge notes. Staff with velobridge.notes.manage can change and remove any of them in Velo.
+  # /velobridge notes. Staff with velobridge.notes.manage can change and remove any of them in QRX_.
   server-wide:
     enabled: false
     # Only in these areas (none = everywhere outside blocked-areas).
@@ -92,25 +92,25 @@ notes:
     permission: ""
     whiteboards: true
 
-# Tell new Velo players about Velo-only features of your server (once per player).
+# Tell new QRX_ players about QRX_-only features of your server (once per player).
 welcome-toast:
   enabled: false
   title: "Welcome!"
-  text: "This server supports Velo Client features."
+  text: "This server supports QRX_ Client features."
 
-# Anonymous numbers for the Velo team (Velo players online, Velo versions).
-# Lets us list your server as a Velo partner. No player names or UUIDs.
+# Anonymous numbers for the QRX_ team (QRX_ players online, QRX_ versions).
+# Lets us list your server as a QRX_ partner. No player names or UUIDs.
 stats: true
 
 # ─── Owner panel ────────────────────────────────────────────────────────────
-# /velobridge panel gives you a link to dev.velo-client.com/panel: live numbers (Velo players, versions,
+# /velobridge panel gives you a link to dev.qrx.invalid/panel: live numbers (QRX_ players, versions,
 # modules, join times) and every setting of this file. Player names of joins are sent for the
 # dashboard; nothing else leaves your server. false: no panel, nothing is sent.
 panel:
   enabled: true
 
 # ─── Server menus ───────────────────────────────────────────────────────────
-# Velo players get a real Velo window, everyone else a chest menu. Open one with /velomenu <id>,
+# QRX_ players get a real QRX_ window, everyone else a chest menu. Open one with /velomenu <id>,
 # its own command, the action "menu:<id>" or the API.
 # Actions: command:/spawn | console:/give %player% diamond | menu:<id> | close | message:<text> |
 #          server:<bungee server> | transfer:<transfer target> | cutscene:<id> | sound:<id> | music:<id> | music-stop
@@ -132,7 +132,7 @@ menus:
         - { type: button, id: sethome, label: "Set home", style: primary, action: "command:/sethome {home} ; close" }
 
 # ─── HUD elements ───────────────────────────────────────────────────────────
-# Shown in Velo's "Server HUD" (players move it in the HUD editor). type: text | bar | timer | image
+# Shown in QRX_'s "Server HUD" (players move it in the HUD editor). type: text | bar | timer | image
 hud:
   # coins:
   #   type: text
@@ -171,11 +171,11 @@ cutscenes:
   #   points:
   #     - [0.5, 80, 0.5, 45, 10]
   #     - [20, 85, 30, 120, 20]
-# Played for Velo players joining for the first time ("" = none).
+# Played for QRX_ players joining for the first time ("" = none).
 on-first-join-cutscene: ""
 
 # ─── Music & sound zones ────────────────────────────────────────────────────
-# Fades in when a Velo player walks in, out when they leave. Sound event ids (vanilla or your resource pack).
+# Fades in when a QRX_ player walks in, out when they leave. Sound event ids (vanilla or your resource pack).
 # Quick setup in game: /vb zone pos1, /vb zone pos2, /vb zone create <id> <sound> [volume]
 sound-zones:
   # spawn:
@@ -191,8 +191,8 @@ world-music:
   # world_nether: "minecraft:music.nether.basalt_deltas"
 
 # ─── NPC cosmetics ──────────────────────────────────────────────────────────
-# Velo cloaks, wings, auras and bodywear on your NPCs (FancyNpcs, Citizens - by NPC name - or any player
-# entity by UUID). Velo players see them. Easiest: design them in /velobridge panel → NPCs (like Velo's Locker).
+# QRX_ cloaks, wings, auras and bodywear on your NPCs (FancyNpcs, Citizens - by NPC name - or any player
+# entity by UUID). QRX_ players see them. Easiest: design them in /velobridge panel → NPCs (like QRX_'s Locker).
 npc-cosmetics:
   # shopkeeper:
   #   cape: cape_velo_neon
@@ -202,7 +202,7 @@ npc-cosmetics:
   #   pet: fox
   #   (a custom cloak uploaded in the panel shows as cape: "custom:<hash>")
 
-# Wild Velo pets roaming your world - drawn by Velo players' clients (no entities, no server load).
+# Wild QRX_ pets roaming your world - drawn by QRX_ players' clients (no entities, no server load).
 # Right-click one and it does its trick. mode: walk | swim | fly | float
 wild-pets:
   # pond_frogs:

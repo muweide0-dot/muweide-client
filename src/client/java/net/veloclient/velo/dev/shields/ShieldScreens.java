@@ -99,7 +99,7 @@ final class ShieldScreens {
 		}
 	}
 
-	/** One shield in the Store: its turntable on a dark stage, the price and Buy (Velo Coins) - or equip / take off. */
+	/** One shield in the Store: its turntable on a dark stage, the price and Buy (QRX_ Coins) - or equip / take off. */
 	static final class Detail extends net.veloclient.velo.client.gui.window.VeloPopup {
 
 		private static final int PREVIEW_WIDTH = 250;
@@ -161,7 +161,7 @@ final class ShieldScreens {
 				return;
 			}
 			if (!StoreClient.connected()) {
-				status = "Connect to Velo Network first (in a world with a Microsoft account)";
+				status = "Connect to QRX_ Network first (in a world with a Microsoft account)";
 				return;
 			}
 			busy = true;
@@ -207,7 +207,7 @@ final class ShieldScreens {
 			for (int i = 0; i < Math.min(3, lines.size()); i++) {
 				context.drawTextWithShadow(this.textRenderer, lines.get(i), ix, y + 32 + i * 10, VeloStyle.textMuted());
 			}
-			List<String> how = VeloUi.wrap("A skin for the shield you hold and block with, in either hand. Every Velo player around you sees it."
+			List<String> how = VeloUi.wrap("A skin for the shield you hold and block with, in either hand. Every QRX_ player around you sees it."
 					+ " A shield with a banner on it keeps its banner.", iw);
 			for (int i = 0; i < Math.min(4, how.size()); i++) {
 				context.drawTextWithShadow(this.textRenderer, how.get(i), ix, y + 100 + i * 10, VeloStyle.textMuted());

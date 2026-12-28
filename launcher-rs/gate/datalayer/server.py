@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""A local stand-in for the Velo server and file hosts for the data-layer gate: `server.py <port> <serve dir> <log file>`.
+"""A local stand-in for the QRX_ server and file hosts for the data-layer gate: `server.py <port> <serve dir> <log file>`.
 Serves what is in the serve dir and logs every request (method, path, the headers that matter, body hash)."""
 import hashlib, json, sys
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -51,11 +51,11 @@ class Handler(BaseHTTPRequestHandler):
         self.record(body)
         path = self.path.split('?')[0]
         if self.headers.get('Authorization') == 'Bearer badtoken':
-            return self.send(403, '{"error":"Velo+ members only"}')
+            return self.send(403, '{"error":"QRX_+ members only"}')
         if path == '/v1/clips/upload':
-            return self.send(200, '{"id":"AbCdEfGh12","url":"https:\\/\\/velo-client.com\\/c\\/AbCdEfGh12","expiresAt":1900000000000}')
+            return self.send(200, '{"id":"AbCdEfGh12","url":"https:\\/\\/qrx.invalid\\/c\\/AbCdEfGh12","expiresAt":1900000000000}')
         if path == '/v1/profiles/share':
-            return self.send(200, '{"code":"VELO-ABC234"}')
+            return self.send(200, '{"code":"QRX_-ABC234"}')
         self.send(200, '{}')
 
 

@@ -16,7 +16,7 @@ import java.util.Map;
 import java.util.Set;
 
 /**
- * Crosshairs and heart / food / armor icons made on velo-client.com/library/hud, saved under a short code for
+ * Crosshairs and heart / food / armor icons made on qrx.invalid/library/hud, saved under a short code for
  * {@code /velo import <code>} in the game. No sign-in needed; small, checked PNGs only; unused codes expire after 180 days.
  */
 final class Designs {

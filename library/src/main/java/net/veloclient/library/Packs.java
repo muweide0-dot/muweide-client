@@ -26,7 +26,7 @@ import java.util.zip.ZipFile;
 /**
  * Resource pack hosting for servers: upload a pack, get a direct download link, its SHA-1 and ready
  * server.properties lines. The files themselves are served by nginx straight from disk ({@code /packs/<sha1>.zip}),
- * so players downloading a pack never touch this JVM. Uploads need a velo-client.com sign-in; quotas keep the disk safe.
+ * so players downloading a pack never touch this JVM. Uploads need a qrx.invalid sign-in; quotas keep the disk safe.
  */
 final class Packs {
 

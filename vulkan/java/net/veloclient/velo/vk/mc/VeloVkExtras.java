@@ -15,9 +15,9 @@ import org.lwjgl.vulkan.VkFormatProperties;
 import static org.lwjgl.vulkan.VK13.*;
 
 /**
- * What Velo's Vulkan device can do beyond Minecraft's render API on this version: colour targets in float and other
+ * What QRX_'s Vulkan device can do beyond Minecraft's render API on this version: colour targets in float and other
  * formats (Minecraft here only knows RGBA8, RED8, RED8I and DEPTH32), passes that draw into several colour targets at
- * once, and per-target blending. For shader packs and Velo Shaders. Only while {@link #active()}.
+ * once, and per-target blending. For shader packs and QRX_ Shaders. Only while {@link #active()}.
  */
 public final class VeloVkExtras {
 
@@ -55,7 +55,7 @@ public final class VeloVkExtras {
 	private static VkGpuDevice device() {
 		VkGpuDevice device = VkBoot.device();
 		if (device == null) {
-			throw new IllegalStateException("Velo's Vulkan device isn't running");
+			throw new IllegalStateException("QRX_'s Vulkan device isn't running");
 		}
 		return device;
 	}

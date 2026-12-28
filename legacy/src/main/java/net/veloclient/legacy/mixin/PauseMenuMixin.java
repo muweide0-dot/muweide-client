@@ -11,7 +11,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-/** "Velo Menu" in the pause menu (the free row between Achievements/Stats and Options), like the modern versions. */
+/** "QRX_ Menu" in the pause menu (the free row between Achievements/Stats and Options), like the modern versions. */
 @Mixin(GameMenuScreen.class)
 public abstract class PauseMenuMixin extends Screen {
 
@@ -19,7 +19,7 @@ public abstract class PauseMenuMixin extends Screen {
 
 	@Inject(method = "init", at = @At("TAIL"))
 	private void velo$button(CallbackInfo ci) {
-		this.buttons.add(new ButtonWidget(VELO_ID, 0, 0, "Velo Menu"));
+		this.buttons.add(new ButtonWidget(VELO_ID, 0, 0, "QRX_ Menu"));
 		VeloStyle.layoutPause(this.buttons, this.width, this.height, VELO_ID);
 	}
 

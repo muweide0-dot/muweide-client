@@ -87,8 +87,8 @@ final class SocialStatsService {
 
 	private static final String IG = "https://graph.instagram.com/v23.0";
 	private static final long IG_REFRESH_MILLIS = 7L * 86_400_000L;
-	static final String IG_REDIRECT_DEFAULT = "https://api.velo-client.com/v1/instagram/callback";
-	static final String PANEL_SOCIALS = "https://panel.velo-client.com/#/socials";
+	static final String IG_REDIRECT_DEFAULT = "https://api.qrx.invalid/v1/instagram/callback";
+	static final String PANEL_SOCIALS = "https://panel.qrx.invalid/#/socials";
 
 	private final Path file;
 	private final String ytDlp;

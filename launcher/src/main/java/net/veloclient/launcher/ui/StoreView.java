@@ -45,8 +45,8 @@ import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.Executors;
 
 /**
- * The Store: Featured (the current collection on your own skin in 3D, the daily picks, Velo+ and coins, auras,
- * capes), then a tab per kind - Wings, Capes, Auras, Bundles - and Velo+. Every item is the same tile with its
+ * The Store: Featured (the current collection on your own skin in 3D, the daily picks, QRX_+ and coins, auras,
+ * capes), then a tab per kind - Wings, Capes, Auras, Bundles - and QRX_+. Every item is the same tile with its
  * rarity, price or Owned / Equipped.
  */
 public final class StoreView {
@@ -62,7 +62,7 @@ public final class StoreView {
 
 		void rebuild();
 
-		/** Opens the Velo Coins page (buy coins / free coins). */
+		/** Opens the QRX_ Coins page (buy coins / free coins). */
 		default void openCoins() {
 		}
 
@@ -152,7 +152,7 @@ public final class StoreView {
 		tabs.setAlignment(Pos.CENTER_LEFT);
 		tabs.getStyleClass().add("store-tabs");
 		tabs.setPadding(new Insets(4));
-		String[] labels = {"Featured", "Wings", "Cloaks", "Auras", "Emotes", "Kill FX", "Bodywear", "Pets", "Bundles", "Velo+"};
+		String[] labels = {"Featured", "Wings", "Cloaks", "Auras", "Emotes", "Kill FX", "Bodywear", "Pets", "Bundles", "QRX_+"};
 		for (Page p : Page.values()) {
 			if (p == Page.WISHLIST) {
 				continue;
@@ -192,7 +192,7 @@ public final class StoreView {
 		wishlistAndLockerMin(locker);
 		// The narrower page next to the sidebar (2026-11): the tabs scroll sideways instead of shrinking to "Featu...".
 		ScrollPane tabStrip = new ScrollPane(tabs);
-		// the strip is as tall as its pill plus a hair: with Windows' scaling the rounding cut off its lower edge (VELO-196)
+		// the strip is as tall as its pill plus a hair: with Windows' scaling the rounding cut off its lower edge (QRX_-196)
 		tabStrip.setFitToHeight(false);
 		tabStrip.minViewportHeightProperty().bind(tabs.heightProperty().add(2));
 		tabStrip.prefViewportHeightProperty().bind(tabs.heightProperty().add(2));
@@ -479,7 +479,7 @@ public final class StoreView {
 		Label name = new Label(collection == null ? "Wings" : collection.name());
 		name.getStyleClass().add("t-display");
 		name.setStyle("-fx-font-size: 56px;");
-		Label description = new Label(collection == null ? "Animated 3D wings every Velo player sees." : collection.description());
+		Label description = new Label(collection == null ? "Animated 3D wings every QRX_ player sees." : collection.description());
 		description.getStyleClass().add("t-body");
 		description.setStyle("-fx-font-size: 15px;");
 		description.setWrapText(true);
@@ -686,7 +686,7 @@ public final class StoreView {
 		return cape.<Node>map(item -> StoreTiles.capeTile(item, () -> host.openItem(item))).orElse(null);
 	}
 
-	/** Velo+ teaser on the left, coin packs on the right. */
+	/** QRX_+ teaser on the left, coin packs on the right. */
 	private static Node plusAndCoinsRow(Host host) {
 		ImageView badge = new ImageView(UiImages.resource("/net/veloclient/launcher/images/velo-plus-badge.png", 96, 60));
 		Label pitch = new Label("Monthly coins, the Addons and the + badge");
@@ -697,7 +697,7 @@ public final class StoreView {
 		sub.getStyleClass().add("t-body");
 		VBox pitchBox = new VBox(6, pitch, sub);
 		HBox.setHgrow(pitchBox, Priority.ALWAYS);
-		Button get = new Button("Get Velo+");
+		Button get = new Button("Get QRX_+");
 		get.getStyleClass().add("primary-button");
 		get.setMinWidth(Region.USE_PREF_SIZE);
 		get.setOnAction(e -> {
@@ -715,7 +715,7 @@ public final class StoreView {
 		});
 		HBox.setHgrow(plus, Priority.ALWAYS);
 
-		Label coinsTitle = new Label("Velo Coins");
+		Label coinsTitle = new Label("QRX_ Coins");
 		coinsTitle.getStyleClass().add("t-heading");
 		Region spacer = new Region();
 		HBox.setHgrow(spacer, Priority.ALWAYS);
@@ -1254,21 +1254,21 @@ public final class StoreView {
 		return grid;
 	}
 
-	// ---- Velo+ ----
+	// ---- QRX_+ ----
 
-	/** What Velo+ adds, for the perk cards under the price: {icon, title, text}. */
+	/** What QRX_+ adds, for the perk cards under the price: {icon, title, text}. */
 	private static final String[][] PLUS_FEATURES = {
 			{"globe", "World Hosting", "Play your singleplayer world with friends from anywhere - no port forwarding. Invite friends, share a code or go public in Discover. Friends join free."},
 			{"download", "Cloud Sync & restore points", "Settings, HUD layouts, profiles, waypoints and keybinds on every PC. Roll back to any of 30 restore points."},
 			{"clips", "Clips Pro", "A 2-5 minute replay buffer at 1080p60 with sound, automatic clips on kills and wins, share links (kept 60 days) and sending clips to friends."},
 			{"sparkles", "Name Styles", "21 animated effects, your colours, 9 fonts and icons - on your name in chat, the tab list and above your head."},
-			{"cape", "Animated custom cloaks", "Import your own GIF cloak and every Velo player sees it move."},
+			{"cape", "Animated custom cloaks", "Import your own GIF cloak and every QRX_ player sees it move."},
 			{"image", "Your Home background", "Put your own picture or animated GIF on the launcher's Home screen instead of the island - always scaled to fill the card."},
-			{"gift", "Velo Coins every month", "Spend them on wings, cloaks and auras in the Store."},
-			{"crown", "The + badge & VIP role", "A red plus next to your name for every Velo player, and the VIP role on Discord."}};
+			{"gift", "QRX_ Coins every month", "Spend them on wings, cloaks and auras in the Store."},
+			{"crown", "The + badge & VIP role", "A red plus next to your name for every QRX_ player, and the VIP role on Discord."}};
 
 	/**
-	 * Velo+: the pitch, price and subscribe button on the left, a Free vs Velo+ comparison on the right, the
+	 * QRX_+: the pitch, price and subscribe button on the left, a Free vs QRX_+ comparison on the right, the
 	 * perks underneath. Price, monthly coins and your membership come from the server, off the UI thread.
 	 */
 	private static Node plusPage() {
@@ -1294,10 +1294,10 @@ public final class StoreView {
 		priceRow.setAlignment(Pos.BASELINE_LEFT);
 		Label status = new Label();
 		status.setStyle("-fx-text-fill: -velo-green; -fx-font-family: 'Geist SemiBold';");
-		Button subscribe = new Button("Subscribe to Velo+");
+		Button subscribe = new Button("Subscribe to QRX_+");
 		subscribe.getStyleClass().addAll("primary-button", "button-lg");
 		subscribe.setDisable(true);
-		// The yearly plan: one payment, a year of Velo+ (shown once the server says there is one).
+		// The yearly plan: one payment, a year of QRX_+ (shown once the server says there is one).
 		Button yearly = new Button("Yearly");
 		yearly.getStyleClass().addAll("button-lg");
 		yearly.setVisible(false);
@@ -1328,20 +1328,20 @@ public final class StoreView {
 		whatHead.getStyleClass().add("t-strong");
 		Label freeHead = new Label("Free");
 		freeHead.getStyleClass().add("t-muted");
-		Label plusHead = new Label("Velo+");
+		Label plusHead = new Label("QRX_+");
 		plusHead.getStyleClass().addAll("badge", "badge-new");
 		plusHead.setStyle("-fx-font-size: 11px; -fx-padding: 3 10 3 10;");
 		table.addRow(0, padded(whatHead), freeHead, plusHead);
 		String[][] rows = {
-				{"Velo Client, launcher, free cosmetics", "Everything you have today", "y"},
-				{"Velo Coins every month", "Spend on wings, cloaks and auras", "n"},
+				{"QRX_ Client, launcher, free cosmetics", "Everything you have today", "y"},
+				{"QRX_ Coins every month", "Spend on wings, cloaks and auras", "n"},
 				{"World Hosting", "Your world for friends from anywhere, no port forwarding", "n"},
 				{"Cloud Sync & Clips Pro", "Backups on every PC, 1080p60 clips with share links", "n"},
 				{"Name Styles & animated cloaks", "Animated names, your own GIF cloak", "n"},
 				{"Your Home background", "Your own picture or GIF in the launcher", "n"},
-				{"The Velo+ badge", "In chat, tab list and above your head", "n"},
+				{"The QRX_+ badge", "In chat, tab list and above your head", "n"},
 				{"VIP role in the Discord", "Given automatically once linked", "n"},
-				{"Keeps Velo independent", "Built by a small team", "n"}};
+				{"Keeps QRX_ independent", "Built by a small team", "n"}};
 		Label coinsRow = null;
 		for (int i = 0; i < rows.length; i++) {
 			Label t = new Label(rows[i][0]);
@@ -1377,15 +1377,15 @@ public final class StoreView {
 			card.setMinHeight(150);
 			perks.getChildren().add(card);
 		}
-		javafx.scene.control.CheckBox showPlus = new javafx.scene.control.CheckBox("Show the + of Velo+ on my badge");
+		javafx.scene.control.CheckBox showPlus = new javafx.scene.control.CheckBox("Show the + of QRX_+ on my badge");
 		showPlus.setSelected(net.veloclient.launcher.data.PlusBadgeSetting.show());
 		showPlus.setOnAction(e -> net.veloclient.launcher.data.PlusBadgeSetting.set(showPlus.isSelected()));
 		showPlus.setVisible(false);
 		showPlus.setManaged(false);
-		Node addonSection = section("What's in Velo+", "Everything below switches on the moment you subscribe", null, null, new VBox(14, perks, showPlus));
+		Node addonSection = section("What's in QRX_+", "Everything below switches on the moment you subscribe", null, null, new VBox(14, perks, showPlus));
 
 		Label coinsLabel = coinsRow;
-		// Accounts that never had Velo+ get it free for a week first - one trial per account, no payment involved.
+		// Accounts that never had QRX_+ get it free for a week first - one trial per account, no payment involved.
 		boolean[] trialMode = {false};
 		int[] trialDays = {7};
 		CompletableFuture.supplyAsync(() -> {
@@ -1396,7 +1396,7 @@ public final class StoreView {
 			}
 		}, Executors.newVirtualThreadPerTaskExecutor()).thenAccept(result -> Platform.runLater(() -> {
 			if (result == null) {
-				price.setText("Velo+");
+				price.setText("QRX_+");
 				per.setText("Sign in to see the price");
 				return;
 			}
@@ -1414,12 +1414,12 @@ public final class StoreView {
 				price.setStyle(price.getStyle() + "-fx-text-fill: #FF6B6F;");
 			}
 			if (coinsLabel != null) {
-				coinsLabel.setText(StoreTiles.format(coins) + " Velo Coins every month");
+				coinsLabel.setText(StoreTiles.format(coins) + " QRX_ Coins every month");
 			}
 			if (result.get("plus").getAsBoolean()) {
 				long until = result.get("until").getAsLong();
-				status.setText(until > 7258118400000L ? "You're Velo+  ·  forever"
-						: "You're Velo+  ·  active until " + LocalDate.ofInstant(java.time.Instant.ofEpochMilli(until), java.time.ZoneId.systemDefault()));
+				status.setText(until > 7258118400000L ? "You're QRX_+  ·  forever"
+						: "You're QRX_+  ·  active until " + LocalDate.ofInstant(java.time.Instant.ofEpochMilli(until), java.time.ZoneId.systemDefault()));
 				subscribe.setText("Extend / manage");
 				showPlus.setVisible(true);
 				showPlus.setManaged(true);
@@ -1456,7 +1456,7 @@ public final class StoreView {
 				yearly.setDisable(false);
 				if (result instanceof JsonObject json) {
 					CoinsView.openUrl(json.get("checkoutUrl").getAsString());
-					message.setText("Finish the payment in your browser - a year of Velo+ switches on within a minute.");
+					message.setText("Finish the payment in your browser - a year of QRX_+ switches on within a minute.");
 				} else {
 					message.setText(String.valueOf(result));
 				}
@@ -1475,13 +1475,13 @@ public final class StoreView {
 				}, Executors.newVirtualThreadPerTaskExecutor()).thenAccept(result -> Platform.runLater(() -> {
 					if (result instanceof JsonObject json) {
 						trialMode[0] = false;
-						status.setText("Velo+ trial  ·  active until " + LocalDate.ofInstant(java.time.Instant.ofEpochMilli(json.get("until").getAsLong()),
+						status.setText("QRX_+ trial  ·  active until " + LocalDate.ofInstant(java.time.Instant.ofEpochMilli(json.get("until").getAsLong()),
 								java.time.ZoneId.systemDefault()));
 						subscribe.setText("Subscribe");
 						subscribe.setDisable(false);
 						showPlus.setVisible(true);
 						showPlus.setManaged(true);
-						message.setText("Velo+ is on for " + trialDays[0] + " days - restart the game to use it everywhere.");
+						message.setText("QRX_+ is on for " + trialDays[0] + " days - restart the game to use it everywhere.");
 					} else {
 						subscribe.setDisable(false);
 						message.setText(String.valueOf(result));
@@ -1501,7 +1501,7 @@ public final class StoreView {
 				subscribe.setDisable(false);
 				if (result instanceof JsonObject json) {
 					CoinsView.openUrl(json.get("checkoutUrl").getAsString());
-					message.setText("Finish the payment in your browser - Velo+ switches on within a minute.");
+					message.setText("Finish the payment in your browser - QRX_+ switches on within a minute.");
 				} else {
 					message.setText(String.valueOf(result));
 				}
@@ -1528,7 +1528,7 @@ public final class StoreView {
 	}
 
 	/**
-	 * "Velo Neon - free: join our Discord and link your account". Shows your link status (loaded off the UI
+	 * "QRX_ Neon - free: join our Discord and link your account". Shows your link status (loaded off the UI
 	 * thread); the button copies a code to paste in the Discord's configured link channel.
 	 */
 	/** The 1.0 welcome gift: this account may pick any one cosmetic for free - every item's button says "Claim free". */
@@ -1537,7 +1537,7 @@ public final class StoreView {
 		icon.setMinSize(48, 48);
 		icon.setMaxSize(48, 48);
 		icon.setStyle("-fx-background-color: rgba(247,192,74,0.18); -fx-background-radius: 12;");
-		Label title = new Label("Welcome to Velo 1.0 - pick one cosmetic, free");
+		Label title = new Label("Welcome to QRX_ 1.0 - pick one cosmetic, free");
 		title.getStyleClass().add("t-strong");
 		title.setStyle("-fx-font-size: 16px;");
 		String until = java.time.LocalDate.ofInstant(java.time.Instant.ofEpochMilli(StoreApi.welcomeGiftUntil()), java.time.ZoneId.systemDefault())
@@ -1561,7 +1561,7 @@ public final class StoreView {
 		return box;
 	}
 
-	private static final String PUBLIC_DISCORD = "https://discord.gg/tGwn8RsMpv";
+	private static final String PUBLIC_DISCORD = "https://qrx.invalid/discord";
 
 	/** Known once the server answered: a linked Discord hides the banner right away on the next build. */
 	private static Boolean discordLinked;
@@ -1571,7 +1571,7 @@ public final class StoreView {
 		icon.setMinSize(46, 46);
 		icon.setMaxSize(46, 46);
 		icon.setStyle("-fx-background-color: rgba(88,101,242,0.18); -fx-background-radius: 12;");
-		Label title = new Label("Join the Velo Discord · free Velo Neon cloak");
+		Label title = new Label("Join the QRX_ Discord · free QRX_ Neon cloak");
 		title.getStyleClass().add("t-strong");
 		title.setStyle("-fx-font-size: 17px;");
 		Label status = new Label("Giveaways, sales first, the VIP role and help - link your Minecraft account there and the cloak is yours."

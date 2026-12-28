@@ -29,7 +29,7 @@ public class Step2Proof {
 		if (!GLFW.glfwInit()) {
 			throw new IllegalStateException("glfwInit");
 		}
-		long window = VkCore.glfwWindowNoApi(854, 480, "Velo Vulkan step 2");
+		long window = VkCore.glfwWindowNoApi(854, 480, "QRX_ Vulkan step 2");
 		try (VkCore core = new VkCore(window, true); ShaderCompiler compiler = new ShaderCompiler(); MemoryStack stack = stackPush()) {
 			System.out.println("device: " + core.deviceName);
 			core.createSwapchain(854, 480);

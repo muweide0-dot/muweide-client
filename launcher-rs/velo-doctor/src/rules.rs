@@ -12,7 +12,7 @@ use std::sync::Arc;
 use velo_core::{graphics, meta};
 use velo_core::modinfo::{self, ModInfo, Problem};
 
-/// Fabric API and its modules are put in by the launcher for every profile; Velo's own jars too.
+/// Fabric API and its modules are put in by the launcher for every profile; QRX_'s own jars too.
 fn managed(id: &str) -> bool {
     id == "fabric" || id == "fabric-api" || id.starts_with("fabric-") && id != "fabric-language-kotlin" || id == "velo-client" || id == "velo-addons"
 }
@@ -57,14 +57,14 @@ pub fn check(ctx: &Context, snapshot: &Snapshot) -> Vec<Issue> {
                 format!("wrong-loader:{file}"),
                 Severity::Crash,
                 format!("{file} is a {} mod", if m.problem == Problem::Forge { "Forge" } else { "NeoForge" }),
-                "Velo profiles run Fabric - this mod needs a different loader and stops the game from starting. Look for its Fabric version on Modrinth.".into(),
+                "QRX_ profiles run Fabric - this mod needs a different loader and stops the game from starting. Look for its Fabric version on Modrinth.".into(),
                 vec![fix("Turn it off", None, disable()), fix("Remove it", None, remove())],
             )),
             Problem::QuiltOnly => issues.push(issue(
                 format!("wrong-loader:{file}"),
                 Severity::Crash,
                 format!("{file} only works on Quilt"),
-                "Velo profiles run Fabric. This mod needs Quilt and stops the game from starting.".into(),
+                "QRX_ profiles run Fabric. This mod needs Quilt and stops the game from starting.".into(),
                 vec![fix("Turn it off", None, disable())],
             )),
             Problem::NoMetadata => issues.push(issue(
@@ -138,7 +138,7 @@ pub fn check(ctx: &Context, snapshot: &Snapshot) -> Vec<Issue> {
             requirement: None,
         };
         if other_loader_build(snapshot, m) {
-            // No "Update": the newest build of it is for that other loader too (VELO-240).
+            // No "Update": the newest build of it is for that other loader too (QRX_-240).
             let loader = if velo_core::modrinth::loader_for(mc) == "ornithe" { "Ornithe" } else { "Fabric" };
             issues.push(issue(
                 format!("wrong-loader:{}", file_name(&m.file)),
@@ -309,8 +309,8 @@ pub fn check(ctx: &Context, snapshot: &Snapshot) -> Vec<Issue> {
             issues.push(issue(
                 format!("velo-has:{mod_id}"),
                 Severity::Tip,
-                format!("Velo already has {builtin}"),
-                format!("{name} does what Velo's {builtin} already does - running both can double up or clash."),
+                format!("QRX_ already has {builtin}"),
+                format!("{name} does what QRX_'s {builtin} already does - running both can double up or clash."),
                 vec![off(m)],
             ));
         }
@@ -323,8 +323,8 @@ pub fn check(ctx: &Context, snapshot: &Snapshot) -> Vec<Issue> {
             issues.push(issue(
                 format!("cape-override:{id}"),
                 Severity::Problem,
-                format!("{name} hides your Velo cloak"),
-                format!("{name} {what} - your Velo cloak (and everyone else's) doesn't show while it's on."),
+                format!("{name} hides your QRX_ cloak"),
+                format!("{name} {what} - your QRX_ cloak (and everyone else's) doesn't show while it's on."),
                 vec![off(m)],
             ));
         }
@@ -390,7 +390,7 @@ pub fn check(ctx: &Context, snapshot: &Snapshot) -> Vec<Issue> {
                 Severity::Problem,
                 format!("Not enough memory for {mod_count} mods"),
                 format!("Only {ram} MB is set - big mod lists run out and crash."),
-                vec![fix("Use automatic memory", Some("Velo picks the right amount for your PC and mods"), Action::SetMemory { max_mb: 0 })],
+                vec![fix("Use automatic memory", Some("QRX_ picks the right amount for your PC and mods"), Action::SetMemory { max_mb: 0 })],
             ));
         } else if physical > 0 && ram as f64 > physical as f64 * 0.8 {
             issues.push(issue(

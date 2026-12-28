@@ -13,7 +13,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 /**
  * Tab list layout ({@link TabNames}): vanilla measures each name (first width call in render), measures each score
  * (second), fills each row's background (third fill) and then draws the score between the name and the ping. The name
- * is measured as Velo draws it, the row bounds are noted, and the score is kept clear of the ping when the row is
+ * is measured as QRX_ draws it, the row bounds are noted, and the score is kept clear of the ping when the row is
  * narrower than vanilla planned. Same call order on every version (checked 1.21.1 - 26.3).
  */
 //? if <26.1 {

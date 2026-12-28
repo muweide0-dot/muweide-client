@@ -18,7 +18,7 @@ const SAFE_TO_RAISE: u32 = 4661;
 /// Marks a profile whose lost Vulkan pick has been looked at (once: later "Default" in the game is the player's word).
 const REPAIRED_FILE: &str = "graphics-api-repaired";
 
-/// Mods that draw with OpenGL themselves: a profile that has one doesn't get Velo's Vulkan by default. The game has the
+/// Mods that draw with OpenGL themselves: a profile that has one doesn't get QRX_'s Vulkan by default. The game has the
 /// same list and also searches every other mod for OpenGL calls (vulkan/java VkModScan).
 const OPENGL_ONLY_MODS: [&str; 15] = [
     "iris", "oculus", "canvas", "vulkanmod", "distanthorizons", "voxy", "nvidium", "flashback", "replaymod", "rrls", "exordium",
@@ -30,19 +30,19 @@ const NATIVE_OPENGL_ONLY_MODS: [&str; 12] = [
     "replaymod", "rrls",
 ];
 /// The player's choice on 1.21.11, shared with the game (client/util/RendererChoice). Not `graphics-api.txt`: an "opengl"
-/// in there is from the VulkanMod days and never meant "not Velo's renderer".
+/// in there is from the VulkanMod days and never meant "not QRX_'s renderer".
 const RENDERER_FILE: &str = "velo-renderer.txt";
 /// What the last start used, written by the game.
 const STATUS_FILE: &str = "velo-renderer-status.txt";
 /// The game's memory of failed starts (vulkan/java VkState).
 const STATE_FILE: &str = "config/velo-vulkan-state.properties";
 
-/// The versions Velo's own Vulkan renderer exists for (1.21.11, and 26.1 through its GpuBackend list).
+/// The versions QRX_'s own Vulkan renderer exists for (1.21.11, and 26.1 through its GpuBackend list).
 pub fn own_renderer_version(mc: &str) -> bool {
     mc == "1.21.11" || mc == "26.1"
 }
 
-/// Velo's own Vulkan renderer (1.21.11 / 26.1, in builds whose bundled jar carries it). Besides Java's marker file, the Velo
+/// QRX_'s own Vulkan renderer (1.21.11 / 26.1, in builds whose bundled jar carries it). Besides Java's marker file, the QRX_
 /// jar this launcher installs is asked itself (`velo-vulkan.mixins.json`, what the build's marker stands for): resources
 /// copied without the marker must not lose the renderer. On 26.1 the game itself only takes it on a dedicated GPU and falls
 /// back to OpenGL in the same launch when it can't start.
@@ -76,7 +76,7 @@ fn jar_has_own_vulkan(env: &Env, mc: &str) -> bool {
     has
 }
 
-/// Velo's Vulkan choice on this version can really run: the game's own (26.2+) or Velo's renderer in the installed jar.
+/// QRX_'s Vulkan choice on this version can really run: the game's own (26.2+) or QRX_'s renderer in the installed jar.
 /// (No version gets Vulkan through VulkanMod any more - 1.21.11 without the renderer runs OpenGL.)
 pub fn available(env: &Env, mc: &str) -> bool {
     native_vulkan(mc) || own_renderer(env, mc) || mc == zink::VERSION && zink::available()
@@ -119,12 +119,12 @@ fn launcher_choice(env: &Env, id: &str, mc: &str) -> String {
     std::fs::read_to_string(file).map(|s| s.trim().to_string()).unwrap_or_else(|_| DEFAULT.into())
 }
 
-/// Velo's own renderer (1.21.11 / 26.1) is there and the player hasn't picked OpenGL for this profile.
+/// QRX_'s own renderer (1.21.11 / 26.1) is there and the player hasn't picked OpenGL for this profile.
 pub fn own_vulkan_wanted(env: &Env, id: &str, mc: &str) -> bool {
     !cfg!(target_os = "macos") && own_renderer(env, mc) && launcher_choice(env, id, mc) != OPENGL
 }
 
-/// The mods (besides `except`) that keep Velo's own renderer on OpenGL.
+/// The mods (besides `except`) that keep QRX_'s own renderer on OpenGL.
 pub fn other_opengl_mod(env: &Env, id: &str, except: &str) -> Option<String> {
     modinfo::scan(&env.mods_dir(id))
         .iter()
@@ -173,7 +173,7 @@ pub fn effective(env: &Env, id: &str, mc: &str) -> &'static str {
         return if zink::available() && !fell_back(env, id) { is_vulkan(launcher_choice(env, id, mc)) } else { OPENGL };
     }
     if own_renderer_version(mc) && !own_renderer(env, mc) {
-        return OPENGL; // a jar without Velo's renderer: Vulkan isn't there (VulkanMod isn't installed for it any more)
+        return OPENGL; // a jar without QRX_'s renderer: Vulkan isn't there (VulkanMod isn't installed for it any more)
     }
     if mc == "1.21.11" && own_renderer(env, mc) && fell_back(env, id) {
         return OPENGL;
@@ -275,7 +275,7 @@ pub fn prepare(env: &Env, id: &str, mc: &str) {
             std::fs::remove_file(&pending)?;
         }
         // After a start that never finished (a closed loading window, a stopped Instant Play game) the game turns
-        // "vulkan" into "default" and "default" into "opengl". Velo's mod tracks real Vulkan crashes itself.
+        // "vulkan" into "default" and "default" into "opengl". QRX_'s mod tracks real Vulkan crashes itself.
         if read(env, id) != OPENGL && crate::mods::current_jar_path(env, mc).is_some() {
             let file = options_file(env, id);
             if crate::options::lines(&file)?.iter().any(|l| l == "startedCleanly:false") {
@@ -303,7 +303,7 @@ mod tests {
         zip.finish().unwrap();
     }
 
-    /// 1.21.11: Vulkan only with Velo's renderer in the jar (marker or jar content), never through VulkanMod.
+    /// 1.21.11: Vulkan only with QRX_'s renderer in the jar (marker or jar content), never through VulkanMod.
     #[test]
     fn vulkan_pick_survives_the_games_start_on_26_2() {
         let home = std::env::var_os("HOME").map(PathBuf::from).unwrap_or_else(std::env::temp_dir);
@@ -315,7 +315,7 @@ mod tests {
         env.root = dir.join("root");
         let id = "p";
         let text = || std::fs::read_to_string(options_file(&env, id)).unwrap().replace('\r', "");
-        // a new profile: the file Velo makes gets a data version, or the game resets the API
+        // a new profile: the file QRX_ makes gets a data version, or the game resets the API
         write(&env, id, VULKAN).unwrap();
         prepare(&env, id, "26.2");
         assert_eq!(text(), "version:4892\npreferredGraphicsBackend:\"vulkan\"\n");
@@ -358,7 +358,7 @@ mod tests {
         env.root = dir.join("root");
         let id = "p";
         std::fs::create_dir_all(env.instance_dir(id)).unwrap();
-        // "opengl" left from the VulkanMod days must not keep anyone off Velo's renderer
+        // "opengl" left from the VulkanMod days must not keep anyone off QRX_'s renderer
         std::fs::write(env.instance_dir(id).join("graphics-api.txt"), "opengl").unwrap();
         let bundled = dir.join("res/gamejars/1.21.11.jar");
         jar(&bundled, &["fabric.mod.json"]);

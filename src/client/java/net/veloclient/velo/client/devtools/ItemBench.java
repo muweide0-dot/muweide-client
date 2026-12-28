@@ -38,7 +38,7 @@ public final class ItemBench {
 				MoveBench.recordOnly();
 			}
 			if (ticks % 200 == 0) {
-				net.veloclient.velo.VeloClient.LOGGER.info("Velo item bench: entities {}, item farm mode {}, item frames {}, slots {}",
+				net.veloclient.velo.VeloClient.LOGGER.info("QRX_ item bench: entities {}, item farm mode {}, item frames {}, slots {}",
 						client.level.getEntityCount(), net.veloclient.velo.client.modules.performance.AntiFarmLagModule.itemFarm(),
 						net.veloclient.velo.client.modules.performance.AntiFarmLagModule.itemFrames,
 						net.veloclient.velo.client.modules.performance.AntiFarmLagModule.itemSlotsUsed());

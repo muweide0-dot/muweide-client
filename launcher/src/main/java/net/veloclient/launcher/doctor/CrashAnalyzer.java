@@ -41,7 +41,7 @@ final class CrashAnalyzer {
 	private static final Pattern MISSING_CLASS = Pattern.compile("(?:NoClassDefFoundError|ClassNotFoundException): ([\\w/$.]+)");
 	private static final Pattern CLASS_VERSION = Pattern.compile("([\\w/$.]+) has been compiled by a more recent version of the Java Runtime \\(class file version (\\d+)");
 	private static final Pattern VULKAN = Pattern.compile("(?i)(VK_ERROR_\\w+|vkCreate\\w+ failed|Vulkan (?:device|instance|initiali[sz]ation) (?:lost|failed)|VulkanException)");
-	/** A crash inside Velo's own Vulkan renderer (1.21.11): its stack frames or its failure messages. */
+	/** A crash inside QRX_'s own Vulkan renderer (1.21.11): its stack frames or its failure messages. */
 	private static final Pattern OWN_VULKAN = Pattern.compile("net\\.veloclient\\.velo\\.vk\\.(?:mc|core)\\.|Vulkan [\\w ]+ failed: -\\d+");
 	private static final Pattern OPENGL_DRIVER = Pattern.compile("(?i)(GLFW error 6554[23]|WGL: The driver does not appear to support OpenGL|OpenGL 3\\.\\d+ (?:is )?not supported|Couldn't set pixel format)");
 
@@ -118,7 +118,7 @@ final class CrashAnalyzer {
 			int fits = (int) Math.max(1024, Math.min(physicalMb() * 0.5, free > 0 ? free * 0.8 : physicalMb() * 0.5));
 			fits = fits / 256 * 256;
 			List<Fix> fixes = new ArrayList<>();
-			fixes.add(new Fix("Use automatic memory", "Velo picks an amount that fits your PC and learns what it needs", List.of(new Action.SetMemory(0))));
+			fixes.add(new Fix("Use automatic memory", "QRX_ picks an amount that fits your PC and learns what it needs", List.of(new Action.SetMemory(0))));
 			if (s.ramMaxMb() != null && fits < s.ramMaxMb()) {
 				fixes.add(new Fix("Use " + fits + " MB", "Down from " + s.ramMaxMb() + " MB", List.of(new Action.SetMemory(fits))));
 			}
@@ -163,7 +163,7 @@ final class CrashAnalyzer {
 				|| text.contains("Native memory allocation (mmap) failed") || text.contains("Native memory allocation (malloc) failed");
 		if (ranZgc && (text.contains("java.lang.OutOfMemoryError") || nativeOom)) {
 			issues.add(new Issue("oom-zgc", Severity.CRASH, "Minecraft ran out of memory with ZGC",
-					"Velo used the ZGC garbage collector for smoother frames, but it needs more memory than this PC had free. G1 uses "
+					"QRX_ used the ZGC garbage collector for smoother frames, but it needs more memory than this PC had free. G1 uses "
 							+ "noticeably less - frames stay smooth enough and the game fits.",
 					List.of(new Fix("Use the G1 garbage collector", "Less memory, all profiles (Settings > Memory)", List.of(new Action.UseG1()))), List.of()));
 		}
@@ -187,7 +187,7 @@ final class CrashAnalyzer {
 				&& loaderRan != null && net.veloclient.launcher.launch.LoaderVersions.compare(loaderRan, "0.19.5") < 0) {
 			issues.add(new Issue("mixinextras-loader", Severity.CRASH, "This Fabric Loader is too old for your mods",
 					"Fabric Loader " + loaderRan + " ships a MixinExtras that breaks on some mods' code. 0.19.5 fixes it.",
-					List.of(new Fix("Use Fabric Loader 0.19.5", "Velo's tested version", List.of(new Action.SetLoader("0.19.5")))), List.of()));
+					List.of(new Fix("Use Fabric Loader 0.19.5", "QRX_'s tested version", List.of(new Action.SetLoader("0.19.5")))), List.of()));
 		}
 
 		Matcher version = CLASS_VERSION.matcher(trace);
@@ -201,9 +201,9 @@ final class CrashAnalyzer {
 			}
 		}
 
-		// a mod calling OpenGL while Velo's Vulkan renderer runs ends the process with LWJGL's "No context is current"
+		// a mod calling OpenGL while QRX_'s Vulkan renderer runs ends the process with LWJGL's "No context is current"
 		boolean ownVulkanCrash = OWN_VULKAN.matcher(trace).find()
-				|| text.contains("Rendering with Velo's Vulkan renderer") && text.contains("No context is current");
+				|| text.contains("Rendering with QRX_'s Vulkan renderer") && text.contains("No context is current");
 		if ((VULKAN.matcher(text).find() || ownVulkanCrash) && GraphicsApi.supported(s.instance().mcVersion())
 				&& !GraphicsApi.OPENGL.equals(s.graphicsApi())) {
 			issues.add(new Issue("vulkan-crash", Severity.CRASH, "Vulkan failed on your graphics card",
@@ -299,7 +299,7 @@ final class CrashAnalyzer {
 					"Iris couldn't run the selected shader pack - it may not support this Minecraft version or your graphics card.", fixes, List.of()));
 		} else if (culprit != null) {
 			if (isVelo(culprit)) {
-				issues.add(new Issue("culprit-velo", Severity.CRASH, "Velo Client crashed",
+				issues.add(new Issue("culprit-velo", Severity.CRASH, "QRX_ Client crashed",
 						"This one is on us. Send the report below so we can fix it - it includes everything we need.", List.of(), List.of()));
 			} else if (madeForObfuscatedMinecraft(s, trace)) {
 				// 26.x ships with Mojang's own names: a mod asking for net/minecraft/class_310 was built for 1.21 or older, and
@@ -418,7 +418,7 @@ final class CrashAnalyzer {
 				}
 				issues.add(new Issue("dep-version:" + modId + ":java", Severity.CRASH, modName + " needs Java " + wanted,
 						"It only runs on " + wrong.group(3).replace("any version ", "") + " of Java, the game had Java " + wrong.group(6)
-								+ ". Velo starts the next launch with the Java the mod accepts when it can; a newer version of the mod fixes it for good.",
+								+ ". QRX_ starts the next launch with the Java the mod accepts when it can; a newer version of the mod fixes it for good.",
 						fixes, List.of()));
 				continue;
 			}
@@ -490,7 +490,7 @@ final class CrashAnalyzer {
 		// Linux: "User limit of inotify instances reached or too many open files" - every program that watches files
 		// (Discord, VS Code, file managers, other launchers...) holds slots out of ONE per-user pool of 128 by default. Mods
 		// that watch their config (Fzzy Config) crash the start when it is used up - the crash names the mod, but updating
-		// or removing it never helps (Velo owner, 2026-11-27: 300 leftover helper processes of test sessions).
+		// or removing it never helps (QRX_ owner, 2026-11-27: 300 leftover helper processes of test sessions).
 		if (text.contains("User limit of inotify instances reached") || text.contains("inotify instances reached")) {
 			issues.add(new Issue("inotify-limit", Severity.CRASH, "Linux ran out of file-watch slots",
 					"Programs on your PC use up the 128 file-watch slots Linux gives each user, so a mod that watches its config file"
@@ -554,8 +554,8 @@ final class CrashAnalyzer {
 
 	/**
 	 * The text without INFO/WARN log lines - ERROR lines, their stack traces and crash report sections stay. A stack trace
-	 * printed under a WARN/INFO line belongs to that line and goes too: "Velo friends: request timed out" with its trace
-	 * (an offline PC) used to read as "Velo Client crashed".
+	 * printed under a WARN/INFO line belongs to that line and goes too: "QRX_ friends: request timed out" with its trace
+	 * (an offline PC) used to read as "QRX_ Client crashed".
 	 */
 	static String errorsOnly(String text) {
 		StringBuilder out = new StringBuilder(text.length());
@@ -584,8 +584,8 @@ final class CrashAnalyzer {
 		}
 		if (text.contains("There is insufficient memory") || text.contains("Native memory allocation (malloc) failed") || text.contains("Out of Memory Error")) {
 			issues.add(new Issue("native-oom", Severity.CRASH, "Your PC ran out of memory",
-					"Windows / Linux couldn't give Minecraft more memory - close other programs, or let Velo pick a smaller amount.",
-					List.of(new Fix("Use automatic memory", "Velo picks an amount that fits your free memory", List.of(new Action.SetMemory(0)))), List.of()));
+					"Windows / Linux couldn't give Minecraft more memory - close other programs, or let QRX_ pick a smaller amount.",
+					List.of(new Fix("Use automatic memory", "QRX_ picks an amount that fits your free memory", List.of(new Action.SetMemory(0)))), List.of()));
 			return;
 		}
 		Matcher frame = Pattern.compile("Problematic frame:\\s*\\R#\\s*\\S+\\s+\\[([^+\\]]+)").matcher(text);
@@ -676,17 +676,17 @@ final class CrashAnalyzer {
 		if (brokenRemap) {
 			issues.add(new Issue("fabric-cache", Severity.CRASH, "Fabric's game files are broken",
 					"Fabric couldn't finish preparing Minecraft (low memory or disk space, or an antivirus took its temporary file)."
-							+ " Velo clears them and Fabric builds them again on the next start - add the VeloClient folder to your"
+							+ " QRX_ clears them and Fabric builds them again on the next start - add the VeloClient folder to your"
 							+ " antivirus exceptions if this keeps happening.",
 					List.of(new Fix("Rebuild Fabric's game files", "Takes a minute on the next start", List.of(new Action.ClearFabricCache()))),
 					List.of()));
 		}
 		// Essential's own files half there (its jar missing or broken - an interrupted download, an antivirus): its loader
-		// stops the start before the game is up (VELO-216). Emptying its folder makes it download them again.
+		// stops the start before the game is up (QRX_-216). Emptying its folder makes it download them again.
 		if (text.contains("EssentialLoaderBase") && (text.contains("NoSuchFileException") || text.contains("ZipException")
 				|| text.contains("zip END header")) && text.contains("essential")) {
 			issues.add(new Issue("essential-files", Severity.CRASH, "Essential's files are incomplete",
-					"Essential couldn't find its own files (a download that broke off, or an antivirus removed one). Velo empties"
+					"Essential couldn't find its own files (a download that broke off, or an antivirus removed one). QRX_ empties"
 							+ " Essential's folder and Essential downloads them again on the next start.",
 					List.of(new Fix("Download Essential's files again", "Takes a moment on the next start", List.of(new Action.ClearEssentialCache()))),
 					List.of()));

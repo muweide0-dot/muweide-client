@@ -3,25 +3,25 @@ version: '${version}'
 main: net.veloclient.bridge.VeloBridgePlugin
 api-version: '1.20'
 folia-supported: true
-author: Velo Client
-website: https://dev.velo-client.com
-description: Talk to Velo Client players - mod hints, teammates, waypoints, native UI, transfers and more.
+author: QRX_ Client
+website: https://dev.qrx.invalid
+description: Talk to QRX_ Client players - mod hints, teammates, waypoints, native UI, transfers and more.
 commands:
   velobridge:
-    description: Velo Bridge admin commands
+    description: QRX_ Bridge admin commands
     aliases: [vb]
     usage: /velobridge help
     permission: velobridge.admin
   velomenu:
-    description: Open a Velo Bridge menu from config.yml
+    description: Open a QRX_ Bridge menu from config.yml
     usage: /velomenu <id>
 permissions:
   velobridge.admin:
     description: Use /velobridge
     default: op
   velobridge.notify:
-    description: Get the Velo join lines switched on under "notify" in config.yml
+    description: Get the QRX_ join lines switched on under "notify" in config.yml
     default: op
   velobridge.notes.manage:
-    description: Change and remove anyone's server-wide World Notes (in Velo)
+    description: Change and remove anyone's server-wide World Notes (in QRX_)
     default: op

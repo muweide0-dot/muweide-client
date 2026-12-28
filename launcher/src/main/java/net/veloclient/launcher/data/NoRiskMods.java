@@ -183,7 +183,7 @@ final class NoRiskMods {
 		return list;
 	}
 
-	/** Velo's own cache for pack mods NoRisk never downloaded (by Modrinth version id). */
+	/** QRX_'s own cache for pack mods NoRisk never downloaded (by Modrinth version id). */
 	private static Path fetchedDir() {
 		return VeloPaths.root().resolve("cache").resolve("norisk-import");
 	}
@@ -350,7 +350,7 @@ final class NoRiskMods {
 			if (found != null) {
 				out.add(found);
 			} else {
-				// Never downloaded by NoRisk (a profile not played yet): Velo fetches it from Modrinth at import, cached here.
+				// Never downloaded by NoRisk (a profile not played yet): QRX_ fetches it from Modrinth at import, cached here.
 				JsonObject src = entry.getValue().getAsJsonObject("source");
 				JsonObject loaders = mc != null && compat.has(mc) ? compat.getAsJsonObject(mc) : null;
 				JsonObject target = loaders != null && loaders.has(loader) ? loaders.getAsJsonObject(loader) : null;

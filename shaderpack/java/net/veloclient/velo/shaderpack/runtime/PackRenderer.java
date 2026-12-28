@@ -185,11 +185,11 @@ public final class PackRenderer implements AutoCloseable {
 		GpuDevice device = RenderSystem.getDevice();
 		// internal passes: depth conversion and plain copies
 		depthPipeline = pipeline("velo_depth", INTERNAL_VERTEX, DEPTH_FRAGMENT, List.of("McDepth"), true, new GpuFormat[] {GpuFormat.R32_FLOAT});
-		depthUbo = new MappableRingBuffer(() -> "Velo shader pack depth", GpuBuffer.USAGE_UNIFORM | GpuBuffer.USAGE_MAP_WRITE, 160);
-		depthUbo1 = new MappableRingBuffer(() -> "Velo shader pack depth 1", GpuBuffer.USAGE_UNIFORM | GpuBuffer.USAGE_MAP_WRITE, 160);
+		depthUbo = new MappableRingBuffer(() -> "QRX_ shader pack depth", GpuBuffer.USAGE_UNIFORM | GpuBuffer.USAGE_MAP_WRITE, 160);
+		depthUbo1 = new MappableRingBuffer(() -> "QRX_ shader pack depth 1", GpuBuffer.USAGE_UNIFORM | GpuBuffer.USAGE_MAP_WRITE, 160);
 		handDepthPipeline = pipeline("velo_hand_depth", INTERNAL_VERTEX, HAND_DEPTH_FRAGMENT, List.of("WorldGl", "McHand"), true,
 				new GpuFormat[] {GpuFormat.R32_FLOAT});
-		handUbo = new MappableRingBuffer(() -> "Velo shader pack hand depth", GpuBuffer.USAGE_UNIFORM | GpuBuffer.USAGE_MAP_WRITE, 160);
+		handUbo = new MappableRingBuffer(() -> "QRX_ shader pack hand depth", GpuBuffer.USAGE_UNIFORM | GpuBuffer.USAGE_MAP_WRITE, 160);
 		for (LoadedPack.Pass p : pack.passes) {
 			TranslatedProgram tp = p.program();
 			for (SamplerDecl s : tp.samplers()) {
@@ -198,7 +198,7 @@ public final class PackRenderer implements AutoCloseable {
 				}
 			}
 			if (p.compute() != null) {
-				MappableRingBuffer ubo = tp.uniformBlockSize() > 0 ? new MappableRingBuffer(() -> "Velo shader pack " + p.name(),
+				MappableRingBuffer ubo = tp.uniformBlockSize() > 0 ? new MappableRingBuffer(() -> "QRX_ shader pack " + p.name(),
 						GpuBuffer.USAGE_UNIFORM | GpuBuffer.USAGE_MAP_WRITE, Std140.roundUp(tp.uniformBlockSize(), 16)) : null;
 				passes.add(new PassState(p, null, ubo, new int[0]));
 				continue;
@@ -219,7 +219,7 @@ public final class PackRenderer implements AutoCloseable {
 				}
 			}
 			RenderPipeline pipeline = pipeline(p.name(), tp.vertex(), tp.fragment(), samplerNames, tp.uniformBlockSize() > 0, formats, tp);
-			MappableRingBuffer ubo = tp.uniformBlockSize() > 0 ? new MappableRingBuffer(() -> "Velo shader pack " + p.name(),
+			MappableRingBuffer ubo = tp.uniformBlockSize() > 0 ? new MappableRingBuffer(() -> "QRX_ shader pack " + p.name(),
 					GpuBuffer.USAGE_UNIFORM | GpuBuffer.USAGE_MAP_WRITE, Std140.roundUp(tp.uniformBlockSize(), 16)) : null;
 			passes.add(new PassState(p, pipeline, ubo, outs));
 		}
@@ -419,7 +419,7 @@ public final class PackRenderer implements AutoCloseable {
 
 	private GpuTextureView emptyVolumeView() {
 		if (emptyVolume == null) {
-			emptyVolume = PackVk.createTexture("Velo shader pack empty volume", GpuFormat.RGBA8_UNORM, 1, 1, 2, false, 0);
+			emptyVolume = PackVk.createTexture("QRX_ shader pack empty volume", GpuFormat.RGBA8_UNORM, 1, 1, 2, false, 0);
 			emptyVolumeView = RenderSystem.getDevice().createTextureView(emptyVolume);
 			java.nio.ByteBuffer zero = org.lwjgl.system.MemoryUtil.memCalloc(8);
 			PackVk.upload(emptyVolume, zero, 1, 1, 2);
@@ -620,8 +620,8 @@ public final class PackRenderer implements AutoCloseable {
 		for (int i = 0; i < 2; i++) {
 			// colorimg<n>: the buffer is also a storage image
 			b.tex[i] = storageBuffers.contains(b.index)
-					? PackVk.createTexture("Velo shader pack colortex" + b.index, b.format, b.w, b.h, 1, true, GpuTexture.USAGE_RENDER_ATTACHMENT)
-					: device.createTexture("Velo shader pack colortex" + b.index, usage, b.format, b.w, b.h, 1, 1);
+					? PackVk.createTexture("QRX_ shader pack colortex" + b.index, b.format, b.w, b.h, 1, true, GpuTexture.USAGE_RENDER_ATTACHMENT)
+					: device.createTexture("QRX_ shader pack colortex" + b.index, usage, b.format, b.w, b.h, 1, 1);
 			b.view[i] = device.createTextureView(b.tex[i]);
 			clear(device.createCommandEncoder(), b, i);
 		}
@@ -630,9 +630,9 @@ public final class PackRenderer implements AutoCloseable {
 	private void makeConstantTextures(GpuDevice device) {
 		int usage = GpuTexture.USAGE_TEXTURE_BINDING | GpuTexture.USAGE_COPY_DST;
 		CommandEncoder encoder = device.createCommandEncoder();
-		white = device.createTexture("Velo shader pack white", usage, GpuFormat.RGBA8_UNORM, 1, 1, 1, 1);
+		white = device.createTexture("QRX_ shader pack white", usage, GpuFormat.RGBA8_UNORM, 1, 1, 1, 1);
 		whiteView = device.createTextureView(white);
-		black = device.createTexture("Velo shader pack black", usage, GpuFormat.RGBA8_UNORM, 1, 1, 1, 1);
+		black = device.createTexture("QRX_ shader pack black", usage, GpuFormat.RGBA8_UNORM, 1, 1, 1, 1);
 		blackView = device.createTextureView(black);
 		try (NativeImage w = new NativeImage(1, 1, false); NativeImage k = new NativeImage(1, 1, false)) {
 			w.setPixel(0, 0, 0xFFFFFFFF);
@@ -649,13 +649,13 @@ public final class PackRenderer implements AutoCloseable {
 		} catch (NumberFormatException ignored) {
 			// default size
 		}
-		flatNormal = device.createTexture("Velo shader pack flat normal", usage, GpuFormat.RGBA8_UNORM, 1, 1, 1, 1);
+		flatNormal = device.createTexture("QRX_ shader pack flat normal", usage, GpuFormat.RGBA8_UNORM, 1, 1, 1, 1);
 		flatNormalView = device.createTextureView(flatNormal);
 		try (NativeImage f = new NativeImage(1, 1, false)) {
 			f.setPixel(0, 0, 0xFFFF8080); // ARGB: normal (0.5, 0.5, 1), no height
 			encoder.writeToTexture(flatNormal, f);
 		}
-		noise = device.createTexture("Velo shader pack noise", usage, GpuFormat.RGBA8_UNORM, size, size, 1, 1);
+		noise = device.createTexture("QRX_ shader pack noise", usage, GpuFormat.RGBA8_UNORM, size, size, 1, 1);
 		noiseView = device.createTextureView(noise);
 		java.util.Random random = new java.util.Random(0x5eed);
 		try (NativeImage n = new NativeImage(size, size, false)) {
@@ -670,7 +670,7 @@ public final class PackRenderer implements AutoCloseable {
 			LoadedPack.CustomTexture ct = e.getValue();
 			if (ct.raw() != null) {
 				try {
-					GpuTexture t = PackTextures.uploadRaw("Velo shader pack " + ct.path(), ct.raw());
+					GpuTexture t = PackTextures.uploadRaw("QRX_ shader pack " + ct.path(), ct.raw());
 					customTextures.put(e.getKey(), t);
 					customViews.put(e.getKey(), device.createTextureView(t));
 				} catch (RuntimeException ex) {
@@ -688,7 +688,7 @@ public final class PackRenderer implements AutoCloseable {
 				}
 			}
 			try (NativeImage image = NativeImage.read(png)) {
-				GpuTexture t = device.createTexture("Velo shader pack " + ct.path(), usage, GpuFormat.RGBA8_UNORM, image.getWidth(),
+				GpuTexture t = device.createTexture("QRX_ shader pack " + ct.path(), usage, GpuFormat.RGBA8_UNORM, image.getWidth(),
 						image.getHeight(), 1, 1);
 				encoder.writeToTexture(t, image);
 				customTextures.put(e.getKey(), t);
@@ -708,13 +708,13 @@ public final class PackRenderer implements AutoCloseable {
 		closeSized();
 		width = w;
 		height = h;
-		depthTex = device.createTexture("Velo shader pack depthtex", usage, GpuFormat.R32_FLOAT, w, h, 1, 1);
+		depthTex = device.createTexture("QRX_ shader pack depthtex", usage, GpuFormat.R32_FLOAT, w, h, 1, 1);
 		depthView = device.createTextureView(depthTex);
-		depth1Tex = device.createTexture("Velo shader pack depthtex1", usage, GpuFormat.R32_FLOAT, w, h, 1, 1);
+		depth1Tex = device.createTexture("QRX_ shader pack depthtex1", usage, GpuFormat.R32_FLOAT, w, h, 1, 1);
 		depth1View = device.createTextureView(depth1Tex);
-		hand0Tex = device.createTexture("Velo shader pack depthtex0 + hand", usage, GpuFormat.R32_FLOAT, w, h, 1, 1);
+		hand0Tex = device.createTexture("QRX_ shader pack depthtex0 + hand", usage, GpuFormat.R32_FLOAT, w, h, 1, 1);
 		hand0View = device.createTextureView(hand0Tex);
-		hand1Tex = device.createTexture("Velo shader pack depthtex1 + hand", usage, GpuFormat.R32_FLOAT, w, h, 1, 1);
+		hand1Tex = device.createTexture("QRX_ shader pack depthtex1 + hand", usage, GpuFormat.R32_FLOAT, w, h, 1, 1);
 		hand1View = device.createTextureView(hand1Tex);
 		for (Buffer b : buffers.values()) {
 			allocate(b);
@@ -886,7 +886,7 @@ public final class PackRenderer implements AutoCloseable {
 					writeUniforms(view.data().order(ByteOrder.nativeOrder()), tp.uniforms());
 				}
 			}
-			PackGpu.Desc d = PackGpu.desc(() -> "Velo shader pack " + name);
+			PackGpu.Desc d = PackGpu.desc(() -> "QRX_ shader pack " + name);
 			int areaW = width;
 			int areaH = height;
 			for (int out : ps.outputs) {
@@ -1013,7 +1013,7 @@ public final class PackRenderer implements AutoCloseable {
 				viewTex.close();
 			}
 			GpuDevice device = RenderSystem.getDevice();
-			viewTex = device.createTexture("Velo shader pack view", GpuTexture.USAGE_TEXTURE_BINDING | GpuTexture.USAGE_RENDER_ATTACHMENT,
+			viewTex = device.createTexture("QRX_ shader pack view", GpuTexture.USAGE_TEXTURE_BINDING | GpuTexture.USAGE_RENDER_ATTACHMENT,
 					mainFormat(), width, height, 1, 1);
 			viewTexView = device.createTextureView(viewTex);
 		}
@@ -1131,7 +1131,7 @@ public final class PackRenderer implements AutoCloseable {
 	}
 
 	private PackGpu.Desc descriptor(String label, GpuTextureView target) {
-		return PackGpu.desc(() -> "Velo shader pack " + label).withColorAttachment(target)
+		return PackGpu.desc(() -> "QRX_ shader pack " + label).withColorAttachment(target)
 				.withRenderArea(new RenderPass.RenderArea(0, 0, target.getWidth(0), target.getHeight(0)));
 	}
 

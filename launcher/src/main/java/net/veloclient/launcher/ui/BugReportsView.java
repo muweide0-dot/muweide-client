@@ -202,7 +202,7 @@ final class BugReportsView {
 			title.getStyleClass().add("news-card-title");
 			title.setWrapText(true);
 			Label meta = new Label(open + " open  ·  " + players + (players == 1 ? " player" : " players")
-					+ (versions.isEmpty() ? "" : "  ·  Velo " + String.join(", ", versions)));
+					+ (versions.isEmpty() ? "" : "  ·  QRX_ " + String.join(", ", versions)));
 			meta.getStyleClass().add("news-card-date");
 			VBox card = new VBox(6, top, title, meta);
 			card.getStyleClass().add("report-row");
@@ -303,7 +303,7 @@ final class BugReportsView {
 		String version = NewsUi.str(r, "version");
 		String mc = NewsUi.str(r, "minecraft");
 		Label meta = new Label((who == null ? "Anonymous" : who) + "  ·  " + NewsUi.str(r, "source")
-				+ (version != null ? "  ·  Velo " + version : "") + (mc != null ? "  ·  MC " + mc : "")
+				+ (version != null ? "  ·  QRX_ " + version : "") + (mc != null ? "  ·  MC " + mc : "")
 				+ (r.has("auto") && r.get("auto").getAsBoolean() ? "  ·  auto" : ""));
 		meta.getStyleClass().add("news-card-date");
 		VBox card = new VBox(6, top, title, meta);
@@ -421,7 +421,7 @@ final class BugReportsView {
 			}
 			content.getChildren().add(new VBox(8, sectionTitle("System"), grid));
 		}
-		addList(content, r, "modules", "Enabled Velo modules");
+		addList(content, r, "modules", "Enabled QRX_ modules");
 		addList(content, r, "mods", "Mods");
 		addText(content, NewsUi.str(r, "crash"), "Crash report", true);
 		addText(content, NewsUi.str(r, "log"), "Log (end)", false);

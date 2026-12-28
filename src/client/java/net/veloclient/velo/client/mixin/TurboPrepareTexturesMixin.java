@@ -2,7 +2,7 @@ package net.veloclient.velo.client.mixin;
 
 import org.spongepowered.asm.mixin.Mixin;
 /**
- * Velo Turbo: a render type's texture bindings are resolved once per millisecond window instead of once per draw.
+ * QRX_ Turbo: a render type's texture bindings are resolved once per millisecond window instead of once per draw.
  * Vanilla looks every texture up in the TextureManager (hash lookups) and rebuilds the sampler list for every submit; the
  * bindings of one render type only change when a texture is replaced, so a window of about a millisecond (far below one
  * frame) is invisible. 26.2+.

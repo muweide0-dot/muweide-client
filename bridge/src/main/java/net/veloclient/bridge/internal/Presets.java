@@ -3,7 +3,7 @@ package net.veloclient.bridge.internal;
 import java.util.List;
 import java.util.Map;
 
-/** The ready-made mod lists (the same ones the Velo owner panel offers). Each entry: {match, value, label}. */
+/** The ready-made mod lists (the same ones the QRX_ owner panel offers). Each entry: {match, value, label}. */
 public final class Presets {
 
 	private Presets() {
@@ -26,7 +26,7 @@ public final class Presets {
 					new String[] {"id", "xaerominimap", "Xaero's Minimap (radar)"}, new String[] {"id", "journeymap", "JourneyMap"},
 					new String[] {"id", "voxelmap", "VoxelMap"}));
 
-	/** Recommendation lists (Modrinth slugs, so players can add them with one click in Velo). */
+	/** Recommendation lists (Modrinth slugs, so players can add them with one click in QRX_). */
 	public static final Map<String, List<String[]>> RECOMMEND = Map.of(
 			"performance", List.of(
 					new String[] {"modrinth", "sodium", "Sodium"}, new String[] {"modrinth", "lithium", "Lithium"},

@@ -48,7 +48,7 @@ public final class VideoSource implements AutoCloseable {
 		}
 		wanted = no;
 		if (worker == null) {
-			worker = new Thread(this::work, "Velo Studio video");
+			worker = new Thread(this::work, "QRX_ Studio video");
 			worker.setDaemon(true);
 			worker.start();
 		}

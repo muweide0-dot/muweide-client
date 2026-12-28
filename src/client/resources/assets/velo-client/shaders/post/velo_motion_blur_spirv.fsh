@@ -1,7 +1,7 @@
 #version 330
 #extension GL_ARB_separate_shader_objects : require
 
-// Velo Motion Blur: smears the world picture along the camera's own motion (turning = directional streaks, fast
+// QRX_ Motion Blur: smears the world picture along the camera's own motion (turning = directional streaks, fast
 // travel = zoom streaks from the centre) and, on 26.1+, blends in the previous blurred frame for a trail.
 // Every value is per frame and comes from a 4x1 texture (ParamsSampler) rewritten by MotionBlurModule.
 

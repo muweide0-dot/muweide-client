@@ -1,5 +1,5 @@
 //! `ui/CoinsView` and `LauncherApp.showCoins`: buy coin packs (Tebex checkout in the browser). You stand in the place
-//! while you pick one. Owners also get tools to give / take coins and items. All numbers come from the Velo server.
+//! while you pick one. Owners also get tools to give / take coins and items. All numbers come from the QRX_ server.
 
 use super::{sale, tiles};
 use crate::app::App;
@@ -82,7 +82,7 @@ fn build(ui: &mut Ui) -> (NodeId, Figure) {
     let back = parts::button_icon(ui, "arrow-left", "Store", Kind::Plain, |ui| crate::app::app().navigate(ui, "store"));
     ui.add_class(back, "v-escape");
     ui.set_min_width(back, USE_PREF_SIZE);
-    let name = parts::heading(ui, "Velo Coins");
+    let name = parts::heading(ui, "QRX_ Coins");
     ui.set_min_width(name, USE_PREF_SIZE);
     let spacer = widgets::hspacer(ui);
     let coin = kit::coin(ui, 24.0);
@@ -330,7 +330,7 @@ fn applied() -> String {
 
 const CODE_HINT: &str = "Got a code from a partner server or creator? Enter it here.";
 
-/// "Partner code" field: a valid code takes a few percent off every coin pack (never Velo+).
+/// "Partner code" field: a valid code takes a few percent off every coin pack (never QRX_+).
 fn code_row(ui: &mut Ui, repricers: Rc<RefCell<Vec<(NodeId, f64, String)>>>) -> NodeId {
     let current = partner();
     let field = parts::field(ui, current.as_ref().map_or("", |c| c.code.as_str()), "Creator or partner code");

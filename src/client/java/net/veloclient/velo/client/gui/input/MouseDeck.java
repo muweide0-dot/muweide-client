@@ -149,7 +149,7 @@ public final class MouseDeck {
 			VeloDraw.fillRounded(context, cx - wheelW * 0.34f, ty, wheelW * 0.68f, px * 2, px, 0xA0000000);
 			VeloDraw.fillRounded(context, cx - wheelW * 0.34f, ty + px * 2, wheelW * 0.68f, px, px / 2, tread);
 		}
-		// Velo's V on the palm.
+		// QRX_'s V on the palm.
 		if (kind != MouseKind.PLAIN) {
 			float s = bodyW * 0.08f;
 			float ly = by + bodyH * 0.8f;

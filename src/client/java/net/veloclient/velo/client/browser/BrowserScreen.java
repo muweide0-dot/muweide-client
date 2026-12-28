@@ -9,7 +9,7 @@ import net.minecraft.text.Text;
 import net.veloclient.velo.client.util.Keys;
 
 /**
- * The Velo Browser on screen: the mouse is free, the game keeps running behind (no pause, no dimming). Keys go to the
+ * The QRX_ Browser on screen: the mouse is free, the game keeps running behind (no pause, no dimming). Keys go to the
  * page (or to the address field while it's focused); Esc leaves the address field first, then closes the window -
  * the page keeps running as the player chose (picture-in-picture, hidden, or closed).
  */
@@ -19,7 +19,7 @@ public final class BrowserScreen extends Screen {
 	private TextFieldWidget address;
 
 	public BrowserScreen() {
-		super(Text.literal("Velo Browser"));
+		super(Text.literal("QRX_ Browser"));
 	}
 
 	@Override

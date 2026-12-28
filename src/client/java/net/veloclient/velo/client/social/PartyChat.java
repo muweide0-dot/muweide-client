@@ -8,10 +8,10 @@ import java.util.Locale;
 import java.util.Set;
 
 /**
- * Party chat through Velo, not the server: {@code /party} (name configurable in the Party module)
+ * Party chat through QRX_, not the server: {@code /party} (name configurable in the Party module)
  * switches what you type in chat between public chat and your party, and {@code /party <message>}
- * sends a single message to the party. Party messages only reach Velo players in your party and
- * show up in chat with their own style. When you're not in a Velo party - or you use one of the
+ * sends a single message to the party. Party messages only reach QRX_ players in your party and
+ * show up in chat with their own style. When you're not in a QRX_ party - or you use one of the
  * server's own party subcommands ({@code /party invite ...} on Hypixel etc.) - the command goes to
  * the server as usual.
  */
@@ -50,7 +50,7 @@ public final class PartyChat {
 		}
 		if (SocialClient.party() == null) {
 			partyMode = false;
-			info("You're not in a Velo party anymore - back to public chat.");
+			info("You're not in a QRX_ party anymore - back to public chat.");
 			return false;
 		}
 		send(message);
@@ -81,14 +81,14 @@ public final class PartyChat {
 	}
 
 	/**
-	 * What {@code /party <rest>} does while you're in a Velo party: nothing after it switches party chat on/off, "follow"
+	 * What {@code /party <rest>} does while you're in a QRX_ party: nothing after it switches party chat on/off, "follow"
 	 * toggles asking the party to follow you, anything else is a single message to the party.
 	 */
 	public static void runLocal(String rest) {
 		String text = rest == null ? "" : rest.strip();
 		if (text.isEmpty()) {
 			partyMode = !partyMode;
-			info(partyMode ? "Party chat ON - your messages go to your Velo party. /" + commandName + " to switch back."
+			info(partyMode ? "Party chat ON - your messages go to your QRX_ party. /" + commandName + " to switch back."
 					: "Party chat OFF - back to public chat.");
 			return;
 		}

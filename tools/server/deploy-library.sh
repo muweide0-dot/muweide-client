@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Deploys the Velo Library (library/ -> velo-library.jar) as its own systemd service next to velo-server, plus the nginx
+# Deploys the QRX_ Library (library/ -> velo-library.jar) as its own systemd service next to velo-server, plus the nginx
 # pieces that front it (limits, cache, /packs). Safe to run again; keeps backups; never restarts velo-server.
 #
 #   tools/server/deploy-library.sh             -> velo-brand

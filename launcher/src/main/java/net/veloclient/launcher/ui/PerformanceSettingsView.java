@@ -29,7 +29,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 
-/** The launcher Settings cards for memory/GC and for the in-game Velo menu key. */
+/** The launcher Settings cards for memory/GC and for the in-game QRX_ menu key. */
 public final class PerformanceSettingsView {
 
 	private PerformanceSettingsView() {
@@ -280,7 +280,7 @@ public final class PerformanceSettingsView {
 				saved.setText("Couldn't save: " + ex.getMessage());
 			}
 		});
-		SettingsUi.row(card, "Open Velo menu", "In game - also changeable there", "Default is Right Shift. Takes effect the next time the game starts.", saved, key);
+		SettingsUi.row(card, "Open QRX_ menu", "In game - also changeable there", "Default is Right Shift. Takes effect the next time the game starts.", saved, key);
 		return card;
 	}
 

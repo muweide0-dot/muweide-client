@@ -1,8 +1,8 @@
-// Velo Client Owner - the owner's own cloak (private upload, never a store item): the sharp Velo logo in obsidian with
+// QRX_ Client Owner - the owner's own cloak (private upload, never a store item): the sharp QRX_ logo in obsidian with
 // crimson edges that beat like a heart (lub-dub, twice a loop), slow crimson rays turning behind it, embers rising from
 // the hem, OWNER in dark red chrome under a thin rule with a white shine crossing it once a loop. Black and deep red.
 // @text "OWNER"
-// @text2 "VELO CLIENT"
+// @text2 "QRX_ CLIENT"
 
 const vec3 GLOW = vec3(2.0, 0.10, 0.12);
 const vec3 HOT = vec3(2.6, 0.75, 0.6);
@@ -75,7 +75,7 @@ vec3 capeBackground(vec2 P, float halo) {
 	chrome += exp(-sx * sx * 6.0) * vec3(1.1, 0.75, 0.7);
 	float edge = (1.0 - smoothstep(0.0, 0.02, abs(td))) * 0.6;
 	c = mix(c, chrome, letters) + edge * RED * 0.3;
-	// VELO CLIENT, small and spaced, above OWNER - dim silver with a faint red underglow
+	// QRX_ CLIENT, small and spaced, above OWNER - dim silver with a faint red underglow
 	float tw3 = 6.2;
 	vec2 tq3 = (P - vec2(0.0, -3.85)) / tw3;
 	float l3 = 1.0 - smoothstep(-0.004, 0.004, textB(tq3) * tw3);

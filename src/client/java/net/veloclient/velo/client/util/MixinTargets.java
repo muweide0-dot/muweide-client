@@ -9,7 +9,7 @@ import java.util.LinkedHashSet;
 import java.util.Set;
 
 /**
- * Which mixins change a class - what Velo's safety checks ask before they take over a piece of the game that another mod
+ * Which mixins change a class - what QRX_'s safety checks ask before they take over a piece of the game that another mod
  * might have changed. {@code ClassInfo.getAppliedMixins()} stays empty outside Mixin's debug mode, so those checks let
  * every mod through (found 2026-12-09); the mixins registered for the class are read directly.
  *

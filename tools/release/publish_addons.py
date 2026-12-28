@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Publishes the Velo Client Addons (Velo+) - to the PRIVATE repo, never the public one.
+"""Publishes the QRX_ Client Addons (QRX_+) - to the PRIVATE repo, never the public one.
 
     python3 tools/release/publish_addons.py            # the jars of the current mod.version
     python3 tools/release/publish_addons.py --no-sync  # don't tell the server to fetch them right away
@@ -7,10 +7,10 @@
                                                           # promote it (gh release edit v<version> -R <repo> --prerelease=false)
 
 Needs the Addons built (`./gradlew :1.21.11:build :26.1:build :26.2:build :26.3:build`, with the private
-submodule src/addon checked out) and `gh` logged in with access to velo345/velo-client-plus. It creates (or
+submodule src/addon checked out) and `gh` logged in with access to muweide0-dot/muweide-client-plus. It creates (or
 updates) the release `v<version>` there with every `velo-addons-<version>+<minecraft>.jar`, then asks the
-Velo server to fetch it (`POST /v1/admin/addons/sync`; needs VELO_SERVER_URL and VELO_ADMIN_TOKEN from the
-environment or .env) - otherwise the server picks it up within the hour. Velo+ members then get it through the
+QRX_ server to fetch it (`POST /v1/admin/addons/sync`; needs VELO_SERVER_URL and VELO_ADMIN_TOKEN from the
+environment or .env) - otherwise the server picks it up within the hour. QRX_+ members then get it through the
 launcher; nobody needs access to the private repo.
 """
 import argparse
@@ -23,7 +23,7 @@ import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-REPO = os.environ.get("VELO_PLUS_GITHUB_REPO", "velo345/velo-client-plus")
+REPO = os.environ.get("VELO_PLUS_GITHUB_REPO", "muweide0-dot/muweide-client-plus")
 
 
 def env(name):
@@ -56,8 +56,8 @@ def main():
         if args.prerelease:
             subprocess.check_call(["gh", "release", "edit", tag, "-R", REPO, "--prerelease"])
     else:
-        subprocess.check_call(["gh", "release", "create", tag, "-R", REPO, "--title", f"Velo Client Addons {version}",
-                               "--notes", f"Velo Client Addons {version} - for Velo+ (served by the Velo server, never public).",
+        subprocess.check_call(["gh", "release", "create", tag, "-R", REPO, "--title", f"QRX_ Client Addons {version}",
+                               "--notes", f"QRX_ Client Addons {version} - for QRX_+ (served by the QRX_ server, never public).",
                                *(["--prerelease"] if args.prerelease else []), *map(str, jars)])
     if args.prerelease:
         print(f"Uploaded as a pre-release - the server keeps serving the previous release. Promote with:\n"
@@ -68,7 +68,7 @@ def main():
         print("Done (the server fetches it within the hour).")
         return
     request = urllib.request.Request(base.rstrip("/") + "/v1/admin/addons/sync", data=b"{}", method="POST",
-                                     headers={"Content-Type": "application/json", "X-Velo-Admin-Token": token})
+                                     headers={"Content-Type": "application/json", "X-QRX_-Admin-Token": token})
     try:
         with urllib.request.urlopen(request, timeout=300) as response:
             print("Server:", response.read().decode())
@@ -77,7 +77,7 @@ def main():
         for jar in jars:
             mc = re.search(r"\+(.+)\.jar$", jar.name).group(1)
             up = urllib.request.Request(base.rstrip("/") + f"/v1/admin/addons?mc={mc}&version={version}", data=jar.read_bytes(),
-                                        method="POST", headers={"X-Velo-Admin-Token": token, "Content-Type": "application/java-archive"})
+                                        method="POST", headers={"X-QRX_-Admin-Token": token, "Content-Type": "application/java-archive"})
             try:
                 with urllib.request.urlopen(up, timeout=120) as r:
                     print("  uploaded", jar.name, r.status)

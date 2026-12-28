@@ -25,7 +25,7 @@ import java.util.Map;
  * <ul>
  * <li>this HBox - the slim strip above the page: search, friends online, notifications, bug report (the window controls
  * are appended by the launcher; it is also the window's drag area);</li>
- * <li>{@link #sidebar()} - the left rail: brand, the pages with icons, Settings under them, then Velo+ / coins and the
+ * <li>{@link #sidebar()} - the left rail: brand, the pages with icons, Settings under them, then QRX_+ / coins and the
  * account switcher at the bottom.</li>
  * </ul>
  * Pages are switched by id ("home", "library", ...).
@@ -141,7 +141,7 @@ public final class TopBar extends HBox {
 		StackPane.setMargin(bellDot, new Insets(8, 9, 0, 0));
 		bellBox.setMaxSize(Region.USE_PREF_SIZE, Region.USE_PREF_SIZE);
 
-		// Coins as a glass pill (2026-11-25 design): the Velo coin, the balance, a + to buy more.
+		// Coins as a glass pill (2026-11-25 design): the QRX_ coin, the balance, a + to buy more.
 		ImageView coin = new ImageView(UiImages.resource("/net/veloclient/launcher/images/velo-coin.png", 22, 22));
 		pillCoins.getStyleClass().add("coins-pill-text");
 		StackPane plusDot = new StackPane(Icons.icon("plus", 11, Color.WHITE, 2.6));
@@ -152,14 +152,14 @@ public final class TopBar extends HBox {
 		coinsPill.setGraphic(pillContent);
 		coinsPill.getStyleClass().setAll("button", "coins-pill", "glass");
 		coinsPill.setOnAction(e -> host.openCoins());
-		coinsPill.setTooltip(new Tooltip("Velo coins"));
+		coinsPill.setTooltip(new Tooltip("QRX_ coins"));
 		getChildren().add(coinsPill);
 
 		Button bug = iconButton("bug", "Report a problem (Ctrl+Shift+B)", null);
 		bug.setOnAction(e -> BugReportDialog.show(bug.getScene().getWindow()));
 		HBox icons = new HBox(2, bellBox, bug);
 		icons.setAlignment(Pos.CENTER);
-		// a glass surface behind the icons: on a bright backdrop they were barely visible (VELO-182)
+		// a glass surface behind the icons: on a bright backdrop they were barely visible (QRX_-182)
 		icons.getStyleClass().add("top-icons");
 		getChildren().add(icons);
 
@@ -182,7 +182,7 @@ public final class TopBar extends HBox {
 		sidebar.setMaxWidth(220);
 
 		ImageView logo = new ImageView(UiImages.resource("/net/veloclient/launcher/images/logo.png", 28, 28));
-		Label brand = new Label("VELO");
+		Label brand = new Label("QRX_");
 		brand.getStyleClass().add("sidebar-brand");
 		brandLabel = brand;
 		HBox brandBox = new HBox(10, logo, brand);
@@ -210,7 +210,7 @@ public final class TopBar extends HBox {
 			sidebar.getChildren().add(row);
 		}
 		if (net.veloclient.launcher.AppVersion.DEV) {
-			// the Velo Client Tester launcher: builds, what to test, feedback
+			// the QRX_ Client Tester launcher: builds, what to test, feedback
 			Button testing = navRow("Testing", "bug", () -> host.navigate("testing"));
 			testing.getStyleClass().add("sidebar-testing");
 			tabs.put("testing", testing);
@@ -231,8 +231,8 @@ public final class TopBar extends HBox {
 		VBox.setVgrow(fill, Priority.ALWAYS);
 		sidebar.getChildren().add(fill);
 
-		// Velo+ and coins: their own strip, apart from who you are.
-		Label plusLabel = new Label("VELO+");
+		// QRX_+ and coins: their own strip, apart from who you are.
+		Label plusLabel = new Label("QRX_+");
 		plusLabel.getStyleClass().addAll("t-overline", "sidebar-plus-label");
 		plusText.getStyleClass().add("sidebar-strip-value");
 		VBox plusCell = new VBox(5, plusLabel, plusText);
@@ -334,7 +334,7 @@ public final class TopBar extends HBox {
 	}
 
 	/**
-	 * Narrow windows (2026-11): the rail folds to 72 px - icons only, names as tooltips, Velo+/coins hidden, the account
+	 * Narrow windows (2026-11): the rail folds to 72 px - icons only, names as tooltips, QRX_+/coins hidden, the account
 	 * button just the head - so every page keeps its full width next to it.
 	 */
 	public void setCompact(boolean value) {
@@ -444,7 +444,7 @@ public final class TopBar extends HBox {
 		return rail;
 	}
 
-	/** What fades with the fold: names, the Velo+/coins strip, the account name (icons stay put). */
+	/** What fades with the fold: names, the QRX_+/coins strip, the account name (icons stay put). */
 	private Node[] fadeables() {
 		return java.util.stream.Stream.of(brandLabel, strip, accountText, accountChevron).filter(java.util.Objects::nonNull).toArray(Node[]::new);
 	}
@@ -585,7 +585,7 @@ public final class TopBar extends HBox {
 		pillCoins.setText(coinsText.getText());
 	}
 
-	/** The Velo+ cell: "Active" for members, "Get it" otherwise. */
+	/** The QRX_+ cell: "Active" for members, "Get it" otherwise. */
 	public void setPlus(boolean member) {
 		plusText.setText(member ? "Active" : "Get it");
 		plusText.getStyleClass().remove("sidebar-strip-muted");

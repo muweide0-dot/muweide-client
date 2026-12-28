@@ -314,7 +314,7 @@ fn modpacks(ui: &mut Ui) -> NodeId {
     ui.add(boxed, search);
     let results = ui.vbox(10.0, &[]);
     ui.add(boxed, results);
-    let foot = widgets::label(ui, "Each modpack becomes its own profile with Velo on top.", &["v-dim"]);
+    let foot = widgets::label(ui, "Each modpack becomes its own profile with QRX_ on top.", &["v-dim"]);
     ui.add(boxed, foot);
     let list = Rc::new(paging::List {
         results,
@@ -425,7 +425,7 @@ fn install_modpack_profile(ui: &mut Ui, hit: SearchHit) {
             let (version, game) = match found {
                 Ok(Some(found)) => found,
                 Ok(None) => {
-                    let why = format!("{title} has no Fabric version for a Minecraft version Velo runs.");
+                    let why = format!("{title} has no Fabric version for a Minecraft version QRX_ runs.");
                     app.show_placeholder_alert(ui, "Not available", &why);
                     return;
                 }

@@ -319,7 +319,7 @@ public final class PartyLobby {
 		if (viewer instanceof Region region) {
 			region.setMinSize(0, 0);
 		}
-		// the camera a step back: the slot is narrow, and a waving hand ran out of it (VELO-190)
+		// the camera a step back: the slot is narrow, and a waving hand ran out of it (QRX_-190)
 		if (viewer.getProperties().get("velo.camera") instanceof javafx.scene.PerspectiveCamera camera) {
 			camera.setTranslateZ(camera.getTranslateZ() * 1.2);
 		}
@@ -341,7 +341,7 @@ public final class PartyLobby {
 	private static final java.net.http.HttpClient HTTP = java.net.http.HttpClient.newBuilder()
 			.connectTimeout(java.time.Duration.ofSeconds(6)).build();
 
-	/** What {@code uuid} wears right now (cloak, wings, aura) from the Velo server, or null. */
+	/** What {@code uuid} wears right now (cloak, wings, aura) from the QRX_ server, or null. */
 	private static JsonObject look(String uuid) {
 		try {
 			JsonObject body = new JsonObject();

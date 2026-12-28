@@ -1,5 +1,5 @@
 #version 120
-/* Velo test pack - final: output with a tiny contrast curve. */
+/* QRX_ test pack - final: output with a tiny contrast curve. */
 
 varying vec2 texcoord;
 

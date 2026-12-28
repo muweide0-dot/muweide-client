@@ -1,10 +1,10 @@
 <!-- Discord: post as separate messages, each block between the ===== lines is under 2000 characters -->
 ===== (1/5)
-# Velo Client 1.6.1 — new menus, more FPS, lots of fixes
+# QRX_ Client 1.6.1 — new menus, more FPS, lots of fixes
 Thanks to everyone who sent reports after 1.6 — almost every point below comes from one. ❤️
 
 **🌐 A new server list**
-- **Discover**: Velo's partner servers (LuckySMP first) with players and ping, joinable in one click
+- **Discover**: QRX_'s partner servers (LuckySMP first) with players and ping, joinable in one click
 - **Favourites**: star any server and it's pinned on top
 - **All servers**: your list as glass cards — server icons, coloured MOTDs, player counts, ping bars
 - Sections fold away, double click or the play button joins, and the cards slide in when you open it
@@ -13,18 +13,18 @@ Thanks to everyone who sent reports after 1.6 — almost every point below comes
 
 **🗺️ Singleplayer worlds** in the same look (Minecraft 1.21.10 and newer): world icons, last played, mode and version.
 
-**🪟 Every screen around them** — add / edit server, direct connect, create world, confirmations — now uses Velo's buttons and text fields.
+**🪟 Every screen around them** — add / edit server, direct connect, create world, confirmations — now uses QRX_'s buttons and text fields.
 
-**🎛️ Velo or Minecraft menus — your choice**
+**🎛️ QRX_ or Minecraft menus — your choice**
 - New players pick it in the first setup, everyone else gets asked once in the launcher
-- Switch any time: R-Shift → Settings → Velo screens (all at once or each screen on its own)
+- Switch any time: R-Shift → Settings → QRX_ screens (all at once or each screen on its own)
 ===== (2/5)
 **✨ More new things**
-- **Menu size** slider (R-Shift → Settings → Controls): make the Velo menu up to 40% bigger if it's too small for you
+- **Menu size** slider (R-Shift → Settings → Controls): make the QRX_ menu up to 40% bigger if it's too small for you
 - New players: R-Shift opens the **big menu** right away
 - **Vulkan on 1.21.11**: flip the Vulkan / OpenGL switch on your profile — the launcher sets up VulkanMod for you and pauses the mods that can't run with it (Sodium, Iris...). Back to OpenGL brings them all back
 - **We can ask you about your bug report**: if a report needs more details, a question pops up in your game or launcher and you answer right there — it goes straight to the team working on the fix
-- **Velo+ Customize** has a new **Server list** tab: your own background picture, card style, see-through, corners, accent colour and how the cards come in
+- **QRX_+ Customize** has a new **Server list** tab: your own background picture, card style, see-through, corners, accent colour and how the cards come in
 - A few small secrets are hidden in the launcher and on the title screen. Have fun finding them 👀
 ===== (3/5)
 **🚀 Performance (winning back the FPS 1.6 lost)**
@@ -38,10 +38,10 @@ Thanks to everyone who sent reports after 1.6 — almost every point below comes
 - 1.21.x draws the HUD live every frame again — no more HUD flicker there
 ===== (4/5)
 **🛠️ Fixes in game**
-- **Stripes and flickering around Velo windows** (Mods, Skybox, Friends...) on big or scaled screens — gone
+- **Stripes and flickering around QRX_ windows** (Mods, Skybox, Friends...) on big or scaled screens — gone
 - **Pause menu & R-Shift**: the game behind the menu no longer shakes
 - **HUD & crosshair blinking** fixed
-- Fix for **flickering Velo menus with VulkanMod**
+- Fix for **flickering QRX_ menus with VulkanMod**
 - **White theme**: switches and play buttons are visible again (they were white on white)
 - **Search in R-Shift** works on **26.3 on Windows** again
 - No more freeze when going back to the pause menu after the Locker
@@ -50,18 +50,18 @@ Thanks to everyone who sent reports after 1.6 — almost every point below comes
 - **Toggle Sprint** has an **Always** mode (now default): just hold W
 - The **FOV** from the first-start guide now stays
 - **GPU %** shows a calm average
-- R-Shift → Settings → Velo screens: **Title / Pause on "Vanilla" now stays** (it kept switching back) and no longer resets your Velo+ Customize look
+- R-Shift → Settings → QRX_ screens: **Title / Pause on "Vanilla" now stays** (it kept switching back) and no longer resets your QRX_+ Customize look
 ===== (5/5)
 **🧩 Launcher**
 - **Mods page**: mods already in your profile show **Installed** instead of "Add"
 - **Removed mods stay removed** (some came back on the next start)
-- **Installing mods never fails silently**: if Windows blocks the folder, Velo asks for permission and tries again (the "can't install Voice Chat" problem)
+- **Installing mods never fails silently**: if Windows blocks the folder, QRX_ asks for permission and tries again (the "can't install Voice Chat" problem)
 - **"A file is locked" at start** (lwjgl.dll held by antivirus) no longer stops the launch
-- Your **saved accounts** can't be wiped by one bad read anymore — Velo keeps a backup
+- Your **saved accounts** can't be wiped by one bad read anymore — QRX_ keeps a backup
 - **Doctor** recognises Essential's broken downloads and fixes them in one click
 - Party invites: friends' names are readable again
 - First Vulkan start on 1.21.11 shows "Setting up Vulkan (VulkanMod)..." while it downloads
 
-**📊 Performance reports** (anonymous, first 3 sessions after an update) now include your CPU model, active Velo modules and mod list — so we can see *why* two PCs perform differently. Nothing personal.
+**📊 Performance reports** (anonymous, first 3 sessions after an update) now include your CPU model, active QRX_ modules and mod list — so we can see *why* two PCs perform differently. Nothing personal.
 
-Update: the launcher updates by itself — or grab it at https://velo-client.com
+Update: the launcher updates by itself — or grab it at https://qrx.invalid

@@ -24,7 +24,7 @@ public final class CapeUpload {
 	private CapeUpload() {
 	}
 
-	/** {@code animatedAllowed}: Velo+ - everyone else gets a GIF's first frame. */
+	/** {@code animatedAllowed}: QRX_+ - everyone else gets a GIF's first frame. */
 	public static Prepared prepare(Path file, boolean animatedAllowed) throws IOException {
 		List<CapeArt.Picture> frames = new ArrayList<>();
 		List<Integer> delays = new ArrayList<>();
@@ -52,7 +52,7 @@ public final class CapeUpload {
 		boolean animated = frames.size() > 1 && animatedAllowed;
 		String what = detection.isCape() ? "Cloak texture found - added as it is" : "Turned your picture into a cloak (elytra too) - fine-tune it in the launcher";
 		if (frames.size() > 1 && !animatedAllowed) {
-			what += ". Animated cloaks are Velo+, so it uses the first frame";
+			what += ". Animated cloaks are QRX_+, so it uses the first frame";
 		}
 		if (!animated) {
 			Path png = Files.createTempFile("velo-cloak-", ".png");

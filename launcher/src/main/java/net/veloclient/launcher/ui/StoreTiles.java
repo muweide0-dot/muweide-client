@@ -76,7 +76,7 @@ public final class StoreTiles {
 		return NumberFormat.getIntegerInstance(Locale.US).format(coins);
 	}
 
-	/** The Velo Coin (see {@link CosmeticUi#coin}). */
+	/** The QRX_ Coin (see {@link CosmeticUi#coin}). */
 	public static Label coin(double size) {
 		Label coin = new Label();
 		coin.setGraphic(CosmeticUi.coinImage(size));

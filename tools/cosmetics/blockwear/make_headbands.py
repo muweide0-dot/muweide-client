@@ -556,8 +556,8 @@ def drift(f):
 
 
 BANDS = [
-    dict(id="headband_velo", name="Velo Headband", paint=velo, hd=True, price=1100, accent="#d8222f",
-         description="A black band with the Velo logo on the front - every few seconds it glitches."),
+    dict(id="headband_velo", name="QRX_ Headband", paint=velo, hd=True, price=1100, accent="#d8222f",
+         description="A black band with the QRX_ logo on the front - every few seconds it glitches."),
     dict(id="headband_mood", name="Mood Headband", paint=mood, hd=True, price=1000, accent="#f4f4f6",
          description="A black band with a small face that switches moods with a glitch."),
     dict(id="headband_cycle", name="Cycle Headband", paint=cycle, hd=True, price=1000, accent="#e9e6df",

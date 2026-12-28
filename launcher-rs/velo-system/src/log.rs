@@ -42,7 +42,7 @@ pub fn install(logs: &Path, version: &str) {
     let t = LocalTime::now();
     write(
         &format!(
-            "==== Velo Client Launcher {version} starting - {:04}-{:02}-{:02}T{} - {} {} - native ====",
+            "==== QRX_ Client Launcher {version} starting - {:04}-{:02}-{:02}T{} - {} {} - native ====",
             t.year,
             t.month,
             t.day,

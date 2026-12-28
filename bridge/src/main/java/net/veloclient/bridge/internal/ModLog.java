@@ -18,7 +18,7 @@ import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
 /**
- * Which mods Velo players join with (they report their mod list in hello; players can switch that off in Velo).
+ * Which mods QRX_ players join with (they report their mod list in hello; players can switch that off in QRX_).
  * Logged per day to {@code plugins/VeloBridge/mod-logs/<date>.log}, counted for the owner panel, and matched against
  * the forbid rules - a match is a "detection" (staff are told when notify.on-detection is on).
  */
@@ -52,7 +52,7 @@ public final class ModLog {
 		return out;
 	}
 
-	/** Mods that aren't part of every Fabric game (Minecraft, Java, Fabric itself, Velo's own). */
+	/** Mods that aren't part of every Fabric game (Minecraft, Java, Fabric itself, QRX_'s own). */
 	public static boolean interesting(Mod m) {
 		String id = m.id();
 		return !(id.equals("minecraft") || id.equals("java") || id.startsWith("fabric") || id.equals("fabricloader") || id.startsWith("velo")
@@ -80,7 +80,7 @@ public final class ModLog {
 		try {
 			Path dir = Files.createDirectories(dataDir.resolve("mod-logs"));
 			StringBuilder line = new StringBuilder(LocalDateTime.now().format(DateTimeFormatter.ofPattern("HH:mm:ss"))).append(' ').append(player)
-					.append(" (Velo ").append(veloVersion).append(")");
+					.append(" (QRX_ ").append(veloVersion).append(")");
 			if (!detected.isEmpty()) {
 				line.append(" DETECTED: ").append(String.join(", ", detected));
 			}
@@ -98,7 +98,7 @@ public final class ModLog {
 		}
 	}
 
-	/** Top mods among Velo players since the server started, for the panel. */
+	/** Top mods among QRX_ players since the server started, for the panel. */
 	public static JsonObject top(int n) {
 		JsonObject o = new JsonObject();
 		COUNTS.entrySet().stream().sorted((a, b) -> b.getValue() - a.getValue()).limit(n).forEach(e -> o.addProperty(e.getKey(), e.getValue()));

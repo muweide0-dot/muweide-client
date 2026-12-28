@@ -1,7 +1,7 @@
 #version 330
 #extension GL_ARB_separate_shader_objects : require
 
-// Velo Turbo hidden sections: each output pixel covers 8x8 pixels of the depth buffer and keeps the farthest and the
+// QRX_ Turbo hidden sections: each output pixel covers 8x8 pixels of the depth buffer and keeps the farthest and the
 // nearest value of them (reversed depth: smaller is farther, 0 = nothing drawn). With the explicit location 26.3 compiles against.
 
 uniform sampler2D DepthSampler;

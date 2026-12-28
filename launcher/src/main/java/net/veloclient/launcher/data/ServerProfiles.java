@@ -30,7 +30,7 @@ import java.util.zip.ZipEntry;
 import java.util.zip.ZipFile;
 
 /**
- * Mod rules for known servers (set by the Velo owner in the owner panel): which mods a server doesn't allow and which
+ * Mod rules for known servers (set by the QRX_ owner in the owner panel): which mods a server doesn't allow and which
  * it recommends. Only ever a warning - the player can start anyway and hide it per server, because a rule can be
  * wrong. Cached on disk, refreshed hourly.
  */

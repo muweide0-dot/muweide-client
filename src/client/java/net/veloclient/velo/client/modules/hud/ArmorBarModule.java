@@ -26,8 +26,8 @@ public final class ArmorBarModule extends AbstractModule implements Configurable
 	private static final Identifier OUTLINE = Identifier.of("velo-client", "textures/gui/hud/armor_outline.png");
 	private static final Identifier DETAIL = Identifier.of("velo-client", "textures/gui/hud/armor_detail.png");
 	private static final String VANILLA_RECOLORED = "Vanilla Recolored";
-	private static final String VELO = "Velo Style";
-	private static final List<String> STYLES = List.of(VANILLA_RECOLORED, VELO, "Custom Drawing");
+	private static final String QRX_ = "QRX_ Style";
+	private static final List<String> STYLES = List.of(VANILLA_RECOLORED, QRX_, "Custom Drawing");
 
 	private String style = VANILLA_RECOLORED;
 	private int armorColor = 0xFFB9C7D6;
@@ -92,7 +92,7 @@ public final class ArmorBarModule extends AbstractModule implements Configurable
 				}
 				continue;
 			}
-			if (!armor.style.equals(VELO)) {
+			if (!armor.style.equals(QRX_)) {
 				context.drawGuiTexture(RenderPipelines.GUI_TEXTURED, Identifier.of("minecraft", "hud/armor_empty"), x, y, 9, 9);
 				if (full || half) {
 					String sprite = "hud/armor_" + (half ? "half" : "full");
@@ -125,8 +125,8 @@ public final class ArmorBarModule extends AbstractModule implements Configurable
 		return List.of(
 				new ConfigField.ChoiceField("Style", STYLES, () -> style, v -> style = "Recolored".equals(v) ? VANILLA_RECOLORED : v),
 				new ConfigField.ColorField("Armor Color", () -> armorColor, v -> armorColor = v, false),
-				new ConfigField.ColorField("Empty Color (Velo Style)", () -> emptyColor, v -> emptyColor = v, true),
-				new ConfigField.ColorField("Outline Color (Velo Style)", () -> outlineColor, v -> outlineColor = v, true),
+				new ConfigField.ColorField("Empty Color (QRX_ Style)", () -> emptyColor, v -> emptyColor = v, true),
+				new ConfigField.ColorField("Outline Color (QRX_ Style)", () -> outlineColor, v -> outlineColor = v, true),
 				new ConfigField.ActionButtonField("Draw Custom Armor Icon...", () -> {
 					style = "Custom Drawing";
 					net.veloclient.velo.client.gui.StatusIconEditor.openFromSettings(KIND, "Armor Icon", armorColor);

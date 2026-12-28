@@ -54,7 +54,7 @@ final class YtProxy {
 		}
 		if (server == null || server.isClosed()) {
 			server = new ServerSocket(0, 16, InetAddress.getLoopbackAddress());
-			Thread accept = new Thread(YtProxy::acceptLoop, "Velo YouTube relay");
+			Thread accept = new Thread(YtProxy::acceptLoop, "QRX_ YouTube relay");
 			accept.setDaemon(true);
 			accept.start();
 		}
@@ -69,7 +69,7 @@ final class YtProxy {
 		while (s != null && !s.isClosed()) {
 			try {
 				Socket client = s.accept();
-				Thread t = new Thread(() -> serve(client), "Velo YouTube relay request");
+				Thread t = new Thread(() -> serve(client), "QRX_ YouTube relay request");
 				t.setDaemon(true);
 				t.start();
 			} catch (IOException e) {

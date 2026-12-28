@@ -55,7 +55,7 @@ final class GuiThumbs {
 		}
 	};
 	private final ExecutorService worker = new ThreadPoolExecutor(3, 3, 0, TimeUnit.SECONDS, queue, r -> {
-		Thread t = new Thread(r, "Velo studio thumbnails");
+		Thread t = new Thread(r, "QRX_ studio thumbnails");
 		t.setDaemon(true);
 		t.setPriority(Thread.MIN_PRIORITY);
 		return t;

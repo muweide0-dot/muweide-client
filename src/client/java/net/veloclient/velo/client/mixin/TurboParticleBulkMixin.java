@@ -10,12 +10,12 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 *///?}
 
 /**
- * Velo Turbo - particle quads written in one go (vanilla vertex builder, i.e. without Sodium's own writer). Vanilla
+ * QRX_ Turbo - particle quads written in one go (vanilla vertex builder, i.e. without Sodium's own writer). Vanilla
  * builds every particle quad from four new vectors, four full quaternion rotations and, per vertex, four builder calls
  * (position, uv, colour, light), each with its own begin/validate step: ~12% of the render thread with 9k particles on
  * screen. Here the quad's four vertices are reserved at once and written straight into the buffer in the builder's own
  * layout - the same bytes (the corner positions are bit-identical, see ParticleQuadMath). With Sodium its writer (and
- * Velo's direct write in front of it) takes the call first. Anything unusual (another layout, an unfinished vertex,
+ * QRX_'s direct write in front of it) takes the call first. Anything unusual (another layout, an unfinished vertex,
  * another thread) takes vanilla's path. 26.2+. Off with {@code -Dvelo.noParticleBulk=true}.
  */
 //? if >=26.2 {

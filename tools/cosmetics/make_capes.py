@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Renders the animated Velo capes (seamless loops) into cape GIFs for the server catalog.
+"""Renders the animated QRX_ capes (seamless loops) into cape GIFs for the server catalog.
 
     python3 tools/cosmetics/make_capes.py [id ...]      (all when none given)
 
@@ -78,7 +78,7 @@ def coords(w=W * SS, h=H * SS):
     return x / w, y / h  # 0..1
 
 
-# ---- 1. Velo Neon: the logo traced in neon, a spark running round it, a synthwave grid ----
+# ---- 1. QRX_ Neon: the logo traced in neon, a spark running round it, a synthwave grid ----
 
 LOGO = None
 
@@ -1236,7 +1236,7 @@ def festive_lights(phase):
     return vignette(tonemap(img), 0.3)
 
 
-# ---- Velo Staff: only staff members get it ----
+# ---- QRX_ Staff: only staff members get it ----
 
 # ---- Nitro Booster: for server boosters ----
 
@@ -1364,7 +1364,7 @@ STAFF_COLOURS = {
 
 
 def velo_staff(phase, accent=(0.95, 0.16, 0.22), tint_logo=False):
-    """Minimal and calm: matte black, the Velo logo in flat white, a thin red line and STAFF in spaced letters."""
+    """Minimal and calm: matte black, the QRX_ logo in flat white, a thin red line and STAFF in spaced letters."""
     from PIL import ImageDraw, ImageFont
     global STAFF3
     x, y = hcoords()

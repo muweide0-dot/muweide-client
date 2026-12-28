@@ -1,7 +1,7 @@
 #version 330
 #extension GL_ARB_separate_shader_objects : require
 
-// Velo Color Grading: saturation, vibrance, contrast, brightness, warmth, vignette and sharpening in one pass.
+// QRX_ Color Grading: saturation, vibrance, contrast, brightness, warmth, vignette and sharpening in one pass.
 // The settings come from an 8x1 texture (ParamsSampler) the client rewrites when a slider moves.
 
 uniform sampler2D InSampler;

@@ -1,6 +1,6 @@
 #version 330
 
-// Velo GPU entities on 26.1 (GpuModelMeshes): vanilla's 26.1 entity vertex shader (core/entity, same switches) for models
+// QRX_ GPU entities on 26.1 (GpuModelMeshes): vanilla's 26.1 entity vertex shader (core/entity, same switches) for models
 // whose cubes are stored once on the graphics card, each vertex tagged with its model part (UV1.x) and the model's
 // per-instance stride in vec4s (UV1.y). Per frame only the instances' data is uploaded; 26.1 has no float texel
 // buffers, so every draw reads a 64 KiB uniform window of it (VeloInstances) that starts at its first instance:

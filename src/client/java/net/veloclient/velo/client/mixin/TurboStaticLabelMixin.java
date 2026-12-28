@@ -10,7 +10,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 *///?}
 
 /**
- * Velo static displays, text displays: the record of the entity rides on its render state, and one vanilla frame of a
+ * QRX_ static displays, text displays: the record of the entity rides on its render state, and one vanilla frame of a
  * display about to freeze is recorded (lines, background quad, pose) - see
  * {@link net.veloclient.velo.client.modules.performance.StaticDisplays}. 26.2 and 26.3.
  */

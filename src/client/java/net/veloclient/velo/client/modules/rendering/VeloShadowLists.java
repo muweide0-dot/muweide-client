@@ -18,7 +18,7 @@ import java.util.Map;
 *///?}
 
 /**
- * Velo Shaders' shadow pass draws its own set of chunk sections: every section with geometry
+ * QRX_ Shaders' shadow pass draws its own set of chunk sections: every section with geometry
  * around the player, whatever the camera looks at. Using the camera's visible list made shadows
  * pop in and out with the view direction (a tree behind you casts onto the ground in front of you).
  * Each region gets its own render list and draw batches, separate from the ones Sodium caches for

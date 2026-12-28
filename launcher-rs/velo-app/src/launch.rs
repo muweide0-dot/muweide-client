@@ -327,7 +327,7 @@ fn stage_of(phase: &str, downloading: bool) -> &str {
     match phase {
         "Starting Minecraft..." => "Starting Minecraft",
         // these fetch only what is really missing
-        _ if phase.starts_with("Downloading Java") || phase.starts_with("Downloading Velo") || downloading => phase.strip_suffix("...").unwrap_or(phase),
+        _ if phase.starts_with("Downloading Java") || phase.starts_with("Downloading QRX_") || downloading => phase.strip_suffix("...").unwrap_or(phase),
         _ => "Checking files",
     }
 }
@@ -491,7 +491,7 @@ fn start_game(app: &Rc<App>, ui: &mut Ui, instance: Instance, server: Option<Str
                 let ran = started_at.elapsed();
                 log::info(format!("[play] {name}: game exited with {exit} after {} s", ran.as_secs()));
                 if env.dev {
-                    // ...and how long they played, with the Velo modules that were on
+                    // ...and how long they played, with the QRX_ modules that were on
                     let mut event = velo_net::social::TesterApi::event_of("session", &env.app_version);
                     event["minutes"] = (ran.as_millis() as f64 / 60000.0).into();
                     if let Some(modules) = crate::screens::bug_report::active_modules(&velo_core::instance::paths::game_dir(&env, &id)) {

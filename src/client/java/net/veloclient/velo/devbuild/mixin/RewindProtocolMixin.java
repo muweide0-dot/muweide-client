@@ -2,7 +2,7 @@ package net.veloclient.velo.devbuild.mixin;
 
 import org.spongepowered.asm.mixin.Mixin;
 
-/** Velo Rewind: which protocol (configuration / play, bound to the server's registries) the next packets are encoded with. */
+/** QRX_ Rewind: which protocol (configuration / play, bound to the server's registries) the next packets are encoded with. */
 //? if >=1.21.11 && <26.1 {
 @Mixin(net.minecraft.network.ClientConnection.class)
 public abstract class RewindProtocolMixin {

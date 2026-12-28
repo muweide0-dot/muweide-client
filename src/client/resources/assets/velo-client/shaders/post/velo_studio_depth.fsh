@@ -1,6 +1,6 @@
 #version 330
 
-// Velo Rewind studio: writes how far away everything in the window is (along the view, 0..1024 blocks) into the colour,
+// QRX_ Rewind studio: writes how far away everything in the window is (along the view, 0..1024 blocks) into the colour,
 // 24 bits. Values as in velo_studio_mix: 0 near, 1 the far plane (1000 / far), 2 whether the depth runs from 1 down to 0.
 
 uniform sampler2D InSampler;

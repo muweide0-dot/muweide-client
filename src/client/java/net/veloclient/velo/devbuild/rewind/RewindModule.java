@@ -10,7 +10,7 @@ import net.veloclient.velo.module.ModuleCategory;
 import net.veloclient.velo.module.SafetyTag;
 
 /**
- * Velo Rewind: records what happens around you as a 3D replay (not a video) - start / stop with F6, pause / resume with
+ * QRX_ Rewind: records what happens around you as a 3D replay (not a video) - start / stop with F6, pause / resume with
  * its own key (unbound by default) or from the pause menu. Recordings land in {@code velo-rewind/} as {@code .vrewind}.
  * 1.21.11 and 26.1+ (see {@link RewindRecorder}).
  */
@@ -31,7 +31,7 @@ public final class RewindModule extends AbstractModule implements net.veloclient
 	public static volatile int recovered;
 
 	public RewindModule() {
-		super("velo-rewind", "Velo Rewind", "Record 3D replays of what happens around you - F6 to start / stop, pause from the pause menu. AI Access lets AI agents edit and export replays through a local API.",
+		super("velo-rewind", "QRX_ Rewind", "Record 3D replays of what happens around you - F6 to start / stop, pause from the pause menu. AI Access lets AI agents edit and export replays through a local API.",
 				ModuleCategory.QOL, SafetyTag.ALWAYS_SAFE, false);
 		instance = this;
 		RewindScreens.register();

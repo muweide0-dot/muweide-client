@@ -8,7 +8,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 *///?}
 
 /**
- * Velo GPU entities on 26.3: a frame's model submits are recorded while vanilla prepares the frame and uploaded when it
+ * QRX_ GPU entities on 26.3: a frame's model submits are recorded while vanilla prepares the frame and uploaded when it
  * is done preparing - before vanilla opens the pass its model groups draw into (nothing may be written to a buffer while
  * a pass is open). 26.3 only (VeloMixinPlugin).
  */

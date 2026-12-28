@@ -173,7 +173,7 @@ final class VersionMigration {
 			String tagText = current ? "CURRENT" : i == all.length - 1 ? "NEWEST" : version.id().startsWith("1.8") ? "PVP"
 					: version.id().startsWith("1.9") ? "LEGACY" : version.id().equals("1.21.1") ? "LTS" : null;
 			Label sub = new Label(current ? "You are here" : version.id().startsWith("1.8") || version.id().startsWith("1.9")
-					? "Velo legacy mod" : "Mods are checked first");
+					? "QRX_ legacy mod" : "Mods are checked first");
 			sub.getStyleClass().add("version-tile-sub");
 			VBox words = new VBox(1, name, sub);
 			words.setAlignment(javafx.geometry.Pos.BOTTOM_LEFT);
@@ -207,7 +207,7 @@ final class VersionMigration {
 					go.setDisable(false);
 					go.setText("Switch to " + version.id());
 					text.setText(version.id().startsWith("1.8") || version.id().startsWith("1.9")
-							? "A new " + version.id() + " profile on the Velo legacy mod" : "Your mods are checked first");
+							? "A new " + version.id() + " profile on the QRX_ legacy mod" : "Your mods are checked first");
 				});
 			}
 			tiles.add(tile);

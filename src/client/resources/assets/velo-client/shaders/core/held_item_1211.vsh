@@ -1,6 +1,6 @@
 #version 330
 
-// Velo Turbo GPU item meshes on 1.21.10 / 1.21.11 (GpuHeldMeshes): vanilla's rendertype_item_entity_translucent_cull
+// QRX_ Turbo GPU item meshes on 1.21.10 / 1.21.11 (GpuHeldMeshes): vanilla's rendertype_item_entity_translucent_cull
 // vertex shader, except that the mesh is stored once in the model's own space:
 //   ModelViewMat = view * pose, TextureMat = pose (for normals and fog), ModelOffset = (block light, sky light, overlay)
 

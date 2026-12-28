@@ -1,7 +1,7 @@
 package net.veloclient.velo.client.modules.performance;
 
 /**
- * Velo Turbo - terrain texture sampling (Texture Filtering: RGSS). The game's terrain shader, and Sodium's copy of it,
+ * QRX_ Turbo - terrain texture sampling (Texture Filtering: RGSS). The game's terrain shader, and Sodium's copy of it,
  * take four supersamples AND one nearest sample for every pixel, then blend the two with a factor that is exactly 0 for
  * magnified texels (near ground) and exactly 1 for minified ones (everything further away). One side is always thrown
  * away there. Two early returns skip it: same picture, up to four texture reads less per terrain pixel.
@@ -42,7 +42,7 @@ public final class TerrainSampling {
 		String patched = source.substring(0, afterBand) + SKIP_SUPERSAMPLES + source.substring(afterBand, nearest) + SKIP_NEAREST
 				+ source.substring(nearest);
 		if (LOGGED.compareAndSet(false, true)) {
-			net.veloclient.velo.VeloClient.LOGGER.info("Velo Turbo: terrain shader skips unused texture samples (RGSS filtering)");
+			net.veloclient.velo.VeloClient.LOGGER.info("QRX_ Turbo: terrain shader skips unused texture samples (RGSS filtering)");
 		}
 		return patched;
 	}

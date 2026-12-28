@@ -6,7 +6,7 @@ restart. Change a key's meaning or name here first.
 
 ## Where
 
-* Game: `~/.velo-client/config/voice.json` (`config/voice.json` under the Velo root, the same folder as the other
+* Game: `~/.velo-client/config/voice.json` (`config/voice.json` under the QRX_ root, the same folder as the other
   module configs). Plain JSON, Gson camelCase, written atomically (write a temp file, rename it over).
 * Launcher voice engine: `~/.velo-client/config/launcher-voice.json`. Use the SAME key names and meanings below, so
   one settings section can edit both files. Unknown keys must be kept untouched when rewriting a file (the game adds

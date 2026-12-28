@@ -12,7 +12,7 @@ import net.veloclient.velo.module.SafetyTag;
 import java.util.List;
 
 /**
- * Seamless Resource Reload: no red Mojang screen when resources reload (resource packs, F3+T, Velo
+ * Seamless Resource Reload: no red Mojang screen when resources reload (resource packs, F3+T, QRX_
  * Shaders). The game keeps drawing the world and HUD behind that screen anyway - it only covers them - so the overlay
  * is replaced by a small progress bar. Packs can't be loaded texture by texture (atlases are stitched in one go), so
  * the reload takes as long as before and the last moment, when everything is swapped in, is still a short hitch. The
@@ -42,7 +42,7 @@ public final class SeamlessReloadModule extends AbstractModule implements Config
 	private static final boolean RRLS = net.fabricmc.loader.api.FabricLoader.getInstance().isModLoaded("rrls");
 	private static boolean failed;
 
-	/** A reload overlay that threw: Velo steps aside for the rest of the session and vanilla's overlay takes over. */
+	/** A reload overlay that threw: QRX_ steps aside for the rest of the session and vanilla's overlay takes over. */
 	public static void fail(Throwable t) {
 		if (!failed) {
 			failed = true;

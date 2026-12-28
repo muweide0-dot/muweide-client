@@ -15,7 +15,7 @@ import java.util.Optional;
 
 /**
  * Bodywear: hats, ears, glasses, masks, chains, watches, shoes, foot effects and backpacks - one item per {@link #SLOTS slot}, every slot worn at
- * once, each optionally recoloured. Items are Velo Store items ({@code wear_<id>}) from the server catalog: a mesh in
+ * once, each optionally recoloured. Items are QRX_ Store items ({@code wear_<id>}) from the server catalog: a mesh in
  * the bone's own space (skin pixels from the bone's pivot, y down, the face towards -z; made by
  * tools/cosmetics/wear/blender_wear.py), the bone it rides on ({@code model.bone}, feet also {@code model.mirror} with a
  * mirrored {@code mesh_l}), its texture and, for recolourable items, a mask of the pixels a colour pick tints.

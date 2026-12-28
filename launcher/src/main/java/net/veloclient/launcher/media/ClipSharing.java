@@ -18,8 +18,8 @@ import java.util.function.Consumer;
 
 /**
  * Clips Pro share links from the launcher, the same way the game makes them: the clip (or just its trimmed part) is
- * squeezed hard on this PC (AV1 + Opus, at most 720p60, the last 2 minutes), uploaded with your Velo session (Velo+
- * only - the server refuses everyone else) and comes back as {@code https://velo-client.com/c/<id>}, online for 60
+ * squeezed hard on this PC (AV1 + Opus, at most 720p60, the last 2 minutes), uploaded with your QRX_ session (QRX_+
+ * only - the server refuses everyone else) and comes back as {@code https://qrx.invalid/c/<id>}, online for 60
  * days. The link is kept in the clip's sidecar so sharing the whole clip again just reuses it.
  */
 public final class ClipSharing {
@@ -54,7 +54,7 @@ public final class ClipSharing {
 				String token = LauncherSocial.sessionToken();
 				String server = LauncherSocial.baseUrl();
 				if (token == null || server == null) {
-					throw new IllegalStateException("Sign in to the Velo Network first (Friends, top right)");
+					throw new IllegalStateException("Sign in to the QRX_ Network first (Friends, top right)");
 				}
 				Path ffmpeg = ClipPlayerView.ffmpeg();
 				if (ffmpeg == null) {

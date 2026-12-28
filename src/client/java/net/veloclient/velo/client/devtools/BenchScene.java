@@ -69,7 +69,7 @@ public final class BenchScene {
 					//?}
 						count++;
 					}
-					net.veloclient.velo.VeloClient.LOGGER.info("Velo bench scene: {} entities", count);
+					net.veloclient.velo.VeloClient.LOGGER.info("QRX_ bench scene: {} entities", count);
 				});
 			}
 			if (ticks == at + length) {

@@ -332,7 +332,7 @@ public final class SceneColumn {
 	}
 
 	/**
-	 * Under a list that isn't Velo's (Essential's Friends and Discover tabs keep vanilla's): the same place, heading,
+	 * Under a list that isn't QRX_'s (Essential's Friends and Discover tabs keep vanilla's): the same place, heading,
 	 * tabs and buttons as the server list, with that list where the cards were.
 	 */
 	static final class Backdrop extends ClickableWidget {
@@ -347,7 +347,7 @@ public final class SceneColumn {
 			this.screen = screen;
 			this.list = list;
 			this.active = false;
-			PLAIN.add(list);   // no vanilla background or separators: it lies on Velo's card
+			PLAIN.add(list);   // no vanilla background or separators: it lies on QRX_'s card
 		}
 
 		@Override

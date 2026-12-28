@@ -32,7 +32,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * The 0.9.7 pause menu - drawn by {@link PauseMenu}; this mixin is the per-version glue: Velo's own entries, which
+ * The 0.9.7 pause menu - drawn by {@link PauseMenu}; this mixin is the per-version glue: QRX_'s own entries, which
  * buttons are vanilla's (real translation keys, plus "Open to LAN" by its label, whose key didn't match in
  * practice), and stopping vanilla from painting what the menu paints. Vanilla's "Game Menu" heading (a real text
  * widget child) is removed - the menu has its own. Vanilla's buttons themselves stay in the screen (other mods

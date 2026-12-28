@@ -83,7 +83,7 @@ public final class Waypoints {
 				try {
 					ALL.add(new Waypoint(e.getAsJsonObject()));
 				} catch (RuntimeException ex) {
-					VeloLegacy.LOGGER.warn("Velo: skipped an unreadable waypoint");
+					VeloLegacy.LOGGER.warn("QRX_: skipped an unreadable waypoint");
 					broken = true;
 				}
 			}
@@ -111,7 +111,7 @@ public final class Waypoints {
 			Files.move(tmp, f, StandardCopyOption.REPLACE_EXISTING, StandardCopyOption.ATOMIC_MOVE);
 			fileTime = Files.getLastModifiedTime(f).toMillis();
 		} catch (IOException e) {
-			VeloLegacy.LOGGER.warn("Velo: waypoints couldn't be saved", e);
+			VeloLegacy.LOGGER.warn("QRX_: waypoints couldn't be saved", e);
 		}
 	}
 

@@ -1,4 +1,4 @@
-/* /advent: the Velo Advent calendar. The server decides which door is today and what is behind it (/v1/advent); a door
+/* /advent: the QRX_ Advent calendar. The server decides which door is today and what is behind it (/v1/advent); a door
    opens once per account and day, whether in the launcher, here or in another tab. */
 "use strict";
 (() => {
@@ -263,7 +263,7 @@
 		if (!reward) return;
 		const close = el("button", { class: "dlg-close", type: "button", "aria-label": "Close" }, el("span", { "aria-hidden": "true" }, "✕"));
 		const bonus = reward.bonus ? el("div", { class: "adv-bonus" }, el("b", {}, "Perfect calendar bonus"), el("span", {}, rewardLine(reward.bonus))) : null;
-		const where = reward.type === "item" ? "It's in your Locker now - in the launcher and in game." : reward.type === "plus" ? "Velo+ is active on your account." : "The coins are in your wallet.";
+		const where = reward.type === "item" ? "It's in your Locker now - in the launcher and in game." : reward.type === "plus" ? "QRX_+ is active on your account." : "The coins are in your wallet.";
 		const d = el("dialog", { class: "small adv-dialog" }, close, el("div", { class: "dlg-pad adv-reveal" },
 			el("span", { class: "eyebrow" }, "Door " + reward.day),
 			el("div", { class: "adv-reveal-art" }, rewardArt(reward, 10)),

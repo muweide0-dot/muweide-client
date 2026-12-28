@@ -197,7 +197,7 @@ impl Games {
 
     /// `GameLauncher.launch`: shows the waiting game when it fits, else starts one.
     pub fn launch(&self, instance: &Instance, account: &Account, listener: &dyn Listener, quick_play: Option<&str>) -> Result<LaunchResult> {
-        // release launchers carry no game jars: the first Play of a version downloads its Velo jar (with progress)
+        // release launchers carry no game jars: the first Play of a version downloads its QRX_ jar (with progress)
         if let (Some(id), Some(mc)) = (instance.id.as_deref(), instance.mc_version.as_deref()) {
             let version = GameVersion::by_id(mc)?;
             if velo_core::mods::needs_download(&self.env, version.id) {
@@ -220,7 +220,7 @@ impl Games {
         result
     }
 
-    /// What a Play does before the Doctor check: the Velo jars are refreshed. A failure is logged and the launch
+    /// What a Play does before the Doctor check: the QRX_ jars are refreshed. A failure is logged and the launch
     /// goes on. The waiting game is only ended when its jar really gets replaced (Java ends it on every Play, so
     /// Instant Play never showed it from the Play button).
     pub fn prepare_play(&self, instance: &Instance) {
@@ -236,7 +236,7 @@ impl Games {
             crate::game_jars::install_into(&self.env, self.server.as_ref(), &mods_dir, &version)
         });
         if let Err(e) = installed {
-            log::warn("Couldn't refresh the Velo jars - launching anyway", Some(&e));
+            log::warn("Couldn't refresh the QRX_ jars - launching anyway", Some(&e));
         }
     }
 

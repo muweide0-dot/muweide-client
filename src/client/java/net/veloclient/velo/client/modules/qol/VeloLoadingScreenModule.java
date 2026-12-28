@@ -13,7 +13,7 @@ import net.veloclient.velo.module.SafetyTag;
 import java.io.InputStream;
 
 /**
- * Velo Loading Screen: the startup load shows the title screen's place, blurred, with the Velo logo and
+ * QRX_ Loading Screen: the startup load shows the title screen's place, blurred, with the QRX_ logo and
  * a thin progress bar instead of the red Mojang screen. When loading is done the bar and logo fade away while the title
  * screen slides up into place - quicker than vanilla's two-second fade, so the game is ready no later than before.
  *
@@ -35,7 +35,7 @@ public final class VeloLoadingScreenModule extends AbstractModule {
 	private static VeloLoadingScreenModule instance;
 
 	private static final Identifier CAPTION = Identifier.of("velo-client", "loading_caption");
-	/** Customize (Velo+): the look this screen was prepared for, and the caption picture (drawn with AWT - see prepareCaption). */
+	/** Customize (QRX_+): the look this screen was prepared for, and the caption picture (drawn with AWT - see prepareCaption). */
 	private static volatile ScreenLookSnapshot look = ScreenLookSnapshot.read();
 	private static volatile int preparedGeneration = -1;
 	private static volatile boolean preparing;
@@ -52,7 +52,7 @@ public final class VeloLoadingScreenModule extends AbstractModule {
 	private static float shownProgress;
 
 	public VeloLoadingScreenModule() {
-		super("velo-loading-screen", "Velo Loading Screen", "A clean Velo loading screen at startup instead of the red Mojang one.",
+		super("velo-loading-screen", "QRX_ Loading Screen", "A clean QRX_ loading screen at startup instead of the red Mojang one.",
 				ModuleCategory.QOL, SafetyTag.ALWAYS_SAFE, true);
 		instance = this;
 		startPrepare();
@@ -66,7 +66,7 @@ public final class VeloLoadingScreenModule extends AbstractModule {
 			} finally {
 				preparing = false;
 			}
-		}, "Velo loading screen");
+		}, "QRX_ loading screen");
 		prepare.setDaemon(true);
 		prepare.setPriority(Thread.MIN_PRIORITY);
 		prepare.start();
@@ -96,7 +96,7 @@ public final class VeloLoadingScreenModule extends AbstractModule {
 
 	/**
 	 * {@link #render} that can't take the start down: any exception (ours, or a mod drawing the title screen behind it)
-	 * switches the Velo loading screen off and hands the overlay back to vanilla, which then finishes as normal. Before,
+	 * switches the QRX_ loading screen off and hands the overlay back to vanilla, which then finishes as normal. Before,
 	 * an exception left the pose stack one push deeper every frame until it overflowed - and since the overlay only goes
 	 * away when this returns true, the game sat on the loading screen.
 	 */
@@ -108,7 +108,7 @@ public final class VeloLoadingScreenModule extends AbstractModule {
 			long now = System.currentTimeMillis();
 			if (now - lastErrorLog > 5000) {
 				lastErrorLog = now;
-				net.veloclient.velo.VeloClient.LOGGER.error("Velo loading screen failed - using Minecraft's own from here", t);
+				net.veloclient.velo.VeloClient.LOGGER.error("QRX_ loading screen failed - using Minecraft's own from here", t);
 			}
 			return doneFor >= 0f;
 		}
@@ -192,7 +192,7 @@ public final class VeloLoadingScreenModule extends AbstractModule {
 
 	private static volatile boolean customBackground;
 
-	/** Your own picture (Customize, Velo+): shrunk, blurred as chosen; a GIF shows its first frame. */
+	/** Your own picture (Customize, QRX_+): shrunk, blurred as chosen; a GIF shows its first frame. */
 	private static boolean prepareCustomBackground(net.veloclient.velo.client.gui.title.ScreenLook.Loading custom) {
 		java.nio.file.Path file = net.veloclient.velo.client.gui.title.ScreenLook.picture("loading");
 		if (file == null) {
@@ -242,7 +242,7 @@ public final class VeloLoadingScreenModule extends AbstractModule {
 	}
 
 	/**
-	 * The caption under the logo, drawn with Java's own text renderer from Velo's font files: the game's fonts load as
+	 * The caption under the logo, drawn with Java's own text renderer from QRX_'s font files: the game's fonts load as
 	 * part of what this screen waits for, so they can't draw it. Rendered large and drawn scaled down - sharp at any GUI
 	 * scale.
 	 */

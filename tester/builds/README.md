@@ -1,8 +1,8 @@
 # Tester builds
 
-One JSON file per Velo Client Tester build: `tester/builds/<version>.json` (version = next release + build number,
+One JSON file per QRX_ Client Tester build: `tester/builds/<version>.json` (version = next release + build number,
 e.g. `1.5.1.1`). Then push the tag `tester-<version>` - CI builds all platforms and uploads them privately to the
-Velo server; testers' launchers update by themselves and show these notes.
+QRX_ server; testers' launchers update by themselves and show these notes.
 
 ```json
 {
@@ -15,4 +15,4 @@ Velo server; testers' launchers update by themselves and show these notes.
 }
 ```
 
-`modules` (optional): Velo module ids - the owner's overview shows "used in game" when the tester had them on.
+`modules` (optional): QRX_ module ids - the owner's overview shows "used in game" when the tester had them on.

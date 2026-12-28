@@ -3,7 +3,7 @@ package net.veloclient.launcher.sandbox;
 import java.util.HashMap;
 import java.util.Map;
 
-/** A place you can be in Velo World: the endless overworld or one of the dungeons. Rows grow downwards. */
+/** A place you can be in QRX_ World: the endless overworld or one of the dungeons. Rows grow downwards. */
 abstract class Level {
 
 	/** Every block changed since generation, by {@link #key} (what gets saved and sent to party members). */

@@ -1,5 +1,5 @@
 //! `util/ScreenshotFolder` (the game's): where F2 screenshots go - the normal Minecraft folder's `screenshots/` by
-//! default, or each Velo instance's own (`config/screenshots.json`, `{"folder": "minecraft" | "instance"}`).
+//! default, or each QRX_ instance's own (`config/screenshots.json`, `{"folder": "minecraft" | "instance"}`).
 
 use crate::env::Env;
 use crate::files::{self, read_object};
@@ -10,7 +10,7 @@ fn file(env: &Env) -> PathBuf {
     env.config().join("screenshots.json")
 }
 
-/// True = the Minecraft folder (the default), false = the Velo instance.
+/// True = the Minecraft folder (the default), false = the QRX_ instance.
 pub fn use_minecraft_folder(env: &Env) -> bool {
     read_object(&file(env)).text("folder").as_deref() != Some("instance")
 }

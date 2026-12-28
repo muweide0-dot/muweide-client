@@ -20,8 +20,8 @@ import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.Predicate;
 
 /**
- * Clips Pro share links: Velo+ members upload a clip (H.264 MP4 made by the game) and get a link,
- * {@code https://velo-client.com/c/<id>}, that plays in any browser and embeds in Discord.
+ * Clips Pro share links: QRX_+ members upload a clip (H.264 MP4 made by the game) and get a link,
+ * {@code https://qrx.invalid/c/<id>}, that plays in any browser and embeds in Discord.
  *
  * <p>Files live in {@code <data>/clips/<id>.mp4} (+ {@code .jpg} thumbnail), the list in {@code clips.json}. Uploads
  * stream straight to disk (never held in memory). The game compresses them hard first (AV1, ~1.5 Mbit/s, at most 2
@@ -37,7 +37,7 @@ import java.util.function.Predicate;
  */
 final class ClipShareService {
 
-	static final long MAX_CLIP_BYTES = 60L * 1024 * 1024;   // Velo+: up to 2 minutes at 1080p60
+	static final long MAX_CLIP_BYTES = 60L * 1024 * 1024;   // QRX_+: up to 2 minutes at 1080p60
 	static final long MAX_USER_BYTES = 500L * 1024 * 1024;
 	static final long MIN_FREE_DISK = 10L * 1024 * 1024 * 1024;
 	private final long minFreeDisk;
@@ -45,13 +45,13 @@ final class ClipShareService {
 	static final int MAX_USER_CLIPS = 100;
 	static final int MAX_THUMB_BYTES = 1024 * 1024;
 	static final long KEEP_AFTER_PLUS_MILLIS = 30L * 86_400_000L;
-	/** Free players can share too: smaller (the game sends 720p30), fewer and for a shorter time than Velo+. */
+	/** Free players can share too: smaller (the game sends 720p30), fewer and for a shorter time than QRX_+. */
 	static final int FREE_USER_CLIPS = 30;
 	static final long FREE_USER_BYTES = 200L * 1024 * 1024;
 	static final long FREE_CLIP_BYTES = 15L * 1024 * 1024;
 	static final int FREE_RETENTION_DAYS = 30;
 
-	/** The limits for one player: Velo+ or free. */
+	/** The limits for one player: QRX_+ or free. */
 	record Limits(int maxClips, long maxBytes, long maxClipBytes, int retentionDays) {
 	}
 
@@ -65,7 +65,7 @@ final class ClipShareService {
 	private static final String ALPHABET = "0123456789abcdefghijkmnopqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ";
 
 	/** A shared clip. {@code server} only when the uploader left it in. */
-	/** {@code free}: shared without Velo+ (kept {@link #FREE_RETENTION_DAYS} days, and not tied to a membership). */
+	/** {@code free}: shared without QRX_+ (kept {@link #FREE_RETENTION_DAYS} days, and not tied to a membership). */
 	record Clip(String id, String uuid, String username, String title, long createdAt, double seconds, int width, int height, int fps,
 			long size, String trigger, String server, long views, boolean thumb, long lastViewedAt, boolean free) {
 
@@ -170,7 +170,7 @@ final class ClipShareService {
 		}
 		if (of(uuid).size() >= limits.maxClips()) {
 			throw new ApiError(413, "You have " + limits.maxClips() + " shared clips - remove one to share this one"
-					+ (plus ? "" : " (Velo+ keeps up to " + MAX_USER_CLIPS + ")"));
+					+ (plus ? "" : " (QRX_+ keeps up to " + MAX_USER_CLIPS + ")"));
 		}
 		long room = limits.maxBytes() - usedBytes(uuid);
 		if (length > room) {
@@ -285,7 +285,7 @@ final class ClipShareService {
 		long now = System.currentTimeMillis();
 		for (Clip clip : List.copyOf(clips.values())) {
 			boolean expired = now >= expiresAt(clip);
-			// A Velo+ clip goes a while after the membership ended; a free one just lives out its days.
+			// A QRX_+ clip goes a while after the membership ended; a free one just lives out its days.
 			if (expired || !clip.free() && !stillKept.test(clip.uuid())) {
 				if (expired) {
 					synchronized (this) {

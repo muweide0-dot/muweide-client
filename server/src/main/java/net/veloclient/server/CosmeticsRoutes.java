@@ -17,7 +17,7 @@ import java.util.Set;
  * <li>{@code GET /v1/cosmetics/file/<sha256>} - catalog art (meshes, textures, GIFs), cacheable forever - public for older clients;
  * new ones use {@link AssetRoutes}</li>
  * <li>{@code GET /v1/admin/cosmetics}, {@code POST /v1/admin/cosmetics/{item,file,collection,featured,bundle,bundle/delete}} - owner only (an
- * owner session, or the {@code X-Velo-Admin-Token} header for scripts like tools/cosmetics/publish_wings.py)</li>
+ * owner session, or the {@code X-QRX_-Admin-Token} header for scripts like tools/cosmetics/publish_wings.py)</li>
  * </ul>
  */
 final class CosmeticsRoutes {
@@ -98,7 +98,7 @@ final class CosmeticsRoutes {
 	private static void admin(HttpServer server, SessionRegistry registry, StoreService store, String adminToken, String path, String method,
 			Admin handler) {
 		server.createContext(path, exchange -> VeloServerApp.handle(exchange, method, ex -> {
-			String header = ex.getRequestHeaders().getFirst("X-Velo-Admin-Token");
+			String header = ex.getRequestHeaders().getFirst("X-QRX_-Admin-Token");
 			if (adminToken != null && header != null && java.security.MessageDigest.isEqual(
 					adminToken.getBytes(java.nio.charset.StandardCharsets.UTF_8), header.getBytes(java.nio.charset.StandardCharsets.UTF_8))) {
 				handler.handle(ex);

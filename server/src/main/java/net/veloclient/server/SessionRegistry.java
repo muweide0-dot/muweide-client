@@ -28,7 +28,7 @@ final class SessionRegistry {
 	private final SecureRandom random = new SecureRandom();
 	private final Map<String, Challenge> challengesByUuid = new ConcurrentHashMap<>();
 	private final Map<String, Session> sessionsByToken = new ConcurrentHashMap<>();
-	/** Members who chose not to show their Velo+ badge (the game says so with every heartbeat). */
+	/** Members who chose not to show their QRX_+ badge (the game says so with every heartbeat). */
 	private final java.util.Set<String> plusHidden = ConcurrentHashMap.newKeySet();
 	/** Players showing the OG badge (eligible, and switched on in the game - the heartbeat says so). */
 	private final java.util.Set<String> ogShown = ConcurrentHashMap.newKeySet();
@@ -40,7 +40,7 @@ final class SessionRegistry {
 	/** Which app a session belongs to - the game and the launcher can each hold one session for the same account at once. */
 	static final String KIND_GAME = "game";
 	static final String KIND_LAUNCHER = "launcher";
-	/** velo-client.com, signed in with a code from the launcher - lives a week, never counts as online. */
+	/** qrx.invalid, signed in with a code from the launcher - lives a week, never counts as online. */
 	static final String KIND_WEB = "web";
 	static final long WEB_SESSION_TTL_MILLIS = 14L * 24 * 60 * 60 * 1000;
 	static final long WEB_CODE_TTL_MILLIS = 5 * 60 * 1000;
@@ -61,7 +61,7 @@ final class SessionRegistry {
 	record Session(String uuid, String username, String kind, String capeId, String wingsId, String auraId, String nameStyle, long expiresAtMillis) {
 	}
 
-	/** {@code nameStyle}: a Velo+ member's animated name (see {@link #normalizeNameStyle}), null for none. */
+	/** {@code nameStyle}: a QRX_+ member's animated name (see {@link #normalizeNameStyle}), null for none. */
 	/** {@code emote}: the emote being played ("id;seq", see {@link #setEmote}), or null. */
 	/** {@code wear}: the bodywear shown, "id[:colour],..." (item ids without "wear_", colour codes 1-360 hue), or null. */
 	/** {@code og}, {@code creator}: shows the OG or creator badge (eligible and switched on, see {@link OgBadge}). */
@@ -193,7 +193,7 @@ final class SessionRegistry {
 
 	String createSession(String uuid, String username, String kind) {
 		// One live session per account: a client that re-authenticates (restart, dropped token,
-		// switching between the Velo launcher and the vanilla one) used to leave its previous
+		// switching between the QRX_ launcher and the vanilla one) used to leave its previous
 		// session behind until it expired, so /v1/online listed the same player twice - possibly
 		// with a stale cape - for up to SESSION_TTL_MILLIS.
 		// The launcher and the game are separate apps that can both be open - each keeps its own
@@ -297,7 +297,7 @@ final class SessionRegistry {
 		return heartbeat(token, capeId, ownCustomCapeHash, wingsId, auraId, null);
 	}
 
-	/** Same, also recording the name style (already checked: only Velo+ members may have one). */
+	/** Same, also recording the name style (already checked: only QRX_+ members may have one). */
 	Session heartbeat(String token, String capeId, String ownCustomCapeHash, String wingsId, String auraId, String nameStyle) {
 		Session session = session(token);
 		if (session == null) {
@@ -362,7 +362,7 @@ final class SessionRegistry {
 		}
 	}
 
-	/** The game's heartbeat carries whether this player wants their Velo+ badge shown. */
+	/** The game's heartbeat carries whether this player wants their QRX_+ badge shown. */
 	void setPlusHidden(String uuid, boolean hidden) {
 		if (hidden) {
 			plusHidden.add(uuid);
@@ -414,7 +414,7 @@ final class SessionRegistry {
 	}
 
 	/** In-game players only (the badge/cape list) - a launcher session isn't "in game", and isn't listed twice. */
-	/** Whether a member has Velo+ (the badge with the plus); set by the server app. */
+	/** Whether a member has QRX_+ (the badge with the plus); set by the server app. */
 	private volatile java.util.function.Predicate<String> plusLookup = uuid -> false;
 
 	void setPlusLookup(java.util.function.Predicate<String> lookup) {

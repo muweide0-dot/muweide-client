@@ -74,9 +74,9 @@
  <div class="grid"></div>
  <div class="body"><div class="tools"><div class="seg tabs"><button data-v="mods" class="on">Mods</button><button data-v="packs">Resource packs</button><button data-v="shaders">Shaders</button><button data-v="worlds">Worlds</button><button data-v="settings">Settings</button></div><span class="sp"></span><div class="flt" hidden></div><button class="btn w upall"></button><button class="btn add"></button></div><div class="list"></div></div>
 </div>
-<script>Velo.screen('profiles',{
+<script>QRX_.screen('profiles',{
 init(root){
- const V=Velo,{$,$$,icon,data,anim,toast,A}=V,S=V.state,X=this,wrap=$('.wrap',root),hero=$('.hero',root),grid=$('.grid',root),list=$('.list',root),tabs=$('.tabs',root),flt=$('.flt',root),upall=$('.upall',root),addb=$('.add',root);
+ const V=QRX_,{$,$$,icon,data,anim,toast,A}=V,S=V.state,X=this,wrap=$('.wrap',root),hero=$('.hero',root),grid=$('.grid',root),list=$('.list',root),tabs=$('.tabs',root),flt=$('.flt',root),upall=$('.upall',root),addb=$('.add',root);
  const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),kk=()=>$('#win').getBoundingClientRect().width/1280,AR=267/400,plural=(n,w)=>`${n} ${w}${n===1?'':'s'}`;
  const WN={crimson:'Crimson',night:'Night',verdant:'Verdant',end:'End',ember:'Ember',frost:'Frost'},WI={crimson:'compass',night:'sword',verdant:'box',end:'star',ember:'flame',frost:'cloud'};
  const VERS=[['26.4','ver_26_4'],['26.3','ver_26_3'],['26.2','ver_26_2'],['26.1','ver_26_1'],['1.21.11','ver_1_21_11'],['1.21.10','ver_1_21_10'],['1.21.4','ver_1_21_4'],['1.21.1','ver_1_21_1'],['1.9.4','ver_1_9_4'],['1.8.9','ver_1_8_9']];

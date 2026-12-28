@@ -8,7 +8,7 @@ import org.spongepowered.asm.mixin.injection.At;
 *///?}
 
 /**
- * Velo Turbo: a name tag's width, measured again every frame to centre it (letter by letter through the font), is kept
+ * QRX_ Turbo: a name tag's width, measured again every frame to centre it (letter by letter through the font), is kept
  * for the same name object - see {@link net.veloclient.velo.client.modules.performance.NameTagWidths}. 26.x.
  */
 //? if >=26.1 {

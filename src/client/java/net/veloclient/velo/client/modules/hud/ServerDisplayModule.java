@@ -44,7 +44,7 @@ public final class ServerDisplayModule extends AbstractModule implements HudModu
 
 	private String label() {
 		if (net.veloclient.velo.client.hud.HudSample.active() && ClientCompat.currentServerAddress() == null && !ClientCompat.isSingleplayer()) {
-			return "play.velo-client.com";
+			return "play.qrx.invalid";
 		}
 		if (ClientCompat.isSingleplayer()) {
 			if (!showInSingleplayer) {
@@ -113,7 +113,7 @@ public final class ServerDisplayModule extends AbstractModule implements HudModu
 	public int width() {
 		String text = label();
 		if (text == null) {
-			text = "play.velo-client.com";
+			text = "play.qrx.invalid";
 		}
 		int w = HudLook.measure(text);
 		String ping = showPing ? pingText() : null;

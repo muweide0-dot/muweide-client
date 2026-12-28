@@ -52,7 +52,7 @@ public final class SkyboxModule extends AbstractModule implements Configurable {
 	static {
 		PRESETS.put("Starry Night", "starry_night");
 		PRESETS.put("Deep Space", "deep_space");
-		PRESETS.put("Velo Nebula", "velo_nebula");
+		PRESETS.put("QRX_ Nebula", "velo_nebula");
 		PRESETS.put("Aurora", "aurora");
 		PRESETS.put("Crimson Dusk", "crimson_dusk");
 		PRESETS.put("Sunset Glow", "sunset_glow");
@@ -214,7 +214,7 @@ public final class SkyboxModule extends AbstractModule implements Configurable {
 		//? if >=26.2 && <26.3 {
 		/*try {
 			var device = com.mojang.blaze3d.systems.RenderSystem.getDevice();
-			// reversed Z (cleared depth 0) is what the far-plane test relies on: the Vulkan backend; Velo Shaders draw their own sky
+			// reversed Z (cleared depth 0) is what the far-plane test relies on: the Vulkan backend; QRX_ Shaders draw their own sky
 			if (device == null || VeloShadersModule.active()) {
 				return false;
 			}
@@ -276,7 +276,7 @@ public final class SkyboxModule extends AbstractModule implements Configurable {
 						.build();
 			}
 			var samplers = com.mojang.blaze3d.systems.RenderSystem.getSamplerCache();
-			try (var pass = com.mojang.blaze3d.systems.RenderSystem.getDevice().createCommandEncoder().createRenderPass(() -> "Velo skybox (far plane)",
+			try (var pass = com.mojang.blaze3d.systems.RenderSystem.getDevice().createCommandEncoder().createRenderPass(() -> "QRX_ skybox (far plane)",
 					target.getColorTextureView(), java.util.Optional.empty(), target.getDepthTextureView(), java.util.OptionalDouble.empty())) {
 				pass.setPipeline(farPipeline);
 				pass.bindTexture("SkySampler", skyTex.getTextureView(), samplers.getClampToEdge(com.mojang.blaze3d.textures.FilterMode.LINEAR));
@@ -320,7 +320,7 @@ public final class SkyboxModule extends AbstractModule implements Configurable {
 						.build();
 			}
 			var samplers = com.mojang.blaze3d.systems.RenderSystem.getSamplerCache();
-			try (var pass = com.mojang.blaze3d.systems.RenderSystem.getDevice().createCommandEncoder().createRenderPass(() -> "Velo skybox (far plane)",
+			try (var pass = com.mojang.blaze3d.systems.RenderSystem.getDevice().createCommandEncoder().createRenderPass(() -> "QRX_ skybox (far plane)",
 					target.getColorAttachmentView(), java.util.OptionalInt.empty(), target.getDepthAttachmentView(), java.util.OptionalDouble.empty())) {
 				pass.setPipeline(farPipeline);
 				com.mojang.blaze3d.systems.RenderSystem.bindDefaultUniforms(pass);
@@ -350,7 +350,7 @@ public final class SkyboxModule extends AbstractModule implements Configurable {
 		*///?}
 	}
 
-	/** The sun's angle in radians (0 = noon): Velo Shaders captures it from the sky on 26.2+; 1.21.x works it out here. */
+	/** The sun's angle in radians (0 = noon): QRX_ Shaders captures it from the sky on 26.2+; 1.21.x works it out here. */
 	private static double sunAngle() {
 		//? if >=26.2 {
 		/*return VeloShadersModule.sunAngle();
@@ -814,7 +814,7 @@ public final class SkyboxModule extends AbstractModule implements Configurable {
 	private static BufferedImage source(String name) throws Exception {
 		String preset = PRESETS.get(name);
 		if (preset != null) {
-			// the presets come from the Velo server (RemoteAssets): off the render thread here, so wait for the download (1 min)
+			// the presets come from the QRX_ server (RemoteAssets): off the render thread here, so wait for the download (1 min)
 			String path = "textures/skybox/" + preset + ".jpg";
 			var in = net.veloclient.velo.client.cosmetics.RemoteAssets.open(path);
 			for (int i = 0; in == null && i < 120 && net.veloclient.velo.client.cosmetics.RemoteAssets.remote(path); i++) {
@@ -920,7 +920,7 @@ public final class SkyboxModule extends AbstractModule implements Configurable {
 				}
 				BufferedImage src = javax.imageio.ImageIO.read(file.toFile());
 				if (src == null) {
-					importStatus = "That file isn't a picture Velo can read (PNG / JPG).";
+					importStatus = "That file isn't a picture QRX_ can read (PNG / JPG).";
 					return;
 				}
 				BufferedImage pano = toPanorama(src);

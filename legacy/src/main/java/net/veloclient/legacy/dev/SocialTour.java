@@ -75,7 +75,7 @@ final class SocialTour {
 				"store-bundles", "store-coins", "store-plus", "store-owned-cloak"};
 		if (n >= names.length) {
 			if (mc != null) {
-				VeloLegacy.LOGGER.info("Velo tour done");
+				VeloLegacy.LOGGER.info("QRX_ tour done");
 				mc.stop();
 			}
 			return null;

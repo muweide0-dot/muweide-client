@@ -32,7 +32,7 @@ import java.util.zip.ZipFile;
 /**
  * "Import from another client": finds the Minecraft setups other launchers and clients left on this computer (the vanilla
  * launcher's .minecraft - which Lunar, Badlion and Dawn play from too -, Lunar's and Dawn's (formerly Feather) own mod folders, NoRisk,
- * the Modrinth App, Prism / MultiMC and CurseForge instances) and copies what's useful into a Velo profile: keybinds and video
+ * the Modrinth App, Prism / MultiMC and CurseForge instances) and copies what's useful into a QRX_ profile: keybinds and video
  * settings (options.txt), the server list, Fabric mods - looked up on Modrinth by their checksum and fetched in the build for the
  * profile's Minecraft version, so mods from an older version still work -, mod configs, resource packs and shader packs, and
  * optionally worlds. Nothing at the source is changed.
@@ -354,7 +354,7 @@ public final class ClientImport {
 			curseRoots.add(docs.resolve("curseforge/minecraft/Instances"));
 		}
 		// CurseForge lets players move its folder (Settings > Minecraft), usually to another drive: "CurseForge is
-		// downloaded, Velo doesn't recognize it" (bug report, 2026-11-07). Windows paths ignore case.
+		// downloaded, QRX_ doesn't recognize it" (bug report, 2026-11-07). Windows paths ignore case.
 		if (System.getProperty("os.name", "").toLowerCase(Locale.ROOT).contains("win")) {
 			for (Path root : java.nio.file.FileSystems.getDefault().getRootDirectories()) {
 				// a disconnected network drive or an empty card reader can block a file check for half a minute
@@ -1020,7 +1020,7 @@ public final class ClientImport {
 	/**
 	 * Mods: each jar - Fabric, Quilt, Forge or NeoForge - is looked up on Modrinth (by checksum, else by its mod id as the project
 	 * slug) and the Fabric build for {@code mcVersion} is downloaded, so mods from other loaders and older versions come along too.
-	 * A Fabric jar Modrinth doesn't know is copied when it says it runs on that version. Velo Client, Fabric API and other clients'
+	 * A Fabric jar Modrinth doesn't know is copied when it says it runs on that version. QRX_ Client, Fabric API and other clients'
 	 * own jars are left out. Returns {imported, skipped}.
 	 */
 	private static int[] importMods(Path from, Path to, String mcVersion, Consumer<String> progress, java.util.function.DoubleConsumer fraction)

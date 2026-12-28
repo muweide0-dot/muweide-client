@@ -22,7 +22,7 @@ import java.util.function.ToIntFunction;
 import java.util.stream.Collectors;
 
 /**
- * Velo's Statistics screen, shown instead of vanilla's (pause menu > Statistics). Same numbers,
+ * QRX_'s Statistics screen, shown instead of vanilla's (pause menu > Statistics). Same numbers,
  * all of them - every general stat, every item and every mob - but laid out to be readable:
  * an overview of the headline numbers, tabs, one search box that filters every tab, and sortable
  * columns. "Vanilla view" opens Minecraft's own screen once.
@@ -225,7 +225,7 @@ public final class VeloStatsScreen extends VeloWindow {
 		return n >= 10_000 ? String.format(Locale.ROOT, "%.1fk", n / 1000.0) : String.format(Locale.ROOT, "%,d", n);
 	}
 
-	/** "Play time · last 7 days": a bar per day, today in the accent colour (counted by Velo, see PlayTimeDays). */
+	/** "Play time · last 7 days": a bar per day, today in the accent colour (counted by QRX_, see PlayTimeDays). */
 	private int playTimeChart(DrawContext context, int x, int y, int width) {
 		int h = 130;
 		VeloDraw.fillRounded(context, x, y, width, h, 8, 0x0AFFFFFF);
@@ -255,7 +255,7 @@ public final class VeloStatsScreen extends VeloWindow {
 		}
 		context.fill(x + 10, chartBottom, x + width - 10, chartBottom + 1, 0x1AFFFFFF);
 		if (!net.veloclient.velo.client.stats.PlayTimeDays.hasData()) {
-			net.minecraft.text.Text note = net.veloclient.velo.client.gui.title.MenuKit.ui("Velo counts this from today on");
+			net.minecraft.text.Text note = net.veloclient.velo.client.gui.title.MenuKit.ui("QRX_ counts this from today on");
 			net.veloclient.velo.client.gui.title.MenuKit.text(context, this.textRenderer, note, x + (width - this.textRenderer.getWidth(note)) / 2,
 					(chartTop + chartBottom) / 2 - 4, 0xFF8A8A95);
 		}

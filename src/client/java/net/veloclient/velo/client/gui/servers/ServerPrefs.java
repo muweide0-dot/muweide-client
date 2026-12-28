@@ -12,7 +12,7 @@ import java.util.Locale;
 import java.util.Set;
 
 /**
- * The Velo server list's own memory ({@code config/velo-servers.json}): favourite servers by address (servers.dat has
+ * The QRX_ server list's own memory ({@code config/velo-servers.json}): favourite servers by address (servers.dat has
  * no such flag, and vanilla rewrites that file), which sections are folded, and whether LuckySMP was added once.
  */
 public final class ServerPrefs {

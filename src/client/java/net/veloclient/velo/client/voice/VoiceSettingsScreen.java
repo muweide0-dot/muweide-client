@@ -21,7 +21,7 @@ import java.util.List;
 import java.util.function.DoubleConsumer;
 
 /**
- * Party voice settings, Discord-like, in the Velo window look (Classic and Glass): Voice (on/off, 3D or 2D,
+ * Party voice settings, Discord-like, in the QRX_ window look (Classic and Glass): Voice (on/off, 3D or 2D,
  * range, mute/deafen, voice activity or push to talk, the privacy notice), Audio (devices, volumes, sensitivity
  * with a live meter, noise suppression, echo cancellation, mic test) and Players (per-player volume, mute,
  * report).
@@ -204,7 +204,7 @@ public final class VoiceSettingsScreen extends VeloWindow {
 		int ny = Math.max(y + 4, contentBottom() - 44);
 		VeloDraw.fillRounded(context, x, ny - 4, w, 34, 6, VeloUi.withAlpha(0xFFFFFFFF, 0x0A));
 		label(context, "Reports can include the last 60 seconds of party voice.", x + 8, ny + 1, text());
-		label(context, VeloUi.trim("Voice is encrypted to the Velo relay; it keeps the last minute in memory only, for reports.", w - 16), x + 8, ny + 13,
+		label(context, VeloUi.trim("Voice is encrypted to the QRX_ relay; it keeps the last minute in memory only, for reports.", w - 16), x + 8, ny + 13,
 				VeloUi.muted());
 	}
 

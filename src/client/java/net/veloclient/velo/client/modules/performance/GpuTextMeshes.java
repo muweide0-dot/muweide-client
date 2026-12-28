@@ -1,7 +1,7 @@
 package net.veloclient.velo.client.modules.performance;
 
 /**
- * Velo Turbo GPU text: world text that doesn't change (hologram lines, text displays, signs-as-displays) is written once
+ * QRX_ Turbo GPU text: world text that doesn't change (hologram lines, text displays, signs-as-displays) is written once
  * into a GPU buffer and afterwards only drawn with a matrix. Measured at LuckySMP's spawn (2026-12-12): 165 text displays
  * with ~5,000 letters, most of them pixel art; re-laying, re-posing, re-writing and re-uploading every letter every frame
  * was a quarter of the render thread ({@code TextFeatureRenderer.buildGroup} 24%, plus the upload).
@@ -336,7 +336,7 @@ public final class GpuTextMeshes {
 	// A player's name tag component is built anew every frame (Entity.getDisplayName), so its visual order was worked out
 	// again every frame (bidi reorder) and - being a new object each time - never matched a mesh. Equal components (same
 	// content, style and siblings) share one kept sequence per language. Text that changes by itself (obfuscated letters,
-	// Velo+ Name Styles) is never kept.
+	// QRX_+ Name Styles) is never kept.
 	private static final net.minecraft.network.chat.Component[] VO_KEY = new net.minecraft.network.chat.Component[256];
 	private static final net.minecraft.util.FormattedCharSequence[] VO_VAL = new net.minecraft.util.FormattedCharSequence[256];
 	private static Object voLanguage;
@@ -519,7 +519,7 @@ public final class GpuTextMeshes {
 			if (builder == null) {
 				if (twin(type.pipeline()) == null || type.primitiveTopology() != com.mojang.blaze3d.PrimitiveTopology.QUADS) {
 					if (PROFILE && !unsupported) {
-						net.veloclient.velo.VeloClient.LOGGER.info("Velo GPU text: no mesh for render type {}", type);
+						net.veloclient.velo.VeloClient.LOGGER.info("QRX_ GPU text: no mesh for render type {}", type);
 					}
 					unsupported = true;
 					return;
@@ -551,7 +551,7 @@ public final class GpuTextMeshes {
 				return !style.isObfuscated();
 			})) {
 				if (PROFILE) {
-					net.veloclient.velo.VeloClient.LOGGER.info("Velo GPU text: no mesh for obfuscated text");
+					net.veloclient.velo.VeloClient.LOGGER.info("QRX_ GPU text: no mesh for obfuscated text");
 				}
 				return UNSUPPORTED;
 			}
@@ -579,7 +579,7 @@ public final class GpuTextMeshes {
 						continue;
 					}
 					int vertices = data.drawState().vertexCount();
-					var buffer = com.mojang.blaze3d.systems.RenderSystem.getDevice().createBuffer(() -> "Velo text mesh",
+					var buffer = com.mojang.blaze3d.systems.RenderSystem.getDevice().createBuffer(() -> "QRX_ text mesh",
 							com.mojang.blaze3d.buffers.GpuBuffer.USAGE_VERTEX, data.vertexBuffer());
 					parts.add(new Part(e.getKey(), twin(e.getKey().pipeline()), buffer, vertices / 4));
 				}
@@ -592,7 +592,7 @@ public final class GpuTextMeshes {
 		}
 	}
 
-	// ---------------------------------------------------------------- Velo static displays: frozen text displays
+	// ---------------------------------------------------------------- QRX_ static displays: frozen text displays
 
 	// A frozen display's meshes: its lines' entry and its background's, drawn in that order.
 	private static final class Frozen {
@@ -687,7 +687,7 @@ public final class GpuTextMeshes {
 				if (data == null) {
 					return NOTHING;
 				}
-				var buffer = com.mojang.blaze3d.systems.RenderSystem.getDevice().createBuffer(() -> "Velo text background mesh",
+				var buffer = com.mojang.blaze3d.systems.RenderSystem.getDevice().createBuffer(() -> "QRX_ text background mesh",
 						com.mojang.blaze3d.buffers.GpuBuffer.USAGE_VERTEX, data.vertexBuffer());
 				return new Part[] {new Part(b.type(), pipeline, buffer, 1)};
 			}
@@ -785,7 +785,7 @@ public final class GpuTextMeshes {
 			long now = System.nanoTime();
 			if (now - lastLog > 10_000_000_000L) {
 				lastLog = now;
-				net.veloclient.velo.VeloClient.LOGGER.info("Velo GPU text: {} blocks drawn, {} built, {} kept, {} submits on vanilla's path (blocks: {} outlined, {} new, {} unsupported), failed {}; name tags: {} taken, {} kept",
+				net.veloclient.velo.VeloClient.LOGGER.info("QRX_ GPU text: {} blocks drawn, {} built, {} kept, {} submits on vanilla's path (blocks: {} outlined, {} new, {} unsupported), failed {}; name tags: {} taken, {} kept",
 						drawnBlocks, builtBlocks, ENTRIES.size(), vanillaSubmits, outlined, waiting, unsupported, failed, takenTags, TAG_ENTRIES.size());
 				takenTags = 0;
 				outlined = 0;
@@ -840,7 +840,7 @@ public final class GpuTextMeshes {
 						if (pass != null) {
 							pass.close();
 						}
-						pass = encoder.createRenderPass(() -> "Velo text meshes", target.getColorTextureView(), java.util.Optional.empty(),
+						pass = encoder.createRenderPass(() -> "QRX_ text meshes", target.getColorTextureView(), java.util.Optional.empty(),
 								target.useDepth ? target.getDepthTextureView() : null, java.util.OptionalDouble.empty());
 						com.mojang.blaze3d.systems.RenderSystem.bindDefaultUniforms(pass);
 						if (prep.scissorState().enabled()) {
@@ -1003,7 +1003,7 @@ public final class GpuTextMeshes {
 			}
 			packShaders = replaced;
 			if (replaced) {
-				net.veloclient.velo.VeloClient.LOGGER.info("Velo GPU text: a resource pack replaces core/text - text stays on the normal path");
+				net.veloclient.velo.VeloClient.LOGGER.info("QRX_ GPU text: a resource pack replaces core/text - text stays on the normal path");
 			}
 		}
 		return packShaders;
@@ -1027,7 +1027,7 @@ public final class GpuTextMeshes {
 				}
 			}
 		} catch (Throwable t) {
-			net.veloclient.velo.VeloClient.LOGGER.info("Velo GPU text: warm-up skipped: {}", t.toString());
+			net.veloclient.velo.VeloClient.LOGGER.info("QRX_ GPU text: warm-up skipped: {}", t.toString());
 		}
 	}
 	// Resources reloaded: fonts (glyph atlases) and packs may have changed - start over.
@@ -1064,7 +1064,7 @@ public final class GpuTextMeshes {
 		if (!failed) {
 			failed = true;
 			net.veloclient.velo.client.report.SessionEvents.gpuFailed("labels", t);
-			net.veloclient.velo.VeloClient.LOGGER.error("Velo GPU text failed - back to the normal path for this session", t);
+			net.veloclient.velo.VeloClient.LOGGER.error("QRX_ GPU text failed - back to the normal path for this session", t);
 		}
 	}
 	*///?} else if >=26.3 && <26.4 {
@@ -1399,7 +1399,7 @@ public final class GpuTextMeshes {
 					continue;
 				}
 				int vertices = data.drawState().vertexCount();
-				var buffer = com.mojang.blaze3d.systems.RenderSystem.getDevice().createBuffer(() -> "Velo text mesh",
+				var buffer = com.mojang.blaze3d.systems.RenderSystem.getDevice().createBuffer(() -> "QRX_ text mesh",
 						com.mojang.renderpearl.api.buffers.GpuBuffer.USAGE_VERTEX, data.vertexBuffer());
 				parts.add(new Part(e.getKey(), twin(e.getKey().pipeline(), e.getKey().format()), buffer, vertices / 4));
 			}
@@ -1407,7 +1407,7 @@ public final class GpuTextMeshes {
 		return parts.isEmpty() ? NOTHING : parts.toArray(new Part[0]);
 	}
 
-	// ---------------------------------------------------------------- Velo static displays: frozen text displays
+	// ---------------------------------------------------------------- QRX_ static displays: frozen text displays
 
 	// A frozen display's meshes: its background's entry and its lines', drawn in that order.
 	private static final class Frozen {
@@ -1742,7 +1742,7 @@ public final class GpuTextMeshes {
 		}
 		if (PROFILE && System.nanoTime() - lastLog > 10_000_000_000L) {
 			lastLog = System.nanoTime();
-			net.veloclient.velo.VeloClient.LOGGER.info("Velo GPU text: {} blocks drawn, {} built, {} kept, {} submits on vanilla's path, failed {}",
+			net.veloclient.velo.VeloClient.LOGGER.info("QRX_ GPU text: {} blocks drawn, {} built, {} kept, {} submits on vanilla's path, failed {}",
 					drawnBlocks, builtBlocks, ENTRIES.size(), vanillaSubmits, failed);
 			drawnBlocks = 0;
 			builtBlocks = 0;
@@ -1832,7 +1832,7 @@ public final class GpuTextMeshes {
 			b.withPrimitiveTopology(v.getPrimitiveTopology());
 			made = b.build();
 			if (com.mojang.blaze3d.systems.RenderSystem.getCompiledPipelineNullable(made) == null) {
-				net.veloclient.velo.VeloClient.LOGGER.info("Velo GPU text: no mesh pipeline for {}", v.getLocation());
+				net.veloclient.velo.VeloClient.LOGGER.info("QRX_ GPU text: no mesh pipeline for {}", v.getLocation());
 				made = null;
 			}
 		}
@@ -1867,7 +1867,7 @@ public final class GpuTextMeshes {
 				twin(type.pipeline(), type.format());
 			}
 		} catch (Throwable t) {
-			net.veloclient.velo.VeloClient.LOGGER.info("Velo GPU text: warm-up skipped: {}", t.toString());
+			net.veloclient.velo.VeloClient.LOGGER.info("QRX_ GPU text: warm-up skipped: {}", t.toString());
 		}
 	}
 	public static void clear() {
@@ -1890,7 +1890,7 @@ public final class GpuTextMeshes {
 		if (!failed) {
 			failed = true;
 			net.veloclient.velo.client.report.SessionEvents.gpuFailed("labels", t);
-			net.veloclient.velo.VeloClient.LOGGER.error("Velo GPU text failed - back to the normal path for this session", t);
+			net.veloclient.velo.VeloClient.LOGGER.error("QRX_ GPU text failed - back to the normal path for this session", t);
 		}
 	}
 	*///?} else if >=26.4 {
@@ -2272,7 +2272,7 @@ public final class GpuTextMeshes {
 			if (builder == null) {
 				if (layer.getDrawMode() != com.mojang.blaze3d.vertex.VertexFormat.DrawMode.QUADS || twin(layer.getRenderPipeline()) == null) {
 					if (PROFILE && !unsupported) {
-						net.veloclient.velo.VeloClient.LOGGER.info("Velo GPU text: no mesh for render layer {}", layer);
+						net.veloclient.velo.VeloClient.LOGGER.info("QRX_ GPU text: no mesh for render layer {}", layer);
 					}
 					unsupported = true;
 					return;
@@ -2329,7 +2329,7 @@ public final class GpuTextMeshes {
 						continue;
 					}
 					int vertices = data.getDrawParameters().vertexCount();
-					var buffer = com.mojang.blaze3d.systems.RenderSystem.getDevice().createBuffer(() -> "Velo text mesh",
+					var buffer = com.mojang.blaze3d.systems.RenderSystem.getDevice().createBuffer(() -> "QRX_ text mesh",
 							com.mojang.blaze3d.buffers.GpuBuffer.USAGE_VERTEX, data.getBuffer());
 					parts.add(new Part(e.getKey(), twin(e.getKey().getRenderPipeline()), buffer, vertices / 4));
 				}
@@ -2369,7 +2369,7 @@ public final class GpuTextMeshes {
 			long now = System.nanoTime();
 			if (now - lastLog > 10_000_000_000L) {
 				lastLog = now;
-				net.veloclient.velo.VeloClient.LOGGER.info("Velo GPU text: {} blocks drawn, {} built, {} kept, {} commands on vanilla's path (blocks: {} outlined, {} new, {} unsupported), failed {}",
+				net.veloclient.velo.VeloClient.LOGGER.info("QRX_ GPU text: {} blocks drawn, {} built, {} kept, {} commands on vanilla's path (blocks: {} outlined, {} new, {} unsupported), failed {}",
 						drawnBlocks, builtBlocks, ENTRIES.size(), vanillaCommands, outlined, waiting, unsupported, failed);
 				outlined = 0;
 				waiting = 0;
@@ -2420,7 +2420,7 @@ public final class GpuTextMeshes {
 						if (pass != null) {
 							pass.close();
 						}
-						pass = encoder.createRenderPass(() -> "Velo text meshes", target.getColorAttachmentView(), java.util.OptionalInt.empty(),
+						pass = encoder.createRenderPass(() -> "QRX_ text meshes", target.getColorAttachmentView(), java.util.OptionalInt.empty(),
 								target.useDepthAttachment ? target.getDepthAttachmentView() : null, java.util.OptionalDouble.empty());
 						com.mojang.blaze3d.systems.RenderSystem.bindDefaultUniforms(pass);
 						if (scissor.isEnabled()) {
@@ -2497,7 +2497,7 @@ public final class GpuTextMeshes {
 		}
 	}
 
-	// ---------------------------------------------------------------- Velo static displays: frozen text displays
+	// ---------------------------------------------------------------- QRX_ static displays: frozen text displays
 
 	// A frozen display's meshes: its background's entry and its lines' (the lines' entry is the one vanilla's own frames of
 	// the display built), drawn in that order - vanilla's background is a custom command in an earlier batch.
@@ -2605,7 +2605,7 @@ public final class GpuTextMeshes {
 				if (data == null) {
 					return UNSUPPORTED;
 				}
-				var buffer = com.mojang.blaze3d.systems.RenderSystem.getDevice().createBuffer(() -> "Velo text background mesh",
+				var buffer = com.mojang.blaze3d.systems.RenderSystem.getDevice().createBuffer(() -> "QRX_ text background mesh",
 						com.mojang.blaze3d.buffers.GpuBuffer.USAGE_VERTEX, data.getBuffer());
 				return new Part[] {new Part(layer, twin(layer.getRenderPipeline()), buffer, 1)};
 			}
@@ -2700,7 +2700,7 @@ public final class GpuTextMeshes {
 			made = b.build();
 			var compiled = com.mojang.blaze3d.systems.RenderSystem.getDevice().precompilePipeline(made);
 			if (compiled == null || !compiled.isValid()) {
-				net.veloclient.velo.VeloClient.LOGGER.warn("Velo GPU text: no mesh pipeline for {}", v.getLocation());
+				net.veloclient.velo.VeloClient.LOGGER.warn("QRX_ GPU text: no mesh pipeline for {}", v.getLocation());
 				made = null;
 			}
 		}
@@ -2730,7 +2730,7 @@ public final class GpuTextMeshes {
 			}
 			packShaders = replaced;
 			if (replaced) {
-				net.veloclient.velo.VeloClient.LOGGER.info("Velo GPU text: a resource pack replaces the text shaders - text stays on the normal path");
+				net.veloclient.velo.VeloClient.LOGGER.info("QRX_ GPU text: a resource pack replaces the text shaders - text stays on the normal path");
 			}
 		}
 		return packShaders;
@@ -2757,7 +2757,7 @@ public final class GpuTextMeshes {
 				twin(vanilla);
 			}
 		} catch (Throwable t) {
-			net.veloclient.velo.VeloClient.LOGGER.info("Velo GPU text: warm-up skipped: {}", t.toString());
+			net.veloclient.velo.VeloClient.LOGGER.info("QRX_ GPU text: warm-up skipped: {}", t.toString());
 		}
 	}
 	// Resources reloaded: fonts (glyph atlases) and packs may have changed - start over.
@@ -2781,7 +2781,7 @@ public final class GpuTextMeshes {
 		if (!failed) {
 			failed = true;
 			net.veloclient.velo.client.report.SessionEvents.gpuFailed("labels", t);
-			net.veloclient.velo.VeloClient.LOGGER.error("Velo GPU text failed - back to the normal path for this session", t);
+			net.veloclient.velo.VeloClient.LOGGER.error("QRX_ GPU text failed - back to the normal path for this session", t);
 		}
 	}
 	//?} else {

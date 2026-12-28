@@ -20,7 +20,7 @@ import java.util.concurrent.CompletableFuture;
 import java.util.function.Consumer;
 
 /**
- * The tester programme's server side (server TesterRoutes), for the Velo Client Tester launcher: am I a tester, the
+ * The tester programme's server side (server TesterRoutes), for the QRX_ Client Tester launcher: am I a tester, the
  * builds with their "what to test" notes, downloads, and the events that tell the owner who really tests - launched,
  * minutes played, features used, feedback per test item. Blocking calls; run them off the FX thread.
  */
@@ -44,7 +44,7 @@ public final class TesterApi {
 	private static HttpRequest.Builder request(String path, Duration timeout) throws TesterError {
 		String token = LauncherSocial.sessionToken();
 		if (token == null) {
-			throw new TesterError(401, "Sign in to the Velo Network first");
+			throw new TesterError(401, "Sign in to the QRX_ Network first");
 		}
 		return HttpRequest.newBuilder(URI.create(LauncherSocial.baseUrl() + path)).timeout(timeout).header("Authorization", "Bearer " + token);
 	}
@@ -63,7 +63,7 @@ public final class TesterApi {
 			}
 			return json;
 		} catch (IOException e) {
-			throw new TesterError(0, "Couldn't reach the Velo server");
+			throw new TesterError(0, "Couldn't reach the QRX_ server");
 		} catch (InterruptedException e) {
 			Thread.currentThread().interrupt();
 			throw new TesterError(0, "Interrupted");

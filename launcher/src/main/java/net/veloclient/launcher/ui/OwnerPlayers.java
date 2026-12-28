@@ -34,8 +34,8 @@ import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.Executors;
 
 /**
- * Owner panel, Players tab: type a name, see everything about that player - coins, Velo+ (and for how
- * long), every cosmetic they own with a preview - and manage it in place: coin buttons, Velo+ days,
+ * Owner panel, Players tab: type a name, see everything about that player - coins, QRX_+ (and for how
+ * long), every cosmetic they own with a preview - and manage it in place: coin buttons, QRX_+ days,
  * a remove button on each cosmetic. A bulk giveaway (several names at once) stays below, collapsed.
  */
 final class OwnerPlayers {
@@ -145,7 +145,7 @@ final class OwnerPlayers {
 
 		FlowPane tiles = new FlowPane(12, 12,
 				stat("Coins", String.format(Locale.ROOT, "%,d", balance), "balance"),
-				plusUntil > 7258118400000L ? stat("Velo+", "Forever", "never runs out") : stat("Velo+", plus ? remaining(plusUntil) : "Not subscribed", plus ? "until " + date(plusUntil) : "no membership"),
+				plusUntil > 7258118400000L ? stat("QRX_+", "Forever", "never runs out") : stat("QRX_+", plus ? remaining(plusUntil) : "Not subscribed", plus ? "until " + date(plusUntil) : "no membership"),
 				stat("Cosmetics", String.valueOf(owned.size()), owned.isEmpty() ? "owns nothing" : "owned"),
 				stat("Addons", addons ? "Access" : "No access", addons ? "given by the owner" : "invite only"));
 
@@ -214,37 +214,37 @@ final class OwnerPlayers {
 			try {
 				days = Integer.parseInt(custom.getText().replaceAll("[^0-9]", ""));
 			} catch (NumberFormatException ex) {
-				status.setText("Velo+: enter the number of days");
+				status.setText("QRX_+: enter the number of days");
 				return;
 			}
 			if (days <= 0) {
-				status.setText("Days must be more than 0 (use End Velo+ to remove it)");
+				status.setText("Days must be more than 0 (use End QRX_+ to remove it)");
 				return;
 			}
 			perform(() -> StoreApi.adminPlus(uuid, days), uuid, true);
 		});
-		Button end = new Button("End Velo+");
+		Button end = new Button("End QRX_+");
 		end.getStyleClass().add("danger-ghost-button");
 		end.setDisable(!plus);
 		end.setOnAction(e -> {
-			if (confirm("End Velo+?", "Their Velo+ membership ends right away.")) {
+			if (confirm("End QRX_+?", "Their QRX_+ membership ends right away.")) {
 				perform(() -> StoreApi.adminPlus(uuid, 0), uuid, true);
 			}
 		});
 		Button forever = new Button("Forever");
 		forever.getStyleClass().add("ghost-button");
 		forever.setOnAction(e -> {
-			if (confirm("Velo+ forever?", "Their membership never runs out (monthly coins included) until you end it.")) {
+			if (confirm("QRX_+ forever?", "Their membership never runs out (monthly coins included) until you end it.")) {
 				perform(() -> StoreApi.adminPlusForever(uuid), uuid, true);
 			}
 		});
 		HBox row = new HBox(8, custom, give, forever, end);
 		row.setAlignment(Pos.CENTER_LEFT);
-		return section("Velo+", new VBox(8, quick, row,
-				hint("Days add to what they have. Coins, badge and the Velo+ features switch on within a minute; the Discord role follows once linked.")));
+		return section("QRX_+", new VBox(8, quick, row,
+				hint("Days add to what they have. Coins, badge and the QRX_+ features switch on within a minute; the Discord role follows once linked.")));
 	}
 
-	/** The Addons are invite only: give or take away access (separate from Velo+). Nobody without it sees they exist. */
+	/** The Addons are invite only: give or take away access (separate from QRX_+). Nobody without it sees they exist. */
 	private Node addonsCard(String uuid, boolean addons) {
 		Button grant = new Button(addons ? "Take away access" : "Give access");
 		grant.getStyleClass().add(addons ? "danger-ghost-button" : "primary-button");
@@ -379,16 +379,16 @@ final class OwnerPlayers {
 			}
 		});
 		TextField days = new TextField();
-		days.setPromptText("Velo+ days");
+		days.setPromptText("QRX_+ days");
 		days.setPrefWidth(110);
-		Button plus = new Button("Give Velo+");
+		Button plus = new Button("Give QRX_+");
 		plus.getStyleClass().add("primary-button");
 		plus.setOnAction(e -> {
 			try {
 				int value = Integer.parseInt(days.getText().replaceAll("[^0-9]", ""));
 				each(targets, t -> StoreApi.adminPlus(t, value), output);
 			} catch (NumberFormatException ex) {
-				output.setText("Velo+: number of days");
+				output.setText("QRX_+: number of days");
 			}
 		});
 		FlowPane actions = new FlowPane(8, 8, amount, coins, item, give, giveAll, days, plus);

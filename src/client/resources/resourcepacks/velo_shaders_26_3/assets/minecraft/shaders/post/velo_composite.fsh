@@ -1,7 +1,7 @@
 #version 330
 #extension GL_ARB_separate_shader_objects : require
 
-// Velo Shaders, final grade: bloom, exposure with a soft highlight roll-off, contrast,
+// QRX_ Shaders, final grade: bloom, exposure with a soft highlight roll-off, contrast,
 // saturation, colour tint and vignette.
 
 #include <minecraft:globals.glsl>

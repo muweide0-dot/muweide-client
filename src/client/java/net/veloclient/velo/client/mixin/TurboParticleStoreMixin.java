@@ -5,7 +5,7 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 //?}
 
-/** Velo Turbo - GPU particles: lets {@code GpuParticles} read a layer's particle arrays. */
+/** QRX_ Turbo - GPU particles: lets {@code GpuParticles} read a layer's particle arrays. */
 //? if >=1.21.9 && <26.1 {
 @Mixin(targets = "net.minecraft.client.particle.BillboardParticleSubmittable$Vertices")
 public abstract class TurboParticleStoreMixin implements net.veloclient.velo.client.modules.performance.ParticleStore,

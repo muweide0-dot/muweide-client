@@ -1,5 +1,5 @@
 {
- "title": "Velo Client 1.6.1: New menus, more FPS",
+ "title": "QRX_ Client 1.6.1: New menus, more FPS",
  "summary": "A new server list and world selection, Vulkan on 1.21.11, a much cheaper custom skybox, less RAM and a long list of fixes.",
  "tag": "Update",
  "version": "1.6.1",
@@ -9,7 +9,7 @@
  "blocks": [
   {
    "type": "text",
-   "text": "**Velo Client 1.6.1** is mostly about what you told us after 1.6: more FPS, no more flickering menus - plus a new server list and a few things you asked for."
+   "text": "**QRX_ Client 1.6.1** is mostly about what you told us after 1.6: more FPS, no more flickering menus - plus a new server list and a few things you asked for."
   },
   {
    "type": "heading",
@@ -25,7 +25,7 @@
    "items": [
     "**Discover** partner servers, **star** your favourites, everything else under All servers",
     "The same look for **singleplayer worlds** (1.21.10+) and every dialog around them",
-    "Prefer Minecraft's own screens? R-Shift > Settings > **Velo screens**"
+    "Prefer Minecraft's own screens? R-Shift > Settings > **QRX_ screens**"
    ]
   },
   {
@@ -48,9 +48,9 @@
   {
    "type": "list",
    "items": [
-    "**Menu size** slider if the Velo menu is too small for you",
+    "**Menu size** slider if the QRX_ menu is too small for you",
     "If your bug report needs details, **we can ask you** right in the game or launcher",
-    "Velo+ Customize: a **Server list** tab"
+    "QRX_+ Customize: a **Server list** tab"
    ]
   },
   {
@@ -60,7 +60,7 @@
   {
    "type": "list",
    "items": [
-    "Stripes and flickering around Velo windows",
+    "Stripes and flickering around QRX_ windows",
     "Menu shaking, HUD and crosshair blinking, white toggles on the white theme",
     "Several crashes (VulkanMod, Anti Coords Leak, shutdown and more)",
     "Launcher: mod installs, locked files, safer account storage"

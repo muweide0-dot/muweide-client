@@ -54,7 +54,7 @@ final class PackStorageBuffers {
 		ByteBuffer zero = MemoryUtil.memCalloc((int) Math.min(Integer.MAX_VALUE - 16, (size + 15) & ~15L));
 		PackVulkan.STORAGE.set(Boolean.TRUE);
 		try {
-			return RenderSystem.getDevice().createBuffer(() -> "Velo shader pack bufferObject." + index,
+			return RenderSystem.getDevice().createBuffer(() -> "QRX_ shader pack bufferObject." + index,
 					GpuBuffer.USAGE_UNIFORM | GpuBuffer.USAGE_COPY_DST, zero);
 		} finally {
 			PackVulkan.STORAGE.remove();

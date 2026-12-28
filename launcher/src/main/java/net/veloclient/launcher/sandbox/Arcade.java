@@ -658,11 +658,11 @@ public final class Arcade extends StackPane {
 		return switch (game.id()) {
 			case "snake" -> "SNAKE";
 			case "blocks" -> "BLOCKFALL";
-			default -> "VELO WORLD";
+			default -> "QRX_ WORLD";
 		};
 	}
 
-	/** Velo World going through a gate: the pixel wave with the place's name, then {@code mid} moves the player. */
+	/** QRX_ World going through a gate: the pixel wave with the place's name, then {@code mid} moves the player. */
 	void travel(String title, Runnable mid) {
 		world.releaseAll();
 		audio.play("whoosh");
@@ -1040,7 +1040,7 @@ public final class Arcade extends StackPane {
 		HBox.setHgrow(music, Priority.ALWAYS);
 		HBox.setHgrow(sounds, Priority.ALWAYS);
 		buttons.add(volumes, 0, 2, 3, 1);
-		// Friendly fire only means something in a party game of Velo World.
+		// Friendly fire only means something in a party game of QRX_ World.
 		if (game == world && world.inParty()) {
 			Button ff = menuButton("Friendly fire: " + (world.friendlyFire ? "On" : "Off"), false, () -> {
 				world.setFriendlyFire(!world.friendlyFire);
@@ -1196,7 +1196,7 @@ public final class Arcade extends StackPane {
 		fade.play();
 	}
 
-	/** Opens the inventory (with its crafting list) - right-clicking a workbench or anvil in Velo World. */
+	/** Opens the inventory (with its crafting list) - right-clicking a workbench or anvil in QRX_ World. */
 	void openCrafting() {
 		if (inventoryLayer == null || !inventoryLayer.isVisible()) {
 			toggleInventory();

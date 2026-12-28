@@ -1,4 +1,4 @@
-// Thunderstrike - violet storm clouds and rain; forked lightning tears down behind the sharp Velo logo and lights the
+// Thunderstrike - violet storm clouds and rain; forked lightning tears down behind the sharp QRX_ logo and lights the
 // whole sky (and the logo's face) twice a loop.
 
 const vec3 GLOW = vec3(1.15, 0.38, 2.3);

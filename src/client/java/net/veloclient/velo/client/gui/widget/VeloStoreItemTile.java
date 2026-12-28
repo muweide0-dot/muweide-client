@@ -20,7 +20,7 @@ import net.veloclient.velo.client.theme.ThemeManager;
  * grid: the cape's live animated back-panel preview (same 10x16-at-(1,1)
  * template region {@link VeloCapeTile} crops, just computed proportionally
  * since the store's bundled art is higher-resolution than the 64x32
- * template), name, price in Velo Coins, and an "Owned" tag once bought.
+ * template), name, price in QRX_ Coins, and an "Owned" tag once bought.
  * Clicking anywhere opens the item's detail/purchase screen - there's no
  * equip/delete split here like the cape library has, buying happens on the
  * detail screen instead.

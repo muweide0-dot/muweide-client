@@ -9,7 +9,7 @@ import org.spongepowered.asm.mixin.injection.At;
 *///?}
 
 /**
- * Velo Turbo: no entity-outline work in frames without outlines. Vanilla treats "a player exists" as "show entity
+ * QRX_ Turbo: no entity-outline work in frames without outlines. Vanilla treats "a player exists" as "show entity
  * outlines", so every frame it clears the outline target (color and depth, full screen) in the middle of the main pass
  * and blends the whole target over the screen afterwards - two full-screen GPU operations for an empty texture, and
  * the clear also splits the main pass (no pass merging across it). The frame already knows whether anything was

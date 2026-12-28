@@ -12,11 +12,11 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 
 /**
- * Which of vanilla's screens Velo replaces with its own (Settings > Velo screens). Each one can be switched back to the
+ * Which of vanilla's screens QRX_ replaces with its own (Settings > QRX_ screens). Each one can be switched back to the
  * vanilla screen on its own; stored in {@code config/velo-screens.json}, which the launcher writes too (first-setup
- * choice "Velo or vanilla screens") - so it is re-read when it changes.
+ * choice "QRX_ or vanilla screens") - so it is re-read when it changes.
  *
- * <p>Until 1.6.0 these switches lived in {@code config/screens.json}, which is also the Velo+ Customize look: its
+ * <p>Until 1.6.0 these switches lived in {@code config/screens.json}, which is also the QRX_+ Customize look: its
  * {@code "title": {...}} object made the switches unreadable (so Title / Pause never stayed on Vanilla) and saving a
  * switch wiped the Customize look. The old values are taken over once.
  */
@@ -35,7 +35,7 @@ public final class VeloScreens {
 		boolean servers = true;
 		/** Singleplayer world selection. */
 		boolean worlds = true;
-		/** Add / edit server, direct connect, create / edit world, confirmations - Velo's look over vanilla's screens. */
+		/** Add / edit server, direct connect, create / edit world, confirmations - QRX_'s look over vanilla's screens. */
 		boolean dialogs = true;
 		/** The player chose (launcher first setup / one-time question) - no more asking. */
 		boolean chosen;
@@ -111,7 +111,7 @@ public final class VeloScreens {
 
 	private static synchronized void save() {
 		// a switch flipped in the game is the player's choice: without it the launcher's one-time question (or its
-		// silent default) still counted as unanswered and put every screen back to Velo's at the next start (VELO-258)
+		// silent default) still counted as unanswered and put every screen back to QRX_'s at the next start (QRX_-258)
 		data().chosen = true;
 		try {
 			Files.createDirectories(file().getParent());
@@ -140,7 +140,7 @@ public final class VeloScreens {
 		return data().resourcePacks;
 	}
 
-	/** Velo's title screen (buttons, background, logo) - off: Minecraft's own. */
+	/** QRX_'s title screen (buttons, background, logo) - off: Minecraft's own. */
 	public static boolean title() {
 		return data().title;
 	}
@@ -150,7 +150,7 @@ public final class VeloScreens {
 		save();
 	}
 
-	/** Velo's pause menu - off: Minecraft's own. */
+	/** QRX_'s pause menu - off: Minecraft's own. */
 	public static boolean pause() {
 		return data().pause;
 	}
@@ -180,7 +180,7 @@ public final class VeloScreens {
 		save();
 	}
 
-	/** Velo's server list (Discover / Favourites / All) - off: Minecraft's own. */
+	/** QRX_'s server list (Discover / Favourites / All) - off: Minecraft's own. */
 	public static boolean servers() {
 		return data().servers;
 	}
@@ -190,7 +190,7 @@ public final class VeloScreens {
 		save();
 	}
 
-	/** Velo's world selection - off: Minecraft's own. */
+	/** QRX_'s world selection - off: Minecraft's own. */
 	public static boolean worlds() {
 		return data().worlds;
 	}
@@ -200,7 +200,7 @@ public final class VeloScreens {
 		save();
 	}
 
-	/** Velo's look on add/edit server, direct connect, create/edit world and confirmations. */
+	/** QRX_'s look on add/edit server, direct connect, create/edit world and confirmations. */
 	public static boolean dialogs() {
 		return data().dialogs;
 	}
@@ -210,7 +210,7 @@ public final class VeloScreens {
 		save();
 	}
 
-	/** Every screen at once (the launcher's "Velo or vanilla" question). */
+	/** Every screen at once (the launcher's "QRX_ or vanilla" question). */
 	public static void setAll(boolean velo) {
 		Data d = data();
 		d.advancements = d.controls = d.statistics = d.resourcePacks = d.title = d.pause = d.servers = d.worlds = d.dialogs = velo;

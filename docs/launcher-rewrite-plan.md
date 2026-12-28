@@ -96,17 +96,17 @@ Phase 3 is by far the biggest. I would not give a date before Phase 1 shows how 
 | Speed claim | 3.5x faster start, +38% FPS vs modded Java | no numbers |
 | State | players still find differences | "expect missing features and bugs" |
 
-**What it would mean for Velo**
+**What it would mean for QRX_**
 
 - **None of our 158 modules would run.** They are Java mixins. Each would be rewritten.
 - **Server bans are an open risk.** A reimplemented client does not behave exactly like Java, and neither project says how anti-cheats treat it.
-- **Licensing:** GPL code inside our product would clash with the closed Velo+ addons. LGPL is workable but has duties.
-- **Legal:** both need the user to own the game, but Pomme says its code is ported line by line from the decompiled game. Get this checked before Velo, which takes money, distributes anything like it.
+- **Licensing:** GPL code inside our product would clash with the closed QRX_+ addons. LGPL is workable but has duties.
+- **Legal:** both need the user to own the game, but Pomme says its code is ported line by line from the decompiled game. Get this checked before QRX_, which takes money, distributes anything like it.
 - **Building our own** from scratch would take years of work that these projects have already started. Not recommended.
 
 **Recommended path**
 
-1. Phase H0 (about a day): run Horizon and Pomme on your PC with our benchmark harness against Velo Vulkan: FPS, 1% lows, memory, start to world.
+1. Phase H0 (about a day): run Horizon and Pomme on your PC with our benchmark harness against QRX_ Vulkan: FPS, 1% lows, memory, start to world.
 2. Only if the gain is large: offer one as an **experimental engine** profile that the launcher installs and starts as a separate program. No shared code, clearly labelled, off by default.
 3. Meanwhile keep improving the Java game, which is where our players are today:
    - own Vulkan renderer (1.21.11)

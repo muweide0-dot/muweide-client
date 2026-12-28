@@ -1,4 +1,4 @@
-//! Mirrors `Items`: every block and item of Velo World - ids, rules (hardness, tool tiers, damage, armor), crafting,
+//! Mirrors `Items`: every block and item of QRX_ World - ids, rules (hardness, tool tiers, damage, armor), crafting,
 //! and the 16x16 pixel art drawn in code. Ids 0-63 are blocks (placeable), 64+ are items. The RNG calls of every
 //! texture happen in the same order as in Java, so the textures are the same pixels.
 

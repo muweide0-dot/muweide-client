@@ -33,7 +33,7 @@ import java.util.concurrent.Executors;
 /**
  * The very first start, as a card over the window: welcome, sign in, bring your stuff from another client (only
  * when one was found), a friend's invite code, done. Every step can be skipped; a code entered before signing in
- * is kept and redeemed once the Velo server knows who you are.
+ * is kept and redeemed once the QRX_ server knows who you are.
  */
 public final class OnboardingView {
 
@@ -92,7 +92,7 @@ public final class OnboardingView {
 	}
 
 	private void open() {
-		Label brand = new Label("Velo Client");
+		Label brand = new Label("QRX_ Client");
 		brand.getStyleClass().add("t-heading");
 		ImageView logo = new ImageView(new Image(OnboardingView.class.getResourceAsStream("/net/veloclient/launcher/images/logo.png")));
 		logo.setFitWidth(26);
@@ -215,7 +215,7 @@ public final class OnboardingView {
 	private Node welcome() {
 		VBox features = new VBox(14,
 				feature("zap", "Fast out of the box", "Performance mods and a tuned profile, ready to play."),
-				feature("wings", "Cosmetics everyone sees", "Wings, cloaks and auras that show on every Velo player."),
+				feature("wings", "Cosmetics everyone sees", "Wings, cloaks and auras that show on every QRX_ player."),
 				feature("friends", "Play together", "Friends, parties and one-click joining."));
 		Button start = primary("Get started", () -> go(index + 1));
 		return page("WELCOME", "Let's get you set up", "Takes about a minute. You can skip anything.", features, footer(null, start));
@@ -238,7 +238,7 @@ public final class OnboardingView {
 			Button microsoft = new Button("Sign in with Microsoft", Icons.icon("user", 15, Color.WHITE));
 			microsoft.getStyleClass().addAll("primary-button", "button-lg");
 			microsoft.setOnAction(e -> host.signIn(() -> render(false)));
-			Label why = new Label("You need a Minecraft account to play. Signing in also turns on friends, cosmetics and Velo Coins.");
+			Label why = new Label("You need a Minecraft account to play. Signing in also turns on friends, cosmetics and QRX_ Coins.");
 			why.getStyleClass().add("t-body");
 			why.setWrapText(true);
 			body = new VBox(16, why, microsoft);
@@ -247,14 +247,14 @@ public final class OnboardingView {
 		return page("ACCOUNT", "Sign in", "Your Microsoft account, the same one the Minecraft Launcher uses.", body, footer(back(), next));
 	}
 
-	/** Velo's menus or Minecraft's (title, pause, server list, worlds and the dialogs around them). */
+	/** QRX_'s menus or Minecraft's (title, pause, server list, worlds and the dialogs around them). */
 	private Node screensStep() {
 		Node cards = ScreenStyleChoice.cards(velo -> {
 		});
-		Label later = new Label("You can switch any time in the game: R-Shift > Settings > Velo screens.");
+		Label later = new Label("You can switch any time in the game: R-Shift > Settings > QRX_ screens.");
 		later.getStyleClass().add("t-muted");
 		later.setWrapText(true);
-		return page("MENUS", "Velo menus or Minecraft's?", "How the title screen, server list, worlds and pause menu look in the game.",
+		return page("MENUS", "QRX_ menus or Minecraft's?", "How the title screen, server list, worlds and pause menu look in the game.",
 				new VBox(14, cards, later), footer(back(), primary("Continue", () -> {
 					if (!ScreenStyleChoice.chosen()) {
 						ScreenStyleChoice.save(true);
@@ -263,14 +263,14 @@ public final class OnboardingView {
 				})));
 	}
 
-	/** Glass or Classic for Velo's own in-game menus (R-Shift, Edit HUD, module settings): two real renders side by side. */
+	/** Glass or Classic for QRX_'s own in-game menus (R-Shift, Edit HUD, module settings): two real renders side by side. */
 	private Node lookStep() {
 		Node cards = MenuThemeChoice.cards(classic -> {
 		});
 		Label later = new Label("Same menus and buttons, only the style differs. Switch any time in the game: R-Shift > Settings > Menu look.");
 		later.getStyleClass().add("t-muted");
 		later.setWrapText(true);
-		return page("MENU LOOK", "Glass or Classic?", "How Velo's R-Shift menu and its windows look in the game.",
+		return page("MENU LOOK", "Glass or Classic?", "How QRX_'s R-Shift menu and its windows look in the game.",
 				new VBox(14, cards, later), footer(back(), primary("Continue", () -> {
 					if (!MenuThemeChoice.chosen()) {
 						MenuThemeChoice.save(false);
@@ -344,7 +344,7 @@ public final class OnboardingView {
 			}, Executors.newVirtualThreadPerTaskExecutor()).thenAccept(error -> Platform.runLater(() -> {
 				if (error == null || error.isEmpty()) {
 					codeNote = error == null ? "Code saved. Your " + 300 + " coins arrive after 2 hours of play."
-							: "Saved. It's applied once the Velo server is reachable.";
+							: "Saved. It's applied once the QRX_ server is reachable.";
 					go(index + 1);
 				} else {
 					use.disableProperty().bind(field.textProperty().isEmpty());
@@ -354,7 +354,7 @@ public final class OnboardingView {
 		};
 		use.setOnAction(e -> redeem.run());
 		field.setOnAction(e -> redeem.run());
-		Label how = new Label("A friend invited you? Enter their code and you both get Velo Coins once you've played 2 hours.");
+		Label how = new Label("A friend invited you? Enter their code and you both get QRX_ Coins once you've played 2 hours.");
 		how.getStyleClass().add("t-body");
 		how.setWrapText(true);
 		HBox form = new HBox(8, field, use);
@@ -376,7 +376,7 @@ public final class OnboardingView {
 		if (codeNote != null) {
 			list.getChildren().add(summary(true, codeNote));
 		}
-		list.getChildren().add(summary(true, "Your Velo Client profile is ready on the newest version"));
+		list.getChildren().add(summary(true, "Your QRX_ Client profile is ready on the newest version"));
 		Button play = primary(importChosen ? "Continue to import" : "Start playing", this::close);
 		return page("READY", "You're all set", "Press Play at the bottom whenever you're ready.", list, footer(null, play));
 	}

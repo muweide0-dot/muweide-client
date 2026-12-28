@@ -78,7 +78,7 @@ void main() {
 
     texCoord0 = UV0;
 
-    // Velo Shaders: the raw colour, real normal and light level for its own light model; GUI previews (an
+    // QRX_ Shaders: the raw colour, real normal and light level for its own light model; GUI previews (an
     // orthographic projection) stay vanilla.
     veloColor = Color;
     veloNormal = Normal;

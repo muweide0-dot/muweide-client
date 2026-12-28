@@ -13,7 +13,7 @@ import java.util.Map;
 import java.util.TreeMap;
 
 /**
- * Velo Rewind's edits of one recording (plain Java, saved next to it as {@code <name>.vrewind.json}): its clips - each a
+ * QRX_ Rewind's edits of one recording (plain Java, saved next to it as {@code <name>.vrewind.json}): its clips - each a
  * stretch of one recorded segment with its own timeline - and per clip the tracks: a value for the whole clip and/or
  * keyframes (tick -> value, interpolation, label) for parts of it. Properties are the things a track can drive: the camera
  * (x, y, z, yaw, pitch, roll, FOV), playback speed, time of day, rain, thunder, fog.

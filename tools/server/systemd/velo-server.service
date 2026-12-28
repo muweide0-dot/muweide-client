@@ -1,5 +1,5 @@
 [Unit]
-Description=Velo Client server (API for the game, the launcher and velo-client.com)
+Description=QRX_ Client server (API for the game, the launcher and qrx.invalid)
 After=network-online.target
 Wants=network-online.target
 

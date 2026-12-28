@@ -1,7 +1,7 @@
 package net.veloclient.velo.devbuild.rewind;
 
 /**
- * Velo Rewind playback (26.2+): the game joins the recording like a server. A {@code Connection} on a Netty
+ * QRX_ Rewind playback (26.2+): the game joins the recording like a server. A {@code Connection} on a Netty
  * EmbeddedChannel (in-memory pipeline, like singleplayer) gets the login handshake's end, the recording's configuration
  * (registries, tags), the segment's snapshot and then the recorded packets tick by tick - handled on the game thread
  * right away. The viewer is a spectator camera; the recorded player keeps its own entity (its id and UUID are kept apart
@@ -47,7 +47,7 @@ import net.minecraft.world.GameMode;
 
 final class RewindPlayer {
 
-	private static final org.slf4j.Logger LOG = org.slf4j.LoggerFactory.getLogger("Velo Rewind");
+	private static final org.slf4j.Logger LOG = org.slf4j.LoggerFactory.getLogger("QRX_ Rewind");
 	// The camera's entity id - far from anything a server hands out.
 	private static final int CAMERA_ID = 2_000_000_007;
 	// What a replay must not do to the viewer: move / kill / inventory the camera, change its mode, open screens.
@@ -224,7 +224,7 @@ final class RewindPlayer {
 				}
 			}
 		} catch (Exception e) {
-			LOG.warn("Velo Rewind: couldn't scan the players of {}", file.getFileName(), e);
+			LOG.warn("QRX_ Rewind: couldn't scan the players of {}", file.getFileName(), e);
 		}
 		for (Object[] row : out.values()) {
 			row[1] = names.getOrDefault((UUID) row[0], ((UUID) row[0]).equals(self) ? "(you)" : null);
@@ -345,11 +345,11 @@ final class RewindPlayer {
 			p.connect(0);
 			RewindSound.open(file);
 		} catch (Exception e) {
-			LOG.warn("Velo Rewind couldn't open {}", file, e);
+			LOG.warn("QRX_ Rewind couldn't open {}", file, e);
 			current = null;
 			net.minecraft.client.toast.SystemToast.add(mc.getToastManager(),
 					net.minecraft.client.toast.SystemToast.Type.PERIODIC_NOTIFICATION,
-					net.minecraft.text.Text.literal("Velo Rewind"), net.minecraft.text.Text.literal("Couldn't open: " + e.getMessage()));
+					net.minecraft.text.Text.literal("QRX_ Rewind"), net.minecraft.text.Text.literal("Couldn't open: " + e.getMessage()));
 		}
 	}
 
@@ -410,7 +410,7 @@ final class RewindPlayer {
 			deliver(new PlayerPositionLookS2CPacket(CAMERA_ID, new EntityPosition(cameraAt.add(0, 1.5, 2.5), Vec3d.ZERO, 180f, 20f), Set.of()));
 		}
 		applyRate();
-		LOG.info("Velo Rewind: playing {} from tick {} of {}", file.getFileName(), tick, totalTicks);
+		LOG.info("QRX_ Rewind: playing {} from tick {} of {}", file.getFileName(), tick, totalTicks);
 	}
 
 	private static java.lang.reflect.Field pendingField;
@@ -424,7 +424,7 @@ final class RewindPlayer {
 			}
 			pendingField.set(mc, c);
 		} catch (ReflectiveOperationException e) {
-			LOG.warn("Velo Rewind: no pending connection", e);
+			LOG.warn("QRX_ Rewind: no pending connection", e);
 		}
 	}
 
@@ -446,7 +446,7 @@ final class RewindPlayer {
 				mc.interactionManager.setGameMode(GameMode.SPECTATOR);
 			}
 		} catch (Exception e) {
-			LOG.warn("Velo Rewind: couldn't make the camera a spectator", e);
+			LOG.warn("QRX_ Rewind: couldn't make the camera a spectator", e);
 		}
 	}
 
@@ -531,7 +531,7 @@ final class RewindPlayer {
 		}
 		if (testTicks == 200) {
 			shot(mc, "rewind-play-1.png");
-			LOG.info("Velo Rewind test: tick {} / {}, entities {}", p.position(), p.totalTicks(), mc.world.getRegularEntityCount());
+			LOG.info("QRX_ Rewind test: tick {} / {}, entities {}", p.position(), p.totalTicks(), mc.world.getRegularEntityCount());
 		}
 		if (testTicks == 205) {
 			shot(mc, "rewind-play-viewport.png"); // opens in the viewport: bar + keys
@@ -542,7 +542,7 @@ final class RewindPlayer {
 		}
 		if (testTicks == 240) {
 			shot(mc, "rewind-play-seek.png");
-			LOG.info("Velo Rewind test after soft seek: clip tick {}, level still {}", p.clipPosition(), mc.world != null);
+			LOG.info("QRX_ Rewind test after soft seek: clip tick {}, level still {}", p.clipPosition(), mc.world != null);
 		}
 		if (testTicks == 250) {
 			mc.setScreen(null);
@@ -553,21 +553,21 @@ final class RewindPlayer {
 		if (testTicks == 300 && !Boolean.getBoolean("velo.rewindBarDebug")) {
 			// the test never records the speakers
 			RewindExport.audioMode = RewindExport.AUDIO_MODES.get("voice".equals(System.getProperty("velo.rewindTestAudio")) ? 1 : 2);
-			LOG.info("Velo Rewind test: viewer spectator {}, audio {}", mc.player.isSpectator(), RewindSound.status());
+			LOG.info("QRX_ Rewind test: viewer spectator {}, audio {}", mc.player.isSpectator(), RewindSound.status());
 			// like a player: open the editor, its export window, press Start
 			testEditor = new RewindEditorScreen();
 			mc.setScreen(testEditor);
 			testEditor.testOpenExport();
 		}
 		if (testTicks == 304 && testEditor != null) {
-			LOG.info("Velo Rewind test: Start pressed {}", testEditor.testPress("Start"));
+			LOG.info("QRX_ Rewind test: Start pressed {}", testEditor.testPress("Start"));
 		}
 		if (testTicks == 320) {
 			shot(mc, "rewind-export-progress.png");
 		}
 		if (testTicks > 300 && (RewindExport.state == RewindExport.State.DONE || RewindExport.state == RewindExport.State.FAILED) && exportShot == 0) {
 			exportShot = testTicks;
-			LOG.info("Velo Rewind test export: {} {} -> {}", RewindExport.state, RewindExport.message, RewindExport.output);
+			LOG.info("QRX_ Rewind test export: {} {} -> {}", RewindExport.state, RewindExport.message, RewindExport.output);
 		}
 		if (exportShot > 0 && testTicks == exportShot + 20) {
 			shot(mc, "rewind-play-export.png");
@@ -586,7 +586,7 @@ final class RewindPlayer {
 	}
 
 	private static void shot(MinecraftClient mc, String name) {
-		net.minecraft.client.util.ScreenshotRecorder.saveScreenshot(mc.runDirectory, name, mc.getFramebuffer(), 1, msg -> LOG.info("Velo Rewind test shot {}", name));
+		net.minecraft.client.util.ScreenshotRecorder.saveScreenshot(mc.runDirectory, name, mc.getFramebuffer(), 1, msg -> LOG.info("QRX_ Rewind test shot {}", name));
 	}
 
 	// ---- per game tick ----
@@ -604,11 +604,11 @@ final class RewindPlayer {
 		}
 		if (mc.world == null && p.loadWait++ > 1200) {
 			// never got into its world: back to the library with a message instead of a black screen
-			LOG.warn("Velo Rewind: {} didn't load in 60 s", p.file.getFileName());
+			LOG.warn("QRX_ Rewind: {} didn't load in 60 s", p.file.getFileName());
 			exit();
 			net.minecraft.client.toast.SystemToast.add(mc.getToastManager(),
 					net.minecraft.client.toast.SystemToast.Type.PERIODIC_NOTIFICATION,
-					net.minecraft.text.Text.literal("Velo Rewind"), net.minecraft.text.Text.literal("The replay didn't load"));
+					net.minecraft.text.Text.literal("QRX_ Rewind"), net.minecraft.text.Text.literal("The replay didn't load"));
 			return;
 		}
 		if (mc.player != null && mc.world != null) {
@@ -675,7 +675,7 @@ final class RewindPlayer {
 				}
 			}
 		} catch (Exception e) {
-			LOG.warn("Velo Rewind playback failed", e);
+			LOG.warn("QRX_ Rewind playback failed", e);
 			ended = true;
 		}
 	}
@@ -776,7 +776,7 @@ final class RewindPlayer {
 		Screen screen = mc.currentScreen;
 		close();
 		if (mc.world != null) {
-			mc.disconnect(new net.minecraft.client.gui.screen.MessageScreen(net.minecraft.text.Text.literal("Velo Rewind")), false);
+			mc.disconnect(new net.minecraft.client.gui.screen.MessageScreen(net.minecraft.text.Text.literal("QRX_ Rewind")), false);
 		}
 		open(file, null);
 		if (screen != null && mc.world != null) {
@@ -824,7 +824,7 @@ final class RewindPlayer {
 				reconnect(segIndex, target);
 			}
 		} catch (Exception e) {
-			LOG.warn("Velo Rewind seek failed", e);
+			LOG.warn("QRX_ Rewind seek failed", e);
 		}
 	}
 
@@ -834,10 +834,10 @@ final class RewindPlayer {
 		float yRot = mc.player != null ? mc.player.getYaw() : 0;
 		float xRot = mc.player != null ? mc.player.getPitch() : 0;
 		Screen screen = mc.currentScreen;
-		// leave the old world properly (a short "Velo Rewind" screen in between), then join the segment again
+		// leave the old world properly (a short "QRX_ Rewind" screen in between), then join the segment again
 		EmbeddedChannel oldChannel = channel;
 		connection = null;
-		mc.disconnect(new net.minecraft.client.gui.screen.MessageScreen(net.minecraft.text.Text.literal("Velo Rewind")), false);
+		mc.disconnect(new net.minecraft.client.gui.screen.MessageScreen(net.minecraft.text.Text.literal("QRX_ Rewind")), false);
 		oldChannel.finishAndReleaseAll();
 		connect(index);
 		if (target > tick) {
@@ -987,7 +987,7 @@ final class RewindPlayer {
 			channel.runPendingTasks();
 		} catch (Throwable t) {
 			if (FAILED.add(packet.getClass().getSimpleName())) {
-				LOG.warn("Velo Rewind: {} failed", packet.getClass().getSimpleName(), t);
+				LOG.warn("QRX_ Rewind: {} failed", packet.getClass().getSimpleName(), t);
 			}
 		}
 	}
@@ -1081,7 +1081,7 @@ import java.util.regex.Pattern;
 
 final class RewindPlayer {
 
-	private static final org.slf4j.Logger LOG = org.slf4j.LoggerFactory.getLogger("Velo Rewind");
+	private static final org.slf4j.Logger LOG = org.slf4j.LoggerFactory.getLogger("QRX_ Rewind");
 	// The camera's entity id - far from anything a server hands out.
 	private static final int CAMERA_ID = 2_000_000_007;
 	// What a replay must not do to the viewer: move / kill / inventory the camera, change its mode, open screens.
@@ -1258,7 +1258,7 @@ final class RewindPlayer {
 				}
 			}
 		} catch (Exception e) {
-			LOG.warn("Velo Rewind: couldn't scan the players of {}", file.getFileName(), e);
+			LOG.warn("QRX_ Rewind: couldn't scan the players of {}", file.getFileName(), e);
 		}
 		for (Object[] row : out.values()) {
 			row[1] = names.getOrDefault((UUID) row[0], ((UUID) row[0]).equals(self) ? "(you)" : null);
@@ -1379,11 +1379,11 @@ final class RewindPlayer {
 			p.connect(0);
 			RewindSound.open(file);
 		} catch (Exception e) {
-			LOG.warn("Velo Rewind couldn't open {}", file, e);
+			LOG.warn("QRX_ Rewind couldn't open {}", file, e);
 			current = null;
 			net.minecraft.client.gui.components.toasts.SystemToast.add(RewindCompat.toasts(mc),
 					net.minecraft.client.gui.components.toasts.SystemToast.SystemToastId.PERIODIC_NOTIFICATION,
-					net.minecraft.network.chat.Component.literal("Velo Rewind"), net.minecraft.network.chat.Component.literal("Couldn't open: " + e.getMessage()));
+					net.minecraft.network.chat.Component.literal("QRX_ Rewind"), net.minecraft.network.chat.Component.literal("Couldn't open: " + e.getMessage()));
 		}
 	}
 
@@ -1444,7 +1444,7 @@ final class RewindPlayer {
 			deliver(new ClientboundPlayerPositionPacket(CAMERA_ID, new PositionMoveRotation(cameraAt.add(0, 1.5, 2.5), Vec3.ZERO, 180f, 20f), Set.of()));
 		}
 		applyRate();
-		LOG.info("Velo Rewind: playing {} from tick {} of {}", file.getFileName(), tick, totalTicks);
+		LOG.info("QRX_ Rewind: playing {} from tick {} of {}", file.getFileName(), tick, totalTicks);
 	}
 
 	private static java.lang.reflect.Field pendingField;
@@ -1458,7 +1458,7 @@ final class RewindPlayer {
 			}
 			pendingField.set(mc, c);
 		} catch (ReflectiveOperationException e) {
-			LOG.warn("Velo Rewind: no pending connection", e);
+			LOG.warn("QRX_ Rewind: no pending connection", e);
 		}
 	}
 
@@ -1480,7 +1480,7 @@ final class RewindPlayer {
 				mc.gameMode.setLocalMode(GameType.SPECTATOR);
 			}
 		} catch (Exception e) {
-			LOG.warn("Velo Rewind: couldn't make the camera a spectator", e);
+			LOG.warn("QRX_ Rewind: couldn't make the camera a spectator", e);
 		}
 	}
 
@@ -1565,7 +1565,7 @@ final class RewindPlayer {
 		}
 		if (testTicks == 200) {
 			shot(mc, "rewind-play-1.png");
-			LOG.info("Velo Rewind test: tick {} / {}, entities {}", p.position(), p.totalTicks(), mc.level.getEntityCount());
+			LOG.info("QRX_ Rewind test: tick {} / {}, entities {}", p.position(), p.totalTicks(), mc.level.getEntityCount());
 		}
 		if (testTicks == 205) {
 			shot(mc, "rewind-play-viewport.png"); // opens in the viewport: bar + keys
@@ -1576,7 +1576,7 @@ final class RewindPlayer {
 		}
 		if (testTicks == 240) {
 			shot(mc, "rewind-play-seek.png");
-			LOG.info("Velo Rewind test after soft seek: clip tick {}, level still {}", p.clipPosition(), mc.level != null);
+			LOG.info("QRX_ Rewind test after soft seek: clip tick {}, level still {}", p.clipPosition(), mc.level != null);
 		}
 		if (testTicks == 250) {
 			mc.setScreen(null);
@@ -1587,21 +1587,21 @@ final class RewindPlayer {
 		if (testTicks == 300 && !Boolean.getBoolean("velo.rewindBarDebug")) {
 			// the test never records the speakers
 			RewindExport.audioMode = RewindExport.AUDIO_MODES.get("voice".equals(System.getProperty("velo.rewindTestAudio")) ? 1 : 2);
-			LOG.info("Velo Rewind test: viewer spectator {}, audio {}", mc.player.isSpectator(), RewindSound.status());
+			LOG.info("QRX_ Rewind test: viewer spectator {}, audio {}", mc.player.isSpectator(), RewindSound.status());
 			// like a player: open the editor, its export window, press Start
 			testEditor = new RewindEditorScreen();
 			mc.setScreen(testEditor);
 			testEditor.testOpenExport();
 		}
 		if (testTicks == 304 && testEditor != null) {
-			LOG.info("Velo Rewind test: Start pressed {}", testEditor.testPress("Start"));
+			LOG.info("QRX_ Rewind test: Start pressed {}", testEditor.testPress("Start"));
 		}
 		if (testTicks == 320) {
 			shot(mc, "rewind-export-progress.png");
 		}
 		if (testTicks > 300 && (RewindExport.state == RewindExport.State.DONE || RewindExport.state == RewindExport.State.FAILED) && exportShot == 0) {
 			exportShot = testTicks;
-			LOG.info("Velo Rewind test export: {} {} -> {}", RewindExport.state, RewindExport.message, RewindExport.output);
+			LOG.info("QRX_ Rewind test export: {} {} -> {}", RewindExport.state, RewindExport.message, RewindExport.output);
 		}
 		if (exportShot > 0 && testTicks == exportShot + 20) {
 			shot(mc, "rewind-play-export.png");
@@ -1620,7 +1620,7 @@ final class RewindPlayer {
 	}
 
 	private static void shot(Minecraft mc, String name) {
-		net.minecraft.client.Screenshot.grab(mc.gameDirectory, name, RewindCompat.renderTarget(mc), 1, msg -> LOG.info("Velo Rewind test shot {}", name));
+		net.minecraft.client.Screenshot.grab(mc.gameDirectory, name, RewindCompat.renderTarget(mc), 1, msg -> LOG.info("QRX_ Rewind test shot {}", name));
 	}
 
 	// ---- per game tick ----
@@ -1638,11 +1638,11 @@ final class RewindPlayer {
 		}
 		if (mc.level == null && p.loadWait++ > 1200) {
 			// never got into its world: back to the library with a message instead of a black screen
-			LOG.warn("Velo Rewind: {} didn't load in 60 s", p.file.getFileName());
+			LOG.warn("QRX_ Rewind: {} didn't load in 60 s", p.file.getFileName());
 			exit();
 			net.minecraft.client.gui.components.toasts.SystemToast.add(RewindCompat.toasts(mc),
 					net.minecraft.client.gui.components.toasts.SystemToast.SystemToastId.PERIODIC_NOTIFICATION,
-					net.minecraft.network.chat.Component.literal("Velo Rewind"), net.minecraft.network.chat.Component.literal("The replay didn't load"));
+					net.minecraft.network.chat.Component.literal("QRX_ Rewind"), net.minecraft.network.chat.Component.literal("The replay didn't load"));
 			return;
 		}
 		if (mc.player != null && mc.level != null) {
@@ -1709,7 +1709,7 @@ final class RewindPlayer {
 				}
 			}
 		} catch (Exception e) {
-			LOG.warn("Velo Rewind playback failed", e);
+			LOG.warn("QRX_ Rewind playback failed", e);
 			ended = true;
 		}
 	}
@@ -1810,7 +1810,7 @@ final class RewindPlayer {
 		Screen screen = RewindCompat.screen(mc);
 		close();
 		if (mc.level != null) {
-			mc.disconnect(new net.minecraft.client.gui.screens.GenericMessageScreen(net.minecraft.network.chat.Component.literal("Velo Rewind")), false);
+			mc.disconnect(new net.minecraft.client.gui.screens.GenericMessageScreen(net.minecraft.network.chat.Component.literal("QRX_ Rewind")), false);
 		}
 		open(file, null);
 		if (screen != null && mc.level != null) {
@@ -1858,7 +1858,7 @@ final class RewindPlayer {
 				reconnect(segIndex, target);
 			}
 		} catch (Exception e) {
-			LOG.warn("Velo Rewind seek failed", e);
+			LOG.warn("QRX_ Rewind seek failed", e);
 		}
 	}
 
@@ -1868,10 +1868,10 @@ final class RewindPlayer {
 		float yRot = mc.player != null ? mc.player.getYRot() : 0;
 		float xRot = mc.player != null ? mc.player.getXRot() : 0;
 		Screen screen = RewindCompat.screen(mc);
-		// leave the old world properly (a short "Velo Rewind" screen in between), then join the segment again
+		// leave the old world properly (a short "QRX_ Rewind" screen in between), then join the segment again
 		EmbeddedChannel oldChannel = channel;
 		connection = null;
-		mc.disconnect(new net.minecraft.client.gui.screens.GenericMessageScreen(net.minecraft.network.chat.Component.literal("Velo Rewind")), false);
+		mc.disconnect(new net.minecraft.client.gui.screens.GenericMessageScreen(net.minecraft.network.chat.Component.literal("QRX_ Rewind")), false);
 		oldChannel.finishAndReleaseAll();
 		connect(index);
 		if (target > tick) {
@@ -2020,7 +2020,7 @@ final class RewindPlayer {
 			channel.runPendingTasks();
 		} catch (Throwable t) {
 			if (FAILED.add(packet.getClass().getSimpleName())) {
-				LOG.warn("Velo Rewind: {} failed", packet.getClass().getSimpleName(), t);
+				LOG.warn("QRX_ Rewind: {} failed", packet.getClass().getSimpleName(), t);
 			}
 		}
 	}

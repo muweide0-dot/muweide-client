@@ -10,7 +10,7 @@ import org.spongepowered.asm.mixin.injection.At;
 *///?}
 
 /**
- * Velo Turbo - particle extract reuse: every visible particle, every frame, allocated a fresh rotation quaternion (only
+ * QRX_ Turbo - particle extract reuse: every visible particle, every frame, allocated a fresh rotation quaternion (only
  * its four floats are handed on, nothing keeps it) - a render-thread scratch is reused instead. Off with -Dvelo.particleReuse=false.
  * NOT LISTED in the mixin config since 2026-12-07: the wrap around the constructor costs more than the allocation it saves
  * (26.3 crowd + particle storm, 3 interleaved runs with and without the mixin: 299 vs 290 FPS standing without it).
@@ -22,7 +22,7 @@ public abstract class TurboParticleReuseMixin {
 	@Unique
 	private static final boolean ON = !"false".equals(System.getProperty("velo.particleReuse"));
 	@Unique
-	private static final Quaternionf VELO$SCRATCH = new Quaternionf();
+	private static final Quaternionf QRX_$SCRATCH = new Quaternionf();
 
 	// WrapOperation (chains with other mods): off or off the render thread, original makes the fresh one
 	@WrapOperation(method = "extract", at = @At(value = "NEW", target = "()Lorg/joml/Quaternionf;"), require = 0)
@@ -31,7 +31,7 @@ public abstract class TurboParticleReuseMixin {
 		if (!ON || !com.mojang.blaze3d.systems.RenderSystem.isOnRenderThread()) {
 			return original.call();
 		}
-		return VELO$SCRATCH.identity();
+		return QRX_$SCRATCH.identity();
 	}
 }
 *///?} else {

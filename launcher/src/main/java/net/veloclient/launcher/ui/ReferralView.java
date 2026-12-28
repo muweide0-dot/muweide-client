@@ -30,7 +30,7 @@ import java.util.concurrent.Executors;
  */
 public final class ReferralView {
 
-	public static final String SITE = "https://velo-client.com";
+	public static final String SITE = "https://qrx.invalid";
 
 	private ReferralView() {
 	}
@@ -104,8 +104,8 @@ public final class ReferralView {
 		Button share = new Button("Copy invite message", Icons.icon("share", 14, Color.WHITE));
 		share.getStyleClass().add("ghost-button");
 		share.setOnAction(e -> {
-			copyText("Play with me on Velo Client! Enter my code " + code + " in the launcher and you get " + friendCoins
-					+ " Velo Coins: " + SITE);
+			copyText("Play with me on QRX_ Client! Enter my code " + code + " in the launcher and you get " + friendCoins
+					+ " QRX_ Coins: " + SITE);
 			Toasts.show(share, "Invite message copied - paste it anywhere");
 		});
 		HBox codeRow = new HBox(12, codeBox, copy, share);

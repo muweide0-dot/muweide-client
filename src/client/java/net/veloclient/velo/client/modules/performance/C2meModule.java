@@ -12,13 +12,13 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 
 /**
- * C2ME (Experimental): asks the Velo launcher to add the C2ME mod, which generates, loads and saves chunks on every CPU
+ * C2ME (Experimental): asks the QRX_ launcher to add the C2ME mod, which generates, loads and saves chunks on every CPU
  * core - singleplayer and LAN worlds load and explore much faster on many-core CPUs. It does nothing on multiplayer
  * servers (the server makes the chunks there).
  *
  * <p>A game can't add a mod to itself while it runs, so this only writes {@code config/velo-client/experimental-mods.properties};
  * the launcher reads it before the next start and installs C2ME (or removes the copy it installed). Opt-in because it
- * was never measured next to Velo and is marked experimental upstream - see PerformanceModsInstaller.
+ * was never measured next to QRX_ and is marked experimental upstream - see PerformanceModsInstaller.
  */
 public final class C2meModule extends AbstractModule {
 
@@ -26,7 +26,7 @@ public final class C2meModule extends AbstractModule {
 
 	public C2meModule() {
 		super("c2me", "C2ME (Experimental)",
-				"Faster world generation and loading in singleplayer on every CPU core. Applies on your next start from the Velo launcher.",
+				"Faster world generation and loading in singleplayer on every CPU core. Applies on your next start from the QRX_ launcher.",
 				ModuleCategory.PERFORMANCE, SafetyTag.ALWAYS_SAFE, false);
 	}
 
@@ -61,7 +61,7 @@ public final class C2meModule extends AbstractModule {
 			props.setProperty(key, String.valueOf(wanted));
 			Files.createDirectories(file.getParent());
 			try (var out = Files.newBufferedWriter(file, StandardCharsets.UTF_8)) {
-				props.store(out, "Written by Velo Client - read by the Velo launcher before the game starts");
+				props.store(out, "Written by QRX_ Client - read by the QRX_ launcher before the game starts");
 			}
 		} catch (IOException e) {
 			VeloClient.LOGGER.warn("Couldn't save the {} choice", key, e);

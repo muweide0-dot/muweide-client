@@ -5,7 +5,7 @@ import net.minecraft.client.entity.living.player.ClientPlayerEntity;
 import net.minecraft.resource.Identifier;
 import net.veloclient.legacy.net.VeloUsers;
 
-/** Which Velo cloak a player shows: your own equipped one, or what another Velo user published. */
+/** Which QRX_ cloak a player shows: your own equipped one, or what another QRX_ user published. */
 public final class Capes {
 
 	private Capes() {

@@ -68,7 +68,7 @@ public final class ProfilesPanels {
 		Label status = new Label("");
 		status.getStyleClass().add("home-card-empty");
 		box.getChildren().addAll(grid, status);
-		Label foot = new Label("Each modpack becomes its own profile with Velo on top.");
+		Label foot = new Label("Each modpack becomes its own profile with QRX_ on top.");
 		foot.getStyleClass().add("home-card-empty");
 		box.getChildren().add(foot);
 		Consumer<String> load = query -> {

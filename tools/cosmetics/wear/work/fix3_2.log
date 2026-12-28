@@ -59,7 +59,7 @@ Fra:1 Mem:58.68M (Peak 58.68M) | Time:00:00.02 | Mem:1.44M, Peak:1.44M | Scene, 
 Fra:1 Mem:66.86M (Peak 66.86M) | Time:00:00.08 | Remaining:00:03.83 | Mem:9.47M, Peak:9.47M | Scene, ViewLayer | Sample 1/64
 Fra:1 Mem:70.23M (Peak 75.30M) | Time:00:03.43 | Mem:9.47M, Peak:9.47M | Scene, ViewLayer | Sample 64/64
 Fra:1 Mem:70.23M (Peak 75.30M) | Time:00:03.43 | Mem:9.47M, Peak:9.47M | Scene, ViewLayer | Finished
-Saved: '/home/daviseib/Dokumente/VSCode/Velo Client/server/cosmetics-seed/wear/diver_watch_preview.png'
+Saved: '/home/daviseib/Dokumente/VSCode/QRX_ Client/server/cosmetics-seed/wear/diver_watch_preview.png'
 Time: 00:03.69 (Saving: 00:00.25)
 
 Fra:1 Mem:77.01M (Peak 77.01M) | Time:00:03.89 | Mem:0.00M, Peak:0.00M | Scene | Synchronizing object | gold_watch
@@ -123,7 +123,7 @@ Fra:1 Mem:58.60M (Peak 58.60M) | Time:00:00.00 | Mem:1.44M, Peak:1.44M | Scene, 
 Fra:1 Mem:66.78M (Peak 66.78M) | Time:00:00.09 | Remaining:00:05.50 | Mem:9.47M, Peak:9.47M | Scene, ViewLayer | Sample 1/64
 Fra:1 Mem:70.16M (Peak 75.22M) | Time:00:03.80 | Mem:9.47M, Peak:9.47M | Scene, ViewLayer | Sample 64/64
 Fra:1 Mem:70.16M (Peak 75.22M) | Time:00:03.80 | Mem:9.47M, Peak:9.47M | Scene, ViewLayer | Finished
-Saved: '/home/daviseib/Dokumente/VSCode/Velo Client/server/cosmetics-seed/wear/gold_watch_preview.png'
+Saved: '/home/daviseib/Dokumente/VSCode/QRX_ Client/server/cosmetics-seed/wear/gold_watch_preview.png'
 Time: 00:03.82 (Saving: 00:00.01)
 
 Fra:1 Mem:76.66M (Peak 76.66M) | Time:00:04.04 | Mem:0.00M, Peak:0.00M | Scene | Synchronizing object | smartwatch
@@ -187,7 +187,7 @@ Fra:1 Mem:58.05M (Peak 58.05M) | Time:00:00.00 | Mem:1.26M, Peak:1.26M | Scene, 
 Fra:1 Mem:66.23M (Peak 66.23M) | Time:00:00.05 | Remaining:00:02.68 | Mem:9.28M, Peak:9.28M | Scene, ViewLayer | Sample 1/64
 Fra:1 Mem:69.61M (Peak 74.67M) | Time:00:02.84 | Mem:9.28M, Peak:9.28M | Scene, ViewLayer | Sample 64/64
 Fra:1 Mem:69.61M (Peak 74.67M) | Time:00:02.84 | Mem:9.28M, Peak:9.28M | Scene, ViewLayer | Finished
-Saved: '/home/daviseib/Dokumente/VSCode/Velo Client/server/cosmetics-seed/wear/smartwatch_preview.png'
+Saved: '/home/daviseib/Dokumente/VSCode/QRX_ Client/server/cosmetics-seed/wear/smartwatch_preview.png'
 Time: 00:02.85 (Saving: 00:00.01)
 
 

@@ -56,7 +56,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 //?}
 
 /**
- * Velo Shaders' swaying plants: Sodium writes one material per quad, but a grass blade's base has
+ * QRX_ Shaders' swaying plants: Sodium writes one material per quad, but a grass blade's base has
  * to stay put while its tip moves - so each vertex carries a sway code in its colour's alpha
  * (255 = rigid, 253 = leaves, 252 = plant tip, 251 = half height of a tall plant, 248 = light source, 247 = powered
  * redstone, 246 = glass), which the chunk shader decodes and resets to opaque. A few /255 of alpha is invisible.
@@ -336,6 +336,6 @@ public abstract class VeloFoliageSodiumMixin {
 //?} else {
 /*@Mixin(targets = "net.minecraft.client.Minecraft")
 public abstract class VeloFoliageSodiumMixin {
-	// Velo Shaders' swaying plants: 26.2 with Sodium only (VeloMixinPlugin skips it elsewhere).
+	// QRX_ Shaders' swaying plants: 26.2 with Sodium only (VeloMixinPlugin skips it elsewhere).
 }
 *///?}

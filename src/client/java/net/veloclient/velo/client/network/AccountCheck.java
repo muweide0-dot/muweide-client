@@ -6,7 +6,7 @@ import net.veloclient.velo.module.AccountGate;
 import java.util.UUID;
 
 /**
- * Velo Client needs a Minecraft account that owns the game. An offline ("cracked") session is recognisable without
+ * QRX_ Client needs a Minecraft account that owns the game. An offline ("cracked") session is recognisable without
  * asking anyone: its uuid is name-based (version 3, {@code OfflinePlayer:<name>}) and its token is a placeholder, while
  * a real Mojang/Microsoft account has a random (version 4) uuid and a long token. Checked at start and every few
  * seconds (the session fixer can switch accounts in game). Development runs are exempt.
@@ -28,11 +28,11 @@ public final class AccountCheck {
 	public static void evaluate() {
 		boolean offline = offlineSession();
 		if (AccountGate.set(offline) && offline) {
-			net.veloclient.velo.VeloClient.LOGGER.warn("Offline account: Velo Client's modules stay off. Sign in with the Microsoft account that owns Minecraft.");
+			net.veloclient.velo.VeloClient.LOGGER.warn("Offline account: QRX_ Client's modules stay off. Sign in with the Microsoft account that owns Minecraft.");
 		}
 		if (offline && !told && ticks > 400) {
 			told = true;
-			NotificationOverlay.show(new NotificationOverlay.Toast(null, null, "Velo Client is off",
+			NotificationOverlay.show(new NotificationOverlay.Toast(null, null, "QRX_ Client is off",
 					"Sign in with the Microsoft account that owns Minecraft to use it.", 9000, null, null, null));
 		}
 	}

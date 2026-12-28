@@ -1,8 +1,8 @@
 package net.veloclient.velo.client.util;
 
 /**
- * Velo Turbo (26.1+): a block model's cached Fabric mesh that is frozen once. Fabric API takes an immutable copy of a
- * render state's mesh for every draw; Velo's block model memo hands the same unchanging mesh to every block display of a
+ * QRX_ Turbo (26.1+): a block model's cached Fabric mesh that is frozen once. Fabric API takes an immutable copy of a
+ * render state's mesh for every draw; QRX_'s block model memo hands the same unchanging mesh to every block display of a
  * kind, so that copy was made hundreds of times a frame for nothing (5 % of all garbage on a spawn). Anything that
  * could change the mesh drops the frozen copy.
  */

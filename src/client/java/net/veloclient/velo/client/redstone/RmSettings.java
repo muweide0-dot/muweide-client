@@ -11,7 +11,7 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 
 /**
- * Redstone Mode's own settings ({@code config/redstone-mode.json}) - separate from Velo profiles
+ * Redstone Mode's own settings ({@code config/redstone-mode.json}) - separate from QRX_ profiles
  * and modules, since Redstone Mode is its own mode rather than a module. Edited from the
  * overlay's tool panel and menus; panel positions come from Edit HUD Layout while in the mode.
  */

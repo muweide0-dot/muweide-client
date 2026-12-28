@@ -1,11 +1,11 @@
-@everyone **VELO 1.6 IS OUT NOW** 💎
-https://velo-client.com/dl/media/velo-1-6-release.mp4
+@everyone **QRX_ 1.6 IS OUT NOW** 💎
+https://qrx.invalid/dl/media/velo-1-6-release.mp4
 
 **A whole new look - for the game and the launcher.**
 
 **🪟 New glass menus**
 • **R-Shift is a glass drawer**: it is the HUD editor too - drag, scale and click your HUD elements right there, then grow it into the full menu
-• Every Velo window, the **pause menu**, the emote wheel, Store, Locker and friends in the same glass design - the game stays sharp, only the panels are frosted
+• Every QRX_ window, the **pause menu**, the emote wheel, Store, Locker and friends in the same glass design - the game stays sharp, only the panels are frosted
 • **Theme**: accent colour, glass darkness, blur and roundness, live in every menu
 
 **🚀 New launcher**
@@ -15,8 +15,8 @@ https://velo-client.com/dl/media/velo-1-6-release.mp4
 
 **🏆 More**
 • **Tier Tagger**: PvPTiers and SubTiers above heads and in the tab list
-• **Velo Turbo**, **Rewind** and the **account switcher** on 1.21.11 too
+• **QRX_ Turbo**, **Rewind** and the **account switcher** on 1.21.11 too
 • **Faster HUD** and two Sodium options (Terrain Culling Window, Leaf Culling Depth)
-• Cloud Sync redesigned · Armor Bar follows extra hearts · 1,000 Velo Coins welcome gift for everyone, for good
+• Cloud Sync redesigned · Armor Bar follows extra hearts · 1,000 QRX_ Coins welcome gift for everyone, for good
 
-Update in your launcher, or grab it at <https://velo-client.com> 👇
+Update in your launcher, or grab it at <https://qrx.invalid> 👇

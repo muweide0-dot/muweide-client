@@ -22,7 +22,7 @@ impl NewsError {
     }
 
     fn unreachable() -> Self {
-        Self::new(0, "Couldn't reach the Velo server")
+        Self::new(0, "Couldn't reach the QRX_ server")
     }
 }
 
@@ -202,7 +202,7 @@ impl NewsApi {
     }
 
     fn request(&self, path: &str) -> Result<Request, NewsError> {
-        let base = self.core.base_url().ok_or_else(|| NewsError::new(0, "The Velo server is turned off in the launcher settings"))?;
+        let base = self.core.base_url().ok_or_else(|| NewsError::new(0, "The QRX_ server is turned off in the launcher settings"))?;
         let mut request = Request::get(format!("{base}{path}")).header("Accept", "application/json").timeout_secs(20);
         if let Some(token) = self.core.session_token() {
             request = request.header("Authorization", format!("Bearer {token}"));

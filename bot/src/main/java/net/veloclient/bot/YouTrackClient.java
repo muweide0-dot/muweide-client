@@ -25,8 +25,8 @@ import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
 /**
- * The few YouTrack REST calls the forum sync needs (youtrack.velo-client.com, token from bot.env): bugs go to project
- * VELO, suggestions / feature requests to IDEA (YOUTRACK_IDEA_PROJECT).
+ * The few YouTrack REST calls the forum sync needs (youtrack.qrx.invalid, token from bot.env): bugs go to project
+ * QRX_, suggestions / feature requests to IDEA (YOUTRACK_IDEA_PROJECT).
  */
 final class YouTrackClient {
 
@@ -36,7 +36,7 @@ final class YouTrackClient {
 	private final String ideas;
 	private final String assignee;
 	/** Where bugs went before BUG (2026-12-10): its issues are still followed. */
-	private final String legacy = System.getenv().getOrDefault("YOUTRACK_LEGACY_PROJECT", "VELO");
+	private final String legacy = System.getenv().getOrDefault("YOUTRACK_LEGACY_PROJECT", "QRX_");
 	private final HttpClient http = HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(15)).followRedirects(HttpClient.Redirect.NORMAL).build();
 	private final Map<String, String> projectIds = new ConcurrentHashMap<>();
 	private final Map<String, String> tags = new ConcurrentHashMap<>();
@@ -54,7 +54,7 @@ final class YouTrackClient {
 	record Comment(String id, String text, long created, boolean limited, List<String[]> files, String author) {
 	}
 
-	/** {@code id}: the issue's readable id now - it changes when the issue moved to another project (VELO-12 -> IDEA-3). */
+	/** {@code id}: the issue's readable id now - it changes when the issue moved to another project (QRX_-12 -> IDEA-3). */
 	record Status(String state, boolean resolved, List<Comment> comments, String summary, String id) {
 	}
 
@@ -87,7 +87,7 @@ final class YouTrackClient {
 		return f;
 	}
 
-	/** Creates an issue (unknown enum values are dropped on a second try); returns "VELO-12". */
+	/** Creates an issue (unknown enum values are dropped on a second try); returns "QRX_-12". */
 	String create(String summary, String description, List<JsonObject> fields, List<String> tagNames) throws IOException {
 		JsonObject body = new JsonObject();
 		JsonObject p = new JsonObject();

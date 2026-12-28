@@ -13,8 +13,8 @@ import java.util.Map;
 import java.util.Set;
 
 /**
- * Free Velo+ that comes with a Discord role (partners, creators): the bot sends everyone who holds such a role with
- * the staff sync (every 5 minutes and right after a role change); linked members count as Velo+ for exactly as long
+ * Free QRX_+ that comes with a Discord role (partners, creators): the bot sends everyone who holds such a role with
+ * the staff sync (every 5 minutes and right after a role change); linked members count as QRX_+ for exactly as long
  * as they keep the role - nothing is written into the paid membership table, so losing the role ends it at once and
  * nothing has to be taken back. Persisted in {@code role-plus.json} so a server restart doesn't drop anyone until
  * the next sync.

@@ -10,7 +10,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 *///?}
 
 /**
- * Velo Turbo: a display's view range is asked every frame by the distance check (a synched-data read per display, 4% of
+ * QRX_ Turbo: a display's view range is asked every frame by the distance check (a synched-data read per display, 4% of
  * a frame at a spawn full of displays). It changes only when the server sends new data: read it once per tick.
  */
 //? if >=26.1 {

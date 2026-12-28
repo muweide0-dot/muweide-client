@@ -49,7 +49,7 @@ pub struct ClipPlayerView {
     state: Rc<State>,
 }
 
-/// The FFmpeg the launcher uses (Velo's own download, else the PATH), or None.
+/// The FFmpeg the launcher uses (QRX_'s own download, else the PATH), or None.
 pub fn ffmpeg() -> Option<PathBuf> {
     app().net.clips.ffmpeg()
 }

@@ -6,7 +6,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.ModifyVariable;
 
 /**
- * Drops the hard 1px drop shadow from text inside Velo menus - with the smooth Inter font that
+ * Drops the hard 1px drop shadow from text inside QRX_ menus - with the smooth Inter font that
  * offset copy is what still made labels read as "retro". Every string/Text overload funnels into
  * this OrderedText one.
  */

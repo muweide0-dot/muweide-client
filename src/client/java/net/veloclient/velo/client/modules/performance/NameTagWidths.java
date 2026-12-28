@@ -1,7 +1,7 @@
 package net.veloclient.velo.client.modules.performance;
 
 /**
- * Velo Turbo: the width of each name tag, by name object. Vanilla measures every name tag letter by letter every frame
+ * QRX_ Turbo: the width of each name tag, by name object. Vanilla measures every name tag letter by letter every frame
  * just to centre it (~0.8% of the frame with 60 players around). The name object of a player stays the same while
  * its content does (TurboEntityNameTagMixin), and the game itself treats a drawn name as fixed (it keeps its laid-out
  * letters), so the same object gets the same width. A different name is a different object and is measured. Render

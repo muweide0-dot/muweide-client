@@ -101,7 +101,7 @@ public final class DamageNumbersModule extends AbstractModule implements Configu
 			change = null;
 		}
 		if (m.showSource) {
-			// Diagnostic: which health number Velo sees for this player and where it came from.
+			// Diagnostic: which health number QRX_ sees for this player and where it came from.
 			Float server = net.veloclient.velo.client.pvp.ServerHealth.get(entityId);
 			Float last = m.lastHealth.get(entityId);
 			String source = server != null ? "server " + server : "entity " + (last == null ? "?" : String.format(Locale.ROOT, "%.1f", last));

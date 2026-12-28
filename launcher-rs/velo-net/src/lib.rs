@@ -1,5 +1,5 @@
 //! The launcher's networking, mirroring the Java classes one to one: `auth/`, `social/`, `party/`, `net/`,
-//! `media/ClipSharing` and the other places that talk to Velo's server. `Connectivity` is velo-system's.
+//! `media/ClipSharing` and the other places that talk to QRX_'s server. `Connectivity` is velo-system's.
 //!
 //! Screen code makes one [`Net`] with its [`Hooks`]. Calls block unless said otherwise: run them with
 //! [`Net::run`], which hands the result back to the UI thread. Listeners that Java calls on the FX thread go through
@@ -77,7 +77,7 @@ impl Net {
         net
     }
 
-    /// What Velo World needs (`velo_world::coop::Social`).
+    /// What QRX_ World needs (`velo_world::coop::Social`).
     pub fn world_social(&self) -> Arc<sandbox::WorldSocial> {
         Arc::new(sandbox::WorldSocial::new(self.core.clone(), self.social.clone()))
     }

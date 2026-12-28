@@ -21,7 +21,7 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * The Velo world selection: vanilla's world list stays alive but unseen (it loads the saves, and its Play / Edit /
+ * The QRX_ world selection: vanilla's world list stays alive but unseen (it loads the saves, and its Play / Edit /
  * Delete / Re-create buttons act on its selection); this draws its worlds as glass cards - icon, name, last played,
  * game mode / version - and passes clicks on (select, double click or the play button opens the world).
  * 1.21.10 and newer (1.21.1's entries don't expose their save).

@@ -1,5 +1,5 @@
 //! `doctor/LearnedRules`: fixes learned from players. A change that made an unsolved crash go away is sent to the
-//! Velo server as a candidate; approved by the owner it becomes a rule every launcher downloads.
+//! QRX_ server as a candidate; approved by the owner it becomes a rule every launcher downloads.
 
 use crate::context::{Context, Server};
 use crate::diagnosis::{Action, Fix, Issue, Severity};
@@ -93,7 +93,7 @@ pub fn matching(ctx: &Context, snapshot: &Snapshot, signature: Option<&str>, tex
             detail: string(rule, "detail").unwrap_or_else(|| "Other players had this crash - this is what fixed it for them.".into()),
             fixes: vec![Fix {
                 label: string(rule, "fixLabel").unwrap_or_else(|| "Apply the known fix".into()),
-                detail: Some("Approved by the Velo team".into()),
+                detail: Some("Approved by the QRX_ team".into()),
                 actions,
             }],
             tried: Vec::new(),

@@ -1,4 +1,4 @@
-//! `ui/EasterEggs`: the Konami code (backflip + confetti), the 3-4 a.m. moon test and the Velo birthday.
+//! `ui/EasterEggs`: the Konami code (backflip + confetti), the 3-4 a.m. moon test and the QRX_ birthday.
 
 use crate::data;
 use std::cell::{Cell, RefCell};
@@ -158,7 +158,7 @@ pub fn late_night() -> bool {
     chrono::Timelike::hour(&chrono::Local::now()) == 3 || velo_system::flags::get("velo.gateLateNight").is_some_and(|v| v == "true")
 }
 
-/// Today is this player's Velo birthday (a whole number of years after their first start, at least one).
+/// Today is this player's QRX_ birthday (a whole number of years after their first start, at least one).
 pub fn birthday(env: &Env) -> bool {
     use chrono::Datelike;
     let first = first_started_at(env);
@@ -172,7 +172,7 @@ pub fn birthday(env: &Env) -> bool {
     today.year() > start.year() && today.month() == start.month() && today.day() == start.day()
 }
 
-/// The first start, remembered once; for players from before this existed: when their Velo config folder was made.
+/// The first start, remembered once; for players from before this existed: when their QRX_ config folder was made.
 fn first_started_at(env: &Env) -> i64 {
     let known = data::settings(env).first_started_at;
     if known > 0 {

@@ -119,12 +119,12 @@ fn stalled_download_is_dropped_after_30_seconds() {
 
 /// Read-only GETs against the real release list, its mirror and the update policy.
 #[test]
-#[ignore = "talks to GitHub and velo-client.com"]
+#[ignore = "talks to GitHub and qrx.invalid"]
 fn live_reads_the_real_release_list() {
     struct Base;
     impl velo_system::server::Server for Base {
         fn base_url(&self) -> Option<String> {
-            Some("https://api.velo-client.com".into())
+            Some("https://api.qrx.invalid".into())
         }
         fn plus_status(&self) -> velo_system::server::ServerResult<serde_json::Value> {
             Offline.plus_status()
@@ -155,7 +155,7 @@ fn live_reads_the_real_release_list() {
     println!("GitHub: latest {} - mods {} - installer {:?}", release.version, release.mod_assets.len(), release.installer.as_ref().map(|a| &a.name));
     assert!(release.mod_assets.iter().all(|(_, a)| a.sha256.is_some() && a.size > 0 && a.updated_at > 0));
     let mut mirror_only = updater("live-mirror");
-    mirror_only.urls.releases = "https://velo-client.com/dl/does-not-exist".into();
+    mirror_only.urls.releases = "https://qrx.invalid/dl/does-not-exist".into();
     let mirrored = mirror_only.check().expect("the mirror's list");
     println!("mirror: latest {} - installer {:?}", mirrored.version, mirrored.installer.as_ref().map(|a| &a.url));
     assert_eq!(mirrored.version, release.version);

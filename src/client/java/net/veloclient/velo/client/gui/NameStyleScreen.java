@@ -17,10 +17,10 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Locker > Name: your Velo+ name style. Live previews on the stage (above your head, in chat, in the tab list) and the
+ * Locker > Name: your QRX_+ name style. Live previews on the stage (above your head, in chat, in the tab list) and the
  * editor next to it - presets, effect, colours, speed and spread, font, icon, letter style and where it shows. Every
- * change is saved at once to the file the launcher's Locker shares, so your name changes in game (and for other Velo
- * players) while you click. Without Velo+ you can try everything here, but it isn't switched on.
+ * change is saved at once to the file the launcher's Locker shares, so your name changes in game (and for other QRX_
+ * players) while you click. Without QRX_+ you can try everything here, but it isn't switched on.
  */
 public final class NameStyleScreen extends VeloWindow implements net.veloclient.velo.client.gui.window.MenuPage {
 
@@ -122,7 +122,7 @@ public final class NameStyleScreen extends VeloWindow implements net.veloclient.
 		return NameStyles.plus();
 	}
 
-	/** Saves the edited style (switched on only for Velo+ members) - the game and the launcher pick it up at once. */
+	/** Saves the edited style (switched on only for QRX_+ members) - the game and the launcher pick it up at once. */
 	private void commit(NameStyle changed) {
 		style = changed;
 		NameStyles.save(style, enabled && plus());
@@ -213,8 +213,8 @@ public final class NameStyleScreen extends VeloWindow implements net.veloclient.
 
 		// What the others see.
 		int noteY = tabY + 40;
-		String note = !plus() ? "Name Styles are part of Velo+. Try anything here - it switches on once you're a member."
-				: enabled ? "On. Every Velo player sees your name like this, wherever you picked."
+		String note = !plus() ? "Name Styles are part of QRX_+. Try anything here - it switches on once you're a member."
+				: enabled ? "On. Every QRX_ player sees your name like this, wherever you picked."
 				: "Off. Switch it on at the top right to show it.";
 		for (Text line : MenuKit.wrap(this.textRenderer, note, MenuKit::ui, w - 24)) {
 			if (noteY + 10 > CapeEquipScreen.stageBottom() - 8) {
@@ -241,7 +241,7 @@ public final class NameStyleScreen extends VeloWindow implements net.veloclient.
 		int y = editorTop - scroll;
 		int start = y;
 
-		// On/off + Velo+.
+		// On/off + QRX_+.
 		y = header(context, x, y, w, mouseX, mouseY);
 		y = section(context, "PRESETS", x, y);
 		y = presets(context, x, y, w, mouseX, mouseY);
@@ -276,7 +276,7 @@ public final class NameStyleScreen extends VeloWindow implements net.veloclient.
 		VeloDraw.fillRounded(context, x, y, w, 40, 12, 0x14FFFFFF);
 		MenuKit.text(context, this.textRenderer, MenuKit.uiBold("Name Style"), x + 12, y + 9, MenuKit.TEXT);
 		String sub = plus() ? style.effect().label + " · " + style.colors().length + (style.colors().length == 1 ? " colour" : " colours")
-				: "Part of Velo+";
+				: "Part of QRX_+";
 		MenuKit.text(context, this.textRenderer, MenuKit.ui(sub), x + 12, y + 22, plus() ? MenuKit.TEXT_2 : MenuKit.RED_TEXT);
 		if (plus()) {
 			MenuKit.toggle(context, x + w - 28, y + 16, enabled ? 1f : 0f);
@@ -285,7 +285,7 @@ public final class NameStyleScreen extends VeloWindow implements net.veloclient.
 				commit(style);
 			});
 		} else {
-			button(context, x + w - 92, y + 10, 82, 20, "Get Velo+", true, mouseX, mouseY, () -> {
+			button(context, x + w - 92, y + 10, 82, 20, "Get QRX_+", true, mouseX, mouseY, () -> {
 				net.veloclient.velo.client.gui.store.StoreScreen.showPlus();
 				this.client.setScreen(new net.veloclient.velo.client.gui.store.StoreScreen(this));
 			});

@@ -35,7 +35,7 @@ pub fn og_set_use(env: &Env, value: bool) {
     }
 }
 
-/// The pink badge of Velo creators (staff hand it out): `creator-badge.json` {"use", "eligible"}, shared with the game.
+/// The pink badge of QRX_ creators (staff hand it out): `creator-badge.json` {"use", "eligible"}, shared with the game.
 fn creator_file(env: &Env) -> PathBuf {
     env.config().join("creator-badge.json")
 }
@@ -171,7 +171,7 @@ pub fn partner_set_eligible(env: &Env, eligible: &[&str]) {
     }
 }
 
-/// Whether the + of Velo+ shows on your badge for others (on by default).
+/// Whether the + of QRX_+ shows on your badge for others (on by default).
 pub fn plus_show(env: &Env) -> bool {
     let json = read_object(&env.config().join("plus-badge.json"));
     json.get("show").is_none() || json.flag("show")

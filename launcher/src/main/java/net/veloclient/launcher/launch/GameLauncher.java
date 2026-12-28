@@ -283,7 +283,7 @@ public final class GameLauncher {
 			jvmArgs.add("-XX:+UseCompactObjectHeaders");
 		}
 		if (runtime.feature() >= 17) {
-			// JIT code cache: the default 240 MB fills up with Fabric + Velo's modules + a modpack's mixins, and then
+			// JIT code cache: the default 240 MB fills up with Fabric + QRX_'s modules + a modpack's mixins, and then
 			// HotSpot switches the JIT compiler off for the rest of the session ("CodeCache is full. Compiler has been
 			// disabled") - the game keeps running, but on slower code, and FPS sinks over the session. Reserving more only
 			// costs address space; the cache only commits what it really uses.

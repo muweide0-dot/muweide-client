@@ -1,6 +1,6 @@
-# Velo Client — Safety Documentation
+# QRX_ Client — Safety Documentation
 
-Velo Client is built around one rule: **if a feature would give an unfair
+QRX_ Client is built around one rule: **if a feature would give an unfair
 advantage on a strict-anticheat server, it doesn't ship.** This document is
 for players, server admins, and anticheat developers who want to verify that
 claim against the actual code rather than take our word for it.
@@ -45,7 +45,7 @@ grep -rn "sendPacket\|ClientPlayerEntity#setVelocity\|noClip" src/
 | Motion Blur | Rendering | Always Safe | A GPU post-effect pass using vanilla's own shipped `blur.json` shader (the same one behind the pause-menu background blur), triggered only above a motion-speed threshold. Purely visual; wrapped so any rendering failure disables it for the session instead of crashing. |
 | Optimization Mod Detector | Performance | Always Safe | Calls `FabricLoader#isModLoaded` for Sodium/Lithium/Iris/Starlight — detection only, never reconfigures another mod. |
 | Full Bright | Rendering | Check Server Rules | Pushes vanilla's own `GameOptions#getGamma()` option far past its UI slider cap — the same brightness curve vanilla's gamma slider already uses, just further along it, exactly like the FOV-beyond-cap precedent. It cannot reveal anything with zero received light as anything other than black; it only changes how already-lit blocks are displayed. Restores your previous value on disable. |
-| Cosmetic Capes | Cosmetics | Cosmetic Only | Renders an extra layer on the local player model using vanilla's own `PlayerCapeModel` mesh, reusing the same `submitModel` call vanilla's `CapeFeatureRenderer` uses for the built-in cape. The server is never told about it (no data component, no equipment slot is touched) and non-Velo players simply don't see it. Cape sway is driven by a local verlet-integration cloth simulation over the wearer's own velocity — a rendering-only input. |
+| Cosmetic Capes | Cosmetics | Cosmetic Only | Renders an extra layer on the local player model using vanilla's own `PlayerCapeModel` mesh, reusing the same `submitModel` call vanilla's `CapeFeatureRenderer` uses for the built-in cape. The server is never told about it (no data component, no equipment slot is touched) and non-QRX_ players simply don't see it. Cape sway is driven by a local verlet-integration cloth simulation over the wearer's own velocity — a rendering-only input. |
 | Entity Count Overlay | Server Tools | Check Server Rules | Iterates `ClientWorld#getEntities()` — entities already loaded and rendered by the client for this exact reason. Cannot see anything beyond render distance. |
 | Chunk Boundary Overlay | Server Tools | Check Server Rules | Toggles vanilla's own F3+G chunk-border debug renderer (`DebugHudProfile#setEntryVisibility`) independent of whether the F3 panel is open — it's Mojang's own rendering, not a reimplementation. |
 | Hitbox Visualizer | Server Tools | Check Server Rules | Same mechanism as Chunk Boundary Overlay, toggling vanilla's F3+B entity-hitbox renderer. Draws the exact box the server already uses for hit detection — nothing wider, nothing extra, and it provides no combat timing information. Off by default; some servers ban any hitbox rendering outright regardless of fidelity, hence the tag. |
@@ -91,14 +91,14 @@ drift out of sync with the code.
 - **Always Safe** — never provides gameplay advantage or information the
   server didn't already send; fine on every server, always.
 - **Cosmetic Only** — purely visual/cosmetic, invisible to the server and to
-  players not running Velo Client; zero gameplay effect.
+  players not running QRX_ Client; zero gameplay effect.
 - **Check Server Rules** — legitimate and packet-faithful, but some strict
   servers disallow the whole category (e.g. any hitbox-outline rendering,
   regardless of what it's used for). The `Safe Mode` master switch
   (`ModuleRegistry#applySafeMode()`) disables everything except Always Safe
   modules in one click for use on unfamiliar servers.
 
-## What Velo Client will never do
+## What QRX_ Client will never do
 
 See the "Explicit Disallow List" in the project's design brief: no
 X-ray/ESP/tracers, no killaura/aimbot, no reach or hitbox-size modification,
@@ -116,7 +116,7 @@ indistinguishable from a vanilla client's packets.
   standard Loom remapping (obfuscating a supposedly-safe client jar is itself
   a red flag anticheat developers rightly distrust, so we don't do it).
 - The mod itself makes no network calls beyond what Fabric Loader makes.
-  Update checks, cosmetic-sync (so other Velo Client users can see your
+  Update checks, cosmetic-sync (so other QRX_ Client users can see your
   cape), and opt-in crash telemetry described in the design brief are not
   implemented yet — when they land, this document will list exactly what
   each call sends and why.

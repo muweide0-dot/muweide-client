@@ -24,7 +24,7 @@ public final class HudManager {
 	private HudManager() {
 	}
 
-	/** 1.21.1 (no HUD element registry): which vanilla parts Velo's own modules draw instead (VanillaHudGateMixin). */
+	/** 1.21.1 (no HUD element registry): which vanilla parts QRX_'s own modules draw instead (VanillaHudGateMixin). */
 	public static boolean hidesVanillaEffects() {
 		return ModuleRegistry.get("potion-timers").map(Module::isEnabled).orElse(false);
 	}
@@ -38,7 +38,7 @@ public final class HudManager {
 		return ModuleRegistry.get("scoreboard-hud").map(Module::isEnabled).orElse(false);
 	}
 
-	/** 1.21.1: draws Velo's crosshair instead of vanilla's when one is equipped; false = vanilla draws its own. */
+	/** 1.21.1: draws QRX_'s crosshair instead of vanilla's when one is equipped; false = vanilla draws its own. */
 	public static boolean drawCustomCrosshair(DrawContext context) {
 		var module = ModuleRegistry.get("custom-crosshair").orElse(null);
 		MinecraftClient client = MinecraftClient.getInstance();
@@ -135,7 +135,7 @@ public final class HudManager {
 		//?}
 	}
 
-	/** Dev profiling only: {@code -Dvelo.profileNoHud=true} leaves Velo's HUD out, to measure what it costs. */
+	/** Dev profiling only: {@code -Dvelo.profileNoHud=true} leaves QRX_'s HUD out, to measure what it costs. */
 	private static final boolean PROFILE_NO_HUD = Boolean.getBoolean("velo.profileNoHud");
 
 	private static void onHudRender(DrawContext context, net.minecraft.client.render.RenderTickCounter tickCounter) {
@@ -166,7 +166,7 @@ public final class HudManager {
 		// our own modules below still haven't - applying the blur pass here
 		// blurs the world without smearing anything drawn on top of it.
 		// 26.2+: the post effects run from TurboHudWholeMixin every frame instead - this hook only runs when the HUD is
-		// rebuilt (Velo's HUD cache / Gnetum: at most 360 times a second), so at high FPS they were only in some frames
+		// rebuilt (QRX_'s HUD cache / Gnetum: at most 360 times a second), so at high FPS they were only in some frames
 		// and the picture flickered between graded and plain (black with vignette / Black & White).
 		// 1.21.x and 26.2+ run them from PostEffectsFrameMixin (outside the HUD pass, so HUD caches like Gnetum can't swallow them)
 		//? if >=26.1 && <26.2 {
@@ -179,7 +179,7 @@ public final class HudManager {
 		int screenHeight = client.getWindow().getScaledHeight();
 
 		if (net.veloclient.velo.client.redstone.RedstoneMode.active()) {
-			// Redstone Mode replaces the whole Velo HUD with its own overlay (Edit HUD Layout draws it itself).
+			// Redstone Mode replaces the whole QRX_ HUD with its own overlay (Edit HUD Layout draws it itself).
 			if (!(net.veloclient.velo.client.hud.HudSample.active())) {
 				HudLook.beginRects();
 				try {
@@ -196,7 +196,7 @@ public final class HudManager {
 		net.veloclient.velo.client.modules.qol.PartyPingModule.renderHud(context, screenWidth, screenHeight);
 		net.veloclient.velo.client.modules.pvp.OpponentArmorModule.renderAboveHead(context, screenWidth, screenHeight);
 		net.veloclient.velo.client.redstone.RmAnalysis.renderOutside(context, screenWidth, screenHeight);
-		// Velo Turbo: the modules redraw at most 360 times a second; frames in between reuse what they drew. In whole-HUD
+		// QRX_ Turbo: the modules redraw at most 360 times a second; frames in between reuse what they drew. In whole-HUD
 		// mode the recording already wraps the entire HUD (TurboHudWholeMixin) - the modules just draw into it.
 		var screen = net.veloclient.velo.client.util.ClientCompat.currentScreen();
 		// Tier Tagger's all-tiers ring: laid out now so its glass chips get the blur too
@@ -269,7 +269,7 @@ public final class HudManager {
 		if (smallCapsEligible) {
 			net.veloclient.velo.client.modules.qol.SmallCapsModule.setHudRenderActive(true);
 		}
-		// HUD modules keep the vanilla font even when drawn inside the HUD editor (a Velo screen).
+		// HUD modules keep the vanilla font even when drawn inside the HUD editor (a QRX_ screen).
 		net.veloclient.velo.client.gui.VeloFonts.beginHud();
 		// Text in a scaled element picks the glyph atlas for its real on-screen size (was the GUI scale's: blocky at 150%).
 		float previousPoseScale = net.veloclient.velo.client.gui.VeloFonts.setHudPoseScale(scale);

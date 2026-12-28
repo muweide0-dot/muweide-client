@@ -2,7 +2,7 @@
 name = "velo-app"
 version = "0.1.0"
 edition = "2021"
-description = "The Velo Client launcher"
+description = "The QRX_ Client launcher"
 
 [[bin]]
 name = "velo-launcher"

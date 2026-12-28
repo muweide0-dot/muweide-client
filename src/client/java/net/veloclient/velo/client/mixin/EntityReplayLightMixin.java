@@ -2,7 +2,7 @@ package net.veloclient.velo.client.mixin;
 
 import org.spongepowered.asm.mixin.Mixin;
 
-/** Velo Turbo entity replay: a client light update makes the kept entity states stale (light, shadows; {@code EntityReplay}). */
+/** QRX_ Turbo entity replay: a client light update makes the kept entity states stale (light, shadows; {@code EntityReplay}). */
 //? if >=26.2 && <26.3 {
 /*@Mixin(net.minecraft.client.multiplayer.ClientLevel.class)
 public abstract class EntityReplayLightMixin {

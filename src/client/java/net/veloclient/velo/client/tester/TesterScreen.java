@@ -31,7 +31,7 @@ import java.util.stream.Stream;
  * The Tester window inside the game ({@code /velo tester}) - for testers who play with only the mod jar on another
  * launcher (owner 2026-11-24). Same server as the Tester launcher's window: the build's test plan one item after the
  * other (Works / Broken / Skip), and reports for broken items or anything else with the game log always attached and
- * recent screenshots (F2) or Velo clips picked from a list.
+ * recent screenshots (F2) or QRX_ clips picked from a list.
  */
 public final class TesterScreen extends VeloWindow {
 
@@ -59,7 +59,7 @@ public final class TesterScreen extends VeloWindow {
 	private boolean sending;
 
 	public TesterScreen(Screen parent) {
-		super(Text.literal("Velo Tester"), 420, 300);
+		super(Text.literal("QRX_ Tester"), 420, 300);
 		returnTo(parent);
 		load();
 	}
@@ -70,7 +70,7 @@ public final class TesterScreen extends VeloWindow {
 		String base = net.veloclient.velo.client.network.VeloServerClient.serverBaseUrl();
 		String token = net.veloclient.velo.client.network.VeloServerClient.sessionToken();
 		if (base == null || token == null) {
-			throw new IllegalStateException("Not connected to the Velo Network yet - wait a moment and try again");
+			throw new IllegalStateException("Not connected to the QRX_ Network yet - wait a moment and try again");
 		}
 		return HttpRequest.newBuilder(URI.create(base + path)).timeout(timeout).header("Authorization", "Bearer " + token);
 	}
@@ -95,7 +95,7 @@ public final class TesterScreen extends VeloWindow {
 				JsonObject me = send(request("/v1/tester/me", Duration.ofSeconds(15)).GET().build());
 				boolean allowed = me.has("tester") && me.get("tester").getAsBoolean() || me.has("owner") && me.get("owner").getAsBoolean();
 				if (!allowed) {
-					show("You're not a tester. Testers get the Tester role on the Velo Discord - link your account with /link there.");
+					show("You're not a tester. Testers get the Tester role on the QRX_ Discord - link your account with /link there.");
 					return;
 				}
 				JsonArray builds = send(request("/v1/tester/builds", Duration.ofSeconds(15)).GET().build()).getAsJsonArray("builds");
@@ -230,7 +230,7 @@ public final class TesterScreen extends VeloWindow {
 		report.addProperty("title", titleField == null ? "" : titleField.getText().strip());
 		report.addProperty("text", text + "\n\n(sent from the game: Minecraft "
 				+ net.fabricmc.loader.api.FabricLoader.getInstance().getModContainer("minecraft").map(m -> m.getMetadata().getVersion().getFriendlyString()).orElse("?")
-				+ ", Velo " + net.fabricmc.loader.api.FabricLoader.getInstance().getModContainer("velo-client").map(m -> m.getMetadata().getVersion().getFriendlyString()).orElse("?") + ")");
+				+ ", QRX_ " + net.fabricmc.loader.api.FabricLoader.getInstance().getModContainer("velo-client").map(m -> m.getMetadata().getVersion().getFriendlyString()).orElse("?") + ")");
 		List<Path> files = List.copyOf(picked);
 		CompletableFuture.runAsync(() -> {
 			try {

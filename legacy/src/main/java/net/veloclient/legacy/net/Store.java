@@ -21,8 +21,8 @@ import java.util.concurrent.Executors;
 import java.util.function.BiConsumer;
 
 /**
- * The Velo Store on 1.8.9, the same endpoints as the modern client. The game never sees payment details: coins and
- * Velo+ are bought on Tebex's page in the browser, items are bought with coins by the server.
+ * The QRX_ Store on 1.8.9, the same endpoints as the modern client. The game never sees payment details: coins and
+ * QRX_+ are bought on Tebex's page in the browser, items are bought with coins by the server.
  */
 public final class Store {
 
@@ -121,7 +121,7 @@ public final class Store {
 		return Math.max(10, (int) Math.round((double) bundle.price * missing / full / 10.0) * 10);
 	}
 
-	/** Reads catalog and (when signed in) wallet, rewards and Velo+; client thread, at most every 15 s unless forced. */
+	/** Reads catalog and (when signed in) wallet, rewards and QRX_+; client thread, at most every 15 s unless forced. */
 	public static void load(boolean force) {
 		if (sample || loading || !force && System.currentTimeMillis() - loadedAt < 15_000) {
 			return;
@@ -138,7 +138,7 @@ public final class Store {
 							Json.bool(status, "trialAvailable"), status.has("trialDays") ? status.get("trialDays").getAsInt() : 7);
 					rewards = readRewards(VeloNetwork.api("/v1/rewards", null, 15));
 				} catch (Exception e) {
-					VeloLegacy.LOGGER.debug("Velo Store: rewards / Velo+ unavailable", e);
+					VeloLegacy.LOGGER.debug("QRX_ Store: rewards / QRX_+ unavailable", e);
 				}
 			}
 			return null;
@@ -229,7 +229,7 @@ public final class Store {
 				try {
 					LocalCape.importStore(id, item.name, RemoteCapes.bytes(id));
 				} catch (Exception e) {
-					VeloLegacy.LOGGER.warn("Velo: couldn't add the cloak {} to your library", id, e);
+					VeloLegacy.LOGGER.warn("QRX_: couldn't add the cloak {} to your library", id, e);
 				}
 			});
 		}
@@ -257,7 +257,7 @@ public final class Store {
 		return body;
 	}
 
-	/** Buys an item (or {@code bundle:<id>}) with Velo Coins. */
+	/** Buys an item (or {@code bundle:<id>}) with QRX_ Coins. */
 	public static void buy(String itemId, BiConsumer<Boolean, String> done) {
 		walletAction("/v1/store/buy", one("itemId", itemId), "Bought - it's yours", done);
 	}
@@ -287,7 +287,7 @@ public final class Store {
 	public static void plusTrial(BiConsumer<Boolean, String> done) {
 		Async.run(() -> VeloNetwork.api("/v1/plus/trial", new JsonObject(), 20), r -> {
 			load(true);
-			done.accept(true, "Your Velo+ trial is on");
+			done.accept(true, "Your QRX_+ trial is on");
 		}, message -> done.accept(false, message));
 	}
 

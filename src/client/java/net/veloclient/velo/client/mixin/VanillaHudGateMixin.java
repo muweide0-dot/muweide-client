@@ -3,7 +3,7 @@ package net.veloclient.velo.client.mixin;
 import org.spongepowered.asm.mixin.Mixin;
 
 /**
- * 1.21.1 has no HUD element registry (Fabric's HudElementRegistry came with 1.21.2+), so the vanilla parts Velo's own
+ * 1.21.1 has no HUD element registry (Fabric's HudElementRegistry came with 1.21.2+), so the vanilla parts QRX_'s own
  * modules replace - status effect icons, crosshair, boss bars, scoreboard - are skipped here instead. Newer versions do
  * this in {@link net.veloclient.velo.client.hud.HudManager#register()}; the class is empty there.
  */

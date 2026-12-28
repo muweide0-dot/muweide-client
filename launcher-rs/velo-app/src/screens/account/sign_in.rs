@@ -103,7 +103,7 @@ impl BrowserView {
 
     fn show_waiting(&self, ui: &mut Ui) {
         ui.set_text(self.heading, "Finish signing in in your browser");
-        ui.set_text(self.sub, "Pick your Microsoft account there - Velo continues by itself.");
+        ui.set_text(self.sub, "Pick your Microsoft account there - QRX_ continues by itself.");
         ui.set_text(self.status, "Opening your browser...");
         ui.set_shown(self.ready, false);
         ui.set_shown(self.waiting, true);

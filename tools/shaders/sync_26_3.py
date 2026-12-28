@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Velo Shaders: writes the 26.3 copies of the post shaders and velo_* includes from the 26.2 pack.
+"""QRX_ Shaders: writes the 26.3 copies of the post shaders and velo_* includes from the 26.2 pack.
 
 26.3 compiles post shaders to SPIR-V through its own preprocessor: #include instead of #moj_import, explicit
 in/out locations, the separate-shader-objects extension, and include guards instead of a #version line in includes.

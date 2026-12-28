@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# Nightly backup of everything Velo keeps: server data (SQLite copied safely while running), bot data, the website.
+# Nightly backup of everything QRX_ keeps: server data (SQLite copied safely while running), bot data, the website.
 # Keeps 3 days in /opt/velo/backups (the owner panel can download them). Secrets (/etc/velo) are NOT included.
-# The download mirror (/var/www/velo-client.com/dl, ~2.6 GB of installers per release) is NOT backed up: it is a copy
+# The download mirror (/var/www/qrx.invalid/dl, ~2.6 GB of installers per release) is NOT backed up: it is a copy
 # of the GitHub releases and tools/release/mirror_release.sh rebuilds it. Backing it up made each backup 15 GB and
 # filled the disk (2026-11).
 set -euo pipefail
@@ -19,7 +19,7 @@ done
 # Tester installers (data/tester/builds, ~4 GB per build) are NOT backed up either: CI rebuilds them from the tester-<v>
 # tag. They made every backup 4.4 GB (2026-11-23..25).
 tar -C /opt/velo/server/data --exclude='*.db' --exclude='*.db-wal' --exclude='*.db-shm' --exclude='./tester/builds' -cf - . | tar -C "$WORK/server-data" -xf -
-tar -C "$WORK" -czf "$DEST/velo-$STAMP.tar.gz" server-data -C /opt/velo/bot bot-data -C /var/www --exclude='velo-client.com/dl' velo-client.com
+tar -C "$WORK" -czf "$DEST/velo-$STAMP.tar.gz" server-data -C /opt/velo/bot bot-data -C /var/www --exclude='qrx.invalid/dl' qrx.invalid
 chgrp velo "$DEST/velo-$STAMP.tar.gz"
 chmod 640 "$DEST/velo-$STAMP.tar.gz"
 find "$DEST" -name 'velo-*.tar.gz' -mtime +2 -delete

@@ -62,11 +62,11 @@ fn what(sale: &Value) -> &'static str {
     let coins = b(sale, "coins", true);
     let plus = b(sale, "plus", true);
     if coins && plus {
-        "Velo Coins & Velo+"
+        "QRX_ Coins & QRX_+"
     } else if coins {
         "every coin pack"
     } else {
-        "Velo+"
+        "QRX_+"
     }
 }
 
@@ -287,7 +287,7 @@ pub fn popup(ui: &mut Ui, layers: NodeId, catalog: &Value, sale: &Value) {
     ui.set_min_width(off, USE_PREF_SIZE);
     let big = ui.hbox(12.0, &[num, off]);
     ui.set_alignment(big, Pos::BottomLeft);
-    let sub = ui.label(&format!("Half price on {} - the biggest deal Velo runs this year. Ends with Cyber Monday.", what(sale)));
+    let sub = ui.label(&format!("Half price on {} - the biggest deal QRX_ runs this year. Ends with Cyber Monday.", what(sale)));
     ui.set_wrap_text(sub, true);
     ui.set_style(sub, "-fx-text-fill: #C9C9D1; -fx-font-size: 15px;");
     let countdown = ui.label(&countdown_text(sale));
@@ -345,12 +345,12 @@ pub fn popup(ui: &mut Ui, layers: NodeId, catalog: &Value, sale: &Value) {
     };
     if let Some(pack) = biggest.filter(|p| p.get("fullPrice").is_some_and(|x| !x.is_null())) {
         let coins = i(pack, "coins") + i(pack, "bonus");
-        let title = format!("{} Velo Coins", tiles::format(coins));
+        let title = format!("{} QRX_ Coins", tiles::format(coins));
         let row = deal(ui, "sparkles", &title, f(pack, "fullPrice"), f(pack, "price"), &symbol, to_coins.clone());
         ui.add(deals, row);
     }
     if let Some(plus) = catalog.get("plus").filter(|p| p.is_object() && p.get("fullPrice").is_some_and(|x| !x.is_null())) {
-        let row = deal(ui, "crown", "Velo+ \u{b7} your first month", f(plus, "fullPrice"), f(plus, "price"), &symbol, to_plus);
+        let row = deal(ui, "crown", "QRX_+ \u{b7} your first month", f(plus, "fullPrice"), f(plus, "price"), &symbol, to_plus);
         ui.add(deals, row);
     }
     let later = widgets::button(ui, "Maybe later", &["ghost-button"]);

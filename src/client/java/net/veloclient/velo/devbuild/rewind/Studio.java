@@ -42,7 +42,7 @@ import java.util.regex.Pattern;
  */
 public final class Studio {
 
-	static final org.slf4j.Logger LOG = org.slf4j.LoggerFactory.getLogger("Velo Rewind");
+	static final org.slf4j.Logger LOG = org.slf4j.LoggerFactory.getLogger("QRX_ Rewind");
 
 	static StudioProject project;
 	static Path file;
@@ -282,7 +282,7 @@ public final class Studio {
 					say("Couldn't save: " + e.getMessage());
 				}
 			}
-		}, "Velo Studio save");
+		}, "QRX_ Studio save");
 		t.start();
 	}
 
@@ -1082,7 +1082,7 @@ public final class Studio {
 					m.problem = String.valueOf(e.getMessage());
 				}
 				m.loading = false;
-			}, "Velo Studio media");
+			}, "QRX_ Studio media");
 			t.setDaemon(true);
 			t.start();
 		}
@@ -1450,7 +1450,7 @@ public final class Studio {
 					done.accept(items.get(0));
 				}
 			});
-		}, "Velo Studio add");
+		}, "QRX_ Studio add");
 		th.setDaemon(true);
 		th.start();
 	}

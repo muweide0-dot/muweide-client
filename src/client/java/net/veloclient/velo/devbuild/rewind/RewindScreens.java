@@ -1,8 +1,8 @@
 package net.veloclient.velo.devbuild.rewind;
 
 /**
- * Velo Rewind's buttons: "Velo Rewind" on the title screen (the library), and Start / Pause / Resume / Stop Recording in the
- * pause menu. Plain buttons in the centre column - Velo's menus pick them up as their own styled rows (the recording ones
+ * QRX_ Rewind's buttons: "QRX_ Rewind" on the title screen (the library), and Start / Pause / Resume / Stop Recording in the
+ * pause menu. Plain buttons in the centre column - QRX_'s menus pick them up as their own styled rows (the recording ones
  * with record / pause / stop icons, see TitleScreenTheme).
  */
 //? if >=1.21.11 && <26.1 {
@@ -25,7 +25,7 @@ public final class RewindScreens {
 				int n = RewindModule.recovered;
 				RewindModule.recovered = 0;
 				net.minecraft.client.toast.SystemToast.add(client.getToastManager(),
-						net.minecraft.client.toast.SystemToast.Type.PERIODIC_NOTIFICATION, Text.literal("Velo Rewind"),
+						net.minecraft.client.toast.SystemToast.Type.PERIODIC_NOTIFICATION, Text.literal("QRX_ Rewind"),
 						Text.literal(n == 1 ? "Recovered a recording the last crash interrupted" : "Recovered " + n + " recordings a crash interrupted"));
 			}
 			if (!RewindModule.available()) {
@@ -90,7 +90,7 @@ public final class RewindScreens {
 				int n = RewindModule.recovered;
 				RewindModule.recovered = 0;
 				net.minecraft.client.gui.components.toasts.SystemToast.add(RewindCompat.toasts(client),
-						net.minecraft.client.gui.components.toasts.SystemToast.SystemToastId.PERIODIC_NOTIFICATION, Component.literal("Velo Rewind"),
+						net.minecraft.client.gui.components.toasts.SystemToast.SystemToastId.PERIODIC_NOTIFICATION, Component.literal("QRX_ Rewind"),
 						Component.literal(n == 1 ? "Recovered a recording the last crash interrupted" : "Recovered " + n + " recordings a crash interrupted"));
 			}
 			if (!RewindModule.available()) {

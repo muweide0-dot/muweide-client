@@ -58,7 +58,7 @@ final class GuiHome {
 				scanned = true;
 				scanning = false;
 			}
-		}, "Velo Studio files");
+		}, "QRX_ Studio files");
 		t.setDaemon(true);
 		t.start();
 	}
@@ -212,7 +212,7 @@ final class GuiHome {
 			double my = top + left / 2 - 30;
 			c.icon(ICONS[tab], x + w / 2, my - 22, 24, Ui.DIM);
 			String[] none = {"No recordings yet", "No projects yet", "No videos yet", "No thumbnails yet"};
-			String[] how = {"Turn on Velo Rewind in the mods menu and play - or drag a recording in here", "A project joins recordings, videos, pictures, texts and music",
+			String[] how = {"Turn on QRX_ Rewind in the mods menu and play - or drag a recording in here", "A project joins recordings, videos, pictures, texts and music",
 					"Export a project and it shows up here", "The camera button at the top of the editor makes one"};
 			c.middle(find.isBlank() ? none[tab] : "Nothing found", x + w / 2, my + 4, 13, Canvas.Face.TITLE, Ui.TEXT);
 			if (find.isBlank()) {

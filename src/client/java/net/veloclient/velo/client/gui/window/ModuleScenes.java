@@ -17,7 +17,7 @@ import java.util.Set;
 /**
  * Simulated previews (2026-11, owner: "always show the feature"): for modules whose effect only appears in certain
  * moments - a hit, a low-health second, a burning player, a block you look at - the preview plays a small scene that
- * shows it, using the module's own settings (its colour, size...) and, where the module draws through Velo code, the
+ * shows it, using the module's own settings (its colour, size...) and, where the module draws through QRX_ code, the
  * module's real drawing (hearts, hunger, armor, HUD style). Some scenes stand on a figure (your player, drawn by
  * {@link net.veloclient.velo.client.gui.widget.EntityPreviewWidget}); their overlays are drawn on top of it.
  */
@@ -273,7 +273,7 @@ public final class ModuleScenes {
 					net.veloclient.velo.client.modules.qol.SmallCapsModule.setHudRenderActive(true);
 					net.veloclient.velo.client.gui.VeloFonts.beginHud();
 					try {
-						String[] lines = {"Velo Client", "Welcome back, Player", "Server Overlays · Bed Wars"};
+						String[] lines = {"QRX_ Client", "Welcome back, Player", "Server Overlays · Bed Wars"};
 						int ly = cy - 20;
 						for (String line : lines) {
 							int lw = net.veloclient.velo.client.hud.HudLook.measure(line);

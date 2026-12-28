@@ -32,7 +32,7 @@ import java.util.concurrent.ConcurrentHashMap;
  * (fading in over soft shades, like YouTube's own player); drag the video to move it, any edge or corner to resize it, a
  * click pauses. Minimize it to a pill, maximize it, or go fullscreen. With {@link YouTubeScreen} open it's interactive (search, controls);
  * closed, it keeps playing as picture-in-picture on the HUD. Videos are found and resolved by {@link YtDlp} and played by
- * Velo's own FFmpeg player (picture + sound), so it works the same on OpenGL and Vulkan.
+ * QRX_'s own FFmpeg player (picture + sound), so it works the same on OpenGL and Vulkan.
  */
 public final class YouTubeOverlay {
 
@@ -391,7 +391,7 @@ public final class YouTubeOverlay {
 		return files ? 3 : twitch ? 2 : shorts ? 1 : 0;
 	}
 
-	/** The colour of what's playing / picked: YouTube red, Twitch purple, the Velo accent for files. */
+	/** The colour of what's playing / picked: YouTube red, Twitch purple, the QRX_ accent for files. */
 	private static int accent() {
 		return switch (source()) {
 			case 2 -> 0xFF9146FF;
@@ -749,7 +749,7 @@ public final class YouTubeOverlay {
 			drawFiles(context, x + pad, top, w - pad * 2, h - (top - y) - pad, mouseX, mouseY);
 			return;
 		}
-		// the search field (the screen's text field takes the keys; it's drawn here in the Velo font)
+		// the search field (the screen's text field takes the keys; it's drawn here in the QRX_ font)
 		int fh = 22;
 		boolean focused = YouTubeScreen.fieldFocused();
 		boolean hotField = VeloUi.inside(mouseX, mouseY, x + pad, top, w - pad * 2, fh);

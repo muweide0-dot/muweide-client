@@ -54,7 +54,7 @@ fn party_shown(signed_in: bool) -> bool {
 
 fn footer_text(app: &App) -> String {
     let state = if app.session().is_none() { "SIGNED OUT" } else { "READY" };
-    format!("VELO {}  ·  {state}", app.env.app_version.to_uppercase())
+    format!("QRX_ {}  ·  {state}", app.env.app_version.to_uppercase())
 }
 
 pub fn show(app: &Rc<App>, ui: &mut Ui) {
@@ -336,7 +336,7 @@ pub fn refresh_for_account(app: &Rc<App>, ui: &mut Ui, had_account: bool) -> boo
     true
 }
 
-/// `refreshHomeTag`: swaps Home's name tag for a fresh one (Velo+ badge / Name Style changed), cross-faded.
+/// `refreshHomeTag`: swaps Home's name tag for a fresh one (QRX_+ badge / Name Style changed), cross-faded.
 pub fn refresh_tag(app: &Rc<App>, ui: &mut Ui) {
     let Some(home) = app.home() else { return };
     let Some(name) = TAG_NAME.with(|t| t.borrow().clone()) else { return };

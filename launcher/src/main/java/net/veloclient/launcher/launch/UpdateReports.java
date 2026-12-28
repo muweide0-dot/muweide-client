@@ -9,7 +9,7 @@ import java.util.List;
 
 /**
  * Update problems report themselves: when the installer-free update fails (and the installer has to step in) or an
- * update didn't arrive after the restart, a launcher bug report with the end of update.log goes to the Velo server - so
+ * update didn't arrive after the restart, a launcher bug report with the end of update.log goes to the QRX_ server - so
  * the owner sees what really happens on Windows instead of "it just doesn't work". Quiet, in the background, at most
  * once per launcher run and reason; never blocks or fails the update itself.
  */
@@ -34,7 +34,7 @@ public final class UpdateReports {
 				report.addProperty("message", "Automatic report from the launcher's updater."
 						+ (error == null ? "" : "\n\n" + AppUpdate.describe(error)));
 				JsonObject sys = new JsonObject();
-				sys.addProperty("Velo Launcher", AppVersion.VERSION + (AppVersion.DEV ? " (dev)" : ""));
+				sys.addProperty("QRX_ Launcher", AppVersion.VERSION + (AppVersion.DEV ? " (dev)" : ""));
 				sys.addProperty("OS", System.getProperty("os.name") + " " + System.getProperty("os.version") + " (" + System.getProperty("os.arch") + ")");
 				sys.addProperty("Java (launcher)", System.getProperty("java.version"));
 				sys.addProperty("Install", String.valueOf(System.getProperty("jpackage.app-path")));

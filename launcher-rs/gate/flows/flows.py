@@ -10,7 +10,7 @@ def j(value, status=200, **extra):
     return dict(status=status, body=value if isinstance(value, str) else json.dumps(value, separators=(',', ':'), ensure_ascii=False), **extra)
 
 
-API = r'api\.velo-client\.com'
+API = r'api\.qrx\.invalid'
 ME = '00000000000040008000000000000001'
 
 # the handshake, the background traffic and a catch-all; each flow's own rules come first

@@ -269,7 +269,7 @@ public final class StorageScreen extends VeloWindow {
 				: "Party sync: " + StoragePartySync.sharingCount() + " sharing";
 		hits.add(VeloUi.pill(context, x + width - serverWidth - partyWidth - 6, y, partyWidth, 20, party, sync ? 1 : 0, mouseX, mouseY, () -> {
 			StorageMemoryModule.setPartySync(!sync);
-			flash(sync ? "Party sync off - nothing is shared." : "Party sync on - your Velo party sees this world's storage and you see theirs.");
+			flash(sync ? "Party sync off - nothing is shared." : "Party sync on - your QRX_ party sees this world's storage and you see theirs.");
 		}));
 	}
 

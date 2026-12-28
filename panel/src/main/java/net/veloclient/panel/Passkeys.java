@@ -143,7 +143,7 @@ final class Passkeys {
 	Map<String, Object> registerOptions(String username) {
 		Map<String, Object> out = new LinkedHashMap<>();
 		out.put("challenge", challenge(username));
-		out.put("rp", Map.of("id", rpId, "name", "Velo Panel"));
+		out.put("rp", Map.of("id", rpId, "name", "QRX_ Panel"));
 		out.put("user", Map.of("id", B64URL.encodeToString(sha256(("velo-panel:" + username.toLowerCase()).getBytes(StandardCharsets.UTF_8))),
 				"name", username, "displayName", username));
 		out.put("pubKeyCredParams", List.of(Map.of("type", "public-key", "alg", -7), Map.of("type", "public-key", "alg", -257)));

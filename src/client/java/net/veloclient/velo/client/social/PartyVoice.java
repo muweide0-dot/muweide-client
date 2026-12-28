@@ -94,7 +94,7 @@ public final class PartyVoice {
 				return;
 			}
 			if (SocialClient.isPartyLeader() && inGroup == null && (voice == null || target == null) && now - createdAt > 20_000 && attempts++ < 2) {
-				String name = "Velo-" + id.substring(0, Math.min(6, id.length()));
+				String name = "QRX_-" + id.substring(0, Math.min(6, id.length()));
 				String password = randomPassword();
 				Object type = Class.forName("de.maxhenkel.voicechat.api.Group$Type").getField("NORMAL").get(null);
 				send(newObject("de.maxhenkel.voicechat.net.CreateGroupPacket", new Class<?>[] {String.class, String.class, Class.forName("de.maxhenkel.voicechat.api.Group$Type")},

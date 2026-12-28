@@ -47,7 +47,7 @@ public final class MemoryPlanner {
 	private static final int BUNDLED_MODS = 20;
 	/** Kept free for the OS, the launcher and short spikes, on top of the whole game process. */
 	private static final int SAFETY_MB = 1024;
-	/** Below this the game can't even load a world with Velo's modules - lowering further only trades a swap for a crash. */
+	/** Below this the game can't even load a world with QRX_'s modules - lowering further only trades a swap for a crash. */
 	private static final int ABSOLUTE_MIN_MB = 2048;
 
 	public enum Gc { G1, ZGC }
@@ -134,7 +134,7 @@ public final class MemoryPlanner {
 		// A third of the maximum, 1-2 GB (as up to 1.5.1). 1.6.0 started at 512 MB so the game would give its loading peak
 		// back, but the small heap then made Java collect two to three times as often while playing - measured 2026-11-28:
 		// 77 vs 38 collections in the same 50 s and 4% fewer FPS here, 93 collections a minute with 14.6 ms pauses on a
-		// player's Windows PC (VELO-218), worse while recording clips. FPS first: the floor is back.
+		// player's Windows PC (QRX_-218), worse while recording clips. FPS first: the floor is back.
 		int minMb = Math.min(maxMb, Math.max(1024, Math.min(2048, maxMb / 3)));
 		// Free memory decides how tightly G1 keeps the heap (owner 2026-11-29: "based on free RAM, not just RAM"): with at least
 		// 1.5 GB still free after the whole budget (heap at its maximum + the game's native memory + the safety margin), the
@@ -311,7 +311,7 @@ public final class MemoryPlanner {
 			// how much empty heap G1 keeps: roomy when free memory allows (half the collections), else tight as up to 1.5.1
 			args.add("-XX:MinHeapFreeRatio=" + (plan.relaxedHeap() ? 40 : 10));
 			args.add("-XX:MaxHeapFreeRatio=" + (plan.relaxedHeap() ? 70 : 30));
-			// Velo asks for one collection when the game sits idle in a menu (MemoryTrim): concurrent, so it never pauses
+			// QRX_ asks for one collection when the game sits idle in a menu (MemoryTrim): concurrent, so it never pauses
 			// the game - and G1 hands the unused heap back to the system at its end.
 			args.add("-XX:+ExplicitGCInvokesConcurrent");
 		}

@@ -38,7 +38,7 @@ import net.veloclient.velo.VeloClient;
  * (vanilla's own "Invalid session (Try restarting your game and the
  * launcher)" message - see {@code disconnect.loginFailedInfo.invalidSession}
  * in {@code ClientLoginNetworkHandler#joinServerSession}). Refreshes the
- * saved Velo account's Microsoft/Xbox/Minecraft token chain in the
+ * saved QRX_ account's Microsoft/Xbox/Minecraft token chain in the
  * background via {@link VeloAccountAuth} (the same refresh-token flow the
  * launcher itself uses), swaps it into the running client via {@link
  * SessionAccessorMixin}, and reconnects - all without actually restarting
@@ -64,7 +64,7 @@ public final class SessionAutoFixerModule extends AbstractModule {
 
 	public SessionAutoFixerModule() {
 		super("session-auto-fixer", "Session Auto-Fixer",
-				"When a server kicks you for an invalid/expired session, refreshes your saved Velo account "
+				"When a server kicks you for an invalid/expired session, refreshes your saved QRX_ account "
 						+ "and reconnects automatically - no game or launcher restart.",
 				ModuleCategory.QOL, SafetyTag.ALWAYS_SAFE, true);
 		ScreenEvents.AFTER_INIT.register(this::onScreenInit);

@@ -1,7 +1,7 @@
 #version 330
 #extension GL_ARB_separate_shader_objects : require
 
-// Velo Rewind studio, the glass editor: the finished frame in its place with round corners and a shadow, and around it
+// QRX_ Rewind studio, the glass editor: the finished frame in its place with round corners and a shadow, and around it
 // the same frame very soft and dark, which the editor's panels lie on.
 
 uniform sampler2D InSampler;

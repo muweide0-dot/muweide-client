@@ -3,12 +3,12 @@ package net.veloclient.velo.devbuild.mixin;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Pseudo;
 
-// Velo Rewind backgrounds: no terrain when Sodium draws it.
+// QRX_ Rewind backgrounds: no terrain when Sodium draws it.
 //? if >=1.21.11 && <26.1 {
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Pseudo;
 
-// Velo Rewind backgrounds: no terrain when Sodium draws it.
+// QRX_ Rewind backgrounds: no terrain when Sodium draws it.
 @Pseudo
 @Mixin(targets = "net.caffeinemc.mods.sodium.client.render.SodiumWorldRenderer", remap = false)
 public abstract class RewindSodiumChunkMixin {

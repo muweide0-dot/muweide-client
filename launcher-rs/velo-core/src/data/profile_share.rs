@@ -1,6 +1,6 @@
 //! `data/ProfileShare`: profiles as codes - `share` sends a profile's recipe (Minecraft version + the Modrinth
-//! versions of its mods, resource packs and shaders, optionally its settings) to the Velo server and gets
-//! "VELO-7XK2Q9" back; `fetch` + `install` rebuild it from Modrinth on another PC. Files that aren't on Modrinth
+//! versions of its mods, resource packs and shaders, optionally its settings) to the QRX_ server and gets
+//! "QRX_-7XK2Q9" back; `fetch` + `install` rebuild it from Modrinth on another PC. Files that aren't on Modrinth
 //! can't travel - they're counted so the sharer knows.
 
 use super::installed_assets::{self, InstalledAsset, Kind};
@@ -21,7 +21,7 @@ const KINDS: [(&str, Kind); 3] = [("mods", Kind::Mod), ("resourcepacks", Kind::R
 
 pub fn share(env: &Env, instance: &Instance, with_settings: bool) -> Result<Shared> {
     let (Some(base), Some(token)) = (services::base_url(env), services::get().session_token()) else {
-        bail!("Not connected to the Velo server yet - try again in a moment");
+        bail!("Not connected to the QRX_ server yet - try again in a moment");
     };
     let id = instance.id.as_deref().context("profile without id")?;
     let mut body = json!({"name": instance.name, "minecraft": instance.mc_version});
@@ -56,13 +56,13 @@ pub fn share(env: &Env, instance: &Instance, with_settings: bool) -> Result<Shar
 /// `{name, minecraft, by, mods[], resourcepacks[], shaders[], options?, skipped}`.
 pub fn fetch(env: &Env, code: &str) -> Result<Value> {
     let Some(base) = services::base_url(env) else {
-        bail!("The Velo server is turned off in the launcher settings");
+        bail!("The QRX_ server is turned off in the launcher settings");
     };
     let upper = files::strip(code).to_uppercase();
-    let rest = upper.strip_prefix("VELO").map(|r| r.strip_prefix('-').unwrap_or(r)).unwrap_or(&upper);
+    let rest = upper.strip_prefix("QRX_").map(|r| r.strip_prefix('-').unwrap_or(r)).unwrap_or(&upper);
     let clean: String = rest.chars().filter(|c| c.is_ascii_uppercase() || c.is_ascii_digit()).collect();
     if clean.len() != 6 {
-        bail!("A profile code looks like VELO-7XK2Q9");
+        bail!("A profile code looks like QRX_-7XK2Q9");
     }
     send(&format!("{base}/v1/profiles/shared/{clean}"), None)
 }

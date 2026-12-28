@@ -20,7 +20,7 @@ import java.util.zip.GZIPInputStream;
 import java.util.zip.GZIPOutputStream;
 
 /**
- * Redstone Mode schematics. {@code .veloschem} (Velo's own, in {@code .minecraft/schematics/velo})
+ * Redstone Mode schematics. {@code .veloschem} (QRX_'s own, in {@code .minecraft/schematics/velo})
  * stores block states, block-entity data and every scheduled block / fluid tick with its delay and
  * priority, so a pasted contraption keeps running exactly where it was. {@code .litematic} files (Litematica's format, all
  * regions) can be loaded too.
@@ -111,7 +111,7 @@ public final class SchematicIO {
 			}
 			int version = in.readInt();
 			if (version > VERSION) {
-				throw new IOException("Made by a newer Velo Client");
+				throw new IOException("Made by a newer QRX_ Client");
 			}
 			readString(in);
 			in.readLong();
@@ -325,7 +325,7 @@ public final class SchematicIO {
 	private static final int LITEMATIC_VERSION = 7;
 
 	/**
-	 * Writes a clip as a .litematic with one region, so friends without Velo can load it in Litematica: blocks, block
+	 * Writes a clip as a .litematic with one region, so friends without QRX_ can load it in Litematica: blocks, block
 	 * entities, entities and the scheduled block / fluid ticks.
 	 */
 	public static void saveLitematic(Path file, Clip clip, String name) throws IOException {
@@ -452,8 +452,8 @@ public final class SchematicIO {
 		Object meta = RmWorld.nbtCompound();
 		RmWorld.nbtPut(meta, "Name", regionName);
 		String author = net.veloclient.velo.client.gui.title.MenuInfo.username();
-		RmWorld.nbtPut(meta, "Author", author == null || author.isBlank() ? "Velo Client" : author);
-		RmWorld.nbtPut(meta, "Description", "Made with Velo Client Redstone Mode");
+		RmWorld.nbtPut(meta, "Author", author == null || author.isBlank() ? "QRX_ Client" : author);
+		RmWorld.nbtPut(meta, "Description", "Made with QRX_ Client Redstone Mode");
 		RmWorld.nbtPut(meta, "RegionCount", 1);
 		RmWorld.nbtPut(meta, "TotalVolume", (int) Math.min(Integer.MAX_VALUE, clip.volume()));
 		RmWorld.nbtPut(meta, "TotalBlocks", blocks);
@@ -625,7 +625,7 @@ public final class SchematicIO {
 				save(file, clip, clean);
 			}
 			net.minecraft.client.MinecraftClient.getInstance().execute(() -> RmState.info("Saved " + file.getFileName()
-					+ (litematic ? " - in schematics/, ready for Litematica" : " - find it under Schematics > Velo")));
+					+ (litematic ? " - in schematics/, ready for Litematica" : " - find it under Schematics > QRX_")));
 		} catch (IOException e) {
 			net.minecraft.client.MinecraftClient.getInstance().execute(() -> RmState.error("Couldn't save: " + e.getMessage()));
 		}

@@ -10,7 +10,7 @@ import net.veloclient.velo.vk.mc.VeloVkExtras;
 
 /**
  * 26.2's pipeline builder for the shader pack runtime on 1.21.11, around 1.21.11's: bind group layouts become the pipeline's
- * own samplers and uniforms, several colour targets one colour state (blending per target goes to Velo's Vulkan
+ * own samplers and uniforms, several colour targets one colour state (blending per target goes to QRX_'s Vulkan
  * device), and a pipeline without vertices gets the empty vertex format.
  */
 public final class RenderPipeline {

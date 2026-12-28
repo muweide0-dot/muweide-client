@@ -8,10 +8,10 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 /**
- * Velo Turbo - the per-particle frustum check when the Particle Core mod is installed (the launcher's performance set
+ * QRX_ Turbo - the per-particle frustum check when the Particle Core mod is installed (the launcher's performance set
  * has it). With its default culling setting ("aggressive") that mod's wrapper around the frustum call only passes the
  * call on - but through a boxed argument array, an Operation object and two bridge calls for every particle in every
- * frame (profiled: ~8% of the render thread with 9k particles on screen). While that is all it would do, Velo asks the
+ * frame (profiled: ~8% of the render thread with 9k particles on screen). While that is all it would do, QRX_ asks the
  * frustum itself and keeps the mod's one other rule (particles it blacklisted always count as visible). Everything is
  * looked up by reflection once, and any surprise (another version, a third mod hooking the same method, the mod's
  * setting changed) puts the mod's own wrapper back in charge. Off with {@code -Dvelo.noParticleCoreBypass=true}.
@@ -24,7 +24,7 @@ public final class ParticleCoreBridge {
 	private static final java.util.Set<String> KNOWN = java.util.Set.of("particle_core", "velo-client");
 	private static final Pattern HANDLER = Pattern.compile("^[A-Za-z]+\\$[a-z]{3}\\d{3}\\$([^$]+)\\$");
 
-	/** True for the frame being extracted when Velo's own check may replace the mod's pass-through wrapper. */
+	/** True for the frame being extracted when QRX_'s own check may replace the mod's pass-through wrapper. */
 	public static boolean bypass;
 	private static boolean checked;
 	private static boolean usable;
@@ -69,7 +69,7 @@ public final class ParticleCoreBridge {
 	private static long compared;
 	private static long mismatches;
 
-	/** Dev check ({@code -Dvelo.particleCullVerify=true}): Velo's answer against the mod's own wrapper chain. */
+	/** Dev check ({@code -Dvelo.particleCullVerify=true}): QRX_'s answer against the mod's own wrapper chain. */
 	public static void verified(boolean velo, boolean mod) {
 		compared++;
 		if (velo != mod) {
@@ -90,7 +90,7 @@ public final class ParticleCoreBridge {
 			if (!Holder.OK) {
 				return false;
 			}
-			// only Particle Core and Velo itself may have hooks in the group: a third mod's wrapper on the same call would be skipped too
+			// only Particle Core and QRX_ itself may have hooks in the group: a third mod's wrapper on the same call would be skipped too
 			for (Method m : group.getDeclaredMethods()) {
 				Matcher matcher = HANDLER.matcher(m.getName());
 				if (matcher.find() && !KNOWN.contains(matcher.group(1))) {
@@ -98,7 +98,7 @@ public final class ParticleCoreBridge {
 					return false;
 				}
 			}
-			net.veloclient.velo.VeloClient.LOGGER.info("[Turbo] particle culling: Velo's direct frustum check replaces Particle Core's pass-through wrapper");
+			net.veloclient.velo.VeloClient.LOGGER.info("[Turbo] particle culling: QRX_'s direct frustum check replaces Particle Core's pass-through wrapper");
 			return true;
 		} catch (ReflectiveOperationException | RuntimeException | LinkageError e) {
 			return false;

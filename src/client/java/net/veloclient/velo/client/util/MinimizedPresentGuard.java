@@ -21,7 +21,7 @@ public final class MinimizedPresentGuard {
 		}
 		boolean minimized = WindowFront.iconic();
 		if (minimized && !wasMinimized) {
-			org.slf4j.LoggerFactory.getLogger("Velo").info("Window minimized mid-frame - skipping the OpenGL blit/swap (Intel driver crash guard)");
+			org.slf4j.LoggerFactory.getLogger("QRX_").info("Window minimized mid-frame - skipping the OpenGL blit/swap (Intel driver crash guard)");
 		}
 		wasMinimized = minimized;
 		return minimized;

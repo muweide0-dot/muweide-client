@@ -9,10 +9,10 @@ import org.spongepowered.asm.mixin.Unique;
 *///?}
 
 /**
- * Velo Turbo (26.2+, with the HUD canvas): vanilla's hotbar, hearts, food, armour and XP bars are the biggest part of the
+ * QRX_ Turbo (26.2+, with the HUD canvas): vanilla's hotbar, hearts, food, armour and XP bars are the biggest part of the
  * HUD's extraction cost. Their state only changes on client ticks (plus the selected slot and the item pop animation), so
  * between ticks the last extraction's elements are handed to the recorder again instead of extracting every frame.
- * Everything else (crosshair, chat, Velo's modules...) is extracted as before.
+ * Everything else (crosshair, chat, QRX_'s modules...) is extracted as before.
  */
 //? if >=26.2 {
 /*@Mixin(net.minecraft.client.gui.Hud.class)

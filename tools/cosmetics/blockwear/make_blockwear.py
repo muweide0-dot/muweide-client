@@ -119,7 +119,7 @@ def compare(reference, out):
     mine = [m.__name__ for m in weardesigns.ALL]
     mine = [i for i in mine if (out / f"{i}.png").exists()]
     slot = lambda i: json.loads((OUT / f"{i}.json").read_text())["slot"]
-    # the back items first, like the reference folders - the Velo backpack next to his own backpack
+    # the back items first, like the reference folders - the QRX_ backpack next to his own backpack
     mine.sort(key=lambda i: (i != "velo_backpack", slot(i) != "back"))
     w, h = 480, 240
     n = len(mine)

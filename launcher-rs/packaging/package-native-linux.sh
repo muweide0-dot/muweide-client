@@ -5,12 +5,12 @@
 #
 #   velo-client-launcher_<version>_amd64.deb      same file name and PACKAGE NAME as jpackage's, so `apt install ./new.deb` upgrades the
 #                                                 Java package in place. Installs to /opt/velo-client-launcher like jpackage; the old
-#                                                 `bin/Velo Client Launcher` path is a tiny wrapper, so an old menu entry, an old launcher's
+#                                                 `bin/QRX_ Client Launcher` path is a tiny wrapper, so an old menu entry, an old launcher's
 #                                                 "restart after update" and the AUR-style /usr/bin command keep working.
-#   Velo-Client-<version>-x86_64.AppImage         optional (needs appimagetool: APPIMAGETOOL=<path>); the AppDir is always built and checked
+#   QRX_-Client-<version>-x86_64.AppImage         optional (needs appimagetool: APPIMAGETOOL=<path>); the AppDir is always built and checked
 #
 # usage: package-native-linux.sh <version> [--out <dir>] [--install <dir>]
-# env: VELO_LAUNCHER_DEV=true (tester flavour: package velo-client-tester, "Velo Client Tester"), APPIMAGETOOL=<appimagetool binary>
+# env: VELO_LAUNCHER_DEV=true (tester flavour: package velo-client-tester, "QRX_ Client Tester"), APPIMAGETOOL=<appimagetool binary>
 set -euo pipefail
 version=${1:?usage: package-native-linux.sh <version> [--out dir] [--install dir]}
 shift
@@ -28,8 +28,8 @@ done
 install=${install:-$out/install-linux-x64}
 [ -x "$install/velo-launcher" ] || { echo "no $install/velo-launcher (run package-native.sh first)" >&2; exit 1; }
 
-pkg=velo-client-launcher; title="Velo Client Launcher"; infix=Client
-if [ "${VELO_LAUNCHER_DEV:-}" = true ]; then pkg=velo-client-tester; title="Velo Client Tester"; infix=Tester; fi
+pkg=velo-client-launcher; title="QRX_ Client Launcher"; infix=Client
+if [ "${VELO_LAUNCHER_DEV:-}" = true ]; then pkg=velo-client-tester; title="QRX_ Client Tester"; infix=Tester; fi
 icon=$install/$pkg.png
 [ -f "$icon" ] || { echo "no $icon" >&2; exit 1; }
 opt=/opt/$pkg
@@ -41,7 +41,7 @@ desktop() { # <exec>
 Type=Application
 Name=$title
 GenericName=Minecraft Launcher
-Comment=Launch Minecraft with your Velo Client mod profiles
+Comment=Launch Minecraft with your QRX_ Client mod profiles
 Exec=$1
 Icon=$pkg
 Terminal=false
@@ -74,13 +74,13 @@ Section: games
 Priority: optional
 Architecture: amd64
 Installed-Size: $size
-Maintainer: Velo Client <support@velo-client.com>
-Homepage: https://velo-client.com
+Maintainer: QRX_ Client <support@qrx.invalid>
+Homepage: https://qrx.invalid
 Depends: libc6, libasound2t64 | libasound2, libfontconfig1, libfreetype6, libegl1, libgl1, libx11-6, libxkbcommon0, libxkbcommon-x11-0, libwayland-client0, libxcursor1, libxi6, libxrandr2, xdg-utils
 Recommends: xdg-desktop-portal
 Suggests: gamemode
-Description: Launch Minecraft with your Velo Client mod profiles
- The native Velo Client launcher. Replaces the Java launcher of the same name in place.
+Description: Launch Minecraft with your QRX_ Client mod profiles
+ The native QRX_ Client launcher. Replaces the Java launcher of the same name in place.
 CONTROL
 cat > "$tree/DEBIAN/postinst" <<'POST'
 #!/bin/sh
@@ -111,7 +111,7 @@ exec "$here/usr/bin/velo-launcher" "$@"
 RUN
 chmod 755 "$dir/AppRun"
 if [ -n "${APPIMAGETOOL:-}" ] && [ -x "$APPIMAGETOOL" ]; then
-	image=$out/Velo-$infix-$version-x86_64.AppImage
+	image=$out/QRX_-$infix-$version-x86_64.AppImage
 	rm -f "$image"
 	ARCH=x86_64 "$APPIMAGETOOL" --appimage-extract-and-run "$dir" "$image" >/dev/null
 	echo "AppImage: $image"

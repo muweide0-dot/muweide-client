@@ -1,7 +1,7 @@
 package net.veloclient.velo.client.modules.rendering;
 
 /**
- * Velo Shaders: entities in the sun shadow maps - players (cape, wings and the other cosmetics come
+ * QRX_ Shaders: entities in the sun shadow maps - players (cape, wings and the other cosmetics come
  * along, they're render layers), mobs, items. After the terrain shadow pass the frame's entity
  * render states are submitted again into a storage of our own and drawn from the sun into the
  * shadow map. Your own player is extracted extra in first person (vanilla leaves it out there),
@@ -80,17 +80,17 @@ public final class VeloShadowEntities {
 			nearCount++;
 		}
 		if (Boolean.getBoolean("velo.shaderDebugLog") && (++debugFrames % 300) == 0) {
-			net.veloclient.velo.VeloClient.LOGGER.info("Velo shadow entities: {} states, {} near, {} far", FRAME_STATES.size(), nearCount, farCount);
+			net.veloclient.velo.VeloClient.LOGGER.info("QRX_ shadow entities: {} states, {} near, {} far", FRAME_STATES.size(), nearCount, farCount);
 		}
 		if (nearCount > 0) {
 			if (nearProjection == null) {
-				nearProjection = new net.minecraft.client.renderer.ProjectionMatrixBuffer("Velo near shadow entities");
+				nearProjection = new net.minecraft.client.renderer.ProjectionMatrixBuffer("QRX_ near shadow entities");
 			}
 			draw(features, NEAR_SUBMITS, near, nearProjection, VeloShadowMap.NEAR_PROJECTION, VeloShadowMap.NEAR_VIEW);
 		}
 		if (farCount > 0) {
 			if (farProjection == null) {
-				farProjection = new net.minecraft.client.renderer.ProjectionMatrixBuffer("Velo shadow entities");
+				farProjection = new net.minecraft.client.renderer.ProjectionMatrixBuffer("QRX_ shadow entities");
 			}
 			draw(features, FAR_SUBMITS, VeloShadowMap.target(), farProjection, VeloShadowMap.PROJECTION, VeloShadowMap.VIEW);
 		}

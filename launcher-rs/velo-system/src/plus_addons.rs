@@ -16,7 +16,7 @@ pub enum State {
     NotInstalled,
     Enabled,
     Disabled,
-    /// Parked as `.jar.mismatch`: built for a different Velo Client version than this profile has.
+    /// Parked as `.jar.mismatch`: built for a different QRX_ Client version than this profile has.
     Mismatch,
 }
 
@@ -66,7 +66,7 @@ pub fn install_now(env: &Env, server: &dyn Server, mods_dir: &Path, version: &Ga
         problem = Some("The Addons didn't arrive - try again in a minute.".into());
     }
     if let Some(problem) = &problem {
-        log::info(format!("Velo+ Addons not added to {}: {problem}", mods_dir.display()));
+        log::info(format!("QRX_+ Addons not added to {}: {problem}", mods_dir.display()));
     }
     problem
 }
@@ -98,7 +98,7 @@ pub fn set_enabled(mods_dir: &Path, enabled: bool) {
         Ok(())
     })();
     if let Err(e) = moved {
-        log::warn("Couldn't switch the Velo Client Addons", Some(&e));
+        log::warn("Couldn't switch the QRX_ Client Addons", Some(&e));
     }
 }
 
@@ -111,7 +111,7 @@ pub fn remove(mods_dir: &Path) {
         Ok(())
     })();
     if let Err(e) = removed {
-        log::warn("Couldn't remove the Velo Client Addons", Some(&e));
+        log::warn("Couldn't remove the QRX_ Client Addons", Some(&e));
     }
 }
 
@@ -130,7 +130,7 @@ fn sync_inner(env: &Env, server: &dyn Server, mods_dir: &Path, version: &GameVer
     let (member, access) = match status {
         Ok(v) => v,
         // offline / signed out: no change
-        Err(e) => return Some(format!("Couldn't reach the Velo server ({e}) - check that you're online and signed in.")),
+        Err(e) => return Some(format!("Couldn't reach the QRX_ server ({e}) - check that you're online and signed in.")),
     };
     if member || access {
         // the signed proof the game checks offline
@@ -142,13 +142,13 @@ fn sync_inner(env: &Env, server: &dyn Server, mods_dir: &Path, version: &GameVer
             Ok(())
         })();
         if let Err(e) = proof {
-            log::warn("Couldn't fetch the Velo+ proof", Some(&e));
+            log::warn("Couldn't fetch the QRX_+ proof", Some(&e));
         }
     }
     match apply(env, server, mods_dir, version, access, install) {
         Ok(problem) => problem,
         Err(e) => {
-            log::warn(format!("Couldn't sync the Velo Client Addons in {}", mods_dir.display()), Some(&e));
+            log::warn(format!("Couldn't sync the QRX_ Client Addons in {}", mods_dir.display()), Some(&e));
             Some(format!("Couldn't install the Addons: {e}"))
         }
     }
@@ -200,7 +200,7 @@ fn apply(env: &Env, server: &dyn Server, mods_dir: &Path, version: &GameVersion,
         }
     }
     std::fs::write(&dest, jar)?;
-    log::info(format!("Installed Velo Client Addons for {}", version.id));
+    log::info(format!("Installed QRX_ Client Addons for {}", version.id));
     Ok(None)
 }
 

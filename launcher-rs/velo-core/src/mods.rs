@@ -42,7 +42,7 @@ fn fabric_json(jar: &Path) -> Option<Value> {
     modinfo::lenient_json(&text)
 }
 
-// ---------------------------------------------------------------- the Velo jar
+// ---------------------------------------------------------------- the QRX_ jar
 
 fn is_velo_jar(name: &str) -> bool {
     name.starts_with("velo-client-") && name.ends_with(".jar")
@@ -109,7 +109,7 @@ pub fn cached_is_current(env: &Env, key: &str) -> bool {
     compare_versions(version, &env.app_version).is_ge()
 }
 
-/// Play has to download the Velo jar for `key` first: nothing bundled, nothing downloaded for this launcher. Tester
+/// Play has to download the QRX_ jar for `key` first: nothing bundled, nothing downloaded for this launcher. Tester
 /// builds never download (their jars are dev builds that only come bundled).
 pub fn needs_download(env: &Env, key: &str) -> bool {
     !env.dev && current_jar_path(env, key).is_none()
@@ -184,7 +184,7 @@ pub fn disable_mismatched_addons(mods_dir: &Path) {
     for (name, jar) in all.iter().filter(|(n, _)| is_addons_jar(n) && n.ends_with(".jar")) {
         if let Some(wanted) = required_client_version(jar).filter(|w| *w != client) {
             if std::fs::rename(jar, mods_dir.join(format!("{name}.mismatch"))).is_ok() {
-                log::info(format!("Switched off {name}: it needs Velo Client {wanted}, this profile has {client}"));
+                log::info(format!("Switched off {name}: it needs QRX_ Client {wanted}, this profile has {client}"));
             }
         }
     }
@@ -398,7 +398,7 @@ const NEEDS: [(&str, &str); 6] = [
 const CLASHES: [(&str, &str); 3] = [("cull-fewer-leaves", "moreculling"), ("sarcio", "zirconium"), ("gnetum", "vulkanmod")];
 const RETIRED: [(&str, &str); 2] = [("modmenu", "modmenu"), ("placeholder-api", "placeholder-api")];
 /// `(slug, game version)`: mods of ours that cost more than they save there. Gnetum on 1.21.11 halves the frame rate
-/// (measured 2026-12-25: 680 to 1250 FPS without it, the same picture) and keeps Velo's Vulkan renderer off.
+/// (measured 2026-12-25: 680 to 1250 FPS without it, the same picture) and keeps QRX_'s Vulkan renderer off.
 const SLOW_ON: [(&str, &str); 1] = [("gnetum", "1.21.11")];
 const FABRIC_API_PROJECT: &str = "P7dR8mSH";
 const PLACEHOLDER_API_PROJECT: &str = "eXts2L7r";
@@ -597,7 +597,7 @@ fn sync_performance_mods(env: &Env, id: &str, state: &mut State, mods_dir: &Path
             if !modinfo::someone_depends(mods_dir, mod_id, &name) {
                 remove_with_disabled(mods_dir, &name);
                 state.installed.shift_remove(slug);
-                log::info(format!("Removed {name} - Velo's Mods page does what it did"));
+                log::info(format!("Removed {name} - QRX_'s Mods page does what it did"));
             }
         }
     }
@@ -773,12 +773,12 @@ fn sync_distant_horizons(env: &Env, state: &mut State, mods_dir: &Path, version:
     }
 }
 
-/// VulkanMod is gone: Vulkan on 1.21.11 is Velo's own renderer (26.2+ the game's). A VulkanMod jar this launcher installed
+/// VulkanMod is gone: Vulkan on 1.21.11 is QRX_'s own renderer (26.2+ the game's). A VulkanMod jar this launcher installed
 /// earlier (and only that one) is removed, and the jars it set aside next to it come back.
 fn retire_vulkan_mod(state: &mut State, mods_dir: &Path) {
     if let Some(name) = state.vulkan_mod_file.take() {
         remove_with_disabled(mods_dir, &name);
-        log::info(format!("Removed {name} - Velo doesn't use VulkanMod any more"));
+        log::info(format!("Removed {name} - QRX_ doesn't use VulkanMod any more"));
         state.vulkan_mod_game_version = None;
     }
     // a jar that can't be put back yet stays listed for the next start
@@ -839,7 +839,7 @@ fn iris_shaders_on(game_dir: &Path) -> bool {
     !pack.is_empty() && !value("enableShaders").is_some_and(|v| v.eq_ignore_ascii_case("false"))
 }
 
-/// Iris without a shader pack draws nothing of its own, yet it needs OpenGL - it was what kept most players off Velo's
+/// Iris without a shader pack draws nothing of its own, yet it needs OpenGL - it was what kept most players off QRX_'s
 /// Vulkan renderer on 1.21.11 (1.6.3 perf reports, Dec 2026: 17 of 85 installs, none with a pack on; Vulkan there runs
 /// about +50 % FPS on comparable PCs). For one start
 /// it is set aside instead, when nothing else needs OpenGL and no other mod needs Iris. Picking OpenGL for the profile

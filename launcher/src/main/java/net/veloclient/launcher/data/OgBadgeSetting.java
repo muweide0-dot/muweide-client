@@ -9,7 +9,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 
 /**
- * The OG badge (players from Velo's first two weeks): the same file the game reads ({@code config/og-badge.json}) -
+ * The OG badge (players from QRX_'s first two weeks): the same file the game reads ({@code config/og-badge.json}) -
  * whether the player shows it (opt-in, off by default), whether the server said they may, and whether the launcher
  * already thanked them.
  */

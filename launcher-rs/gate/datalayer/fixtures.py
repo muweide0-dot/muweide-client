@@ -58,7 +58,7 @@ w(inst / 'installed-mods.json', json.dumps([
     {'projectId': 'P1', 'versionId': 'V1', 'filename': 'a.jar', 'title': 'Alpha <mod>', 'description': 'd', 'iconUrl': 'https://x/i.png', 'versionNumber': '1.0', 'projectType': 'mod'},
     {'projectId': 'P2', 'versionId': 'V2', 'filename': 'b.jar', 'title': 'Missing', 'projectType': 'mod'},
     {'projectId': 'P3', 'versionId': 'V3', 'filename': 'c.jar', 'title': 'Charlie', 'projectType': 'mod'},
-    {'projectId': 'P4', 'versionId': 'V4', 'filename': 'velo-client-1.jar', 'title': 'Velo', 'projectType': 'mod'}, None], indent=2))
+    {'projectId': 'P4', 'versionId': 'V4', 'filename': 'velo-client-1.jar', 'title': 'QRX_', 'projectType': 'mod'}, None], indent=2))
 w(inst / 'installed-resourcepacks.json', '[{"projectId":"R1","versionId":"RV","filename":"pack.zip","title":"Pack","projectType":"resourcepack"}]')
 w(inst / 'resourcepacks' / 'pack.zip', b'zip', True)
 w(inst / 'applied-modpack.json', '{"projectId":"MP","versionId":"MV","title":"Pack & Co","versionNumber":"2.0","iconUrl":null}')

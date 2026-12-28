@@ -1,7 +1,7 @@
 {
-  "name": "Velo Panel",
-  "short_name": "Velo Panel",
-  "description": "Velo Client owner panel",
+  "name": "QRX_ Panel",
+  "short_name": "QRX_ Panel",
+  "description": "QRX_ Client owner panel",
   "id": "/",
   "start_url": "/",
   "scope": "/",

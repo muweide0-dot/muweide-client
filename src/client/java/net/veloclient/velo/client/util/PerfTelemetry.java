@@ -32,10 +32,10 @@ import java.util.Map;
 
 /**
  * Anonymous performance numbers after an update (owner 2026-11-24: "see if an update broke or improved something",
- * 2026-12-07: "also send the biggest FPS eaters", "only on the first launch, for 60 s"): one report per Velo version,
+ * 2026-12-07: "also send the biggest FPS eaters", "only on the first launch, for 60 s"): one report per QRX_ version,
  * from the first 60 seconds of real play after the update - start-up time and heap; FPS, 1 % and 0.1 % lows, long
  * frames and garbage collection; what the game thread spent that time on ({@link PerfSampler}); which graphics API and
- * why; the hardware, video settings, scene size, enabled Velo modules and installed mods. After that nothing is measured
+ * why; the hardware, video settings, scene size, enabled QRX_ modules and installed mods. After that nothing is measured
  * until the next update. No name, no UUID, no server, no world, no chat, no file paths - only a random id per install
  * so repeats can be counted once.
  * <p>
@@ -261,10 +261,10 @@ public final class PerfTelemetry {
 	private static void giveUp(Throwable t) {
 		sent = true;
 		stop();
-		net.veloclient.velo.VeloClient.LOGGER.debug("[Velo] performance report switched off for this session", t);
+		net.veloclient.velo.VeloClient.LOGGER.debug("[QRX_] performance report switched off for this session", t);
 	}
 
-	/** True until this Velo version's one report has gone out; a launch without enough play leaves it for the next. */
+	/** True until this QRX_ version's one report has gone out; a launch without enough play leaves it for the next. */
 	private static boolean reportDue() {
 		try {
 			JsonObject state = state();
@@ -441,7 +441,7 @@ public final class PerfTelemetry {
 			r.addProperty("limit", capped ? "capped" : load >= 92 || wait >= 30 ? "gpu" : load >= 0 && load < 75 || wait < 10 ? "cpu" : "mixed");
 		}
 		if (AB && abFrames[0] > 0 && abFrames[1] > 0) {
-			net.veloclient.velo.VeloClient.LOGGER.info("[Velo] perf A/B telemetry: on {} ms/frame ({} frames), off {} ms/frame ({} frames), {} samples at {} us",
+			net.veloclient.velo.VeloClient.LOGGER.info("[QRX_] perf A/B telemetry: on {} ms/frame ({} frames), off {} ms/frame ({} frames), {} samples at {} us",
 					String.format(Locale.ROOT, "%.4f", abNanos[0] / 1e6 / abFrames[0]), abFrames[0],
 					String.format(Locale.ROOT, "%.4f", abNanos[1] / 1e6 / abFrames[1]), abFrames[1],
 					sampler == null ? 0 : sampler.samples(), sampler == null ? 0 : sampler.sampleMicros());
@@ -480,9 +480,9 @@ public final class PerfTelemetry {
 					.send(HttpRequest.newBuilder(URI.create(base + "/v1/telemetry/perf")).timeout(Duration.ofSeconds(15))
 							.header("Content-Type", "application/json").POST(HttpRequest.BodyPublishers.ofString(r.toString())).build(),
 							HttpResponse.BodyHandlers.discarding());
-			net.veloclient.velo.VeloClient.LOGGER.info("[Velo] performance report sent (HTTP {})", response.statusCode());
+			net.veloclient.velo.VeloClient.LOGGER.info("[QRX_] performance report sent (HTTP {})", response.statusCode());
 			if (TEST_SECONDS > 0) {
-				net.veloclient.velo.VeloClient.LOGGER.info("[Velo] test report: {}", r);
+				net.veloclient.velo.VeloClient.LOGGER.info("[QRX_] test report: {}", r);
 			}
 		} catch (Throwable ignored) {
 			// offline: nothing to report

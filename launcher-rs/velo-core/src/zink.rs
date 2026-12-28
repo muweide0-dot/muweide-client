@@ -5,7 +5,7 @@ use crate::env::Env;
 use std::collections::BTreeMap;
 use std::path::PathBuf;
 
-/// The one version that runs on Zink (its Velo mod reports whether the start really drew through it).
+/// The one version that runs on Zink (its QRX_ mod reports whether the start really drew through it).
 pub const VERSION: &str = "1.8.9";
 
 /// The status file line the launcher leaves before a start; the game overwrites it once it has drawn for a while.

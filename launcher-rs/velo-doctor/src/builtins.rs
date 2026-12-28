@@ -1,4 +1,4 @@
-//! `data/VeloBuiltins`: popular mods whose feature Velo already has built in, by Modrinth slug or title fragment.
+//! `data/VeloBuiltins`: popular mods whose feature QRX_ already has built in, by Modrinth slug or title fragment.
 
 const BY_SLUG: &[(&str, &[&str])] = &[
     ("World Map & Minimap", &["xaeros-world-map", "xaeros-minimap", "journeymap", "voxelmap-updated", "voxelmap", "antique-atlas"]),
@@ -16,7 +16,7 @@ const BY_SLUG: &[(&str, &[&str])] = &[
     ("Waypoints", &["waypoints"]),
     ("Hitbox Visualizer", &["hitboxes"]),
     ("Chunk Boundary Overlay", &["chunk-borders"]),
-    ("Velo Rewind (replays)", &["replaymod", "flashback"]),
+    ("QRX_ Rewind (replays)", &["replaymod", "flashback"]),
     ("Chat Heads", &["chat-heads"]),
     ("Dynamic FPS (Performance Boost)", &["dynamic-fps"]),
     ("Ping Display", &["better-ping-display"]),
@@ -31,7 +31,7 @@ const BY_TITLE: &[(&str, &[&str])] = &[
     ("Better F3", &["betterf3", "better f3"]),
     ("Zoom", &["zoomify", "ok zoomer"]),
     ("Free Look", &["freelook", "free look"]),
-    ("Velo Rewind (replays)", &["replay mod", "flashback"]),
+    ("QRX_ Rewind (replays)", &["replay mod", "flashback"]),
     ("Chat Heads", &["chat heads"]),
     ("Dynamic FPS (Performance Boost)", &["dynamic fps"]),
     ("Ping Display", &["better ping display", "ping display"]),
@@ -57,7 +57,7 @@ const BY_TITLE: &[(&str, &[&str])] = &[
     ("Shulker Preview", &["shulker preview"]),
 ];
 
-/// The Velo feature that already does what this mod does.
+/// The QRX_ feature that already does what this mod does.
 pub fn feature_for(slug: Option<&str>, title: Option<&str>) -> Option<&'static str> {
     if let Some(slug) = slug {
         let slug = slug.to_lowercase();

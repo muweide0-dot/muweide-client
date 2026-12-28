@@ -44,7 +44,7 @@ public final class ScreenshotTour {
 			return;
 		}
 		folder = Path.of(target);
-		VeloClient.LOGGER.info("Velo screenshot tour enabled -> {}", folder);
+		VeloClient.LOGGER.info("QRX_ screenshot tour enabled -> {}", folder);
 		ClientTickEvents.END_CLIENT_TICK.register(ScreenshotTour::tick);
 	}
 
@@ -382,7 +382,7 @@ public final class ScreenshotTour {
 			}
 			case 1075 -> shot(client, "25-status-bars");
 			case 1080 -> {
-				setChoice("hunger", "Food Icon Style", "Velo Style");
+				setChoice("hunger", "Food Icon Style", "QRX_ Style");
 				setColor("hunger", "Food Color (Recolored)", 0xFFE0A030);
 				setColor("hearts", "Heart Color", 0xFFE3262B);
 			}
@@ -447,7 +447,7 @@ public final class ScreenshotTour {
 	/** A few chat lines with emoji and :shortcodes: for the Emoji Chat screenshot. */
 	private static void emojiChat(MinecraftClient client) {
 		String[] lines = {"<Velo2k> gg everyone :fire: :fire:", "<Steve> that clutch was insane \uD83D\uDE02\uD83D\uDC80",
-				"<Alex> :tada: Velo 0.9.8 is out! :rocket: :heart:", "<Notch> nice build :eyes: :100:"};
+				"<Alex> :tada: QRX_ 0.9.8 is out! :rocket: :heart:", "<Notch> nice build :eyes: :100:"};
 		for (String line : lines) {
 			//? if <26.1 {
 			client.inGameHud.getChatHud().addMessage(net.minecraft.text.Text.literal(line));
@@ -694,7 +694,7 @@ public final class ScreenshotTour {
 				var dash = new net.veloclient.velo.client.gui.window.ModuleConfigScreen(ModuleRegistry.get("performance-boost").orElseThrow(), null);
 				List<Object[]> steps = new java.util.ArrayList<>();
 				steps.add(new Object[] {2, (Runnable) () -> client.setScreen(dash)});
-				String[] sections = {"Preset", "Frame Rate", "View Distance", "Visuals", "Velo Engine", "Cosmetics"};
+				String[] sections = {"Preset", "Frame Rate", "View Distance", "Visuals", "QRX_ Engine", "Cosmetics"};
 				for (String section : sections) {
 					steps.add(new Object[] {2, (Runnable) () -> dash.selectSectionForTour(section)});
 					steps.add(new Object[] {30, (Runnable) () -> shot(client, "perfboost-" + section.toLowerCase(java.util.Locale.ROOT).replace(' ', '-'))});
@@ -1112,7 +1112,7 @@ public final class ScreenshotTour {
 				}
 				yield steps;
 			}
-			// Essential's own screens, for the check of it on Velo's Vulkan renderer
+			// Essential's own screens, for the check of it on QRX_'s Vulkan renderer
 			case "essential" -> {
 				List<Object[]> steps = new java.util.ArrayList<>();
 				steps.add(new Object[] {2, (Runnable) () -> client.setScreen(new net.minecraft.client.gui.screen.GameMenuScreen(true))});
@@ -1135,7 +1135,7 @@ public final class ScreenshotTour {
 				}
 				yield steps;
 			}
-			// Iris with a pack chosen but off, then on, then off: Velo's speedups have to step aside and come back
+			// Iris with a pack chosen but off, then on, then off: QRX_'s speedups have to step aside and come back
 			case "irispack" -> {
 				List<Object[]> steps = new java.util.ArrayList<>();
 				steps.add(new Object[] {100, (Runnable) () -> shot(client, "iris-off")});
@@ -1538,7 +1538,7 @@ public final class ScreenshotTour {
 					// the real startup overlay isn't in the target the tour captures
 					new Object[] {0, (Runnable) () -> client.setScreen(new LoadingPreviewScreen())},
 					new Object[] {20, (Runnable) () -> shot(client, "loading")});
-			// Velo server list + skinned dialogs (2026-11-28): multiplayer (pings need a few seconds), worlds, a confirmation
+			// QRX_ server list + skinned dialogs (2026-11-28): multiplayer (pings need a few seconds), worlds, a confirmation
 			case "servers" -> {
 				//? if <26.1 {
 				net.minecraft.client.gui.screen.Screen title = new net.minecraft.client.gui.screen.TitleScreen();
@@ -1698,7 +1698,7 @@ public final class ScreenshotTour {
 							"setblock " + (x + 2) + p + (y + 1) + p + (z + 4) + " oak_door[half=upper,facing=north]",
 							"setblock " + (x + 4) + p + y + p + (z + 3) + " chest[facing=north]{Items:[{Slot:0b,id:\"minecraft:diamond\",count:3},"
 									+ "{Slot:5b,id:\"minecraft:redstone\",count:64}]}",
-							"setblock " + x + p + y + p + (z + 3) + " oak_sign[rotation=8]{front_text:{messages:[\"Velo\",\"paste\",\"test\",\"\"]}}",
+							"setblock " + x + p + y + p + (z + 3) + " oak_sign[rotation=8]{front_text:{messages:[\"QRX_\",\"paste\",\"test\",\"\"]}}",
 							"setblock " + (x + 6) + p + y + p + (z + 4) + " stone",
 							"setblock " + (x + 6) + p + (y + 1) + p + (z + 4) + " sand",
 							// entities: an item frame on a wall, a 2-wide painting, an armor stand
@@ -1907,7 +1907,7 @@ public final class ScreenshotTour {
 				}
 				yield steps;
 			}
-			// a team question about a bug report (fake data) + picking a world in the Velo list
+			// a team question about a bug report (fake data) + picking a world in the QRX_ list
 			case "question" -> {
 				List<Object[]> steps = new java.util.ArrayList<>();
 				steps.add(new Object[] {0, (Runnable) () -> {
@@ -1975,7 +1975,7 @@ public final class ScreenshotTour {
 			case "soak" -> soak(client);
 			//?}
 			//? if >=1.21.10 && <26.1 {
-			// Other mods' settings screens through Velo's Mods page (2026-11-30: their OpenGL calls under own Vulkan).
+			// Other mods' settings screens through QRX_'s Mods page (2026-11-30: their OpenGL calls under own Vulkan).
 			case "modconfigs" -> {
 				List<Object[]> steps = new java.util.ArrayList<>();
 				for (String id : new String[] {"entityculling", "waveycapes"}) {
@@ -2065,7 +2065,7 @@ public final class ScreenshotTour {
 				steps.add(new Object[] {200, (Runnable) () -> tourMem("menu closed again")});
 				yield steps;
 			}
-			// VELO-185: with a pack that puts picture characters into vanilla's button words, chat shows them (vanilla
+			// QRX_-185: with a pack that puts picture characters into vanilla's button words, chat shows them (vanilla
 			// draws them), then the pause menu - which must show only the words.
 			case "packglyph" -> List.of(
 					new Object[] {0, (Runnable) () -> serverCommands(client, "tellraw @a {\"translate\":\"menu.returnToGame\"}",
@@ -2134,7 +2134,7 @@ public final class ScreenshotTour {
 			case "bugreport" -> List.of(
 					new Object[] {0, (Runnable) () -> client.setScreen(new net.veloclient.velo.client.gui.BugReportScreen(null))},
 					new Object[] {30, (Runnable) () -> shot(client, "bugreport")});
-			// Settings > Velo screens set to Vanilla for the title screen and the pause menu, then back to Velo.
+			// Settings > QRX_ screens set to Vanilla for the title screen and the pause menu, then back to QRX_.
 			case "vanillamenus" -> List.of(
 					new Object[] {0, (Runnable) () -> {
 						net.veloclient.velo.client.gui.VeloScreens.setTitle(false);
@@ -2156,7 +2156,7 @@ public final class ScreenshotTour {
 			case "settings" -> List.of(
 					new Object[] {0, (Runnable) () -> client.setScreen(new net.veloclient.velo.client.gui.SettingsTabScreen(null))},
 					new Object[] {30, (Runnable) () -> shot(client, "settings")});
-			// Velo Bridge on a real server: the test server's console fires toast / progress / waypoint / countdown /
+			// QRX_ Bridge on a real server: the test server's console fires toast / progress / waypoint / countdown /
 			// tint+vignette at fixed times after the join (see the bridge test script); this only waits and shoots.
 			case "bridge" -> List.of(
 					// Clean shots: only the server's UI (profiles aren't saved during a tour, so nothing sticks).
@@ -2356,13 +2356,13 @@ public final class ScreenshotTour {
 			case "advback" -> List.of(
 					new Object[] {0, (Runnable) () -> client.setScreen(new net.minecraft.client.gui.screen.GameMenuScreen(true))},
 					new Object[] {10, (Runnable) () -> openVanillaAdvancements(client)},
-					new Object[] {30, (Runnable) () -> VeloClient.LOGGER.info("Velo tour advback: open = {}", screenName(client))},
+					new Object[] {30, (Runnable) () -> VeloClient.LOGGER.info("QRX_ tour advback: open = {}", screenName(client))},
 					new Object[] {2, (Runnable) () -> {
 						if (net.veloclient.velo.client.util.ClientCompat.currentScreen() instanceof net.veloclient.velo.client.gui.window.VeloWindow w) {
 							w.closeForTour();
 						}
 					}},
-					new Object[] {40, (Runnable) () -> VeloClient.LOGGER.info("Velo tour advback: after Back = {}", screenName(client))});
+					new Object[] {40, (Runnable) () -> VeloClient.LOGGER.info("QRX_ tour advback: after Back = {}", screenName(client))});
 			case "skin" -> List.<Object[]>of(
 					new Object[] {0, (Runnable) net.veloclient.velo.client.gui.VeloSkinsScreen::wearEquippedForTour});
 			case "hero" -> hero(client);
@@ -2415,7 +2415,7 @@ public final class ScreenshotTour {
 								.invoke(null, name.substring(8), (java.util.function.Consumer<String>) shotName -> shot(client, shotName));
 						yield steps;
 					} catch (ReflectiveOperationException e) {
-						VeloClient.LOGGER.warn("Velo screenshot tour: no preview scene {} ({})", name, e.toString());
+						VeloClient.LOGGER.warn("QRX_ screenshot tour: no preview scene {} ({})", name, e.toString());
 						yield List.of();
 					}
 				}
@@ -2428,11 +2428,11 @@ public final class ScreenshotTour {
 								.invoke(null, name.substring(4), (java.util.function.Consumer<String>) shotName -> shot(client, shotName));
 						yield steps;
 					} catch (ReflectiveOperationException e) {
-						VeloClient.LOGGER.warn("Velo screenshot tour: no dev scene {} ({})", name, e.toString());
+						VeloClient.LOGGER.warn("QRX_ screenshot tour: no dev scene {} ({})", name, e.toString());
 						yield List.of();
 					}
 				}
-				VeloClient.LOGGER.warn("Velo screenshot tour: unknown scene {}", name);
+				VeloClient.LOGGER.warn("QRX_ screenshot tour: unknown scene {}", name);
 				yield List.of();
 			}
 		};
@@ -2611,7 +2611,7 @@ public final class ScreenshotTour {
 			Files.createDirectories(folder);
 			Files.writeString(folder.resolve("vibe-log.txt"), VIBE_LOG);
 		} catch (Exception e) {
-			VeloClient.LOGGER.warn("Velo screenshot tour: vibe log", e);
+			VeloClient.LOGGER.warn("QRX_ screenshot tour: vibe log", e);
 		}
 	}
 
@@ -2817,7 +2817,7 @@ public final class ScreenshotTour {
 				}
 			}
 			setChoice("hud-style", "Font", "Inter");
-			setChoice("hud-style", "Look", "Velo");
+			setChoice("hud-style", "Look", "QRX_");
 			setChoice("potion-timers", "Style", "List");
 			setChoice("armor-durability", "Style", "Bars");
 			setChoice("keystrokes", "Style", "Glass");
@@ -2837,7 +2837,7 @@ public final class ScreenshotTour {
 		}
 		steps.add(new Object[] {2, (Runnable) () -> {
 			setChoice("hud-style", "Font", "Inter");
-			setChoice("hud-style", "Look", "Velo");
+			setChoice("hud-style", "Look", "QRX_");
 			hudEditForTour = new net.veloclient.velo.client.gui.HudEditScreen(null);
 			client.setScreen(hudEditForTour);
 		}});
@@ -2949,7 +2949,7 @@ public final class ScreenshotTour {
 
 	/**
 	 * Lag spike analysis of everyday play: 60 s of the spike recorder while flying fast through new chunks, turning,
-	 * opening the inventory and the Velo menu; the report goes to spikes.txt in the tour folder.
+	 * opening the inventory and the QRX_ menu; the report goes to spikes.txt in the tour folder.
 	 */
 	private static List<Object[]> spikeRun(MinecraftClient client) {
 		List<Object[]> steps = new ArrayList<>();
@@ -3018,7 +3018,7 @@ public final class ScreenshotTour {
 			try {
 				Files.createDirectories(folder);
 				Files.writeString(folder.resolve("spikes.txt"), result == null ? "no result" : result.summary());
-				VeloClient.LOGGER.info("Velo screenshot tour: spike report saved");
+				VeloClient.LOGGER.info("QRX_ screenshot tour: spike report saved");
 			} catch (Exception e) {
 				VeloClient.LOGGER.error("spike report", e);
 			}
@@ -3026,7 +3026,7 @@ public final class ScreenshotTour {
 		return steps;
 	}
 
-	/** Cosmetics (wings + aura + cloak) from two sides, without and with Velo Shaders - "cosmetics look cursed with shaders". */
+	/** Cosmetics (wings + aura + cloak) from two sides, without and with QRX_ Shaders - "cosmetics look cursed with shaders". */
 	private static List<Object[]> shaderCosmetics(MinecraftClient client) {
 		List<Object[]> steps = new ArrayList<>();
 		steps.add(new Object[] {0, (Runnable) () -> {
@@ -3149,7 +3149,7 @@ public final class ScreenshotTour {
 	/** The Locker's Name Style page, switching through presets (10 animated frames each). */
 	private static List<Object[]> vibeNames(MinecraftClient client) {
 		List<Object[]> steps = new ArrayList<>();
-		String[] presets = System.getProperty("velo.tourNameStyles", "Velo,Inferno,Aurora,Rainbow,Neon Pink,Gold Rush,Glitch,Galaxy,Vaporwave,Ice & Fire").split(",");
+		String[] presets = System.getProperty("velo.tourNameStyles", "QRX_,Inferno,Aurora,Rainbow,Neon Pink,Gold Rush,Glitch,Galaxy,Vaporwave,Ice & Fire").split(",");
 		var screen = new net.veloclient.velo.client.gui.NameStyleScreen(null);
 		steps.add(new Object[] {0, (Runnable) () -> client.setScreen(screen)});
 		steps.add(new Object[] {40, (Runnable) () -> shot(client, "name-screen")});
@@ -3252,7 +3252,7 @@ public final class ScreenshotTour {
 	}
 
 	/**
-	 * Velo Shaders footage for trailers: slow, still-camera shots at golden hour around the "Chalet house" spot
+	 * QRX_ Shaders footage for trailers: slow, still-camera shots at golden hour around the "Chalet house" spot
 	 * ({@code -Dvelo.tourSpot=x,z}): a pan over the forest into the sun, a dolly towards the house, a slide through the trees
 	 * and you with wings in third person. One frame per tick = 60 fps footage.
 	 */
@@ -4501,7 +4501,7 @@ public final class ScreenshotTour {
 				}
 			}
 		} catch (Exception e) {
-			VeloClient.LOGGER.error("Velo screenshot tour: test icons failed", e);
+			VeloClient.LOGGER.error("QRX_ screenshot tour: test icons failed", e);
 		}
 		*///?}
 	}
@@ -4712,13 +4712,13 @@ public final class ScreenshotTour {
 			net.minecraft.client.Screenshot.takeScreenshot(client.gameRenderer.mainRenderTarget(), image -> {
 				try (image) {
 					image.writeToFile(file);
-					VeloClient.LOGGER.info("Velo screenshot tour saved {}", file);
+					VeloClient.LOGGER.info("QRX_ screenshot tour saved {}", file);
 				} catch (Exception e) {
-					VeloClient.LOGGER.error("Velo screenshot tour: saving {} failed", file, e);
+					VeloClient.LOGGER.error("QRX_ screenshot tour: saving {} failed", file, e);
 				}
 			});
 		} catch (Exception e) {
-			VeloClient.LOGGER.error("Velo screenshot tour: {} failed", name, e);
+			VeloClient.LOGGER.error("QRX_ screenshot tour: {} failed", name, e);
 		}
 		*///?} else if <26.1 {
 		try {
@@ -4728,9 +4728,9 @@ public final class ScreenshotTour {
 			net.minecraft.client.util.ScreenshotRecorder.takeScreenshot(client.getFramebuffer(), image -> {
 				try (image) {
 					image.writeTo(file);
-					VeloClient.LOGGER.info("Velo screenshot tour saved {}", file);
+					VeloClient.LOGGER.info("QRX_ screenshot tour saved {}", file);
 				} catch (Exception e) {
-					VeloClient.LOGGER.error("Velo screenshot tour: saving {} failed", file, e);
+					VeloClient.LOGGER.error("QRX_ screenshot tour: saving {} failed", file, e);
 				}
 			});
 			//?} else {
@@ -4739,10 +4739,10 @@ public final class ScreenshotTour {
 			}
 			*///?}
 		} catch (Exception e) {
-			VeloClient.LOGGER.error("Velo screenshot tour: {} failed", name, e);
+			VeloClient.LOGGER.error("QRX_ screenshot tour: {} failed", name, e);
 		}
 		//?} else {
-		/*VeloClient.LOGGER.warn("Velo screenshot tour only captures on 26.2 ({} skipped)", name);
+		/*VeloClient.LOGGER.warn("QRX_ screenshot tour only captures on 26.2 ({} skipped)", name);
 		*///?}
 	}
 
@@ -4768,13 +4768,13 @@ public final class ScreenshotTour {
 						try {
 							Files.write(file, copy);
 						} catch (Exception e) {
-							VeloClient.LOGGER.error("Velo screenshot tour: saving {} failed", file, e);
+							VeloClient.LOGGER.error("QRX_ screenshot tour: saving {} failed", file, e);
 						}
 					});
 				}
 			});
 		} catch (Exception e) {
-			VeloClient.LOGGER.error("Velo screenshot tour: {} failed", name, e);
+			VeloClient.LOGGER.error("QRX_ screenshot tour: {} failed", name, e);
 		}
 		*///?}
 	}
@@ -4786,7 +4786,7 @@ public final class ScreenshotTour {
 		} catch (InterruptedException ignored) {
 			// quitting anyway
 		}
-		VeloClient.LOGGER.info("Velo screenshot tour finished");
+		VeloClient.LOGGER.info("QRX_ screenshot tour finished");
 		//? if >=26.1 {
 		/*client.stop();
 		*///?} else {
@@ -4794,7 +4794,7 @@ public final class ScreenshotTour {
 		//?}
 	}
 
-	/** Draws the Velo loading screen at 62 % (dev tour only). */
+	/** Draws the QRX_ loading screen at 62 % (dev tour only). */
 	private static final class LoadingPreviewScreen extends net.minecraft.client.gui.screen.Screen {
 		LoadingPreviewScreen() {
 			super(net.minecraft.text.Text.literal("Loading preview"));

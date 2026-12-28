@@ -654,7 +654,7 @@ pub fn show_cape(app_: &Rc<App>, ui: &mut Ui, item: &StoreItem) {
     };
     if stage::world() {
         let look = stage::Look { cloak: Some(stage::Cloak::Item(item.clone())), wings: None, back: true, ..stage::Look::equipped() };
-        let info = Info { crumb: "Animated cloak", title: &item.name, description: &item.description, bullets: &["Real cloth physics in game", "Seen by every Velo Client player", "Works with elytra and wings"], extra: None, controls: None };
+        let info = Info { crumb: "Animated cloak", title: &item.name, description: &item.description, bullets: &["Real cloth physics in game", "Seen by every QRX_ Client player", "Works with elytra and wings"], extra: None, controls: None };
         world_item(ui, info, purchase, look);
         return;
     }
@@ -723,7 +723,7 @@ pub fn show_cape(app_: &Rc<App>, ui: &mut Ui, item: &StoreItem) {
             rarity: Rarity::of(&item.id, price),
             title: &item.name,
             description: &item.description,
-            bullets: vec!["Animated, with real cloth physics in-game".into(), "Seen by every Velo Client player".into(), "Works with elytra and wings".into()],
+            bullets: vec!["Animated, with real cloth physics in-game".into(), "Seen by every QRX_ Client player".into(), "Works with elytra and wings".into()],
             extra: None,
         },
         purchase,
@@ -777,7 +777,7 @@ pub fn show_wings(app_: &Rc<App>, ui: &mut Ui, kind: &wings::WingType) {
             }
         });
         ui.set_max_width(chips, USE_PREF_SIZE);
-        let info = Info { crumb: &crumb, title: &kind.name, description: &kind.description, bullets: &[feel, "Seen by every Velo Client player", "Size, height, spread and flap speed adjustable in game"], extra: None, controls: Some(chips) };
+        let info = Info { crumb: &crumb, title: &kind.name, description: &kind.description, bullets: &[feel, "Seen by every QRX_ Client player", "Size, height, spread and flap speed adjustable in game"], extra: None, controls: Some(chips) };
         world_item(ui, info, purchase, look);
         return;
     }
@@ -835,7 +835,7 @@ pub fn show_wings(app_: &Rc<App>, ui: &mut Ui, kind: &wings::WingType) {
             rarity: Rarity::of(&id, price),
             title: &kind.name,
             description: &kind.description,
-            bullets: vec![format!("{feel}, animated with how you move"), "Seen by every Velo Client player".into(), "Size, height, spread and flap speed adjustable in-game".into()],
+            bullets: vec![format!("{feel}, animated with how you move"), "Seen by every QRX_ Client player".into(), "Size, height, spread and flap speed adjustable in-game".into()],
             extra: None,
         },
         purchase,
@@ -920,7 +920,7 @@ pub fn show_emote(app_: &Rc<App>, ui: &mut Ui, kind: &emotes::EmoteType) {
                 stage::play_emote(ui, holder, &emote);
             }
         });
-        let info = Info { crumb: "Emote, hold B in game", title: &kind.name, description: &kind.description, bullets: &["Its own particles and sounds", "Seen by every Velo Client player"], extra: None, controls: Some(again) };
+        let info = Info { crumb: "Emote, hold B in game", title: &kind.name, description: &kind.description, bullets: &["Its own particles and sounds", "Seen by every QRX_ Client player"], extra: None, controls: Some(again) };
         world_item(ui, info, purchase, look);
         return;
     }
@@ -938,7 +938,7 @@ pub fn show_emote(app_: &Rc<App>, ui: &mut Ui, kind: &emotes::EmoteType) {
             rarity: Rarity::of(&id, price),
             title: &kind.name,
             description: &kind.description,
-            bullets: vec!["Hold B in game for your emote wheel".into(), "Its own particles and sounds".into(), "Seen by every Velo Client player".into()],
+            bullets: vec!["Hold B in game for your emote wheel".into(), "Its own particles and sounds".into(), "Seen by every QRX_ Client player".into()],
             extra: None,
         },
         purchase,
@@ -968,7 +968,7 @@ pub fn show_pet(app_: &Rc<App>, ui: &mut Ui, pet: &StorePet) {
     };
     if stage::world() {
         let look = stage::Look { pet: Some(Some(id.to_string())), ..stage::Look::equipped() };
-        let info = Info { crumb: "Pet, walks with you", title: pet.pet.name, description: &pet.description, bullets: &["Does tricks when you stand still", "Rides on your shoulder, celebrates your kills", "Every Velo player around you sees it"], extra: None, controls: None };
+        let info = Info { crumb: "Pet, walks with you", title: pet.pet.name, description: &pet.description, bullets: &["Does tricks when you stand still", "Rides on your shoulder, celebrates your kills", "Every QRX_ player around you sees it"], extra: None, controls: None };
         world_item(ui, info, purchase, look);
         return;
     }
@@ -992,7 +992,7 @@ pub fn show_pet(app_: &Rc<App>, ui: &mut Ui, pet: &StorePet) {
             bullets: vec![
                 "Walks and flies with you, does tricks when you stand still".into(),
                 "Rides on your shoulder, celebrates your kills".into(),
-                "Every Velo player around you sees it".into(),
+                "Every QRX_ player around you sees it".into(),
             ],
             extra: None,
         },
@@ -1029,7 +1029,7 @@ pub fn show_shield(app_: &Rc<App>, ui: &mut Ui, kind: &shields::ShieldType) {
     };
     if stage::world() {
         let look = stage::Look { shield: Some(id.clone()), ..stage::Look::equipped() };
-        let info = Info { crumb: "Shield", title: &kind.name, description: &kind.description, bullets: &["On the shield in your hand, first and third person", "Every Velo player around you sees it"], extra: None, controls: None };
+        let info = Info { crumb: "Shield", title: &kind.name, description: &kind.description, bullets: &["On the shield in your hand, first and third person", "Every QRX_ player around you sees it"], extra: None, controls: None };
         world_item(ui, info, purchase, look);
         return;
     }
@@ -1051,7 +1051,7 @@ pub fn show_shield(app_: &Rc<App>, ui: &mut Ui, kind: &shields::ShieldType) {
             bullets: vec![
                 "A skin for the shield in your hand - held, blocking, first and third person".into(),
                 if animated { "Front and back are both designed, with an animated glow".into() } else { "Front and back are both designed".into() },
-                "Every Velo player around you sees it".into(),
+                "Every QRX_ player around you sees it".into(),
             ],
             extra: None,
         },
@@ -1135,7 +1135,7 @@ fn colour_swatches(ui: &mut Ui, own: i32, current: i32, set: Rc<dyn Fn(i32)>) ->
         cells.borrow_mut().push(cell);
         ui.add(swatches, cell);
     }
-    // any colour: the picker after the swatches (stored as custom(rgb) - other Velo players see it too)
+    // any colour: the picker after the swatches (stored as custom(rgb) - other QRX_ players see it too)
     let start = if fx_colors::is_custom(current) { widgets::argb(current | 0xFF00_0000u32 as i32) } else { Rgba::WHITE };
     let picker = velo_color_picker::build(ui, start);
     ui.add_class(picker, "button");
@@ -1217,7 +1217,7 @@ pub fn aura_settings_panel(ui: &mut Ui, id: &str, live: Rc<dyn Fn(fx_colors::Set
             let _ = auras::set_settings(&app().env, &id2, Some(next));
         }),
     );
-    let note = widgets::label(ui, "Changes show in the game right away - other Velo players see your colour too.", &["stage-hint"]);
+    let note = widgets::label(ui, "Changes show in the game right away - other QRX_ players see your colour too.", &["stage-hint"]);
     ui.set_wrap_text(note, true);
     ui.add_all(boxed, &[colour_label, swatches, note]);
     boxed
@@ -1249,7 +1249,7 @@ pub fn show_aura(app_: &Rc<App>, ui: &mut Ui, kind: &auras::AuraType) {
         let settings = auras::settings(&app_.env, &kind.id);
         let look = stage::Look { aura: Some(kind.id.clone()), aura_settings: Some(settings), ..stage::Look::equipped() };
         let panel = aura_settings_panel(ui, &kind.id, Rc::new(|s| stage::aura_live().set(s)));
-        let info = Info { crumb: "Aura, stays around you", title: &kind.name, description: &kind.description, bullets: &["Seen by every Velo Client player"], extra: Some(panel), controls: None };
+        let info = Info { crumb: "Aura, stays around you", title: &kind.name, description: &kind.description, bullets: &["Seen by every QRX_ Client player"], extra: Some(panel), controls: None };
         world_item(ui, info, purchase, look);
         return;
     }
@@ -1269,7 +1269,7 @@ pub fn show_aura(app_: &Rc<App>, ui: &mut Ui, kind: &auras::AuraType) {
             rarity: Rarity::of(&id, price),
             title: &kind.name,
             description: &kind.description,
-            bullets: vec!["Seen by every Velo Client player".into(), "Your colour, size, speed and density".into()],
+            bullets: vec!["Seen by every QRX_ Client player".into(), "Your colour, size, speed and density".into()],
             extra: Some(settings),
         },
         purchase,
@@ -1582,7 +1582,7 @@ pub fn show_wear(app_: &Rc<App>, ui: &mut Ui, kind: &wear::WearType) {
         }
         let crumb = format!("{} \u{b7} {}", wear::group_name(&kind.slot), kind.category());
         let extra = (kind.tintable() || wear::adjustable(&kind.slot)).then(|| extra_of(ui));
-        let info = Info { crumb: &crumb, title: &kind.name, description: &kind.description, bullets: &["One per slot, worn together", "Seen by every Velo Client player"], extra, controls: None };
+        let info = Info { crumb: &crumb, title: &kind.name, description: &kind.description, bullets: &["One per slot, worn together", "Seen by every QRX_ Client player"], extra, controls: None };
         // the try-on goes on after the selection, which clears the last one
         view::set_selected(&purchase.item_id);
         let preview = (!kind.is_fx()).then(|| (kind.slot.clone(), kind.id.clone()));
@@ -1644,7 +1644,7 @@ pub fn show_wear(app_: &Rc<App>, ui: &mut Ui, kind: &wear::WearType) {
                 } else {
                     "Modelled in full 3D".to_string()
                 },
-                "Seen by every Velo Client player".into(),
+                "Seen by every QRX_ Client player".into(),
             ],
             extra: Some(extra),
         },

@@ -14,7 +14,7 @@ import java.util.List;
  * <p>Every 2 s it looks at the live data left after the last garbage collections (not raw "used",
  * which includes garbage). When that stays above 88% of the maximum heap, the game is about to run
  * out - the usual trigger is a render or simulation distance too large for the RAM the profile got.
- * It then frees Velo's own caches (menu thumbnails, idle animated capes), lowers render and
+ * It then frees QRX_'s own caches (menu thumbnails, idle animated capes), lowers render and
  * simulation distance by 2 (never below 6) and tells the player once, then waits 45 s before
  * judging again. The launcher reads the same pressure from {@code memory-stats.json} and gives the
  * profile more RAM next launch.
@@ -79,7 +79,7 @@ public final class HeapPressureGuard {
 			toldPlayer = true;
 			NotificationOverlay.show(new NotificationOverlay.Toast(null, null, "Memory almost full",
 					(lowered ? "Render distance lowered to " + options.getViewDistance().getValue() + " so the game doesn't crash. "
-							: "Freed Velo's caches so the game doesn't crash. ")
+							: "Freed QRX_'s caches so the game doesn't crash. ")
 							+ "The launcher gives this profile more RAM next time (Automatic).", 9000, null, null, null));
 		}
 	}

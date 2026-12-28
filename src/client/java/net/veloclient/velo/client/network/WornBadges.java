@@ -105,8 +105,8 @@ public final class WornBadges {
 	/** The name shown for a badge in the settings. */
 	public static String title(String badge) {
 		return switch (badge) {
-			case "velo" -> "Velo";
-			case "plus" -> "Velo+";
+			case "velo" -> "QRX_";
+			case "plus" -> "QRX_+";
 			case "og" -> "OG";
 			case "creator" -> "Creator";
 			case "owner" -> "Owner";

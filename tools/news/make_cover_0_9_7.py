@@ -1,4 +1,4 @@
-"""Hand-built cover for the Velo Client 0.9.7 news post (1600x976, the launcher's cover size).
+"""Hand-built cover for the QRX_ Client 0.9.7 news post (1600x976, the launcher's cover size).
 
 Usage: python3 tools/news/make_cover_0_9_7.py <repo> <out.jpg>  (needs Pillow + numpy). Copy and change the texts for later posts.
 """
@@ -128,7 +128,7 @@ def main():
     d = ImageDraw.Draw(left)
     logo = Image.open(REPO / "velo-site/assets/logo.png").convert("RGBA").resize((64, 64), Image.LANCZOS)
     left.alpha_composite(logo, (90, 92))
-    d.text((170, 124), "VELO CLIENT", font=font("Sora-Bold.ttf", 30), fill=(244, 244, 246, 255), anchor="lm")
+    d.text((170, 124), "QRX_ CLIENT", font=font("Sora-Bold.ttf", 30), fill=(244, 244, 246, 255), anchor="lm")
 
     # The version, big, with a red-to-white gradient and a glow behind it.
     ver_font = font("Sora-Bold.ttf", 230)
@@ -160,7 +160,7 @@ def main():
         x = pill(d, x, y, text, chip, (255, 255, 255, 14), (255, 255, 255, 40), (230, 230, 236, 255))
     x = pill(d, x, y, "Out now", font("Inter-Bold.ttf", 21), RED + (255,), RED + (255,), (255, 255, 255, 255))
 
-    d.text((90, 890), "velo-client.com", font=font("JetBrainsMono-Medium.ttf", 22), fill=(138, 138, 149, 255))
+    d.text((90, 890), "qrx.invalid", font=font("JetBrainsMono-Medium.ttf", 22), fill=(138, 138, 149, 255))
     img.alpha_composite(left)
 
     # Vignette for depth.

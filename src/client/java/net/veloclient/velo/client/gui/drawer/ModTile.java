@@ -34,10 +34,10 @@ final class ModTile implements Module, Configurable {
 
 	/** Never switched from here, with the reason shown. */
 	private static final Map<String, String> ALWAYS_ON = Map.ofEntries(
-			Map.entry("liveswitch", "Does the switching itself."), Map.entry("velo-client", "This is Velo."),
-			Map.entry("velo-addons", "Part of Velo."), Map.entry("fabricloader", "Loads every mod."),
-			Map.entry("fabric-api", "Velo and most mods need it."));
-	private static final String LAUNCHERS = "Velo works with it: change it in the launcher.";
+			Map.entry("liveswitch", "Does the switching itself."), Map.entry("velo-client", "This is QRX_."),
+			Map.entry("velo-addons", "Part of QRX_."), Map.entry("fabricloader", "Loads every mod."),
+			Map.entry("fabric-api", "QRX_ and most mods need it."));
+	private static final String LAUNCHERS = "QRX_ works with it: change it in the launcher.";
 	private static final java.util.Set<String> VELOS = java.util.Set.of("sodium", "iris", "vulkanmod", "nvidium", "distanthorizons",
 			"essential", "essential-container", "essential-loader", "gnetum", "immediatelyfast", "ixeris");
 
@@ -66,7 +66,7 @@ final class ModTile implements Module, Configurable {
 		this.off = off;
 	}
 
-	/** The mods in the mods folder, Velo's own parts and libraries left out. Read once per game start. */
+	/** The mods in the mods folder, QRX_'s own parts and libraries left out. Read once per game start. */
 	static List<Module> all() {
 		if (tiles != null) {
 			return tiles;

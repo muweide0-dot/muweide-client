@@ -1,7 +1,7 @@
 package net.veloclient.velo.client.util;
 
 /**
- * Velo Turbo (1.21.10+): the pose copies of a frame's draws, recycled. Every model, item and block handed to the render
+ * QRX_ Turbo (1.21.10+): the pose copies of a frame's draws, recycled. Every model, item and block handed to the render
  * queue takes a copy of the current pose - a new object with a 4x4 and a 3x3 matrix, thrown away when the frame is
  * drawn. On a busy spawn that was an eighth of all garbage, and garbage is what the collector pauses the game for.
  *

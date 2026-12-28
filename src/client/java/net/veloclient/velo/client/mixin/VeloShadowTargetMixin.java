@@ -20,7 +20,7 @@ import java.util.function.Supplier;
 *///?}
 
 /**
- * Velo Shaders' shadow pass, inside Sodium's chunk renderer: its draws go to the shadow map while
+ * QRX_ Shaders' shadow pass, inside Sodium's chunk renderer: its draws go to the shadow map while
  * {@link VeloShadowMap#rendering}, and block-face culling (which drops the sides facing away from
  * the camera - exactly what the sun sees) stays off while the shadow map is in use. The draw
  * batches are cached, and the shadow pass fills them first, so the camera pass shares them.
@@ -153,7 +153,7 @@ public abstract class VeloShadowTargetMixin {
 		}
 		if (VeloShadowMap.rendering) {
 			var target = VeloShadowMap.target();
-			return original.call(encoder, (Supplier<String>) () -> "Velo shadow map", target.getColorTextureView(), clearColor,
+			return original.call(encoder, (Supplier<String>) () -> "QRX_ shadow map", target.getColorTextureView(), clearColor,
 					target.getDepthTextureView(), clearDepth);
 		}
 		// a running shader pack draws the terrain into its G-buffer (several colour targets)
@@ -202,7 +202,7 @@ public abstract class VeloShadowTargetMixin {
 public abstract class VeloShadowTargetMixin {
 
 	// 26.1 (Sodium 0.8): the shadow pass draws its own section list, so it must not use (or refill) the camera's batches;
-	// Velo's Vulkan terrain picks the shadow targets and program itself (SodiumTerrain.shadowPass).
+	// QRX_'s Vulkan terrain picks the shadow targets and program itself (SodiumTerrain.shadowPass).
 	@com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation(method = "render(Lnet/caffeinemc/mods/sodium/client/render/chunk/ChunkRenderMatrices;Lnet/caffeinemc/mods/sodium/client/gl/device/CommandList;Lnet/caffeinemc/mods/sodium/client/render/chunk/lists/ChunkRenderListIterable;Lnet/caffeinemc/mods/sodium/client/render/chunk/terrain/TerrainRenderPass;Lnet/caffeinemc/mods/sodium/client/render/viewport/CameraTransform;Lnet/caffeinemc/mods/sodium/client/util/FogParameters;ZLcom/mojang/blaze3d/textures/GpuSampler;)V", at = @org.spongepowered.asm.mixin.injection.At(value = "INVOKE",
 			target = "Lnet/caffeinemc/mods/sodium/client/render/chunk/region/RenderRegion;getCachedBatch(Lnet/caffeinemc/mods/sodium/client/render/chunk/terrain/TerrainRenderPass;)Lnet/caffeinemc/mods/sodium/client/gl/device/MultiDrawBatch;"),
 			require = 1)
@@ -227,7 +227,7 @@ public abstract class VeloShadowTargetMixin {
 public abstract class VeloShadowTargetMixin {
 
 	// 26.1 (Sodium 0.8): the shadow pass draws its own section list, so it must not use (or refill) the camera's batches;
-	// Velo's Vulkan terrain picks the shadow targets and program itself (SodiumTerrain.shadowPass).
+	// QRX_'s Vulkan terrain picks the shadow targets and program itself (SodiumTerrain.shadowPass).
 	@com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation(method = "render", at = @org.spongepowered.asm.mixin.injection.At(value = "INVOKE",
 			target = "Lnet/caffeinemc/mods/sodium/client/render/chunk/region/RenderRegion;getCachedBatch(Lnet/caffeinemc/mods/sodium/client/render/chunk/terrain/TerrainRenderPass;)Lnet/caffeinemc/mods/sodium/client/gl/device/MultiDrawBatch;"),
 			require = 1)
@@ -250,6 +250,6 @@ public abstract class VeloShadowTargetMixin {
 //?} else {
 /*@Mixin(targets = "net.minecraft.client.Minecraft")
 public abstract class VeloShadowTargetMixin {
-	// Velo Shaders' shadow pass: 26.2 with Sodium only (VeloMixinPlugin skips it elsewhere).
+	// QRX_ Shaders' shadow pass: 26.2 with Sodium only (VeloMixinPlugin skips it elsewhere).
 }
 *///?}

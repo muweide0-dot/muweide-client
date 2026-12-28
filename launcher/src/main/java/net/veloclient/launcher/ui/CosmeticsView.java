@@ -287,8 +287,8 @@ public final class CosmeticsView {
 		String badge = NameTag.badge(net.veloclient.launcher.social.StoreApi.isPlusCached());
 		column.add(slotButton(Slot.BADGE, "BADGES", switch (badge) {
 			case "og" -> "OG";
-			case "plus" -> "Velo+";
-			default -> "Velo";
+			case "plus" -> "QRX_+";
+			default -> "QRX_";
 		}, NameTag.badgeImage(badge, 18), refresh));
 		// 2026-11-25 glass: the kinds as one vertical list in a glass column (Name Style last, like the design)
 		Node nameRow = column.remove(4);
@@ -405,7 +405,7 @@ public final class CosmeticsView {
 
 	/**
 	 * A saved look: what's worn in every slot plus how - the wings' size/position/flap and the aura's colour, size,
-	 * speed and density - and the Velo+ name style, so switching looks brings each one back exactly (older loadouts have
+	 * speed and density - and the QRX_+ name style, so switching looks brings each one back exactly (older loadouts have
 	 * no settings or name style: kept as they are). Same file as the game's Loadouts.
 	 */
 	private record Loadout(String name, String cape, String wings, String aura, WingsCatalog.Settings wingsSettings,
@@ -751,7 +751,7 @@ public final class CosmeticsView {
 			signIn.getStyleClass().add("t-muted");
 			viewerBox.getChildren().add(signIn);
 		} else {
-			Label synced = new Label("Synced · other Velo players see this");
+			Label synced = new Label("Synced · other QRX_ players see this");
 			synced.getStyleClass().addAll("pill", "pill-green");
 			synced.setMinWidth(Region.USE_PREF_SIZE);
 			// On a narrow stage the look toggle needs the room: the pill only shows when both fit.
@@ -898,7 +898,7 @@ public final class CosmeticsView {
 
 	/**
 	 * The last few 3D previews: with only one, going between Cloaks, Wings and the full look (or leaving the Locker and
-	 * coming back on another tab) built the player again each time, with its loading placeholder (VELO-197).
+	 * coming back on another tab) built the player again each time, with its loading placeholder (QRX_-197).
 	 */
 	private static final java.util.LinkedHashMap<String, CachedViewer> VIEWERS = new java.util.LinkedHashMap<>(8, 0.75f, true) {
 		@Override
@@ -1130,7 +1130,7 @@ public final class CosmeticsView {
 	// ---- Right: the slot's items ----
 
 	/**
-	 * Badges (2026-11-25): the Velo badges you can show next to your name - Velo for everyone, Velo+ for members, OG for
+	 * Badges (2026-11-25): the QRX_ badges you can show next to your name - QRX_ for everyone, QRX_+ for members, OG for
 	 * the first players. Others see the one picked here (same files the game reads), in the tab list, chat and name tag.
 	 */
 	public static void showBadgeTab() {
@@ -1154,7 +1154,7 @@ public final class CosmeticsView {
 			half.setPercentWidth(50);
 			grid.getColumnConstraints().add(half);
 		}
-		String[][] badges = {{"velo", "Velo", "Everyone on Velo"}, {"plus", "Velo+", plus ? "From your Velo+ membership" : "With Velo+"},
+		String[][] badges = {{"velo", "QRX_", "Everyone on QRX_"}, {"plus", "QRX_+", plus ? "From your QRX_+ membership" : "With QRX_+"},
 				{"og", "OG", og ? "Played in the first two weeks" : "Only for the first players"}};
 		int i = 0;
 		for (String[] b : badges) {
@@ -1545,7 +1545,7 @@ public final class CosmeticsView {
 		}
 		VBox content = new VBox(16, grid);
 		if (owned.isEmpty()) {
-			content.getChildren().setAll(emptyState("No wings yet", "Every pair is animated and everyone with Velo sees them.", host, "Browse wings"));
+			content.getChildren().setAll(emptyState("No wings yet", "Every pair is animated and everyone with QRX_ sees them.", host, "Browse wings"));
 		}
 		WingsCatalog.WingType chosen = owned.stream().filter(w -> w.id().equals(selected)).findFirst().orElse(null);
 		if (chosen != null) {
@@ -1788,7 +1788,7 @@ public final class CosmeticsView {
 		boolean selectedOwned = selected.isEmpty() || net.veloclient.launcher.data.PetsSetting.owns(selected);
 		Label hint = new Label(selectedOwned ? "Your pet follows you in game. Tricks, size and when it reacts to hits are the Pets module's settings in game."
 				: net.veloclient.launcher.data.PetsSetting.name(selected) + " is in the Store - "
-						+ net.veloclient.launcher.data.PetsSetting.storePet(selected).map(p -> String.format(java.util.Locale.ROOT, "%,d Velo Coins", StoreApi.price(p.itemId(), p.price()))).orElse("open the Store")
+						+ net.veloclient.launcher.data.PetsSetting.storePet(selected).map(p -> String.format(java.util.Locale.ROOT, "%,d QRX_ Coins", StoreApi.price(p.itemId(), p.price()))).orElse("open the Store")
 						+ ". Buy it there and it's yours to take out here.");
 		hint.getStyleClass().add("stage-hint");
 		hint.setWrapText(true);

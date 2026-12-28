@@ -4,7 +4,7 @@ import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
 
 /**
- * Velo Turbo - terrain quad order (Sodium). A section's quads are stored per face direction, in the order the blocks were
+ * QRX_ Turbo - terrain quad order (Sodium). A section's quads are stored per face direction, in the order the blocks were
  * walked. A face pointing towards +X can only be seen from a larger X, so of all the planes in that list the one with the
  * largest X is always the nearest - no matter where the camera is. Storing each list nearest plane first lets the depth
  * test throw away covered pixels before they are textured. It costs a small sort on the meshing thread, nothing per frame.

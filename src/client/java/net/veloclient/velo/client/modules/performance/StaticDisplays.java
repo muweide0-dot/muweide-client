@@ -1,13 +1,13 @@
 package net.veloclient.velo.client.modules.performance;
 
 /**
- * Velo Turbo static displays: a display entity that hasn't changed for two seconds is no longer extracted and submitted
+ * QRX_ Turbo static displays: a display entity that hasn't changed for two seconds is no longer extracted and submitted
  * by vanilla every frame - it is drawn from what vanilla's own last frame of it recorded. Server spawns are built from
  * hundreds of displays; at LuckySMP's spawn (2026-12-12) their per-frame extract + submit was the whole gap to an empty
  * world (hiding all displays: 1389 -> 1680 FPS).
  *
  * <p>Vanilla's visibility check still runs for every display (distance, frustum, compiled section). A frozen display that
- * passes it is drawn by Velo and vanilla skips it; anything that changes - position, the render state (any synced
+ * passes it is drawn by QRX_ and vanilla skips it; anything that changes - position, the render state (any synced
  * display data), the block / text, an interpolation, glowing, riding, a shown name - puts it back on vanilla's path in
  * the same frame, and it needs two still seconds again. Each frozen display is handed back to vanilla for one frame every
  * ~2 s, so its light follows the world.
@@ -18,7 +18,7 @@ package net.veloclient.velo.client.modules.performance;
  * meshes looked up, and the display's pose is rebuilt each frame like vanilla's (camera offset, billboard, the
  * transformation at this frame's interpolation progress) - so holograms that bob or spin by transformation updates
  * stay frozen. Off with
- * {@code -Dvelo.noStaticDisplays=true}, Velo Shaders, Iris, whenever GPU block displays / GPU text are off, and for the
+ * {@code -Dvelo.noStaticDisplays=true}, QRX_ Shaders, Iris, whenever GPU block displays / GPU text are off, and for the
  * session after any exception. 26.2 and 26.3 (26.3: with Improved Transparency off); 1.21.11: text displays only.
  */
 public final class StaticDisplays {
@@ -132,7 +132,7 @@ public final class StaticDisplays {
 		volatile boolean wakeQueued;
 		net.minecraft.world.entity.Display entity;
 		int entityId;
-		// a refresh frame of a meshed label: vanilla's pass records it (the light) but submits nothing - Velo draws the
+		// a refresh frame of a meshed label: vanilla's pass records it (the light) but submits nothing - QRX_ draws the
 		// mesh with vanilla's own pose, so the label never switches path for that one frame (a blink every ~2 s)
 		boolean silent;
 	}
@@ -169,7 +169,7 @@ public final class StaticDisplays {
 			statFrames++;
 			if (now - lastLog > 10_000_000_000L) {
 				lastLog = now;
-				net.veloclient.velo.VeloClient.LOGGER.info("Velo static displays: {} block + {} text of {} visible displays frozen per frame, on {} / {}",
+				net.veloclient.velo.VeloClient.LOGGER.info("QRX_ static displays: {} block + {} text of {} visible displays frozen per frame, on {} / {}",
 						statFrozen / Math.max(1, statFrames), statLabels / Math.max(1, statFrames), statSeen / Math.max(1, statFrames), on, labelsOn);
 				StringBuilder ids = new StringBuilder();
 				for (int i = 0; i < CHANGES.length; i++) {
@@ -180,9 +180,9 @@ public final class StaticDisplays {
 						}
 					}
 				}
-				net.veloclient.velo.VeloClient.LOGGER.info("Velo static displays census (10 s): changed {} block displays, {} text displays; synced data id=updates/displays {}",
+				net.veloclient.velo.VeloClient.LOGGER.info("QRX_ static displays census (10 s): changed {} block displays, {} text displays; synced data id=updates/displays {}",
 						CHANGED_BLOCKS.size(), CHANGED_LABELS.size(), ids);
-				net.veloclient.velo.VeloClient.LOGGER.info("Velo static displays: text held back by dirty/moved/label/wait/notReady/vanillaDraw/noLines/noMesh/bad/empty {}",
+				net.veloclient.velo.VeloClient.LOGGER.info("QRX_ static displays: text held back by dirty/moved/label/wait/notReady/vanillaDraw/noLines/noMesh/bad/empty {}",
 						java.util.Arrays.toString(WHY));
 				java.util.Arrays.fill(WHY, 0);
 				java.util.Arrays.fill(CHANGES, 0);
@@ -204,7 +204,7 @@ public final class StaticDisplays {
 	public static final int DRAWN = 1;
 
 	// Before vanilla's visibility check of an entity. VANILLA: vanilla tests and draws it; HIDDEN: a frozen display out of
-	// sight; DRAWN: a frozen display Velo drew this frame (vanilla skips both).
+	// sight; DRAWN: a frozen display QRX_ drew this frame (vanilla skips both).
 	// The refresh slot of a display comes from where it stands: displays stacked at one spot (a background panel behind its
 	// text, layered lines) take their vanilla frame together instead of one of them switching path alone (it drew in another
 	// order for that frame: the two swapped front and back - a flicker every ~2 s)
@@ -716,7 +716,7 @@ public final class StaticDisplays {
 			}
 			if (PROFILE && OFFLOOP_CHECK && now - lastCheckLog > 10_000_000_000L) {
 				lastCheckLog = now;
-				net.veloclient.velo.VeloClient.LOGGER.info("Velo static offloop check: parked {}, per frame drawn {} hidden {}, visibility mismatches {}, stale-at-skip {}",
+				net.veloclient.velo.VeloClient.LOGGER.info("QRX_ static offloop check: parked {}, per frame drawn {} hidden {}, visibility mismatches {}, stale-at-skip {}",
 						storeN, checkDrawn / Math.max(1, checkFrames), checkHidden / Math.max(1, checkFrames), checkBadVisible, checkStale);
 				checkDrawn = 0;
 				checkHidden = 0;
@@ -986,7 +986,7 @@ public final class StaticDisplays {
 			}
 			f.box = box;
 		} else {
-			// Velo display culling's generous box for displays without a culling size (null: never skipped)
+			// QRX_ display culling's generous box for displays without a culling size (null: never skipped)
 			f.box = DisplayCulling.ON && PerformanceBoostModule.turbo ? DisplayCulling.sphereBox(display) : null;
 		}
 		f.blockPos = display.blockPosition();
@@ -1100,7 +1100,7 @@ public final class StaticDisplays {
 			if (g.frustum != FRUSTUM_INSIDE && !inFrustum(f.box, frustum)) {
 				return false;
 			}
-			// Velo display culling's box (no culling size): Sodium's hidden sections too
+			// QRX_ display culling's box (no culling size): Sodium's hidden sections too
 			return f.culled || !DisplayCulling.SODIUM || SodiumVisibility.boxVisible(f.box.minX, f.box.minY, f.box.minZ, f.box.maxX, f.box.maxY, f.box.maxZ);
 		}
 		return true;
@@ -1453,13 +1453,13 @@ public final class StaticDisplays {
 			on = false;
 			labelsOn = false;
 			current = null;
-			net.veloclient.velo.VeloClient.LOGGER.error("[Velo] static displays failed - back to the normal path for this session", t);
+			net.veloclient.velo.VeloClient.LOGGER.error("[QRX_] static displays failed - back to the normal path for this session", t);
 		}
 	}
 	*///?}
 	//? if >=1.21.11 && <26.1 {
 	// 1.21.11 (Yarn): vanilla's own visibility test (WorldRenderer.fillEntityRenderStates: EntityRenderManager.shouldRender
-	// and the section check) still decides for every frozen display; one that passes it is drawn by Velo and vanilla skips
+	// and the section check) still decides for every frozen display; one that passes it is drawn by QRX_ and vanilla skips
 	// it. Text displays: GPU text meshes. Block displays (any billboard): an instance of GpuBlockDisplays' mesh of the
 	// block, recorded at the level's entity dispatch. The display's pose is vanilla's, step by step (bit for bit).
 	private static final long SETTLE_NANOS = 2_000_000_000L;
@@ -1517,7 +1517,7 @@ public final class StaticDisplays {
 		int bgValue;
 		int opacityValue;
 		int brightness;
-		// a refresh frame of a meshed label: vanilla's pass records it (the light) but submits nothing - Velo draws the
+		// a refresh frame of a meshed label: vanilla's pass records it (the light) but submits nothing - QRX_ draws the
 		// mesh with vanilla's own pose, so the label never switches path for that one frame (a blink every ~2 s)
 		boolean silent;
 	}
@@ -1554,9 +1554,9 @@ public final class StaticDisplays {
 			statFrames++;
 			if (now - lastLog > 10_000_000_000L) {
 				lastLog = now;
-				net.veloclient.velo.VeloClient.LOGGER.info("Velo static displays: {} block + {} text of {} displays frozen per frame, on {} / {}",
+				net.veloclient.velo.VeloClient.LOGGER.info("QRX_ static displays: {} block + {} text of {} displays frozen per frame, on {} / {}",
 						statBlocks / Math.max(1, statFrames), statLabels / Math.max(1, statFrames), statSeen / Math.max(1, statFrames), blocksOn, labelsOn);
-				net.veloclient.velo.VeloClient.LOGGER.info("Velo static displays: text held back by dirty/moved/label/wait/notReady/vanillaDraw/noLines/noMesh/bad/empty {}",
+				net.veloclient.velo.VeloClient.LOGGER.info("QRX_ static displays: text held back by dirty/moved/label/wait/notReady/vanillaDraw/noLines/noMesh/bad/empty {}",
 						java.util.Arrays.toString(WHY));
 				java.util.Arrays.fill(WHY, 0);
 				statLabels = 0;
@@ -1573,7 +1573,7 @@ public final class StaticDisplays {
 		}
 	}
 
-	// Before vanilla's visibility test of an entity: true - a frozen display Velo draws if vanilla finds it visible.
+	// Before vanilla's visibility test of an entity: true - a frozen display QRX_ draws if vanilla finds it visible.
 	public static boolean frozen(net.minecraft.entity.Entity entity) {
 		if (!(entity instanceof net.minecraft.entity.decoration.DisplayEntity display) || !(entity instanceof Holder holder)) {
 			return false;
@@ -1642,7 +1642,7 @@ public final class StaticDisplays {
 		}
 	}
 
-	// A frozen display vanilla found visible: drawn by Velo (true; vanilla skips it) or handed back to vanilla (false).
+	// A frozen display vanilla found visible: drawn by QRX_ (true; vanilla skips it) or handed back to vanilla (false).
 	public static boolean draw(net.minecraft.entity.Entity entity, double camX, double camY, double camZ) {
 		try {
 			if (!(entity instanceof net.minecraft.entity.decoration.DisplayEntity display) || !(((Holder) entity).velo$frozen() instanceof Frozen f)) {
@@ -2150,7 +2150,7 @@ public final class StaticDisplays {
 			blocksOn = false;
 			current = null;
 			BLOCKS.clear();
-			net.veloclient.velo.VeloClient.LOGGER.error("[Velo] static displays failed - back to the normal path for this session", t);
+			net.veloclient.velo.VeloClient.LOGGER.error("[QRX_] static displays failed - back to the normal path for this session", t);
 		}
 	}
 	//?}

@@ -9,7 +9,7 @@ import net.minecraft.util.Identifier;
 import net.veloclient.velo.client.util.Keys;
 
 /**
- * Party voice hotkeys (Controls &gt; Velo Voice Chat, all rebindable): the quick panel (V), push to talk (B), toggle
+ * Party voice hotkeys (Controls &gt; QRX_ Voice Chat, all rebindable): the quick panel (V), push to talk (B), toggle
  * mute (N), toggle deafen and switch 3D/2D (unbound by default).
  */
 public final class VoiceKeys {

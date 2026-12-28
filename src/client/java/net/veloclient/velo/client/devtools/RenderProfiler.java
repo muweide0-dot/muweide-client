@@ -41,9 +41,9 @@ public final class RenderProfiler {
 	}
 	/** With {@code -Dvelo.renderProfileAB=true}, flips the Fast Draw Path toggle every block for a same-scene A/B. */
 	private static final boolean AB = Boolean.getBoolean("velo.renderProfileAB");
-	/** {@code -Dvelo.renderProfileAB=particles}: flips Velo Turbo's particle section culling instead. */
+	/** {@code -Dvelo.renderProfileAB=particles}: flips QRX_ Turbo's particle section culling instead. */
 	private static final boolean AB_PARTICLES = "particles".equals(System.getProperty("velo.renderProfileAB"));
-	/** {@code -Dvelo.renderProfileAB=turbo}: flips the Velo Turbo master switch. */
+	/** {@code -Dvelo.renderProfileAB=turbo}: flips the QRX_ Turbo master switch. */
 	private static final boolean AB_TURBO = "turbo".equals(System.getProperty("velo.renderProfileAB"));
 	/** {@code -Dvelo.renderProfileAB=occlusion}: flips hidden-section culling (26.2). */
 	private static final boolean AB_OCCLUSION = "occlusion".equals(System.getProperty("velo.renderProfileAB"));
@@ -126,7 +126,7 @@ public final class RenderProfiler {
 				*///?} else {
 				/*var screen = net.minecraft.client.Minecraft.getInstance().gui.screen();
 				*///?}
-				VeloClient.LOGGER.info("Velo hitch: " + ms + " ms frame, screen " + (screen == null ? "none" : screen.getClass().getSimpleName()));
+				VeloClient.LOGGER.info("QRX_ hitch: " + ms + " ms frame, screen " + (screen == null ? "none" : screen.getClass().getSimpleName()));
 			}
 		}
 		frameNanos += System.nanoTime() - frameStart;
@@ -136,7 +136,7 @@ public final class RenderProfiler {
 		}
 		if (capturing) {
 			capturing = false;
-			VeloClient.LOGGER.info("Velo render profile frame ops: " + String.join(" | ", SEQUENCE));
+			VeloClient.LOGGER.info("QRX_ render profile frame ops: " + String.join(" | ", SEQUENCE));
 			SEQUENCE.clear();
 		}
 		if (frames % 600 == 599) {
@@ -144,11 +144,11 @@ public final class RenderProfiler {
 		}
 		if (++frames % 600 == 0) {
 			net.minecraft.client.MinecraftClient client = net.minecraft.client.MinecraftClient.getInstance();
-			VeloClient.LOGGER.info(String.format(java.util.Locale.ROOT, "Velo render profile: GPU busy %.0f%% of the frame (%.0f FPS rendered, %d shown)",
+			VeloClient.LOGGER.info(String.format(java.util.Locale.ROOT, "QRX_ render profile: GPU busy %.0f%% of the frame (%.0f FPS rendered, %d shown)",
 					client.getGpuUtilizationPercentage(), client.getCurrentFps() * 1.0,
 					net.veloclient.velo.client.modules.performance.DecoupledPresent.shownFps()));
 			VeloClient.LOGGER.info(String.format(java.util.Locale.ROOT,
-					"Velo render profile [fast draw %s, particle cull %s, turbo %s, hud canvas %s, terrain window %d] (avg/frame over 600): frame %.3f ms | extract %.3f ms | record terrain %.3f ms (%d draws) | wait acquire %.3f ms | submit+present %.3f ms | %d barriers",
+					"QRX_ render profile [fast draw %s, particle cull %s, turbo %s, hud canvas %s, terrain window %d] (avg/frame over 600): frame %.3f ms | extract %.3f ms | record terrain %.3f ms (%d draws) | wait acquire %.3f ms | submit+present %.3f ms | %d barriers",
 					net.veloclient.velo.client.modules.performance.PerformanceBoostModule.fastDrawPath ? "on" : "off",
 					net.veloclient.velo.client.modules.performance.PerformanceBoostModule.turboParticleCull ? "on" : "off",
 					net.veloclient.velo.client.modules.performance.PerformanceBoostModule.turbo ? "on" : "off",
@@ -159,12 +159,12 @@ public final class RenderProfiler {
 			long pushes = fullPushes + partialPushes;
 			if (pushes + binds + skippedBinds > 0) {
 				VeloClient.LOGGER.info(String.format(java.util.Locale.ROOT,
-						"Velo render profile descriptors/frame: %.0f full pushes, %.0f partial (%.0f%% partial) | buffer binds %.0f done, %.0f skipped",
+						"QRX_ render profile descriptors/frame: %.0f full pushes, %.0f partial (%.0f%% partial) | buffer binds %.0f done, %.0f skipped",
 						fullPushes / 600.0, partialPushes / 600.0, pushes == 0 ? 0.0 : 100.0 * partialPushes / pushes, binds / 600.0, skippedBinds / 600.0));
 			}
 			fullPushes = partialPushes = skippedBinds = binds = 0;
 			if (!BARRIER_FROM.isEmpty()) {
-				StringBuilder sb = new StringBuilder("Velo render profile barriers/frame by caller:");
+				StringBuilder sb = new StringBuilder("QRX_ render profile barriers/frame by caller:");
 				BARRIER_FROM.forEach((k, v) -> sb.append(' ').append(k).append('=').append(String.format(java.util.Locale.ROOT, "%.1f", v / 600.0)));
 				VeloClient.LOGGER.info(sb.toString());
 				BARRIER_FROM.clear();
@@ -173,16 +173,16 @@ public final class RenderProfiler {
 			if (AB) {
 				net.veloclient.velo.client.modules.performance.PerformanceBoostModule.fastDrawPath ^= true;
 			}
-			VeloClient.LOGGER.info("Velo render profile HUD cache: " + net.veloclient.velo.client.hud.HudFrameCache.replays + " replays, "
+			VeloClient.LOGGER.info("QRX_ render profile HUD cache: " + net.veloclient.velo.client.hud.HudFrameCache.replays + " replays, "
 					+ net.veloclient.velo.client.hud.HudFrameCache.records + " records");
-			VeloClient.LOGGER.info("Velo render profile terrain window: " + net.veloclient.velo.client.modules.performance.PerformanceBoostModule.terrainReuseFrames
+			VeloClient.LOGGER.info("QRX_ render profile terrain window: " + net.veloclient.velo.client.modules.performance.PerformanceBoostModule.terrainReuseFrames
 					+ " reused, " + net.veloclient.velo.client.modules.performance.PerformanceBoostModule.terrainReuseAnchors + " new anchors");
 			net.veloclient.velo.client.modules.performance.PerformanceBoostModule.terrainReuseFrames = 0;
 			net.veloclient.velo.client.modules.performance.PerformanceBoostModule.terrainReuseAnchors = 0;
 			net.veloclient.velo.client.hud.HudFrameCache.replays = 0;
 			net.veloclient.velo.client.hud.HudFrameCache.records = 0;
 			if (AB_OCCLUSION) {
-				VeloClient.LOGGER.info("Velo render profile occlusion was " + (net.veloclient.velo.client.modules.performance.TerrainOcclusion.abOff ? "off" : "on"));
+				VeloClient.LOGGER.info("QRX_ render profile occlusion was " + (net.veloclient.velo.client.modules.performance.TerrainOcclusion.abOff ? "off" : "on"));
 				net.veloclient.velo.client.modules.performance.TerrainOcclusion.abOff ^= true;
 			}
 			if (AB_TURBO) {

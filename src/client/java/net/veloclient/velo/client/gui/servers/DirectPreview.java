@@ -20,7 +20,7 @@ import java.util.Set;
 import java.util.WeakHashMap;
 
 /**
- * Direct Connect, Velo style (2026-12-05): one centered card - the address on top, below it the server as the server
+ * Direct Connect, QRX_ style (2026-12-05): one centered card - the address on top, below it the server as the server
  * list shows it (icon, MOTD in its own colours, version, players, ping), filled in live while the address is typed,
  * then Join / Cancel. Vanilla's screen, field and buttons stay (Enter still joins, other mods' hooks still work); this
  * widget draws the card under them and lays them out, and {@code DirectConnectLabelMixin} drops vanilla's own title and

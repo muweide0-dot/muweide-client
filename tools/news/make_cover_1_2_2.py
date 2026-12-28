@@ -1,4 +1,4 @@
-"""Cover for the Velo Client 1.2.2 post: "1000+ FPS" - a glowing FPS curve racing over a perspective grid.
+"""Cover for the QRX_ Client 1.2.2 post: "1000+ FPS" - a glowing FPS curve racing over a perspective grid.
 
 Usage: python3 tools/news/make_cover_1_2_2.py <repo> <out.jpg>   (needs Pillow)
 
@@ -172,10 +172,10 @@ def main():
     d = ImageDraw.Draw(img, "RGBA")
     logo = Image.open(REPO / "velo-site/assets/logo.png").convert("RGBA").resize((54, 54), Image.LANCZOS)
     word = font("Sora-Bold.ttf", 28)
-    ww = d.textlength("VELO CLIENT", font=word)
+    ww = d.textlength("QRX_ CLIENT", font=word)
     lx = round(CX - (54 + 14 + ww) / 2)
     img.alpha_composite(logo, (lx, 92))
-    d.text((lx + 68, 119), "VELO CLIENT", font=word, fill=TEXT, anchor="lm")
+    d.text((lx + 68, 119), "QRX_ CLIENT", font=word, fill=TEXT, anchor="lm")
 
     gradient_text(img, (CX, 168), "1.2.2", font("Sora-Bold.ttf", 210), (255, 255, 255), (244, 64, 72), anchor="ma", halo=RED)
     d = ImageDraw.Draw(img, "RGBA")

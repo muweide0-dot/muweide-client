@@ -7,7 +7,7 @@ use velo_core::instance::{archive, store, Instance};
 use velo_core::version::GameVersion;
 use velo_ui::prelude::*;
 
-/// `installModLoaderJars`: Velo's jars now, the Fabric API in the background.
+/// `installModLoaderJars`: QRX_'s jars now, the Fabric API in the background.
 pub fn install_mod_loader_jars(app: &Rc<App>, ui: &mut Ui, instance: &Instance) -> bool {
     let Ok(version) = GameVersion::by_id(data::version_of(instance)) else { return false };
     let mods = app.env.mods_dir(data::id_of(instance));
@@ -18,7 +18,7 @@ pub fn install_mod_loader_jars(app: &Rc<App>, ui: &mut Ui, instance: &Instance) 
         ui,
         move || {
             if let Err(e) = velo_system::game_jars::install_into(&env, server.as_ref(), &mods, &version) {
-                velo_system::log::info(format!("Couldn't install the Velo jars: {e:#}"));
+                velo_system::log::info(format!("Couldn't install the QRX_ jars: {e:#}"));
             }
             velo_core::mods::install_fabric_api(&env, &mods, &version).err().map(|e| e.to_string())
         },
@@ -91,7 +91,7 @@ fn safe_file_name(name: &str) -> String {
 }
 
 pub fn export(ui: &mut Ui, instance: Instance) {
-    let mut chooser = FileChooser::new(&format!("Export \"{}\"", data::name_of(&instance))).filter("Velo profile archive (*.zip)", &["*.zip"]);
+    let mut chooser = FileChooser::new(&format!("Export \"{}\"", data::name_of(&instance))).filter("QRX_ profile archive (*.zip)", &["*.zip"]);
     chooser.initial_file_name = Some(format!("{}.zip", safe_file_name(data::name_of(&instance))));
     ui.show_save_dialog(chooser, move |ui, target| {
         let Some(target) = target else { return };
@@ -132,7 +132,7 @@ pub fn import(ui: &mut Ui) {
                         Ok(imported) => {
                             if !install_mod_loader_jars(&app, ui, &imported) {
                                 let why = format!(
-                                    "\"{}\" isn't a supported Minecraft version, so Velo Client/Fabric API weren't installed automatically. Edit the profile to set a supported version and they'll install then.",
+                                    "\"{}\" isn't a supported Minecraft version, so QRX_ Client/Fabric API weren't installed automatically. Edit the profile to set a supported version and they'll install then.",
                                     data::version_of(&imported)
                                 );
                                 app.show_placeholder_alert(ui, "Imported with a warning", &why);

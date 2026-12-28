@@ -11,7 +11,7 @@ import org.spongepowered.asm.mixin.injection.At;
 *///?}
 
 /**
- * Velo Turbo deferred sky, draw side (see {@link net.veloclient.velo.client.modules.performance.DeferredSky}): while
+ * QRX_ Turbo deferred sky, draw side (see {@link net.veloclient.velo.client.modules.performance.DeferredSky}): while
  * the held-back sky runs, each sky draw uses a twin of its pipeline that only passes on pixels nothing was drawn on.
  */
 //? if >=26.2 && <26.3 {

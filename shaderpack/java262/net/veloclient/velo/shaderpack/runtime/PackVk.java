@@ -83,7 +83,7 @@ final class PackVk {
 	/** Tightly packed texel data (already in the texture's format) into the whole texture, 2D or 3D. */
 	static void upload(GpuTexture texture, ByteBuffer data, int w, int h, int d) {
 		GpuDevice device = RenderSystem.getDevice();
-		GpuBuffer staging = device.createBuffer(() -> "Velo shader pack upload", GpuBuffer.USAGE_COPY_SRC, data.duplicate());
+		GpuBuffer staging = device.createBuffer(() -> "QRX_ shader pack upload", GpuBuffer.USAGE_COPY_SRC, data.duplicate());
 		barrier();
 		try (MemoryStack stack = MemoryStack.stackPush()) {
 			VkBufferImageCopy.Buffer region = VkBufferImageCopy.calloc(1, stack);

@@ -19,7 +19,7 @@ import net.veloclient.velo.module.SafetyTag;
 import java.util.List;
 
 /**
- * Velo Browser: a real browser in a window over the game - YouTube, TikTok, Twitch, Instagram, Spotify and any other
+ * QRX_ Browser: a real browser in a window over the game - YouTube, TikTok, Twitch, Instagram, Spotify and any other
  * site, with a start page of shortcuts. It keeps playing when the window closes (picture-in-picture or hidden, audio
  * only). Private by design: nothing is saved (see {@link CefRuntime}). Replaces the old Video Player.
  */
@@ -82,7 +82,7 @@ public final class BrowserModule extends AbstractModule implements Configurable,
 
 	static void toast(String text) {
 		net.veloclient.velo.client.social.NotificationOverlay.show(new net.veloclient.velo.client.social.NotificationOverlay.Toast(null, null,
-				"Velo Browser", text, 3500, null, null, null));
+				"QRX_ Browser", text, 3500, null, null, null));
 	}
 
 	/** Picture-in-picture over the HUD while the browser window is closed. */

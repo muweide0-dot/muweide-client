@@ -268,7 +268,7 @@ public final class CosmeticsCatalog {
 				}
 				HttpResponse<byte[]> response = VeloServerClient.HTTP.send(request.build(), HttpResponse.BodyHandlers.ofByteArray());
 				byte[] bytes = response.body();
-				boolean lowRes = response.statusCode() == 200 && response.headers().firstValue("X-Velo-Preview").isPresent();
+				boolean lowRes = response.statusCode() == 200 && response.headers().firstValue("X-QRX_-Preview").isPresent();
 				if (response.statusCode() != 200 || bytes.length > MAX_FILE_BYTES
 						|| !lowRes && !HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(bytes)).equals(sha256)) {
 					throw new java.io.IOException("bad download (HTTP " + response.statusCode() + ")");

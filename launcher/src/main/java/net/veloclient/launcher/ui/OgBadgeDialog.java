@@ -14,8 +14,8 @@ import javafx.stage.Stage;
 import net.veloclient.launcher.data.OgBadgeSetting;
 
 /**
- * Shown once to a player from Velo's first two weeks: thank you, here's the OG badge - use it, or keep the normal one
- * (it's opt-in). Either way it can be switched later on the Account page or in the game (Velo Network settings).
+ * Shown once to a player from QRX_'s first two weeks: thank you, here's the OG badge - use it, or keep the normal one
+ * (it's opt-in). Either way it can be switched later on the Account page or in the game (QRX_ Network settings).
  */
 public final class OgBadgeDialog {
 
@@ -48,12 +48,12 @@ public final class OgBadgeDialog {
 		Label title = new Label("Thank you for being here from the start");
 		title.getStyleClass().add("error-dialog-title");
 		title.setWrapText(true);
-		Label text = new Label("You got Velo in its first two weeks - that makes you OG. As a thank-you, your account can show "
+		Label text = new Label("You got QRX_ in its first two weeks - that makes you OG. As a thank-you, your account can show "
 				+ "the gold OG badge next to your name instead of the normal one: in chat, the tab list and above your head, "
-				+ "for every Velo player.");
+				+ "for every QRX_ player.");
 		text.getStyleClass().add("error-dialog-message");
 		text.setWrapText(true);
-		Label hint = new Label("It's your choice - switch any time on the Account page or in the game (Velo Network settings).");
+		Label hint = new Label("It's your choice - switch any time on the Account page or in the game (QRX_ Network settings).");
 		hint.getStyleClass().add("t-muted");
 		hint.setWrapText(true);
 

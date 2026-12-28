@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Builds the Velo Christmas resource pack from the vanilla textures.
+"""Builds the QRX_ Christmas resource pack from the vanilla textures.
 
 usage: gen.py <new-assets-dir> <old-assets-dir> <out-pack-dir>
   new = extracted 26.x client jar (assets/minecraft/...), old = 1.21.1 (armor + chest paths of older versions)
@@ -660,7 +660,7 @@ def main():
 
     # 1.21.9+ formats: min_format / max_format; build.gradle.kts rewrites these two lines for the older versions
     open(os.path.join(OUT, "pack.mcmeta"), "w").write(
-        '{\n\t"pack": {\n\t\t"description": "Velo Christmas - snowy terrain, present chests, candy and lights on tools, festive armor and paintings. Switched by the Christmas Mode module",\n'
+        '{\n\t"pack": {\n\t\t"description": "QRX_ Christmas - snowy terrain, present chests, candy and lights on tools, festive armor and paintings. Switched by the Christmas Mode module",\n'
         '\t\t"min_format": 69,\n\t\t"max_format": 999\n\t}\n}\n')
 
 main()

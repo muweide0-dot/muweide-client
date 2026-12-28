@@ -1,5 +1,5 @@
-//! The profile's schematics as picture cards, in three places: the files in this profile (Velo, Litematica, WorldEdit),
-//! what players shared on Velo, and PhantomMarket's catalogue.
+//! The profile's schematics as picture cards, in three places: the files in this profile (QRX_, Litematica, WorldEdit),
+//! what players shared on QRX_, and PhantomMarket's catalogue.
 
 use super::install::{self, InstallPlan, Refresh};
 use super::packs::{card_flow, format_count, grid_view, set_grid_view};
@@ -50,7 +50,7 @@ fn folders(instance: &Instance) -> [(PathBuf, &'static str, &'static str); 3] {
     let id = data::id_of(instance);
     let litematica = paths::schematics_litematica_dir(env, id);
     [
-        (litematica.join("velo"), ".veloschem", "Velo"),
+        (litematica.join("velo"), ".veloschem", "QRX_"),
         (litematica, ".litematic", "Litematica"),
         (paths::schematics_world_edit_dir(env, id), ".schem", "WorldEdit"),
     ]
@@ -422,7 +422,7 @@ fn litematica_banner(ui: &mut Ui, tab: &Rc<Tab>) -> NodeId {
     banner
 }
 
-// ---- shared on Velo ----
+// ---- shared on QRX_ ----
 
 fn loading(ui: &mut Ui, tab: &Tab) {
     ui.rebuild(tab.note, &[]);
@@ -437,7 +437,7 @@ fn offline_tour() -> bool {
 fn show_community(ui: &mut Ui, tab: &Rc<Tab>) {
     let Some(base) = crate::app::app().net.server().base_url() else {
         ui.rebuild(tab.note, &[]);
-        empty(ui, tab, "The Velo Network is turned off, so there is nothing to show here.");
+        empty(ui, tab, "The QRX_ Network is turned off, so there is nothing to show here.");
         return;
     };
     loading(ui, tab);
@@ -452,7 +452,7 @@ fn show_community(ui: &mut Ui, tab: &Rc<Tab>) {
                 return;
             }
             match result {
-                Err(_) => empty(ui, &tab, "Velo can't be reached right now."),
+                Err(_) => empty(ui, &tab, "QRX_ can't be reached right now."),
                 Ok(items) if items.is_empty() => empty(ui, &tab, "Nothing found."),
                 Ok(items) => {
                     let flow = entries(ui, &tab);
@@ -560,7 +560,7 @@ fn shared_page(ui: &mut Ui, tab: &Rc<Tab>, base: &str, item: &Shared) {
             );
         });
     }
-    let format = if item.format.ends_with("litematic") { "Litematica" } else { "Velo" };
+    let format = if item.format.ends_with("litematic") { "Litematica" } else { "QRX_" };
     let (holder, facts) = build_page(ui, tab, "Community", &[title, by, about, tags, add]);
     let (base, item) = (base.to_string(), item.clone());
     show_model(ui, holder, facts, format, move || shared_model(&base, &item));

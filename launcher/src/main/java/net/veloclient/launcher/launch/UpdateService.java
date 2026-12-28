@@ -29,7 +29,7 @@ import java.util.Properties;
 import java.util.function.Consumer;
 
 /**
- * In-launcher updates from the GitHub releases of {@code velo345/velo-client}, so nobody has to go
+ * In-launcher updates from the GitHub releases of {@code muweide0-dot/muweide-client}, so nobody has to go
  * back to the website for a new build.
  *
  * <p>Two parts, both from the latest release:
@@ -47,15 +47,15 @@ import java.util.function.Consumer;
  */
 public final class UpdateService {
 
-	private static final String RELEASES = "https://api.github.com/repos/velo345/velo-client/releases?per_page=15";
+	private static final String RELEASES = "https://api.github.com/repos/muweide0-dot/muweide-client/releases?per_page=15";
 	/**
-	 * Velo's own copy of the releases (tools/release/mirror_release.sh): the same JSON as GitHub's release list with every
-	 * download pointing at velo-client.com/dl/v&lt;version&gt;/&lt;file&gt;. Used when GitHub doesn't answer - its release downloads
+	 * QRX_'s own copy of the releases (tools/release/mirror_release.sh): the same JSON as GitHub's release list with every
+	 * download pointing at qrx.invalid/dl/v&lt;version&gt;/&lt;file&gt;. Used when GitHub doesn't answer - its release downloads
 	 * time out for signed-out users now and then.
 	 */
-	static final String MIRROR = "https://velo-client.com/dl/";
+	static final String MIRROR = "https://qrx.invalid/dl/";
 	private static final String MIRROR_RELEASES = MIRROR + "releases.json";
-	private static final String GITHUB_DOWNLOADS = "https://github.com/velo345/velo-client/releases/download/";
+	private static final String GITHUB_DOWNLOADS = "https://github.com/muweide0-dot/muweide-client/releases/download/";
 	private static final HttpClient HTTP = HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(10))
 			.followRedirects(HttpClient.Redirect.NORMAL).build();
 
@@ -130,18 +130,18 @@ public final class UpdateService {
 		throw failure != null ? failure : new IOException("GitHub answered " + (response == null ? "nothing" : response.statusCode()));
 	}
 
-	/** The Velo server's copy of the release list (same JSON shape, downloads on velo-client.com). */
+	/** The QRX_ server's copy of the release list (same JSON shape, downloads on qrx.invalid). */
 	private static String mirrorReleases() throws IOException, InterruptedException {
 		HttpRequest request = HttpRequest.newBuilder(URI.create(MIRROR_RELEASES)).timeout(Duration.ofSeconds(15))
 				.header("User-Agent", "VeloClientLauncher/" + AppVersion.VERSION).GET().build();
 		HttpResponse<String> response = HTTP.send(request, HttpResponse.BodyHandlers.ofString(StandardCharsets.UTF_8));
 		if (response.statusCode() != 200) {
-			throw new IOException("Neither GitHub nor the Velo server answered (Velo server: " + response.statusCode() + ")");
+			throw new IOException("Neither GitHub nor the QRX_ server answered (QRX_ server: " + response.statusCode() + ")");
 		}
 		return response.body();
 	}
 
-	/** The Velo server's copy of a GitHub release download, or null for any other URL. */
+	/** The QRX_ server's copy of a GitHub release download, or null for any other URL. */
 	static String mirrorUrl(String url) {
 		return url != null && url.startsWith(GITHUB_DOWNLOADS) ? MIRROR + url.substring(GITHUB_DOWNLOADS.length()) : null;
 	}
@@ -152,7 +152,7 @@ public final class UpdateService {
 		try {
 			body = githubReleases();
 		} catch (IOException e) {
-			log("GitHub unreachable for the update check (" + e.getMessage() + ") - asking the Velo server");
+			log("GitHub unreachable for the update check (" + e.getMessage() + ") - asking the QRX_ server");
 			body = mirrorReleases();
 		}
 		// Releases are published as pre-releases, so /releases/latest doesn't see them: take the
@@ -237,7 +237,7 @@ public final class UpdateService {
 			long bundledAt = GameJars.bundledAt();
 			java.util.Set<String> downloaded = downloadedAssetIds();
 			for (GameVersion game : GameVersion.values()) {
-				// The Addons aren't released on GitHub any more: they're for Velo+ members, from the server.
+				// The Addons aren't released on GitHub any more: they're for QRX_+ members, from the server.
 				for (boolean addons : new boolean[] {false}) {
 					String name = (addons ? "velo-addons-" : "velo-client-") + version + "+" + game.id() + ".jar";
 					String key = game.id() + (addons ? "-addons" : "");
@@ -341,7 +341,7 @@ public final class UpdateService {
 		}
 		props.setProperty("assets", ids.toString());
 		try (var out = Files.newBufferedWriter(dir.resolve("cache.properties"))) {
-			props.store(out, "Velo Client mod jars downloaded by the launcher updater");
+			props.store(out, "QRX_ Client mod jars downloaded by the launcher updater");
 		}
 	}
 
@@ -431,7 +431,7 @@ public final class UpdateService {
 		log("==== update requested " + AppVersion.VERSION + " -> " + release.version() + " (" + osLine() + ")");
 		if (release.launcherNewer() && AppUpdate.isStaged(release.version())) {
 			log("[restart] " + release.version() + " was prepared in the background - restarting into it");
-			status.accept("Updated - Velo Client starts again");
+			status.accept("Updated - QRX_ Client starts again");
 			markPending(release.version());
 			relaunch();
 			return true;
@@ -440,7 +440,7 @@ public final class UpdateService {
 			try {
 				log("Launcher update " + AppVersion.VERSION + " -> " + release.version() + " without installer (" + release.appZip().name() + ")");
 				AppUpdate.install(release.appZip(), release.version(), status, progress);
-				status.accept("Updated - Velo Client starts again");
+				status.accept("Updated - QRX_ Client starts again");
 				markPending(release.version());
 				relaunch();
 				return true;
@@ -479,7 +479,7 @@ public final class UpdateService {
 				new ProcessBuilder(file.toString()).start();
 				return true;
 			}
-			status.accept("Updating in the background - Velo restarts by itself");
+			status.accept("Updating in the background - QRX_ restarts by itself");
 			startWindowsInstall(file);
 			return true;
 		}
@@ -509,14 +509,14 @@ public final class UpdateService {
 			}
 			if (openWithPackageApp(file)) {
 				clearPending();
-				status.accept("Opened the update in your package installer - install it there, then start Velo again");
+				status.accept("Opened the update in your package installer - install it there, then start QRX_ again");
 				return false;
 			}
 			clearPending();
 			throw new IOException("The update couldn't be installed. Install it by hand: " + file);
 		}
 		if (openWithPackageApp(file)) {
-			status.accept("Opened the update in your package installer - install it there, then start Velo again");
+			status.accept("Opened the update in your package installer - install it there, then start QRX_ again");
 			return false;
 		}
 		throw new IOException("No package installer found. Install the update by hand: " + file);
@@ -615,27 +615,27 @@ public final class UpdateService {
 		log("Update script is running");
 	}
 
-	/** Installed by Velo-Client-Setup (Inno Setup): its uninstaller sits next to the launcher. */
+	/** Installed by QRX_-Client-Setup (Inno Setup): its uninstaller sits next to the launcher. */
 	static boolean innoInstall() {
 		String app = System.getProperty("jpackage.app-path");
 		return app != null && Files.exists(Path.of(app).resolveSibling("unins000.exe"));
 	}
 
 	/**
-	 * Releases carry two Windows installers: jpackage's (the update fallback since 1.0) and Velo-Client-Setup (Inno, for
+	 * Releases carry two Windows installers: jpackage's (the update fallback since 1.0) and QRX_-Client-Setup (Inno, for
 	 * new players). Each install is updated by the one that made it - the other would install a second copy elsewhere.
 	 */
 	static boolean windowsInstallerFits(String name) {
 		if (!name.endsWith(".exe")) {
 			return false;
 		}
-		return name.startsWith("Velo-Client-Setup") == innoInstall();
+		return name.startsWith("QRX_-Client-Setup") == innoInstall();
 	}
 
 	/** The update script (cmd) and the PowerShell command that starts it elevated - pure text, checkable without Windows. */
 	static String[] windowsUpdateScripts(Path installer, Path installDir, Path appExe, boolean elevate, long pid, Path script, Path started,
 			Path log, Path msiLog, Path exitFile, boolean repair) {
-		boolean inno = installer.getFileName().toString().startsWith("Velo-Client-Setup");
+		boolean inno = installer.getFileName().toString().startsWith("QRX_-Client-Setup");
 		StringBuilder props = new StringBuilder(" /norestart /l*v \"").append(msiLog).append("\"");
 		if (inno) {
 			// Inno Setup's own switches: no wizard, no message boxes, into the current folder, its log next to update.log
@@ -703,8 +703,8 @@ public final class UpdateService {
 	}
 
 	/**
-	 * "Repair Velo" (Settings, and the launch-failure dialog): puts back what this launcher would install fresh. The mod jars
-	 * the updater downloaded are dropped (the ones built into this launcher are used), every profile's Velo jar is removed so
+	 * "Repair QRX_" (Settings, and the launch-failure dialog): puts back what this launcher would install fresh. The mod jars
+	 * the updater downloaded are dropped (the ones built into this launcher are used), every profile's QRX_ jar is removed so
 	 * the next launch copies it in again, Fabric's remapped-jar cache is cleared (it rebuilds itself), and the newest mod build
 	 * of this release line is fetched again. Profiles that are running right now are left alone. With {@code launcherToo} the
 	 * launcher itself is reinstalled from this version's release (Windows: a quiet repair install; Linux: apt --reinstall) -
@@ -773,7 +773,7 @@ public final class UpdateService {
 		}
 		if (!launcherToo || !packaged()) {
 			status.accept("Repaired " + profiles + " profile" + (profiles == 1 ? "" : "s") + (skipped > 0 ? " (" + skipped + " running - close them and repair again)" : "")
-					+ ". The next game launch installs Velo fresh.");
+					+ ". The next game launch installs QRX_ fresh.");
 			return false;
 		}
 		if (release != null && release.launcherNewer() && release.installer() != null) {
@@ -782,7 +782,7 @@ public final class UpdateService {
 		}
 		Asset installer = installerForVersion(AppVersion.VERSION);
 		if (installer == null) {
-			status.accept("Mods repaired. No launcher installer for this system in release " + AppVersion.VERSION + " - get it from velo-client.com.");
+			status.accept("Mods repaired. No launcher installer for this system in release " + AppVersion.VERSION + " - get it from qrx.invalid.");
 			return false;
 		}
 		Path file = updatesDir().resolve(installer.name());
@@ -825,7 +825,7 @@ public final class UpdateService {
 
 	/** This OS's installer in the release tagged {@code v<version>}, or null. */
 	private static Asset installerForVersion(String version) throws IOException, InterruptedException {
-		HttpRequest request = HttpRequest.newBuilder(URI.create("https://api.github.com/repos/velo345/velo-client/releases/tags/v" + version))
+		HttpRequest request = HttpRequest.newBuilder(URI.create("https://api.github.com/repos/muweide0-dot/muweide-client/releases/tags/v" + version))
 				.timeout(Duration.ofSeconds(15)).header("Accept", "application/vnd.github+json")
 				.header("User-Agent", "VeloClientLauncher/" + AppVersion.VERSION).GET().build();
 		JsonObject release = null;
@@ -1030,7 +1030,7 @@ public final class UpdateService {
 	private static void download(Asset asset, Path target, Consumer<Transfer> progress) throws IOException, InterruptedException {
 		IOException last = null;
 		boolean restartedAfterBadHash = false;
-		// The Velo server first (measured 2026-11-09: ~2x GitHub's speed from a datacenter, and GitHub's release downloads
+		// The QRX_ server first (measured 2026-11-09: ~2x GitHub's speed from a datacenter, and GitHub's release downloads
 		// crawl for many players), GitHub as the fallback: two tries at ours, then GitHub. Same bytes on both, so a
 		// partial file resumes on the other one. A busy/missing answer from ours (404/429/503) switches at once.
 		String ours = asset.url() != null && asset.url().startsWith(MIRROR) ? asset.url() : mirrorUrl(asset.url());
@@ -1041,13 +1041,13 @@ public final class UpdateService {
 				boolean useOurs = !oursDown && attempt <= 2;
 				Asset from = new Asset(asset.name(), useOurs ? ours : github, asset.size(), asset.sha256(), asset.updatedAt(), asset.id());
 				if (!useOurs && ours != null && (attempt == 3 || oursDown)) {
-					log("Velo server download of " + asset.name() + " didn't work - switching to GitHub");
+					log("QRX_ server download of " + asset.name() + " didn't work - switching to GitHub");
 				}
 				try {
 					downloadOnce(from, target, progress, attempt);
 				} catch (BusyException busy) {
 					oursDown = true;
-					log("Velo server answered " + busy.code + " for " + asset.name() + " - GitHub instead");
+					log("QRX_ server answered " + busy.code + " for " + asset.name() + " - GitHub instead");
 					attempt--;   // not a real failed attempt
 					continue;
 				}
@@ -1153,12 +1153,12 @@ public final class UpdateService {
 		}
 	}
 
-	/** The Velo server doesn't have the file or is busy (spam protection): go to GitHub without waiting. */
+	/** The QRX_ server doesn't have the file or is busy (spam protection): go to GitHub without waiting. */
 	private static final class BusyException extends IOException {
 		final int code;
 
 		BusyException(int code) {
-			super("Velo server answered " + code);
+			super("QRX_ server answered " + code);
 			this.code = code;
 		}
 	}
@@ -1230,7 +1230,7 @@ public final class UpdateService {
 		}
 	}
 
-	/** Asks the Velo server whether an update is required; never throws (no answer = nothing required). */
+	/** Asks the QRX_ server whether an update is required; never throws (no answer = nothing required). */
 	public static Policy policy() {
 		try {
 			HttpRequest request = HttpRequest.newBuilder(URI.create(net.veloclient.launcher.social.LauncherSocial.baseUrl() + "/v1/update-policy"))

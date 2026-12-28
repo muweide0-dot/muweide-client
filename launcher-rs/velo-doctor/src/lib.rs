@@ -1,4 +1,4 @@
-//! Velo Doctor, the Java package `net.veloclient.launcher.doctor` class by class: the same findings, texts, fixes and
+//! QRX_ Doctor, the Java package `net.veloclient.launcher.doctor` class by class: the same findings, texts, fixes and
 //! actions for the same profile and crash. Entry points are in [`doctor`]; everything they reach through Java's static
 //! classes comes in as a [`Context`].
 //!

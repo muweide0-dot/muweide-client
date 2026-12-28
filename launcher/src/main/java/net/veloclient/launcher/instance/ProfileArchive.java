@@ -22,7 +22,7 @@ import java.util.zip.ZipOutputStream;
  * resource pack/shader pack folders plus a small metadata file - not a
  * bespoke binary format, deliberately just those folders as-is, so the
  * result is already useful to (or importable from) any other Fabric
- * launcher that also just uses a mods folder, not only Velo Client's own.
+ * launcher that also just uses a mods folder, not only QRX_ Client's own.
  *
  * <p>{@link #importFrom} recognizes two shapes: a zip this class itself
  * produced (has {@code velo-profile.json} at the root - its Minecraft

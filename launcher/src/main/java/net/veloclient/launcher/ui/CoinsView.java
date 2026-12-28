@@ -30,9 +30,9 @@ import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.Executors;
 
 /**
- * Velo Coins: buy coin packs (Tebex checkout in the browser) and earn free coins (daily reward
+ * QRX_ Coins: buy coin packs (Tebex checkout in the browser) and earn free coins (daily reward
  * streak, daily quests, rewarded ads). Owners also get tools to give/take coins and items. All
- * numbers come from the Velo server.
+ * numbers come from the QRX_ server.
  */
 public final class CoinsView {
 
@@ -44,7 +44,7 @@ public final class CoinsView {
 		JsonObject run() throws StoreApi.StoreError;
 	}
 
-	/** Where the page's shortcuts go (Store, invite friends, Velo+). */
+	/** Where the page's shortcuts go (Store, invite friends, QRX_+). */
 	public interface Links {
 		void openStore();
 
@@ -129,7 +129,7 @@ public final class CoinsView {
 
 	/** Your balance, big, with where to spend it. */
 	private static Node hero() {
-		Label overline = new Label("VELO COINS");
+		Label overline = new Label("QRX_ COINS");
 		overline.getStyleClass().add("t-overline");
 		Label balance = new Label(String.format(Locale.ROOT, "%,d", Math.max(0, StoreApi.balance())));
 		balance.getStyleClass().add("t-display");
@@ -158,7 +158,7 @@ public final class CoinsView {
 		return hero;
 	}
 
-	/** Other ways to get coins: inviting friends and Velo+. */
+	/** Other ways to get coins: inviting friends and QRX_+. */
 	private static Node waysToEarn() {
 		if (links == null) {
 			return new Region();
@@ -166,7 +166,7 @@ public final class CoinsView {
 		HBox row = new HBox(14,
 				earnCard("gift", "#F7C04A", "Invite friends", "Up to 500 coins for each friend who plays 2 hours. They get 300 too.", "Get your code",
 						links::openReferrals),
-				earnCard("crown", "#FF7A7E", "Velo+", "World Hosting, Cloud Sync, Clips Pro, Name Styles, your own Home background, a monthly coin drop and the + badge.", "See Velo+", links::openPlus));
+				earnCard("crown", "#FF7A7E", "QRX_+", "World Hosting, Cloud Sync, Clips Pro, Name Styles, your own Home background, a monthly coin drop and the + badge.", "See QRX_+", links::openPlus));
 		row.getChildren().forEach(n -> HBox.setHgrow(n, Priority.ALWAYS));
 		return section("More ways to earn", null, row);
 	}
@@ -301,7 +301,7 @@ public final class CoinsView {
 		return partnerName + "'s code  ·  " + (partnerPercent > 0 ? partnerPercent + "% off" : "supports them");
 	}
 
-	/** "Partner code" field: a valid code takes a few percent off every coin pack (never Velo+). */
+	/** "Partner code" field: a valid code takes a few percent off every coin pack (never QRX_+). */
 	private static Node codeRow(java.util.List<Runnable> repricers) {
 		String hint = "Got a code from a partner server or creator? Enter it here.";
 		TextField field = new TextField(partnerCode == null ? "" : partnerCode);

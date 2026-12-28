@@ -8,7 +8,7 @@ import net.veloclient.velo.shaderpack.runtime.compat.RenderSystem;
 import net.veloclient.velo.vk.mc.VeloVkExtras;
 
 /**
- * 26.1 and 1.21.11 (Velo's Vulkan): what packs need beyond the game's GPU API - 3D images, storage images, raw uploads and
+ * 26.1 and 1.21.11 (QRX_'s Vulkan): what packs need beyond the game's GPU API - 3D images, storage images, raw uploads and
  * (PackCompute) compute dispatches - through {@link VeloVkExtras}, recorded in order with the game's own commands.
  */
 final class PackVk {
@@ -27,7 +27,7 @@ final class PackVk {
 		int usage = GpuTexture.USAGE_TEXTURE_BINDING | GpuTexture.USAGE_COPY_DST | GpuTexture.USAGE_COPY_SRC | extraUsage;
 		if (!VeloVkExtras.active()) {
 			if (d > 1 || storage) {
-				throw new UnsupportedOperationException("3D / storage images need Velo's Vulkan (" + label + ")");
+				throw new UnsupportedOperationException("3D / storage images need QRX_'s Vulkan (" + label + ")");
 			}
 			return RenderSystem.getDevice().createTexture(label, usage, format, w, h, 1, 1);
 		}
@@ -46,7 +46,7 @@ final class PackVk {
 	/** Tightly packed texel data (already in the texture's format) into the whole texture, 2D or 3D. */
 	static void upload(GpuTexture texture, ByteBuffer data, int w, int h, int d) {
 		if (!VeloVkExtras.active()) {
-			throw new UnsupportedOperationException("raw pack textures need Velo's Vulkan");
+			throw new UnsupportedOperationException("raw pack textures need QRX_'s Vulkan");
 		}
 		VeloVkExtras.upload(texture, data, w, h, d);
 	}

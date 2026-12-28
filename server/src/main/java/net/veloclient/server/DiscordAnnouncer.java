@@ -11,7 +11,7 @@ import java.util.List;
 import java.util.Locale;
 
 /**
- * Messages to the Velo Discord through channel webhooks (no bot needed): a nice embed for every
+ * Messages to the QRX_ Discord through channel webhooks (no bot needed): a nice embed for every
  * coin-pack purchase (the player's skin, what they're wearing, what they own) and one for every bug or
  * crash report. Each webhook URL is optional - without it that kind of message is simply not sent.
  */
@@ -55,7 +55,7 @@ final class DiscordAnnouncer {
 		if (!donationsEnabled()) {
 			return;
 		}
-		String player = username != null ? username : "A Velo player";
+		String player = username != null ? username : "A QRX_ player";
 		String uuid = order.uuid();
 		List<String> owned = new ArrayList<>();
 		try {
@@ -98,8 +98,8 @@ final class DiscordAnnouncer {
 			}
 		}
 		JsonObject embed = new JsonObject();
-		embed.addProperty("title", "💎  " + player + " supports Velo Client!");
-		embed.addProperty("description", "**" + player + "** just got **" + String.format(Locale.ROOT, "%,d", order.coins()) + " Velo Coins**"
+		embed.addProperty("title", "💎  " + player + " supports QRX_ Client!");
+		embed.addProperty("description", "**" + player + "** just got **" + String.format(Locale.ROOT, "%,d", order.coins()) + " QRX_ Coins**"
 				+ "  ·  " + String.format(Locale.ROOT, "%.2f", order.price()) + " " + order.currency() + "\nThank you for keeping the project going! ❤");
 		embed.addProperty("color", RED);
 		embed.addProperty("timestamp", Instant.now().toString());
@@ -117,27 +117,27 @@ final class DiscordAnnouncer {
 			embed.add("image", image);
 		}
 		JsonObject footer = new JsonObject();
-		footer.addProperty("text", "Velo Client");
+		footer.addProperty("text", "QRX_ Client");
 		embed.add("footer", footer);
 		post(donationsWebhook, embed);
 	}
 
-	/** Someone started (or renewed) Velo+. */
+	/** Someone started (or renewed) QRX_+. */
 	void plus(String uuid, String username) {
 		if (!donationsEnabled()) {
 			return;
 		}
-		String player = username != null ? username : "A Velo player";
+		String player = username != null ? username : "A QRX_ player";
 		JsonObject embed = new JsonObject();
-		embed.addProperty("title", "⭐  " + player + " is now Velo+!");
-		embed.addProperty("description", "**" + player + "** subscribed to **Velo+** - World Hosting, Cloud Sync, Clips Pro, Name Styles, a custom Home background, monthly Velo Coins and the VIP role. Thank you! ❤");
+		embed.addProperty("title", "⭐  " + player + " is now QRX_+!");
+		embed.addProperty("description", "**" + player + "** subscribed to **QRX_+** - World Hosting, Cloud Sync, Clips Pro, Name Styles, a custom Home background, monthly QRX_ Coins and the VIP role. Thank you! ❤");
 		embed.addProperty("color", RED);
 		embed.addProperty("timestamp", Instant.now().toString());
 		JsonObject thumb = new JsonObject();
 		thumb.addProperty("url", "https://mc-heads.net/body/" + uuid + "/200");
 		embed.add("thumbnail", thumb);
 		JsonObject footer = new JsonObject();
-		footer.addProperty("text", "Velo Client");
+		footer.addProperty("text", "QRX_ Client");
 		embed.add("footer", footer);
 		post(donationsWebhook, embed);
 	}
@@ -199,7 +199,7 @@ final class DiscordAnnouncer {
 		JsonArray fields = new JsonArray();
 		fields.add(field("Player", summary.username() == null ? "unknown" : summary.username(), true));
 		fields.add(field("From", summary.source(), true));
-		fields.add(field("Velo / Minecraft", (summary.version() == null ? "?" : summary.version()) + " / " + (summary.minecraft() == null ? "?" : summary.minecraft()), true));
+		fields.add(field("QRX_ / Minecraft", (summary.version() == null ? "?" : summary.version()) + " / " + (summary.minecraft() == null ? "?" : summary.minecraft()), true));
 		if (summary.groupLabel() != null && !summary.groupLabel().isBlank()) {
 			fields.add(field("Looks like", "`" + clip(summary.groupLabel(), 180) + "`", false));
 		}
@@ -228,7 +228,7 @@ final class DiscordAnnouncer {
 
 	private static void post(String url, JsonObject embed) {
 		JsonObject payload = new JsonObject();
-		payload.addProperty("username", "Velo Client");
+		payload.addProperty("username", "QRX_ Client");
 		JsonArray embeds = new JsonArray();
 		embeds.add(embed);
 		payload.add("embeds", embeds);

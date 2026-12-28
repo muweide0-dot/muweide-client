@@ -26,7 +26,7 @@ public final class StoreCatalog {
 	}
 
 	private static StoreItem cape(String id, String name, String description, int priceCoins) {
-		// Not for sale any more (the Velo Originals replaced them) - still shown on whoever owns one. The art isn't in the
+		// Not for sale any more (the QRX_ Originals replaced them) - still shown on whoever owns one. The art isn't in the
 		// mod any more: it's the server catalog's "gif" file (downloaded with the session, like every cosmetic).
 		return new StoreItem(id, StoreCategory.CAPES, name, description, priceCoins, null, null, false);
 	}

@@ -1,7 +1,7 @@
 #version 330
 #extension GL_ARB_separate_shader_objects : require
 
-// Velo Rewind studio: light from something the studio put into the world (a glowing 3D text, a lamp of any kind) on everything
+// QRX_ Rewind studio: light from something the studio put into the world (a glowing 3D text, a lamp of any kind) on everything
 // around it, its beam in the air, and a text's shadow. Values as in velo_studio_mix.
 
 uniform sampler2D InSampler;

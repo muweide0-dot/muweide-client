@@ -22,7 +22,7 @@ import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicLong;
 
 /**
- * Velo+ World Hosting: a member's singleplayer world, playable by their friends from anywhere - no port forwarding.
+ * QRX_+ World Hosting: a member's singleplayer world, playable by their friends from anywhere - no port forwarding.
  *
  * <p>The world itself runs on the host's PC (opened to LAN there). Both sides only ever connect out, to this relay on
  * {@link #port}: the host keeps one control connection ({@code HOST <key>}); a guest who got a ticket from the REST API
@@ -33,7 +33,7 @@ import java.util.concurrent.atomic.AtomicLong;
  *
  * <p>Who may join is decided here, before a ticket is handed out: players the host invited (friends, or the host's
  * party), all their friends when they turned that on, or anyone the host let in after they "knocked" with the world's
- * join code. Guests don't need Velo+, only the host does.
+ * join code. Guests don't need QRX_+, only the host does.
  */
 final class WorldHostService {
 
@@ -260,7 +260,7 @@ final class WorldHostService {
 	/** Invites {@code target} (must be the host's friend) and tells them. */
 	void invite(World world, String target) throws ApiError {
 		if (!social.friendsWith(world.hostUuid, target) && !partyMates.apply(world.hostUuid).contains(target)) {
-			throw new ApiError(403, "You can only invite your Velo friends and your party");
+			throw new ApiError(403, "You can only invite your QRX_ friends and your party");
 		}
 		let(world, target);
 	}
@@ -287,7 +287,7 @@ final class WorldHostService {
 		if (code == null) {
 			return null;
 		}
-		String wanted = code.trim().toUpperCase(java.util.Locale.ROOT).replace("VELO-", "");
+		String wanted = code.trim().toUpperCase(java.util.Locale.ROOT).replace("QRX_-", "");
 		for (World world : byId.values()) {
 			if (wanted.equals(world.code)) {
 				return world;

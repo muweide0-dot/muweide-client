@@ -199,7 +199,7 @@ public final class KillFxLockerScreen extends VeloWindow implements net.veloclie
 						select(selected);
 					}
 				}));
-			}	// the free choice after the swatches: Velo's colour picker
+			}	// the free choice after the swatches: QRX_'s colour picker
 			int cx = px + (free ? last : last + 1) * (SWATCH + 4);
 			int customNow = free ? KillFxManager.freeColor() & 0xFFFFFF : AuraEffects.isCustom(current) ? current & 0xFFFFFF : -1;
 			boolean customChosen = free ? java.util.Arrays.stream(AuraEffects.PALETTE).noneMatch(p -> p == (KillFxManager.freeColor() & 0xFFFFFF))

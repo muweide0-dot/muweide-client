@@ -17,7 +17,7 @@ import net.veloclient.velo.client.network.StoreClient;
 import java.util.List;
 
 /**
- * One aura: you wearing it in 3D (the real thing, as everyone sees it), the price and Buy (Velo Coins)
+ * One aura: you wearing it in 3D (the real thing, as everyone sees it), the price and Buy (QRX_ Coins)
  * or Equip, and how you wear it - size, speed, density and colour (its own colours, nine others or
  * rainbow). Settings are per aura and saved right away, so you can tune one before buying it.
  */
@@ -108,12 +108,12 @@ public final class AuraDetailScreen extends net.veloclient.velo.client.gui.windo
 		}
 		if (owned) {
 			AuraManager.equip(type.id());
-			status = "Equipped - other Velo Client players see it too";
+			status = "Equipped - other QRX_ Client players see it too";
 			layoutContent();
 			return;
 		}
 		if (!StoreClient.connected()) {
-			status = "Connect to Velo Network first (in a world with a Microsoft account)";
+			status = "Connect to QRX_ Network first (in a world with a Microsoft account)";
 			return;
 		}
 		busy = true;
@@ -145,7 +145,7 @@ public final class AuraDetailScreen extends net.veloclient.velo.client.gui.windo
 			int sx = swatchX + i * (SWATCH + 5);
 			if (click.x() >= sx && click.x() < sx + SWATCH && click.y() >= swatchY && click.y() < swatchY + SWATCH) {
 				if (i == AuraEffects.RAINBOW + 1) {
-					// any colour: Velo's colour picker
+					// any colour: QRX_'s colour picker
 					int current = AuraManager.settings(type.id()).color();
 					int start = AuraEffects.isCustom(current) ? current & 0xFFFFFF : 0x7A5CFF;
 					this.client.setScreen(new net.veloclient.velo.client.gui.VeloColorPickerScreen(this, "Aura colour", 0xFF000000 | start, false,

@@ -15,7 +15,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.ModifyVariable;
 
 /**
- * Prepends the Velo badge (see {@link VeloBadge}) to the local player's own
+ * Prepends the QRX_ badge (see {@link VeloBadge}) to the local player's own
  * chat lines. There's no isolated "draw the name" call to hook here the way
  * {@link PlayerListHudMixin} does for the tab list - the line text is
  * already fully formatted by the time it's ready to render, coming back

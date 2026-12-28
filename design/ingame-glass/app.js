@@ -68,7 +68,7 @@ function frame(id,title,right,body){
 }
 /* R-Shift: one panel, navigation inside it */
 function one(id,title,right,body){
-  return `<div class="glass one in"><div class="side"><div class="brand"><img src="${IMG.logo}"><b class="gab">VELO</b></div>
+  return `<div class="glass one in"><div class="side"><div class="brand"><img src="${IMG.logo}"><b class="gab">QRX_</b></div>
    ${PAGES.map(p=>p?`<a class="${p[0]==id?'on':''}" data-go="${p[0]}">${ic(p[1])}<span>${p[2]}</span></a>`:'<hr>').join('')}</div>
    <div class="main"><div class="top"><h2>${title}</h2>${right||''}<div class="btn sq" data-go="pause">${ic('x')}</div></div>${body}</div></div>`;
 }
@@ -84,7 +84,7 @@ function song(style){return `<div class="glass song in3" style="${style}">
 const S={};
 S.title={bg:'bg_cherry',blur:0,dim:'linear-gradient(90deg,rgba(6,8,14,.55),rgba(6,8,14,.05) 45%,rgba(6,8,14,.25))',html:()=>`
   <div class="in" style="position:absolute;left:112px;top:190px;display:flex;align-items:center;gap:22px">
-   <img src="${IMG.logo}" style="width:96px"><div><div class="gab" style="font-size:86px;line-height:1;text-shadow:0 6px 30px rgba(0,0,0,.35)">VELO</div></div></div>
+   <img src="${IMG.logo}" style="width:96px"><div><div class="gab" style="font-size:86px;line-height:1;text-shadow:0 6px 30px rgba(0,0,0,.35)">QRX_</div></div></div>
   <div class="tmenu in2">
    <div class="m on" data-go="worlds">${ic('globe')}Singleplayer<span class="go">${ic('arrow')}</span></div>
    <div class="m" data-go="servers">${ic('server')}Multiplayer<span class="go">${ic('arrow')}</span></div>
@@ -98,7 +98,7 @@ S.title={bg:'bg_cherry',blur:0,dim:'linear-gradient(90deg,rgba(6,8,14,.55),rgba(
    <img src="${IMG.s_luckysmp}" style="width:56px;height:56px"><div style="flex:1"><b>luckysmp.net</b><div class="mute" style="font-size:14px;display:flex;gap:8px;align-items:center"><span class="dot"></span>77 online</div></div>
    <div class="btn w" data-go="loading">${ic('play')}Join</div></div>
   ${song('right:32px;bottom:32px;width:470px')}
-  <div class="faint" style="position:absolute;left:112px;bottom:32px;font-size:14px">Minecraft 1.21.11 · Velo</div>`};
+  <div class="faint" style="position:absolute;left:112px;bottom:32px;font-size:14px">Minecraft 1.21.11 · QRX_</div>`};
 
 S.pause={bg:'bg_reef',blur:9,dim:'rgba(6,9,16,.28)',html:()=>`
   <div class="tmenu in" style="top:250px">
@@ -163,7 +163,7 @@ S.keys={bg:'bg_end',blur:14,dim:'rgba(6,9,16,.36)',html:()=>{
   <div class="glass in2" style="left:132px;top:696px;width:866px;height:352px;padding:20px"><h3>Key R</h3>
    <div class="rowl tile" style="margin-top:14px"><b style="margin-right:auto">Zoom</b><span class="kbd">R</span><div class="btn s">Change</div><div class="btn s sq">${ic('trash')}</div></div>
    <div class="btn" style="margin-top:14px">${ic('plus')}Bind an action to R</div></div>
-  <div class="glass in3" style="left:1014px;top:696px;width:874px;height:352px;padding:20px"><h3>Velo</h3>
+  <div class="glass in3" style="left:1014px;top:696px;width:874px;height:352px;padding:20px"><h3>QRX_</h3>
    ${[['Open menu','RShift'],['Emote wheel','G'],['Save clip','F6'],['Map','M']].map(a=>`<div class="rowl tile" style="margin-top:10px;height:56px"><span style="margin-right:auto">${a[0]}</span><span class="kbd">${a[1]}</span></div>`).join('')}</div>`)}};
 
 const SHOP=[['Koi Pond','cl_koi_pond',650,'NEW'],['Phoenix','wg_phoenix',900],['Capybara','pet_capybara',750],['Galaxy','au_galaxy',550,'-20%'],['Eclipse','cl_eclipse',650],['Frost','wg_frost',900],['Bee','pet_bee',600,'NEW'],['Black Hole','ki_blackhole',400],['Kintsugi','cl_kintsugi',700],['Raven','wg_raven',850]];
@@ -196,7 +196,7 @@ S.locker={bg:'bg_cherry',blur:12,dim:'rgba(6,9,16,.3)',html:()=>frame('locker','
   <div class="glass in3" style="left:974px;top:120px;width:914px;height:928px;padding:20px">
    <div style="display:flex;justify-content:space-between;align-items:center"><h2>Capes</h2><div class="field" style="width:260px">${ic('search')}Search</div></div>
    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:18px">
-   ${[['Velo Neon','cl_velo_neon'],['Koi Pond','cl_koi_pond'],['Eclipse','cl_eclipse'],['Glacier','cl_glacier'],['Supernova','cl_supernova'],['Wildfire','cl_wildfire'],['Kintsugi','cl_kintsugi'],['Heaven','cl_heaven']].map((c,i)=>`<div class="tile hov card ${i?'':'sel'}" data-cape="${c[1]}" style="height:290px">${pic(c[1],232)}<div style="padding:16px 14px;display:flex;justify-content:space-between"><b>${c[0]}</b>${i?'':ic('check')}</div></div>`).join('')}</div>
+   ${[['QRX_ Neon','cl_velo_neon'],['Koi Pond','cl_koi_pond'],['Eclipse','cl_eclipse'],['Glacier','cl_glacier'],['Supernova','cl_supernova'],['Wildfire','cl_wildfire'],['Kintsugi','cl_kintsugi'],['Heaven','cl_heaven']].map((c,i)=>`<div class="tile hov card ${i?'':'sel'}" data-cape="${c[1]}" style="height:290px">${pic(c[1],232)}<div style="padding:16px 14px;display:flex;justify-content:space-between"><b>${c[0]}</b>${i?'':ic('check')}</div></div>`).join('')}</div>
    <h3 style="margin-top:22px">Add a pet</h3><div style="display:flex;gap:14px;margin-top:10px">${['capybara','bee','bunny','bone'].map((p,i)=>`<div class="tile hov ${i?'':'sel'}" data-pet="pet_${p}" style="width:110px;height:110px;overflow:hidden"><img src="${IMG['pet_'+p]}" style="width:100%"></div>`).join('')}</div></div>`)};
 
 S.friends={bg:'bg_reef',blur:14,dim:'rgba(6,9,16,.36)',html:()=>frame('friends','Friends',`<div class="btn w">${ic('plus')}Add friend</div>`,`
@@ -231,7 +231,7 @@ S.content={bg:'bg_end',blur:16,dim:'rgba(6,9,16,.4)',html:()=>{
 
 S.options={bg:'bg_snow',blur:16,dim:'rgba(6,9,16,.38)',html:()=>frame('options','Settings','',`
   <div class="glass in" style="left:132px;top:120px;width:320px;padding:10px;display:flex;flex-direction:column;gap:4px">
-   ${['Video','Sound','Controls','Chat','Accessibility','Language','Velo','Menu style'].map((c,i)=>`<div class="btn" style="justify-content:flex-start;${i?'background:transparent;box-shadow:none':'background:#fff;color:#0d0f14'}">${c}</div>`).join('')}</div>
+   ${['Video','Sound','Controls','Chat','Accessibility','Language','QRX_','Menu style'].map((c,i)=>`<div class="btn" style="justify-content:flex-start;${i?'background:transparent;box-shadow:none':'background:#fff;color:#0d0f14'}">${c}</div>`).join('')}</div>
   <div class="glass in2" style="left:468px;top:120px;width:1000px;height:928px;padding:22px"><h2>Video</h2>
    ${[['Render distance','16 Chunks',55],['Simulation','8 Chunks',30],['Max frame rate','Unlimited',100],['Brightness','80%',80],['FOV','90',66],['GUI scale','3',60]].map(r=>`<div class="rowl tile" style="margin-top:10px"><b style="margin-right:auto">${r[0]}</b><div class="bar" style="width:360px;height:6px"><i style="width:${r[2]}%"></i></div><span style="width:130px;text-align:right">${r[1]}</span></div>`).join('')}
    <div class="rowl tile" style="margin-top:10px"><b style="margin-right:auto">Quality</b>${seg(['Fast','Fancy','Fabulous'],1)}</div>
@@ -261,15 +261,15 @@ S.loading={bg:'bg_end',blur:0,dim:'linear-gradient(180deg,rgba(6,8,14,.15),rgba(
   <div class="glass in" style="left:460px;bottom:64px;width:1000px;padding:24px">
    <div style="display:flex;align-items:center;gap:18px"><img src="${IMG.s_luckysmp}" style="width:64px"><div style="flex:1"><h2>Connecting to luckysmp.net</h2><div class="mute">Loading world</div></div><div class="gab" style="font-size:40px">64%</div><div class="btn" data-go="title">Cancel</div></div>
    <div class="bar" style="height:8px;margin-top:20px"><i style="width:64%"></i></div></div>
-  <div class="glass in3" style="right:32px;top:32px;padding:14px 18px" ><span class="kbd">R-Shift</span>&nbsp; opens the Velo menu in game</div>`};
+  <div class="glass in3" style="right:32px;top:32px;padding:14px 18px" ><span class="kbd">R-Shift</span>&nbsp; opens the QRX_ menu in game</div>`};
 
 S.setup={bg:'bg_snow',blur:5,dim:'linear-gradient(270deg,rgba(6,8,14,.45),rgba(6,8,14,.05) 60%)',html:()=>`
   ${player({x:460,y:440,u:22,yaw:6,cape:'cl_velo_neon',id:'guide'})}
   <div class="glass in" style="left:900px;top:90px;width:940px;height:900px;padding:36px">
    <div style="display:flex;gap:8px">${[1,1,0,0].map((d,i)=>`<i style="height:5px;flex:1;border-radius:3px;background:${d?'#fff':'rgba(255,255,255,.18)'}"></i>`).join('')}</div>
    <div class="mute" style="margin-top:26px">Step 2 of 4</div><h1 style="font-size:44px">Which menus do you want?</h1>
-   <div style="display:flex;gap:10px;margin:20px 0 8px"><div class="btn s" data-all="0">All Velo</div><div class="btn s" data-all="1">All vanilla</div></div>
-   ${[['Title screen','The first thing after launch',0],['Pause menu','When you press Esc',0],['Worlds & servers','Pick and join',0],['Loading screens','Start, connect, world change',0],['Settings','Options and controls',1],['Create world','Make a new world',1]].map(r=>`<div class="rowl tile" style="margin-top:10px;height:78px"><div style="margin-right:auto"><b>${r[0]}</b><div class="mute" style="font-size:14px">${r[1]}</div></div>${seg(['Velo','Vanilla'],r[2])}</div>`).join('')}
+   <div style="display:flex;gap:10px;margin:20px 0 8px"><div class="btn s" data-all="0">All QRX_</div><div class="btn s" data-all="1">All vanilla</div></div>
+   ${[['Title screen','The first thing after launch',0],['Pause menu','When you press Esc',0],['Worlds & servers','Pick and join',0],['Loading screens','Start, connect, world change',0],['Settings','Options and controls',1],['Create world','Make a new world',1]].map(r=>`<div class="rowl tile" style="margin-top:10px;height:78px"><div style="margin-right:auto"><b>${r[0]}</b><div class="mute" style="font-size:14px">${r[1]}</div></div>${seg(['QRX_','Vanilla'],r[2])}</div>`).join('')}
    <div style="position:absolute;left:36px;right:36px;bottom:30px;display:flex"><div class="btn" data-go="title">${ic('back')}Back</div><div class="btn w" style="margin-left:auto;width:200px" data-go="title">Next${ic('arrow')}</div></div></div>`};
 
 /* ---------- router ---------- */

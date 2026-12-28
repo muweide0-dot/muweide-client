@@ -6,7 +6,7 @@ import org.joml.FrustumIntersection;
 import org.joml.Vector4f;
 
 /**
- * Velo Turbo - fewer chunk searches. Sodium (up to 0.8) walks all chunk sections again on the render thread whenever the
+ * QRX_ Turbo - fewer chunk searches. Sodium (up to 0.8) walks all chunk sections again on the render thread whenever the
  * camera moved or turned at all - thousands of times a second on a fast PC. Here a search takes in a slightly wider view
  * and its result is used again for up to {@link #MAX_AGE_NANOS}, as long as the camera stayed in its chunk section,
  * moved less than {@link #MAX_MOVE} blocks and the edges of the view turned less than 1 degree: everything visible
@@ -180,7 +180,7 @@ public final class ChunkSearchPacing {
 			return true;
 		} catch (Throwable t) {
 			broken = true;
-			VeloClient.LOGGER.warn("Velo Turbo: chunk searches are not paced", t);
+			VeloClient.LOGGER.warn("QRX_ Turbo: chunk searches are not paced", t);
 			return false;
 		}
 	}
@@ -219,7 +219,7 @@ public final class ChunkSearchPacing {
 			}
 			blocked = reason != null;
 			if (blocked) {
-				VeloClient.LOGGER.info("Velo Turbo: chunk searches are not paced because of {}", reason);
+				VeloClient.LOGGER.info("QRX_ Turbo: chunk searches are not paced because of {}", reason);
 			}
 		}
 		return blocked;

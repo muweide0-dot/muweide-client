@@ -3,7 +3,7 @@ package net.veloclient.velo.client.gui.widget;
 import net.veloclient.velo.client.util.Keys;
 
 /**
- * Caret and selection for a text input Velo draws itself: arrows, Home/End, shift to select, ctrl+A/C/X/V,
+ * Caret and selection for a text input QRX_ draws itself: arrows, Home/End, shift to select, ctrl+A/C/X/V,
  * ctrl+Backspace/Delete/arrows for whole words. The text stays in the owner's {@link StringBuilder}.
  */
 public final class LineEdit {

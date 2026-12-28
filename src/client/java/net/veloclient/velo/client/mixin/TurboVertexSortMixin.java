@@ -11,7 +11,7 @@ import org.spongepowered.asm.mixin.injection.At;
 *///?}
 
 /**
- * Velo Turbo: the back-to-front sort of blended meshes (the eyes layer of auras, wings glow and hand / foot effects, slime,
+ * QRX_ Turbo: the back-to-front sort of blended meshes (the eyes layer of auras, wings glow and hand / foot effects, slime,
  * ...) done with one primitive sort. Vanilla sorts an int[] of quad numbers with a boxed-free but comparator-driven merge sort
  * ({@code IntArrays.mergeSort} + {@code Floats.compare}): with a crowd of cosmetics that was 10-14% of the render thread. Here
  * the distance (the very same {@code Vector3f.distanceSquared} call, so the same float) and the quad number go into one long

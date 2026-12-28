@@ -8,7 +8,7 @@ use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Arc, Mutex};
 use std::time::Duration;
 
-const PROBES: [(&str, u16); 3] = [("api.modrinth.com", 443), ("sessionserver.mojang.com", 443), ("api.velo-client.com", 443)];
+const PROBES: [(&str, u16); 3] = [("api.modrinth.com", 443), ("sessionserver.mojang.com", 443), ("api.qrx.invalid", 443)];
 
 type Listener = Arc<dyn Fn() + Send + Sync>;
 

@@ -1,7 +1,7 @@
 package net.veloclient.velo.devbuild.rewind;
 
 /**
- * Velo Rewind's video export: plays the selected clip from its start with the HUD hidden, takes every frame the game draws
+ * QRX_ Rewind's video export: plays the selected clip from its start with the HUD hidden, takes every frame the game draws
  * (at the chosen frame rate) and pipes it into FFmpeg, cut to the chosen format (YouTube 16:9, TikTok 9:16, square) and
  * scaled to its resolution. MP4 files land in {@code velo-rewind/exports}.
  */
@@ -24,7 +24,7 @@ import java.util.concurrent.TimeUnit;
 
 public final class RewindExport {
 
-	private static final org.slf4j.Logger LOG = org.slf4j.LoggerFactory.getLogger("Velo Rewind");
+	private static final org.slf4j.Logger LOG = org.slf4j.LoggerFactory.getLogger("QRX_ Rewind");
 
 	// Output formats: name, aspect (w/h), resolutions (height of the short side ... as width x height).
 	record Format(String name, double aspect, int[][] sizes) {
@@ -181,7 +181,7 @@ public final class RewindExport {
 
 	private static void unstick() {
 		if ((state == State.PREPARING || state == State.RENDERING) && System.nanoTime() - lastActivity > 15_000_000_000L) {
-			LOG.warn("Velo Rewind export: the last export stopped moving ({}) - starting over", state);
+			LOG.warn("QRX_ Rewind export: the last export stopped moving ({}) - starting over", state);
 			ClipRecorder.frameHook = null;
 			stopAudio();
 			live = false;
@@ -193,10 +193,10 @@ public final class RewindExport {
 		RewindPlayer p = RewindPlayer.current();
 		unstick();
 		if (p == null || busy()) {
-			LOG.warn("Velo Rewind export: not starting ({})", p == null ? "no replay open" : "another export is running: " + state);
+			LOG.warn("QRX_ Rewind export: not starting ({})", p == null ? "no replay open" : "another export is running: " + state);
 			return;
 		}
-		LOG.info("Velo Rewind export: {} {} at {} fps, sound: {}", format.name(), sizeIndex, frameRate, audioMode);
+		LOG.info("QRX_ Rewind export: {} {} at {} fps, sound: {}", format.name(), sizeIndex, frameRate, audioMode);
 		lastActivity = System.nanoTime();
 		MinecraftClient mc = MinecraftClient.getInstance();
 		fps = frameRate;
@@ -355,7 +355,7 @@ public final class RewindExport {
 	private static List<String> videoCodec() {
 		var enc = FfmpegTool.encoder(20_000);
 		String name = enc == null ? "libx264" : enc.name();
-		LOG.info("Velo Rewind export encoder: {}", name);
+		LOG.info("QRX_ Rewind export encoder: {}", name);
 		return switch (name) {
 			case "h264_nvenc" -> List.of("-c:v", "h264_nvenc", "-preset", "p5", "-rc", "vbr", "-cq", "19", "-b:v", "0");
 			case "h264_amf" -> List.of("-c:v", "h264_amf", "-quality", "quality", "-rc", "cqp", "-qp_i", "18", "-qp_p", "20");
@@ -412,14 +412,14 @@ public final class RewindExport {
 					audioUsed = "everything you heard";
 					return;
 				}
-				LOG.info("Velo Rewind export: no way to record the speakers here - using the voice tracks");
+				LOG.info("QRX_ Rewind export: no way to record the speakers here - using the voice tracks");
 			}
 			if (!exact) {
 				RewindSound.capture = audioOut; // real time: the live mix is copied
 			}
 			audioUsed = "voice tracks";
 		} catch (Exception e) {
-			LOG.warn("Velo Rewind export: no sound", e);
+			LOG.warn("QRX_ Rewind export: no sound", e);
 			audioFile = null;
 		}
 	}
@@ -464,7 +464,7 @@ public final class RewindExport {
 			}
 			return ok;
 		} catch (Exception e) {
-			LOG.warn("Velo Rewind export: couldn't add the sound", e);
+			LOG.warn("QRX_ Rewind export: couldn't add the sound", e);
 			return false;
 		} finally {
 			try {
@@ -541,7 +541,7 @@ public final class RewindExport {
 
 	// Throw the export away: nothing is saved (any state).
 	static void abort() {
-		LOG.info("Velo Rewind export: cancelled");
+		LOG.info("QRX_ Rewind export: cancelled");
 		ClipRecorder.frameHook = null;
 		exact = false;
 		RewindSound.exporting = false;
@@ -587,7 +587,7 @@ public final class RewindExport {
 	}
 
 	private static void fail(String why, Exception e) {
-		LOG.warn("Velo Rewind export: {}", why, e);
+		LOG.warn("QRX_ Rewind export: {}", why, e);
 		stopAudio();
 		ClipRecorder.frameHook = null;
 		state = State.FAILED;
@@ -634,7 +634,7 @@ import java.util.concurrent.TimeUnit;
 
 public final class RewindExport {
 
-	private static final org.slf4j.Logger LOG = org.slf4j.LoggerFactory.getLogger("Velo Rewind");
+	private static final org.slf4j.Logger LOG = org.slf4j.LoggerFactory.getLogger("QRX_ Rewind");
 
 	// Output formats: name, aspect (w/h), resolutions (height of the short side ... as width x height).
 	record Format(String name, double aspect, int[][] sizes) {
@@ -791,7 +791,7 @@ public final class RewindExport {
 
 	private static void unstick() {
 		if ((state == State.PREPARING || state == State.RENDERING) && System.nanoTime() - lastActivity > 15_000_000_000L) {
-			LOG.warn("Velo Rewind export: the last export stopped moving ({}) - starting over", state);
+			LOG.warn("QRX_ Rewind export: the last export stopped moving ({}) - starting over", state);
 			ClipRecorder.frameHook = null;
 			stopAudio();
 			live = false;
@@ -803,10 +803,10 @@ public final class RewindExport {
 		RewindPlayer p = RewindPlayer.current();
 		unstick();
 		if (p == null || busy()) {
-			LOG.warn("Velo Rewind export: not starting ({})", p == null ? "no replay open" : "another export is running: " + state);
+			LOG.warn("QRX_ Rewind export: not starting ({})", p == null ? "no replay open" : "another export is running: " + state);
 			return;
 		}
-		LOG.info("Velo Rewind export: {} {} at {} fps, sound: {}", format.name(), sizeIndex, frameRate, audioMode);
+		LOG.info("QRX_ Rewind export: {} {} at {} fps, sound: {}", format.name(), sizeIndex, frameRate, audioMode);
 		lastActivity = System.nanoTime();
 		Minecraft mc = Minecraft.getInstance();
 		fps = frameRate;
@@ -961,7 +961,7 @@ public final class RewindExport {
 	private static List<String> videoCodec() {
 		var enc = FfmpegTool.encoder(20_000);
 		String name = enc == null ? "libx264" : enc.name();
-		LOG.info("Velo Rewind export encoder: {}", name);
+		LOG.info("QRX_ Rewind export encoder: {}", name);
 		return switch (name) {
 			case "h264_nvenc" -> List.of("-c:v", "h264_nvenc", "-preset", "p5", "-rc", "vbr", "-cq", "19", "-b:v", "0");
 			case "h264_amf" -> List.of("-c:v", "h264_amf", "-quality", "quality", "-rc", "cqp", "-qp_i", "18", "-qp_p", "20");
@@ -1018,14 +1018,14 @@ public final class RewindExport {
 					audioUsed = "everything you heard";
 					return;
 				}
-				LOG.info("Velo Rewind export: no way to record the speakers here - using the voice tracks");
+				LOG.info("QRX_ Rewind export: no way to record the speakers here - using the voice tracks");
 			}
 			if (!exact) {
 				RewindSound.capture = audioOut; // real time: the live mix is copied
 			}
 			audioUsed = "voice tracks";
 		} catch (Exception e) {
-			LOG.warn("Velo Rewind export: no sound", e);
+			LOG.warn("QRX_ Rewind export: no sound", e);
 			audioFile = null;
 		}
 	}
@@ -1070,7 +1070,7 @@ public final class RewindExport {
 			}
 			return ok;
 		} catch (Exception e) {
-			LOG.warn("Velo Rewind export: couldn't add the sound", e);
+			LOG.warn("QRX_ Rewind export: couldn't add the sound", e);
 			return false;
 		} finally {
 			try {
@@ -1147,7 +1147,7 @@ public final class RewindExport {
 
 	// Throw the export away: nothing is saved (any state).
 	static void abort() {
-		LOG.info("Velo Rewind export: cancelled");
+		LOG.info("QRX_ Rewind export: cancelled");
 		ClipRecorder.frameHook = null;
 		exact = false;
 		RewindSound.exporting = false;
@@ -1193,7 +1193,7 @@ public final class RewindExport {
 	}
 
 	private static void fail(String why, Exception e) {
-		LOG.warn("Velo Rewind export: {}", why, e);
+		LOG.warn("QRX_ Rewind export: {}", why, e);
 		stopAudio();
 		ClipRecorder.frameHook = null;
 		state = State.FAILED;

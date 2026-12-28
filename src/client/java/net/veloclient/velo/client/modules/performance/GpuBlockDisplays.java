@@ -1,7 +1,7 @@
 package net.veloclient.velo.client.modules.performance;
 
 /**
- * Velo GPU Block Displays - block display entities (what server spawns are decorated with) drawn instanced from meshes
+ * QRX_ GPU Block Displays - block display entities (what server spawns are decorated with) drawn instanced from meshes
  * that live on the graphics card.
  *
  * <p>Vanilla rebuilds every block display every frame: copies its model (Fabric's mesh, an immutable copy per display per
@@ -124,7 +124,7 @@ public final class GpuBlockDisplays {
 		long now = System.nanoTime();
 		if (now - lastRejectLog > 10_000_000_000L) {
 			lastRejectLog = now;
-			net.veloclient.velo.VeloClient.LOGGER.info("Velo GPU block displays: recorded {}, vanilla {} (reasons {}), meshes {}", statRecorded,
+			net.veloclient.velo.VeloClient.LOGGER.info("QRX_ GPU block displays: recorded {}, vanilla {} (reasons {}), meshes {}", statRecorded,
 					java.util.Arrays.stream(REJECTS).sum(), java.util.Arrays.toString(REJECTS), MESHES.size());
 			java.util.Arrays.fill(REJECTS, 0);
 			statRecorded = 0;
@@ -148,9 +148,9 @@ public final class GpuBlockDisplays {
 				warmUp();
 			}
 			if (gateReason.isEmpty()) {
-				net.veloclient.velo.VeloClient.LOGGER.info("[Velo] GPU block displays on ({})", net.veloclient.velo.client.util.GpuInfo.describe());
+				net.veloclient.velo.VeloClient.LOGGER.info("[QRX_] GPU block displays on ({})", net.veloclient.velo.client.util.GpuInfo.describe());
 			} else {
-				net.veloclient.velo.VeloClient.LOGGER.info("[Velo] GPU block displays off: {}", gateReason);
+				net.veloclient.velo.VeloClient.LOGGER.info("[QRX_] GPU block displays off: {}", gateReason);
 			}
 		}
 		return gateReason.isEmpty();
@@ -233,11 +233,11 @@ public final class GpuBlockDisplays {
 		if (state.outlineColor != 0) {
 			return reject(2);
 		}
-		// Velo Shaders brings its own entity/item shading (not measured with the twin): vanilla's path while it's on
+		// QRX_ Shaders brings its own entity/item shading (not measured with the twin): vanilla's path while it's on
 		if (net.veloclient.velo.client.modules.rendering.VeloShadersModule.active()) {
 			return reject(0);
 		}
-		// only the world's own storage (not Velo Shaders' shadow storage, GUI or another dispatcher), on the render thread
+		// only the world's own storage (not QRX_ Shaders' shadow storage, GUI or another dispatcher), on the render thread
 		if (collector == null || collector.getClass() != net.minecraft.client.renderer.SubmitNodeStorage.class || offscreen()
 				|| !com.mojang.blaze3d.systems.RenderSystem.isOnRenderThread()) {
 			return reject(1);
@@ -331,7 +331,7 @@ public final class GpuBlockDisplays {
 		}
 	}
 
-	// Velo static displays: a frozen display's instance, recorded by an earlier frame (local = its pose rows without the
+	// QRX_ static displays: a frozen display's instance, recorded by an earlier frame (local = its pose rows without the
 	// camera offset), into this frame of the level's storage. False: vanilla draws it.
 	public static boolean replay(Object meshObject, float[] local, int light, double dx, double dy, double dz) {
 		if (!(meshObject instanceof Mesh mesh) || mesh.status != READY || mesh.vertices == null || count >= MAX_INSTANCES) {
@@ -508,7 +508,7 @@ public final class GpuBlockDisplays {
 						continue;
 					}
 					mesh.quadCount = vertices / 4;
-					mesh.vertices = com.mojang.blaze3d.systems.RenderSystem.getDevice().createBuffer(() -> "Velo GPU block display mesh",
+					mesh.vertices = com.mojang.blaze3d.systems.RenderSystem.getDevice().createBuffer(() -> "QRX_ GPU block display mesh",
 							com.mojang.blaze3d.buffers.GpuBuffer.USAGE_VERTEX, vb);
 					mesh.id = nextMeshId++;
 					mesh.status = READY;
@@ -546,7 +546,7 @@ public final class GpuBlockDisplays {
 			twin = twin(vanilla);
 			var compiled = com.mojang.blaze3d.systems.RenderSystem.getDevice().precompilePipeline(twin);
 			if (compiled == null || !compiled.isValid()) {
-				throw new IllegalStateException("Velo GPU block display pipeline for " + vanilla.getLocation() + " doesn't compile");
+				throw new IllegalStateException("QRX_ GPU block display pipeline for " + vanilla.getLocation() + " doesn't compile");
 			}
 			TWINS.put(vanilla, twin);
 		}
@@ -692,7 +692,7 @@ public final class GpuBlockDisplays {
 			if (instanceBuffer != null) {
 				instanceBuffer.close();
 			}
-			instanceBuffer = device.createBuffer(() -> "Velo GPU block display instances", com.mojang.blaze3d.buffers.GpuBuffer.USAGE_UNIFORM_TEXEL_BUFFER
+			instanceBuffer = device.createBuffer(() -> "QRX_ GPU block display instances", com.mojang.blaze3d.buffers.GpuBuffer.USAGE_UNIFORM_TEXEL_BUFFER
 					| com.mojang.blaze3d.buffers.GpuBuffer.USAGE_COPY_DST, Math.max(16 * 1024, Long.highestOneBit(Math.max(1, instBytes - 1)) << 1));
 		}
 		if (instanceBytes == null || instanceBytes.capacity() < instBytes) {
@@ -710,7 +710,7 @@ public final class GpuBlockDisplays {
 			if (batchBuffer != null) {
 				batchBuffer.close();
 			}
-			batchBuffer = device.createBuffer(() -> "Velo GPU block display batches", com.mojang.blaze3d.buffers.GpuBuffer.USAGE_UNIFORM
+			batchBuffer = device.createBuffer(() -> "QRX_ GPU block display batches", com.mojang.blaze3d.buffers.GpuBuffer.USAGE_UNIFORM
 					| com.mojang.blaze3d.buffers.GpuBuffer.USAGE_COPY_DST, Math.max(align * 64L, Long.highestOneBit(Math.max(1, slotBytes - 1)) << 1));
 		}
 		if (batchBytes == null || batchBytes.capacity() < slotBytes) {
@@ -769,7 +769,7 @@ public final class GpuBlockDisplays {
 							? com.mojang.blaze3d.systems.RenderSystem.outputColorTextureOverride : target.getColorTextureView();
 					var depth = target.useDepth ? (com.mojang.blaze3d.systems.RenderSystem.outputDepthTextureOverride != null
 							? com.mojang.blaze3d.systems.RenderSystem.outputDepthTextureOverride : target.getDepthTextureView()) : null;
-					pass = encoder.createRenderPass(() -> "Velo GPU block displays", color, java.util.Optional.empty(), depth, java.util.OptionalDouble.empty());
+					pass = encoder.createRenderPass(() -> "QRX_ GPU block displays", color, java.util.Optional.empty(), depth, java.util.OptionalDouble.empty());
 					com.mojang.blaze3d.systems.RenderSystem.bindDefaultUniforms(pass);
 					pass.setUniform("VeloInstances", instanceBuffer);
 					pass.setIndexBuffer(sequential, sequentialType);
@@ -818,7 +818,7 @@ public final class GpuBlockDisplays {
 			long now = System.nanoTime();
 			if (now - lastLog > 10_000_000_000L) {
 				lastLog = now;
-				net.veloclient.velo.VeloClient.LOGGER.info("Velo GPU block displays: {} instances / {} draws per frame, {} meshes ({} captured), failed {}, upload {} us, draw {} us per frame",
+				net.veloclient.velo.VeloClient.LOGGER.info("QRX_ GPU block displays: {} instances / {} draws per frame, {} meshes ({} captured), failed {}, upload {} us, draw {} us per frame",
 						statInstances / Math.max(1, statFrames), statDraws / Math.max(1, statFrames), MESHES.size(), statCaptured, failed,
 						statUploadNs / 1000 / Math.max(1, statFrames), statDrawNs / 1000 / Math.max(1, statFrames));
 				statUploadNs = 0;
@@ -863,7 +863,7 @@ public final class GpuBlockDisplays {
 			}
 			packShaders = replaced;
 			if (replaced) {
-				net.veloclient.velo.VeloClient.LOGGER.info("[Velo] GPU block displays: a pack replaces the item shaders - block displays stay on the normal path");
+				net.veloclient.velo.VeloClient.LOGGER.info("[QRX_] GPU block displays: a pack replaces the item shaders - block displays stay on the normal path");
 			}
 		}
 		return packShaders;
@@ -910,7 +910,7 @@ public final class GpuBlockDisplays {
 		if (!failed) {
 			failed = true;
 			net.veloclient.velo.client.report.SessionEvents.gpuFailed("block displays", t);
-			net.veloclient.velo.VeloClient.LOGGER.error("[Velo] GPU block displays failed - back to the normal path for this session", t);
+			net.veloclient.velo.VeloClient.LOGGER.error("[QRX_] GPU block displays failed - back to the normal path for this session", t);
 		}
 	}
 	*///?} else if >=26.3 && <26.4 {
@@ -991,7 +991,7 @@ public final class GpuBlockDisplays {
 		long now = System.nanoTime();
 		if (now - lastRejectLog > 10_000_000_000L) {
 			lastRejectLog = now;
-			net.veloclient.velo.VeloClient.LOGGER.info("Velo GPU block displays: recorded {}, vanilla {} (reasons {}), meshes {}", statRecorded,
+			net.veloclient.velo.VeloClient.LOGGER.info("QRX_ GPU block displays: recorded {}, vanilla {} (reasons {}), meshes {}", statRecorded,
 					java.util.Arrays.stream(REJECTS).sum(), java.util.Arrays.toString(REJECTS), MESHES.size());
 			java.util.Arrays.fill(REJECTS, 0);
 			statRecorded = 0;
@@ -1015,9 +1015,9 @@ public final class GpuBlockDisplays {
 				warmUp();
 			}
 			if (gateReason.isEmpty()) {
-				net.veloclient.velo.VeloClient.LOGGER.info("[Velo] GPU block displays on ({})", net.veloclient.velo.client.util.GpuInfo.describe());
+				net.veloclient.velo.VeloClient.LOGGER.info("[QRX_] GPU block displays on ({})", net.veloclient.velo.client.util.GpuInfo.describe());
 			} else {
-				net.veloclient.velo.VeloClient.LOGGER.info("[Velo] GPU block displays off: {}", gateReason);
+				net.veloclient.velo.VeloClient.LOGGER.info("[QRX_] GPU block displays off: {}", gateReason);
 			}
 		}
 		return gateReason.isEmpty();
@@ -1099,11 +1099,11 @@ public final class GpuBlockDisplays {
 		if (state.outlineColor != 0) {
 			return reject(2);
 		}
-		// Velo Shaders brings its own entity/item shading (not measured with the twin): vanilla's path while it's on
+		// QRX_ Shaders brings its own entity/item shading (not measured with the twin): vanilla's path while it's on
 		if (net.veloclient.velo.client.modules.rendering.VeloShadersModule.active()) {
 			return reject(0);
 		}
-		// only the world's own storage (not Velo Shaders' shadow storage, GUI or another dispatcher), on the render thread
+		// only the world's own storage (not QRX_ Shaders' shadow storage, GUI or another dispatcher), on the render thread
 		if (collector == null || collector.getClass() != net.minecraft.client.renderer.SubmitNodeStorage.class || offscreen()
 				|| !com.mojang.blaze3d.systems.RenderSystem.isOnRenderThread()) {
 			return reject(1);
@@ -1197,7 +1197,7 @@ public final class GpuBlockDisplays {
 		}
 	}
 
-	// Velo static displays: a frozen display's instance, recorded by an earlier frame (local = its pose rows without the
+	// QRX_ static displays: a frozen display's instance, recorded by an earlier frame (local = its pose rows without the
 	// camera offset), into this frame of the level's storage. False: vanilla draws it.
 	public static boolean replay(Object meshObject, float[] local, int light, double dx, double dy, double dz) {
 		if (!(meshObject instanceof Mesh mesh) || mesh.status != READY || mesh.vertices == null || count >= MAX_INSTANCES) {
@@ -1374,7 +1374,7 @@ public final class GpuBlockDisplays {
 						continue;
 					}
 					mesh.quadCount = vertices / 4;
-					mesh.vertices = com.mojang.blaze3d.systems.RenderSystem.getDevice().createBuffer(() -> "Velo GPU block display mesh",
+					mesh.vertices = com.mojang.blaze3d.systems.RenderSystem.getDevice().createBuffer(() -> "QRX_ GPU block display mesh",
 							com.mojang.renderpearl.api.buffers.GpuBuffer.USAGE_VERTEX, vb);
 					mesh.id = nextMeshId++;
 					mesh.status = READY;
@@ -1411,7 +1411,7 @@ public final class GpuBlockDisplays {
 		if (twin == null) {
 			twin = twin(vanilla);
 			if (com.mojang.blaze3d.systems.RenderSystem.getCompiledPipelineNullable(twin) == null) {
-				throw new IllegalStateException("Velo GPU block display pipeline for " + vanilla.getLocation() + " doesn't compile");
+				throw new IllegalStateException("QRX_ GPU block display pipeline for " + vanilla.getLocation() + " doesn't compile");
 			}
 			TWINS.put(vanilla, twin);
 		}
@@ -1560,7 +1560,7 @@ public final class GpuBlockDisplays {
 			if (instanceBuffer != null) {
 				instanceBuffer.close();
 			}
-			instanceBuffer = device.createBuffer(() -> "Velo GPU block display instances", com.mojang.renderpearl.api.buffers.GpuBuffer.USAGE_UNIFORM_TEXEL_BUFFER
+			instanceBuffer = device.createBuffer(() -> "QRX_ GPU block display instances", com.mojang.renderpearl.api.buffers.GpuBuffer.USAGE_UNIFORM_TEXEL_BUFFER
 					| com.mojang.renderpearl.api.buffers.GpuBuffer.USAGE_COPY_DST, Math.max(16 * 1024, Long.highestOneBit(Math.max(1, instBytes - 1)) << 1));
 		}
 		if (instanceBytes == null || instanceBytes.capacity() < instBytes) {
@@ -1578,7 +1578,7 @@ public final class GpuBlockDisplays {
 			if (batchBuffer != null) {
 				batchBuffer.close();
 			}
-			batchBuffer = device.createBuffer(() -> "Velo GPU block display batches", com.mojang.renderpearl.api.buffers.GpuBuffer.USAGE_UNIFORM
+			batchBuffer = device.createBuffer(() -> "QRX_ GPU block display batches", com.mojang.renderpearl.api.buffers.GpuBuffer.USAGE_UNIFORM
 					| com.mojang.renderpearl.api.buffers.GpuBuffer.USAGE_COPY_DST, Math.max(align * 64L, Long.highestOneBit(Math.max(1, slotBytes - 1)) << 1));
 		}
 		if (batchBytes == null || batchBytes.capacity() < slotBytes) {
@@ -1665,7 +1665,7 @@ public final class GpuBlockDisplays {
 			long now = System.nanoTime();
 			if (now - lastLog > 10_000_000_000L) {
 				lastLog = now;
-				net.veloclient.velo.VeloClient.LOGGER.info("Velo GPU block displays: {} instances / {} draws per frame, {} meshes ({} captured), failed {}, upload {} us, draw {} us per frame",
+				net.veloclient.velo.VeloClient.LOGGER.info("QRX_ GPU block displays: {} instances / {} draws per frame, {} meshes ({} captured), failed {}, upload {} us, draw {} us per frame",
 						statInstances / Math.max(1, statFrames), statDraws / Math.max(1, statFrames), MESHES.size(), statCaptured, failed,
 						statUploadNs / 1000 / Math.max(1, statFrames), statDrawNs / 1000 / Math.max(1, statFrames));
 				statUploadNs = 0;
@@ -1710,7 +1710,7 @@ public final class GpuBlockDisplays {
 			}
 			packShaders = replaced;
 			if (replaced) {
-				net.veloclient.velo.VeloClient.LOGGER.info("[Velo] GPU block displays: a pack replaces the item shaders - block displays stay on the normal path");
+				net.veloclient.velo.VeloClient.LOGGER.info("[QRX_] GPU block displays: a pack replaces the item shaders - block displays stay on the normal path");
 			}
 		}
 		return packShaders;
@@ -1757,7 +1757,7 @@ public final class GpuBlockDisplays {
 		if (!failed) {
 			failed = true;
 			net.veloclient.velo.client.report.SessionEvents.gpuFailed("block displays", t);
-			net.veloclient.velo.VeloClient.LOGGER.error("[Velo] GPU block displays failed - back to the normal path for this session", t);
+			net.veloclient.velo.VeloClient.LOGGER.error("[QRX_] GPU block displays failed - back to the normal path for this session", t);
 		}
 	}
 	*///?} else if >=26.4 {
@@ -1838,7 +1838,7 @@ public final class GpuBlockDisplays {
 		long now = System.nanoTime();
 		if (now - lastRejectLog > 10_000_000_000L) {
 			lastRejectLog = now;
-			net.veloclient.velo.VeloClient.LOGGER.info("Velo GPU block displays: recorded {}, vanilla {} (reasons {}), meshes {}", statRecorded,
+			net.veloclient.velo.VeloClient.LOGGER.info("QRX_ GPU block displays: recorded {}, vanilla {} (reasons {}), meshes {}", statRecorded,
 					java.util.Arrays.stream(REJECTS).sum(), java.util.Arrays.toString(REJECTS), MESHES.size());
 			java.util.Arrays.fill(REJECTS, 0);
 			statRecorded = 0;
@@ -1862,9 +1862,9 @@ public final class GpuBlockDisplays {
 				warmUp();
 			}
 			if (gateReason.isEmpty()) {
-				net.veloclient.velo.VeloClient.LOGGER.info("[Velo] GPU block displays on ({})", net.veloclient.velo.client.util.GpuInfo.describe());
+				net.veloclient.velo.VeloClient.LOGGER.info("[QRX_] GPU block displays on ({})", net.veloclient.velo.client.util.GpuInfo.describe());
 			} else {
-				net.veloclient.velo.VeloClient.LOGGER.info("[Velo] GPU block displays off: {}", gateReason);
+				net.veloclient.velo.VeloClient.LOGGER.info("[QRX_] GPU block displays off: {}", gateReason);
 			}
 		}
 		return gateReason.isEmpty();
@@ -1946,11 +1946,11 @@ public final class GpuBlockDisplays {
 		if (state.outlineColor != 0) {
 			return reject(2);
 		}
-		// Velo Shaders brings its own entity/item shading (not measured with the twin): vanilla's path while it's on
+		// QRX_ Shaders brings its own entity/item shading (not measured with the twin): vanilla's path while it's on
 		if (net.veloclient.velo.client.modules.rendering.VeloShadersModule.active()) {
 			return reject(0);
 		}
-		// only the world's own storage (not Velo Shaders' shadow storage, GUI or another dispatcher), on the render thread
+		// only the world's own storage (not QRX_ Shaders' shadow storage, GUI or another dispatcher), on the render thread
 		if (collector == null || collector.getClass() != net.minecraft.client.renderer.SubmitNodeStorage.class || offscreen()
 				|| !com.mojang.blaze3d.systems.RenderSystem.isOnRenderThread()) {
 			return reject(1);
@@ -2039,7 +2039,7 @@ public final class GpuBlockDisplays {
 		}
 	}
 
-	// Velo static displays: a frozen display's instance, recorded by an earlier frame (local = its pose rows without the
+	// QRX_ static displays: a frozen display's instance, recorded by an earlier frame (local = its pose rows without the
 	// camera offset), into this frame of the level's storage. False: vanilla draws it.
 	public static boolean replay(Object meshObject, float[] local, int light, double dx, double dy, double dz) {
 		if (!(meshObject instanceof Mesh mesh) || mesh.status != READY || mesh.vertices == null || count >= MAX_INSTANCES) {
@@ -2216,7 +2216,7 @@ public final class GpuBlockDisplays {
 						continue;
 					}
 					mesh.quadCount = vertices / 4;
-					mesh.vertices = com.mojang.blaze3d.systems.RenderSystem.getDevice().createBuffer(() -> "Velo GPU block display mesh",
+					mesh.vertices = com.mojang.blaze3d.systems.RenderSystem.getDevice().createBuffer(() -> "QRX_ GPU block display mesh",
 							com.mojang.renderpearl.api.buffers.GpuBuffer.USAGE_VERTEX, vb);
 					mesh.id = nextMeshId++;
 					mesh.status = READY;
@@ -2253,7 +2253,7 @@ public final class GpuBlockDisplays {
 		if (twin == null) {
 			twin = twin(vanilla);
 			if (com.mojang.blaze3d.systems.RenderSystem.getCompiledPipelineNullable(twin) == null) {
-				throw new IllegalStateException("Velo GPU block display pipeline for " + vanilla.getLocation() + " doesn't compile");
+				throw new IllegalStateException("QRX_ GPU block display pipeline for " + vanilla.getLocation() + " doesn't compile");
 			}
 			TWINS.put(vanilla, twin);
 		}
@@ -2402,7 +2402,7 @@ public final class GpuBlockDisplays {
 			if (instanceBuffer != null) {
 				instanceBuffer.close();
 			}
-			instanceBuffer = device.createBuffer(() -> "Velo GPU block display instances", com.mojang.renderpearl.api.buffers.GpuBuffer.USAGE_UNIFORM_TEXEL_BUFFER
+			instanceBuffer = device.createBuffer(() -> "QRX_ GPU block display instances", com.mojang.renderpearl.api.buffers.GpuBuffer.USAGE_UNIFORM_TEXEL_BUFFER
 					| com.mojang.renderpearl.api.buffers.GpuBuffer.USAGE_COPY_DST, Math.max(16 * 1024, Long.highestOneBit(Math.max(1, instBytes - 1)) << 1));
 		}
 		if (instanceBytes == null || instanceBytes.capacity() < instBytes) {
@@ -2420,7 +2420,7 @@ public final class GpuBlockDisplays {
 			if (batchBuffer != null) {
 				batchBuffer.close();
 			}
-			batchBuffer = device.createBuffer(() -> "Velo GPU block display batches", com.mojang.renderpearl.api.buffers.GpuBuffer.USAGE_UNIFORM
+			batchBuffer = device.createBuffer(() -> "QRX_ GPU block display batches", com.mojang.renderpearl.api.buffers.GpuBuffer.USAGE_UNIFORM
 					| com.mojang.renderpearl.api.buffers.GpuBuffer.USAGE_COPY_DST, Math.max(align * 64L, Long.highestOneBit(Math.max(1, slotBytes - 1)) << 1));
 		}
 		if (batchBytes == null || batchBytes.capacity() < slotBytes) {
@@ -2503,7 +2503,7 @@ public final class GpuBlockDisplays {
 			long now = System.nanoTime();
 			if (now - lastLog > 10_000_000_000L) {
 				lastLog = now;
-				net.veloclient.velo.VeloClient.LOGGER.info("Velo GPU block displays: {} instances / {} draws per frame, {} meshes ({} captured), failed {}, upload {} us, draw {} us per frame",
+				net.veloclient.velo.VeloClient.LOGGER.info("QRX_ GPU block displays: {} instances / {} draws per frame, {} meshes ({} captured), failed {}, upload {} us, draw {} us per frame",
 						statInstances / Math.max(1, statFrames), statDraws / Math.max(1, statFrames), MESHES.size(), statCaptured, failed,
 						statUploadNs / 1000 / Math.max(1, statFrames), statDrawNs / 1000 / Math.max(1, statFrames));
 				statUploadNs = 0;
@@ -2548,7 +2548,7 @@ public final class GpuBlockDisplays {
 			}
 			packShaders = replaced;
 			if (replaced) {
-				net.veloclient.velo.VeloClient.LOGGER.info("[Velo] GPU block displays: a pack replaces the item shaders - block displays stay on the normal path");
+				net.veloclient.velo.VeloClient.LOGGER.info("[QRX_] GPU block displays: a pack replaces the item shaders - block displays stay on the normal path");
 			}
 		}
 		return packShaders;
@@ -2595,7 +2595,7 @@ public final class GpuBlockDisplays {
 		if (!failed) {
 			failed = true;
 			net.veloclient.velo.client.report.SessionEvents.gpuFailed("block displays", t);
-			net.veloclient.velo.VeloClient.LOGGER.error("[Velo] GPU block displays failed - back to the normal path for this session", t);
+			net.veloclient.velo.VeloClient.LOGGER.error("[QRX_] GPU block displays failed - back to the normal path for this session", t);
 		}
 	}
 	*///?} else if >=1.21.9 && <26.1 {
@@ -2673,7 +2673,7 @@ public final class GpuBlockDisplays {
 			long now = System.nanoTime();
 			if (now - lastRejectLog > 10_000_000_000L) {
 				lastRejectLog = now;
-				net.veloclient.velo.VeloClient.LOGGER.info("Velo GPU block displays: recorded {}, vanilla {} (reasons {}), meshes {}", statRecorded,
+				net.veloclient.velo.VeloClient.LOGGER.info("QRX_ GPU block displays: recorded {}, vanilla {} (reasons {}), meshes {}", statRecorded,
 						java.util.Arrays.stream(REJECTS).sum(), java.util.Arrays.toString(REJECTS), MESHES.size());
 				java.util.Arrays.fill(REJECTS, 0);
 				statRecorded = 0;
@@ -2696,9 +2696,9 @@ public final class GpuBlockDisplays {
 		if (gateReason == null) {
 			gateReason = FORCE ? "" : gate();
 			if (gateReason.isEmpty()) {
-				net.veloclient.velo.VeloClient.LOGGER.info("[Velo] GPU block displays on ({})", net.veloclient.velo.client.util.GpuInfo.describe());
+				net.veloclient.velo.VeloClient.LOGGER.info("[QRX_] GPU block displays on ({})", net.veloclient.velo.client.util.GpuInfo.describe());
 			} else {
-				net.veloclient.velo.VeloClient.LOGGER.info("[Velo] GPU block displays off: {}", gateReason);
+				net.veloclient.velo.VeloClient.LOGGER.info("[QRX_] GPU block displays off: {}", gateReason);
 			}
 		}
 		return gateReason.isEmpty();
@@ -2723,9 +2723,9 @@ public final class GpuBlockDisplays {
 			*///?}
 			var device = com.mojang.blaze3d.systems.RenderSystem.getDevice();
 			String name = device.getRenderer();
-			// Velo's own Vulkan renderer (1.21.11): not measured with this yet
+			// QRX_'s own Vulkan renderer (1.21.11): not measured with this yet
 			if (device.getBackendName().toLowerCase(java.util.Locale.ROOT).contains("vulkan") && !Boolean.getBoolean("velo.gpuBlockDisplaysVk")) {
-				return "Velo Vulkan renderer (opt-in: -Dvelo.gpuBlockDisplaysVk=true)";
+				return "QRX_ Vulkan renderer (opt-in: -Dvelo.gpuBlockDisplaysVk=true)";
 			}
 			if (!AutoVulkan.goodVulkanGpu(name)) {
 				// integrated / unknown / software GPUs: vanilla's path (never risk the low end)
@@ -2757,7 +2757,7 @@ public final class GpuBlockDisplays {
 		}
 	}
 
-	// Velo static displays (1.21.11): a frozen display of this block can be handed to record() at the level's dispatch -
+	// QRX_ static displays (1.21.11): a frozen display of this block can be handed to record() at the level's dispatch -
 	// its mesh is captured and current (vanilla's frames of the display captured it)
 	public static boolean ready(net.minecraft.block.BlockState state) {
 		if (!active() || offscreen() || packShaders()) {
@@ -2873,7 +2873,7 @@ public final class GpuBlockDisplays {
 					return mesh;
 				}
 				mesh.quadCount = vertices / 4;
-				mesh.vertices = com.mojang.blaze3d.systems.RenderSystem.getDevice().createBuffer(() -> "Velo GPU block display mesh",
+				mesh.vertices = com.mojang.blaze3d.systems.RenderSystem.getDevice().createBuffer(() -> "QRX_ GPU block display mesh",
 						com.mojang.blaze3d.buffers.GpuBuffer.USAGE_VERTEX, vb);
 				mesh.layer = layer;
 				mesh.kind = kind;
@@ -2914,7 +2914,7 @@ public final class GpuBlockDisplays {
 			twin = twin(vanilla);
 			var compiled = com.mojang.blaze3d.systems.RenderSystem.getDevice().precompilePipeline(twin);
 			if (compiled == null || !compiled.isValid()) {
-				throw new IllegalStateException("Velo GPU block display pipeline for " + vanilla.getLocation() + " doesn't compile");
+				throw new IllegalStateException("QRX_ GPU block display pipeline for " + vanilla.getLocation() + " doesn't compile");
 			}
 			TWINS.put(vanilla, twin);
 		}
@@ -3013,7 +3013,7 @@ public final class GpuBlockDisplays {
 			long now = System.nanoTime();
 			if (now - lastLog > 10_000_000_000L) {
 				lastLog = now;
-				net.veloclient.velo.VeloClient.LOGGER.info("Velo GPU block displays: {} instances / {} draws per frame, {} meshes ({} captured), failed {}, upload {} us, draw {} us per frame",
+				net.veloclient.velo.VeloClient.LOGGER.info("QRX_ GPU block displays: {} instances / {} draws per frame, {} meshes ({} captured), failed {}, upload {} us, draw {} us per frame",
 						statInstances / Math.max(1, statFrames), statDraws / Math.max(1, statFrames), MESHES.size(), statCaptured, failed,
 						statUploadNs / 1000 / Math.max(1, statFrames), statDrawNs / 1000 / Math.max(1, statFrames));
 				statFrames = 0;
@@ -3100,7 +3100,7 @@ public final class GpuBlockDisplays {
 			if (instanceBuffer != null) {
 				instanceBuffer.close();
 			}
-			instanceBuffer = device.createBuffer(() -> "Velo GPU block display instances", com.mojang.blaze3d.buffers.GpuBuffer.USAGE_UNIFORM
+			instanceBuffer = device.createBuffer(() -> "QRX_ GPU block display instances", com.mojang.blaze3d.buffers.GpuBuffer.USAGE_UNIFORM
 					| com.mojang.blaze3d.buffers.GpuBuffer.USAGE_COPY_DST, (int) Math.max(128 * 1024, Long.highestOneBit(Math.max(1, need - 1)) << 1));
 		}
 		if (instanceBytes == null || instanceBytes.capacity() < instBytes) {
@@ -3177,7 +3177,7 @@ public final class GpuBlockDisplays {
 					if (pass != null) {
 						pass.close();
 					}
-					pass = encoder.createRenderPass(() -> "Velo GPU block displays", target.getColorAttachmentView(), java.util.OptionalInt.empty(),
+					pass = encoder.createRenderPass(() -> "QRX_ GPU block displays", target.getColorAttachmentView(), java.util.OptionalInt.empty(),
 							target.useDepthAttachment ? target.getDepthAttachmentView() : null, java.util.OptionalDouble.empty());
 					com.mojang.blaze3d.systems.RenderSystem.bindDefaultUniforms(pass);
 					if (scissor.isEnabled()) {
@@ -3228,7 +3228,7 @@ public final class GpuBlockDisplays {
 			}
 			packShaders = replaced;
 			if (replaced) {
-				net.veloclient.velo.VeloClient.LOGGER.info("[Velo] GPU block displays: a pack replaces the entity shaders - block displays stay on the normal path");
+				net.veloclient.velo.VeloClient.LOGGER.info("[QRX_] GPU block displays: a pack replaces the entity shaders - block displays stay on the normal path");
 			}
 		}
 		return packShaders;
@@ -3257,7 +3257,7 @@ public final class GpuBlockDisplays {
 		if (!failed) {
 			failed = true;
 			net.veloclient.velo.client.report.SessionEvents.gpuFailed("block displays", t);
-			net.veloclient.velo.VeloClient.LOGGER.error("[Velo] GPU block displays failed - back to the normal path for this session", t);
+			net.veloclient.velo.VeloClient.LOGGER.error("[QRX_] GPU block displays failed - back to the normal path for this session", t);
 		}
 	}
 	//?} else if >=26.1 && <26.2 {
@@ -3341,7 +3341,7 @@ public final class GpuBlockDisplays {
 			long now = System.nanoTime();
 			if (now - lastRejectLog > 10_000_000_000L) {
 				lastRejectLog = now;
-				net.veloclient.velo.VeloClient.LOGGER.info("Velo GPU block displays: recorded {}, vanilla {} (reasons {}), meshes {}", statRecorded,
+				net.veloclient.velo.VeloClient.LOGGER.info("QRX_ GPU block displays: recorded {}, vanilla {} (reasons {}), meshes {}", statRecorded,
 						java.util.Arrays.stream(REJECTS).sum(), java.util.Arrays.toString(REJECTS), MESHES.size());
 				java.util.Arrays.fill(REJECTS, 0);
 				statRecorded = 0;
@@ -3364,9 +3364,9 @@ public final class GpuBlockDisplays {
 		if (gateReason == null) {
 			gateReason = FORCE ? "" : gate();
 			if (gateReason.isEmpty()) {
-				net.veloclient.velo.VeloClient.LOGGER.info("[Velo] GPU block displays on ({})", net.veloclient.velo.client.util.GpuInfo.describe());
+				net.veloclient.velo.VeloClient.LOGGER.info("[QRX_] GPU block displays on ({})", net.veloclient.velo.client.util.GpuInfo.describe());
 			} else {
-				net.veloclient.velo.VeloClient.LOGGER.info("[Velo] GPU block displays off: {}", gateReason);
+				net.veloclient.velo.VeloClient.LOGGER.info("[QRX_] GPU block displays off: {}", gateReason);
 			}
 		}
 		return gateReason.isEmpty();
@@ -3390,7 +3390,7 @@ public final class GpuBlockDisplays {
 			}
 			if (com.mojang.blaze3d.systems.RenderSystem.getDevice().getBackendName().toLowerCase(java.util.Locale.ROOT).contains("vulkan")
 					&& !Boolean.getBoolean("velo.gpuBlockDisplaysVk")) {
-				return "Velo Vulkan renderer (opt-in: -Dvelo.gpuBlockDisplaysVk=true)";
+				return "QRX_ Vulkan renderer (opt-in: -Dvelo.gpuBlockDisplaysVk=true)";
 			}
 			String name = com.mojang.blaze3d.systems.RenderSystem.getDevice().getRenderer();
 			if (!AutoVulkan.goodVulkanGpu(name)) {
@@ -3610,7 +3610,7 @@ public final class GpuBlockDisplays {
 					return mesh;
 				}
 				mesh.quadCount = vertices / 4;
-				mesh.vertices = com.mojang.blaze3d.systems.RenderSystem.getDevice().createBuffer(() -> "Velo GPU block display mesh",
+				mesh.vertices = com.mojang.blaze3d.systems.RenderSystem.getDevice().createBuffer(() -> "QRX_ GPU block display mesh",
 						com.mojang.blaze3d.buffers.GpuBuffer.USAGE_VERTEX, vb);
 				mesh.kind = kind;
 				mesh.type = type;
@@ -3666,7 +3666,7 @@ public final class GpuBlockDisplays {
 			twin = twin(vanilla);
 			var compiled = com.mojang.blaze3d.systems.RenderSystem.getDevice().precompilePipeline(twin);
 			if (compiled == null || !compiled.isValid()) {
-				throw new IllegalStateException("Velo GPU block display pipeline for " + vanilla.getLocation() + " doesn't compile");
+				throw new IllegalStateException("QRX_ GPU block display pipeline for " + vanilla.getLocation() + " doesn't compile");
 			}
 			TWINS.put(vanilla, twin);
 		}
@@ -3769,7 +3769,7 @@ public final class GpuBlockDisplays {
 			long now = System.nanoTime();
 			if (now - lastLog > 10_000_000_000L) {
 				lastLog = now;
-				net.veloclient.velo.VeloClient.LOGGER.info("Velo GPU block displays: {} instances / {} draws per frame, {} meshes ({} captured), failed {}, upload {} us, draw {} us per frame",
+				net.veloclient.velo.VeloClient.LOGGER.info("QRX_ GPU block displays: {} instances / {} draws per frame, {} meshes ({} captured), failed {}, upload {} us, draw {} us per frame",
 						statInstances / Math.max(1, statFrames), statDraws / Math.max(1, statFrames), MESHES.size(), statCaptured, failed,
 						statUploadNs / 1000 / Math.max(1, statFrames), statDrawNs / 1000 / Math.max(1, statFrames));
 				statFrames = 0;
@@ -3857,7 +3857,7 @@ public final class GpuBlockDisplays {
 			if (instanceBuffer != null) {
 				instanceBuffer.close();
 			}
-			instanceBuffer = device.createBuffer(() -> "Velo GPU block display instances", com.mojang.blaze3d.buffers.GpuBuffer.USAGE_UNIFORM
+			instanceBuffer = device.createBuffer(() -> "QRX_ GPU block display instances", com.mojang.blaze3d.buffers.GpuBuffer.USAGE_UNIFORM
 					| com.mojang.blaze3d.buffers.GpuBuffer.USAGE_COPY_DST, Math.max(128 * 1024, Long.highestOneBit(Math.max(1, need - 1)) << 1));
 		}
 		if (instanceBytes == null || instanceBytes.capacity() < instBytes) {
@@ -3917,7 +3917,7 @@ public final class GpuBlockDisplays {
 					if (pass != null) {
 						pass.close();
 					}
-					pass = encoder.createRenderPass(() -> "Velo GPU block displays", target.getColorTextureView(), java.util.OptionalInt.empty(),
+					pass = encoder.createRenderPass(() -> "QRX_ GPU block displays", target.getColorTextureView(), java.util.OptionalInt.empty(),
 							target.useDepth ? target.getDepthTextureView() : null, java.util.OptionalDouble.empty());
 					com.mojang.blaze3d.systems.RenderSystem.bindDefaultUniforms(pass);
 					if (scissor.enabled()) {
@@ -3960,7 +3960,7 @@ public final class GpuBlockDisplays {
 			}
 			packShaders = replaced;
 			if (replaced) {
-				net.veloclient.velo.VeloClient.LOGGER.info("[Velo] GPU block displays: a pack replaces the entity shaders - block displays stay on the normal path");
+				net.veloclient.velo.VeloClient.LOGGER.info("[QRX_] GPU block displays: a pack replaces the entity shaders - block displays stay on the normal path");
 			}
 		}
 		return packShaders;
@@ -3990,7 +3990,7 @@ public final class GpuBlockDisplays {
 		if (!failed) {
 			failed = true;
 			net.veloclient.velo.client.report.SessionEvents.gpuFailed("block displays", t);
-			net.veloclient.velo.VeloClient.LOGGER.error("[Velo] GPU block displays failed - back to the normal path for this session", t);
+			net.veloclient.velo.VeloClient.LOGGER.error("[QRX_] GPU block displays failed - back to the normal path for this session", t);
 		}
 	}
 	*///?} else {

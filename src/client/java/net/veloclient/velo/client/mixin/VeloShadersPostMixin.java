@@ -14,7 +14,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 *///?}
 
 /**
- * Velo Shaders' screen passes ({@link net.veloclient.velo.client.modules.rendering.VeloShaderPasses}): the light chain
+ * QRX_ Shaders' screen passes ({@link net.veloclient.velo.client.modules.rendering.VeloShaderPasses}): the light chain
  * right after the world (its depth is cleared before the hand), the grade chain after the hand, before the entity
  * outline and the GUI. 26.3 renders the level from {@code renderLevel()} and blits the outline instead of drawing it.
  */
@@ -91,6 +91,6 @@ public abstract class VeloShadersPostMixin {
 *///?} else {
 @Mixin(targets = "net.minecraft.client.Minecraft")
 public abstract class VeloShadersPostMixin {
-	// Velo Shaders: Vulkan versions only (VeloMixinPlugin skips it elsewhere).
+	// QRX_ Shaders: Vulkan versions only (VeloMixinPlugin skips it elsewhere).
 }
 //?}

@@ -64,7 +64,7 @@ public abstract class AbstractModule implements Module {
 	 * Whether {@link #onEnable()} has actually run. A default-on module starts out {@code enabled}
 	 * without it (constructors run during mod init, too early for most modules' startup code) -
 	 * previously a saved profile that also said "enabled" made {@link #setEnabled} a no-op, so
-	 * such a module (e.g. Velo Network) never started at all until toggled off and on by hand.
+	 * such a module (e.g. QRX_ Network) never started at all until toggled off and on by hand.
 	 */
 	private boolean started;
 	/**
@@ -77,7 +77,7 @@ public abstract class AbstractModule implements Module {
 	@Override
 	public void setEnabled(boolean enabled) {
 		if (enabled && (AccountGate.blocked() || ModuleLocks.locked(id))) {
-			return; // an offline account (AccountGate), or the server you're on switched this off (Velo Bridge)
+			return; // an offline account (AccountGate), or the server you're on switched this off (QRX_ Bridge)
 		}
 		var listener = toggleListener;
 		if (listener != null && enabled != this.enabled) {

@@ -1,10 +1,10 @@
 package net.veloclient.velo.devbuild.accounts;
 
 /**
- * Account switcher in the title screen's top left corner (vanilla menu and Velo menu alike): your account with its head,
- * a list of the accounts signed in to the Velo launcher, one click to play as another - no restart. Expired sign-ins
+ * Account switcher in the title screen's top left corner (vanilla menu and QRX_ menu alike): your account with its head,
+ * a list of the accounts signed in to the QRX_ launcher, one click to play as another - no restart. Expired sign-ins
  * are renewed with Microsoft right here (the launcher's own refresh token, written back so both stay in sync). Next to
- * it: Velo Rewind's replays, when that module is on.
+ * it: QRX_ Rewind's replays, when that module is on.
  */
 //? if >=1.21.11 && <26.1 {
 import com.google.gson.Gson;
@@ -43,10 +43,10 @@ import java.util.concurrent.CompletableFuture;
 
 public final class AccountSwitcher {
 
-	private static final org.slf4j.Logger LOG = org.slf4j.LoggerFactory.getLogger("Velo Accounts");
+	private static final org.slf4j.Logger LOG = org.slf4j.LoggerFactory.getLogger("QRX_ Accounts");
 	private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
-	// the Velo launcher's Microsoft app (its refresh tokens belong to it)
-	private static final String CLIENT_ID = "6cc50134-1c8d-43dc-9265-e107d0540248";
+	// the QRX_ launcher's Microsoft app (its refresh tokens belong to it)
+	private static final String CLIENT_ID = "00000000-0000-0000-0000-000000000000";
 	private static final String SCOPE = "XboxLive.signin offline_access";
 
 	private record Account(String uuid, String name, JsonObject raw) {
@@ -194,7 +194,7 @@ public final class AccountSwitcher {
 		HITS.clear();
 		Session user = mc.getSession();
 		String current = user.getUuidOrNull().toString();
-		// top right: the account at the edge, Velo Rewind left of it
+		// top right: the account at the edge, QRX_ Rewind left of it
 		var name = MenuKit.uiBold(user.getUsername());
 		int w = 12 + 6 + MenuKit.width(font, name) + 22;
 		int h = 22;
@@ -209,7 +209,7 @@ public final class AccountSwitcher {
 		float hv = MenuKit.hover("acc-chip", MenuKit.inside(mouseX, mouseY, x, y, w, h));
 		VeloDraw.fillRounded(g, x, y, w, h, 8, VeloAnim.lerpArgb(0xB0101015, 0xD01A1A20, Math.max(hv, open ? 1 : 0)));
 		VeloDraw.strokeRounded(g, x, y, w, h, 8, 0x26FFFFFF);
-		// the real face from Mojang via Velo's head cache (the same one as the title footer) - a bare GameProfile has no
+		// the real face from Mojang via QRX_'s head cache (the same one as the title footer) - a bare GameProfile has no
 		// textures, so vanilla's skin lookup handed back a default skin: someone else's face next to your name (1.5.1)
 		net.veloclient.velo.client.gui.PlayerHeads.draw(g, current, user.getUsername(), x + 5, y + 5, 12);
 		MenuKit.text(g, font, name, x + 23, y + (h - MenuKit.H_UI) / 2, MenuKit.TEXT);
@@ -221,7 +221,7 @@ public final class AccountSwitcher {
 		VeloDraw.line(g, cx, cy + 1.5f - 3 * t, cx + 3, cy - 1.5f + 3 * t, 1.2f, MenuKit.TEXT_2);
 		HITS.add(new Hit(x, y, w, h, () -> open = !open));
 		if (rewindAvailable()) {
-			var label = MenuKit.ui("Velo Rewind");
+			var label = MenuKit.ui("QRX_ Rewind");
 			int rw = 22 + MenuKit.width(font, label) + 10;
 			int rx = x - 6 - rw;
 			float rh = MenuKit.hover("acc-rewind", MenuKit.inside(mouseX, mouseY, rx, y, rw, h));
@@ -257,7 +257,7 @@ public final class AccountSwitcher {
 		VeloDraw.strokeRounded(g, x, ly, lw, lh, 8, (Math.round(0x26 * openAnim) << 24) | 0xFFFFFF);
 		int ry = ly + 4;
 		if (list.isEmpty()) {
-			MenuKit.text(g, font, MenuKit.ui("No accounts from the Velo launcher"), x + 10, ry + 6, MenuKit.TEXT_2);
+			MenuKit.text(g, font, MenuKit.ui("No accounts from the QRX_ launcher"), x + 10, ry + 6, MenuKit.TEXT_2);
 			ry += rowH;
 		}
 		for (Account acc : list) {
@@ -277,7 +277,7 @@ public final class AccountSwitcher {
 			ry += rowH;
 		}
 		ry += 2;
-		MenuKit.text(g, font, MenuKit.fit(font, MenuKit.ui("Add accounts in the Velo launcher"), lw - 20), x + 10, ry + 2, MenuKit.TEXT_3);
+		MenuKit.text(g, font, MenuKit.fit(font, MenuKit.ui("Add accounts in the QRX_ launcher"), lw - 20), x + 10, ry + 2, MenuKit.TEXT_3);
 		g.disableScissor();
 	}
 
@@ -611,10 +611,10 @@ import java.util.concurrent.CompletableFuture;
 
 public final class AccountSwitcher {
 
-	private static final org.slf4j.Logger LOG = org.slf4j.LoggerFactory.getLogger("Velo Accounts");
+	private static final org.slf4j.Logger LOG = org.slf4j.LoggerFactory.getLogger("QRX_ Accounts");
 	private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
-	// the Velo launcher's Microsoft app (its refresh tokens belong to it)
-	private static final String CLIENT_ID = "6cc50134-1c8d-43dc-9265-e107d0540248";
+	// the QRX_ launcher's Microsoft app (its refresh tokens belong to it)
+	private static final String CLIENT_ID = "00000000-0000-0000-0000-000000000000";
 	private static final String SCOPE = "XboxLive.signin offline_access";
 
 	private record Account(String uuid, String name, JsonObject raw) {
@@ -761,7 +761,7 @@ public final class AccountSwitcher {
 		HITS.clear();
 		User user = mc.getUser();
 		String current = user.getProfileId().toString();
-		// top right: the account at the edge, Velo Rewind left of it
+		// top right: the account at the edge, QRX_ Rewind left of it
 		var name = MenuKit.uiBold(user.getName());
 		int w = 12 + 6 + MenuKit.width(font, name) + 22;
 		int h = 22;
@@ -776,7 +776,7 @@ public final class AccountSwitcher {
 		float hv = MenuKit.hover("acc-chip", MenuKit.inside(mouseX, mouseY, x, y, w, h));
 		VeloDraw.fillRounded(g, x, y, w, h, 8, VeloAnim.lerpArgb(0xB0101015, 0xD01A1A20, Math.max(hv, open ? 1 : 0)));
 		VeloDraw.strokeRounded(g, x, y, w, h, 8, 0x26FFFFFF);
-		// the real face from Mojang via Velo's head cache (the same one as the title footer) - a bare GameProfile has no
+		// the real face from Mojang via QRX_'s head cache (the same one as the title footer) - a bare GameProfile has no
 		// textures, so vanilla's skin lookup handed back a default skin: someone else's face next to your name (1.5.1)
 		net.veloclient.velo.client.gui.PlayerHeads.draw(g, current, user.getName(), x + 5, y + 5, 12);
 		MenuKit.text(g, font, name, x + 23, y + (h - MenuKit.H_UI) / 2, MenuKit.TEXT);
@@ -788,7 +788,7 @@ public final class AccountSwitcher {
 		VeloDraw.line(g, cx, cy + 1.5f - 3 * t, cx + 3, cy - 1.5f + 3 * t, 1.2f, MenuKit.TEXT_2);
 		HITS.add(new Hit(x, y, w, h, () -> open = !open));
 		if (rewindAvailable()) {
-			var label = MenuKit.ui("Velo Rewind");
+			var label = MenuKit.ui("QRX_ Rewind");
 			int rw = 22 + MenuKit.width(font, label) + 10;
 			int rx = x - 6 - rw;
 			float rh = MenuKit.hover("acc-rewind", MenuKit.inside(mouseX, mouseY, rx, y, rw, h));
@@ -824,7 +824,7 @@ public final class AccountSwitcher {
 		VeloDraw.strokeRounded(g, x, ly, lw, lh, 8, (Math.round(0x26 * openAnim) << 24) | 0xFFFFFF);
 		int ry = ly + 4;
 		if (list.isEmpty()) {
-			MenuKit.text(g, font, MenuKit.ui("No accounts from the Velo launcher"), x + 10, ry + 6, MenuKit.TEXT_2);
+			MenuKit.text(g, font, MenuKit.ui("No accounts from the QRX_ launcher"), x + 10, ry + 6, MenuKit.TEXT_2);
 			ry += rowH;
 		}
 		for (Account acc : list) {
@@ -844,7 +844,7 @@ public final class AccountSwitcher {
 			ry += rowH;
 		}
 		ry += 2;
-		MenuKit.text(g, font, MenuKit.fit(font, MenuKit.ui("Add accounts in the Velo launcher"), lw - 20), x + 10, ry + 2, MenuKit.TEXT_3);
+		MenuKit.text(g, font, MenuKit.fit(font, MenuKit.ui("Add accounts in the QRX_ launcher"), lw - 20), x + 10, ry + 2, MenuKit.TEXT_3);
 		g.disableScissor();
 	}
 

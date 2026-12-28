@@ -276,8 +276,8 @@ final class CloakUploads {
 	// ---- wearing ----
 
 	/**
-	 * Whether {@code wearer} may show {@code custom:<hash>}: their own upload (animated only while they're Velo+, like
-	 * before), or an approved + shared Community cloak (animated ones need the wearer's Velo+).
+	 * Whether {@code wearer} may show {@code custom:<hash>}: their own upload (animated only while they're QRX_+, like
+	 * before), or an approved + shared Community cloak (animated ones need the wearer's QRX_+).
 	 */
 	synchronized boolean mayWear(String wearer, String hash, boolean wearerPlus) {
 		if (hash == null || capes.isBanned(hash)) {
@@ -324,8 +324,8 @@ final class CloakUploads {
 	}
 
 	/**
-	 * The file behind a download, or null: static uploads always, animated ones while the uploader is Velo+ or while
-	 * it's in Community (people wear it from there - they mustn't lose it when the uploader's Velo+ ends).
+	 * The file behind a download, or null: static uploads always, animated ones while the uploader is QRX_+ or while
+	 * it's in Community (people wear it from there - they mustn't lose it when the uploader's QRX_+ ends).
 	 */
 	synchronized CapeStore.StoredCape servable(String hash, Predicate<String> plusLookup) {
 		for (Upload u : data.uploads) {

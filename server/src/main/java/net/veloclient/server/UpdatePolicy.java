@@ -9,12 +9,12 @@ import java.nio.file.Path;
 import java.nio.file.StandardCopyOption;
 
 /**
- * The oldest Velo Client version that may still be used ({@code <data>/update-policy.json}), set by the owner when a
+ * The oldest QRX_ Client version that may still be used ({@code <data>/update-policy.json}), set by the owner when a
  * hotfix has to reach everyone. Launchers (0.9.91+) below it open the update dialog on start and before Play.
  * {@code message}: optional line shown in that dialog (what the update fixes).
  *
  * <p>Which launcher engine players run (docs/rust-launcher-switch.md): {@code engine} for the public launcher,
- * {@code testerEngine} for the Velo Client Tester launcher - {@code "java"} (default) or {@code "native"} (the Rust build).
+ * {@code testerEngine} for the QRX_ Client Tester launcher - {@code "java"} (default) or {@code "native"} (the Rust build).
  * The launchers cache the answer locally and a local {@code launcher-engine} file beats it. Launchers that know
  * nothing about the field ignore it; the owner's panel keeps posting only {@code minimum} / {@code message}.
  */

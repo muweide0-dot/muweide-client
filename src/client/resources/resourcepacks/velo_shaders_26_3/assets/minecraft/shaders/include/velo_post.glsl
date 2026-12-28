@@ -1,7 +1,7 @@
 #ifndef VELO_VELO_POST_GLSL
 #define VELO_VELO_POST_GLSL
 
-// Velo Shaders - helpers shared by the post passes (light, clouds). Needs minecraft:globals.glsl and velo_lib.glsl.
+// QRX_ Shaders - helpers shared by the post passes (light, clouds). Needs minecraft:globals.glsl and velo_lib.glsl.
 
 // Sample counts for the shader quality (VeloShadersModule.writeGlobals): VeloPack4.y = AO samples, shadow blocker taps,
 // shadow filter taps, screen-space shadow steps; VeloPack4.z = god ray steps, cloud steps, cloud flags, quality 0-3.

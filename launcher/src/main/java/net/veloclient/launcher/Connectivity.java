@@ -8,13 +8,13 @@ import java.util.concurrent.CopyOnWriteArrayList;
 
 /**
  * Online or offline, for the whole launcher. Anything that fails on the network reports it here; while offline a
- * quiet check every 15 s (a plain connect to Modrinth / Mojang / Velo) notices when the connection is back. The top
+ * quiet check every 15 s (a plain connect to Modrinth / Mojang / QRX_) notices when the connection is back. The top
  * banner and the sign-in follow it: offline the saved account is kept and the game still starts (singleplayer, LAN)
  * instead of the account being dropped as if its sign-in had been rejected.
  */
 public final class Connectivity {
 
-	private static final String[][] PROBES = {{"api.modrinth.com", "443"}, {"sessionserver.mojang.com", "443"}, {"api.velo-client.com", "443"}};
+	private static final String[][] PROBES = {{"api.modrinth.com", "443"}, {"sessionserver.mojang.com", "443"}, {"api.qrx.invalid", "443"}};
 	private static final List<Runnable> LISTENERS = new CopyOnWriteArrayList<>();
 	private static volatile boolean offline;
 	private static volatile Thread watcher;

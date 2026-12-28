@@ -5,7 +5,7 @@ import org.spongepowered.asm.mixin.Mixin;
 /*import org.spongepowered.asm.mixin.gen.Invoker;
 *///?}
 
-/** Velo GPU block displays (26.2+): calls the private render-type group's builder from {@link TurboEntityBlockDisplayCaptureMixin}. */
+/** QRX_ GPU block displays (26.2+): calls the private render-type group's builder from {@link TurboEntityBlockDisplayCaptureMixin}. */
 //? if >=26.2 {
 /*@Mixin(targets = "net.minecraft.client.renderer.feature.RenderTypeFeatureRenderer$Group")
 public interface TurboEntityBlockDisplayGroupInvoker {

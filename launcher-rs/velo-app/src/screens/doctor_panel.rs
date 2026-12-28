@@ -312,7 +312,7 @@ impl DoctorPanel {
         let text = label(
             ui,
             if d.issues.iter().any(|i| i.id == "culprit-velo") {
-                "It's a bug in Velo Client. Send the report - it has everything we need to fix it."
+                "It's a bug in QRX_ Client. Send the report - it has everything we need to fix it."
             } else {
                 "Send us the report and we'll look at it. If you fix it yourself in the meantime, the Doctor remembers what worked."
             },
@@ -635,7 +635,7 @@ pub fn confirm_launch(ui: &mut Ui, instance: &Instance, diagnosis: Diagnosis, do
     *panel.borrow_mut() = Some(made.clone());
     ui.set_style(made.node(), "-fx-pref-width: 620;");
     let scroll = scrolling(ui, made.node(), 460.0);
-    let dialog = Dialog { title: "Velo Doctor".into(), content: Some(scroll), buttons: vec![ButtonType::cancel(), play.clone()], ..Default::default() };
+    let dialog = Dialog { title: "QRX_ Doctor".into(), content: Some(scroll), buttons: vec![ButtonType::cancel(), play.clone()], ..Default::default() };
     let h = ui.build_dialog(dialog);
     *handle.borrow_mut() = Some(h.clone());
     let instance = instance.clone();

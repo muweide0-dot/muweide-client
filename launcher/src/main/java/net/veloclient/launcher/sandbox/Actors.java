@@ -1,6 +1,6 @@
 package net.veloclient.launcher.sandbox;
 
-/** The moving things of Velo World: monsters (and the map trader), bosses, and projectiles. */
+/** The moving things of QRX_ World: monsters (and the map trader), bosses, and projectiles. */
 final class Actors {
 
 	private Actors() {

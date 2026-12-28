@@ -5,7 +5,7 @@ import org.spongepowered.asm.mixin.Mixin;
 /**
  * A GUI picture-in-picture element (entity preview, item model, book) laid out with no width or height - a screen
  * closing while it shrinks, a tiny window - made vanilla ask the driver for a texture of negative size; Mesa answers
- * GL_INVALID_VALUE and the game crashed with "OpenGL error 1281" (VELO-293, 26.2 leaving a world). An empty element
+ * GL_INVALID_VALUE and the game crashed with "OpenGL error 1281" (QRX_-293, 26.2 leaving a world). An empty element
  * shows nothing anyway, so it is skipped. 1.21.6-1.21.11 use Yarn's SpecialGuiElementRenderer.
  */
 //? if <1.21.6 {
@@ -14,7 +14,7 @@ import org.spongepowered.asm.mixin.Mixin;
 public abstract class PipSizeGuardMixin {
 }
 *///?} elif <26.1 {
-// Same crash on 1.21.11 (VELO-232: "OpenGL error 1281 ... width, height or depth values are negative").
+// Same crash on 1.21.11 (QRX_-232: "OpenGL error 1281 ... width, height or depth values are negative").
 @Mixin(net.minecraft.client.gui.render.SpecialGuiElementRenderer.class)
 public abstract class PipSizeGuardMixin {
 

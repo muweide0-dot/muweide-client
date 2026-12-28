@@ -21,8 +21,8 @@ import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicReference;
 
 /**
- * Talks to a self-hosted Velo Client server (see {@code /server}) so this
- * client and others running Velo Client can see each other's badge/cape.
+ * Talks to a self-hosted QRX_ Client server (see {@code /server}) so this
+ * client and others running QRX_ Client can see each other's badge/cape.
  * Runs entirely on its own background scheduler - never touches the render
  * thread - and degrades to a no-op the moment {@link VeloNetworkConfig}
  * isn't configured, so a player who's never set a server URL sees zero
@@ -34,7 +34,7 @@ import java.util.concurrent.atomic.AtomicReference;
  * this server (see server/MojangSessionVerifier.java for the other half).
  * The token comes from the running game's own session ({@link
  * GameSessionReader}) - that's what makes this work no matter which launcher
- * started the game - with the Velo launcher's {@code account.json} only as a
+ * started the game - with the QRX_ launcher's {@code account.json} only as a
  * fallback for refreshing an expired token of that same account.
  */
 public final class VeloServerClient {
@@ -64,14 +64,14 @@ public final class VeloServerClient {
 	private static ScheduledExecutorService scheduler;
 
 	/**
-	 * Human-readable connection state for the UI (Friends screen, Velo Network settings) - this
+	 * Human-readable connection state for the UI (Friends screen, QRX_ Network settings) - this
 	 * used to fail silently at debug log level, so an unreachable server (e.g. the reverse proxy
-	 * answering 502 because the backend was down) just looked like "nobody else has Velo".
+	 * answering 502 because the backend was down) just looked like "nobody else has QRX_".
 	 */
 	private static volatile String status = "Not connected";
 	private static volatile boolean warnedUnreachable;
 
-	/** Whether a custom (non-Store) equipped cape is uploaded and shown to other Velo users - see {@code VeloNetworkModule}. */
+	/** Whether a custom (non-Store) equipped cape is uploaded and shown to other QRX_ users - see {@code VeloNetworkModule}. */
 	public static volatile boolean shareCustomCapes = true;
 
 	private VeloServerClient() {
@@ -134,9 +134,9 @@ public final class VeloServerClient {
 		status = message;
 		if (!warnedUnreachable) {
 			warnedUnreachable = true;
-			VeloClient.LOGGER.warn("Velo Network: {} ({})", message, cause.getMessage());
+			VeloClient.LOGGER.warn("QRX_ Network: {} ({})", message, cause.getMessage());
 		} else {
-			VeloClient.LOGGER.debug("Velo Network sync failed", cause);
+			VeloClient.LOGGER.debug("QRX_ Network sync failed", cause);
 		}
 	}
 
@@ -231,7 +231,7 @@ public final class VeloServerClient {
 			String token = sessionToken.get();
 			if (token == null) {
 				if (gameAccount.isEmpty() && ActiveAccountReader.read().isEmpty()) {
-					status = "Offline account - sign in with a Microsoft account to use Velo Network";
+					status = "Offline account - sign in with a Microsoft account to use QRX_ Network";
 				}
 				return;
 			}
@@ -254,11 +254,11 @@ public final class VeloServerClient {
 			reportReachable("Connected");
 		} catch (HttpStatusException e) {
 			reportUnreachable(e.status >= 500
-					? "Velo server is down (HTTP " + e.status + ") - try again later"
-					: "Velo server rejected the request (HTTP " + e.status + ")", e);
+					? "QRX_ server is down (HTTP " + e.status + ") - try again later"
+					: "QRX_ server rejected the request (HTTP " + e.status + ")", e);
 		} catch (Exception e) {
 			// Network blips land here - keep the session token, just try again next tick.
-			reportUnreachable("Can't reach the Velo server", e);
+			reportUnreachable("Can't reach the QRX_ server", e);
 		}
 	}
 
@@ -291,13 +291,13 @@ public final class VeloServerClient {
 			nextAuthAttemptMillis = 0;
 			return;
 		}
-		// The game's own token can expire in a very long session - the Velo
+		// The game's own token can expire in a very long session - the QRX_
 		// launcher's saved account can refresh it, but only if it's the same
 		// account actually playing (never badge someone else's name).
 		Optional<ActiveAccountReader.Account> saved = ActiveAccountReader.read();
 		if (saved.isEmpty()) {
 			if (gameAccount.isEmpty()) {
-				reportUnreachable("No signed-in Minecraft account to sign in to Velo Network with", new IllegalStateException("no account"));
+				reportUnreachable("No signed-in Minecraft account to sign in to QRX_ Network with", new IllegalStateException("no account"));
 			}
 			return;
 		}
@@ -338,11 +338,11 @@ public final class VeloServerClient {
 			return true;
 		} catch (HttpStatusException e) {
 			reportUnreachable(e.status >= 500
-					? "Velo server is down (HTTP " + e.status + ") - try again later"
-					: "Sign-in to the Velo server failed (HTTP " + e.status + ")", e);
+					? "QRX_ server is down (HTTP " + e.status + ") - try again later"
+					: "Sign-in to the QRX_ server failed (HTTP " + e.status + ")", e);
 			return false;
 		} catch (Exception e) {
-			reportUnreachable("Sign-in to the Velo server failed: " + e.getMessage(), e);
+			reportUnreachable("Sign-in to the QRX_ server failed: " + e.getMessage(), e);
 			return false;
 		}
 	}
@@ -393,7 +393,7 @@ public final class VeloServerClient {
 		if (wingsId != null) {
 			body.addProperty("wingsId", wingsId);
 		}
-		// Whether to show the + of Velo+ on your badge to others (shared with the launcher's setting).
+		// Whether to show the + of QRX_+ on your badge to others (shared with the launcher's setting).
 		// The worn badges (one or two); the single-badge fields after it say the same to servers that only know those.
 		java.util.List<String> worn = WornBadges.worn();
 		com.google.gson.JsonArray badges = new com.google.gson.JsonArray();
@@ -535,7 +535,7 @@ public final class VeloServerClient {
 			}
 		} catch (Exception e) {
 			onlineVersion = -1; // start over with the full list next time
-			VeloClient.LOGGER.debug("Velo Network online-list poll failed", e);
+			VeloClient.LOGGER.debug("QRX_ Network online-list poll failed", e);
 		}
 	}
 
@@ -555,7 +555,7 @@ public final class VeloServerClient {
 	}
 
 	/**
-	 * The last in-game look of players we see who aren't online with Velo right now (they play on another client) - asked
+	 * The last in-game look of players we see who aren't online with QRX_ right now (they play on another client) - asked
 	 * for in batches of up to 100 the render code queued (see VeloUserRegistry#offline). Failing is harmless.
 	 */
 	private static void fetchOfflineLooks(String base) {
@@ -611,14 +611,14 @@ public final class VeloServerClient {
 				.build();
 		HttpResponse<String> response = HTTP.send(request, HttpResponse.BodyHandlers.ofString());
 		if (response.statusCode() / 100 != 2) {
-			throw new HttpStatusException(response.statusCode(), "Velo server returned " + response.statusCode() + ": " + response.body());
+			throw new HttpStatusException(response.statusCode(), "QRX_ server returned " + response.statusCode() + ": " + response.body());
 		}
 		return JsonParser.parseString(response.body()).getAsJsonObject();
 	}
 
 	private static String requireString(JsonObject json, String field) throws java.io.IOException {
 		if (!json.has(field) || json.get(field).isJsonNull()) {
-			throw new java.io.IOException("Velo server response missing \"" + field + "\"");
+			throw new java.io.IOException("QRX_ server response missing \"" + field + "\"");
 		}
 		return json.get(field).getAsString();
 	}

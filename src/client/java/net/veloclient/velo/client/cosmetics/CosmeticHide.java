@@ -4,7 +4,7 @@ import java.util.UUID;
 import java.util.function.BiPredicate;
 
 /**
- * Hides parts of a player's look (Velo Rewind's per-player options in a replay): "cape", "cosmetics" (wings, bodywear,
+ * Hides parts of a player's look (QRX_ Rewind's per-player options in a replay): "cape", "cosmetics" (wings, bodywear,
  * aura), "pets", "nametag", "glow". The cosmetic lookups ask {@link #hidden}; nothing is hidden unless something set
  * {@link #test}.
  */

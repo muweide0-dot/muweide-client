@@ -11,7 +11,7 @@ import java.util.Map;
 import java.util.Optional;
 
 /**
- * Emotes as Velo Store items ({@code emote_<id>}): what the server's catalog says about each (name, text, price,
+ * Emotes as QRX_ Store items ({@code emote_<id>}): what the server's catalog says about each (name, text, price,
  * whether it's for sale), whether you own it, and your emote wheel - eight slots, saved in
  * {@code config/cosmetics-emotes.json}. Emotes are bought, never free; the wheel only ever offers ones you own.
  */

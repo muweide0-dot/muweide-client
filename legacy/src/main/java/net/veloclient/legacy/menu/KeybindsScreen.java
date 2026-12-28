@@ -20,7 +20,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 
-/** Velo's Controls screen (replaces the vanilla one): search, conflicts, mouse buttons and the module keys. */
+/** QRX_'s Controls screen (replaces the vanilla one): search, conflicts, mouse buttons and the module keys. */
 public final class KeybindsScreen extends Screen {
 
 	private static final float REF_H = 540f;
@@ -94,7 +94,7 @@ public final class KeybindsScreen extends Screen {
 		for (LegacyModule module : Modules.all()) {
 			for (Setting setting : module.settings) {
 				if (setting instanceof Setting.Key) {
-					binds.add(new Bind("Velo", module.name + " · " + setting.name, null, (Setting.Key) setting));
+					binds.add(new Bind("QRX_", module.name + " · " + setting.name, null, (Setting.Key) setting));
 				}
 			}
 		}

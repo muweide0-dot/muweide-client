@@ -149,7 +149,7 @@ final class MapLod {
 					try {
 						build(store, key);
 					} catch (Throwable t) {
-						VeloClient.LOGGER.warn("Velo world map: couldn't build a zoomed-out tile", t);
+						VeloClient.LOGGER.warn("QRX_ world map: couldn't build a zoomed-out tile", t);
 					} finally {
 						PENDING.remove(key);
 					}

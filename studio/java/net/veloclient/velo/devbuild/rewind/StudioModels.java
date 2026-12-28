@@ -113,7 +113,7 @@ final class StudioModels {
 				k.waiting.clear();
 				all.forEach(c -> c.accept(done));
 			});
-		}, "Velo Studio model");
+		}, "QRX_ Studio model");
 		t.setDaemon(true);
 		t.start();
 	}

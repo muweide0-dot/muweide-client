@@ -24,7 +24,7 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * Switches your Velo profile (HUD layout + module setup) when the game mode changes: a Bed Wars
+ * Switches your QRX_ profile (HUD layout + module setup) when the game mode changes: a Bed Wars
  * layout with the Server Overlays and Cooldowns HUD, a clean one for Build Battle, your PvP setup
  * for duels... and back to the profile you had when you leave. The mode-to-profile table is kept
  * outside the profiles ({@code config/mode-presets.json}) so switching profiles never rewrites it.
@@ -41,7 +41,7 @@ public final class GameModePresetsModule extends AbstractModule implements Confi
 	private String switchedTo;
 
 	public GameModePresetsModule() {
-		super("mode-presets", "Game Mode Presets", "Loads a different Velo profile per game mode (Bed Wars, duels, SkyWars...) and switches back after.",
+		super("mode-presets", "Game Mode Presets", "Loads a different QRX_ profile per game mode (Bed Wars, duels, SkyWars...) and switches back after.",
 				ModuleCategory.SERVER_TOOLS, SafetyTag.ALWAYS_SAFE, false);
 		instance = this;
 		load();

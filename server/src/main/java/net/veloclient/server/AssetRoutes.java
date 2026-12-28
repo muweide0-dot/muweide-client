@@ -20,7 +20,7 @@ import java.util.Set;
  * <ul>
  * <li>{@code GET /v1/assets/file/<sha256>} - public art (title panorama, skyboxes, store previews) to anyone; a cosmetic's
  * art with a session ({@code Authorization: Bearer}) when you own it, when some online player wears it (rate-limited) or
- * for the server owner / staff. Anyone else gets a small watermarked picture of an image ({@code X-Velo-Preview: 1},
+ * for the server owner / staff. Anyone else gets a small watermarked picture of an image ({@code X-QRX_-Preview: 1},
  * never the file's own bytes) and the full model only of items on sale (the store has to show them).</li>
  * <li>{@code GET /v1/assets/index} - the hashes the server can serve (release check: every file a jar's manifest names).</li>
  * </ul>
@@ -84,7 +84,7 @@ final class AssetRoutes {
 				boolean gif = file.contentType().equals("image/gif");
 				byte[] preview = preview(sha, cosmetics, gif);
 				if (preview != null) {
-					e.getResponseHeaders().set("X-Velo-Preview", "1");
+					e.getResponseHeaders().set("X-QRX_-Preview", "1");
 					e.getResponseHeaders().set("Content-Type", gif ? "image/gif" : "image/png");
 					e.getResponseHeaders().set("Cache-Control", "private, max-age=300");
 					e.sendResponseHeaders(200, preview.length);

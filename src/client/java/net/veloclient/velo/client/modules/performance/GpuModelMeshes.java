@@ -1,7 +1,7 @@
 package net.veloclient.velo.client.modules.performance;
 
 /**
- * Velo GPU Entities - entity models (players, armour, mobs) drawn from meshes that live on the graphics card.
+ * QRX_ GPU Entities - entity models (players, armour, mobs) drawn from meshes that live on the graphics card.
  *
  * <p>Vanilla rebuilds every entity every frame: it poses the model, walks its part tree and writes every vertex of every
  * cube through the part's matrix on the CPU (ModelPart.render -> Cube.compile), then uploads all of it. Here a model's
@@ -147,7 +147,7 @@ public final class GpuModelMeshes {
 			long now = System.nanoTime();
 			if (now - lastRejectLog > 10_000_000_000L) {
 				lastRejectLog = now;
-				net.veloclient.velo.VeloClient.LOGGER.info("Velo GPU entities: recorded {}, vanilla {} (reasons {})", statRecorded,
+				net.veloclient.velo.VeloClient.LOGGER.info("QRX_ GPU entities: recorded {}, vanilla {} (reasons {})", statRecorded,
 						java.util.Arrays.stream(REJECTS).sum(), java.util.Arrays.toString(REJECTS));
 				java.util.Arrays.fill(REJECTS, 0);
 				statRecorded = 0;
@@ -169,7 +169,7 @@ public final class GpuModelMeshes {
 	private static final long AB_MS = Long.getLong("velo.gpuEntitiesAB", 0L);
 
 	public static boolean active() {
-		// Velo Shaders replace the entity shaders the GPU path compiles against (their inputs don't match): the normal path then
+		// QRX_ Shaders replace the entity shaders the GPU path compiles against (their inputs don't match): the normal path then
 		if (KILL || failed || !PerformanceBoostModule.gpuEntities || net.veloclient.velo.client.modules.rendering.ShaderPackTerrain.entities != null
 				|| net.veloclient.velo.client.util.IrisPack.inUse()
 				|| net.veloclient.velo.client.modules.rendering.VeloShadersModule.active()) {
@@ -184,9 +184,9 @@ public final class GpuModelMeshes {
 				warmUp();
 			}
 			if (gateReason.isEmpty()) {
-				net.veloclient.velo.VeloClient.LOGGER.info("[Velo] GPU entities on ({})", net.veloclient.velo.client.util.GpuInfo.describe());
+				net.veloclient.velo.VeloClient.LOGGER.info("[QRX_] GPU entities on ({})", net.veloclient.velo.client.util.GpuInfo.describe());
 			} else {
-				net.veloclient.velo.VeloClient.LOGGER.info("[Velo] GPU entities off: {}", gateReason);
+				net.veloclient.velo.VeloClient.LOGGER.info("[QRX_] GPU entities off: {}", gateReason);
 			}
 		}
 		return gateReason.isEmpty();
@@ -233,7 +233,7 @@ public final class GpuModelMeshes {
 			"dev.tr7zw.skinlayers.mixin.ModelPartMixin",
 			// Fabric API: only a lookup of a model's child parts
 			"net.fabricmc.fabric.mixin.client.rendering.ModelMixin",
-			// BetterBlockEntities (a Velo performance mod): a faster translucent sort and block entity crack overlays
+			// BetterBlockEntities (a QRX_ performance mod): a faster translucent sort and block entity crack overlays
 			"betterblockentities.mixin.render.immediate.ModelFeatureRendererMixin"};
 
 	// Mods that change how a single part is drawn - which walk() does itself, so those parts are asked about, and a model
@@ -554,7 +554,7 @@ public final class GpuModelMeshes {
 					mesh.centres[q * 3 + 2] = cz / 4f;
 					mesh.quadPart[q] = vb.getShort(base + q * 4 * STRIDE + 24) & 0xFFFF;
 				}
-				mesh.vertices = com.mojang.blaze3d.systems.RenderSystem.getDevice().createBuffer(() -> "Velo GPU entity mesh",
+				mesh.vertices = com.mojang.blaze3d.systems.RenderSystem.getDevice().createBuffer(() -> "QRX_ GPU entity mesh",
 						com.mojang.blaze3d.buffers.GpuBuffer.USAGE_VERTEX, vb);
 				return mesh;
 			}
@@ -591,10 +591,10 @@ public final class GpuModelMeshes {
 			var compiled = com.mojang.blaze3d.systems.RenderSystem.getDevice().precompilePipeline(twin);
 			if (compiled == null || !compiled.isValid()) {
 				if (veloShadersLoaded()) {
-					// Velo Shaders' entity shaders are loaded (the module is switching): the normal path until the next reload
-					return noKind(type, "Velo Shaders' entity shaders");
+					// QRX_ Shaders' entity shaders are loaded (the module is switching): the normal path until the next reload
+					return noKind(type, "QRX_ Shaders' entity shaders");
 				}
-				throw new IllegalStateException("Velo GPU entity pipeline for " + vanilla.getLocation() + " doesn't compile");
+				throw new IllegalStateException("QRX_ GPU entity pipeline for " + vanilla.getLocation() + " doesn't compile");
 			}
 			TWINS.put(vanilla, twin);
 		}
@@ -606,7 +606,7 @@ public final class GpuModelMeshes {
 		return k;
 	}
 
-	// The built-in Velo Shaders pack is part of the loaded resources (its entity shaders replace the ones the twins compile against)
+	// The built-in QRX_ Shaders pack is part of the loaded resources (its entity shaders replace the ones the twins compile against)
 	private static boolean veloShadersLoaded() {
 		try {
 			return net.veloclient.velo.client.modules.rendering.VeloShaderCompat.postChainLoaded(
@@ -618,7 +618,7 @@ public final class GpuModelMeshes {
 
 	private static Kind noKind(net.minecraft.client.renderer.rendertype.RenderType type, String why) {
 		if (PROFILE) {
-			net.veloclient.velo.VeloClient.LOGGER.info("Velo GPU entities: {} stays vanilla ({})", type, why);
+			net.veloclient.velo.VeloClient.LOGGER.info("QRX_ GPU entities: {} stays vanilla ({})", type, why);
 		}
 		return NO_KIND;
 	}
@@ -760,7 +760,7 @@ public final class GpuModelMeshes {
 			long now = System.nanoTime();
 			if (now - lastLog > 10_000_000_000L) {
 				lastLog = now;
-				net.veloclient.velo.VeloClient.LOGGER.info("Velo GPU entities: {} instances / {} draws per frame, {} meshes ({} new), failed {}, upload {} us, draw {} us per frame",
+				net.veloclient.velo.VeloClient.LOGGER.info("QRX_ GPU entities: {} instances / {} draws per frame, {} meshes ({} new), failed {}, upload {} us, draw {} us per frame",
 						statInstances / Math.max(1, statFrames), statDraws / Math.max(1, statFrames), MESHES.size(), built, failed,
 						statUploadNs / 1000 / Math.max(1, statFrames), statDrawNs / 1000 / Math.max(1, statFrames));
 				statUploadNs = 0;
@@ -927,7 +927,7 @@ public final class GpuModelMeshes {
 				if (sortedIndices != null) {
 					sortedIndices.close();
 				}
-				sortedIndices = device.createBuffer(() -> "Velo GPU entity sorted quads", com.mojang.blaze3d.buffers.GpuBuffer.USAGE_INDEX
+				sortedIndices = device.createBuffer(() -> "QRX_ GPU entity sorted quads", com.mojang.blaze3d.buffers.GpuBuffer.USAGE_INDEX
 						| com.mojang.blaze3d.buffers.GpuBuffer.USAGE_COPY_DST, Math.max(64 * 1024, Long.highestOneBit(Math.max(1, bytes - 1)) << 1));
 			}
 			device.createCommandEncoder().writeToBuffer(sortedIndices.slice(0, indexBytes.remaining()), indexBytes);
@@ -939,7 +939,7 @@ public final class GpuModelMeshes {
 				instanceBuffer.close();
 			}
 			long size = Math.min((long) MAX_TEXELS * 16, Math.max(64 * 1024, Long.highestOneBit(Math.max(1, instBytes - 1)) << 1));
-			instanceBuffer = device.createBuffer(() -> "Velo GPU entity instances", com.mojang.blaze3d.buffers.GpuBuffer.USAGE_UNIFORM_TEXEL_BUFFER
+			instanceBuffer = device.createBuffer(() -> "QRX_ GPU entity instances", com.mojang.blaze3d.buffers.GpuBuffer.USAGE_UNIFORM_TEXEL_BUFFER
 					| com.mojang.blaze3d.buffers.GpuBuffer.USAGE_COPY_DST, size);
 		}
 		if (instanceBytes == null || instanceBytes.capacity() < instBytes) {
@@ -959,7 +959,7 @@ public final class GpuModelMeshes {
 			if (batchBuffer != null) {
 				batchBuffer.close();
 			}
-			batchBuffer = device.createBuffer(() -> "Velo GPU entity batches", com.mojang.blaze3d.buffers.GpuBuffer.USAGE_UNIFORM
+			batchBuffer = device.createBuffer(() -> "QRX_ GPU entity batches", com.mojang.blaze3d.buffers.GpuBuffer.USAGE_UNIFORM
 					| com.mojang.blaze3d.buffers.GpuBuffer.USAGE_COPY_DST, Math.max(align * 64L, Long.highestOneBit(Math.max(1, slotBytes - 1)) << 1));
 		}
 		if (batchBytes == null || batchBytes.capacity() < slotBytes) {
@@ -1155,7 +1155,7 @@ public final class GpuModelMeshes {
 				statSorted++;
 			}
 			if (((statSortReused + statSorted) & 0x3FFF) == 0) {
-				net.veloclient.velo.VeloClient.LOGGER.info("Velo model sort reuse: {} reused, {} sorted (>256 quads {}, no previous {}, moved {} / turned {})", statSortReused, statSorted, statBig, statNoBest, statTrans, statRot);
+				net.veloclient.velo.VeloClient.LOGGER.info("QRX_ model sort reuse: {} reused, {} sorted (>256 quads {}, no previous {}, moved {} / turned {})", statSortReused, statSorted, statBig, statNoBest, statTrans, statRot);
 			}
 		}
 		if (warm) {
@@ -1210,7 +1210,7 @@ public final class GpuModelMeshes {
 					if (pass != null) {
 						pass.close();
 					}
-					pass = encoder.createRenderPass(() -> "Velo GPU entities", target.getColorTextureView(), java.util.Optional.empty(),
+					pass = encoder.createRenderPass(() -> "QRX_ GPU entities", target.getColorTextureView(), java.util.Optional.empty(),
 							target.useDepth ? target.getDepthTextureView() : null, java.util.OptionalDouble.empty());
 					com.mojang.blaze3d.systems.RenderSystem.bindDefaultUniforms(pass);
 					pass.setUniform("VeloInstances", instanceBuffer);
@@ -1312,7 +1312,7 @@ public final class GpuModelMeshes {
 			}
 			packShaders = replaced;
 			if (replaced) {
-				net.veloclient.velo.VeloClient.LOGGER.info("[Velo] GPU entities: a pack replaces the entity shaders - entities stay on the normal path");
+				net.veloclient.velo.VeloClient.LOGGER.info("[QRX_] GPU entities: a pack replaces the entity shaders - entities stay on the normal path");
 			}
 		}
 		return packShaders;
@@ -1341,7 +1341,7 @@ public final class GpuModelMeshes {
 		if (!failed) {
 			failed = true;
 			net.veloclient.velo.client.report.SessionEvents.gpuFailed("entities", t);
-			net.veloclient.velo.VeloClient.LOGGER.error("[Velo] GPU entities failed - back to the normal path for this session", t);
+			net.veloclient.velo.VeloClient.LOGGER.error("[QRX_] GPU entities failed - back to the normal path for this session", t);
 		}
 	}
 	*///?} else if >=26.3 && <26.4 {
@@ -1460,7 +1460,7 @@ public final class GpuModelMeshes {
 			long now = System.nanoTime();
 			if (now - lastRejectLog > 10_000_000_000L) {
 				lastRejectLog = now;
-				net.veloclient.velo.VeloClient.LOGGER.info("Velo GPU entities: recorded {}, vanilla {} (reasons {})", statRecorded,
+				net.veloclient.velo.VeloClient.LOGGER.info("QRX_ GPU entities: recorded {}, vanilla {} (reasons {})", statRecorded,
 						java.util.Arrays.stream(REJECTS).sum(), java.util.Arrays.toString(REJECTS));
 				java.util.Arrays.fill(REJECTS, 0);
 				statRecorded = 0;
@@ -1482,7 +1482,7 @@ public final class GpuModelMeshes {
 	private static final long AB_MS = Long.getLong("velo.gpuEntitiesAB", 0L);
 
 	public static boolean active() {
-		// Velo Shaders replace the entity shaders the GPU path compiles against (their inputs don't match): the normal path then
+		// QRX_ Shaders replace the entity shaders the GPU path compiles against (their inputs don't match): the normal path then
 		if (KILL || failed || !PerformanceBoostModule.gpuEntities || net.veloclient.velo.client.modules.rendering.ShaderPackTerrain.entities != null
 				|| net.veloclient.velo.client.util.IrisPack.inUse()
 				|| net.veloclient.velo.client.modules.rendering.VeloShadersModule.active()) {
@@ -1497,9 +1497,9 @@ public final class GpuModelMeshes {
 				warmUp();
 			}
 			if (gateReason.isEmpty()) {
-				net.veloclient.velo.VeloClient.LOGGER.info("[Velo] GPU entities on ({})", net.veloclient.velo.client.util.GpuInfo.describe());
+				net.veloclient.velo.VeloClient.LOGGER.info("[QRX_] GPU entities on ({})", net.veloclient.velo.client.util.GpuInfo.describe());
 			} else {
-				net.veloclient.velo.VeloClient.LOGGER.info("[Velo] GPU entities off: {}", gateReason);
+				net.veloclient.velo.VeloClient.LOGGER.info("[QRX_] GPU entities off: {}", gateReason);
 			}
 		}
 		return gateReason.isEmpty();
@@ -1551,7 +1551,7 @@ public final class GpuModelMeshes {
 			"dev.tr7zw.skinlayers.mixin.ModelPartMixin",
 			// Fabric API: only a lookup of a model's child parts
 			"net.fabricmc.fabric.mixin.client.rendering.ModelMixin",
-			// BetterBlockEntities (a Velo performance mod): a faster translucent sort and block entity crack overlays
+			// BetterBlockEntities (a QRX_ performance mod): a faster translucent sort and block entity crack overlays
 			"betterblockentities.mixin.render.immediate.ModelFeatureRendererMixin"};
 
 	// Mods that change how a single part is drawn - which walk() does itself, so those parts are asked about, and a model
@@ -1881,7 +1881,7 @@ public final class GpuModelMeshes {
 					mesh.centres[q * 3 + 2] = cz / 4f;
 					mesh.quadPart[q] = vb.getShort(base + q * 4 * STRIDE + 24) & 0xFFFF;
 				}
-				mesh.vertices = com.mojang.blaze3d.systems.RenderSystem.getDevice().createBuffer(() -> "Velo GPU entity mesh",
+				mesh.vertices = com.mojang.blaze3d.systems.RenderSystem.getDevice().createBuffer(() -> "QRX_ GPU entity mesh",
 						com.mojang.renderpearl.api.buffers.GpuBuffer.USAGE_VERTEX, vb);
 				return mesh;
 			}
@@ -1916,10 +1916,10 @@ public final class GpuModelMeshes {
 		var twin = twinOf(vanilla);
 		if (twin == null) {
 			if (veloShadersLoaded()) {
-				// Velo Shaders' entity shaders are loaded (the module is switching): the normal path until the next reload
-				return noKind(type, "Velo Shaders' entity shaders");
+				// QRX_ Shaders' entity shaders are loaded (the module is switching): the normal path until the next reload
+				return noKind(type, "QRX_ Shaders' entity shaders");
 			}
-			throw new IllegalStateException("Velo GPU entity pipeline for " + vanilla.getLocation() + " doesn't compile");
+			throw new IllegalStateException("QRX_ GPU entity pipeline for " + vanilla.getLocation() + " doesn't compile");
 		}
 		Kind k = new Kind();
 		// the OIT stage pipelines of this render type (prepare() only resolves state - no pass is open while recording)
@@ -1930,7 +1930,7 @@ public final class GpuModelMeshes {
 			for (var stage : stages) {
 				var stageTwin = twinOf(oitSet.getPipeline(stage));
 				if (stageTwin == null) {
-					throw new IllegalStateException("Velo GPU entity OIT pipeline for " + oitSet.getPipeline(stage).getLocation() + " doesn't compile");
+					throw new IllegalStateException("QRX_ GPU entity OIT pipeline for " + oitSet.getPipeline(stage).getLocation() + " doesn't compile");
 				}
 				k.oit[stage.ordinal()] = stageTwin;
 			}
@@ -1957,7 +1957,7 @@ public final class GpuModelMeshes {
 		return twin;
 	}
 
-	// The built-in Velo Shaders pack is part of the loaded resources (its entity shaders replace the ones the twins compile against)
+	// The built-in QRX_ Shaders pack is part of the loaded resources (its entity shaders replace the ones the twins compile against)
 	private static boolean veloShadersLoaded() {
 		try {
 			return net.veloclient.velo.client.modules.rendering.VeloShaderCompat.postChainLoaded(
@@ -1972,10 +1972,10 @@ public final class GpuModelMeshes {
 		var depth = type.pipeline().getDepthStencilState();
 		if (depth != null && depth.depthTest() == com.mojang.renderpearl.api.pipeline.CompareOp.EQUAL && gateReason != null && gateReason.isEmpty()) {
 			gateReason = "EQUAL-depth layer " + type + " can't be drawn on the GPU (" + why + ")";
-			net.veloclient.velo.VeloClient.LOGGER.info("[Velo] GPU entities off: {}", gateReason);
+			net.veloclient.velo.VeloClient.LOGGER.info("[QRX_] GPU entities off: {}", gateReason);
 		}
 		if (PROFILE) {
-			net.veloclient.velo.VeloClient.LOGGER.info("Velo GPU entities: {} stays vanilla ({})", type, why);
+			net.veloclient.velo.VeloClient.LOGGER.info("QRX_ GPU entities: {} stays vanilla ({})", type, why);
 		}
 		return NO_KIND;
 	}
@@ -2155,7 +2155,7 @@ public final class GpuModelMeshes {
 			long now = System.nanoTime();
 			if (now - lastLog > 10_000_000_000L) {
 				lastLog = now;
-				net.veloclient.velo.VeloClient.LOGGER.info("Velo GPU entities: {} instances / {} draws per frame, {} meshes ({} new), failed {}",
+				net.veloclient.velo.VeloClient.LOGGER.info("QRX_ GPU entities: {} instances / {} draws per frame, {} meshes ({} new), failed {}",
 						statInstances / Math.max(1, statFrames), statDraws / Math.max(1, statFrames), MESHES.size(), built, failed);
 				statFrames = 0;
 				statInstances = 0;
@@ -2302,7 +2302,7 @@ public final class GpuModelMeshes {
 				if (sortedIndices != null) {
 					sortedIndices.close();
 				}
-				sortedIndices = device.createBuffer(() -> "Velo GPU entity sorted quads", com.mojang.renderpearl.api.buffers.GpuBuffer.USAGE_INDEX
+				sortedIndices = device.createBuffer(() -> "QRX_ GPU entity sorted quads", com.mojang.renderpearl.api.buffers.GpuBuffer.USAGE_INDEX
 						| com.mojang.renderpearl.api.buffers.GpuBuffer.USAGE_COPY_DST, Math.max(64 * 1024, Long.highestOneBit(Math.max(1, bytes - 1)) << 1));
 			}
 			device.createCommandEncoder().writeToBuffer(sortedIndices.slice(0, indexBytes.remaining()), indexBytes);
@@ -2314,7 +2314,7 @@ public final class GpuModelMeshes {
 				instanceBuffer.close();
 			}
 			long size = Math.min((long) MAX_TEXELS * 16, Math.max(64 * 1024, Long.highestOneBit(Math.max(1, instBytes - 1)) << 1));
-			instanceBuffer = device.createBuffer(() -> "Velo GPU entity instances", com.mojang.renderpearl.api.buffers.GpuBuffer.USAGE_UNIFORM_TEXEL_BUFFER
+			instanceBuffer = device.createBuffer(() -> "QRX_ GPU entity instances", com.mojang.renderpearl.api.buffers.GpuBuffer.USAGE_UNIFORM_TEXEL_BUFFER
 					| com.mojang.renderpearl.api.buffers.GpuBuffer.USAGE_COPY_DST, size);
 		}
 		if (instanceBytes == null || instanceBytes.capacity() < instBytes) {
@@ -2334,7 +2334,7 @@ public final class GpuModelMeshes {
 			if (batchBuffer != null) {
 				batchBuffer.close();
 			}
-			batchBuffer = device.createBuffer(() -> "Velo GPU entity batches", com.mojang.renderpearl.api.buffers.GpuBuffer.USAGE_UNIFORM
+			batchBuffer = device.createBuffer(() -> "QRX_ GPU entity batches", com.mojang.renderpearl.api.buffers.GpuBuffer.USAGE_UNIFORM
 					| com.mojang.renderpearl.api.buffers.GpuBuffer.USAGE_COPY_DST, Math.max(align * 64L, Long.highestOneBit(Math.max(1, slotBytes - 1)) << 1));
 		}
 		if (batchBytes == null || batchBytes.capacity() < slotBytes) {
@@ -2527,7 +2527,7 @@ public final class GpuModelMeshes {
 				statSorted++;
 			}
 			if (((statSortReused + statSorted) & 0x3FFF) == 0) {
-				net.veloclient.velo.VeloClient.LOGGER.info("Velo model sort reuse: {} reused, {} sorted (>256 quads {}, no previous {}, moved {} / turned {})", statSortReused, statSorted, statBig, statNoBest, statTrans, statRot);
+				net.veloclient.velo.VeloClient.LOGGER.info("QRX_ model sort reuse: {} reused, {} sorted (>256 quads {}, no previous {}, moved {} / turned {})", statSortReused, statSorted, statBig, statNoBest, statTrans, statRot);
 			}
 		}
 		if (warm) {
@@ -2658,7 +2658,7 @@ public final class GpuModelMeshes {
 			}
 			packShaders = replaced;
 			if (replaced) {
-				net.veloclient.velo.VeloClient.LOGGER.info("[Velo] GPU entities: a pack replaces the entity shaders - entities stay on the normal path");
+				net.veloclient.velo.VeloClient.LOGGER.info("[QRX_] GPU entities: a pack replaces the entity shaders - entities stay on the normal path");
 			}
 		}
 		return packShaders;
@@ -2685,7 +2685,7 @@ public final class GpuModelMeshes {
 		if (!failed) {
 			failed = true;
 			net.veloclient.velo.client.report.SessionEvents.gpuFailed("entities", t);
-			net.veloclient.velo.VeloClient.LOGGER.error("[Velo] GPU entities failed - back to the normal path for this session", t);
+			net.veloclient.velo.VeloClient.LOGGER.error("[QRX_] GPU entities failed - back to the normal path for this session", t);
 		}
 	}
 	*///?} else if >=26.4 {
@@ -2804,7 +2804,7 @@ public final class GpuModelMeshes {
 			long now = System.nanoTime();
 			if (now - lastRejectLog > 10_000_000_000L) {
 				lastRejectLog = now;
-				net.veloclient.velo.VeloClient.LOGGER.info("Velo GPU entities: recorded {}, vanilla {} (reasons {})", statRecorded,
+				net.veloclient.velo.VeloClient.LOGGER.info("QRX_ GPU entities: recorded {}, vanilla {} (reasons {})", statRecorded,
 						java.util.Arrays.stream(REJECTS).sum(), java.util.Arrays.toString(REJECTS));
 				java.util.Arrays.fill(REJECTS, 0);
 				statRecorded = 0;
@@ -2826,7 +2826,7 @@ public final class GpuModelMeshes {
 	private static final long AB_MS = Long.getLong("velo.gpuEntitiesAB", 0L);
 
 	public static boolean active() {
-		// Velo Shaders replace the entity shaders the GPU path compiles against (their inputs don't match): the normal path then
+		// QRX_ Shaders replace the entity shaders the GPU path compiles against (their inputs don't match): the normal path then
 		if (KILL || failed || !PerformanceBoostModule.gpuEntities || net.veloclient.velo.client.modules.rendering.ShaderPackTerrain.entities != null
 				|| net.veloclient.velo.client.util.IrisPack.inUse()
 				|| net.veloclient.velo.client.modules.rendering.VeloShadersModule.active()) {
@@ -2841,9 +2841,9 @@ public final class GpuModelMeshes {
 				warmUp();
 			}
 			if (gateReason.isEmpty()) {
-				net.veloclient.velo.VeloClient.LOGGER.info("[Velo] GPU entities on ({})", net.veloclient.velo.client.util.GpuInfo.describe());
+				net.veloclient.velo.VeloClient.LOGGER.info("[QRX_] GPU entities on ({})", net.veloclient.velo.client.util.GpuInfo.describe());
 			} else {
-				net.veloclient.velo.VeloClient.LOGGER.info("[Velo] GPU entities off: {}", gateReason);
+				net.veloclient.velo.VeloClient.LOGGER.info("[QRX_] GPU entities off: {}", gateReason);
 			}
 		}
 		return gateReason.isEmpty();
@@ -2868,7 +2868,7 @@ public final class GpuModelMeshes {
 			}
 		} catch (Throwable t) {
 			gateReason = "pipeline warm-up failed: " + t;
-			net.veloclient.velo.VeloClient.LOGGER.warn("[Velo] warm-up trace: " + java.util.Arrays.toString(java.util.Arrays.copyOf(t.getStackTrace(), 14)));
+			net.veloclient.velo.VeloClient.LOGGER.warn("[QRX_] warm-up trace: " + java.util.Arrays.toString(java.util.Arrays.copyOf(t.getStackTrace(), 14)));
 		}
 	}
 
@@ -2887,7 +2887,7 @@ public final class GpuModelMeshes {
 			"dev.tr7zw.skinlayers.mixin.ModelPartMixin",
 			// Fabric API: only a lookup of a model's child parts
 			"net.fabricmc.fabric.mixin.client.rendering.ModelMixin",
-			// BetterBlockEntities (a Velo performance mod): a faster translucent sort and block entity crack overlays
+			// BetterBlockEntities (a QRX_ performance mod): a faster translucent sort and block entity crack overlays
 			"betterblockentities.mixin.render.immediate.ModelFeatureRendererMixin"};
 
 	// Mods that change how a single part is drawn - which walk() does itself, so those parts are asked about, and a model
@@ -3217,7 +3217,7 @@ public final class GpuModelMeshes {
 					mesh.centres[q * 3 + 2] = cz / 4f;
 					mesh.quadPart[q] = vb.getShort(base + q * 4 * STRIDE + 24) & 0xFFFF;
 				}
-				mesh.vertices = com.mojang.blaze3d.systems.RenderSystem.getDevice().createBuffer(() -> "Velo GPU entity mesh",
+				mesh.vertices = com.mojang.blaze3d.systems.RenderSystem.getDevice().createBuffer(() -> "QRX_ GPU entity mesh",
 						com.mojang.renderpearl.api.buffers.GpuBuffer.USAGE_VERTEX, vb);
 				return mesh;
 			}
@@ -3252,10 +3252,10 @@ public final class GpuModelMeshes {
 		var twin = twinOf(vanilla);
 		if (twin == null) {
 			if (veloShadersLoaded()) {
-				// Velo Shaders' entity shaders are loaded (the module is switching): the normal path until the next reload
-				return noKind(type, "Velo Shaders' entity shaders");
+				// QRX_ Shaders' entity shaders are loaded (the module is switching): the normal path until the next reload
+				return noKind(type, "QRX_ Shaders' entity shaders");
 			}
-			throw new IllegalStateException("Velo GPU entity pipeline for " + vanilla.getLocation() + " doesn't compile");
+			throw new IllegalStateException("QRX_ GPU entity pipeline for " + vanilla.getLocation() + " doesn't compile");
 		}
 		Kind k = new Kind();
 		// the OIT stage pipelines of this render type (prepare() only resolves state - no pass is open while recording)
@@ -3278,7 +3278,7 @@ public final class GpuModelMeshes {
 			if (stageTwin == null) {
 				stageTwin = twin(stageVanilla, GLINT_VSH.equals(stageVanilla.getShaders().get(com.mojang.renderpearl.api.pipeline.ShaderType.VERTEX)));
 				if (com.mojang.blaze3d.systems.RenderSystem.getCompiledPipelineNullable(stageTwin, stage.subpass()) == null) {
-					throw new IllegalStateException("Velo GPU entity OIT pipeline for " + stageVanilla.getLocation() + " doesn't compile");
+					throw new IllegalStateException("QRX_ GPU entity OIT pipeline for " + stageVanilla.getLocation() + " doesn't compile");
 				}
 				TWINS.put(stageVanilla, stageTwin);
 			}
@@ -3310,7 +3310,7 @@ public final class GpuModelMeshes {
 		return twin;
 	}
 
-	// The built-in Velo Shaders pack is part of the loaded resources (its entity shaders replace the ones the twins compile against)
+	// The built-in QRX_ Shaders pack is part of the loaded resources (its entity shaders replace the ones the twins compile against)
 	private static boolean veloShadersLoaded() {
 		try {
 			return net.veloclient.velo.client.modules.rendering.VeloShaderCompat.postChainLoaded(
@@ -3325,10 +3325,10 @@ public final class GpuModelMeshes {
 		var depth = type.pipeline().getDepthStencilState();
 		if (depth != null && depth.depthTest() == com.mojang.renderpearl.api.pipeline.CompareOp.EQUAL && gateReason != null && gateReason.isEmpty()) {
 			gateReason = "EQUAL-depth layer " + type + " can't be drawn on the GPU (" + why + ")";
-			net.veloclient.velo.VeloClient.LOGGER.info("[Velo] GPU entities off: {}", gateReason);
+			net.veloclient.velo.VeloClient.LOGGER.info("[QRX_] GPU entities off: {}", gateReason);
 		}
 		if (PROFILE) {
-			net.veloclient.velo.VeloClient.LOGGER.info("Velo GPU entities: {} stays vanilla ({})", type, why);
+			net.veloclient.velo.VeloClient.LOGGER.info("QRX_ GPU entities: {} stays vanilla ({})", type, why);
 		}
 		return NO_KIND;
 	}
@@ -3505,7 +3505,7 @@ public final class GpuModelMeshes {
 			long now = System.nanoTime();
 			if (now - lastLog > 10_000_000_000L) {
 				lastLog = now;
-				net.veloclient.velo.VeloClient.LOGGER.info("Velo GPU entities: {} instances / {} draws per frame, {} meshes ({} new), failed {}",
+				net.veloclient.velo.VeloClient.LOGGER.info("QRX_ GPU entities: {} instances / {} draws per frame, {} meshes ({} new), failed {}",
 						statInstances / Math.max(1, statFrames), statDraws / Math.max(1, statFrames), MESHES.size(), built, failed);
 				statFrames = 0;
 				statInstances = 0;
@@ -3652,7 +3652,7 @@ public final class GpuModelMeshes {
 				if (sortedIndices != null) {
 					sortedIndices.close();
 				}
-				sortedIndices = device.createBuffer(() -> "Velo GPU entity sorted quads", com.mojang.renderpearl.api.buffers.GpuBuffer.USAGE_INDEX
+				sortedIndices = device.createBuffer(() -> "QRX_ GPU entity sorted quads", com.mojang.renderpearl.api.buffers.GpuBuffer.USAGE_INDEX
 						| com.mojang.renderpearl.api.buffers.GpuBuffer.USAGE_COPY_DST, Math.max(64 * 1024, Long.highestOneBit(Math.max(1, bytes - 1)) << 1));
 			}
 			device.createCommandEncoder().writeToBuffer(sortedIndices.slice(0, indexBytes.remaining()), indexBytes);
@@ -3664,7 +3664,7 @@ public final class GpuModelMeshes {
 				instanceBuffer.close();
 			}
 			long size = Math.min((long) MAX_TEXELS * 16, Math.max(64 * 1024, Long.highestOneBit(Math.max(1, instBytes - 1)) << 1));
-			instanceBuffer = device.createBuffer(() -> "Velo GPU entity instances", com.mojang.renderpearl.api.buffers.GpuBuffer.USAGE_UNIFORM_TEXEL_BUFFER
+			instanceBuffer = device.createBuffer(() -> "QRX_ GPU entity instances", com.mojang.renderpearl.api.buffers.GpuBuffer.USAGE_UNIFORM_TEXEL_BUFFER
 					| com.mojang.renderpearl.api.buffers.GpuBuffer.USAGE_COPY_DST, size);
 		}
 		if (instanceBytes == null || instanceBytes.capacity() < instBytes) {
@@ -3684,7 +3684,7 @@ public final class GpuModelMeshes {
 			if (batchBuffer != null) {
 				batchBuffer.close();
 			}
-			batchBuffer = device.createBuffer(() -> "Velo GPU entity batches", com.mojang.renderpearl.api.buffers.GpuBuffer.USAGE_UNIFORM
+			batchBuffer = device.createBuffer(() -> "QRX_ GPU entity batches", com.mojang.renderpearl.api.buffers.GpuBuffer.USAGE_UNIFORM
 					| com.mojang.renderpearl.api.buffers.GpuBuffer.USAGE_COPY_DST, Math.max(align * 64L, Long.highestOneBit(Math.max(1, slotBytes - 1)) << 1));
 		}
 		if (batchBytes == null || batchBytes.capacity() < slotBytes) {
@@ -3902,7 +3902,7 @@ public final class GpuModelMeshes {
 			}
 			packShaders = replaced;
 			if (replaced) {
-				net.veloclient.velo.VeloClient.LOGGER.info("[Velo] GPU entities: a pack replaces the entity shaders - entities stay on the normal path");
+				net.veloclient.velo.VeloClient.LOGGER.info("[QRX_] GPU entities: a pack replaces the entity shaders - entities stay on the normal path");
 			}
 		}
 		return packShaders;
@@ -3929,7 +3929,7 @@ public final class GpuModelMeshes {
 		if (!failed) {
 			failed = true;
 			net.veloclient.velo.client.report.SessionEvents.gpuFailed("entities", t);
-			net.veloclient.velo.VeloClient.LOGGER.error("[Velo] GPU entities failed - back to the normal path for this session", t);
+			net.veloclient.velo.VeloClient.LOGGER.error("[QRX_] GPU entities failed - back to the normal path for this session", t);
 		}
 	}
 	*///?} else if >=1.21.9 && <26.1 {
@@ -4054,7 +4054,7 @@ public final class GpuModelMeshes {
 			long now = System.nanoTime();
 			if (now - lastRejectLog > 10_000_000_000L) {
 				lastRejectLog = now;
-				net.veloclient.velo.VeloClient.LOGGER.info("Velo GPU entities: recorded {}, vanilla {} (reasons {})", statRecorded,
+				net.veloclient.velo.VeloClient.LOGGER.info("QRX_ GPU entities: recorded {}, vanilla {} (reasons {})", statRecorded,
 						java.util.Arrays.stream(REJECTS).sum(), java.util.Arrays.toString(REJECTS));
 				java.util.Arrays.fill(REJECTS, 0);
 				statRecorded = 0;
@@ -4088,9 +4088,9 @@ public final class GpuModelMeshes {
 				warmUp();
 			}
 			if (gateReason.isEmpty()) {
-				net.veloclient.velo.VeloClient.LOGGER.info("[Velo] GPU entities on ({})", net.veloclient.velo.client.util.GpuInfo.describe());
+				net.veloclient.velo.VeloClient.LOGGER.info("[QRX_] GPU entities on ({})", net.veloclient.velo.client.util.GpuInfo.describe());
 			} else {
-				net.veloclient.velo.VeloClient.LOGGER.info("[Velo] GPU entities off: {}", gateReason);
+				net.veloclient.velo.VeloClient.LOGGER.info("[QRX_] GPU entities off: {}", gateReason);
 			}
 		}
 		return gateReason.isEmpty();
@@ -4132,7 +4132,7 @@ public final class GpuModelMeshes {
 			"dev.tr7zw.skinlayers.mixin.ModelPartMixin",
 			// Fabric API: only a lookup of a model's child parts
 			"net.fabricmc.fabric.mixin.client.rendering.ModelMixin",
-			// BetterBlockEntities (a Velo performance mod): a faster translucent sort and block entity crack overlays
+			// BetterBlockEntities (a QRX_ performance mod): a faster translucent sort and block entity crack overlays
 			"betterblockentities.mixin.render.immediate.ModelFeatureRendererMixin"};
 
 	// Mods that change how a single part is drawn - which walk() does itself, so those parts are asked about, and a model
@@ -4177,10 +4177,10 @@ public final class GpuModelMeshes {
 			}
 			var device = com.mojang.blaze3d.systems.RenderSystem.getDevice();
 			String name = device.getRenderer();
-			// Velo's own Vulkan renderer (1.21.11): on since 2026-12-08 (it is the default renderer there now: a crowd gains a
+			// QRX_'s own Vulkan renderer (1.21.11): on since 2026-12-08 (it is the default renderer there now: a crowd gains a
 			// lot) - -Dvelo.noGpuEntitiesVk=true keeps vanilla's path
 			if (device.getBackendName().toLowerCase(java.util.Locale.ROOT).contains("vulkan") && Boolean.getBoolean("velo.noGpuEntitiesVk")) {
-				return "Velo Vulkan renderer (-Dvelo.noGpuEntitiesVk=true)";
+				return "QRX_ Vulkan renderer (-Dvelo.noGpuEntitiesVk=true)";
 			}
 			if (!AutoVulkan.goodVulkanGpu(name)) {
 				// integrated / unknown / software GPUs: vanilla's path (unmeasured there - never risk it)
@@ -4443,7 +4443,7 @@ public final class GpuModelMeshes {
 					mesh.centres[q * 3 + 2] = cz / 4f;
 					mesh.quadPart[q] = vb.getShort(base + q * 4 * STRIDE + 24) & 0xFFFF;
 				}
-				mesh.vertices = com.mojang.blaze3d.systems.RenderSystem.getDevice().createBuffer(() -> "Velo GPU entity mesh",
+				mesh.vertices = com.mojang.blaze3d.systems.RenderSystem.getDevice().createBuffer(() -> "QRX_ GPU entity mesh",
 						com.mojang.blaze3d.buffers.GpuBuffer.USAGE_VERTEX, vb);
 				return mesh;
 			}
@@ -4472,7 +4472,7 @@ public final class GpuModelMeshes {
 			twin = twin(vanilla, glint);
 			var compiled = com.mojang.blaze3d.systems.RenderSystem.getDevice().precompilePipeline(twin);
 			if (compiled == null || !compiled.isValid()) {
-				throw new IllegalStateException("Velo GPU entity pipeline for " + vanilla.getLocation() + " doesn't compile");
+				throw new IllegalStateException("QRX_ GPU entity pipeline for " + vanilla.getLocation() + " doesn't compile");
 			}
 			TWINS.put(vanilla, twin);
 		}
@@ -4488,7 +4488,7 @@ public final class GpuModelMeshes {
 
 	private static Kind noKind(net.minecraft.client.render.RenderLayer layer, String why) {
 		if (PROFILE) {
-			net.veloclient.velo.VeloClient.LOGGER.info("Velo GPU entities: {} stays vanilla ({})", layer, why);
+			net.veloclient.velo.VeloClient.LOGGER.info("QRX_ GPU entities: {} stays vanilla ({})", layer, why);
 		}
 		return NO_KIND;
 	}
@@ -4592,7 +4592,7 @@ public final class GpuModelMeshes {
 			long now = System.nanoTime();
 			if (now - lastLog > 10_000_000_000L) {
 				lastLog = now;
-				net.veloclient.velo.VeloClient.LOGGER.info("Velo GPU entities: {} instances / {} draws per frame, {} meshes ({} new), failed {}, upload {} us, draw {} us per frame",
+				net.veloclient.velo.VeloClient.LOGGER.info("QRX_ GPU entities: {} instances / {} draws per frame, {} meshes ({} new), failed {}, upload {} us, draw {} us per frame",
 						statInstances / Math.max(1, statFrames), statDraws / Math.max(1, statFrames), MESHES.size(), built, failed,
 						statUploadNs / 1000 / Math.max(1, statFrames), statDrawNs / 1000 / Math.max(1, statFrames));
 				statFrames = 0;
@@ -4761,7 +4761,7 @@ public final class GpuModelMeshes {
 				if (sortedIndices != null) {
 					sortedIndices.close();
 				}
-				sortedIndices = device.createBuffer(() -> "Velo GPU entity sorted quads", com.mojang.blaze3d.buffers.GpuBuffer.USAGE_INDEX
+				sortedIndices = device.createBuffer(() -> "QRX_ GPU entity sorted quads", com.mojang.blaze3d.buffers.GpuBuffer.USAGE_INDEX
 						| com.mojang.blaze3d.buffers.GpuBuffer.USAGE_COPY_DST, (int) Math.max(64 * 1024, Long.highestOneBit(Math.max(1, bytes - 1)) << 1));
 			}
 			device.createCommandEncoder().writeToBuffer(sortedIndices.slice(0, indexBytes.remaining()), indexBytes);
@@ -4773,7 +4773,7 @@ public final class GpuModelMeshes {
 			if (instanceBuffer != null) {
 				instanceBuffer.close();
 			}
-			instanceBuffer = device.createBuffer(() -> "Velo GPU entity instances", com.mojang.blaze3d.buffers.GpuBuffer.USAGE_UNIFORM
+			instanceBuffer = device.createBuffer(() -> "QRX_ GPU entity instances", com.mojang.blaze3d.buffers.GpuBuffer.USAGE_UNIFORM
 					| com.mojang.blaze3d.buffers.GpuBuffer.USAGE_COPY_DST, (int) Math.max(256 * 1024, Long.highestOneBit(Math.max(1, need - 1)) << 1));
 		}
 		if (instanceBytes == null || instanceBytes.capacity() < instBytes) {
@@ -4995,7 +4995,7 @@ public final class GpuModelMeshes {
 				statSorted++;
 			}
 			if (((statSortReused + statSorted) & 0x3FFF) == 0) {
-				net.veloclient.velo.VeloClient.LOGGER.info("Velo model sort reuse: {} reused, {} sorted (>256 quads {}, no previous {}, moved {} / turned {})", statSortReused, statSorted, statBig, statNoBest, statTrans, statRot);
+				net.veloclient.velo.VeloClient.LOGGER.info("QRX_ model sort reuse: {} reused, {} sorted (>256 quads {}, no previous {}, moved {} / turned {})", statSortReused, statSorted, statBig, statNoBest, statTrans, statRot);
 			}
 		}
 		if (warm) {
@@ -5050,7 +5050,7 @@ public final class GpuModelMeshes {
 					if (pass != null) {
 						pass.close();
 					}
-					pass = encoder.createRenderPass(() -> "Velo GPU entities", target.getColorAttachmentView(), java.util.OptionalInt.empty(),
+					pass = encoder.createRenderPass(() -> "QRX_ GPU entities", target.getColorAttachmentView(), java.util.OptionalInt.empty(),
 							target.useDepthAttachment ? target.getDepthAttachmentView() : null, java.util.OptionalDouble.empty());
 					com.mojang.blaze3d.systems.RenderSystem.bindDefaultUniforms(pass);
 					if (scissor.isEnabled()) {
@@ -5147,7 +5147,7 @@ public final class GpuModelMeshes {
 			}
 			packShaders = replaced;
 			if (replaced) {
-				net.veloclient.velo.VeloClient.LOGGER.info("[Velo] GPU entities: a pack replaces the entity shaders - entities stay on the normal path");
+				net.veloclient.velo.VeloClient.LOGGER.info("[QRX_] GPU entities: a pack replaces the entity shaders - entities stay on the normal path");
 			}
 		}
 		return packShaders;
@@ -5176,7 +5176,7 @@ public final class GpuModelMeshes {
 		if (!failed) {
 			failed = true;
 			net.veloclient.velo.client.report.SessionEvents.gpuFailed("entities", t);
-			net.veloclient.velo.VeloClient.LOGGER.error("[Velo] GPU entities failed - back to the normal path for this session", t);
+			net.veloclient.velo.VeloClient.LOGGER.error("[QRX_] GPU entities failed - back to the normal path for this session", t);
 		}
 	}
 	//?} else if >=26.1 && <26.2 {
@@ -5294,7 +5294,7 @@ public final class GpuModelMeshes {
 			long now = System.nanoTime();
 			if (now - lastRejectLog > 10_000_000_000L) {
 				lastRejectLog = now;
-				net.veloclient.velo.VeloClient.LOGGER.info("Velo GPU entities: recorded {}, vanilla {} (reasons {})", statRecorded,
+				net.veloclient.velo.VeloClient.LOGGER.info("QRX_ GPU entities: recorded {}, vanilla {} (reasons {})", statRecorded,
 						java.util.Arrays.stream(REJECTS).sum(), java.util.Arrays.toString(REJECTS));
 				java.util.Arrays.fill(REJECTS, 0);
 				statRecorded = 0;
@@ -5328,9 +5328,9 @@ public final class GpuModelMeshes {
 				warmUp();
 			}
 			if (gateReason.isEmpty()) {
-				net.veloclient.velo.VeloClient.LOGGER.info("[Velo] GPU entities on ({})", net.veloclient.velo.client.util.GpuInfo.describe());
+				net.veloclient.velo.VeloClient.LOGGER.info("[QRX_] GPU entities on ({})", net.veloclient.velo.client.util.GpuInfo.describe());
 			} else {
-				net.veloclient.velo.VeloClient.LOGGER.info("[Velo] GPU entities off: {}", gateReason);
+				net.veloclient.velo.VeloClient.LOGGER.info("[QRX_] GPU entities off: {}", gateReason);
 			}
 		}
 		return gateReason.isEmpty();
@@ -5372,7 +5372,7 @@ public final class GpuModelMeshes {
 			"dev.tr7zw.skinlayers.mixin.ModelPartMixin",
 			// Fabric API: only a lookup of a model's child parts
 			"net.fabricmc.fabric.mixin.client.rendering.ModelMixin",
-			// BetterBlockEntities (a Velo performance mod): a faster translucent sort and block entity crack overlays
+			// BetterBlockEntities (a QRX_ performance mod): a faster translucent sort and block entity crack overlays
 			"betterblockentities.mixin.render.immediate.ModelFeatureRendererMixin"};
 
 	// Mods that change how a single part is drawn - which walk() does itself, so those parts are asked about, and a model
@@ -5417,9 +5417,9 @@ public final class GpuModelMeshes {
 			}
 			var device = com.mojang.blaze3d.systems.RenderSystem.getDevice();
 			String name = device.getRenderer();
-			// Velo's own Vulkan renderer on 26.1: like on 1.21.11, opt-in until measured never worse there
+			// QRX_'s own Vulkan renderer on 26.1: like on 1.21.11, opt-in until measured never worse there
 			if (device.getBackendName().toLowerCase(java.util.Locale.ROOT).contains("vulkan") && !Boolean.getBoolean("velo.gpuEntitiesVk")) {
-				return "Velo Vulkan renderer (opt-in: -Dvelo.gpuEntitiesVk=true)";
+				return "QRX_ Vulkan renderer (opt-in: -Dvelo.gpuEntitiesVk=true)";
 			}
 			if (!AutoVulkan.goodVulkanGpu(name)) {
 				// integrated / unknown / software GPUs: vanilla's path (unmeasured there - never risk it)
@@ -5680,7 +5680,7 @@ public final class GpuModelMeshes {
 					mesh.centres[q * 3 + 2] = cz / 4f;
 					mesh.quadPart[q] = vb.getShort(base + q * 4 * STRIDE + 24) & 0xFFFF;
 				}
-				mesh.vertices = com.mojang.blaze3d.systems.RenderSystem.getDevice().createBuffer(() -> "Velo GPU entity mesh",
+				mesh.vertices = com.mojang.blaze3d.systems.RenderSystem.getDevice().createBuffer(() -> "QRX_ GPU entity mesh",
 						com.mojang.blaze3d.buffers.GpuBuffer.USAGE_VERTEX, vb);
 				return mesh;
 			}
@@ -5709,7 +5709,7 @@ public final class GpuModelMeshes {
 			twin = twin(vanilla, glint);
 			var compiled = com.mojang.blaze3d.systems.RenderSystem.getDevice().precompilePipeline(twin);
 			if (compiled == null || !compiled.isValid()) {
-				throw new IllegalStateException("Velo GPU entity pipeline for " + vanilla.getLocation() + " doesn't compile");
+				throw new IllegalStateException("QRX_ GPU entity pipeline for " + vanilla.getLocation() + " doesn't compile");
 			}
 			TWINS.put(vanilla, twin);
 		}
@@ -5725,7 +5725,7 @@ public final class GpuModelMeshes {
 
 	private static Kind noKind(net.minecraft.client.renderer.rendertype.RenderType layer, String why) {
 		if (PROFILE) {
-			net.veloclient.velo.VeloClient.LOGGER.info("Velo GPU entities: {} stays vanilla ({})", layer, why);
+			net.veloclient.velo.VeloClient.LOGGER.info("QRX_ GPU entities: {} stays vanilla ({})", layer, why);
 		}
 		return NO_KIND;
 	}
@@ -5824,7 +5824,7 @@ public final class GpuModelMeshes {
 			long now = System.nanoTime();
 			if (now - lastLog > 10_000_000_000L) {
 				lastLog = now;
-				net.veloclient.velo.VeloClient.LOGGER.info("Velo GPU entities: {} instances / {} draws per frame, {} meshes ({} new), failed {}, upload {} us, draw {} us per frame",
+				net.veloclient.velo.VeloClient.LOGGER.info("QRX_ GPU entities: {} instances / {} draws per frame, {} meshes ({} new), failed {}, upload {} us, draw {} us per frame",
 						statInstances / Math.max(1, statFrames), statDraws / Math.max(1, statFrames), MESHES.size(), built, failed,
 						statUploadNs / 1000 / Math.max(1, statFrames), statDrawNs / 1000 / Math.max(1, statFrames));
 				statFrames = 0;
@@ -5993,7 +5993,7 @@ public final class GpuModelMeshes {
 				if (sortedIndices != null) {
 					sortedIndices.close();
 				}
-				sortedIndices = device.createBuffer(() -> "Velo GPU entity sorted quads", com.mojang.blaze3d.buffers.GpuBuffer.USAGE_INDEX
+				sortedIndices = device.createBuffer(() -> "QRX_ GPU entity sorted quads", com.mojang.blaze3d.buffers.GpuBuffer.USAGE_INDEX
 						| com.mojang.blaze3d.buffers.GpuBuffer.USAGE_COPY_DST, Math.max(64 * 1024, Long.highestOneBit(Math.max(1, bytes - 1)) << 1));
 			}
 			device.createCommandEncoder().writeToBuffer(sortedIndices.slice(0, indexBytes.remaining()), indexBytes);
@@ -6005,7 +6005,7 @@ public final class GpuModelMeshes {
 			if (instanceBuffer != null) {
 				instanceBuffer.close();
 			}
-			instanceBuffer = device.createBuffer(() -> "Velo GPU entity instances", com.mojang.blaze3d.buffers.GpuBuffer.USAGE_UNIFORM
+			instanceBuffer = device.createBuffer(() -> "QRX_ GPU entity instances", com.mojang.blaze3d.buffers.GpuBuffer.USAGE_UNIFORM
 					| com.mojang.blaze3d.buffers.GpuBuffer.USAGE_COPY_DST, Math.max(256 * 1024, Long.highestOneBit(Math.max(1, need - 1)) << 1));
 		}
 		if (instanceBytes == null || instanceBytes.capacity() < instBytes) {
@@ -6210,7 +6210,7 @@ public final class GpuModelMeshes {
 				statSorted++;
 			}
 			if (((statSortReused + statSorted) & 0x3FFF) == 0) {
-				net.veloclient.velo.VeloClient.LOGGER.info("Velo model sort reuse: {} reused, {} sorted (>256 quads {}, no previous {}, moved {} / turned {})", statSortReused, statSorted, statBig, statNoBest, statTrans, statRot);
+				net.veloclient.velo.VeloClient.LOGGER.info("QRX_ model sort reuse: {} reused, {} sorted (>256 quads {}, no previous {}, moved {} / turned {})", statSortReused, statSorted, statBig, statNoBest, statTrans, statRot);
 			}
 		}
 		if (warm) {
@@ -6265,7 +6265,7 @@ public final class GpuModelMeshes {
 					if (pass != null) {
 						pass.close();
 					}
-					pass = encoder.createRenderPass(() -> "Velo GPU entities", target.getColorTextureView(), java.util.OptionalInt.empty(),
+					pass = encoder.createRenderPass(() -> "QRX_ GPU entities", target.getColorTextureView(), java.util.OptionalInt.empty(),
 							target.useDepth ? target.getDepthTextureView() : null, java.util.OptionalDouble.empty());
 					com.mojang.blaze3d.systems.RenderSystem.bindDefaultUniforms(pass);
 					if (scissor.enabled()) {
@@ -6354,7 +6354,7 @@ public final class GpuModelMeshes {
 			}
 			packShaders = replaced;
 			if (replaced) {
-				net.veloclient.velo.VeloClient.LOGGER.info("[Velo] GPU entities: a pack replaces the entity shaders - entities stay on the normal path");
+				net.veloclient.velo.VeloClient.LOGGER.info("[QRX_] GPU entities: a pack replaces the entity shaders - entities stay on the normal path");
 			}
 		}
 		return packShaders;
@@ -6383,7 +6383,7 @@ public final class GpuModelMeshes {
 		if (!failed) {
 			failed = true;
 			net.veloclient.velo.client.report.SessionEvents.gpuFailed("entities", t);
-			net.veloclient.velo.VeloClient.LOGGER.error("[Velo] GPU entities failed - back to the normal path for this session", t);
+			net.veloclient.velo.VeloClient.LOGGER.error("[QRX_] GPU entities failed - back to the normal path for this session", t);
 		}
 	}
 	*///?} else {

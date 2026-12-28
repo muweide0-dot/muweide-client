@@ -146,7 +146,7 @@ final class NewsEditorView {
 	// ---- Basics ----
 
 	private void rebuildBasics() {
-		TextField title = field("Title - e.g. \"Velo Client 0.8.4 is here\"", "title");
+		TextField title = field("Title - e.g. \"QRX_ Client 0.8.4 is here\"", "title");
 		TextArea summary = new TextArea(NewsUi.str(post, "summary"));
 		summary.setPromptText("One or two sentences for the banner and the post card");
 		summary.setWrapText(true);
@@ -466,7 +466,7 @@ final class NewsEditorView {
 	private void importPost() {
 		FileChooser chooser = new FileChooser();
 		chooser.setTitle("Import a post file");
-		chooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("Velo post", "*.json"));
+		chooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("QRX_ post", "*.json"));
 		File file = chooser.showOpenDialog(host.owner());
 		if (file == null) {
 			return;

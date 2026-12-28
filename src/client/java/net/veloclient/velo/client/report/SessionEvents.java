@@ -20,7 +20,7 @@ import java.util.Objects;
 import java.util.concurrent.ConcurrentHashMap;
 
 /**
- * What happened this session, for bug reports: the last {@link #MAX} events (screens, worlds, window, options, Velo
+ * What happened this session, for bug reports: the last {@link #MAX} events (screens, worlds, window, options, QRX_
  * modules and settings, GPU paths that gave up). In memory and, for after a crash, in a small file
  * ({@link SessionEventsFile}); sent only with a report. Watched once a tick with plain compares; something is noted only
  * when it changed.
@@ -168,7 +168,7 @@ public final class SessionEvents {
 		}
 		if (!onDisk && !net.veloclient.velo.client.util.ParkedGame.waiting()) { // a waiting game nobody sees leaves no file
 			onDisk = true;
-			SessionEventsFile.start("Minecraft " + BugReporter.version("minecraft") + ", Velo Client " + BugReporter.version("velo-client")
+			SessionEventsFile.start("Minecraft " + BugReporter.version("minecraft") + ", QRX_ Client " + BugReporter.version("velo-client")
 					+ ", " + net.veloclient.velo.client.util.GpuInfo.full());
 		}
 		if (nowWorld != world) {
@@ -213,7 +213,7 @@ public final class SessionEvents {
 		}
 		if (nowVelo != veloShaders) {
 			veloShaders = nowVelo;
-			add(veloShaders ? "Velo Shaders on" : "Velo Shaders off");
+			add(veloShaders ? "QRX_ Shaders on" : "QRX_ Shaders off");
 		}
 	}
 
@@ -317,7 +317,7 @@ public final class SessionEvents {
 		return className.substring(className.lastIndexOf('.') + 1);
 	}
 
-	// ---- Velo modules and settings
+	// ---- QRX_ modules and settings
 
 	private static boolean applying;
 	private static int appliedToggles;
@@ -341,7 +341,7 @@ public final class SessionEvents {
 	public static void profileApplied(Map<String, ModuleSnapshot> now) {
 		applying = false;
 		settings = now;
-		add("Velo profile applied (" + appliedToggles + " modules switched)");
+		add("QRX_ profile applied (" + appliedToggles + " modules switched)");
 	}
 
 	/** Every save of the settings: notes what is different from the last one. */
@@ -400,7 +400,7 @@ public final class SessionEvents {
 		}
 	}
 
-	/** The nearest class on the stack that isn't the game's: a Velo module, another mod - or else the screen the player is in. */
+	/** The nearest class on the stack that isn't the game's: a QRX_ module, another mod - or else the screen the player is in. */
 	private static String caller() {
 		String own = SessionEvents.class.getName();
 		String found = StackWalker.getInstance().walk(frames -> frames.map(StackWalker.StackFrame::getClassName)
@@ -419,7 +419,7 @@ public final class SessionEvents {
 
 	// ---- GPU paths
 
-	/** One of Velo's GPU paths switched itself off for this session. */
+	/** One of QRX_'s GPU paths switched itself off for this session. */
 	public static void gpuFailed(String path, Throwable t) {
 		try {
 			String reason = "unknown";

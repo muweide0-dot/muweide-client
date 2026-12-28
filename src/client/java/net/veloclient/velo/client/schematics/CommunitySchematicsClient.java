@@ -20,7 +20,7 @@ import java.util.List;
 import java.util.Locale;
 
 /**
- * Talks to the Velo Network server's community schematics ({@code /v1/schematics}, see the
+ * Talks to the QRX_ Network server's community schematics ({@code /v1/schematics}, see the
  * server's {@code SchematicShareService}): browse, upload, vote, delete and download. Blocking -
  * call from a background thread. Downloads go straight into the right folder: {@code .litematic}
  * into {@code schematics/} (where Litematica finds them), {@code .veloschem} into
@@ -38,7 +38,7 @@ public final class CommunitySchematicsClient {
 	private CommunitySchematicsClient() {
 	}
 
-	/** The server's base URL, or null when Velo Network isn't set up. */
+	/** The server's base URL, or null when QRX_ Network isn't set up. */
 	public static String base() {
 		return VeloServerClient.serverBaseUrl();
 	}
@@ -129,12 +129,12 @@ public final class CommunitySchematicsClient {
 			} catch (RuntimeException ignored) {
 				// Not a JSON error body.
 			}
-			return status.status >= 500 ? "The Velo server is unavailable right now" : "Request failed (HTTP " + status.status + ")";
+			return status.status >= 500 ? "The QRX_ server is unavailable right now" : "Request failed (HTTP " + status.status + ")";
 		}
 		if (base() == null) {
-			return "Velo Network isn't set up - turn on the Velo Network module";
+			return "QRX_ Network isn't set up - turn on the QRX_ Network module";
 		}
-		return t.getMessage() != null && t.getMessage().startsWith("Sign in") ? t.getMessage() : "Couldn't reach the Velo server";
+		return t.getMessage() != null && t.getMessage().startsWith("Sign in") ? t.getMessage() : "Couldn't reach the QRX_ server";
 	}
 
 	private static Item item(JsonObject o) {
@@ -153,7 +153,7 @@ public final class CommunitySchematicsClient {
 	private static String requireBase() throws java.io.IOException {
 		String base = base();
 		if (base == null) {
-			throw new java.io.IOException("Velo Network isn't set up");
+			throw new java.io.IOException("QRX_ Network isn't set up");
 		}
 		return base;
 	}
@@ -162,7 +162,7 @@ public final class CommunitySchematicsClient {
 		String base = requireBase();
 		String token = VeloServerClient.sessionToken();
 		if (token == null) {
-			throw new java.io.IOException("Sign in to Velo Network first - it connects once you're in the game with a Microsoft account");
+			throw new java.io.IOException("Sign in to QRX_ Network first - it connects once you're in the game with a Microsoft account");
 		}
 		HttpRequest request = HttpRequest.newBuilder(URI.create(base + path))
 				.header("Authorization", "Bearer " + token)

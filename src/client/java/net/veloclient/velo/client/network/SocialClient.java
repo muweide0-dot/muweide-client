@@ -21,7 +21,7 @@ import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.function.Consumer;
 
 /**
- * The game's side of Velo friends &amp; messaging (server: {@code SocialService}). Rides on the
+ * The game's side of QRX_ friends &amp; messaging (server: {@code SocialService}). Rides on the
  * session {@link VeloServerClient} already authenticates, so it needs no login of its own: one
  * daemon thread long-polls {@code /v1/social/poll} (the server holds each request open until
  * something happens, so messages arrive within a second without hammering it), and every action
@@ -131,7 +131,7 @@ public final class SocialClient {
 		lastError = message;
 		if (!message.equals(lastLoggedError)) {
 			lastLoggedError = message;
-			VeloClient.LOGGER.warn("Velo friends: {}", message, cause);
+			VeloClient.LOGGER.warn("QRX_ friends: {}", message, cause);
 		}
 	}
 
@@ -231,7 +231,7 @@ public final class SocialClient {
 					reloadState();
 					since = state.seq;
 					if (lastError != null || lastLoggedError == null) {
-						VeloClient.LOGGER.info("Velo friends: connected as {} ({} friends, {} requests)",
+						VeloClient.LOGGER.info("QRX_ friends: connected as {} ({} friends, {} requests)",
 								state.me != null ? state.me.username : "?", state.friends.size(), state.incoming.size());
 						lastLoggedError = "";
 					}
@@ -260,7 +260,7 @@ public final class SocialClient {
 				if (e.status == 401) {
 					VeloServerClient.invalidateSession(VeloServerClient.sessionToken());
 				}
-				fail("server answered HTTP " + e.status + (e.status == 404 ? " - the Velo server needs updating" : ""), e);
+				fail("server answered HTTP " + e.status + (e.status == 404 ? " - the QRX_ server needs updating" : ""), e);
 				since = 0;
 				sleepQuietly(5000);
 			} catch (Exception e) {
@@ -429,7 +429,7 @@ public final class SocialClient {
 			try {
 				listener.accept(event);
 			} catch (RuntimeException e) {
-				VeloClient.LOGGER.error("Velo social listener failed", e);
+				VeloClient.LOGGER.error("QRX_ social listener failed", e);
 			}
 		}
 	}
@@ -512,7 +512,7 @@ public final class SocialClient {
 		EVENT_LISTENERS.add(listener);
 	}
 
-	/** A signed-in GET against the Velo API for features with their own routes; completes with the JSON or fails. */
+	/** A signed-in GET against the QRX_ API for features with their own routes; completes with the JSON or fails. */
 	public static CompletableFuture<JsonObject> apiGet(String path) {
 		if (demo) {
 			return CompletableFuture.failedFuture(new java.io.IOException("Demo"));
@@ -526,7 +526,7 @@ public final class SocialClient {
 		});
 	}
 
-	/** A signed-in POST against the Velo API; completes with the JSON answer or fails with a readable message. */
+	/** A signed-in POST against the QRX_ API; completes with the JSON answer or fails with a readable message. */
 	public static CompletableFuture<JsonObject> apiPost(String path, JsonObject body) {
 		if (demo) {
 			return CompletableFuture.failedFuture(new java.io.IOException("Demo"));
@@ -545,7 +545,7 @@ public final class SocialClient {
 		return party;
 	}
 
-	/** In a Velo party (even alone in it). */
+	/** In a QRX_ party (even alone in it). */
 	public static boolean inPartyOrSolo() {
 		return party != null;
 	}
@@ -675,14 +675,14 @@ public final class SocialClient {
 		return action("/v1/party/waypoint", body);
 	}
 
-	/** An answer from the Velo server: the JSON, or the error text to show. */
+	/** An answer from the QRX_ server: the JSON, or the error text to show. */
 	public record Reply(JsonObject json, String error) {
 		public boolean ok() {
 			return error == null;
 		}
 	}
 
-	/** POST (body non-null) or GET to the Velo server as you; the reply arrives off the render thread. */
+	/** POST (body non-null) or GET to the QRX_ server as you; the reply arrives off the render thread. */
 	public static CompletableFuture<Reply> request(String path, JsonObject body) {
 		return CompletableFuture.supplyAsync(() -> {
 			try {
@@ -693,7 +693,7 @@ public final class SocialClient {
 		});
 	}
 
-	/** Reports a player's chat to the Velo Client team ({@code context}: "dm" or "party"). */
+	/** Reports a player's chat to the QRX_ Client team ({@code context}: "dm" or "party"). */
 	public static CompletableFuture<Reply> reportPlayer(String target, String category, String reason, String context, boolean includeHistory) {
 		JsonObject body = new JsonObject();
 		body.addProperty("target", target);
@@ -708,13 +708,13 @@ public final class SocialClient {
 	private static volatile String staffTeam;
 	private static volatile long staffCheckedAt;
 
-	/** Your place on the Velo team ("helper", "mod", "admin") or null - helpers get the clip & world reports too. */
+	/** Your place on the QRX_ team ("helper", "mod", "admin") or null - helpers get the clip & world reports too. */
 	public static String staffTeam() {
 		staffLevel();
 		return staffTeam;
 	}
 
-	/** Reports a world from Discover to the Velo staff. */
+	/** Reports a world from Discover to the QRX_ staff. */
 	public static CompletableFuture<Reply> reportWorld(String worldId, String category, String reason) {
 		JsonObject body = new JsonObject();
 		body.addProperty("world", worldId);
@@ -723,7 +723,7 @@ public final class SocialClient {
 		return request("/v1/worlds/report", body);
 	}
 
-	/** Reports someone's shared clip to the Velo staff. */
+	/** Reports someone's shared clip to the QRX_ staff. */
 	public static CompletableFuture<Reply> reportClip(String clipId, String category, String reason) {
 		JsonObject body = new JsonObject();
 		body.addProperty("id", clipId);
@@ -732,7 +732,7 @@ public final class SocialClient {
 		return request("/v1/clips/report", body);
 	}
 
-	/** Your Velo Client staff level ("mod", "admin") or null; refreshed in the background at most once a minute. */
+	/** Your QRX_ Client staff level ("mod", "admin") or null; refreshed in the background at most once a minute. */
 	public static String staffLevel() {
 		long now = System.currentTimeMillis();
 		if (now - staffCheckedAt > 60_000 && VeloServerClient.sessionToken() != null) {
@@ -911,9 +911,9 @@ public final class SocialClient {
 					// Not a JSON error body (e.g. a proxy's HTML 502 page).
 				}
 			}
-			return status.status >= 500 ? "The Velo server is unavailable right now" : "Request failed (HTTP " + status.status + ")";
+			return status.status >= 500 ? "The QRX_ server is unavailable right now" : "Request failed (HTTP " + status.status + ")";
 		}
-		return VeloServerClient.sessionToken() == null ? "Not connected to the Velo server" : "Couldn't reach the Velo server";
+		return VeloServerClient.sessionToken() == null ? "Not connected to the QRX_ server" : "Couldn't reach the QRX_ server";
 	}
 
 	private static JsonObject get(String path, Duration timeout) throws Exception {

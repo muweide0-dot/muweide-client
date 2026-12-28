@@ -1,6 +1,6 @@
 {
   "title": "Halloween collection: Afterlife",
-  "summary": "Three pairs of animated 3D wings back from the other side - Cobweb, Bone Dragon and Wraith. In the Velo Store until November 7.",
+  "summary": "Three pairs of animated 3D wings back from the other side - Cobweb, Bone Dragon and Wraith. In the QRX_ Store until November 7.",
   "tag": "News",
   "accent": "#ff8a1f",
   "pinned": true,
@@ -39,7 +39,7 @@
     },
     {
       "type": "text",
-      "text": "Every pair has its own settings - **size**, **height**, **distance**, **spread**, **flap speed** and **flap strength** - and other Velo Client players see your wings exactly the way you set them up."
+      "text": "Every pair has its own settings - **size**, **height**, **distance**, **spread**, **flap speed** and **flap strength** - and other QRX_ Client players see your wings exactly the way you set them up."
     },
     {
       "type": "image",
@@ -49,7 +49,7 @@
     {
       "type": "callout",
       "style": "success",
-      "text": "Afterlife wings are **Velo Coins** items, from **2,600 coins**. Open the **Store** in the launcher or from the pause menu."
+      "text": "Afterlife wings are **QRX_ Coins** items, from **2,600 coins**. Open the **Store** in the launcher or from the pause menu."
     }
   ]
 }

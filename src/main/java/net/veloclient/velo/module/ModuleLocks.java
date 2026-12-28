@@ -5,7 +5,7 @@ import java.util.Map;
 import java.util.Set;
 
 /**
- * Modules a server switched off (Velo Bridge "disabled-modules"): off while playing there, can't be switched back on
+ * Modules a server switched off (QRX_ Bridge "disabled-modules"): off while playing there, can't be switched back on
  * there, and back to how they were when leaving. The reason says who did it ("Hypixel turned this off").
  */
 public final class ModuleLocks {

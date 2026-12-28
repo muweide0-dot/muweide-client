@@ -14,7 +14,7 @@ import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 *///?}
 
 /**
- * Velo Turbo: Sodium walks its whole cloned-section cache every frame just to expire old entries (3% of the render
+ * QRX_ Turbo: Sodium walks its whole cloned-section cache every frame just to expire old entries (3% of the render
  * thread at high FPS). Expiry is measured in seconds, so four times a second is plenty; the cache's size limit is
  * enforced separately when entries are added. Only with Sodium on 26.2+ (VeloMixinPlugin).
  */

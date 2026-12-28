@@ -1,6 +1,6 @@
 #version 330
 
-// Velo Shaders bloom, step 1: downsample the frame and keep what's bright (soft threshold).
+// QRX_ Shaders bloom, step 1: downsample the frame and keep what's bright (soft threshold).
 
 uniform sampler2D InSampler;
 

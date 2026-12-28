@@ -1,6 +1,6 @@
 <!-- Discord: post as separate messages, each block between the ===== lines is under 2000 characters -->
 ===== (1/2)
-# Velo Client 1.6.3 — a new launcher 🚀
+# QRX_ Client 1.6.3 — a new launcher 🚀
 The biggest update so far. It's a **required update**: open your launcher, it updates and switches to the new one by itself. Profiles, worlds, settings and account stay.
 
 **🚀 A brand-new launcher**
@@ -17,7 +17,7 @@ The biggest update so far. It's a **required update**: open your launcher, it up
 ===== (2/2)
 
 **⚡ Faster**
-- 1.21.11 runs on **Velo's own Vulkan renderer**; 26.2 and 26.3 use Vulkan on dedicated graphics cards
+- 1.21.11 runs on **QRX_'s own Vulkan renderer**; 26.2 and 26.3 use Vulkan on dedicated graphics cards
 - Particles, held items and entities are drawn on the graphics card, hidden terrain is left out
 - Faster resource pack loading
 - Your video settings are no longer overwritten at game start
@@ -26,12 +26,12 @@ The biggest update so far. It's a **required update**: open your launcher, it up
 - Inventory Size, crosshair placement indicator, Skybox Maker
 - Rebuilt Opponent Armor preview; module previews show your player again
 - Voice chat settings and a cleaner microphone
-- A subtle glow under your cursor in the Velo menu
+- A subtle glow under your cursor in the QRX_ menu
 
 **🛠️ Fixed**
 - Crash with the Natural Motion Blur mod on Vulkan
-- Velo Doctor installs missing libraries from the right project
+- QRX_ Doctor installs missing libraries from the right project
 - Doctor findings and the sign-in window no longer cut off text and buttons
 
-Update in the launcher or at https://velo-client.com ❤️
+Update in the launcher or at https://qrx.invalid ❤️
 -# Mac, fresh download: right-click the app > Open the first time.

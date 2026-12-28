@@ -21,7 +21,7 @@ import org.spongepowered.asm.mixin.injection.At;
 *///?}
 
 /**
- * Velo Turbo - mob data once per tick: the item models in a mob's hands. Drawing only reads an item render state, so the
+ * QRX_ Turbo - mob data once per tick: the item models in a mob's hands. Drawing only reads an item render state, so the
  * one built earlier in the same tick for the same stack is put into this frame's state instead of building it again.
  */
 //? if >=1.21.9 && <26.1 {

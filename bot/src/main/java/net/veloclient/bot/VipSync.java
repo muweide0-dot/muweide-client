@@ -13,11 +13,11 @@ import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
 
 /**
- * Keeps the VIP role in step with Velo+: every minute it asks the Velo server who is linked and who has an
- * active Velo+, then gives the role to members who do (however they got Velo+ - the shop, or the owner panel)
- * and takes it away from everyone who doesn't - linked members whose Velo+ ended, and (when
+ * Keeps the VIP role in step with QRX_+: every minute it asks the QRX_ server who is linked and who has an
+ * active QRX_+, then gives the role to members who do (however they got QRX_+ - the shop, or the owner panel)
+ * and takes it away from everyone who doesn't - linked members whose QRX_+ ended, and (when
  * {@code vipStrict}, the default) anyone holding the role without an active membership. Also run for one
- * member right after {@code /link}, so someone who links after getting Velo+ gets the role at once.
+ * member right after {@code /link}, so someone who links after getting QRX_+ gets the role at once.
  * Also hands out the OG role ({@code ogRoleId}) to linked members with the OG badge - only given, never taken - and
  * every 5 minutes sends the tester role's holders ({@code testerRoleId}) to the server's tester programme.
  */
@@ -97,7 +97,7 @@ final class VipSync {
 			if (config.vipStrict) {
 				for (String holder : RoleHolders.of(jda, guild.getId(), Set.of(role.getId())).keySet()) {
 					if (!plusIds.contains(holder)) {
-						guild.removeRoleFromMember(net.dv8tion.jda.api.entities.UserSnowflake.fromId(holder), role).reason("Velo+ is not active")
+						guild.removeRoleFromMember(net.dv8tion.jda.api.entities.UserSnowflake.fromId(holder), role).reason("QRX_+ is not active")
 								.queue(null, e -> System.err.println("Couldn't remove the VIP role: " + e.getMessage()));
 					}
 				}
@@ -114,7 +114,7 @@ final class VipSync {
 			Set<String> holders = RoleHolders.of(jda, guild.getId(), Set.of(role.getId())).keySet();
 			for (ServerApi.LinkInfo link : links) {
 				if (link.og() && !holders.contains(link.discordId())) {
-					guild.addRoleToMember(net.dv8tion.jda.api.entities.UserSnowflake.fromId(link.discordId()), role).reason("Velo OG (first two weeks)")
+					guild.addRoleToMember(net.dv8tion.jda.api.entities.UserSnowflake.fromId(link.discordId()), role).reason("QRX_ OG (first two weeks)")
 							.queue(null, e -> { });
 				}
 			}
@@ -124,9 +124,9 @@ final class VipSync {
 	private static void adjust(Guild guild, Member member, Role role, boolean shouldHave) {
 		boolean has = member.getRoles().contains(role);
 		if (shouldHave && !has) {
-			guild.addRoleToMember(member, role).reason("Velo+ is active").queue(null, e -> System.err.println("Couldn't give the VIP role: " + e.getMessage()));
+			guild.addRoleToMember(member, role).reason("QRX_+ is active").queue(null, e -> System.err.println("Couldn't give the VIP role: " + e.getMessage()));
 		} else if (!shouldHave && has) {
-			guild.removeRoleFromMember(member, role).reason("Velo+ is not active").queue(null, e -> System.err.println("Couldn't remove the VIP role: " + e.getMessage()));
+			guild.removeRoleFromMember(member, role).reason("QRX_+ is not active").queue(null, e -> System.err.println("Couldn't remove the VIP role: " + e.getMessage()));
 		}
 	}
 }

@@ -13,12 +13,12 @@ import net.veloclient.velo.config.ConfigManager;
 /**
  * Where F2 screenshots go. Default: the normal Minecraft folder's {@code screenshots/} (Linux {@code ~/.minecraft},
  * Windows {@code %APPDATA%\.minecraft}, macOS {@code ~/Library/Application Support/minecraft}) - the folder most players
- * know. The other choice keeps them in the Velo instance's own {@code screenshots/}. When the Minecraft folder can't be
+ * know. The other choice keeps them in the QRX_ instance's own {@code screenshots/}. When the Minecraft folder can't be
  * created or written, the instance folder is used.
  * <p>
  * The choice is shared with the launcher through {@code ~/.velo-client/config/screenshots.json}
  * ({@code {"folder": "minecraft" | "instance"}}). Only vanilla's F2 path is moved (ScreenshotFolderMixin); named shots
- * from Velo's own tools stay in the instance folder.
+ * from QRX_'s own tools stay in the instance folder.
  */
 public final class ScreenshotFolder {
 
@@ -51,7 +51,7 @@ public final class ScreenshotFolder {
 		return d;
 	}
 
-	/** True = the Minecraft folder (default), false = the Velo instance. */
+	/** True = the Minecraft folder (default), false = the QRX_ instance. */
 	public static boolean useMinecraftFolder() {
 		return !INSTANCE.equals(data().folder());
 	}

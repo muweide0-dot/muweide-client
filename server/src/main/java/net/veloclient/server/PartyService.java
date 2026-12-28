@@ -42,7 +42,7 @@ final class PartyService {
 	record LaunchCall(String server, String mcVersion, long at) {
 	}
 
-	/** {@code voiceState}: the member's Velo party voice ({@link VoiceService.StateView}), null when not in voice. */
+	/** {@code voiceState}: the member's QRX_ party voice ({@link VoiceService.StateView}), null when not in voice. */
 	record MemberView(String uuid, String name, boolean leader, boolean online, String activity, String detail, Object voiceState) {
 	}
 
@@ -161,7 +161,7 @@ final class PartyService {
 		return out;
 	}
 
-	/** Velo World co-op (ArcadeRelay): the party id of {@code uuid}, or null. */
+	/** QRX_ World co-op (ArcadeRelay): the party id of {@code uuid}, or null. */
 	synchronized String partyIdOf(String uuid) {
 		Party party = party(uuid);
 		return party == null ? null : party.id;

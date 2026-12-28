@@ -8,7 +8,7 @@ import java.util.function.Consumer;
 /**
  * The {@code velo:bridge} plugin channel: raw UTF-8 JSON both ways (exactly what a Bukkit plugin's sendPluginMessage
  * writes - no length prefix). Registering the receiver also makes Fabric announce the channel on join, which is how
- * a server can tell a player uses Velo before the hello even arrives.
+ * a server can tell a player uses QRX_ before the hello even arrives.
  */
 final class BridgeNet {
 

@@ -50,7 +50,7 @@ fn quit_soon(ui: &mut Ui) {
 pub fn repair(ui: &mut Ui) {
     let updater = crate::app::app().updater.clone();
     let summary = ui.label(
-        "Puts the current Velo mod back into every profile, clears Fabric's cache (it rebuilds itself on the next start) and downloads the current mod build again. Your worlds, settings and other mods aren't touched.\n\n\"Repair everything\" also reinstalls the launcher - it closes and starts again by itself.",
+        "Puts the current QRX_ mod back into every profile, clears Fabric's cache (it rebuilds itself on the next start) and downloads the current mod build again. Your worlds, settings and other mods aren't touched.\n\n\"Repair everything\" also reinstalls the launcher - it closes and starts again by itself.",
     );
     ui.set_wrap_text(summary, true);
     ui.set_pref_width(summary, 460.0);
@@ -67,8 +67,8 @@ pub fn repair(ui: &mut Ui) {
     let all_type = ButtonType::new("Repair everything", 'O');
     let close_type = ButtonType::new("Close", 'C');
     let dialog = Dialog {
-        title: "Repair Velo Client".into(),
-        header_text: Some("Repair Velo Client".into()),
+        title: "Repair QRX_ Client".into(),
+        header_text: Some("Repair QRX_ Client".into()),
         content: Some(body),
         buttons: vec![mods_type.clone(), all_type.clone(), close_type.clone()],
         ..Default::default()
@@ -124,13 +124,13 @@ pub fn show(ui: &mut Ui, release: Release, required: Option<String>) {
     let updater = app.updater.clone();
     let launcher = release.launcher_newer && release.installer.is_some();
     let mut header = if launcher {
-        format!("Velo Client {} is available", release.version)
+        format!("QRX_ Client {} is available", release.version)
     } else {
-        format!("New Velo Client mod build ({})", release.version)
+        format!("New QRX_ Client mod build ({})", release.version)
     };
     if !launcher && !release.launcher_newer && !updater.packaged() && velo_system::update_service::compare(&release.version, &app.env.app_version).is_gt() {
         // started from the source tree: there is no installed launcher to replace
-        header = format!("Velo Client {} is out", release.version);
+        header = format!("QRX_ Client {} is out", release.version);
     }
     let mut summary_text = if launcher {
         format!("You have {}. Updating downloads the new launcher and mod, then restarts the launcher.", app.env.app_version)
@@ -139,7 +139,7 @@ pub fn show(ui: &mut Ui, release: Release, required: Option<String>) {
         format!("Updated mod jars for {}. They're used from your next game launch - no restart needed.", versions.join(", "))
     };
     if let Some(required) = &required {
-        header = format!("Update required: Velo Client {}", release.version);
+        header = format!("Update required: QRX_ Client {}", release.version);
         let why = if required.trim().is_empty() { ".".to_string() } else { format!(" - {required}") };
         summary_text = format!("This update is needed to keep playing{why}\n{summary_text}");
     }
@@ -162,7 +162,7 @@ pub fn show(ui: &mut Ui, release: Release, required: Option<String>) {
     let update_type = ButtonType::new(if launcher { "Update & restart" } else { "Update" }, 'O');
     let later_type = ButtonType::new("Later", 'C');
     let dialog = Dialog {
-        title: "Update Velo Client".into(),
+        title: "Update QRX_ Client".into(),
         header_text: Some(header),
         content: Some(body),
         buttons: vec![update_type.clone(), later_type.clone()],

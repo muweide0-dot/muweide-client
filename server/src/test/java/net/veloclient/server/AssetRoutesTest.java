@@ -100,7 +100,7 @@ class AssetRoutesTest {
 		String texture = sha.get("textures/cosmetics/wings/phoenix.png");
 		var preview = get(texture, token);
 		assertEquals(200, preview.statusCode());
-		assertEquals("1", preview.headers().firstValue("X-Velo-Preview").orElse(null));
+		assertEquals("1", preview.headers().firstValue("X-QRX_-Preview").orElse(null));
 		assertNotEquals(texture, hash(preview.body()));
 		var image = javax.imageio.ImageIO.read(new java.io.ByteArrayInputStream(preview.body()));
 		assertTrue(image.getWidth() <= 128 && image.getHeight() <= 128, "a small still, not the art");
@@ -108,7 +108,7 @@ class AssetRoutesTest {
 		assertTrue(store.grantSystem(ME, "Me", "wings_phoenix", "test"));
 		var full = get(texture, token);
 		assertEquals(200, full.statusCode());
-		assertTrue(full.headers().firstValue("X-Velo-Preview").isEmpty());
+		assertTrue(full.headers().firstValue("X-QRX_-Preview").isEmpty());
 		assertEquals(texture, hash(full.body()));
 	}
 

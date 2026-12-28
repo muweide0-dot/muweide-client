@@ -12,7 +12,7 @@ import java.util.List;
 /**
  * Tier Tagger (2026-11-24): players' PvP tiers from the big tier lists next to their name - above their head and in the
  * tab list - as a game-mode icon and HT1..LT5 in the tier's colour. Sources: PvPTiers (what used to be MCTiers) and
- * SubTiers; the data comes through Velo's server (see {@link net.veloclient.velo.client.tiers.TierData}).
+ * SubTiers; the data comes through QRX_'s server (see {@link net.veloclient.velo.client.tiers.TierData}).
  */
 public final class TierTaggerModule extends AbstractModule implements Configurable {
 

@@ -21,7 +21,7 @@ import java.util.List;
  * (and per sub-server behind a proxy), plus villager trades and work stations. Y opens the Storage menu: search an
  * item to see every container that holds it (also inside shulker boxes and bundles) and get pointed there; items you
  * don't have show their recipe - locked recipes too - with where the ingredients are, and the shortest walk past
- * containers that together hold enough. Party Sync (opt-in) shares all of it with your Velo party.
+ * containers that together hold enough. Party Sync (opt-in) shares all of it with your QRX_ party.
  */
 public final class StorageMemoryModule extends AbstractModule implements Configurable, net.veloclient.velo.client.gui.window.ModuleShortcut {
 
@@ -47,7 +47,7 @@ public final class StorageMemoryModule extends AbstractModule implements Configu
 		return instance != null && instance.isEnabled();
 	}
 
-	/** Share storage with your Velo party and see theirs (off unless you turn it on). */
+	/** Share storage with your QRX_ party and see theirs (off unless you turn it on). */
 	public static boolean partySync() {
 		return partySync;
 	}
@@ -78,7 +78,7 @@ public final class StorageMemoryModule extends AbstractModule implements Configu
 	public List<ConfigField> configFields() {
 		return List.of(
 				KeybindConfig.field("Storage Menu Key", OPEN_KEY),
-				new ConfigField.ToggleField("Party Sync (share with your Velo party)", () -> partySync, v -> partySync = v),
+				new ConfigField.ToggleField("Party Sync (share with your QRX_ party)", () -> partySync, v -> partySync = v),
 				new ConfigField.ActionButtonField("Stop Pointing At Target", StorageHighlight::clear));
 	}
 }

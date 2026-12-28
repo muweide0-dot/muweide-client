@@ -68,7 +68,7 @@ final class MapData {
 				biomes.addAll(Files.readAllLines(f, StandardCharsets.UTF_8));
 			}
 		} catch (IOException e) {
-			VeloLegacy.LOGGER.warn("Velo: map biome list couldn't be read", e);
+			VeloLegacy.LOGGER.warn("QRX_: map biome list couldn't be read", e);
 		}
 	}
 
@@ -136,7 +136,7 @@ final class MapData {
 			ByteBuffer.wrap(bytes).asShortBuffer().get(r.biome);
 			return r;
 		} catch (IOException e) {
-			VeloLegacy.LOGGER.warn("Velo: map region {} is unreadable - kept aside", file.getFileName(), e);
+			VeloLegacy.LOGGER.warn("QRX_: map region {} is unreadable - kept aside", file.getFileName(), e);
 			try {
 				Files.move(file, file.resolveSibling(file.getFileName() + ".broken"), StandardCopyOption.REPLACE_EXISTING);
 			} catch (IOException ignored) {
@@ -165,7 +165,7 @@ final class MapData {
 			Files.move(tmp, r.file, StandardCopyOption.REPLACE_EXISTING, StandardCopyOption.ATOMIC_MOVE);
 			r.dirty = false;
 		} catch (IOException e) {
-			VeloLegacy.LOGGER.warn("Velo: map region couldn't be saved", e);
+			VeloLegacy.LOGGER.warn("QRX_: map region couldn't be saved", e);
 		}
 	}
 
@@ -181,7 +181,7 @@ final class MapData {
 				Files.write(dir.resolve("biomes.txt"), biomes, StandardCharsets.UTF_8);
 				biomesDirty = false;
 			} catch (IOException e) {
-				VeloLegacy.LOGGER.warn("Velo: map biome list couldn't be saved", e);
+				VeloLegacy.LOGGER.warn("QRX_: map biome list couldn't be saved", e);
 			}
 		}
 	}

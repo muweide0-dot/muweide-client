@@ -17,7 +17,7 @@ import java.util.concurrent.ConcurrentHashMap;
 
 /**
  * Partner rewards for playing on a partner server: LuckySMP gives its cloak and the Lucky aura to anyone who plays
- * {@link #MINUTES} minutes in a row on luckysmp.net with Velo (owner, 2026-11-06).
+ * {@link #MINUTES} minutes in a row on luckysmp.net with QRX_ (owner, 2026-11-06).
  *
  * <p>Checked here, not trusted from the client: the game reports which server it is on (friends presence) and keeps a
  * live game session with heartbeats; a stay starts when the presence first names the partner's address and counts while
@@ -104,7 +104,7 @@ final class PartnerPlayRewards {
 			return null;
 		}
 		return Map.of("minutes", MINUTES, "items", PARTNERS.get(partner),
-				"text", "Play " + MINUTES + " minutes here with Velo and get " + REWARD_TEXT.getOrDefault(partner, "a free cosmetic") + " for free");
+				"text", "Play " + MINUTES + " minutes here with QRX_ and get " + REWARD_TEXT.getOrDefault(partner, "a free cosmetic") + " for free");
 	}
 
 	/** The partner an address belongs to ("play.luckysmp.net:25565" -> "luckysmp.net"), or null. */

@@ -1,5 +1,5 @@
-//! Mirrors `Coop` and `RemoteSkins`: party co-op for Velo World, hosted by the party leader's launcher like Essential
-//! does it. Both sides only ever connect out - to the Velo relay (the one World Hosting uses), which checks that
+//! Mirrors `Coop` and `RemoteSkins`: party co-op for QRX_ World, hosted by the party leader's launcher like Essential
+//! does it. Both sides only ever connect out - to the QRX_ relay (the one World Hosting uses), which checks that
 //! everyone is in the same party and then just passes the bytes along. Messages are JSON lines.
 //!
 //! The game talks to a `CoopLink` and a `Social` (the launcher's party / account state); `TcpCoop` is the real link.
@@ -81,7 +81,7 @@ impl Social for NoSocial {
 // ------------------------------------------------------------------ the TCP link
 
 pub fn relay_host() -> String {
-    std::env::var("VELO_ARCADE_RELAY").unwrap_or_else(|_| "api.velo-client.com".into())
+    std::env::var("VELO_ARCADE_RELAY").unwrap_or_else(|_| "api.qrx.invalid".into())
 }
 
 pub fn relay_port() -> u16 {

@@ -13,7 +13,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-/** Keeps chat/hotbar/scoreboard in the vanilla font while a Velo menu (Inter) is open on top. */
+/** Keeps chat/hotbar/scoreboard in the vanilla font while a QRX_ menu (Inter) is open on top. */
 //? if <26.1 {
 @Mixin(InGameHud.class)
 //?} else if <26.2 {

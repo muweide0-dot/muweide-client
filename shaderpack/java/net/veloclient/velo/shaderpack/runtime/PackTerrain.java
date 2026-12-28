@@ -41,7 +41,7 @@ import net.veloclient.velo.shaderpack.TranslatedProgram;
  *
  * <p>What the pack's vertex program gets: camera-relative positions with the view rotation as model-view
  * ({@code chunkOffset} 0), Sodium's vertex colour, block UVs, lightmap coordinates in the 0-240 convention, the face
- * normal (written into the vertex alpha by VeloFoliageSodiumMixin), and {@code mc_Entity} for the blocks Velo
+ * normal (written into the vertex alpha by VeloFoliageSodiumMixin), and {@code mc_Entity} for the blocks QRX_
  * already marks (leaves, plants, water, lava, light sources, redstone, glass) looked up in the pack's
  * block.properties. Its clip position is turned back into Minecraft's (reversed-Z) projection at the end, so depth
  * testing against everything else still works.
@@ -152,7 +152,7 @@ final class PackTerrain implements ShaderPackTerrain.Hook {
 			}
 			renderer.prepareGeometryReads(encoder, k.program);
 			renderer.trace("terrain pass " + (k.translucent ? "translucent " : "opaque ") + k.program.name());
-			PackGpu.Desc d = PackGpu.desc(() -> "Velo shader pack terrain");
+			PackGpu.Desc d = PackGpu.desc(() -> "QRX_ shader pack terrain");
 			for (int b : k.program.drawBuffers()) {
 				d.withColorAttachment(b == 0 ? color : renderer.writeViewForGeometry(b));
 			}
@@ -346,8 +346,8 @@ final class PackTerrain implements ShaderPackTerrain.Hook {
 					: new ColorTargetState(Optional.empty(), format, ColorTargetState.WRITE_ALL));
 		}
 		int size = Math.max(16, Std140.roundUp(tp.uniformBlockSize(), 16));
-		k.ubo = new MappableRingBuffer(() -> "Velo shader pack terrain " + name, GpuBuffer.USAGE_UNIFORM | GpuBuffer.USAGE_MAP_WRITE, size);
-		k.extra = new MappableRingBuffer(() -> "Velo shader pack terrain extra " + name, GpuBuffer.USAGE_UNIFORM | GpuBuffer.USAGE_MAP_WRITE, 80);
+		k.ubo = new MappableRingBuffer(() -> "QRX_ shader pack terrain " + name, GpuBuffer.USAGE_UNIFORM | GpuBuffer.USAGE_MAP_WRITE, size);
+		k.extra = new MappableRingBuffer(() -> "QRX_ shader pack terrain extra " + name, GpuBuffer.USAGE_UNIFORM | GpuBuffer.USAGE_MAP_WRITE, 80);
 		return b.build();
 	}
 
@@ -401,7 +401,7 @@ final class PackTerrain implements ShaderPackTerrain.Hook {
 		}
 	}
 
-	/** Velo block code (vertex alpha) -> the pack's mc_Entity id, through representative block names. */
+	/** QRX_ block code (vertex alpha) -> the pack's mc_Entity id, through representative block names. */
 	private String entityTable() {
 		String[][] names = {{}, {}, {"oak_leaves", "leaves"}, {"short_grass", "grass", "tall_grass"}, {"tall_grass", "large_fern", "short_grass"},
 				{"water"}, {"lava"}, {"torch", "glowstone", "lantern"}, {"redstone_wire"}, {"glass"}};

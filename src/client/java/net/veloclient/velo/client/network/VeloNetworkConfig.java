@@ -3,8 +3,8 @@ package net.veloclient.velo.client.network;
 import net.veloclient.velo.config.ConfigManager;
 
 /**
- * Which Velo Client server (see {@code /server}) this client talks to for
- * cross-player badge/cape sync. Defaults to Velo Client's own official
+ * Which QRX_ Client server (see {@code /server}) this client talks to for
+ * cross-player badge/cape sync. Defaults to QRX_ Client's own official
  * server ({@link #DEFAULT_SERVER_URL}) so this works out of the box with no
  * setup step - overridable by hand-editing {@code network.json} (design
  * spec section 8's convention, same as {@code cosmetics-cape.json} etc.) for
@@ -14,7 +14,7 @@ import net.veloclient.velo.config.ConfigManager;
 public record VeloNetworkConfig(String serverUrl) {
 
 	private static final String MODULE_ID = "network";
-	public static final String DEFAULT_SERVER_URL = "https://api.velo-client.com";
+	public static final String DEFAULT_SERVER_URL = "https://api.qrx.invalid";
 	/** Where the official server used to live - a {@code network.json} still naming it follows the move. */
 	private static final java.util.Set<String> LEGACY_SERVER_URLS = java.util.Set.of("https://client.asteriasmp.net", "http://client.asteriasmp.net");
 

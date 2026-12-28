@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Turns a Blockbench model of a pair of wings (.bbmodel, "Generic Model") into Velo Client's wing assets.
+"""Turns a Blockbench model of a pair of wings (.bbmodel, "Generic Model") into QRX_ Client's wing assets.
 
     python3 tools/cosmetics/blockwings/bb2vmesh.py tools/cosmetics/blockwings/models/<id>.bbmodel [more.bbmodel ...]
 

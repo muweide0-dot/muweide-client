@@ -87,12 +87,12 @@ public final class PetsModule extends AbstractModule implements Configurable, Pe
 	private double sleepAfter = 45;
 	/** Shown in first person too, at its normal spot (renamed from hideFirstPerson so everyone gets the new default). */
 	private boolean showInFirstPerson = true;
-	/** Other Velo players' pets around you (from the online list). */
+	/** Other QRX_ players' pets around you (from the online list). */
 	private boolean showOthers = true;
-	/** Wild pets a Velo Bridge server lets roam its world. */
+	/** Wild pets a QRX_ Bridge server lets roam its world. */
 	private boolean showWild = true;
 
-	/** Velo Bridge "wild_pets" (null clears them). */
+	/** QRX_ Bridge "wild_pets" (null clears them). */
 	public static void setWildPets(com.google.gson.JsonObject message) {
 		if (message == null) {
 			WildPets.clear();
@@ -102,7 +102,7 @@ public final class PetsModule extends AbstractModule implements Configurable, Pe
 	}
 	/** Other players' pets: uuid -> pet id (online list) and uuid -> its brain (only for players drawn this frame). */
 	private static volatile Map<String, String> remotePets = Map.of();
-	/** NPCs a Velo Bridge server gave a pet (dashless uuid -> pet id). */
+	/** NPCs a QRX_ Bridge server gave a pet (dashless uuid -> pet id). */
 	private static volatile Map<String, String> npcPets = Map.of();
 
 	public static void setNpcPets(Map<String, String> pets) {
@@ -254,7 +254,7 @@ public final class PetsModule extends AbstractModule implements Configurable, Pe
 		return m == null ? null : m.brain;
 	}
 
-	/** Everything to draw this frame: your pet, then other Velo players' pets near you. Render thread. */
+	/** Everything to draw this frame: your pet, then other QRX_ players' pets near you. Render thread. */
 	static List<Frame> frames() {
 		List<Frame> out = new java.util.ArrayList<>();
 		Frame own = frame();   // still updated while hidden, so it's in the right place when it comes back

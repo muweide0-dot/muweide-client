@@ -7,7 +7,7 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * The short "good for" tag on each module card in the Velo menu ("PvP", "Survival", "Bed Wars"...) and the groups an
+ * The short "good for" tag on each module card in the QRX_ menu ("PvP", "Survival", "Bed Wars"...) and the groups an
  * add-on's modules are shown in - the add-on registers those itself ({@link #registerAddonGroups}).
  */
 public final class ModuleTags {

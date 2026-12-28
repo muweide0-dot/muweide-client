@@ -1,4 +1,4 @@
-Velo Client emote music
+QRX_ Client emote music
 
 The dance emotes play excerpts of these tracks by Kevin MacLeod (incompetech.com),
 licensed under Creative Commons: By Attribution 4.0
@@ -21,4 +21,4 @@ https://creativecommons.org/licenses/by/4.0/
   Desert of Lost Souls            - Hero Jump
 
 The excerpts are cut to loop on the beat; the music itself is unchanged.
-All other emote sounds are synthesised for Velo Client (tools/cosmetics/emotes/make_sounds.py).
+All other emote sounds are synthesised for QRX_ Client (tools/cosmetics/emotes/make_sounds.py).

@@ -150,7 +150,7 @@ impl InstantPlay {
             return Some(format!("Minecraft {} can't run as a waiting game", version.id));
         }
         // A VulkanMod jar the player put in replaces the window code the hidden window hooks into: the game would open its
-        // window right away. Vulkan itself is fine - Velo's own renderer (1.21.11) and the game's (26.2+) build the window
+        // window right away. Vulkan itself is fine - QRX_'s own renderer (1.21.11) and the game's (26.2+) build the window
         // hidden. A VulkanMod jar this launcher installed earlier doesn't count: it goes when the game starts.
         let id = instance.id.as_deref().unwrap_or("");
         self.has_vulkan_mod_jar(id).then(|| "it runs VulkanMod, whose window can't be hidden".to_string())

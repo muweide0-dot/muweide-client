@@ -12,7 +12,7 @@ import java.util.HashMap;
 import java.util.Map;
 
 /**
- * HTTP surface of the Velo Coins economy ({@link StoreService}):
+ * HTTP surface of the QRX_ Coins economy ({@link StoreService}):
  * <ul>
  * <li>{@code GET /v1/store/catalog} (public) - prices, coin packs, what's enabled</li>
  * <li>{@code GET /v1/store/wallet}, {@code POST /v1/store/buy}, {@code POST /v1/store/welcome-gift}, {@code POST /v1/store/checkout},
@@ -205,7 +205,7 @@ final class StoreRoutes {
 		server.createContext("/v1/rewards/ad/status", ex -> VeloServerApp.handle(ex, "GET", e -> {
 			var view = store.adStatus(query(e).get("t"));
 			if (view == null) {
-				JsonHttp.writeError(e, 404, "Expired - start again from Velo Client");
+				JsonHttp.writeError(e, 404, "Expired - start again from QRX_ Client");
 				return;
 			}
 			JsonHttp.writeJson(e, 200, Map.of("adsWatched", view.adsWatched(), "adsPerDay", view.adsPerDay(),
@@ -256,7 +256,7 @@ final class StoreRoutes {
 			String token = JsonHttp.bearerToken(ex);
 			SessionRegistry.Session session = registry.session(token);
 			if (session == null && path.startsWith("/v1/admin/")) {
-				// The owner panel (panel.velo-client.com) has no Minecraft session: it acts as the first owner with the admin token.
+				// The owner panel (panel.qrx.invalid) has no Minecraft session: it acts as the first owner with the admin token.
 				session = panelSession(ex);
 			}
 			if (session == null) {
@@ -278,7 +278,7 @@ final class StoreRoutes {
 	}
 
 	static SessionRegistry.Session panelSession(HttpExchange exchange) {
-		String header = exchange.getRequestHeaders().getFirst("X-Velo-Admin-Token");
+		String header = exchange.getRequestHeaders().getFirst("X-QRX_-Admin-Token");
 		if (ADMIN_TOKEN == null || header == null || panelOwner == null || !java.security.MessageDigest.isEqual(
 				ADMIN_TOKEN.getBytes(StandardCharsets.UTF_8), header.getBytes(StandardCharsets.UTF_8))) {
 			return null;
@@ -321,27 +321,27 @@ final class StoreRoutes {
 
 	private static void html(HttpExchange exchange, String title, String message) throws java.io.IOException {
 		String page = "<!doctype html><html><head><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'>"
-				+ "<title>" + escape(title) + " - Velo Client</title>" + PAGE_STYLE + "</head><body><div class=card><div class=coin>V</div><h1>"
+				+ "<title>" + escape(title) + " - QRX_ Client</title>" + PAGE_STYLE + "</head><body><div class=card><div class=coin>V</div><h1>"
 				+ escape(title) + "</h1><p>" + escape(message) + "</p></div></body></html>";
 		JsonHttp.writeBytes(exchange, 200, "text/html; charset=utf-8", page.getBytes(StandardCharsets.UTF_8), "no-store");
 	}
 
 	/**
 	 * The thank-you page Tebex sends the buyer to: confetti, their head, the coins counting up - and a live status that
-	 * turns green once the coins are really in their wallet (it asks every 2 s until the webhook has landed). Velo+ gets
+	 * turns green once the coins are really in their wallet (it asks every 2 s until the webhook has landed). QRX_+ gets
 	 * its own welcome.
 	 */
 	private static void thanksPage(HttpExchange exchange, boolean plus, StoreService.OrderSummary order, String orderId) throws java.io.IOException {
 		String head = order == null ? "" : "<img class=head src='/v1/skins/" + escape(order.uuid()) + "/head.png' alt=''>";
-		String title = plus ? "Welcome to Velo+" : "Thanks for your purchase!";
-		String amount = plus ? "<div class=plus>VELO<b>+</b></div>"
+		String title = plus ? "Welcome to QRX_+" : "Thanks for your purchase!";
+		String amount = plus ? "<div class=plus>QRX_<b>+</b></div>"
 				: order == null ? "<div class=coin>V</div>" : "<div class=amount><span class=coin>V</span><span id=n>" + String.format(java.util.Locale.ROOT, "%,d", order.coins())
-						+ "</span></div><div class=unit>Velo Coins</div>";
+						+ "</span></div><div class=unit>QRX_ Coins</div>";
 		String sub = plus ? "World Hosting, Cloud Sync, Clips Pro, Name Styles, your own Home background and monthly coins - all switched on."
-				: "Your coins are on their way to your Velo account.";
+				: "Your coins are on their way to your QRX_ account.";
 		String page = """
 				<!doctype html><html><head><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'>
-				<title>%s - Velo Client</title><style>
+				<title>%s - QRX_ Client</title><style>
 				:root{color-scheme:dark}*{box-sizing:border-box}
 				body{margin:0;min-height:100vh;display:grid;place-items:center;overflow:hidden;font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;
 				color:#f4f2f8;background:radial-gradient(1200px 600px at 50%% -10%%,#5c1414 0%%,#1a0a0a 45%%,#070505 100%%)}
@@ -369,23 +369,23 @@ final class StoreRoutes {
 				@keyframes pulse{to{opacity:.35}}
 				.close{margin-top:18px;font-size:13px;color:#8a8398}
 				</style></head><body data-order="%s" data-coins="%d"><canvas id=c></canvas><div class=card>
-				<div class=logo>VELO CLIENT</div>%s<h1>%s</h1><p class=sub>%s</p>%s
+				<div class=logo>QRX_ CLIENT</div>%s<h1>%s</h1><p class=sub>%s</p>%s
 				<div><div class="status%s" id=st><span class=dot></span><span id=stt>%s</span></div></div>
-				<div class=close>You can close this tab - Velo Client updates by itself.</div></div>
+				<div class=close>You can close this tab - QRX_ Client updates by itself.</div></div>
 				<script src="/store/done.js" defer></script></body></html>
 				""".formatted(escape(title), orderId == null || plus ? "" : escape(orderId), order == null ? 0 : order.coins(), head, escape(title), escape(sub), amount,
 				plus || order != null && "paid".equals(order.status()) ? " ok" : "",
-				plus ? "Velo+ is active on your account" : order != null && "paid".equals(order.status()) ? "In your wallet - enjoy!" : "Confirming your payment...");
+				plus ? "QRX_+ is active on your account" : order != null && "paid".equals(order.status()) ? "In your wallet - enjoy!" : "Confirming your payment...");
 		JsonHttp.writeBytes(exchange, 200, "text/html; charset=utf-8", page.getBytes(StandardCharsets.UTF_8), "no-store");
 	}
 
 	/**
-	 * The thank-you page's script, served as a file: velo-client.com's Content-Security-Policy blocks inline scripts
+	 * The thank-you page's script, served as a file: qrx.invalid's Content-Security-Policy blocks inline scripts
 	 * (an inline one left the page at "0 coins - Confirming your payment..." for good).
 	 */
 	private static final String THANKS_JS = """
 				const ORDER=document.body.dataset.order||null, COINS=+document.body.dataset.coins||0;
-				// Confetti: Velo red, white and gold, two bursts from the bottom corners, then a gentle rain.
+				// Confetti: QRX_ red, white and gold, two bursts from the bottom corners, then a gentle rain.
 				const c=document.getElementById('c'),x=c.getContext('2d');let W,H;const P=[];
 				const size=()=>{W=c.width=innerWidth*devicePixelRatio;H=c.height=innerHeight*devicePixelRatio};size();addEventListener('resize',size);
 				const cols=['#ff3b3b','#ff7a3d','#ffffff','#f4b82e','#ffe38a','#ff5a8a'];
@@ -408,19 +408,19 @@ final class StoreRoutes {
 				if(r.ok){const j=await r.json();if(j.status==='paid'){done();return}}}catch(e){}setTimeout(poll,2000)};poll()}
 				""";
 
-	/** The rewarded-ad page: ayeT-Studios' video player in a Velo-styled card; the reward is credited by ayeT's signed callback. */
+	/** The rewarded-ad page: ayeT-Studios' video player in a QRX_-styled card; the reward is credited by ayeT's signed callback. */
 	private static void adPage(HttpExchange exchange, StoreService store, String token) throws java.io.IOException {
 		String uuid = store.adsEnabled() ? store.adTokenUuid(token) : null;
 		if (uuid == null) {
-			html(exchange, "Link expired", "Start a new ad from the Velo Client launcher or the in-game Velo Coins screen.");
+			html(exchange, "Link expired", "Start a new ad from the QRX_ Client launcher or the in-game QRX_ Coins screen.");
 			return;
 		}
 		StoreService.AdConfig ads = store.adConfig();
 		String page = """
 				<!doctype html><html><head><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'>
-				<title>Watch an ad - Velo Client</title>%s
+				<title>Watch an ad - QRX_ Client</title>%s
 				<script src="https://cdn.ayet.io/offerwall/js/ayetvideosdk.min.js"></script></head><body>
-				<div class=card><div class=coin>V</div><h1>Earn free Velo Coins</h1>
+				<div class=card><div class=coin>V</div><h1>Earn free QRX_ Coins</h1>
 				<p id=msg>Watch a short video to get <b id=coins>?</b> coins.</p>
 				<button id=watch disabled>Loading ad...</button><div class=muted id=count></div></div>
 				<div id=player></div>
@@ -428,7 +428,7 @@ final class StoreRoutes {
 				const T=%s, PLACEMENT=%s, SLOT=%s, UID=%s;
 				const btn=document.getElementById('watch'), msg=document.getElementById('msg'), count=document.getElementById('count');
 				let left=0, ready=false;
-				async function refresh(){try{const r=await fetch('/v1/rewards/ad/status?t='+T);if(!r.ok){msg.textContent='This link expired - start again from Velo Client.';btn.disabled=true;return}
+				async function refresh(){try{const r=await fetch('/v1/rewards/ad/status?t='+T);if(!r.ok){msg.textContent='This link expired - start again from QRX_ Client.';btn.disabled=true;return}
 				const s=await r.json();left=s.adsPerDay-s.adsWatched;document.getElementById('coins').textContent=s.adCoins;
 				count.textContent=s.adsWatched+' of '+s.adsPerDay+' watched today - balance '+s.balance+' coins';
 				if(left<=0){btn.disabled=true;btn.textContent='All done for today';msg.textContent='That was the last one for today - come back tomorrow!'}}catch(e){}}

@@ -16,7 +16,7 @@ import org.spongepowered.asm.mixin.MixinEnvironment;
 import org.spongepowered.asm.mixin.Mixins;
 
 /**
- * Essential on Velo's Vulkan renderer. Its OpenGL calls are stood in for ({@link EssentialPatch}), which only fits the
+ * Essential on QRX_'s Vulkan renderer. Its OpenGL calls are stood in for ({@link EssentialPatch}), which only fits the
  * exact build that was read: Essential updates itself, so anything else keeps the game on OpenGL. Plain Java: it runs
  * before Minecraft does.
  */
@@ -63,7 +63,7 @@ public final class EssentialSupport {
 		} catch (ReflectiveOperationException | RuntimeException e) {
 			// without the patches Essential's first draw ends the game: say so, and stay on OpenGL from the next start on
 			LoggerFactory.getLogger("velo-vulkan").error("Couldn't add the Essential patches", e);
-			throw new IllegalStateException("Velo's Vulkan can't run Essential here", e);
+			throw new IllegalStateException("QRX_'s Vulkan can't run Essential here", e);
 		}
 	}
 
@@ -95,11 +95,11 @@ public final class EssentialSupport {
 			ZipEntry meta = zip.getEntry("fabric.mod.json");
 			if (meta == null || !Pattern.compile("\"version\"\\s*:\\s*\"" + Pattern.quote(VERSION) + "\"")
 					.matcher(new String(zip.getInputStream(meta).readAllBytes(), StandardCharsets.UTF_8)).find()) {
-				return "is a version that hasn't been checked with Velo's Vulkan (" + VERSION + " has)";
+				return "is a version that hasn't been checked with QRX_'s Vulkan (" + VERSION + " has)";
 			}
 			for (String library : LIBRARIES) {
 				if (zip.getEntry(library) == null) {
-					return "has libraries that haven't been checked with Velo's Vulkan";
+					return "has libraries that haven't been checked with QRX_'s Vulkan";
 				}
 			}
 		} catch (IOException e) {

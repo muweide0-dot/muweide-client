@@ -8,7 +8,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * A right-click menu for any Velo window (2026-11, like the launcher): one click does the obvious thing, everything else
+ * A right-click menu for any QRX_ window (2026-11, like the launcher): one click does the obvious thing, everything else
  * (edit, delete, customise, the Store) lives here. Open with {@link #open}; {@link net.veloclient.velo.client.gui.window.VeloWindow}
  * draws it on top and gives it every click first. A click outside or Escape closes it.
  */

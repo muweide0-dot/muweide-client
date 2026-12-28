@@ -13,9 +13,9 @@ import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
 
 /**
- * Velo staff come from Discord roles: every 5 minutes (and right after {@code /setup staff-role}, and when a
- * member's roles change or they leave) the bot sends the Velo server who holds a staff role and at which level
- * (helper, mod, admin). The server then gives them the Velo Staff cape and Velo+, unlocks the staff tools in
+ * QRX_ staff come from Discord roles: every 5 minutes (and right after {@code /setup staff-role}, and when a
+ * member's roles change or they leave) the bot sends the QRX_ server who holds a staff role and at which level
+ * (helper, mod, admin). The server then gives them the QRX_ Staff cape and QRX_+, unlocks the staff tools in
  * the client for mods and admins, and takes it all back when the role goes.
  * Only linked members count - the server maps Discord ids to Minecraft accounts.
  */
@@ -103,7 +103,7 @@ final class StaffSync {
 		syncPlusRoles();
 	}
 
-	/** Partners and creators (their Discord roles) get Velo+ for as long as they have the role. */
+	/** Partners and creators (their Discord roles) get QRX_+ for as long as they have the role. */
 	private void syncPlusRoles() throws Exception {
 		Map<String, String> roles = new LinkedHashMap<>();
 		for (Guild guild : HomeGuild.guilds(jda)) {
@@ -116,7 +116,7 @@ final class StaffSync {
 		}
 		var answer = server.syncPlusRoles(roles);
 		if (answer.has("added") && (answer.get("added").getAsInt() > 0 || answer.get("removed").getAsInt() > 0)) {
-			System.out.println("Velo+ roles sync: " + answer);
+			System.out.println("QRX_+ roles sync: " + answer);
 		}
 	}
 }

@@ -19,7 +19,7 @@ import java.util.List;
 import java.util.Locale;
 
 /**
- * Velo's Advancements screen, shown instead of vanilla's. Left: every tab with its progress, plus
+ * QRX_'s Advancements screen, shown instead of vanilla's. Left: every tab with its progress, plus
  * your overall total. Middle: the tab's tree (drag to pan, scroll to zoom) or a plain list, with
  * search and done / to-do filters. Right: the selected advancement - what it asks for, progress,
  * and which criteria are still missing.

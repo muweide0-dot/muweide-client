@@ -560,7 +560,7 @@ public class SystemGate {
 			if (Files.exists(file)) {
 				for (String line : Files.readAllLines(file)) {
 					line = line.replaceFirst("^\\[\\d\\d:\\d\\d:\\d\\d\\.\\d{3}\\] ", "");
-					lines.add(line.startsWith("==== Velo Client Launcher") ? "BANNER" : line);
+					lines.add(line.startsWith("==== QRX_ Client Launcher") ? "BANNER" : line);
 				}
 			}
 			out.add(name, lines);

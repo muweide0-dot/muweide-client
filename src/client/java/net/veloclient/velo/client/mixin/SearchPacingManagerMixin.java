@@ -7,7 +7,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-/** Velo Turbo - fewer chunk searches ({@code ChunkSearchPacing}). Sodium up to 0.8 only (VeloMixinPlugin). */
+/** QRX_ Turbo - fewer chunk searches ({@code ChunkSearchPacing}). Sodium up to 0.8 only (VeloMixinPlugin). */
 @Mixin(targets = "net.caffeinemc.mods.sodium.client.render.chunk.RenderSectionManager", remap = false)
 public abstract class SearchPacingManagerMixin {
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Makes the small "card" art of every animated cloak on a running Velo server and uploads it as the item's `card` file.
+"""Makes the small "card" art of every animated cloak on a running QRX_ server and uploads it as the item's `card` file.
 
 The full cloak GIFs are 2048 x 1024 with 40 frames (~8 MB each, ~335 MB once decoded): Store and Locker grids on the
 website, in the launcher and in the game showed those full files at card size, which made every cloak page crawl.
@@ -53,7 +53,7 @@ def main():
     base, token = env("VELO_SERVER_URL"), env("VELO_ADMIN_TOKEN")
     force = "--force" in sys.argv
     wanted = {a for a in sys.argv[1:] if not a.startswith("--")}
-    request = urllib.request.Request(base.rstrip("/") + "/v1/admin/cosmetics", headers={"X-Velo-Admin-Token": token})
+    request = urllib.request.Request(base.rstrip("/") + "/v1/admin/cosmetics", headers={"X-QRX_-Admin-Token": token})
     with urllib.request.urlopen(request, timeout=60) as response:
         items = json.loads(response.read())["items"]
     done = skipped = 0

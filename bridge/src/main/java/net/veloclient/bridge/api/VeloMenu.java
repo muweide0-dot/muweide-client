@@ -9,7 +9,7 @@ import java.util.Map;
 import java.util.function.Consumer;
 
 /**
- * A menu that Velo players see as a native Velo window (buttons, lists, text fields, toggles, sliders) and everyone
+ * A menu that QRX_ players see as a native QRX_ window (buttons, lists, text fields, toggles, sliders) and everyone
  * else as a chest menu with the same buttons. Build it, then {@link VeloBridge#openMenu(Player, VeloMenu)}.
  *
  * <pre>{@code

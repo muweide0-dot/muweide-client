@@ -16,7 +16,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Report someone's messages (friends chat or party chat) to the Velo Client team: what it is, an optional note, and - only if you
+ * Report someone's messages (friends chat or party chat) to the QRX_ Client team: what it is, an optional note, and - only if you
  * tick it - the recent messages of that chat so staff can see what happened.
  */
 public final class ReportScreen extends VeloWindow {
@@ -83,7 +83,7 @@ public final class ReportScreen extends VeloWindow {
 		int y = contentY();
 		int width = contentWidth();
 		if (sent) {
-			context.drawTextWithShadow(this.textRenderer, "Thanks - the Velo Client team will look at it.", x, y + 10, ThemeManager.active().text());
+			context.drawTextWithShadow(this.textRenderer, "Thanks - the QRX_ Client team will look at it.", x, y + 10, ThemeManager.active().text());
 			for (String line : VeloUi.wrap("You can also block " + chosenName + " so they can't message you any more.", width)) {
 				y += 12;
 				context.drawTextWithShadow(this.textRenderer, line, x, y + 12, VeloUi.muted());

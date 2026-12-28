@@ -3,7 +3,7 @@ package net.veloclient.velo.client.mixin;
 import org.spongepowered.asm.mixin.Mixin;
 
 /**
- * Velo Shaders on 26.3: runs the Sodium shadow pass ({@link net.veloclient.velo.client.modules.rendering.VeloShadowPassHook})
+ * QRX_ Shaders on 26.3: runs the Sodium shadow pass ({@link net.veloclient.velo.client.modules.rendering.VeloShadowPassHook})
  * right before the level's frame graph executes - Sodium has prepared the camera's batches by then, and the terrain
  * pass (which 26.3 opens itself) isn't open yet. 26.2 runs it from Sodium's renderLayer instead.
  */
@@ -37,6 +37,6 @@ public abstract class VeloShadowTriggerMixin {
 *///?} else {
 @Mixin(targets = "net.minecraft.client.Minecraft")
 public abstract class VeloShadowTriggerMixin {
-	// Velo Shaders: 26.3 only - 26.2 draws the shadow map from Sodium's renderLayer (VeloShadowSodiumMixin).
+	// QRX_ Shaders: 26.3 only - 26.2 draws the shadow map from Sodium's renderLayer (VeloShadowSodiumMixin).
 }
 //?}

@@ -29,7 +29,7 @@ import java.util.function.Consumer;
 
 /**
  * Every World Note the client knows: your private ones (in {@code config/world-notes.json}, never uploaded) and the
- * shared ones you can see on the server you're on (fetched from the Velo server, refreshed when someone changes one).
+ * shared ones you can see on the server you're on (fetched from the QRX_ server, refreshed when someone changes one).
  * All changes to shared notes go through here; callbacks run on the game thread.
  */
 public final class NoteStore {
@@ -47,7 +47,7 @@ public final class NoteStore {
 
 	private static Local local;
 	private static final Map<String, Note> SHARED = new LinkedHashMap<>();
-	/** Server-wide notes from a Velo Bridge server (they live on that server; it sends the ones in your world). */
+	/** Server-wide notes from a QRX_ Bridge server (they live on that server; it sends the ones in your world). */
 	private static final Map<String, Note> SERVER = new LinkedHashMap<>();
 	private static JsonObject serverPolicy;
 	private static final Map<String, Consumer<JsonObject>> BRIDGE_WAITING = new java.util.HashMap<>();
@@ -197,7 +197,7 @@ public final class NoteStore {
 		return shared != null ? shared : SERVER.get(id);
 	}
 
-	// ---- Server-wide notes (Velo Bridge) ----
+	// ---- Server-wide notes (QRX_ Bridge) ----
 
 	/** The server you're on lets you pin notes for everyone here. */
 	public static boolean serverNotesHere() {
@@ -209,7 +209,7 @@ public final class NoteStore {
 		return note != null && "server".equals(note.share) && !note.local;
 	}
 
-	/** Messages from the Velo Bridge plugin (game thread). */
+	/** Messages from the QRX_ Bridge plugin (game thread). */
 	public static void onBridge(String type, JsonObject m) {
 		switch (type) {
 			case "server_notes" -> {
@@ -426,7 +426,7 @@ public final class NoteStore {
 			return;
 		}
 		if (!canShareHere()) {
-			error.accept("Shared notes need a multiplayer server and your Velo account");
+			error.accept("Shared notes need a multiplayer server and your QRX_ account");
 			return;
 		}
 		boolean creating = draft.id == null || draft.id.startsWith("local-");
@@ -805,7 +805,7 @@ public final class NoteStore {
 		SocialClient.apiPost(path, body).whenComplete((json, throwable) -> MinecraftClient.getInstance().execute(() -> {
 			if (throwable != null) {
 				Throwable cause = throwable.getCause() != null ? throwable.getCause() : throwable;
-				error.accept(cause.getMessage() == null ? "Couldn't reach the Velo server" : cause.getMessage());
+				error.accept(cause.getMessage() == null ? "Couldn't reach the QRX_ server" : cause.getMessage());
 			} else {
 				ok.accept(json);
 			}

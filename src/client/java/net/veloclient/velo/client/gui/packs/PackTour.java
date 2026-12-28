@@ -18,9 +18,9 @@ public final class PackTour {
 	}
 
 	private static Path pack() throws Exception {
-		Path dir = PackBridge.packDir().resolve("Velo Tour Pack");
+		Path dir = PackBridge.packDir().resolve("QRX_ Tour Pack");
 		if (!Files.exists(dir)) {
-			VeloPacksScreen.createPack(dir, "Made in the Velo pack editor");
+			VeloPacksScreen.createPack(dir, "Made in the QRX_ pack editor");
 		}
 		for (String key : new String[] {"minecraft:textures/block/oak_log.png", "minecraft:textures/item/diamond_sword.png",
 				"minecraft:textures/entity/creeper/creeper.png", "minecraft:textures/block/sea_lantern.png"}) {
@@ -52,7 +52,7 @@ public final class PackTour {
 
 	public static void openBrowser(MinecraftClient client, boolean game) {
 		try {
-			browser = new PackBrowserScreen(packs, pack(), "file/Velo Tour Pack", "Velo Tour Pack");
+			browser = new PackBrowserScreen(packs, pack(), "file/QRX_ Tour Pack", "QRX_ Tour Pack");
 		} catch (Exception e) {
 			throw new RuntimeException(e);
 		}
@@ -72,7 +72,7 @@ public final class PackTour {
 		} catch (Exception e) {
 			throw new RuntimeException(e);
 		}
-		sound = new SoundEditorScreen(browser, PackBridge.packDir().resolve("Velo Tour Pack"), eventId);
+		sound = new SoundEditorScreen(browser, PackBridge.packDir().resolve("QRX_ Tour Pack"), eventId);
 		client.setScreen(sound);
 	}
 
@@ -129,7 +129,7 @@ public final class PackTour {
 
 	/** Starts from an empty tour pack (earlier runs leave their edits in it). */
 	public static void resetPack() {
-		Path dir = PackBridge.packDir().resolve("Velo Tour Pack");
+		Path dir = PackBridge.packDir().resolve("QRX_ Tour Pack");
 		try (var walk = Files.walk(dir)) {
 			for (Path p : walk.sorted(java.util.Comparator.reverseOrder()).toList()) {
 				Files.delete(p);
@@ -144,7 +144,7 @@ public final class PackTour {
 	/** Removes a copied file from the pack again (e.g. a shader only opened for show). */
 	public static void removeFile(String key) {
 		try {
-			Files.deleteIfExists(PackContents.file(PackBridge.packDir().resolve("Velo Tour Pack"), key));
+			Files.deleteIfExists(PackContents.file(PackBridge.packDir().resolve("QRX_ Tour Pack"), key));
 		} catch (Exception e) {
 			throw new RuntimeException(e);
 		}

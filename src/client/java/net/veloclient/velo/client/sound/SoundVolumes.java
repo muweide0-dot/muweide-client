@@ -76,7 +76,7 @@ public final class SoundVolumes {
 
 	public static void tourLog(String id, float volume, float factor) {
 		if (factor != 1f && TOUR_LOGGED.add(id)) {
-			System.out.println("[Velo tour] sound volume hook: " + id + " volume " + volume + " x " + factor);
+			System.out.println("[QRX_ tour] sound volume hook: " + id + " volume " + volume + " x " + factor);
 		}
 	}
 

@@ -1,5 +1,5 @@
 """
-"Drift" - the Velo title-screen panorama in space (2026-11-25), rendered in Blender (Cycles, path traced).
+"Drift" - the QRX_ title-screen panorama in space (2026-11-25), rendered in Blender (Cycles, path traced).
 
 A Minecraft astronaut floats weightless in front of you; a second player sits on a floating island and
 watches the planets: the Overworld (oceans, continents, ice caps, block clouds), a red desert planet with a ring of
@@ -812,7 +812,7 @@ def build_space(mats):
 
 
 def neon_cape(fighter):
-	"""Swaps the fighter's made-up voxel cape for the real Velo Neon cloak (outer face from the store art, the
+	"""Swaps the fighter's made-up voxel cape for the real QRX_ Neon cloak (outer face from the store art, the
 	brightest frame of its pulse; velo_neon_cape.png is cut from server/cosmetics-seed/capes/velo_neon.gif)."""
 	old = fighter.cape
 	old.hide_render = True

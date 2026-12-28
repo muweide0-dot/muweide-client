@@ -14,7 +14,7 @@ import org.spongepowered.asm.mixin.injection.At;
 *///?}
 
 /**
- * Velo Turbo: a stable name tag object. Every frame vanilla builds each player's name tag anew (team prefix/suffix,
+ * QRX_ Turbo: a stable name tag object. Every frame vanilla builds each player's name tag anew (team prefix/suffix,
  * copy, hover style) - a new component object each time, so its laid-out text (FontPrepareMemo) and its cached visual
  * order were thrown away and rebuilt for every name tag, every frame (LuckySMP spawn, ~55 players: ~3% of the frame).
  * When the new name is equal in content, style and parts to last frame's, last frame's object is handed on instead - so

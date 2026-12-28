@@ -11,8 +11,8 @@ import java.util.concurrent.Executors;
 import java.util.concurrent.TimeUnit;
 
 /**
- * The Velo Client community server: the small piece of shared state that
- * lets players running Velo Client see the badge next to *each other's*
+ * The QRX_ Client community server: the small piece of shared state that
+ * lets players running QRX_ Client see the badge next to *each other's*
  * names (not just their own, which is purely local - see
  * {@code VeloBadge}'s doc) and each other's equipped cosmetic cape, since
  * neither of those can work across players without something they all talk
@@ -175,7 +175,7 @@ public final class VeloServerApp {
 		PartyService parties = new PartyService(social);
 		PartyRoutes.register(server, registry, social, parties);
 		// Party voice: encrypted Opus over UDP (VELO_VOICE_PORT, default 25600/udp), keys exchanged over this HTTPS API.
-		VoiceService voice = new VoiceService(social, parties, staff, dataDir, envOr("VELO_VOICE_HOST", envOr("VELO_RELAY_HOST", "api.velo-client.com")),
+		VoiceService voice = new VoiceService(social, parties, staff, dataDir, envOr("VELO_VOICE_HOST", envOr("VELO_RELAY_HOST", "api.qrx.invalid")),
 				Integer.parseInt(envOr("VELO_VOICE_PORT", "25600")));
 		VoiceRoutes.register(server, registry, social, voice);
 		try {
@@ -190,7 +190,7 @@ public final class VeloServerApp {
 		WebRoutes.register(server, registry, social, new SkinService(dataDir));
 		CosmeticsRoutes.register(server, registry, store, cosmetics, adminToken);
 		AssetRoutes.register(server, registry, store, staff, cosmetics);
-		// Discord: linking (unlocks the Velo Neon cape) and announcements through channel webhooks.
+		// Discord: linking (unlocks the QRX_ Neon cape) and announcements through channel webhooks.
 		DiscordLinks discordLinks = new DiscordLinks(dataDir, store);
 		partnerRewards = new PartnerPlayRewards(dataDir, store);
 		DiscordRoutes.register(server, registry, store, discordLinks, envOr("VELO_DISCORD_INVITE", null), adminToken);
@@ -209,11 +209,11 @@ public final class VeloServerApp {
 				announcer.plus(uuid, username);
 			}
 		});
-		// Velo+: memberships in memory, monthly coins hourly, signed tokens + addon jars for members.
+		// QRX_+: memberships in memory, monthly coins hourly, signed tokens + addon jars for members.
 		store.loadPlus();
 		store.loadAddonAccess();
 		RolePlus rolePlus = new RolePlus(dataDir);
-		// staff and partner/creator role holders count as Velo+ while they have the role
+		// staff and partner/creator role holders count as QRX_+ while they have the role
 		store.setStaffLookup(uuid -> staff.isStaff(uuid) || rolePlus.has(uuid));
 		registry.setPlusLookup(store::isPlus);
 		StaffRoutes.register(server, registry, staff, social, parties, capes, store, cosmetics, discordLinks, announcer, adminToken);
@@ -222,7 +222,7 @@ public final class VeloServerApp {
 		StaffRoutes.registerRolePlus(server, discordLinks, rolePlus, adminToken);
 		PlusTokens plusTokens = new PlusTokens(envOr("VELO_PLUS_SIGNING_KEY", null));
 		AddonStore addonStore = new AddonStore(dataDir);
-		AddonSync addonSync = new AddonSync(addonStore, envOr("VELO_PLUS_GITHUB_REPO", "velo345/velo-client-plus"), envOr("VELO_PLUS_GITHUB_TOKEN", null));
+		AddonSync addonSync = new AddonSync(addonStore, envOr("VELO_PLUS_GITHUB_REPO", "muweide0-dot/muweide-client-plus"), envOr("VELO_PLUS_GITHUB_TOKEN", null));
 		PlusRoutes.register(server, registry, store, plusTokens, addonStore, addonSync, discordLinks, adminToken, uuid -> og != null && og.eligible(uuid),
 				new EntitlementAudit(dataDir));
 		// The tester programme: private tester launcher builds, tester role from the bot, what each tester really did.
@@ -230,12 +230,12 @@ public final class VeloServerApp {
 		testers = testerService;
 		TesterRoutes.register(server, registry, testerService, store, adminToken, envOr("VELO_TESTER_UPLOAD_TOKEN", null));
 		testerService.startYouTrack();
-		// Velo+ features: Cloud Sync restore points and Clips Pro share links (velo-client.com/c/<id>).
+		// QRX_+ features: Cloud Sync restore points and Clips Pro share links (qrx.invalid/c/<id>).
 		CloudBackupService cloud = new CloudBackupService(dataDir);
 		ClipShareService clipShares = new ClipShareService(dataDir, Long.parseLong(envOr("VELO_CLIPS_MAX_GB", "40")) * 1024 * 1024 * 1024,
 				ClipShareService.MIN_FREE_DISK, Integer.parseInt(envOr("VELO_CLIPS_RETENTION_DAYS", String.valueOf(ClipShareService.DEFAULT_RETENTION_DAYS))));
 		ModerationService moderation = new ModerationService(dataDir);
-		// The staff panel (staff.velo-client.com): launcher-code first sign-in, passkeys/password/pattern + authenticator.
+		// The staff panel (staff.qrx.invalid): launcher-code first sign-in, passkeys/password/pattern + authenticator.
 		java.util.function.Predicate<String> isOwner = uuid -> store.isOwner(uuid, social.usernameOf(uuid));
 		teamBadge = uuid -> {
 			if (isOwner.test(uuid)) {
@@ -247,16 +247,16 @@ public final class VeloServerApp {
 			}
 			return testers != null && testers.isTester(uuid) ? "tester" : null;
 		};
-		StaffPanel staffPanel = new StaffPanel(dataDir, envOr("VELO_STAFF_ORIGIN", "https://staff.velo-client.com"), social,
+		StaffPanel staffPanel = new StaffPanel(dataDir, envOr("VELO_STAFF_ORIGIN", "https://staff.qrx.invalid"), social,
 				uuid -> isOwner.test(uuid) ? StaffService.MANAGER : staff.level(uuid), isOwner);
 		staffPanel.register(server, registry, staff, moderation, discordLinks, envOr("VELO_BOT_URL", "http://127.0.0.1:8792"), adminToken);
 		PlusFeatureRoutes.setModeration(moderation);
 		// The Discord bot's staff commands (/staff ...): profile, ban/unban and admin refunds, each one logged.
 		BotStaffRoutes.register(server, registry, staff, social, capes, store, discordLinks, moderation, og, creators, partnerBadges, reportService, adminToken);
-		PlusFeatureRoutes.register(server, registry, store, cloud, clipShares, envOr("VELO_SITE_URL", "https://velo-client.com"));
+		PlusFeatureRoutes.register(server, registry, store, cloud, clipShares, envOr("VELO_SITE_URL", "https://qrx.invalid"));
 		// World Hosting: a raw TCP relay next to the HTTP API (its own port, not behind the web proxy).
 		WorldHostService worlds = new WorldHostService(social, Integer.parseInt(envOr("VELO_RELAY_PORT", "25600")),
-				envOr("VELO_RELAY_HOST", "api.velo-client.com"));
+				envOr("VELO_RELAY_HOST", "api.qrx.invalid"));
 		try {
 			worlds.start();
 		} catch (IOException e) {
@@ -306,9 +306,9 @@ public final class VeloServerApp {
 			System.out.println("VELO_PLUS_GITHUB_TOKEN not set - the Addons must be uploaded by hand (POST /v1/admin/addons)");
 		}
 		if (!plusTokens.enabled()) {
-			System.out.println("VELO_PLUS_SIGNING_KEY not set - no Velo+ proofs for the game");
+			System.out.println("VELO_PLUS_SIGNING_KEY not set - no QRX_+ proofs for the game");
 		}
-		// players' bug / crash reports also go to YouTrack (project VELO) - imported once, then each new one
+		// players' bug / crash reports also go to YouTrack (project QRX_) - imported once, then each new one
 		PlayerReportsYouTrack playerReportsYouTrack = new PlayerReportsYouTrack(reportService, dataDir);
 		reportService.setListener((summary, report) -> {
 			announcer.report(summary, report);
@@ -321,7 +321,7 @@ public final class VeloServerApp {
 		NotesRoutes.register(server, registry, notes, moderation, social,
 				uuid -> store.isOwner(uuid, social.usernameOf(uuid)) ? StaffService.MANAGER : staff.level(uuid));
 		ModerationRoutes.register(server, registry, moderation, staff, social, store, clipShares, worlds, capes, reportService,
-				envOr("VELO_SITE_URL", "https://velo-client.com"));
+				envOr("VELO_SITE_URL", "https://qrx.invalid"));
 		// Locker cloak tabs: My Uploads + Community, and their staff review list.
 		cloakUploads.importReviewed(moderation::capeReviewed);
 		CloakRoutes.register(server, registry, capes, cloakUploads, store, social, moderation, staff);
@@ -356,7 +356,7 @@ public final class VeloServerApp {
 		// Creators page: the list is the owner's, channel numbers/pictures/latest videos refresh themselves every 3 hours.
 		CreatorService creators = new CreatorService(dataDir, envOr("VELO_YTDLP", "yt-dlp"));
 		PlusFeatureRoutes.registerCreators(server, registry, store, creators);
-		// Home page video feed: Velo's own channel + the creators' Velo videos, refreshed right after the creators.
+		// Home page video feed: QRX_'s own channel + the creators' QRX_ videos, refreshed right after the creators.
 		VideoService videos = new VideoService(dataDir, envOr("VELO_YTDLP", "yt-dlp"));
 		PlusFeatureRoutes.registerVideos(server, registry, store, videos);
 		Executors.newSingleThreadScheduledExecutor(r -> {
@@ -416,7 +416,7 @@ public final class VeloServerApp {
 		Runtime.getRuntime().addShutdownHook(new Thread(social::saveIfDirty, "velo-social-save"));
 
 		server.start();
-		System.out.println("Velo Client server listening on port " + port + " (data: " + dataDir + ")");
+		System.out.println("QRX_ Client server listening on port " + port + " (data: " + dataDir + ")");
 		if (adminToken == null) {
 			System.out.println("VELO_ADMIN_TOKEN not set - the admin cloak-removal endpoint is disabled");
 		}
@@ -459,13 +459,13 @@ public final class VeloServerApp {
 
 	/** Shared method-check + error handling wrapper so every route below only has to write its happy path. */
 	/**
-	 * Sites allowed to call the API from a browser (the web Store): velo-client.com, plus any in VELO_WEB_ORIGINS
+	 * Sites allowed to call the API from a browser (the web Store): qrx.invalid, plus any in VELO_WEB_ORIGINS
 	 * (comma separated, e.g. http://localhost:3000 for a local preview).
 	 */
 	private static final java.util.Set<String> WEB_ORIGINS = webOrigins();
 
 	private static java.util.Set<String> webOrigins() {
-		java.util.Set<String> origins = new java.util.HashSet<>(java.util.List.of("https://velo-client.com", "https://www.velo-client.com"));
+		java.util.Set<String> origins = new java.util.HashSet<>(java.util.List.of("https://qrx.invalid", "https://www.qrx.invalid"));
 		String extra = System.getenv("VELO_WEB_ORIGINS");
 		if (extra != null) {
 			for (String origin : extra.split(",")) {
@@ -596,7 +596,7 @@ public final class VeloServerApp {
 		}
 		StaffService.Ban networkBan = staff == null ? null : staff.banFor(uuid, "network");
 		if (networkBan != null) {
-			JsonHttp.writeError(exchange, 403, "This account is banned from the Velo Network" + (networkBan.reason == null || networkBan.reason.isBlank() ? "" : ": " + networkBan.reason)
+			JsonHttp.writeError(exchange, 403, "This account is banned from the QRX_ Network" + (networkBan.reason == null || networkBan.reason.isBlank() ? "" : ": " + networkBan.reason)
 					+ (networkBan.until > 0 ? " (until " + java.time.Instant.ofEpochMilli(networkBan.until).toString().substring(0, 10) + ")" : ""));
 			return;
 		}
@@ -631,7 +631,7 @@ public final class VeloServerApp {
 	}
 
 	/**
-	 * POST {"uuids": [...]} (up to 200): the last in-game look of each Velo player among them who isn't online with Velo right
+	 * POST {"uuids": [...]} (up to 200): the last in-game look of each QRX_ player among them who isn't online with QRX_ right
 	 * now - so their cloak, wings and the rest still show while they play on another client. The cloak is checked again
 	 * (a removed custom cloak shows the redacted one, a Store cloak only while they own it).
 	 */
@@ -714,7 +714,7 @@ public final class VeloServerApp {
 				auraId = null;
 			}
 		}
-		// Name styles are a Velo+ perk.
+		// Name styles are a QRX_+ perk.
 		String nameStyle = session != null && store.isPlus(session.uuid()) ? request.nameStyle() : null;
 		SessionRegistry.Session refreshed = registry.heartbeat(request.sessionToken(), capeId, ownCustomHash, wingsId, auraId, nameStyle);
 		if (refreshed != null && ownCustomHash != null && "game".equals(refreshed.kind())
@@ -875,8 +875,8 @@ public final class VeloServerApp {
 	}
 
 	/**
-	 * The hash in {@code custom:<hash>} when {@code uuid} may show it: the cloak they uploaded (animated only while Velo+),
-	 * or a Community cloak (approved + shared; animated ones need the wearer's Velo+). Null otherwise, also for players
+	 * The hash in {@code custom:<hash>} when {@code uuid} may show it: the cloak they uploaded (animated only while QRX_+),
+	 * or a Community cloak (approved + shared; animated ones need the wearer's QRX_+). Null otherwise, also for players
 	 * banned from custom cloaks.
 	 */
 	static String mayShowCustom(String uuid, String capeId, CapeStore capes) {

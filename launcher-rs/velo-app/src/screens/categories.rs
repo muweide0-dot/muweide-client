@@ -22,7 +22,7 @@ const TABLE: [(&str, &str, &str, &str); 17] = [
     ("killfx", "Kill FX", "sword", "Effects"),
     ("pets", "Pets", "paw", "More"),
     ("bundles", "Bundles", "box", "More"),
-    ("plus", "Velo+", "crown", "More"),
+    ("plus", "QRX_+", "crown", "More"),
     ("skin", "Skin", "skin", "Profile"),
     ("namestyle", "Name style", "edit", "Profile"),
     ("badges", "Badges", "badge", "Profile"),

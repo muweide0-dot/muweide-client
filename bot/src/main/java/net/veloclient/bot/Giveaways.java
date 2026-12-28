@@ -31,8 +31,8 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 /**
- * Giveaways: {@code /giveaway start} posts a prize card (a cosmetic with its picture, Velo Coins or Velo+
- * days) with an Enter button. Only members with a linked Velo account can enter, so when it ends the
+ * Giveaways: {@code /giveaway start} posts a prize card (a cosmetic with its picture, QRX_ Coins or QRX_+
+ * days) with an Enter button. Only members with a linked QRX_ account can enter, so when it ends the
  * winners are drawn at random and the prize is put straight on their account - nobody has to claim
  * anything. End early, reroll or cancel with the other subcommands; everything survives a bot restart.
  */
@@ -168,7 +168,7 @@ final class Giveaways {
 				}
 				value = String.valueOf(amount);
 			} catch (NumberFormatException e) {
-				event.reply(type.equals("coins") ? "The prize is the number of coins, e.g. `1000`." : "The prize is the number of Velo+ days (1-365), e.g. `30`.")
+				event.reply(type.equals("coins") ? "The prize is the number of coins, e.g. `1000`." : "The prize is the number of QRX_+ days (1-365), e.g. `30`.")
 						.setEphemeral(true).queue();
 				return;
 			}
@@ -176,7 +176,7 @@ final class Giveaways {
 			// the picker sends the id; a typed name or the picker's "Name (id)" text works too
 			String id = server.resolveItem(value);
 			if (id == null) {
-				event.reply("The Velo server doesn't know a cosmetic `" + value + "`. Pick one from the list (start typing its name) or give its id, e.g. `pet_ember`.")
+				event.reply("The QRX_ server doesn't know a cosmetic `" + value + "`. Pick one from the list (start typing its name) or give its id, e.g. `pet_ember`.")
 						.setEphemeral(true).queue();
 				return;
 			}
@@ -199,8 +199,8 @@ final class Giveaways {
 		scheduler.execute(() -> {
 			g.prizeName = switch (type) {
 				case "cosmetic" -> server.itemName(finalValue);
-				case "coins" -> String.format(Locale.ROOT, "%,d Velo Coins", Integer.parseInt(finalValue));
-				default -> finalValue + (finalValue.equals("1") ? " day" : " days") + " of Velo+";
+				case "coins" -> String.format(Locale.ROOT, "%,d QRX_ Coins", Integer.parseInt(finalValue));
+				default -> finalValue + (finalValue.equals("1") ? " day" : " days") + " of QRX_+";
 			};
 			g.title = event.getOption("title") != null ? event.getOption("title").getAsString() : g.prizeName;
 			// Re-upload the picture: Discord attachment links expire, the message's own file doesn't.
@@ -265,8 +265,8 @@ final class Giveaways {
 		event.deferReply(true).queue();
 		scheduler.execute(() -> {
 			if (!isLinked(id)) {
-				event.getHook().sendMessage("🔗 **Link your Velo account first** - the prize goes straight onto it.\n"
-						+ "Open the Velo Launcher → **Store** → **Copy link code**, paste it in "
+				event.getHook().sendMessage("🔗 **Link your QRX_ account first** - the prize goes straight onto it.\n"
+						+ "Open the QRX_ Launcher → **Store** → **Copy link code**, paste it in "
 						+ (config.linkChannelId == null ? "the link channel" : "<#" + config.linkChannelId + ">") + ", then press **Enter** again.").queue();
 				return;
 			}
@@ -377,7 +377,7 @@ final class Giveaways {
 		} else {
 			String mentions = String.join(" ", winners.stream().map(id -> "<@" + id + ">").toList());
 			text = "🎉 " + (reroll ? "New winner" + (winners.size() > 1 ? "s" : "") + ": " : "Congratulations ") + mentions + "! You won **" + prizeLabel(g)
-					+ "** - it's already on your Velo account" + (g.prizeType.equals("cosmetic") ? ", equip it in **Cosmetics**." : ".");
+					+ "** - it's already on your QRX_ account" + (g.prizeType.equals("cosmetic") ? ", equip it in **Cosmetics**." : ".");
 		}
 		var action = channel.sendMessage(text).setAllowedMentions(List.of(Message.MentionType.USER));
 		if (g.messageId != null) {
@@ -406,7 +406,7 @@ final class Giveaways {
 			if (g.requiredRoleId != null) {
 				text.append("**Who can enter** · <@&").append(g.requiredRoleId).append(">\n");
 			}
-			text.append("\nPress **Enter** to join. You need a linked Velo account - the prize lands on it automatically.");
+			text.append("\nPress **Enter** to join. You need a linked QRX_ account - the prize lands on it automatically.");
 		}
 		EmbedBuilder embed = new EmbedBuilder().setColor(g.ended ? ENDED_COLOR : COLOR)
 				.setAuthor(g.ended ? "Giveaway ended" : "Giveaway").setTitle((g.ended ? "🎉 " : "🎁 ") + clip(g.title, 240))

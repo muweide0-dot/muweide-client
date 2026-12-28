@@ -1,7 +1,7 @@
-//! `data/VeloBuiltins`: popular mods whose feature Velo Client already has built in. Tables generated from the
+//! `data/VeloBuiltins`: popular mods whose feature QRX_ Client already has built in. Tables generated from the
 //! Java file.
 
-/// Modrinth slug -> Velo feature.
+/// Modrinth slug -> QRX_ feature.
 const BY_SLUG: &[(&str, &str)] = &[
     ("xaeros-world-map", "World Map & Minimap"),
     ("xaeros-minimap", "World Map & Minimap"),
@@ -44,15 +44,15 @@ const BY_SLUG: &[(&str, &str)] = &[
     ("waypoints", "Waypoints"),
     ("hitboxes", "Hitbox Visualizer"),
     ("chunk-borders", "Chunk Boundary Overlay"),
-    ("replaymod", "Velo Rewind (replays)"),
-    ("flashback", "Velo Rewind (replays)"),
+    ("replaymod", "QRX_ Rewind (replays)"),
+    ("flashback", "QRX_ Rewind (replays)"),
     ("chat-heads", "Chat Heads"),
     ("dynamic-fps", "Dynamic FPS (Performance Boost)"),
     ("better-ping-display", "Ping Display"),
     ("animatium", "Old Animations"),
 ];
 
-/// Lower-case title fragment -> Velo feature.
+/// Lower-case title fragment -> QRX_ feature.
 const BY_TITLE: &[(&str, &str)] = &[
     ("xaero's world map", "World Map & Minimap"),
     ("xaero's minimap", "World Map & Minimap"),
@@ -69,8 +69,8 @@ const BY_TITLE: &[(&str, &str)] = &[
     ("ok zoomer", "Zoom"),
     ("freelook", "Free Look"),
     ("free look", "Free Look"),
-    ("replay mod", "Velo Rewind (replays)"),
-    ("flashback", "Velo Rewind (replays)"),
+    ("replay mod", "QRX_ Rewind (replays)"),
+    ("flashback", "QRX_ Rewind (replays)"),
     ("chat heads", "Chat Heads"),
     ("dynamic fps", "Dynamic FPS (Performance Boost)"),
     ("better ping display", "Ping Display"),
@@ -125,7 +125,7 @@ const BY_TITLE: &[(&str, &str)] = &[
     ("shulker preview", "Shulker Preview"),
 ];
 
-/// The Velo feature that already does what this mod does, or None.
+/// The QRX_ feature that already does what this mod does, or None.
 pub fn feature_for(slug: Option<&str>, title: Option<&str>) -> Option<&'static str> {
     if let Some(slug) = slug {
         let slug = slug.to_lowercase();

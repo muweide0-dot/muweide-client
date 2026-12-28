@@ -1,4 +1,4 @@
-# launcher-rs: the Velo Client launcher in Rust
+# launcher-rs: the QRX_ Client launcher in Rust
 
 A 1:1 port of the Java/JavaFX launcher (`../launcher/`): the same screens, files, requests and strings, drawn with Skia.
 Same data folder and formats as Java, so a player can switch in either direction without losing anything.
@@ -21,7 +21,7 @@ like Java's system properties (`velo_system::flags`); the ones that matter:
 
 | Flag / variable | What |
 |---|---|
-| `-Dvelo.dev=true` | the "Velo Client Tester" build (data in `.velo-client-dev`) |
+| `-Dvelo.dev=true` | the "QRX_ Client Tester" build (data in `.velo-client-dev`) |
 | `-Dvelo.resources=<dir>` | where `gamejars/`, `modconfig/`, `store/`... live (default: next to the binary) |
 | `-Dvelo.motion=true` | run the animations in the offscreen gates |
 | `-Dvelo.gateTour=<dir> -Dvelo.gateSteps=a,b` | draw pages without a window, write pictures + node boxes (`gate/app`) |
@@ -44,12 +44,12 @@ launcher, never sign in, never use a real `account.json` (the gates make a fake 
 | Crate | Mirrors (Java) | What |
 |---|---|---|
 | `velo-core` | `data/`, `instance/`, `launch/` (the pure parts) | paths and data files byte for byte, settings, instances, downloads, Modrinth, mod metadata, memory planner, Java runtimes, the whole game launch command |
-| `velo-net` | `net/`, `social/`, `store/` services | sign-in, Velo server APIs, friends / parties, server pings, cosmetics, wallet |
+| `velo-net` | `net/`, `social/`, `store/` services | sign-in, QRX_ server APIs, friends / parties, server pings, cosmetics, wallet |
 | `velo-system` | `launch/` (processes), `update/`, root classes | updater (app zip and installer), single instance, running games, Instant Play, native crash check, idle, log |
 | `velo-doctor` | `doctor/` | crash and problem finder with the same findings |
 | `velo-ui` | `javafx.*` + `ui/` helpers | the JavaFX scene graph, CSS and layout rules on Skia: nodes, controls, animations, popups, 3D previews (`skin3d`, `wings3d`, `scene3d`), glass, window loop (`app.rs`: winit + GL) |
 | `velo-canvas` | `GraphicsContext` | JavaFX canvas drawing on Skia |
-| `velo-world` | the Home arcade (Velo World, Snake, Blockfall) | the game and its co-op relay |
+| `velo-world` | the Home arcade (QRX_ World, Snake, Blockfall) | the game and its co-op relay |
 | `velo-app` | `LauncherApp` and every screen | `main.rs` = `LauncherApp.main/start`, `app.rs` = the window and services, `screens/` one module per page / dialog |
 | `velo-glass-spike` | - | throwaway test of the glass look (kept for the numbers) |
 
@@ -70,7 +70,7 @@ All under `gate/`; scratch output goes to `~/.cache/velo-rs-gate/<area>/`. Throw
 | `gate/ui/*.sh` | engine against JavaFX: geometry, pixels, 3D, effects |
 | `gate/app/run.sh` | every page without a window: node boxes against the Java launcher |
 | `gate/app/smoke.sh` | whole launcher offscreen with motion, then in a real window in a virtual KWin (24 pages); no panic, no error line |
-| `gate/world/*.sh` | Velo World frames, audio, co-op messages |
+| `gate/world/*.sh` | QRX_ World frames, audio, co-op messages |
 | `gate/perf/run.sh` | start time, memory, idle CPU, page switches, Rust vs Java; `SEED=empty|corrupt|data` for robustness |
 | `gate/audit/` | Java methods / strings / flags without a Rust twin |
 

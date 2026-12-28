@@ -1,4 +1,4 @@
-//! `ui/WebCodeDialog` and `ui/Clipboards`: velo-client.com (or staff.velo-client.com) asked to sign in - the 6-digit
+//! `ui/WebCodeDialog` and `ui/Clipboards`: qrx.invalid (or staff.qrx.invalid) asked to sign in - the 6-digit
 //! code, big, already copied, with a countdown.
 
 use crate::app::app;
@@ -26,9 +26,9 @@ pub fn show(ui: &mut Ui, code: &str) {
     show_code(
         ui,
         code,
-        "Sign in on velo-client.com",
+        "Sign in on qrx.invalid",
         "Your website sign-in code",
-        "Type it on velo-client.com to sign in to the Store. It works once, for 5 minutes.\nDidn't ask for it? Just close this - nobody can use it without seeing it here.",
+        "Type it on qrx.invalid to sign in to the Store. It works once, for 5 minutes.\nDidn't ask for it? Just close this - nobody can use it without seeing it here.",
         "Expired - ask for a new code on the website",
     );
 }
@@ -38,10 +38,10 @@ pub fn show_staff(ui: &mut Ui, code: &str) {
     show_code(
         ui,
         code,
-        "Velo Staff panel",
+        "QRX_ Staff panel",
         "Staff panel sign-in code",
-        "Type it on staff.velo-client.com, then choose a passkey, or a password or pattern with an authenticator app. It works once, for 5 minutes.\nDidn't ask for it? Close this and tell a manager - nobody can use it without seeing it here.",
-        "Expired - ask for a new code on staff.velo-client.com",
+        "Type it on staff.qrx.invalid, then choose a passkey, or a password or pattern with an authenticator app. It works once, for 5 minutes.\nDidn't ask for it? Close this and tell a manager - nobody can use it without seeing it here.",
+        "Expired - ask for a new code on staff.qrx.invalid",
     );
 }
 

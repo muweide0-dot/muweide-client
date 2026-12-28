@@ -12,7 +12,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 /**
  * Seamless Resource Reload: a reload's overlay draws the open screen and a small progress bar instead of the red screen,
  * skips vanilla's one-second grace period and goes away as soon as the reload is done. The first load at startup is the
- * Velo Loading Screen's instead (VeloLoadingScreenModule).
+ * QRX_ Loading Screen's instead (VeloLoadingScreenModule).
  */
 //? if <26.1 {
 @Mixin(net.minecraft.client.gui.screen.SplashOverlay.class)

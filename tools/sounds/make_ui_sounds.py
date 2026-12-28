@@ -1,5 +1,5 @@
 """
-Velo's interface sounds (2026-11-25): soft, rounded, quiet - console-menu style. Every sound is synthesised here, so the
+QRX_'s interface sounds (2026-11-25): soft, rounded, quiet - console-menu style. Every sound is synthesised here, so the
 set can be tuned and rebuilt in one go:
 
   python3 tools/sounds/make_ui_sounds.py

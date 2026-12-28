@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Extra files for the smoke run's throwaway home: `smoke-seed.py <home>`. A made-up skin in the cache (so Home builds
-the 3D player offline), the first-start marker (no setup guide) and a first start exactly one year ago (the Velo
+the 3D player offline), the first-start marker (no setup guide) and a first start exactly one year ago (the QRX_
 birthday's party hat)."""
 import datetime, json, struct, sys, zlib
 from pathlib import Path

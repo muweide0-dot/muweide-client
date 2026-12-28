@@ -45,7 +45,7 @@ import java.util.concurrent.Executors;
 import java.util.function.Supplier;
 
 /**
- * Velo Doctor's face: a status ring (green when all is well, red with the number of problems), then one card per
+ * QRX_ Doctor's face: a status ring (green when all is well, red with the number of problems), then one card per
  * problem - what's wrong in one line, why it matters, the ways to fix it (recommended first) and a Fix button. "Fix
  * all" applies one consistent plan for everything. Fixed cards fold away with a tick; fixes that were tried and didn't
  * help show crossed out. When it runs out of ideas it says so and offers the bug report.
@@ -294,7 +294,7 @@ public final class DoctorPanel {
 	private Node reportBanner(Diagnosis d) {
 		Label title = label("We can't fix this one automatically", "doctor-card-title");
 		Label text = label(d.issues().stream().anyMatch(i -> i.id().equals("culprit-velo"))
-				? "It's a bug in Velo Client. Send the report - it has everything we need to fix it."
+				? "It's a bug in QRX_ Client. Send the report - it has everything we need to fix it."
 				: "Send us the report and we'll look at it. If you fix it yourself in the meantime, the Doctor remembers what worked.", "doctor-card-detail");
 		text.setWrapText(true);
 		Button send = new Button("Send bug report");

@@ -67,7 +67,7 @@ impl RunningInstance {
         self.process.destroy_forcibly();
     }
 
-    /// The Velo mod checks `velo/close-request` every second and shuts down the normal way.
+    /// The QRX_ mod checks `velo/close-request` every second and shuts down the normal way.
     pub fn request_close(&self) -> bool {
         self.stop_requested.store(true, Ordering::SeqCst);
         let request = self.game_dir.join("velo").join("close-request");

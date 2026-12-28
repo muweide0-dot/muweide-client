@@ -7,7 +7,7 @@ import org.spongepowered.asm.mixin.injection.Redirect;
 *///?}
 
 /**
- * Velo Turbo (26.1+): hands a display entity one of its own render states instead of a new one ({@code RecycledStates}).
+ * QRX_ Turbo (26.1+): hands a display entity one of its own render states instead of a new one ({@code RecycledStates}).
  * Priority 900: against another mod's Redirect on the same call this one gives way.
  */
 //? if >=26.1 {

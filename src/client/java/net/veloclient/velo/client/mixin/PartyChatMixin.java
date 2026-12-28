@@ -6,7 +6,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-/** Routes chat to the Velo party while party chat is on, and handles {@code /party} (see {@link PartyChat}). */
+/** Routes chat to the QRX_ party while party chat is on, and handles {@code /party} (see {@link PartyChat}). */
 //? if <26.1 {
 @Mixin(net.minecraft.client.network.ClientPlayNetworkHandler.class)
 public abstract class PartyChatMixin {

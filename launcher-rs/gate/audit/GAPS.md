@@ -37,9 +37,9 @@ Things that exist **nowhere** in the Java: system tray, desktop notifications, d
 | 2 | `ScrollKeeper` (`setAll`, `samePage`, `captureAll`, `restoreAll`, `follow`) | scroll positions were kept as 0..1 fractions, only vertical, set once. Java keeps **pixels** (vertical and horizontal), matches the panes in order, **follows content that grows after the rebuild** (lazy loads) until the player scrolls, clicks or 2.5 s passed, and decides "same page" by root type plus first label (Rust used the page id) | new `velo-app/src/shell/scroll_keeper.rs`; used by `App::set_content`, `kit::keep_scroll_set`, `instance::keep_scroll` |
 | 3 | `Toasts.show(...)` (13 call sites) | another icon / colour than Java's (and so another sound: error vs confirm vs soft): web code failure "info" blue (Java: green check), "Copied - works for 5 minutes", "Address copied", the Fabric Loader / Fabric API toasts (info / warning), "Friend's code: ...", the selection bar's "Enabled / Deleted ...", the world report result, the home background error, the owner bundle toggle | `settings.rs`, `discover.rs`, `instance/chips.rs`, `instance/selection.rs`, `app.rs`, `owner/view.rs`; `gate/audit/toasts.py` shows 0 differences now |
 | 4 | `Clipboards.copy` users: `LauncherApp` web code, `ProfileCodeDialog` | "Copied" was shown without checking. Java writes, reads back and says **"Type the code shown - works for 5 minutes"** / **"Copy failed"** / "Copy" when the clipboard did not take it | `settings.rs`, `profile_code.rs` (use `store::web_code::copy`) |
-| 5 | `InstanceDetailView.downloadAndRecord` / `askForAccess` | a mod / pack install into a folder Velo may not write just failed. Java asks **"Permission needed - Velo needs permission to install X"**, then runs `FolderAccess.grant` (UAC / pkexec) and retries | `instance/install.rs` (`ask_for_access`, `init`) |
+| 5 | `InstanceDetailView.downloadAndRecord` / `askForAccess` | a mod / pack install into a folder QRX_ may not write just failed. Java asks **"Permission needed - QRX_ needs permission to install X"**, then runs `FolderAccess.grant` (UAC / pkexec) and retries | `instance/install.rs` (`ask_for_access`, `init`) |
 | 6 | `GameWindow.focus` (Home's Running card) | clicking a running game always opened its log page. Java brings the **game window to the front** (xdotool, wmctrl, AppActivate, System Events) and opens the log only when that fails | new `shell/game_window.rs`; `home/mod.rs::show_running_window` |
-| 7 | `LauncherApp.stop` | the arcade's save and `LauncherSocial.shutdown` (tells the Velo server at once that the launcher went away, so friends see it offline immediately) did not run at exit | `app.rs::stop`, `main.rs`, `home/arcade.rs::save` |
+| 7 | `LauncherApp.stop` | the arcade's save and `LauncherSocial.shutdown` (tells the QRX_ server at once that the launcher went away, so friends see it offline immediately) did not run at exit | `app.rs::stop`, `main.rs`, `home/arcade.rs::save` |
 | 8 | `TesterWindow` drop zone, `InstanceDetailView` Add panel drop zone | no highlight while files are dragged over (`tw-drop-hover`; `add-drop-hover` was added every frame and never removed): the engine had no `DragExited` (now fired when the files leave or are dropped) | `tester/report.rs`; engine `Ui::files_hover_cancelled`, `on_drag_exited` (`velo-ui/src/event.rs`, `app.rs`) |
 | 9 | `TesterLogging` (tester builds) | every click, shortcut, focus change and window that opens did not go to launcher.log (what the tester did before a report) | new `shell/tester_logging.rs`; engine `Ui::prompt_text`, `window_title` |
 | 10 | `-Dvelo.autoLaunch`, `-Dvelo.tourPopover` (dev) | not read | `app.rs::auto_launch`, `start` |
@@ -48,7 +48,7 @@ Things that exist **nowhere** in the Java: system tray, desktop notifications, d
 | 13 | `downloadAndRecord` callers without a bar (dependencies, "Update all", a picked version, a profile's version change) | a failed install was swallowed; Java shows "Couldn't install X" | `instance/install.rs::download_and_record_alert` |
 
 Closed by the method audit (`METHODS.md`): some of them were Java methods the name audit could not match. VersionMigration's "Couldn't check the mods (...)" + Back
-(a panic in the analysis now ends in that card instead of a card that stays busy for good); Home's name tag follows a Velo+ change
+(a panic in the analysis now ends in that card instead of a card that stays busy for good); Home's name tag follows a QRX_+ change
 (`refreshHomeTag`, was missing); the Locker's / Store's wallet and wing-catalog refresh redraw the page that is open (Java compares `currentPage`), and
 forget the wing previews; a manual update check in Settings sets the update and redraws the bell; Instant Play's toggle uses `parkLater`; a game's exit
 brings the launcher back before the Doctor runs, and tester builds count launches and sessions; a launch that panics ends in the error dialog; the Home
@@ -126,7 +126,7 @@ throwaway home, no network, `scripts/shell.txt` / `scripts/toast.txt`.
 * **The interface sounds' audio device is let go after 30 s without a sound** (`ui_sounds`, perf round 4) and opened again when the mouse
   enters / moves over the window or the window gets focus; clips are decoded on their first play. Java opens every `Clip` at start and keeps them.
 * **"Reserve memory up front (smoother FPS)"** (Rust only, owner 2026-12-01: "raise the minimum heap for users who have enough RAM,
-  otherwise not ... Velo must not use the whole PC's RAM"; `velo_core::memory::reserve_heap`): on G1 only, PCs with 12 GB+ (MemTotal
+  otherwise not ... QRX_ must not use the whole PC's RAM"; `velo_core::memory::reserve_heap`): on G1 only, PCs with 12 GB+ (MemTotal
   11 000+), free memory readable, no other game of this launcher running, no heap flag (`-Xms` / `-Xmx` / `-XX:*HeapSize=`) in the
   profile's extra JVM args: `-Xms = min(Xmx, max(1024, Xmx / 2), 1.5 / 2 / 3 GB for 12 / 16 / 32 GB+ PCs)`, lowered (256 MB steps) so
   that the floor + the game's native memory still leave 4 GB free right now; never below Java's floor, never above `-Xmx`. Java keeps
@@ -209,14 +209,14 @@ Sorted by what the literal is. "dead Java code" is code nothing calls (`deadcode
 | ui/BugReportDialog.java:315 | `(--accessToken\s+)\S+\|eyJ[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}` | ported: velo-system/update_reports.rs (token redaction) |
 | ui/CosmeticsView.java:2097 | `\.png$` | pattern |
 | ui/CrashReportDialog.java:394 | `(?i)^velo-client-` | pattern |
-| ui/CustomizeView.java:207 | `The Velo menu and every Velo window. Click the preview to play the animation again.` | dead: the "menu" and "launcher" tabs (CustomizeView.java:120-125 forces one of five tabs) |
+| ui/CustomizeView.java:207 | `The QRX_ menu and every QRX_ window. Click the preview to play the animation again.` | dead: the "menu" and "launcher" tabs (CustomizeView.java:120-125 forces one of five tabs) |
 | ui/CustomizeView.java:528 | `Warm, calm, almost solid` | dead: the "menu" and "launcher" tabs (CustomizeView.java:120-125 forces one of five tabs) |
 | ui/CustomizeView.java:528 | `See-through with a sheen` | dead: the "menu" and "launcher" tabs (CustomizeView.java:120-125 forces one of five tabs) |
 | ui/CustomizeView.java:529 | `Flat and quiet` | dead: the "menu" and "launcher" tabs (CustomizeView.java:120-125 forces one of five tabs) |
 | ui/CustomizeView.java:529 | `A soft halo in your accent` | dead: the "menu" and "launcher" tabs (CustomizeView.java:120-125 forces one of five tabs) |
 | ui/CustomizeView.java:529 | `Bright edges on black` | dead: the "menu" and "launcher" tabs (CustomizeView.java:120-125 forces one of five tabs) |
 | ui/CustomizeView.java:530 | `Your theme colour, deep shadow` | dead: the "menu" and "launcher" tabs (CustomizeView.java:120-125 forces one of five tabs) |
-| ui/CustomizeView.java:545 | `Spring (Velo)` | dead: the "menu" and "launcher" tabs (CustomizeView.java:120-125 forces one of five tabs) |
+| ui/CustomizeView.java:545 | `Spring (QRX_)` | dead: the "menu" and "launcher" tabs (CustomizeView.java:120-125 forces one of five tabs) |
 | ui/CustomizeView.java:546 | `Slide up` | dead: the "menu" and "launcher" tabs (CustomizeView.java:120-125 forces one of five tabs) |
 | ui/CustomizeView.java:546 | `Slide down` | dead: the "menu" and "launcher" tabs (CustomizeView.java:120-125 forces one of five tabs) |
 | ui/CustomizeView.java:546 | `From the right` | dead: the "menu" and "launcher" tabs (CustomizeView.java:120-125 forces one of five tabs) |
@@ -234,12 +234,12 @@ Sorted by what the literal is. "dead Java code" is code nothing calls (`deadcode
 | ui/CustomizeView.java:929 | `Images and GIFs` | dead: the "menu" and "launcher" tabs (CustomizeView.java:120-125 forces one of five tabs) |
 | ui/CustomizeView.java:936 | `Home background set` | dead: the "menu" and "launcher" tabs (CustomizeView.java:120-125 forces one of five tabs) |
 | ui/CustomizeView.java:942 | `Use Ridgeline` | dead: the "menu" and "launcher" tabs (CustomizeView.java:120-125 forces one of five tabs) |
-| ui/CustomizeView.java:1467 | `Velo's Ridgeline (no picture chosen)` | dead: the "menu" and "launcher" tabs (CustomizeView.java:120-125 forces one of five tabs) |
+| ui/CustomizeView.java:1467 | `QRX_'s Ridgeline (no picture chosen)` | dead: the "menu" and "launcher" tabs (CustomizeView.java:120-125 forces one of five tabs) |
 | ui/DatapacksTabView.java:441 | `Browse datapacks for Minecraft ` | dead: buildBrowseView (openBrowse is never used) |
 | ui/DatapacksTabView.java:449 | `Search datapacks...` | dead: buildBrowseView (openBrowse is never used) |
 | ui/DatapacksTabView.java:535 | `Install...` | dead: buildBrowseView (openBrowse is never used) |
 | ui/InstanceDetailView.java:379 | `SWITCH VERSION` | built, never shown: the SWITCH VERSION card (only the first aside card is placed) |
-| ui/InstanceDetailView.java:381 | `Velo checks every mod first and shows what changes before anything moves.` | built, never shown: the SWITCH VERSION card (only the first aside card is placed) |
+| ui/InstanceDetailView.java:381 | `QRX_ checks every mod first and shows what changes before anything moves.` | built, never shown: the SWITCH VERSION card (only the first aside card is placed) |
 | ui/InstanceDetailView.java:768 | `Filter installed ` | overwritten: the prompt is set to "Filter" at 936 |
 | ui/InstanceDetailView.java:828 | `+  Add mods` | built, never added: "Add mods" / "Import file" toolbar buttons |
 | ui/InstanceDetailView.java:830 | `Browse and install from Modrinth` | built, never added: "Add mods" / "Import file" toolbar buttons |
@@ -273,9 +273,9 @@ Sorted by what the literal is. "dead Java code" is code nothing calls (`deadcode
 | ui/TesterWindow.java:1083 | ` file attached` | ported: tester/lists.rs:367 (built with format!) |
 | ui/TesterWindow.java:1083 | ` files attached` | ported: tester/lists.rs:367 (built with format!) |
 | ui/TestingView.java:49 | `Loading the tester builds...` | dead: the Testing page (the nav row opens the Tester window) |
-| ui/TestingView.java:90 | `Sign in and connect to the Velo Network to see the tester builds.` | dead: the Testing page (the nav row opens the Tester window) |
+| ui/TestingView.java:90 | `Sign in and connect to the QRX_ Network to see the tester builds.` | dead: the Testing page (the nav row opens the Tester window) |
 | ui/TestingView.java:96 | `You're not a tester (yet)` | dead: the Testing page (the nav row opens the Tester window) |
-| ui/TestingView.java:97 | `Tester builds are only for players with the Tester role on the Velo Discord. Got the role? Link your account w` | dead: the Testing page (the nav row opens the Tester window) |
+| ui/TestingView.java:97 | `Tester builds are only for players with the Tester role on the QRX_ Discord. Got the role? Link your account w` | dead: the Testing page (the nav row opens the Tester window) |
 | ui/TestingView.java:98 | `in Discord - it can take up to five minutes to show up here.` | dead: the Testing page (the nav row opens the Tester window) |
 | ui/TestingView.java:106 | `No tester builds yet` | dead: the Testing page (the nav row opens the Tester window) |
 | ui/TestingView.java:106 | `The first one shows up here as soon as it's uploaded.` | dead: the Testing page (the nav row opens the Tester window) |
@@ -309,13 +309,13 @@ Sorted by what the literal is. "dead Java code" is code nothing calls (`deadcode
 | Java | text | line of code |
 |---|---|---|
 | LauncherApp.java:2253 | `Couldn't build What's new` | `LauncherLog.warn("Couldn't build What's new", error);` |
-| LauncherApp.java:3302 | `WELCOME TO VELO` | `Label over = new Label("WELCOME TO VELO");` |
+| LauncherApp.java:3302 | `WELCOME TO QRX_` | `Label over = new Label("WELCOME TO QRX_");` |
 | LauncherApp.java:3304 | `Create your first profile` | `Label title = new Label("Create your first profile");` |
 | LauncherApp.java:3307 | `A profile is a Minecraft version with its own mods, packs and settings.` | `Label sub = new Label("A profile is a Minecraft version with its own mods, packs and setti` |
 | LauncherApp.java:3323 | `RUNNING NOW` | `Label over = new Label(running ? "RUNNING NOW" : QuickLaunchStore.loadAll().isEmpty() ? "R` |
 | LauncherApp.java:3323 | `READY TO PLAY` | `Label over = new Label(running ? "RUNNING NOW" : QuickLaunchStore.loadAll().isEmpty() ? "R` |
 | LauncherApp.java:3331 | `through your ` | `Label meta = new Label(serverName != null ? "through your " + instance.name() + " profile"` |
-| LauncherApp.java:3348 | `ON VELO · TODAY` | `Label onVelo = heroStat(stats, "ON VELO · TODAY", "…", true);` |
+| LauncherApp.java:3348 | `ON QRX_ · TODAY` | `Label onVelo = heroStat(stats, "ON QRX_ · TODAY", "…", true);` |
 | LauncherApp.java:3490 | `Your party is ready` | `Label line = new Label(others.isEmpty() ? "Your party is ready" : others.size() == 1 ? "In` |
 | LauncherApp.java:3490 | `In a party with ` | `Label line = new Label(others.isEmpty() ? "Your party is ready" : others.size() == 1 ? "In` |
 | LauncherApp.java:3493 | `Open party` | `Label open = new Label("Open party");` |
@@ -340,7 +340,7 @@ Sorted by what the literal is. "dead Java code" is code nothing calls (`deadcode
 | ui/DiscoverView.java:440 | ` Aura Aura` | `String line = String.join(" + ", names.stream().map(n -> n.replace(" Cloak Cloak", " Cloak` |
 | ui/ErrorDialog.java:109 | ` crashed shortly after starting (exit code ` | `? instance.name() + " crashed shortly after starting (exit code " + exitCode + "). This is` |
 | ui/ErrorDialog.java:109 | `). This is usually an ` | `? instance.name() + " crashed shortly after starting (exit code " + exitCode + "). This is` |
-| ui/ErrorDialog.java:110 | `incompatibility between installed mods/shaders rather than a Velo Client bug - check the ` | `+ "incompatibility between installed mods/shaders rather than a Velo Client bug - check th` |
+| ui/ErrorDialog.java:110 | `incompatibility between installed mods/shaders rather than a QRX_ Client bug - check the ` | `+ "incompatibility between installed mods/shaders rather than a QRX_ Client bug - check th` |
 | ui/ErrorDialog.java:111 | `details below for the actual cause.` | `+ "details below for the actual cause."` |
 | ui/ErrorDialog.java:112 | ` exited unexpectedly with code ` | `: instance.name() + " exited unexpectedly with code " + exitCode + ".";` |
 | ui/ErrorDialog.java:114 | `Minecraft exited unexpectedly` | `show(owner, "Minecraft exited unexpectedly", message, details, folderToOpen);` |
@@ -432,15 +432,15 @@ Sorted by what the literal is. "dead Java code" is code nothing calls (`deadcode
 | data/InstalledAssetStore.java:95 | ` registry for instance ` | `throw new RuntimeException("Failed to save " + kind + " registry for instance " + instance` |
 | data/QuickLaunchStore.java:72 | `Failed to save quick launch history` | `throw new RuntimeException("Failed to save quick launch history", e);` |
 | data/SavedServerStore.java:71 | `Failed to save server list` | `throw new RuntimeException("Failed to save server list", e);` |
-| data/VeloPaths.java:144 | `Failed to create Velo Client directory: ` | `throw new RuntimeException("Failed to create Velo Client directory: " + dir, e);` |
+| data/VeloPaths.java:144 | `Failed to create QRX_ Client directory: ` | `throw new RuntimeException("Failed to create QRX_ Client directory: " + dir, e);` |
 | theme/LauncherCustomThemeStore.java:58 | `Failed to save custom themes` | `throw new RuntimeException("Failed to save custom themes", e);` |
 | theme/ThemeStore.java:60 | `Failed to save theme` | `throw new RuntimeException("Failed to save theme", e);` |
 | modrinth/ModrinthClient.java:338 | `Interrupted contacting Modrinth` | `throw new IOException("Interrupted contacting Modrinth", e);` |
-| social/LauncherSocial.java:410 | `Velo social: token refresh failed: ` | `LauncherLog.info("Velo social: token refresh failed: " + e);` |
-| social/LauncherSocial.java:462 | `Velo website code: ` | `LauncherLog.info("Velo website code: " + e);` |
-| social/LauncherSocial.java:481 | `Velo staff panel code: ` | `LauncherLog.info("Velo staff panel code: " + e);` |
+| social/LauncherSocial.java:410 | `QRX_ social: token refresh failed: ` | `LauncherLog.info("QRX_ social: token refresh failed: " + e);` |
+| social/LauncherSocial.java:462 | `QRX_ website code: ` | `LauncherLog.info("QRX_ website code: " + e);` |
+| social/LauncherSocial.java:481 | `QRX_ staff panel code: ` | `LauncherLog.info("QRX_ staff panel code: " + e);` |
 | social/LauncherSocial.java:643 | `Party listener failed: ` | `LauncherLog.info("Party listener failed: " + e);` |
-| social/LauncherSocial.java:750 | `Velo social listener failed: ` | `LauncherLog.info("Velo social listener failed: " + e);` |
+| social/LauncherSocial.java:750 | `QRX_ social listener failed: ` | `LauncherLog.info("QRX_ social listener failed: " + e);` |
 | launch/AssetInstaller.java:75 | `Asset download interrupted` | `throw new IOException("Asset download interrupted", e);` |
 | launch/AssetInstaller.java:78 | `Failed to download assets` | `throw cause instanceof IOException io ? io : new IOException("Failed to download assets", ` |
 | launch/CdsArchive.java:70 | `Couldn't create the Java class-sharing archive: ` | `LauncherLog.info("Couldn't create the Java class-sharing archive: " + e.getMessage());` |
@@ -546,7 +546,7 @@ Sorted by what the literal is. "dead Java code" is code nothing calls (`deadcode
 | doctor/Doctor.java:65 | `(?s).*\b\w+(Exception\|Error)\b.*` | `if (crashIssues.isEmpty() && exitCode != 0 && (text == null \|\| !CrashAnalyzer.errorsOnly` |
 | data/ClientImport.java:697 | `(?i)\.jar$` | `Matcher m = MC_VERSION.matcher(file.replaceAll("(?i)\\.jar$", ""));` |
 | data/ClientImport.java:1243 | `(?m)^\s*modId\s*=\s*"([^"]+)"` | `Matcher m = Pattern.compile("(?m)^\\s*modId\\s*=\\s*\"([^\"]+)\"").matcher(new String(in.r` |
-| data/ProfileShare.java:102 | `^VELO-?` | `String clean = code.strip().toUpperCase(java.util.Locale.ROOT).replaceFirst("^VELO-?", "")` |
+| data/ProfileShare.java:102 | `^QRX_-?` | `String clean = code.strip().toUpperCase(java.util.Locale.ROOT).replaceFirst("^QRX_-?", "")` |
 | theme/ThemeRadii.java:22 | `(-fx-(?:background\|border)-radius)\s*:\s*([^;]+);` | `private static final Pattern DECL = Pattern.compile("(-fx-(?:background\|border)-radius)\\` |
 | launch/FabricApiInstaller.java:159 | `<version>([^<]+)</version>` | `var m = java.util.regex.Pattern.compile("<version>([^<]+)</version>").matcher(response.bod` |
 | launch/MemoryPlanner.java:326 | `-Xmx(\d+)([mMgG])` | `private static final java.util.regex.Pattern XMX = java.util.regex.Pattern.compile("-Xmx(\` |

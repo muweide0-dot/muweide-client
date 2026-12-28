@@ -19,7 +19,7 @@ import java.util.HashMap;
 import java.util.Map;
 
 /**
- * The Velo badge in the tab list: Velo users' names get room in front ({@code getDisplayName}, which vanilla also
+ * The QRX_ badge in the tab list: QRX_ users' names get room in front ({@code getDisplayName}, which vanilla also
  * sizes the columns with, so nothing overlaps the ping) and the badge is drawn there.
  */
 @Mixin(PlayerTabOverlay.class)

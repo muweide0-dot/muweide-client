@@ -59,7 +59,7 @@ final class VkPresenter {
 			acquireSemaphores[i] = semaphore();
 		}
 		stream.beforeSubmit(this::awaitSubmitted);
-		thread = new Thread(this::run, "Velo present");
+		thread = new Thread(this::run, "QRX_ present");
 		thread.setDaemon(true);
 		thread.setPriority(Thread.MAX_PRIORITY);
 		thread.start();

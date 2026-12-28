@@ -63,7 +63,7 @@ Fra:1 Mem:61.46M (Peak 61.46M) | Time:00:00.04 | Mem:3.06M, Peak:3.06M | Scene, 
 Fra:1 Mem:69.64M (Peak 69.64M) | Time:00:00.21 | Remaining:00:10.69 | Mem:11.09M, Peak:11.09M | Scene, ViewLayer | Sample 1/64
 Fra:1 Mem:73.02M (Peak 78.08M) | Time:00:05.49 | Mem:11.09M, Peak:11.09M | Scene, ViewLayer | Sample 64/64
 Fra:1 Mem:73.02M (Peak 78.08M) | Time:00:05.49 | Mem:11.09M, Peak:11.09M | Scene, ViewLayer | Finished
-Saved: '/home/daviseib/Dokumente/VSCode/Velo Client/server/cosmetics-seed/wear/sneakers_preview.png'
+Saved: '/home/daviseib/Dokumente/VSCode/QRX_ Client/server/cosmetics-seed/wear/sneakers_preview.png'
 Time: 00:05.93 (Saving: 00:00.43)
 
 Fra:1 Mem:77.56M (Peak 78.08M) | Time:00:06.23 | Mem:0.00M, Peak:0.00M | Scene | Synchronizing object | running_shoes
@@ -130,7 +130,7 @@ Fra:1 Mem:60.77M (Peak 60.77M) | Time:00:00.02 | Mem:2.69M, Peak:2.69M | Scene, 
 Fra:1 Mem:68.94M (Peak 68.94M) | Time:00:00.13 | Remaining:00:06.87 | Mem:10.72M, Peak:10.72M | Scene, ViewLayer | Sample 1/64
 Fra:1 Mem:72.32M (Peak 77.38M) | Time:00:05.34 | Mem:10.72M, Peak:10.72M | Scene, ViewLayer | Sample 64/64
 Fra:1 Mem:72.32M (Peak 77.38M) | Time:00:05.34 | Mem:10.72M, Peak:10.72M | Scene, ViewLayer | Finished
-Saved: '/home/daviseib/Dokumente/VSCode/Velo Client/server/cosmetics-seed/wear/running_shoes_preview.png'
+Saved: '/home/daviseib/Dokumente/VSCode/QRX_ Client/server/cosmetics-seed/wear/running_shoes_preview.png'
 Time: 00:05.42 (Saving: 00:00.06)
 
 Fra:1 Mem:77.70M (Peak 77.70M) | Time:00:05.73 | Mem:0.00M, Peak:0.00M | Scene | Synchronizing object | combat_boots
@@ -197,7 +197,7 @@ Fra:1 Mem:61.24M (Peak 61.24M) | Time:00:00.11 | Mem:2.95M, Peak:2.95M | Scene, 
 Fra:1 Mem:69.42M (Peak 69.42M) | Time:00:00.22 | Remaining:00:06.85 | Mem:10.97M, Peak:10.97M | Scene, ViewLayer | Sample 1/64
 Fra:1 Mem:72.80M (Peak 77.86M) | Time:00:05.79 | Mem:10.97M, Peak:10.97M | Scene, ViewLayer | Sample 64/64
 Fra:1 Mem:72.80M (Peak 77.86M) | Time:00:05.79 | Mem:10.97M, Peak:10.97M | Scene, ViewLayer | Finished
-Saved: '/home/daviseib/Dokumente/VSCode/Velo Client/server/cosmetics-seed/wear/combat_boots_preview.png'
+Saved: '/home/daviseib/Dokumente/VSCode/QRX_ Client/server/cosmetics-seed/wear/combat_boots_preview.png'
 Time: 00:05.83 (Saving: 00:00.02)
 
 Fra:1 Mem:76.87M (Peak 77.86M) | Time:00:05.95 | Mem:0.00M, Peak:0.00M | Scene | Synchronizing object | sandals
@@ -261,7 +261,7 @@ Fra:1 Mem:58.34M (Peak 58.34M) | Time:00:00.02 | Mem:1.38M, Peak:1.38M | Scene, 
 Fra:1 Mem:66.51M (Peak 66.51M) | Time:00:00.06 | Remaining:00:02.64 | Mem:9.40M, Peak:9.40M | Scene, ViewLayer | Sample 1/64
 Fra:1 Mem:69.89M (Peak 74.96M) | Time:00:04.94 | Mem:9.40M, Peak:9.40M | Scene, ViewLayer | Sample 64/64
 Fra:1 Mem:69.89M (Peak 74.96M) | Time:00:04.94 | Mem:9.40M, Peak:9.40M | Scene, ViewLayer | Finished
-Saved: '/home/daviseib/Dokumente/VSCode/Velo Client/server/cosmetics-seed/wear/sandals_preview.png'
+Saved: '/home/daviseib/Dokumente/VSCode/QRX_ Client/server/cosmetics-seed/wear/sandals_preview.png'
 Time: 00:04.97 (Saving: 00:00.02)
 
 Fra:1 Mem:77.04M (Peak 77.04M) | Time:00:05.18 | Mem:0.00M, Peak:0.00M | Scene | Synchronizing object | fluffy_slippers
@@ -328,7 +328,7 @@ Fra:1 Mem:58.63M (Peak 58.63M) | Time:00:00.01 | Mem:1.53M, Peak:1.53M | Scene, 
 Fra:1 Mem:66.81M (Peak 66.81M) | Time:00:00.05 | Remaining:00:02.79 | Mem:9.55M, Peak:9.55M | Scene, ViewLayer | Sample 1/64
 Fra:1 Mem:70.18M (Peak 75.25M) | Time:00:01.41 | Mem:9.55M, Peak:9.55M | Scene, ViewLayer | Sample 64/64
 Fra:1 Mem:70.18M (Peak 75.25M) | Time:00:01.41 | Mem:9.55M, Peak:9.55M | Scene, ViewLayer | Finished
-Saved: '/home/daviseib/Dokumente/VSCode/Velo Client/server/cosmetics-seed/wear/fluffy_slippers_preview.png'
+Saved: '/home/daviseib/Dokumente/VSCode/QRX_ Client/server/cosmetics-seed/wear/fluffy_slippers_preview.png'
 Time: 00:01.42 (Saving: 00:00.00)
 
 

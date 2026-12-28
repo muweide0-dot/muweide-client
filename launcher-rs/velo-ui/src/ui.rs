@@ -55,7 +55,7 @@ pub struct WindowSpec {
 impl Default for WindowSpec {
     fn default() -> Self {
         WindowSpec {
-            title: "Velo Client Launcher".into(),
+            title: "QRX_ Client Launcher".into(),
             width: 1100.0,
             height: 680.0,
             min_width: 0.0,

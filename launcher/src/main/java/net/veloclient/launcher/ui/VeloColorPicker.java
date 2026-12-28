@@ -23,7 +23,7 @@ import java.util.Locale;
 
 /**
  * The launcher's colour picker: a {@link ColorPicker} (same value / onAction API, so it drops in everywhere) whose
- * popup is Velo's own dark panel - saturation/brightness field, hue bar, hex field, before/after preview and quick
+ * popup is QRX_'s own dark panel - saturation/brightness field, hue bar, hex field, before/after preview and quick
  * colours - instead of JavaFX's white palette and its "Custom Colors" dialog (white text on white, owner 1.5.1).
  * The value is committed (onAction fires) when a drag ends, a quick colour is clicked or the hex is confirmed, so the
  * views that rebuild on every change don't rebuild on every mouse move.

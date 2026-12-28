@@ -79,7 +79,7 @@ public final class SettingsTabScreen extends VeloWindow implements net.veloclien
 
 		y = section("Controls", y, 5);
 		var menuKey = net.veloclient.velo.client.keybind.VeloKeybinds.OPEN_MOD_MENU;
-		addDrawableChild(new VeloValueRow(x, y, width, ROW_HEIGHT, Text.literal("Open Velo menu"), VeloValueRow.Kind.KEY,
+		addDrawableChild(new VeloValueRow(x, y, width, ROW_HEIGHT, Text.literal("Open QRX_ menu"), VeloValueRow.Kind.KEY,
 				() -> menuKey.getBoundKeyLocalizedText().getString(), null,
 				b -> {
 					listeningForMenuKey = true;
@@ -105,11 +105,11 @@ public final class SettingsTabScreen extends VeloWindow implements net.veloclien
 
 		// One "all" switch, then two columns of single screens.
 		boolean lobby = net.veloclient.velo.client.lobby.Lobby.supported();
-		y = section("Velo screens", y, lobby ? 7 : 6);
+		y = section("QRX_ screens", y, lobby ? 7 : 6);
 		int half = (width - CARD_PAD) / 2;
 		int right = x + half + CARD_PAD;
 		addDrawableChild(new VeloValueRow(x, y, width, ROW_HEIGHT, Text.literal("All Minecraft screens"), VeloValueRow.Kind.CHOICE,
-				() -> allScreens() == null ? "Mixed" : allScreens() ? "Velo" : "Vanilla", null,
+				() -> allScreens() == null ? "Mixed" : allScreens() ? "QRX_" : "Vanilla", null,
 				b -> VeloScreens.setAll(!Boolean.TRUE.equals(allScreens()))));
 		y += ROW_HEIGHT;
 		addDrawableChild(screenRow(x, y, half, "Multiplayer", VeloScreens::servers, VeloScreens::setServers));
@@ -190,7 +190,7 @@ public final class SettingsTabScreen extends VeloWindow implements net.veloclien
 				contentX() + 2, contentBottom() - 10, VeloStyle.textMuted());
 	}
 
-	/** True / false when every screen is Velo / vanilla, null when mixed. */
+	/** True / false when every screen is QRX_ / vanilla, null when mixed. */
 	private static Boolean allScreens() {
 		boolean[] all = {VeloScreens.title(), VeloScreens.pause(), VeloScreens.resourcePacks(), VeloScreens.controls(), VeloScreens.statistics(),
 				VeloScreens.advancements(), VeloScreens.servers(), VeloScreens.worlds(), VeloScreens.dialogs()};
@@ -203,11 +203,11 @@ public final class SettingsTabScreen extends VeloWindow implements net.veloclien
 		return first;
 	}
 
-	/** "Velo" / "Vanilla" switch for one of the screens Velo replaces. */
+	/** "QRX_" / "Vanilla" switch for one of the screens QRX_ replaces. */
 	private VeloValueRow screenRow(int x, int y, int width, String label, java.util.function.BooleanSupplier get,
 			java.util.function.Consumer<Boolean> set) {
 		return new VeloValueRow(x, y, width, ROW_HEIGHT, Text.literal(label), VeloValueRow.Kind.CHOICE,
-				() -> get.getAsBoolean() ? "Velo" : "Vanilla", null, b -> set.accept(!get.getAsBoolean()));
+				() -> get.getAsBoolean() ? "QRX_" : "Vanilla", null, b -> set.accept(!get.getAsBoolean()));
 	}
 
 	/** Reserves a titled card for {@code rows} rows starting at {@code y}; returns the first row's y. */

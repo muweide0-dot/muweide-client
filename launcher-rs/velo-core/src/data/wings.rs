@@ -340,7 +340,7 @@ const PREVIEW_SECS: u64 = 300;
 
 /// The cached file for a hash, downloading it first if needed (blocking); None if that fails. Cosmetic art comes from
 /// `/v1/assets/file` with the session: the server sends it whole when you own the item (or someone online wears it),
-/// else a small watermarked picture (`X-Velo-Preview`), kept as `<sha>.preview` - the game shares this cache and reads it
+/// else a small watermarked picture (`X-QRX_-Preview`), kept as `<sha>.preview` - the game shares this cache and reads it
 /// the same way. Older servers without that route answer 404: then the public `/v1/cosmetics/file`.
 pub fn file(env: &Env, sha: Option<&str>) -> Option<PathBuf> {
     fetch(env, sha, false)
@@ -375,7 +375,7 @@ fn fetch(env: &Env, sha: Option<&str>, allow_preview: bool) -> Option<PathBuf> {
         }
         let mut response = request.call()?;
         let status = response.status().as_u16();
-        let low_res = response.headers().contains_key("X-Velo-Preview");
+        let low_res = response.headers().contains_key("X-QRX_-Preview");
         let bytes = if status == 200 { response.body_mut().with_config().limit(256 * 1024 * 1024).read_to_vec()? } else { Vec::new() };
         Ok((status, low_res, bytes))
     };

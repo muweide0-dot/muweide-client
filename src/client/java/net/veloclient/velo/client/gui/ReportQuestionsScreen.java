@@ -16,8 +16,8 @@ import java.util.List;
 import java.util.function.Supplier;
 
 /**
- * The Velo team's questions about one of the player's bug reports, as a small conversation, and a box to answer.
- * Opened from the "The Velo team has a question" toast. The answer lands on the report and its tracker issue.
+ * The QRX_ team's questions about one of the player's bug reports, as a small conversation, and a box to answer.
+ * Opened from the "The QRX_ team has a question" toast. The answer lands on the report and its tracker issue.
  */
 public final class ReportQuestionsScreen extends VeloWindow {
 
@@ -135,7 +135,7 @@ public final class ReportQuestionsScreen extends VeloWindow {
 			for (String line : lines) {
 				textW = Math.max(textW, this.textRenderer.getWidth(line));
 			}
-			String who = m.team() ? (m.name().isBlank() ? "Velo team" : m.name() + " · Velo team") : "You";
+			String who = m.team() ? (m.name().isBlank() ? "QRX_ team" : m.name() + " · QRX_ team") : "You";
 			int bw = Math.max(textW, this.textRenderer.getWidth(who)) + 16;
 			int bh = lines.size() * 10 + 22;
 			cursor -= bh;

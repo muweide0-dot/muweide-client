@@ -20,7 +20,7 @@ public final class StoreCatalog {
 	}
 
 	private static StoreItem cape(String id, String name, String description, int priceCoins) {
-		// Not for sale any more (the Velo Originals replaced them) - still yours if you own one.
+		// Not for sale any more (the QRX_ Originals replaced them) - still yours if you own one.
 		return new StoreItem(id, name, description, priceCoins, "/net/veloclient/launcher/store/cape/" + id + ".gif", null, false);
 	}
 

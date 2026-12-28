@@ -31,7 +31,7 @@ public final class PixelStats {
 		long now = System.nanoTime();
 		if (now - last > 8_000_000_000L) {
 			if (last != 0) {
-				StringBuilder sb = new StringBuilder("Velo entity px histogram per frame (<.5,<1,<2,<4,<8,<16,<64,more): ");
+				StringBuilder sb = new StringBuilder("QRX_ entity px histogram per frame (<.5,<1,<2,<4,<8,<16,<64,more): ");
 				HIST.forEach((k, v) -> {
 					sb.append(k).append('[');
 					for (int i = 0; i < 8; i++) {

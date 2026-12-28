@@ -12,7 +12,7 @@ use std::path::{Path, PathBuf};
 
 pub const JAR: &str = "liveswitch-velo.jar";
 
-/// Defaults for a profile that has no LiveSwitch settings yet. Velo has its own buttons, and the launcher writes jars into
+/// Defaults for a profile that has no LiveSwitch settings yet. QRX_ has its own buttons, and the launcher writes jars into
 /// `mods/` itself, which must not get loaded into a running game on their own. `standbyDisabledMods` (0.3.0) loads
 /// disabled mods at start so they can be switched on instantly - a disabled Lithium next to C2ME crashed the game that way.
 const DEFAULT_CONFIG: &str =
@@ -66,7 +66,7 @@ fn run(resources: &Path, game_dir: &Path, mods_dir: &Path, version: &str) -> Res
         keep_disabled_mods_out(&config)?;
     }
     std::fs::create_dir_all(game_dir.join("config").join("velo-client"))?;
-    std::fs::write(marker, "installed by Velo\n")?;
+    std::fs::write(marker, "installed by QRX_\n")?;
     Ok(())
 }
 

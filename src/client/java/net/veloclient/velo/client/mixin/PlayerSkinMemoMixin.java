@@ -9,7 +9,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 *///?}
 
 /**
- * Velo Turbo (26.1+): a remote player's skin textures, kept until the next client tick. getSkin() runs the lookup (and
+ * QRX_ Turbo (26.1+): a remote player's skin textures, kept until the next client tick. getSkin() runs the lookup (and
  * every other mod's hook on it: Essential's outfit and profile managers, the skin future) several times per player per
  * frame, and its answer only changes with the game's tick. The local player is never kept (skin try-on, cape picks).
  * Priority 1500: the keep happens after the other mixins on the method have had their say. Off with -Dvelo.skinMemo=false.

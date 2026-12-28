@@ -1,4 +1,4 @@
-"""Hand-built cover for the Velo Client 0.9.91 hotfix post (1600x976, the launcher's cover size).
+"""Hand-built cover for the QRX_ Client 0.9.91 hotfix post (1600x976, the launcher's cover size).
 
 Usage: python3 tools/news/make_cover_0_9_91.py <repo> <out.jpg>  (needs Pillow). The right side is drawn, not
 screenshotted: the World Hosting connection, a tab list with a Name Style and an HD partner server card.
@@ -190,7 +190,7 @@ def main():
     link(img, (host[0] + 46, host[1]), (relay[0] - 58, relay[1]), 6)
     link(img, (relay[0] + 58, relay[1]), (friend[0] - 46, friend[1]), 20)
     node(img, host, 46, "Your world", "no port forwarding", "host")
-    node(img, relay, 58, "Velo relay", "api.velo-client.com", "relay")
+    node(img, relay, 58, "QRX_ relay", "api.qrx.invalid", "relay")
     node(img, friend, 46, "Your friend", "joined in 1.2 s", "friend")
 
     # ---- Tab list with a Name Style ----
@@ -248,7 +248,7 @@ def main():
     d = ImageDraw.Draw(img, "RGBA")
     logo = Image.open(REPO / "velo-site/assets/logo.png").convert("RGBA").resize((64, 64), Image.LANCZOS)
     img.alpha_composite(logo, (84, 82))
-    d.text((164, 114), "VELO CLIENT", font=font("Sora-Bold.ttf", 30), fill=TEXT, anchor="lm")
+    d.text((164, 114), "QRX_ CLIENT", font=font("Sora-Bold.ttf", 30), fill=TEXT, anchor="lm")
 
     gradient_text(img, (74, 170), "0.9.91", font("Sora-Bold.ttf", 176), (255, 255, 255), (240, 53, 61), halo=RED)
     d = ImageDraw.Draw(img, "RGBA")

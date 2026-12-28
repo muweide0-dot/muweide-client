@@ -410,7 +410,7 @@
 .settings-toc-btn:hover { -fx-text-fill: -v-text; }
 .settings-toc-on, .settings-toc-on:hover { -fx-text-fill: -v-text; -fx-border-color: transparent transparent -v-red transparent; }
 
-/* store: search, Velo+ tab, coins / referral / item pages built from parts */
+/* store: search, QRX_+ tab, coins / referral / item pages built from parts */
 .v-seg-item.v-store-plus-tab, .v-seg-item.v-store-plus-tab:hover { -fx-text-fill: -v-red; }
 .v-seg-item-on.v-store-plus-tab, .v-seg-item-on.v-store-plus-tab:hover { -fx-text-fill: -v-text; }
 .v-store-back { -fx-background-color: -v-s1; -fx-background-radius: 8; }

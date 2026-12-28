@@ -10,7 +10,7 @@ import net.veloclient.velo.client.modules.performance.SodiumTreePool;
 *///?}
 
 /**
- * Velo Turbo: marks Sodium's cull pass (on its "Async Cull Thread") for {@link
+ * QRX_ Turbo: marks Sodium's cull pass (on its "Async Cull Thread") for {@link
  * net.veloclient.velo.client.modules.performance.SodiumTreePool} - trees built in between use pooled arrays, the
  * portal trees' arrays go back when the pass returns. Only with Sodium on 26.2+ (VeloMixinPlugin).
  */

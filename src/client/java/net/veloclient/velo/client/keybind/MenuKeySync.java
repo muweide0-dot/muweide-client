@@ -8,8 +8,8 @@ import net.minecraft.client.util.InputUtil;
 import net.veloclient.velo.config.ConfigManager;
 
 /**
- * Keeps the Velo menu key (default Right Shift) in {@code config/menu-key.json} - shared with the
- * launcher's Settings, so it can be changed there, in Velo's own Settings tab, or in vanilla's
+ * Keeps the QRX_ menu key (default Right Shift) in {@code config/menu-key.json} - shared with the
+ * launcher's Settings, so it can be changed there, in QRX_'s own Settings tab, or in vanilla's
  * Controls screen, and every place shows the same key. The file wins at startup (that's how a
  * change made in the launcher arrives); after that, any change made in game is written back.
  * Keys use vanilla's own names ({@code key.keyboard.right.shift}), same as options.txt.

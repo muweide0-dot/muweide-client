@@ -293,7 +293,7 @@ public final class ScreenShareDetector {
 
 	/**
 	 * Background clip recorders (Medal, Outplayed, Insights...) capture all the time as an instant-replay buffer, like
-	 * Velo's own Clips - that's not sharing your screen, so they don't count.
+	 * QRX_'s own Clips - that's not sharing your screen, so they don't count.
 	 */
 	private static final String[] ALWAYS_ON_CLIPPERS = {"medal", "outplayed", "insights", "overwolf"};
 

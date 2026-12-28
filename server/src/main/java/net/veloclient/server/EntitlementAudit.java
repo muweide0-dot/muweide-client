@@ -14,7 +14,7 @@ import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
 /**
- * Who fetched Velo+ proofs and Addons jars from where. An account used from many addresses in a day is the typical sign
+ * Who fetched QRX_+ proofs and Addons jars from where. An account used from many addresses in a day is the typical sign
  * of a shared proof or account, so it is flagged (logged once a day, listed for the owner) - never blocked automatically,
  * so a member on mobile data or a VPN isn't locked out. Every Addons download and every flag is appended to
  * {@code data/security/entitlements.jsonl}; proof fetches only count addresses (they happen on every start).
@@ -50,7 +50,7 @@ final class EntitlementAudit {
 			Long last = flagged.get(uuid);
 			if (last == null || last < now - DAY) {
 				flagged.put(uuid, now);
-				System.out.println("[security] " + username + " (" + uuid + ") fetched Velo+ entitlements from " + ips.size()
+				System.out.println("[security] " + username + " (" + uuid + ") fetched QRX_+ entitlements from " + ips.size()
 						+ " addresses in 24 h - shared proof or account?");
 				write(uuid, username, ip, "flag", ips.size() + " addresses in 24 h");
 			}

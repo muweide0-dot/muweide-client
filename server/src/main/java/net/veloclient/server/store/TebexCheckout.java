@@ -16,7 +16,7 @@ import java.util.HexFormat;
 
 /**
  * Talks to the Tebex Headless API (https://docs.tebex.io/developers/headless-api/overview): the packages (coin packs,
- * Velo+ monthly / yearly) are set up in the Tebex webstore with their prices; we open a basket, put the package in and
+ * QRX_+ monthly / yearly) are set up in the Tebex webstore with their prices; we open a basket, put the package in and
  * send the player to Tebex's checkout. Tebex is the merchant of record: it takes the payment (cards, PayPal,
  * paysafecard, ...), handles VAT/sales tax, refunds and chargebacks, and pays out.
  *
@@ -119,8 +119,8 @@ public final class TebexCheckout {
 	public CodeCheck check(long packageId, String tebexCode, boolean creator) {
 		try {
 			JsonObject create = new JsonObject();
-			create.addProperty("complete_url", "https://velo-client.com/store");
-			create.addProperty("cancel_url", "https://velo-client.com/store");
+			create.addProperty("complete_url", "https://qrx.invalid/store");
+			create.addProperty("cancel_url", "https://qrx.invalid/store");
 			JsonObject basket = data(send("/accounts/" + publicToken + "/baskets", create));
 			String ident = basket.get("ident").getAsString();
 			JsonObject add = new JsonObject();
@@ -139,7 +139,7 @@ public final class TebexCheckout {
 		}
 	}
 
-	/** A basket holding the Velo+ subscription package {@code packageId} (monthly, or yearly when {@code yearly}). */
+	/** A basket holding the QRX_+ subscription package {@code packageId} (monthly, or yearly when {@code yearly}). */
 	public Basket createSubscriptionCheckout(String uuid, String username, long packageId, String returnUrl, String completeUrl, boolean yearly)
 			throws Exception {
 		JsonObject custom = new JsonObject();
@@ -152,7 +152,7 @@ public final class TebexCheckout {
 		return basket(custom, packageId, returnUrl, completeUrl);
 	}
 
-	/** The Velo+ checkout with a sale coupon on it; fails when Tebex doesn't take the coupon. */
+	/** The QRX_+ checkout with a sale coupon on it; fails when Tebex doesn't take the coupon. */
 	public Basket createSubscriptionCheckout(String uuid, String username, long packageId, String returnUrl, String completeUrl, boolean yearly,
 			String coupon) throws Exception {
 		Basket basket = createSubscriptionCheckout(uuid, username, packageId, returnUrl, completeUrl, yearly);

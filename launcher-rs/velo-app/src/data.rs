@@ -77,7 +77,7 @@ pub fn play_time(env: &Env) -> velo_core::store::PlayTime {
     velo_core::store::load_play_time(&layout(env))
 }
 
-/// `modCount`: the jars in the profile's mods folder, without Velo's own and the Fabric API.
+/// `modCount`: the jars in the profile's mods folder, without QRX_'s own and the Fabric API.
 pub fn mod_count(env: &Env, instance_id: &str) -> usize {
     let Ok(dir) = std::fs::read_dir(env.mods_dir(instance_id)) else { return 0 };
     dir.flatten()

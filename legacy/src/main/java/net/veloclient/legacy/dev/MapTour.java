@@ -127,7 +127,7 @@ final class MapTour {
 			LegacyTour.shot(mc, "map-death-list");
 		}
 		if (ticks == 505) {
-			VeloLegacy.LOGGER.info("Velo tour done");
+			VeloLegacy.LOGGER.info("QRX_ tour done");
 			mc.stop();
 		}
 	}

@@ -3,7 +3,7 @@ package net.veloclient.velo.client.hud;
 import net.minecraft.client.gui.DrawContext;
 
 /**
- * Velo Turbo HUD frame cache. Velo's HUD modules rebuilt their whole draw list every frame - at 2500 FPS that is
+ * QRX_ Turbo HUD frame cache. QRX_'s HUD modules rebuilt their whole draw list every frame - at 2500 FPS that is
  * 2500 times a second for a picture the monitor shows at 144-240 Hz (~4.6% of the render thread on our bench).
  * Now the modules draw at most 360 times a second: while they draw, the extractor's render state is swapped for a
  * {@link Recorder} that forwards every element to the real state and remembers it; in the frames between, the
@@ -91,7 +91,7 @@ public final class HudFrameCache {
 	private static int recordedHeight;
 	private static int recordedScale;
 	/**
-	 * The recording holds the whole HUD (TurboHudWholeMixin) rather than only Velo's modules (HudManager). Both recordings
+	 * The recording holds the whole HUD (TurboHudWholeMixin) rather than only QRX_'s modules (HudManager). Both recordings
 	 * share this cache, and which one runs flips with Gnetum's cache (HudCacheTuner switches it every 3 s while it measures,
 	 * after every join). Replaying a modules-only list as the whole HUD dropped crosshair, vignette and hotbar for a few
 	 * frames; replaying a whole-HUD list inside the modules' slot under Gnetum drew crosshair and vignette twice (the
@@ -128,7 +128,7 @@ public final class HudFrameCache {
 
 	/**
 	 * Whole-HUD mode (TurboHudWholeMixin): when Gnetum isn't caching (not installed, or the tuner found a light HUD), the
-	 * entire vanilla + Velo HUD - hotbar, chat, scoreboard, every module - is recorded and replayed like the modules are:
+	 * entire vanilla + QRX_ HUD - hotbar, chat, scoreboard, every module - is recorded and replayed like the modules are:
 	 * Gnetum's saving on the CPU without its full-screen blend on the GPU (the hotbar alone was 9% of a frame).
 	 */
 	public static boolean wholeHud() {
@@ -143,7 +143,7 @@ public final class HudFrameCache {
 	private static boolean allowed() {
 		//? if <26.1 {
 		// 1.21.x: the HUD is drawn live every frame again (as up to 1.5.1). The record-and-replay HUD came to 1.21.11 with
-		// 1.6.0 and HUD flicker reports followed (VELO-223, AMD) - no saving is worth a blinking hotbar.
+		// 1.6.0 and HUD flicker reports followed (QRX_-223, AMD) - no saving is worth a blinking hotbar.
 		if (true) {
 			return false;
 		}
@@ -540,7 +540,7 @@ public final class HudFrameCache {
 	//?} else if >=26.2 {
 	/*// Canvas recordings: the elements that stay in the frame's own state (crosshair and vignette with their inverting /
 	// darkening blends, pictures-in-picture, oversized items). They are handed to every frame that shows the canvas, under
-	// it - before, the frames between recordings had no crosshair and no vignette (the blinking of VELO-215 / VELO-247).
+	// it - before, the frames between recordings had no crosshair and no vignette (the blinking of QRX_-215 / QRX_-247).
 	private static byte[] liveOps = new byte[16];
 	private static Object[] liveArgs = new Object[16];
 	private static int liveCount;

@@ -27,12 +27,12 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 /**
- * Everything Velo does to a player's in-world name tag, in one place and in a fixed order:
+ * Everything QRX_ does to a player's in-world name tag, in one place and in a fixed order:
  * <ol>
  * <li>Nick Hider scrambles other players' names into obfuscated (§k) text of the same length;</li>
  * <li>otherwise Name Styles mark the player's name;</li>
- * <li>the Velo badge (see {@link VeloBadge}) goes in front - always for you, and for other players online with
- * Velo Client (see {@link VeloUserRegistry#isOnline}).</li>
+ * <li>the QRX_ badge (see {@link VeloBadge}) goes in front - always for you, and for other players online with
+ * QRX_ Client (see {@link VeloUserRegistry#isOnline}).</li>
  * </ol>
  * These used to be three separate {@code @Inject(RETURN, cancellable)} mixins on the same method. Setting a return
  * value cancels, and a cancelled RETURN injection returns right away - so whichever ran first won and the others

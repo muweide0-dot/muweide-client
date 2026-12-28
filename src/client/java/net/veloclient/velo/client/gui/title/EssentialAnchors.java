@@ -2,7 +2,7 @@ package net.veloclient.velo.client.gui.title;
 
 /**
  * Where to park vanilla's invisible menu buttons so Essential's character and side menu land in the free space
- * right of Velo's menu, on every screen size.
+ * right of QRX_'s menu, on every screen size.
  *
  * <p>Essential 1.4 (PauseMenuDisplay / LeftSideBar, decompiled) lays out from the live bounds of the "top group"
  * (singleplayer + multiplayer on the title screen, Back to Game in the pause menu):
@@ -43,7 +43,7 @@ public final class EssentialAnchors {
 	}
 
 	/**
-	 * @param freeLeft first free x right of Velo's own menu
+	 * @param freeLeft first free x right of QRX_'s own menu
 	 * @param canSplit true when there are two top anchors (title screen) - lets the character be moved off-screen
 	 *                 while the side menu stays put, for screens too narrow for both
 	 * @return the plan, or null if neither the character nor (when it can't be split) the menu fit
@@ -93,7 +93,7 @@ public final class EssentialAnchors {
 	}
 
 	/**
-	 * Velo's menu centred or on the right (Customize): the anchors span the whole menu ({@code left..right}), so the
+	 * QRX_'s menu centred or on the right (Customize): the anchors span the whole menu ({@code left..right}), so the
 	 * character goes into the free space left of it - Essential's own layout - and the side menu right of it.
 	 * {@link Plan#playerShown()} is false when the character doesn't fit there whole, or would end past the middle of
 	 * the screen (dead to clicks); the caller then parks the singleplayer anchor off-screen to the left, which takes

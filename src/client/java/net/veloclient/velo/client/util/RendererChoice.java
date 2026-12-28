@@ -8,7 +8,7 @@ import java.nio.file.Path;
 import net.fabricmc.loader.api.FabricLoader;
 
 /**
- * The player's choice between Velo's own Vulkan renderer (builds that carry it) and OpenGL. One file in the game folder,
+ * The player's choice between QRX_'s own Vulkan renderer (builds that carry it) and OpenGL. One file in the game folder,
  * shared with the launcher: no file means automatic (Vulkan wherever it can run), "opengl" is never overridden. Read
  * before Minecraft is loaded, so nothing here may touch the game.
  */
@@ -21,7 +21,7 @@ public final class RendererChoice {
 	private RendererChoice() {
 	}
 
-	/** Whether this build carries Velo's Vulkan renderer. */
+	/** Whether this build carries QRX_'s Vulkan renderer. */
 	public static boolean available() {
 		return FabricLoader.getInstance().getModContainer("velo-client")
 				.map(mod -> mod.findPath("velo-vulkan.mixins.json").isPresent()).orElse(false);

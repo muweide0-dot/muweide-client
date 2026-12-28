@@ -111,7 +111,7 @@ public final class VeloSwitchboardScreen extends VeloWindow implements net.veloc
 		returnTo(parent);
 	}
 
-	/** LiveSwitch's own screen (its key, command or button): Velo's opens instead. */
+	/** LiveSwitch's own screen (its key, command or button): QRX_'s opens instead. */
 	public static void maybeReplace(MinecraftClient client, Screen screen) {
 		if (screen.getClass().getName().equals("dev.liveswitch.client.screen.LiveSwitchScreen") && LiveSwitchBridge.usable()) {
 			client.setScreen(new VeloSwitchboardScreen(null));
@@ -146,7 +146,7 @@ public final class VeloSwitchboardScreen extends VeloWindow implements net.veloc
 		refresh();
 		if (!timed) {
 			timed = true;
-			net.veloclient.velo.VeloClient.LOGGER.info("[Velo] Mods & Packs opened in {} ms", (System.nanoTime() - from) / 1_000_000);
+			net.veloclient.velo.VeloClient.LOGGER.info("[QRX_] Mods & Packs opened in {} ms", (System.nanoTime() - from) / 1_000_000);
 		}
 	}
 
@@ -212,7 +212,7 @@ public final class VeloSwitchboardScreen extends VeloWindow implements net.veloc
 					long from = System.nanoTime();
 					List<LauncherProfiles.ModFile> files = LauncherProfiles.files(folder);
 					READ.put(folder, new FolderRead(stamp, files));
-					net.veloclient.velo.VeloClient.LOGGER.info("[Velo] Read {} mod files in {} ms (in the background)", files.size(),
+					net.veloclient.velo.VeloClient.LOGGER.info("[QRX_] Read {} mod files in {} ms (in the background)", files.size(),
 							(System.nanoTime() - from) / 1_000_000);
 				} finally {
 					READING.remove(folder);
@@ -764,7 +764,7 @@ public final class VeloSwitchboardScreen extends VeloWindow implements net.veloc
 			return mod.locked() ? "Kept up to date by the launcher" : mod.on() ? "On in this profile" : "Off in this profile";
 		}
 		if (mod.locked()) {
-			return mod.state().equals("LOCKED") ? "Always on" : "Used by Velo - switch it in the launcher";
+			return mod.state().equals("LOCKED") ? "Always on" : "Used by QRX_ - switch it in the launcher";
 		}
 		return switch (mod.state()) {
 			case "ON_AFTER_RESTART" -> "Turns on at the next start";
@@ -802,7 +802,7 @@ public final class VeloSwitchboardScreen extends VeloWindow implements net.veloc
 		return id;
 	}
 
-	/** LiveSwitch's reasons in everyday words; one it has that Velo does not know is shown as it is. */
+	/** LiveSwitch's reasons in everyday words; one it has that QRX_ does not know is shown as it is. */
 	private String friendly(String reason) {
 		String who = "";
 		int colon = reason.indexOf(": ");

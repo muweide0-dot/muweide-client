@@ -9,17 +9,17 @@ competing client on Modrinth at the time of the run. All 48 runs of the final se
 - Two small terrain changes, both on by default. As shipped, flying over open terrain gained +9 % on 1.21.11 and +5 %
   on 26.2; standing +7 % on 26.2 (only partly from these two) and nothing on 1.21.11. Crowded scenes were not
   re-measured before/after.
-- Not a leap. The one large lever left is Velo's own 1.21.11 Vulkan renderer (still dev builds only).
-- The 1.21.11 gap is a graphics API gap: the rival client runs Vulkan there, the Velo release runs OpenGL. With both on
-  OpenGL, Velo is well ahead.
+- Not a leap. The one large lever left is QRX_'s own 1.21.11 Vulkan renderer (still dev builds only).
+- The 1.21.11 gap is a graphics API gap: the rival client runs Vulkan there, the QRX_ release runs OpenGL. With both on
+  OpenGL, QRX_ is well ahead.
 
 ## Before / after, as shipped (each client's own default settings)
 
 Before = merge-dec1 d73eeb90, after = this branch.
 
-| scene | Velo before | Velo after | rival client | gap before | gap after |
+| scene | QRX_ before | QRX_ after | rival client | gap before | gap after |
 |---|---|---|---|---|---|
-| 1.21.11 plain (Velo OpenGL, rival Vulkan) | 792 / 1201 | 782 / 1305 | 957 / 1930 | -17 % / -38 % | -18 % / -32 % |
+| 1.21.11 plain (QRX_ OpenGL, rival Vulkan) | 792 / 1201 | 782 / 1305 | 957 / 1930 | -17 % / -38 % | -18 % / -32 % |
 | 26.2 plain (both Vulkan) | 1430 / 1649 | 1537 / 1737 | 1036 / 1958 | +38 % / -16 % | +48 % / -11 % |
 
 "After" also contains two commits from other work (cc901666 text caches, 69f2166e hand and foot effects), so not all of
@@ -28,35 +28,35 @@ figures under "What changed" are the clean attribution.
 
 Crowd scenes, after only (no same-session "before" run):
 
-| scene | Velo | rival client | gap |
+| scene | QRX_ | rival client | gap |
 |---|---|---|---|
 | 1.21.11 crowd | 411 / 1204 | 358 / 806 | +15 % / +49 % |
 | 26.2 crowd | 806 / 1688 | 490 / 1176 | +64 % / +44 % |
 
-1.21.11 with Velo's own Vulkan (dev jar): plain 981 / 1671, crowd 423 / 1602.
+1.21.11 with QRX_'s own Vulkan (dev jar): plain 981 / 1671, crowd 423 / 1602.
 
-1 % lows (standing / flying): 1.21.11 plain Velo OpenGL 300 / 330, rival 368 / 369 (rival better). 26.2 plain Velo
+1 % lows (standing / flying): 1.21.11 plain QRX_ OpenGL 300 / 330, rival 368 / 369 (rival better). 26.2 plain QRX_
 441 / 464, rival 390 / 379.
 
 ## Equal video settings, after
 
-The rival client switches three options down by itself: texture filtering off (Velo default RGSS), fast clouds (Velo:
-fancy), no entity shadows (Velo: on). Here every run uses the rival's three values.
+The rival client switches three options down by itself: texture filtering off (QRX_ default RGSS), fast clouds (QRX_:
+fancy), no entity shadows (QRX_: on). Here every run uses the rival's three values.
 
-| scene | Velo | rival client | gap |
+| scene | QRX_ | rival client | gap |
 |---|---|---|---|
-| 1.21.11 plain, Velo OpenGL (release) vs rival Vulkan | 804 / 1344 | 956 / 1957 | -16 % / -31 % |
-| 1.21.11 plain, both Vulkan (Velo = dev jar) | 1005 / 1787 | 956 / 1957 | +5 % / -9 % |
+| 1.21.11 plain, QRX_ OpenGL (release) vs rival Vulkan | 804 / 1344 | 956 / 1957 | -16 % / -31 % |
+| 1.21.11 plain, both Vulkan (QRX_ = dev jar) | 1005 / 1787 | 956 / 1957 | +5 % / -9 % |
 | 26.2 plain | 1618 / 1938 | 1064 / 1962 | +52 % / -1 % |
-| 1.21.11 crowd, Velo OpenGL vs rival Vulkan | 414 / 1254 | 371 / 800 | +12 % / +57 % |
-| 1.21.11 crowd, both Vulkan (Velo = dev jar) | 426 / 1678 | 371 / 800 | +15 % / +110 % |
+| 1.21.11 crowd, QRX_ OpenGL vs rival Vulkan | 414 / 1254 | 371 / 800 | +12 % / +57 % |
+| 1.21.11 crowd, both Vulkan (QRX_ = dev jar) | 426 / 1678 | 371 / 800 | +15 % / +110 % |
 | 26.2 crowd | 827 / 1856 | 476 / 1164 | +74 % / +59 % |
 
 ## 1.21.11, both on OpenGL, equal settings
 
 The rival client was switched to its OpenGL mode (not its default; confirmed in each log).
 
-| scene | Velo OpenGL | rival OpenGL | gap |
+| scene | QRX_ OpenGL | rival OpenGL | gap |
 |---|---|---|---|
 | plain | 804 / 1344 | 630 / 770 | +28 % / +75 % |
 | crowd | 414 / 1254 | 312 / 582 | +33 % / +115 % |
@@ -124,11 +124,11 @@ None of these were measured as builds; they were ranked out.
 - Occlusion culling from earlier-frame depth: ranked out here, built in the follow-up below.
 - Indirect draws and a persistent upload ring: expected gain small on this GPU.
 - Held item meshes on the GPU for 1.21.11, and skipping back-facing item quads: a few percent of CPU at best.
-- The crowded-spawn CPU list: Velo already leads those scenes by 12 % or more.
+- The crowded-spawn CPU list: QRX_ already leads those scenes by 12 % or more.
 
 ## Open decisions
 
-1. Ship Velo's own Vulkan on 1.21.11? Over release OpenGL, as shipped: plain +25 % / +28 %, crowd +3 % / +33 %.
+1. Ship QRX_'s own Vulkan on 1.21.11? Over release OpenGL, as shipped: plain +25 % / +28 %, crowd +3 % / +33 %.
 2. Default settings: RGSS, fancy clouds and entity shadows cost FPS next to a client that turns them off (26.2 plain
    flying 1737 as shipped, 1938 with the three off).
 3. The Auto preset on a fresh profile raises clouds from fast to fancy.
@@ -161,7 +161,7 @@ Nether and back ran clean; OpenGL hid the same share. An audit that re-tests eve
 picture, without the safety margins, missed 5 of 1,293,784 (turning) and 1 of 1,279,603 (flying). Those were not
 traced, so a one-picture pop is possible. The audit uses the same test code as the decision itself.
 
-Not covered: 26.3, 26.1, 1.21.x, Velo's own Vulkan renderer, AMD, Intel, Windows. A Sodium update that moves the
+Not covered: 26.3, 26.1, 1.21.x, QRX_'s own Vulkan renderer, AMD, Intel, Windows. A Sodium update that moves the
 hooked methods turns the feature off without a message.
 
 ## Real release install walk (26.2 plain)

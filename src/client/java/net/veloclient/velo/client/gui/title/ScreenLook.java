@@ -12,9 +12,9 @@ import java.util.HashMap;
 import java.util.Map;
 
 /**
- * Velo+ Customize: how the title screen, the pause menu and the loading screen look - edited in the launcher's
+ * QRX_+ Customize: how the title screen, the pause menu and the loading screen look - edited in the launcher's
  * Customize tab, saved in {@code config/screens.json} (on this PC only) and picked up live (the file is checked twice a
- * second). Without Velo+ every screen keeps Velo's own look; the file stays for when the membership comes back.
+ * second). Without QRX_+ every screen keeps QRX_'s own look; the file stays for when the membership comes back.
  *
  * <p>Positions are never pixels: an alignment (left / centre / right) plus offsets as a fraction of the screen, so a
  * layout made on one monitor fits every other window size and GUI scale. Key names avoid "Text"/"Box" (the build's
@@ -28,7 +28,7 @@ public final class ScreenLook {
 		public String background = "velo";
 		/** Extra darkness over the background, 0..100. */
 		public int dim = 0;
-		/** The dark fade behind the menu, 0..100 (100 = Velo's default). */
+		/** The dark fade behind the menu, 0..100 (100 = QRX_'s default). */
 		public int scrim = 100;
 		/** Blur of your own picture, 0..100. */
 		public int blur = 0;
@@ -36,7 +36,7 @@ public final class ScreenLook {
 		public String align = "left";
 		/** Size of the menu words, 0.6..1.6. */
 		public float scale = 1f;
-		/** "Archivo" (Velo's), "Sora", "Inter", "Poppins", "Space Grotesk", "Mono", "Audiowide" or "Minecraft". */
+		/** "Archivo" (QRX_'s), "Sora", "Inter", "Poppins", "Space Grotesk", "Mono", "Audiowide" or "Minecraft". */
 		public String font = "Archivo";
 		/** Word colour / hover colour / accent (0xRRGGBB), or -1 for the theme's. */
 		public int color = -1;
@@ -73,7 +73,7 @@ public final class ScreenLook {
 
 	/** The pause menu. */
 	public static final class Pause {
-		/** Darkness over the game, 0..100 (100 = Velo's default). */
+		/** Darkness over the game, 0..100 (100 = QRX_'s default). */
 		public int dim = 100;
 		/** Blur of the game behind, 0..10 like Minecraft's option, or -1 to keep the game's setting. */
 		public int blur = -1;
@@ -104,7 +104,7 @@ public final class ScreenLook {
 		/** "line", "thick" or "hidden". */
 		public String bar = "line";
 		public int barColor = 0xFFFFFF;
-		/** Your own line under the logo (drawn from Velo's font files - the game's fonts aren't loaded yet). */
+		/** Your own line under the logo (drawn from QRX_'s font files - the game's fonts aren't loaded yet). */
 		public String caption = "";
 		public String captionFont = "Inter";
 		/** 0.5..3 */
@@ -112,7 +112,7 @@ public final class ScreenLook {
 		public int captionColor = 0xFFFFFF;
 	}
 
-	/** The Velo menu (R-Shift) and every Velo window: look and motion. */
+	/** The QRX_ menu (R-Shift) and every QRX_ window: look and motion. */
 	public static final class Menu {
 		/** "velo", "glass", "minimal", "glow", "neon" or "solid". */
 		public String style = "velo";
@@ -124,11 +124,11 @@ public final class ScreenLook {
 		public String pages = "slide";
 		/** 0.5 (slow) .. 2 (fast). */
 		public float speed = 1f;
-		/** Darkness behind the menu, 0..100 (44 = Velo's). */
+		/** Darkness behind the menu, 0..100 (44 = QRX_'s). */
 		public int dim = 44;
-		/** How see-through the window is, 0..100 (0 = Velo's almost solid). */
+		/** How see-through the window is, 0..100 (0 = QRX_'s almost solid). */
 		public int clear = 0;
-		/** Corner radius, 0..20, or -1 for Velo's. */
+		/** Corner radius, 0..20, or -1 for QRX_'s. */
 		public int radius = -1;
 		public boolean isDefault() {
 			return "velo".equals(style) && "spring".equals(open) && "spring".equals(close) && "slide".equals(pages) && speed == 1f
@@ -139,11 +139,11 @@ public final class ScreenLook {
 	private static final Menu DEFAULT_MENU = new Menu();
 	private static volatile Menu menu = DEFAULT_MENU;
 
-	/** Velo+ look of the server list and world selection (Customize > Lists, 2026-11-28). */
+	/** QRX_+ look of the server list and world selection (Customize > Lists, 2026-11-28). */
 	public static final class Lists {
 		/** "glass", "solid", "outline" or "minimal". */
 		public String cards = "glass";
-		/** How see-through the cards are, 0..100 (0 = Velo's). */
+		/** How see-through the cards are, 0..100 (0 = QRX_'s). */
 		public int clear = 0;
 		/** Card corner radius 0..16. */
 		public int radius = 9;
@@ -183,7 +183,7 @@ public final class ScreenLook {
 	private static long checkedAt;
 	private static volatile int generation;
 
-	/** Dev tours: -Dvelo.screenLook=<file> uses that file and counts as Velo+. */
+	/** Dev tours: -Dvelo.screenLook=<file> uses that file and counts as QRX_+. */
 	private static final String TOUR_FILE = System.getProperty("velo.screenLook");
 
 	private ScreenLook() {
@@ -225,13 +225,13 @@ public final class ScreenLook {
 		return generation;
 	}
 
-	// ---- Velo+ ----
+	// ---- QRX_+ ----
 
 	private static boolean proof;
 	private static long proofAt;
 
 	/**
-	 * Velo+, also before the store answered (startup, offline): the signed proof on disk counts too - else the loading
+	 * QRX_+, also before the store answered (startup, offline): the signed proof on disk counts too - else the loading
 	 * screen and the first title frames would show the default look and then jump.
 	 */
 	public static boolean plus() {
@@ -464,7 +464,7 @@ public final class ScreenLook {
 
 	// ---- Fonts ----
 
-	/** The high-resolution font id (size 9, 8x oversampled) for a font name, or null for Velo's own menu font. */
+	/** The high-resolution font id (size 9, 8x oversampled) for a font name, or null for QRX_'s own menu font. */
 	public static String fontId(String name) {
 		return switch (name == null ? "" : name) {
 			case "Sora" -> "lyrics_sora";

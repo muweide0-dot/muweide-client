@@ -368,7 +368,7 @@ public final class MoreModules {
 				int z = (int) Math.floor(mc.player.z);
 				String t = format.is("X, Y, Z") ? x + ", " + y + ", " + z : format.is("/tp") ? "/tp " + x + " " + y + " " + z : x + " " + y + " " + z;
 				net.minecraft.client.gui.screen.Screen.setClipboard(t);
-				mc.gui.getChat().addMessage(new LiteralText("§7[Velo] Copied §f" + t));
+				mc.gui.getChat().addMessage(new LiteralText("§7[QRX_] Copied §f" + t));
 			}
 			was = down;
 		}

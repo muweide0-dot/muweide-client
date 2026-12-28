@@ -152,7 +152,7 @@ pub fn show_notifications(app: &Rc<App>, ui: &mut Ui, anchor: NodeId) {
         });
         ui.add(list, row);
     } else if let Some(release) = app.available_update() {
-        let sub = format!("Velo Client {} - install now", release.version);
+        let sub = format!("QRX_ Client {} - install now", release.version);
         let row = notification_row(ui, "download", "#3DDC97", "Update ready", &sub, move |ui| {
             popover::hide_current(ui);
             crate::screens::update_dialog::show(ui, release.clone(), None);
@@ -214,7 +214,7 @@ fn download_notification(app: &Rc<App>, ui: &mut Ui) -> NodeId {
     ui.set_max_size(badge, 32.0, 32.0);
     ui.set_style(badge, "-fx-background-color: #3DDC9722; -fx-background-radius: 9;");
     let (version, progress, status) = app.background_download();
-    let title = widgets::label(ui, &format!("Downloading Velo {}", version.unwrap_or_default()), &["t-strong"]);
+    let title = widgets::label(ui, &format!("Downloading QRX_ {}", version.unwrap_or_default()), &["t-strong"]);
     let bar = ui.progress_bar(progress);
     ui.set_max_width(bar, MAX);
     ui.set_pref_height(bar, 6.0);
@@ -263,7 +263,7 @@ pub fn show_account_menu(app: &Rc<App>, ui: &mut Ui, anchor: NodeId) {
             let username = widgets::label(ui, &s.username, &["t-heading"]);
             let name = ui.hbox(6.0, &[worn, username]);
             ui.set_alignment(name, Pos::CenterLeft);
-            let tier = if app.net.store.is_plus_cached() { "Velo+ member" } else { "Velo Client player" };
+            let tier = if app.net.store.is_plus_cached() { "QRX_+ member" } else { "QRX_ Client player" };
             let tier = widgets::label(ui, tier, &["t-muted"]);
             let head = widgets::head(ui, &s.uuid, &s.username, 40.0);
             let words = ui.vbox(2.0, &[name, tier]);

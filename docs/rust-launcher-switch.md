@@ -13,7 +13,7 @@ release (mode native) for the same result. The safety net moves from "a release 
 real Windows / macOS), the server flag (the kill switch, flipped only after the release is verified), the Java launcher's start watching (instant crash and
 90 s boot markers) and the parked Java installers (`dl/java/`).
 
-**Game jars (2026-12-05):** release zips and installers no longer carry the seven ~55 MB Velo mod jars (only the 0.7 MB 1.8.9 one).
+**Game jars (2026-12-05):** release zips and installers no longer carry the seven ~55 MB QRX_ mod jars (only the 0.7 MB 1.8.9 one).
 The native launcher downloads a version's jar on its first Play (`velo-system game_jars::ensure`: mirror `releases.json` first,
 GitHub after, resumable, SHA-256 checked, into `updates/gamejars`, one version per `jar.<mc>` entry in `cache.properties`) and
 prefetches the last played version 8 s after every start. So every release MUST attach `velo-client-<v>+<mc>.jar` for every
@@ -38,7 +38,7 @@ One committed file, `tools/release/launcher-engine.json`:
 `tools/release/go.sh engine [java|both|native] [release|tester]` shows or sets it. The CI `decide` jobs
 (`package-launcher.yml`, `tester-build.yml`, `tester-build-native.yml`) read it at the tagged commit.
 
-Why modes and not "always ship both": the two builds produce files with the **same name** (`Velo-Client-Setup-<v>.exe`,
+Why modes and not "always ship both": the two builds produce files with the **same name** (`QRX_-Client-Setup-<v>.exe`,
 `velo-client-launcher-<v>-linux-x64.tar.gz`, `...-macos-<cpu>.dmg`, `velo-client-launcher_<v>_amd64.deb`), and the updaters pick installers by
 suffix and keep the **last** match (`UpdateService.check`, `update_service.rs`; the tester server picks the first). A release with both
 engines' installers would give a random one, `gh release upload --clobber` and the tester server's `putFile` would overwrite one with the
@@ -86,7 +86,7 @@ Java cannot `exec`, so the Java launcher **starts the native binary as a child p
 * **Way back** (engine `java` while running as a hopped native launcher): `startup::run` -> `engine::hand_back` starts the Java launcher
   (`--installed-exe=`) with `VELO_ENGINE=java` and ends. A natively installed launcher (no Java install) has nothing to go back to: it stays native
   (rollback there = the Java installer, section 5).
-* **After an installer upgrade** (native `.deb` / Inno over the Java install): the deb ships a wrapper at the old `bin/Velo Client Launcher` path, so old
+* **After an installer upgrade** (native `.deb` / Inno over the Java install): the deb ships a wrapper at the old `bin/QRX_ Client Launcher` path, so old
   menu entries and a still-running old launcher's "restart after update" work. The Inno installer removes the Java files (`RemoveJavaLauncher`).
 
 ## 4. Server (source only, **not deployed**)
@@ -114,7 +114,7 @@ Java cannot `exec`, so the Java launcher **starts the native binary as a child p
 2. **One player**: `<root>/launcher-engine` = `java`, or start with `--engine=java`; `auto` deletes the file. The file beats the server.
 3. **A bad build**: `failed-<v>` falls back to Java by itself after two starts without a window; release N+1 in mode `both` (or `java`) stops shipping natively.
 4. **A natively installed player** (fresh native install, no Java launcher on the machine): the server flip cannot help. Give them the Java installer from
-   `https://velo-client.com/dl/java/v<v>/` (mode `native` parks it there; `mirror_release.sh` prunes only `v*/` folders) or from the last Java GitHub release.
+   `https://qrx.invalid/dl/java/v<v>/` (mode `native` parks it there; `mirror_release.sh` prunes only `v*/` folders) or from the last Java GitHub release.
    The Java app zip is not enough there: a native install has no JavaFX files. The installers install over each other (same Inno `AppId`; the `.deb` has the same package name).
 5. **Everything**: `go.sh engine java release` and release again; the Java installers are the release assets again.
 
@@ -134,7 +134,7 @@ window, real install or server) - 113 checks:
 | engine | Rust precedence, `--engine`, hand-back arguments, Java install's runtime path (Linux / Mac) | cargo unit tests |
 | updaters | for a release in mode both and in mode native, from GitHub's list and from the mirror's `releases.json` (made by `mirror_releases_json.py`): the **Java launcher in the field (1.6.2.2) and the Rust one agree**, pick the expected installer per OS, each downloads its own zip and unpacks it; tester build with both families; policy with the new fields | `gate/system` fake update server, `gate/pipeline/run.py` scenarios |
 
-**End to end, once** (`launcher-rs/gate/pipeline/e2e.py`, 2026-12-01, ALL OK, 16 checks): in a virtual KWin inside `unshare -rn` (no network at all), with a fake GitHub / Velo
+**End to end, once** (`launcher-rs/gate/pipeline/e2e.py`, 2026-12-01, ALL OK, 16 checks): in a virtual KWin inside `unshare -rn` (no network at all), with a fake GitHub / QRX_
 server on the namespace's loopback: a Java launcher in the field (the 1.6.2.2 reference build as a public 1.6.1.0, jpackage-style `bin/` + `app/`) is offered release 1.6.1.5
 (mode native: its Java app zip with the bridge, **compiled from this working tree with javac, no Gradle**, plus the native zip made by `package-native.sh` around the real
 `target/release/velo-launcher`). Step by step: (1) its background update downloads, checks and unpacks the Java zip; (2) the next start hops in-process into the new Java
@@ -167,9 +167,9 @@ all three systems (Windows child without console, macOS Dock / LaunchServices, L
 * **A server flip is only seen at the next update check** (start and every few hours), then takes effect at the start after.
 * **The policy answer is cached per machine**; a machine that never reaches the server keeps its last engine (default `java`).
 * Native deb `Depends` are derived from the crates' needs, unproven on a clean Ubuntu / Debian; the Java deb needed GTK, this one does not.
-* **Windows: restart after an installer fallback in mode native** (fixed 2026-12-01, not run on Windows). An old launcher's update script restarts through `Velo Client Launcher.exe`
+* **Windows: restart after an installer fallback in mode native** (fixed 2026-12-01, not run on Windows). An old launcher's update script restarts through `QRX_ Client Launcher.exe`
   and `RemoveJavaLauncher` deletes it on the upgrade; `velo-setup.iss` now installs the native launcher a second time under that name (`#ifdef Native`, an installer stores a repeated
-  file once), so the restart opens the new launcher (the `.deb` has the same trick at `bin/Velo Client Launcher`). `check_iss.py` passes; the real test is checklist step 1.4.
+  file once), so the restart opens the new launcher (the `.deb` has the same trick at `bin/QRX_ Client Launcher`). `check_iss.py` passes; the real test is checklist step 1.4.
 * A second start of the launcher while the first runs used to leave the hop's `booting-<v>` marker behind (two such clicks, 90 s apart, would have marked a working
   native version failed); `app_update::already_running` clears it now (no test: it needs a live second instance). The Java `AppUpdate` has the same pattern for its own hops.
 * `gate/pipeline` does not compare the Rust policy cache file (`both_sides` leaves the tree out): it is covered by the engine unit tests only.

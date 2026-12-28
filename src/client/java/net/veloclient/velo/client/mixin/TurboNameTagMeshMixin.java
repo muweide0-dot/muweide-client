@@ -10,7 +10,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 *///?}
 
 /**
- * Velo Turbo GPU text for name tags (see {@link net.veloclient.velo.client.modules.performance.GpuTextMeshes#takeNameTags}):
+ * QRX_ Turbo GPU text for name tags (see {@link net.veloclient.velo.client.modules.performance.GpuTextMeshes#takeNameTags}):
  * a player's name that stays the same is written once into a GPU mesh and then only drawn with the tag's matrix. Vanilla
  * keeps walking every submit (Essential's icon hooks that loop) but lays out and writes nothing for the taken ones.
  */

@@ -21,7 +21,7 @@ import org.joml.Matrix4f;
 //?}
 
 /**
- * Velo Turbo - hidden sections (Sodium; 1.21.11 and newer): terrain sections that are completely behind nearer terrain are left out
+ * QRX_ Turbo - hidden sections (Sodium; 1.21.11 and newer): terrain sections that are completely behind nearer terrain are left out
  * of the draw lists. Right after the opaque terrain the depth buffer is reduced to small tiles and read back without
  * waiting; a worker asks {@link OcclusionPicture} about every drawn section. The answers are about a viewpoint, so they
  * are dropped as soon as the eye has moved {@link OcclusionPicture#DRIFT} blocks, when terrain near the player is
@@ -86,7 +86,7 @@ public final class TerrainOcclusion {
 	}
 
 	private static final ExecutorService WORKER = Executors.newSingleThreadExecutor(task -> {
-		Thread thread = new Thread(task, "Velo occlusion");
+		Thread thread = new Thread(task, "QRX_ occlusion");
 		thread.setDaemon(true);
 		thread.setPriority(Thread.NORM_PRIORITY - 1);
 		return thread;
@@ -139,7 +139,7 @@ public final class TerrainOcclusion {
 	// leaving sections out with only some of the hooks in place could leave visible ones out
 	private static void missingHooks() {
 		broken = true;
-		VeloClient.LOGGER.info("Velo Turbo: hidden section culling is off, this Sodium build does not take its hooks");
+		VeloClient.LOGGER.info("QRX_ Turbo: hidden section culling is off, this Sodium build does not take its hooks");
 	}
 
 	private static boolean usable() {
@@ -186,7 +186,7 @@ public final class TerrainOcclusion {
 			}
 			if (!broken && foreignView(x, y, z)) {
 				broken = true;
-				VeloClient.LOGGER.info("Velo Turbo: hidden section culling switched off, terrain is drawn from a second camera");
+				VeloClient.LOGGER.info("QRX_ Turbo: hidden section culling switched off, terrain is drawn from a second camera");
 			}
 			eyeX = x;
 			eyeY = y;
@@ -296,7 +296,7 @@ public final class TerrainOcclusion {
 			job.owner = manager;
 			if (!announced) {
 				announced = true;
-				VeloClient.LOGGER.info("Velo Turbo: hidden section culling on");
+				VeloClient.LOGGER.info("QRX_ Turbo: hidden section culling on");
 			}
 			new Matrix4f(matrices.projection()).mul(matrices.modelView()).get(job.matrix);
 			OcclusionGpu.toReversedDepth(job.matrix);
@@ -376,7 +376,7 @@ public final class TerrainOcclusion {
 			job.testNanos = System.nanoTime() - start;
 		} catch (Throwable t) {
 			job.failed = true;
-			VeloClient.LOGGER.warn("Velo Turbo: hidden section test failed", t);
+			VeloClient.LOGGER.warn("QRX_ Turbo: hidden section test failed", t);
 		}
 		job.done = true;
 	}
@@ -518,7 +518,7 @@ public final class TerrainOcclusion {
 			first += values.get(x * 2 + 1);
 			last += values.get(((job.tilesY - 1) * job.tilesX + x) * 2 + 1);
 		}
-		VeloClient.LOGGER.info("Velo occlusion: nearest depth in first tile row " + first / job.tilesX + ", last row " + last / job.tilesX);
+		VeloClient.LOGGER.info("QRX_ occlusion: nearest depth in first tile row " + first / job.tilesX + ", last row " + last / job.tilesX);
 	}
 
 	private static void stats() {
@@ -528,12 +528,12 @@ public final class TerrainOcclusion {
 		}
 		statsAt = now;
 		VeloClient.LOGGER.info(String.format(java.util.Locale.ROOT,
-				"Velo occlusion [%s]: %d frames, %d culled, %d pictures, %.0f sections tested, %.0f hidden (%.1f%%), test %.2f ms, %d region refills",
+				"QRX_ occlusion [%s]: %d frames, %d culled, %d pictures, %.0f sections tested, %.0f hidden (%.1f%%), test %.2f ms, %d region refills",
 				abOff ? "off" : "on", frames, culledFrames, pictures, pictures == 0 ? 0.0 : (double) sectionSum / pictures,
 				pictures == 0 ? 0.0 : (double) hiddenSum / pictures, sectionSum == 0 ? 0.0 : 100.0 * hiddenSum / sectionSum,
 				pictures == 0 ? 0.0 : testSum / 1e6 / pictures, refilled));
 		if (AUDIT) {
-			VeloClient.LOGGER.info("Velo occlusion audit: " + wrongSum + " of " + leftSum + " left-out sections failed the next test, " + strictSum + " also without margins");
+			VeloClient.LOGGER.info("QRX_ occlusion audit: " + wrongSum + " of " + leftSum + " left-out sections failed the next test, " + strictSum + " also without margins");
 			wrongSum = strictSum = leftSum = 0;
 		}
 		frames = culledFrames = pictures = refilled = 0;
@@ -544,7 +544,7 @@ public final class TerrainOcclusion {
 		if (!broken) {
 			broken = true;
 			net.veloclient.velo.client.report.SessionEvents.gpuFailed("terrain occlusion", t);
-			VeloClient.LOGGER.warn("Velo Turbo: hidden section culling switched off", t);
+			VeloClient.LOGGER.warn("QRX_ Turbo: hidden section culling switched off", t);
 		}
 	}
 

@@ -26,7 +26,7 @@ import java.util.function.Consumer;
 import java.util.stream.Stream;
 
 /**
- * Clips Pro (Velo+): a real video replay buffer - the last 2 to 5 minutes at up to 1080p60, H.264 on the graphics
+ * Clips Pro (QRX_+): a real video replay buffer - the last 2 to 5 minutes at up to 1080p60, H.264 on the graphics
  * card's own encoder where there is one. Frames go from the GPU ({@link FrameGrabber}) straight into an FFmpeg process,
  * which writes one-second pieces into a ring on disk ({@code velo-clips/.buffer/}, oldest overwritten), so memory use
  * stays flat however long the buffer is. Saving joins the last pieces without re-encoding (instant), then squeezes the
@@ -594,7 +594,7 @@ public final class ProClipRecorder {
 	}
 
 	/**
-	 * For share links, where every byte is stored on the Velo server: as small as it gets while it stays watchable.
+	 * For share links, where every byte is stored on the QRX_ server: as small as it gets while it stays watchable.
 	 * AV1 (SVT-AV1, quality-based but capped at about 1.5 Mbit/s, long keyframe distance, film grain off, a light denoise so
 	 * noise doesn't eat the bits) at most 720p60, with Opus sound at 48 kbit/s: at most ~11 MB a minute even for fast
 	 * PvP over detailed ground (measured on real footage), calmer clips much less. AV1 plays in Chrome, Edge, Firefox,
@@ -605,7 +605,7 @@ public final class ProClipRecorder {
 	}
 
 	/**
-	 * The share copy: free players' at 720p30 and squeezed hard (~4 MB per 30 s), Velo+'s at up to 1080p60 and finer
+	 * The share copy: free players' at 720p30 and squeezed hard (~4 MB per 30 s), QRX_+'s at up to 1080p60 and finer
 	 * (~12 MB per 30 s). AV1 + Opus where FFmpeg has them, else H.264 + AAC.
 	 */
 	public static void compressForSharing(Path in, Path out, double lastSeconds, boolean plus) throws IOException, InterruptedException {

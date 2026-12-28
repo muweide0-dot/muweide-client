@@ -13,7 +13,7 @@ import org.spongepowered.asm.mixin.injection.At;
 
 /**
  * 26.2+: after a start that didn't finish (a closed or killed loading window is enough) the game turns "Default" into
- * "OpenGL" and "Vulkan" into "Default" and saves it, so that player never gets Vulkan again. Velo remembers real crashes
+ * "OpenGL" and "Vulkan" into "Default" and saves it, so that player never gets Vulkan again. QRX_ remembers real crashes
  * itself ({@code AutoVulkan}), so for both values the game is told the last start was fine.
  */
 //? if >=26.2 {

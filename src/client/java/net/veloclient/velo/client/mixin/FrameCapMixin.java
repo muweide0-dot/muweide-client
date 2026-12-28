@@ -6,7 +6,7 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 /**
- * Vanilla's frame limit, two Velo rules on top:
+ * Vanilla's frame limit, two QRX_ rules on top:
  * <ul>
  * <li>Hidden window ({@link net.veloclient.velo.client.util.WindowOcclusion}): covered / on another desktop while
  * unfocused - {@code HIDDEN_FPS}, like vanilla does for a minimized window.</li>

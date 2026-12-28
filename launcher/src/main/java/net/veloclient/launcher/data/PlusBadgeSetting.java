@@ -8,7 +8,7 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 
-/** Whether the + of Velo+ shows on your badge for others - the same file the game reads ({@code config/plus-badge.json}, on by default). */
+/** Whether the + of QRX_+ shows on your badge for others - the same file the game reads ({@code config/plus-badge.json}, on by default). */
 public final class PlusBadgeSetting {
 
 	private PlusBadgeSetting() {

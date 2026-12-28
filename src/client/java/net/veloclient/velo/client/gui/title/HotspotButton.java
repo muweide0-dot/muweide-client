@@ -8,8 +8,8 @@ import net.minecraft.client.gui.widget.ClickableWidget;
 import net.minecraft.text.Text;
 
 /**
- * A clickable area for one of Velo's own entries on the title / pause menu (Store, Friends, a quick toggle...).
- * It draws nothing itself: {@link TitleMenu} / {@link PauseMenu} paint every row, Velo's and vanilla's alike, so
+ * A clickable area for one of QRX_'s own entries on the title / pause menu (Store, Friends, a quick toggle...).
+ * It draws nothing itself: {@link TitleMenu} / {@link PauseMenu} paint every row, QRX_'s and vanilla's alike, so
  * they look the same; this only takes the click (and keyboard focus and narration) at the right place.
  */
 public final class HotspotButton extends ClickableWidget {

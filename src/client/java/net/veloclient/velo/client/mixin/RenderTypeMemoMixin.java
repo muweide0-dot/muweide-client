@@ -3,7 +3,7 @@ package net.veloclient.velo.client.mixin;
 import org.spongepowered.asm.mixin.Mixin;
 
 /**
- * Velo Turbo - no key objects for render type lookups (26.x). Vanilla's render type getters ({@code entityCutout},
+ * QRX_ Turbo - no key objects for render type lookups (26.x). Vanilla's render type getters ({@code entityCutout},
  * {@code armorCutoutNoCull}, {@code text}...) are memoized functions keyed by a fresh {@code Pair} (+ its hash array)
  * per call - every model part, armour piece and text run asks again every frame (~1-2% of the render thread's garbage
  * in a crowd, profiled 2026-12-01). In front of that sits a small identity table: same function and the very same
@@ -18,17 +18,17 @@ import org.spongepowered.asm.mixin.Mixin;
 public abstract class RenderTypeMemoMixin {
 	//? if >=26.1 {
 	/*@org.spongepowered.asm.mixin.Unique
-	private static final boolean VELO$ON = !Boolean.getBoolean("velo.noRenderTypeMemo");
+	private static final boolean QRX_$ON = !Boolean.getBoolean("velo.noRenderTypeMemo");
 	@org.spongepowered.asm.mixin.Unique
-	private static final int VELO$SIZE = 512;
+	private static final int QRX_$SIZE = 512;
 	@org.spongepowered.asm.mixin.Unique
-	private static final Object[] VELO$FN = new Object[VELO$SIZE];
+	private static final Object[] QRX_$FN = new Object[QRX_$SIZE];
 	@org.spongepowered.asm.mixin.Unique
-	private static final Object[] VELO$A = new Object[VELO$SIZE];
+	private static final Object[] QRX_$A = new Object[QRX_$SIZE];
 	@org.spongepowered.asm.mixin.Unique
-	private static final Object[] VELO$B = new Object[VELO$SIZE];
+	private static final Object[] QRX_$B = new Object[QRX_$SIZE];
 	@org.spongepowered.asm.mixin.Unique
-	private static final Object[] VELO$VALUE = new Object[VELO$SIZE];
+	private static final Object[] QRX_$VALUE = new Object[QRX_$SIZE];
 	@org.spongepowered.asm.mixin.Unique
 	private static volatile Thread velo$owner;
 
@@ -38,18 +38,18 @@ public abstract class RenderTypeMemoMixin {
 			at = @org.spongepowered.asm.mixin.injection.At(value = "INVOKE", target = "Ljava/util/function/BiFunction;apply(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;"))
 	private static Object velo$memo2(java.util.function.BiFunction<Object, Object, Object> fn, Object a, Object b,
 			com.llamalad7.mixinextras.injector.wrapoperation.Operation<Object> original) {
-		if (!VELO$ON || !velo$mine()) {
+		if (!QRX_$ON || !velo$mine()) {
 			return original.call(fn, a, b);
 		}
-		int i = (System.identityHashCode(fn) * 31 + System.identityHashCode(a) * 17 + System.identityHashCode(b)) & (VELO$SIZE - 1);
-		if (VELO$FN[i] == fn && VELO$A[i] == a && VELO$B[i] == b) {
-			return VELO$VALUE[i];
+		int i = (System.identityHashCode(fn) * 31 + System.identityHashCode(a) * 17 + System.identityHashCode(b)) & (QRX_$SIZE - 1);
+		if (QRX_$FN[i] == fn && QRX_$A[i] == a && QRX_$B[i] == b) {
+			return QRX_$VALUE[i];
 		}
 		Object value = original.call(fn, a, b);
-		VELO$FN[i] = fn;
-		VELO$A[i] = a;
-		VELO$B[i] = b;
-		VELO$VALUE[i] = value;
+		QRX_$FN[i] = fn;
+		QRX_$A[i] = a;
+		QRX_$B[i] = b;
+		QRX_$VALUE[i] = value;
 		return value;
 	}
 
@@ -60,18 +60,18 @@ public abstract class RenderTypeMemoMixin {
 			at = @org.spongepowered.asm.mixin.injection.At(value = "INVOKE", target = "Ljava/util/function/Function;apply(Ljava/lang/Object;)Ljava/lang/Object;"))
 	private static Object velo$memo1(java.util.function.Function<Object, Object> fn, Object a,
 			com.llamalad7.mixinextras.injector.wrapoperation.Operation<Object> original) {
-		if (!VELO$ON || !velo$mine()) {
+		if (!QRX_$ON || !velo$mine()) {
 			return original.call(fn, a);
 		}
-		int i = (System.identityHashCode(fn) * 31 + System.identityHashCode(a) * 17) & (VELO$SIZE - 1);
-		if (VELO$FN[i] == fn && VELO$A[i] == a && VELO$B[i] == VELO$FN) {
-			return VELO$VALUE[i];
+		int i = (System.identityHashCode(fn) * 31 + System.identityHashCode(a) * 17) & (QRX_$SIZE - 1);
+		if (QRX_$FN[i] == fn && QRX_$A[i] == a && QRX_$B[i] == QRX_$FN) {
+			return QRX_$VALUE[i];
 		}
 		Object value = original.call(fn, a);
-		VELO$FN[i] = fn;
-		VELO$A[i] = a;
-		VELO$B[i] = VELO$FN;   // marks a one-argument entry
-		VELO$VALUE[i] = value;
+		QRX_$FN[i] = fn;
+		QRX_$A[i] = a;
+		QRX_$B[i] = QRX_$FN;   // marks a one-argument entry
+		QRX_$VALUE[i] = value;
 		return value;
 	}
 

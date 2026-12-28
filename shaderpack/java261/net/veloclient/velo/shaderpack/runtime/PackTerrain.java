@@ -26,7 +26,7 @@ import net.veloclient.velo.shaderpack.runtime.compat.RenderSystem;
 import net.veloclient.velo.vk.mc.SodiumTerrain;
 
 /**
- * 26.1's pack terrain (twin of shaderpack/java/.../PackTerrain, 26.2): Sodium 0.8's chunks are drawn by Velo's Vulkan
+ * 26.1's pack terrain (twin of shaderpack/java/.../PackTerrain, 26.2): Sodium 0.8's chunks are drawn by QRX_'s Vulkan
  * renderer (vulkan/java261 SodiumTerrain), which takes the pack's wrapped terrain and water programs through
  * {@link SodiumTerrain.PackPrograms}: same vertex wrapper as 26.2 over Sodium 0.8's own includes (the vertex decoding has
  * the same names), drawn into the main colour + the pack's G-buffer targets at once (VeloVkExtras targets), the
@@ -80,7 +80,7 @@ final class PackTerrain implements ShaderPackTerrain.Hook, SodiumTerrain.PackPro
 		return solid != null && !failed;
 	}
 
-	/** Velo's Vulkan terrain compiles the programs itself, on first use. */
+	/** QRX_'s Vulkan terrain compiles the programs itself, on first use. */
 	void registerSources() {
 		if (usable()) {
 			SodiumTerrain.override = this;
@@ -119,7 +119,7 @@ final class PackTerrain implements ShaderPackTerrain.Hook, SodiumTerrain.PackPro
 		return new String[] {vertex, fragment};
 	}
 
-	/** Sodium 0.8's region offset and time are push constants of Velo's terrain (SodiumTerrain adds that block): the wrapper's own goes. */
+	/** Sodium 0.8's region offset and time are push constants of QRX_'s terrain (SodiumTerrain adds that block): the wrapper's own goes. */
 	static String loosePush(String vertex) {
 		return vertex.replace("layout(push_constant) uniform PC {\n    vec3 u_RegionOffset;\n    int u_CurrentTime;\n    uint u_RegionID;\n};\n",
 				"uniform vec3 u_RegionOffset;\nuniform int u_CurrentTime;\n");
@@ -130,7 +130,7 @@ final class PackTerrain implements ShaderPackTerrain.Hook, SodiumTerrain.PackPro
 		return "#define USE_VERTEX_COMPRESSION\n" + SodiumTerrain.include("chunk_vertex.glsl");
 	}
 
-	/** Sodium 0.8's matrices (loose uniforms: Velo's terrain moves them into its block) and the UV shrink. */
+	/** Sodium 0.8's matrices (loose uniforms: QRX_'s terrain moves them into its block) and the UV shrink. */
 	private static String globals() {
 		return SodiumTerrain.include("chunk_matrices.glsl") + "uniform vec2 u_TexCoordShrink;\n";
 	}
@@ -185,8 +185,8 @@ final class PackTerrain implements ShaderPackTerrain.Hook, SodiumTerrain.PackPro
 		TranslatedProgram tp = k.program;
 		if (k.ubo == null) {
 			int size = Math.max(16, Std140.roundUp(tp.uniformBlockSize(), 16));
-			k.ubo = new MappableRingBuffer(() -> "Velo shader pack terrain", GpuBuffer.USAGE_UNIFORM | GpuBuffer.USAGE_MAP_WRITE, size);
-			k.extra = new MappableRingBuffer(() -> "Velo shader pack terrain extra", GpuBuffer.USAGE_UNIFORM | GpuBuffer.USAGE_MAP_WRITE, 80);
+			k.ubo = new MappableRingBuffer(() -> "QRX_ shader pack terrain", GpuBuffer.USAGE_UNIFORM | GpuBuffer.USAGE_MAP_WRITE, size);
+			k.extra = new MappableRingBuffer(() -> "QRX_ shader pack terrain extra", GpuBuffer.USAGE_UNIFORM | GpuBuffer.USAGE_MAP_WRITE, 80);
 		}
 		if (k.writtenFrame != renderer.frameIndex()) {
 			k.ubo.rotate();
@@ -277,7 +277,7 @@ final class PackTerrain implements ShaderPackTerrain.Hook, SodiumTerrain.PackPro
 		return o;
 	}
 
-	/** Velo block code (vertex alpha) -> the pack's mc_Entity id, through representative block names. */
+	/** QRX_ block code (vertex alpha) -> the pack's mc_Entity id, through representative block names. */
 	private String entityTable() {
 		String[][] names = {{}, {}, {"oak_leaves", "leaves"}, {"short_grass", "grass", "tall_grass"}, {"tall_grass", "large_fern", "short_grass"},
 				{"water"}, {"lava"}, {"torch", "glowstone", "lantern"}, {"redstone_wire"}, {"glass"}};
@@ -300,7 +300,7 @@ final class PackTerrain implements ShaderPackTerrain.Hook, SodiumTerrain.PackPro
 		return -1;
 	}
 
-	// ---- ShaderPackTerrain.Hook (26.2's Sodium hooks; Velo's Vulkan terrain doesn't call these) ----
+	// ---- ShaderPackTerrain.Hook (26.2's Sodium hooks; QRX_'s Vulkan terrain doesn't call these) ----
 
 	@Override
 	public Object pipeline(Object terrainPass, Object original) {

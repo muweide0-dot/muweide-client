@@ -1,5 +1,5 @@
 #!/bin/sh
-# Velo YouTrack container (hardened): no host ports except loopback 8180, non-root, no capabilities, limits.
+# QRX_ YouTrack container (hardened): no host ports except loopback 8180, non-root, no capabilities, limits.
 set -e
 docker rm -f youtrack >/dev/null 2>&1 || true
 docker run -d --name youtrack --restart unless-stopped \

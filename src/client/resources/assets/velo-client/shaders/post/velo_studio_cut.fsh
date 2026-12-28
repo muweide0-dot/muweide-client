@@ -1,6 +1,6 @@
 #version 330
 
-// Velo Rewind studio: lifts players off the world - a new background, layers behind them, an outline, glow and shadow.
+// QRX_ Rewind studio: lifts players off the world - a new background, layers behind them, an outline, glow and shadow.
 // Stages: 0 who is it (from the depth with and without them), 1 and 2 how far to their edge (along the rows, then the
 // columns), 3 the background, 4 everything together. Values as in velo_studio_mix, lengths in pixels.
 

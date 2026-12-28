@@ -1,7 +1,7 @@
 #ifndef MINECRAFT_GLOBALS_GLSL
 #define MINECRAFT_GLOBALS_GLSL
 
-// Vanilla's Globals block (26.3 member order) plus Velo Shaders' data (VeloShadersGlobalsMixin appends it every frame).
+// Vanilla's Globals block (26.3 member order) plus QRX_ Shaders' data (VeloShadersGlobalsMixin appends it every frame).
 layout(std140) uniform Globals {
     ivec3 CameraBlockPos;
     float GlintAlpha;

@@ -22,7 +22,7 @@ LauncherApp.java|homeChip|2801	same	home/mod.rs chip
 LauncherApp.java|homeNewsCard|2862	same	home/news.rs home_lead_card	
 LauncherApp.java|homePlayerStage|2879	same	home/mod.rs player_stage, home_player::attach	700 ms first-time delay, key cache, tour skin/name all present
 LauncherApp.java|playHomeEmote|3023	same	home_player::play_emote	
-LauncherApp.java|refreshHomeTag|3034	fixed	home/mod.rs refresh_tag, app.rs on_plus_change	was missing: a Velo+ change (badge, Name Style) now swaps the Home name tag, cross-faded 260 ms
+LauncherApp.java|refreshHomeTag|3034	fixed	home/mod.rs refresh_tag, app.rs on_plus_change	was missing: a QRX_+ change (badge, Name Style) now swaps the Home name tag, cross-faded 260 ms
 LauncherApp.java|refreshHomePlayer|3051	same	home_player::refresh	
 LauncherApp.java|playedLine|3501	dead		only the old Home hero called it
 LauncherApp.java|startHomeArcade|3756	same	home/arcade.rs start	
@@ -263,7 +263,7 @@ ui/CosmeticsView.java|*|*	layout	screens/*	page boxes in the parity doc; handler
 LauncherApp.java|buildTopBar|1288	same	app.rs start_page_services, install_listeners	news, coins, update check now + every 3 h (not while a launcher update waits), badges; setPlus only fills the dead sidebar
 LauncherApp.java|testerStartup|1373	same	screens/tester/mod.rs startup	window each time, what-is-new marker, update check once
 LauncherApp.java|showCustomize|3094	same	screens/customize.rs show	host: theme editor, glass darkness (v - 0.15) / 0.7, Plus gate
-LauncherApp.java|homeBackgroundRow|3160	same	screens/settings.rs background_row	pick saves backdrop + backdropPicked, applies, re-runs the page; custom needs Velo+ (else the Plus page), file filter, cancel keeps an existing custom picture, error toast
+LauncherApp.java|homeBackgroundRow|3160	same	screens/settings.rs background_row	pick saves backdrop + backdropPicked, applies, re-runs the page; custom needs QRX_+ (else the Plus page), file filter, cancel keeps an existing custom picture, error toast
 LauncherApp.java|profileMenuItems|4005	same	profiles.rs menu_items	same entries, order and separators; Memory & Java settings saves and re-runs the page
 LauncherApp.java|showAccountProfile|4103	layout	screens/account/profile.rs	page boxes 114/114; handlers not read
 LauncherApp.java|showFriends|4734	same	screens/social/friends.rs show	party column when wider than 980 px; Java sets friendsTabParty = null before the first layout, so showParty never forces it there (bug LauncherApp.java:4777-4783, harmless: the minimum window is 1240)
@@ -380,7 +380,7 @@ ui/StoreItemDetailView.java|openCoins|32	same	item_pages.rs	Host default; Launch
 ui/AccountProfileView.java|openReferrals|81	same	screens/account/profile.rs	interface default (no-op); LauncherApp's Host implementation opens the referrals page
 ui/AccountProfileView.java|buildMostPlayed|430	same	screens/account/profile.rs most_played	read: top 4 by play time (stable sort), bar width max(8, 260 * ms / top), empty text
 ui/AdventCalendar.java|rootMessage|482	same	screens/advent.rs open_today	the error text (Java: root cause message, fallback "Couldn't open the door") - Rust gets the text from the claim call
-ui/AuraDetailView.java|settingsPanel|92	same	screens/store/item_pages.rs aura_settings_panel, colour_swatches	read: slider text + live update, settings written on mouse / key release, swatch border, Velo colour picker as custom colour
+ui/AuraDetailView.java|settingsPanel|92	same	screens/store/item_pages.rs aura_settings_panel, colour_swatches	read: slider text + live update, settings written on mouse / key release, swatch border, QRX_ colour picker as custom colour
 ui/AuraFx.java|diskStamp|197	differs	velo-ui aura_fx.rs	stills are kept in memory only (Java also saves them as PNGs in cache/fx-stills; drawing takes milliseconds here)
 ui/AuraFx.java|diskFile|217	differs	velo-ui aura_fx.rs	see diskStamp
 ui/AuraFx.java|projectKill|348	gate	velo-ui aura_fx.rs burst_sprites	kill effect stills: gate/ui/aurafx.sh + effects.sh (every draw call bit-identical)

@@ -43,7 +43,7 @@ public final class EssentialRootTransform {
 			return null;
 		}
 		if (++asks % 20000 == 1) {
-			net.veloclient.velo.VeloClient.LOGGER.info("Velo Essential root transform cache: {} asks, {} from the cache", asks, hits);
+			net.veloclient.velo.VeloClient.LOGGER.info("QRX_ Essential root transform cache: {} asks, {} from the cache", asks, hits);
 		}
 		Entry e = CACHE[player.getId() & (SLOTS - 1)];
 		if (e == null || e.player != player || e.renderer != renderer || e.frame == frame || e.reused >= REUSE

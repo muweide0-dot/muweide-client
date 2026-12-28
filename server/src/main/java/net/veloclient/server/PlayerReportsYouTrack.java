@@ -156,7 +156,7 @@ final class PlayerReportsYouTrack {
 					continue;
 				}
 				try {
-					reports.ask(t.id(), c.author() == null || c.author().isBlank() ? "Velo team" : c.author(), question, false);
+					reports.ask(t.id(), c.author() == null || c.author().isBlank() ? "QRX_ team" : c.author(), question, false);
 				} catch (IOException | RuntimeException e) {
 					System.out.println("[youtrack] question from " + issue + " to report " + t.id() + ": " + e.getMessage());
 				}
@@ -244,7 +244,7 @@ final class PlayerReportsYouTrack {
 	/**
 	 * "vulkan" / "opengl" from what the game itself says it renders with - never from any mention of the word: "Failed
 	 * to load Vulkan loader" or a VulkanMod mixin target in the log of an OpenGL game tagged Intel HD crashes "vulkan"
-	 * (VELO-113). Null when the report doesn't say.
+	 * (QRX_-113). Null when the report doesn't say.
 	 */
 	static String backend(String log, String sys) {
 		if (log.contains("backend Vulkan") || java.util.regex.Pattern.compile("Initializing ImmediatelyFast .* with Vulkan ").matcher(log).find()
@@ -391,13 +391,13 @@ final class PlayerReportsYouTrack {
 			d.append("| **Cause** | `").append(newest.groupLabel()).append("` |\n");
 			d.append("| **Where** | ").append(launcher ? "Launcher" : "Game").append(" (reported from the ")
 					.append("launcher".equals(newest.source()) ? "launcher's crash dialog" : "game").append(") |\n");
-			d.append("| **Velo versions** | ").append(String.join(", ", versions)).append(" |\n");
+			d.append("| **QRX_ versions** | ").append(String.join(", ", versions)).append(" |\n");
 			if (!minecraft.isEmpty()) {
 				d.append("| **Minecraft** | ").append(String.join(", ", minecraft)).append(" |\n");
 			}
 			d.append("| **First / last** | ").append(DAY.format(Instant.ofEpochMilli(list.get(0).createdAt()))).append(" / ")
 					.append(DAY.format(Instant.ofEpochMilli(newest.createdAt()))).append(" UTC |\n\n");
-			d.append("### Occurrences\n\n| When (UTC) | Player | Velo | Minecraft | Report |\n|---|---|---|---|---|\n");
+			d.append("### Occurrences\n\n| When (UTC) | Player | QRX_ | Minecraft | Report |\n|---|---|---|---|---|\n");
 			List<ReportService.Summary> shown = list.size() > 40 ? list.subList(list.size() - 40, list.size()) : list;
 			for (int i = shown.size() - 1; i >= 0; i--) {
 				ReportService.Summary s = shown.get(i);
@@ -428,8 +428,8 @@ final class PlayerReportsYouTrack {
 			fields.add(YouTrack.numberField("Occurrences", list.size()));
 			fields.add(YouTrack.textField("Player", String.join(", ", players).length() > 200 ? players.iterator().next() + " +" + (players.size() - 1)
 					: String.join(", ", players)));
-			fields.add(YouTrack.textField("Velo Build", nz(version(newest))));
-			fields.add(YouTrack.textField("Velo Report", newest.id()));
+			fields.add(YouTrack.textField("QRX_ Build", nz(version(newest))));
+			fields.add(YouTrack.textField("QRX_ Report", newest.id()));
 			String summary = (launcher ? "Launcher crash: " : "Crash: ") + newest.groupLabel();
 			String issue = YouTrack.createRaw(summary, d.toString(), fields, List.of("player-report", "has-crash-log"));
 			attachCrash(issue, newest.id());
@@ -460,7 +460,7 @@ final class PlayerReportsYouTrack {
 				int count = map.counts.getOrDefault(s.group(), 1) + 1;
 				YouTrack.setFields(issue, List.of(YouTrack.numberField("Occurrences", count),
 						YouTrack.enumField("Priority", count >= 10 ? "Critical" : count >= 3 ? "Major" : "Normal")));
-				YouTrack.comment(issue, "Again: **" + nz(s.username()) + "**" + (s.auto() ? " (auto)" : "") + " on Velo " + nz(version(s))
+				YouTrack.comment(issue, "Again: **" + nz(s.username()) + "**" + (s.auto() ? " (auto)" : "") + " on QRX_ " + nz(version(s))
 						+ (s.minecraft() != null ? ", Minecraft " + s.minecraft() : "") + " - report `" + s.id() + "` (" + count + " so far)");
 				if (live) {
 					attachCrash(issue, s.id());
@@ -501,8 +501,8 @@ final class PlayerReportsYouTrack {
 				fields.add(YouTrack.enumField("Platform", platform));
 			}
 			fields.add(YouTrack.textField("Player", nz(r.username)));
-			fields.add(YouTrack.textField("Velo Build", nz(version(s))));
-			fields.add(YouTrack.textField("Velo Report", r.id));
+			fields.add(YouTrack.textField("QRX_ Build", nz(version(s))));
+			fields.add(YouTrack.textField("QRX_ Report", r.id));
 			String issue = YouTrack.createRaw(title.isBlank() ? "Bug report from " + nz(r.username) : title, d.toString(), fields,
 					List.of("player-report"));
 			if (r.log != null && !r.log.isBlank()) {
@@ -525,14 +525,14 @@ final class PlayerReportsYouTrack {
 		}
 	}
 
-	/** The Velo version a report came from (game: "Velo Client", launcher: "Velo Launcher"). */
+	/** The QRX_ version a report came from (game: "QRX_ Client", launcher: "QRX_ Launcher"). */
 	private String version(ReportService.Summary s) {
 		if (s.version() != null) {
 			return s.version();
 		}
 		try {
 			ReportService.Report r = reports.get(s.id());
-			return r.system == null ? null : r.system.getOrDefault("Velo Launcher", r.system.get("Launcher"));
+			return r.system == null ? null : r.system.getOrDefault("QRX_ Launcher", r.system.get("Launcher"));
 		} catch (IOException | RuntimeException e) {
 			return null;
 		}

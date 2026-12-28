@@ -1,5 +1,5 @@
 {
- "title": "Velo Client 1.5: A whole new sky",
+ "title": "QRX_ Client 1.5: A whole new sky",
  "summary": "Custom Skybox with eight hand-made skies, lyrics that hit on the beat, pets that sit, do tricks and join your emotes, drawable heart variants, smooth clips on any PC - plus faster starts and lots of fixes.",
  "tag": "Update",
  "version": "1.5.0",
@@ -9,7 +9,7 @@
  "blocks": [
   {
    "type": "text",
-   "text": "**Velo Client 1.5** changes what you look at every second you play: the sky. On top of that, your lyrics now move with the music, your pet listens to you, and clips record smoothly even on older PCs."
+   "text": "**QRX_ Client 1.5** changes what you look at every second you play: the sky. On top of that, your lyrics now move with the music, your pet listens to you, and clips record smoothly even on older PCs."
   },
   {
    "type": "heading",
@@ -23,7 +23,7 @@
   {
    "type": "list",
    "items": [
-    "Replace the sky with **8 built-in skies**: Starry Night, Deep Space, Velo Nebula, Aurora, Crimson Dusk, Sunset Glow, Cotton Candy and Pastel Day",
+    "Replace the sky with **8 built-in skies**: Starry Night, Deep Space, QRX_ Nebula, Aurora, Crimson Dusk, Sunset Glow, Cotton Candy and Pastel Day",
     "**Choose Skybox...** opens a picker with a **preview of every sky** - or **import your own picture** (a 2:1 panorama or a cube-map cross)",
     "**Sharp stars at any screen size** with a gentle twinkle, and a **Stars** slider",
     "The game's own **sun and moon** rise and set on top of your sky - the moon even shows its **phase**",
@@ -43,7 +43,7 @@
   {
    "type": "list",
    "items": [
-    "Velo now **listens to the beat** of what you play (Spotify and anything else) instead of guessing from the words",
+    "QRX_ now **listens to the beat** of what you play (Spotify and anything else) instead of guessing from the words",
     "Pick what happens on the **big moments** - hard hits and drops: **zoom, chromatic split, flash, shake or glitch** - or on every beat",
     "Letters can **bounce** a little on every beat",
     "**3D extruded text** (flat, subtle or deep) with its own colour",
@@ -84,13 +84,13 @@
   {
    "type": "image",
    "image": "file:images/staff-cloaks.png",
-   "caption": "The Velo Staff cloak now comes in eight colours."
+   "caption": "The QRX_ Staff cloak now comes in eight colours."
   },
   {
    "type": "list",
    "items": [
-    "The **Velo Staff cloak** comes in **green, yellow, orange, purple, blue, aqua and pink** too",
-    "Got Velo in its first two weeks? Link your Discord and you get the **OG role** automatically",
+    "The **QRX_ Staff cloak** comes in **green, yellow, orange, purple, blue, aqua and pink** too",
+    "Got QRX_ in its first two weeks? Link your Discord and you get the **OG role** automatically",
     "Store cloaks in the launcher update themselves when their art changes"
    ]
   },
