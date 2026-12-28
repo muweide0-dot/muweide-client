@@ -1,0 +1,1216 @@
+package net.veloclient.velo.client.gui.store;
+
+import net.minecraft.client.MinecraftClient;
+import net.minecraft.client.gui.DrawContext;
+import net.minecraft.client.gui.screen.Screen;
+import net.minecraft.text.Text;
+import net.veloclient.velo.client.cosmetics.wings.WingsManager;
+import net.veloclient.velo.client.cosmetics.wings.WingsPreview;
+import net.veloclient.velo.client.economy.CurrencyManager;
+import net.veloclient.velo.client.gui.VeloBadge;
+import net.veloclient.velo.client.gui.title.MenuKit;
+import net.veloclient.velo.client.gui.widget.DrawnCard;
+import net.veloclient.velo.client.gui.widget.EntityPreviewWidget;
+import net.veloclient.velo.client.gui.widget.StoreCard;
+import net.veloclient.velo.client.gui.widget.VeloAnim;
+import net.veloclient.velo.client.gui.widget.VeloButton;
+import net.veloclient.velo.client.gui.widget.VeloDraw;
+import net.veloclient.velo.client.gui.widget.VeloScrollRegion;
+import net.veloclient.velo.client.gui.widget.VeloStoreItemTile;
+import net.veloclient.velo.client.gui.widget.VeloUi;
+import net.veloclient.velo.client.gui.widget.VeloWingCard;
+import net.veloclient.velo.client.gui.window.VeloWindow;
+import net.veloclient.velo.client.network.StoreClient;
+import net.veloclient.velo.client.store.StoreCatalog;
+import net.veloclient.velo.client.store.StoreCategory;
+
+import java.util.List;
+import java.util.Locale;
+
+/**
+ * The Velo Store, laid out like the launcher's: the pages are tabs in the window header (Featured,
+ * Wings, Capes, Auras, Emotes, Bundles, Velo+), your coins, "My Locker" (and for owners the Owner panel) sit
+ * top right. Featured opens on the newest collection - its name, what it is, "Shop the collection" /
+ * "Try on", you wearing its pairs on a turning 3D model with a thumbnail per pair - and under it, as in
+ * the launcher: today's picks, bundles, Velo+ and coin packs, auras and capes (the part under the
+ * collection scrolls; the 3D model stays put). Everything is bought with Velo Coins; the server checks
+ * the price.
+ */
+public final class StoreScreen extends VeloWindow {
+
+	private enum Page { FEATURED, WINGS, CAPES, AURAS, EMOTES, KILLFX, HEADWEAR, WEAR, BUNDLES, PLUS }
+
+	private static final String[] TABS = {"Discover", "Wings", "Cloaks", "Auras", "Emotes", "Kill FX", "Headwear", "Bodywear", "Bundles", "Velo+"};
+
+	/** Cards for a Store tab added from outside the core (dev build: Pets), at the size the grid gives them. */
+	@FunctionalInterface
+	public interface CardFactory {
+		java.util.List<net.minecraft.client.gui.widget.ClickableWidget> cards(net.minecraft.client.gui.screen.Screen store, int tileWidth, int tileHeight);
+	}
+
+	private record ExtraPage(String label, String badge, CardFactory cards) {
+	}
+
+	private static final java.util.List<ExtraPage> EXTRA_PAGES = new java.util.ArrayList<>();
+	/** The open added tab (index into EXTRA_PAGES), or -1 for one of the Store's own. */
+	private static int extraPage = -1;
+
+	/** Adds a tab after the Store's own (its cards come from {@code cards}); {@code badge} like "NEW", or null. */
+	public static void registerPage(String label, String badge, CardFactory cards) {
+		EXTRA_PAGES.add(new ExtraPage(label, badge, cards));
+	}
+	private static final int GAP = 10;
+
+	private static Page page = Page.FEATURED;
+
+	/** Opens on the Velo+ page next time (the screenshot tour). */
+	public static void showPlus() {
+		extraPage = -1;
+		page = Page.PLUS;
+	}
+
+	/** Opens on the Capes page next time (the screenshot tour). */
+	public static void showCapes() {
+		extraPage = -1;
+		page = Page.CAPES;
+	}
+
+	/** Opens on the Bundles page next time (the screenshot tour). */
+	public static void showBundles() {
+		extraPage = -1;
+		page = Page.BUNDLES;
+	}
+
+	/** Scrolls the page as the mouse wheel would (the screenshot tour). */
+	public void scrollForTour(double amount) {
+		if (region != null) {
+			mouseScrolled(region.x() + 20, contentBottom() - 20, 0, amount);
+		}
+	}
+
+	/** Opens the first bundle's page (the screenshot tour). */
+	public void openFirstBundleForTour() {
+		if (!StoreItems.bundles().isEmpty()) {
+			this.client.setScreen(new BundleScreen(this, StoreItems.bundles().get(0)));
+		}
+	}
+
+	/** Opens on the Emotes page next time. */
+	public static void showEmotes() {
+		extraPage = -1;
+		page = Page.EMOTES;
+	}
+
+	/** Opens on the Kill FX page next time. */
+	public static void showKillFx() {
+		extraPage = -1;
+		page = Page.KILLFX;
+	}
+
+	/** Opens on the Auras page next time (the screenshot tour). */
+	public static void showAuras() {
+		extraPage = -1;
+		page = Page.AURAS;
+	}
+
+	private VeloScrollRegion region;
+	private int columns = 1;
+	private int tileWidth;
+	private int tileHeight;
+	/** The scrolling part of Featured: section headings drawn at these page offsets. */
+	private final List<Heading> headings = new java.util.ArrayList<>();
+
+	private record Heading(int y, String title, String note) {
+	}
+	/** The Discord link code just requested (copied as "/link CODE"), and why a request failed. */
+	private String discordCode = "";
+	private String discordError = "";
+	/** The cloaks column shows the free cloak explained instead of the catalogue. */
+	private boolean discordHelp;
+	// Header extras (coins pill, My Locker), measured when drawn.
+	private int coinsX;
+	private int coinsW;
+	private int ownerX;
+	private int ownerW;
+
+	public StoreScreen(Screen parent) {
+		super(Text.literal("Store"), 920, 580);
+		returnTo(parent);
+		WingsManager.load();
+	}
+
+	@Override
+	protected boolean contentReady() {
+		return StoreClient.catalogLoaded();
+	}
+
+	// ---- Header ----
+
+	@Override
+	protected String[] headerTabs() {
+		if (EXTRA_PAGES.isEmpty()) {
+			return TABS;
+		}
+		String[] tabs = java.util.Arrays.copyOf(TABS, TABS.length + EXTRA_PAGES.size());
+		for (int i = 0; i < EXTRA_PAGES.size(); i++) {
+			tabs[TABS.length + i] = EXTRA_PAGES.get(i).label();
+		}
+		return tabs;
+	}
+
+	@Override
+	protected int headerTab() {
+		return extraPage >= 0 && extraPage < EXTRA_PAGES.size() ? TABS.length + extraPage : page.ordinal();
+	}
+
+	@Override
+	protected void selectHeaderTab(int index) {
+		if (index >= TABS.length) {
+			extraPage = index - TABS.length;
+		} else {
+			extraPage = -1;
+			page = Page.values()[index];
+		}
+		layoutContent();
+	}
+
+	// ---- The stage layout: categories left, your player in the middle, the page right of it ----
+
+	@Override
+	protected boolean hasStage() {
+		return true;
+	}
+
+	@Override
+	protected boolean tabsInColumn() {
+		return true;
+	}
+
+	/** No loadouts here: you stand down to the bottom, the picked item's name and Buy under you. */
+	@Override
+	protected int bottomPanelHeight() {
+		return 0;
+	}
+
+	@Override
+	protected String headerTabIcon(int index) {
+		String[] icons = {"star", "wings", "capes", "bolt", "emotes", "skull", "hat", "d_shirt", "gift", "trophy"};
+		if (index < icons.length) {
+			return icons[index];
+		}
+		// pages added from outside the core are known by their label
+		String label = headerTabs()[index];
+		return label.equalsIgnoreCase("Pets") ? "paw" : label.equalsIgnoreCase("Shields") ? "shield" : "star";
+	}
+
+	/** The column in the launcher's groups: on you, effects, more. */
+	@Override
+	protected int[] columnOrder() {
+		int[] order = new int[headerTabs().length];
+		int[] core = {0, 1, 2, 6, 7, 3, 4, 5};
+		for (int i = 0; i < order.length; i++) {
+			order[i] = i < core.length ? core[i] : i;
+		}
+		return order;
+	}
+
+	@Override
+	protected String columnSection(int tab) {
+		return tab == 1 ? "On you" : tab == 3 ? "Effects" : tab == 8 ? "More" : null;
+	}
+
+	/** Where the page starts: right of the stage. */
+	private int bodyX() {
+		int[] stage = stageRect();
+		return stage[0] + stage[2] + STAGE_GAP;
+	}
+
+	@Override
+	protected boolean sceneLayout() {
+		return true;
+	}
+
+	@Override
+	protected int sceneItemsWidth(int contentWidth) {
+		int room = contentWidth - STAGE_COLUMN - 2 * STAGE_GAP - 100;
+		return Math.max(180, Math.min(room, Math.max(230, Math.min(480, contentWidth * 46 / 100))));
+	}
+
+	private int bodyW() {
+		return contentX() + contentWidth() - bodyX();
+	}
+
+	@Override
+	protected String headerTabBadge(int index) {
+		if (index >= TABS.length) {
+			return EXTRA_PAGES.get(index - TABS.length).badge();
+		}
+		return null;   // no NEW tags: they crowded the header
+	}
+
+	/** The Store's own tab on show, or null while an added one is open. */
+	private static Page shownPage() {
+		return extraPage >= 0 ? null : page;
+	}
+
+	/** Opens the Store on an added tab by its label (e.g. "Pets"). */
+	public static void showPage(String label) {
+		for (int i = 0; i < EXTRA_PAGES.size(); i++) {
+			if (EXTRA_PAGES.get(i).label().equals(label)) {
+				extraPage = i;
+			}
+		}
+	}
+
+	private static final String DISCORD_INVITE = "https://discord.gg/tGwn8RsMpv";
+	private static final int CHIP_BACK = 0xE014161C;
+	private int discordX;
+	private int discordW;
+
+	@Override
+	protected void renderHeaderExtras(DrawContext context, int mouseX, int mouseY) {
+		int h = 18;
+		int y = windowY + (titleRow() - h) / 2;
+		// Coins: gold pill with "+" (buys more).
+		Text amount = MenuKit.uiBold(balanceText());
+		Text plus = MenuKit.uiBold("+");
+		coinsW = 12 + 10 + this.textRenderer.getWidth(amount) + 8 + this.textRenderer.getWidth(plus) + 8;
+		coinsX = headerRight() - coinsW;
+		boolean coinsHover = MenuKit.inside(mouseX, mouseY, coinsX, y, coinsW, h);
+		VeloDraw.fillRounded(context, coinsX, y, coinsW, h, h / 2, CHIP_BACK);
+		VeloDraw.fillRounded(context, coinsX, y, coinsW, h, h / 2, coinsHover ? 0x33F7C04A : 0x1FF7C04A);
+		StoreCard.coin(context, coinsX + 11f, y + h / 2f, 5f);
+		MenuKit.text(context, this.textRenderer, amount, coinsX + 22, y + (h - 8) / 2, 0xFFFFD56A);
+		MenuKit.text(context, this.textRenderer, plus, coinsX + coinsW - 8 - this.textRenderer.getWidth(plus), y + (h - 8) / 2, MenuKit.accentText());
+		// Free coins: daily reward + quests, gold when something is ready to claim (owner 2026-11-24: nobody found them)
+		int ready = readyRewards();
+		Text free = MenuKit.uiBold(ready > 0 ? "\u2605 " + ready + " ready" : "\u2605 Free coins");
+		freeW = 8 + this.textRenderer.getWidth(free) + 8;
+		// Laid out from the right, one after the other, so nothing can sit on anything: coins, owner panel, Discord, free coins.
+		int right = coinsX - 8;
+		ownerW = 0;
+		Text owner = Text.empty();
+		if (StoreClient.isOwner()) {
+			owner = MenuKit.ui("Owner panel");
+			ownerW = 8 + 10 + 4 + this.textRenderer.getWidth(owner) + 8;
+			// just its icon when the row needs the room
+			if (right - ownerW - 6 - 24 - 6 - freeW < headerTabsEnd() + 10) {
+				owner = Text.empty();
+				ownerW = 26;
+			}
+			ownerX = right - ownerW;
+			right = ownerX - 6;
+		}
+		discordW = 24;
+		discordX = right - discordW;
+		freeX = discordX - 6 - freeW;
+		boolean freeHover = MenuKit.inside(mouseX, mouseY, freeX, y, freeW, h);
+		// they stand over the stage (the world): a dark back under the tints keeps them readable
+		VeloDraw.fillRounded(context, freeX, y, freeW, h, 6, CHIP_BACK);
+		if (ready > 0) {
+			float pulse = (float) (0.5 + 0.5 * Math.sin(System.nanoTime() / 2.5e8));
+			VeloDraw.fillRounded(context, freeX, y, freeW, h, 6, freeHover ? 0xFFFFD56A : lerpArgb(0xFFF7C04A, 0xFFFFD56A, pulse));
+			MenuKit.text(context, this.textRenderer, free, freeX + 8, y + (h - 8) / 2, 0xFF1A1406);
+		} else {
+			VeloDraw.fillRounded(context, freeX, y, freeW, h, 6, freeHover ? 0x33F7C04A : 0x1AF7C04A);
+			MenuKit.text(context, this.textRenderer, free, freeX + 8, y + (h - 8) / 2, 0xFFFFD56A);
+		}
+		// The Discord on every tab (free Velo Neon cloak, giveaways): its logo, one click explains
+		boolean discordHover = MenuKit.inside(mouseX, mouseY, discordX, y, discordW, h);
+		VeloDraw.fillRounded(context, discordX, y, discordW, h, 6, discordHover ? 0xFF6B77F5 : 0xFF5865F2);
+		DiscordBanner.logo(context, discordX + 6, y + 3, 12);
+		// Owner panel, for owners (the server checks every call anyway).
+		if (ownerW > 0) {
+			boolean ownerHover = MenuKit.inside(mouseX, mouseY, ownerX, y, ownerW, h);
+			VeloDraw.fillRounded(context, ownerX, y, ownerW, h, 6, CHIP_BACK);
+			VeloDraw.fillRounded(context, ownerX, y, ownerW, h, 6, ownerHover ? 0x1AFFFFFF : 0x0DFFFFFF);
+			MenuKit.icon(context, "settings", ownerX + 8, y + 4, 10, ownerHover ? MenuKit.TEXT : MenuKit.TEXT_2);
+			MenuKit.text(context, this.textRenderer, owner, ownerX + 22, y + (h - 8) / 2, ownerHover ? MenuKit.TEXT : MenuKit.TEXT_2);
+		}
+	}
+
+	@Override
+	protected int headerExtrasLeft() {
+		return freeX > 0 ? freeX : headerRight() - 320;
+	}
+
+	@Override
+	protected boolean headerClick(int mouseX, int mouseY) {
+		int h = 18;
+		int y = windowY + (titleRow() - h) / 2;
+		if (MenuKit.inside(mouseX, mouseY, coinsX, y, coinsW, h) || MenuKit.inside(mouseX, mouseY, freeX, y, freeW, h)) {
+			this.client.setScreen(new BuyCoinsScreen(this));
+			return true;
+		}
+		if (discordW > 0 && MenuKit.inside(mouseX, mouseY, discordX, y, discordW, h)) {
+			page = Page.CAPES;
+			discordHelp = true;
+			layoutContent();
+			return true;
+		}
+		if (ownerW > 0 && MenuKit.inside(mouseX, mouseY, ownerX, y, ownerW, h)) {
+			this.client.setScreen(new OwnerScreen(this));
+			return true;
+		}
+		return false;
+	}
+
+	// ---- The picked item: tried on in the world, name and Buy under you ----
+
+	private static StorePick picked;
+	private static Object pickedOn;
+	private net.minecraft.client.gui.widget.ClickableWidget pickedCard;
+	private boolean tryOnPending;
+	private String pickStatus = "";
+
+	/** The tab on show: what a pick belongs to. */
+	private static Object pageKey() {
+		return extraPage >= 0 ? (Object) extraPage : page;
+	}
+
+	/** A card was clicked: the first click picks it, a second one opens its own page. Added pages use this too. */
+	public void pick(StorePick next) {
+		if (picked != null && picked.id().equals(next.id()) && pageKey().equals(pickedOn)) {
+			this.client.setScreen(next.details().apply(this));
+			return;
+		}
+		picked = next;
+		pickedOn = pageKey();
+		pickStatus = "";
+		double offset = region == null ? 0 : region.scrollOffset();
+		layoutContent();
+		if (region != null) {
+			region.setScrollOffset(offset);
+			region.layoutGrid(columns, tileWidth, tileHeight, GAP);
+		}
+	}
+
+	/** Like the launcher, a page always has something picked: the first card until you click another. */
+	public void mark(StorePick item, net.minecraft.client.gui.widget.ClickableWidget card) {
+		if (picked == null || !pageKey().equals(pickedOn)) {
+			picked = item;
+			pickedOn = pageKey();
+			pickStatus = "";
+		}
+		if (picked.id().equals(item.id())) {
+			pickedCard = card;
+		}
+	}
+
+	private static void clearTryOn() {
+		net.veloclient.velo.client.cosmetics.CosmeticPreviews.clearAll();
+		net.veloclient.velo.client.emotes.Emotes.setPreview(null);
+	}
+
+	@Override
+	public void removed() {
+		clearTryOn();
+		super.removed();
+	}
+
+	private static final int PICK_BUTTON_H = 24;
+
+	private void addPickButtons() {
+		StorePick item = picked;
+		int[] stage = stageRect();
+		boolean owned = item.owned().getAsBoolean();
+		boolean equipped = owned && item.equipped().getAsBoolean();
+		boolean gift = StoreClient.welcomeGift();
+		String label = !owned ? gift ? "Claim free" : String.format(java.util.Locale.ROOT, "Buy  %,d", item.price()) : item.equip() == null ? "Open" : equipped ? "Take off" : "Equip";
+		int detailsW = 58;
+		boolean details = !owned || item.equip() != null;
+		int buyW = Math.min(stage[2] - 20 - (details ? detailsW + 6 : 0), Math.max(96, this.textRenderer.getWidth(MenuKit.uiBold(label)) + 34));
+		int x = stage[0] + 10;
+		int y = stage[1] + stage[3] - PICK_BUTTON_H - 4;
+		int coinAt = owned || gift ? -1 : 4;
+		addDrawableChild(pickButton(buyW, label, coinAt, !equipped, () -> {
+			if (!owned) {
+				PurchaseConfirm.ask(this, item.name(), item.price(), () -> buy(item));
+			} else if (item.equip() == null) {
+				this.client.setScreen(item.details().apply(this));
+			} else {
+				(equipped ? item.unequip() : item.equip()).run();
+				layoutContent();
+			}
+		}, x, y));
+		if (details) {
+			addDrawableChild(pickButton(detailsW, "Details", -1, false, () -> this.client.setScreen(item.details().apply(this)), x + buyW + 6, y));
+		}
+	}
+
+	/** Buy like the launcher's: the theme colour in Classic, white on Glass. */
+	private DrawnCard pickButton(int width, String label, int coinAt, boolean main, Runnable click, int x, int y) {
+		DrawnCard button = new DrawnCard(width, PICK_BUTTON_H, label, (context, bx, by, w, h, hover) -> {
+			boolean classic = net.veloclient.velo.client.gui.widget.VeloStyle.classic();
+			int fill = !main ? lerpArgb(0xE0202124, 0xF0303136, hover)
+					: classic ? lerpArgb(MenuKit.accent(), 0xFFFF6B77, hover) : lerpArgb(0xFFF5F6F9, 0xFFFFFFFF, hover);
+			VeloDraw.fillRounded(context, bx, by, w, h, 6, fill);
+			int ink = main ? classic ? MenuKit.onAccent() : 0xFF16171A : 0xFFFFFFFF;
+			Text text = MenuKit.uiBold(label);
+			if (coinAt < 0) {
+				MenuKit.text(context, this.textRenderer, text, bx + (w - this.textRenderer.getWidth(text)) / 2, by + (h - 8) / 2, ink);
+				return;
+			}
+			// "Buy (coin) 1,100", as the launcher writes it
+			Text head = MenuKit.uiBold(label.substring(0, coinAt).trim());
+			Text price = MenuKit.uiBold(label.substring(coinAt).trim());
+			int headW = this.textRenderer.getWidth(head);
+			int left = bx + (w - headW - 8 - 12 - this.textRenderer.getWidth(price)) / 2;
+			MenuKit.text(context, this.textRenderer, head, left, by + (h - 8) / 2, ink);
+			StoreCard.coin(context, left + headW + 8 + 4f, by + h / 2f, 4.5f);
+			MenuKit.text(context, this.textRenderer, price, left + headW + 8 + 12, by + (h - 8) / 2, ink);
+		}, click);
+		button.setX(x);
+		button.setY(y);
+		return button;
+	}
+
+	private void buy(StorePick item) {
+		if ("Buying...".equals(pickStatus)) {
+			return;
+		}
+		if (!StoreClient.connected()) {
+			pickStatus = "Connect to Velo Network first";
+			return;
+		}
+		pickStatus = "Buying...";
+		StoreClient.buyOrClaim(item.itemId(), () -> {
+			pickStatus = "It's yours";
+			if (item.equip() != null) {
+				item.equip().run();
+			}
+			layoutContent();
+		}, error -> pickStatus = error);
+	}
+
+	private void renderPick(DrawContext context) {
+		if (picked == null || !pageKey().equals(pickedOn)) {
+			return;
+		}
+		if (tryOnPending && picked.tryOn().getAsBoolean()) {
+			tryOnPending = false;
+		}
+		int[] stage = stageRect();
+		int x = stage[0] + 10;
+		int bottom = stage[1] + stage[3] - PICK_BUTTON_H - 4;
+		Text name = MenuKit.display(picked.name());
+		float scale = Math.min(1.7f, (stage[2] - 20) / (float) Math.max(1, this.textRenderer.getWidth(name)));
+		// a dark plate behind both lines: they stand over the world, and white on a bright sky is unreadable
+		Text line = MenuKit.ui(pickStatus.isEmpty() ? picked.tagline() : pickStatus);
+		int plateW = Math.max(Math.round(this.textRenderer.getWidth(name) * scale), this.textRenderer.getWidth(line));
+		int plateTop = bottom - 6 - Math.round(9 * scale) - 21;
+		VeloDraw.fillRounded(context, x - 6, plateTop, plateW + 12, bottom - 2 - plateTop, 8, 0xB014161C);
+		context.getMatrices().pushMatrix();
+		context.getMatrices().translate(x, bottom - 6 - 9 * scale);
+		context.getMatrices().scale(scale, scale);
+		context.drawTextWithShadow(this.textRenderer, name, 0, 0, 0xFFFFFFFF);
+		context.getMatrices().popMatrix();
+		int nameTop = bottom - 6 - Math.round(9 * scale);
+		context.drawTextWithShadow(this.textRenderer, line, x, nameTop - 16,
+				0xFFE6E7EA);
+	}
+
+	// ---- Layout ----
+
+	@Override
+	protected void layoutContent() {
+		layoutPage();
+		tryOnPending = picked != null && pageKey().equals(pickedOn);
+		if (tryOnPending) {
+			addPickButtons();
+		}
+	}
+
+	private void layoutPage() {
+		this.clearChildren();
+		region = null;
+		pickedCard = null;
+		discordHelp &= page == Page.CAPES;
+		clearTryOn();
+		StoreClient.refresh(false, null);
+		int cx = bodyX();
+		int y = contentY();
+		int cw = bodyW();
+		if (!liveStage()) {
+			// no world to stand in (title screen): a drawn player on the stage
+			int[] stage = stageRect();
+			addDrawableChild(new EntityPreviewWidget(stage[0], stage[1], stage[2], stage[3]).spin(0f, 20f).noStage().zoom(1.2f));
+		}
+		if (extraPage >= 0 && extraPage < EXTRA_PAGES.size()) {
+			CardFactory factory = EXTRA_PAGES.get(extraPage).cards();
+			layoutGrid(cx, y, cw, () -> {
+				for (var card : factory.cards(this, tileWidth, tileHeight)) {
+					addSelectableChild(card);
+					region.addRow(card);
+				}
+			}, 110);
+			return;
+		}
+		switch (page) {
+			case FEATURED -> layoutFeaturedPage(cx, y, cw);
+			case WINGS -> layoutGrid(cx, y, cw, () -> {
+				for (WingsManager.WingType type : WingsManager.forSale()) {
+					VeloWingCard card = new VeloWingCard(tileWidth, tileHeight, type, () -> pick(StorePick.wings(type)));
+					mark(StorePick.wings(type), card);
+					addSelectableChild(card);
+					region.addRow(card);
+				}
+			}, 110);
+			case CAPES -> layoutCapes(cx, y, cw);
+			case AURAS -> layoutGrid(cx, y, cw, () -> {
+				// What's for sale, plus any you own that aren't (testing / limited ones you were given).
+				for (var type : net.veloclient.velo.client.cosmetics.aura.AuraManager.catalog()) {
+					if (!type.inStore() && !net.veloclient.velo.client.cosmetics.aura.AuraManager.owns(type.id())) {
+						continue;
+					}
+					var card = new net.veloclient.velo.client.gui.widget.VeloAuraCard(tileWidth, tileHeight, type,
+							() -> pick(StorePick.aura(type)));
+					mark(StorePick.aura(type), card);
+					addSelectableChild(card);
+					region.addRow(card);
+				}
+			}, 110);
+			case EMOTES -> layoutGrid(cx, y, cw, () -> {
+				// What's for sale, plus any you own that aren't (testing / limited ones you were given).
+				for (var type : net.veloclient.velo.client.emotes.EmoteCatalog.catalog()) {
+					if (!type.inStore() && !net.veloclient.velo.client.emotes.EmoteCatalog.owns(type.id())) {
+						continue;
+					}
+					var card = new net.veloclient.velo.client.gui.widget.VeloEmoteCard(tileWidth, tileHeight, type,
+							() -> pick(StorePick.emote(type)));
+					mark(StorePick.emote(type), card);
+					addSelectableChild(card);
+					region.addRow(card);
+				}
+			}, 110);
+			case KILLFX -> layoutGrid(cx, y, cw, () -> {
+				// What's for sale, plus any you own that aren't (and for the owner, the ones still in testing).
+				for (var type : net.veloclient.velo.client.cosmetics.killfx.KillFxManager.catalog()) {
+					if (!type.inStore() && !net.veloclient.velo.client.cosmetics.killfx.KillFxManager.owns(type.id())) {
+						continue;
+					}
+					var card = new net.veloclient.velo.client.gui.widget.VeloKillFxCard(tileWidth, tileHeight, type,
+							() -> pick(StorePick.killFx(type)));
+					mark(StorePick.killFx(type), card);
+					addSelectableChild(card);
+					region.addRow(card);
+				}
+			}, 110);
+			case HEADWEAR, WEAR -> layoutGrid(cx, y, cw, () -> {
+				// What's for sale, plus anything you own that isn't, grouped by slot: hats, ears, glasses and masks
+				// under Headwear, the other slots under Bodywear.
+				boolean head = page == Page.HEADWEAR;
+				java.util.List<net.veloclient.velo.client.cosmetics.wear.WearManager.WearType> items = new java.util.ArrayList<>();
+				for (var type : net.veloclient.velo.client.cosmetics.wear.WearManager.all()) {
+					if (net.veloclient.velo.client.cosmetics.wear.WearManager.headwear(type.slot()) == head
+							&& (type.inStore() || net.veloclient.velo.client.cosmetics.wear.WearManager.owns(type.id()))) {
+						items.add(type);
+					}
+				}
+				items.sort(java.util.Comparator.comparingInt((net.veloclient.velo.client.cosmetics.wear.WearManager.WearType type) ->
+						net.veloclient.velo.client.cosmetics.wear.WearManager.SLOTS.indexOf(type.slot())).thenComparing(
+						net.veloclient.velo.client.cosmetics.wear.WearManager.WearType::name));
+				for (var type : items) {
+					var card = new net.veloclient.velo.client.gui.widget.VeloWearCard(tileWidth, tileHeight, type,
+							() -> pick(StorePick.wear(type)));
+					mark(StorePick.wear(type), card);
+					addSelectableChild(card);
+					region.addRow(card);
+				}
+			}, 110);
+			case BUNDLES -> layoutBundles(cx, y, cw);
+			case PLUS -> layoutPlus(cx, y, cw);
+		}
+	}
+
+	/**
+	 * The Discover page, as in the launcher's Featured: Daily picks, Bundles, Velo+ next to the coin
+	 * packs, Auras, Capes. Tiles are real cards; banners are {@link DrawnCard}s; headings are drawn at their spot.
+	 */
+	private void layoutFeaturedPage(int cx, int top, int cw) {
+		headings.clear();
+		region = new VeloScrollRegion(cx, top, cw, contentBottom() - top);
+		int usable = region.viewportWidth();
+		List<int[]> spots = new java.util.ArrayList<>();
+		// A little air at the top: the display font's caps reach above the line they're drawn at.
+		int y = 6;
+		int headH = 18;
+
+		// The 1.0 welcome gift, while this account can still pick
+		if (StoreClient.welcomeGift()) {
+			addRegionRow(giftBanner(usable, 46), spots, cx, y);
+			y += 46 + 14;
+		}
+
+		// Daily picks
+		List<String> picks = StoreItems.dailyPicks();
+		if (!picks.isEmpty()) {
+			headings.add(new Heading(y, "Daily picks", "refreshes in " + StoreItems.countdown(StoreItems.dailyEndsAt())));
+			y += headH;
+			int n = usable >= 480 ? 4 : 2;
+			int w = (usable - (n - 1) * GAP) / n;
+			int h = w * 3 / 4 + StoreCard.INFO_H;
+			int shown = Math.min(4, picks.size());
+			for (int i = 0; i < shown; i++) {
+				var card = StoreItems.card(this, picks.get(i), w, h);
+				if (card != null) {
+					addRegionRow(card, spots, cx + (i % n) * (w + GAP), y + i / n * (h + GAP));
+				}
+			}
+			y += (shown + n - 1) / n * (h + GAP) + 8;
+		}
+
+		// Bundles
+		List<StoreClient.Bundle> bundles = StoreItems.bundles();
+		if (!bundles.isEmpty()) {
+			headings.add(new Heading(y, "Bundles", ""));
+			addRegionRow(link("All bundles", Page.BUNDLES), spots, cx + usable - linkWidth("All bundles"), y);
+			y += headH;
+			int per = usable >= 420 ? 2 : 1;
+			int n = Math.min(2, bundles.size());
+			int w = (usable - (per - 1) * GAP) / per;
+			int bh = bundleHeight(w);
+			for (int i = 0; i < n; i++) {
+				addRegionRow(bundleCard(bundles.get(i), w, bh), spots, cx + i % per * (w + GAP), y + i / per * (bh + GAP));
+			}
+			y += (n + per - 1) / per * (bh + GAP) + 12;
+		}
+
+		// Velo+ and coins
+		boolean coinsFit = usable >= 480;
+		int coinsW = coinsFit ? Math.min(250, usable * 2 / 5) : 0;
+		int plusW = usable - (coinsFit ? coinsW + GAP : 0);
+		addRegionRow(plusBanner(plusW, PLUS_H), spots, cx, y);
+		if (coinsFit) {
+			addRegionRow(coinsCard(coinsW, PLUS_H), spots, cx + plusW + GAP, y);
+		} else {
+			y += PLUS_H + GAP;
+			addRegionRow(coinsCard(usable, PLUS_H), spots, cx, y);
+		}
+		y += PLUS_H + 18;
+
+		// Auras and capes: one row each, with a link to all of them.
+		int columns = Math.max(3, Math.min(6, (usable + GAP) / (120 + GAP)));
+		int w = (usable - (columns - 1) * GAP) / columns;
+		List<net.veloclient.velo.client.cosmetics.aura.AuraManager.AuraType> auras = net.veloclient.velo.client.cosmetics.aura.AuraManager.forSale();
+		if (!auras.isEmpty()) {
+			headings.add(new Heading(y, "Auras", "Animated effects around you"));
+			addRegionRow(link("All auras", Page.AURAS), spots, cx + usable - linkWidth("All auras"), y);
+			y += headH;
+			int h = w * 5 / 4 + 10;
+			for (int i = 0; i < auras.size() && i < columns; i++) {
+				var type = auras.get(i);
+				addRegionRow(new net.veloclient.velo.client.gui.widget.VeloAuraCard(w, h, type,
+						() -> this.client.setScreen(new AuraDetailScreen(this, type))), spots, cx + i * (w + GAP), y);
+			}
+			y += h + 18;
+		}
+		List<net.veloclient.velo.client.emotes.EmoteCatalog.EmoteType> emotes = net.veloclient.velo.client.emotes.EmoteCatalog.forSale();
+		if (!emotes.isEmpty()) {
+			headings.add(new Heading(y, "Emotes", "Hold B in game - with particles and sounds"));
+			addRegionRow(link("All emotes", Page.EMOTES), spots, cx + usable - linkWidth("All emotes"), y);
+			y += headH;
+			int h = w * 5 / 4 + 10;
+			for (int i = 0; i < emotes.size() && i < columns; i++) {
+				var type = emotes.get(i);
+				addRegionRow(new net.veloclient.velo.client.gui.widget.VeloEmoteCard(w, h, type,
+						() -> this.client.setScreen(new EmoteDetailScreen(this, type))), spots, cx + i * (w + GAP), y);
+			}
+			y += h + 18;
+		}
+		List<net.veloclient.velo.client.store.StoreItem> capes = StoreCatalog.byCategory(StoreCategory.CAPES).stream()
+				.filter(net.veloclient.velo.client.store.StoreItem::inStore).toList();
+		if (!capes.isEmpty()) {
+			headings.add(new Heading(y, "Animated cloaks", null));
+			addRegionRow(link("All cloaks", Page.CAPES), spots, cx + usable - linkWidth("All cloaks"), y);
+			y += headH;
+			int icon = w * 6 / 5 - StoreCard.INFO_H + 20;
+			for (int i = 0; i < capes.size() && i < columns; i++) {
+				var item = capes.get(i);
+				addRegionRow(new VeloStoreItemTile(0, 0, w, icon, item, () -> this.client.setScreen(new StoreItemDetailScreen(this, item))),
+						spots, cx + i * (w + GAP), y);
+			}
+			y += icon + StoreCard.INFO_H + 8;
+		}
+		pageSpots = spots.toArray(new int[0][]);
+		pageHeight = y;
+		region.layoutPositioned(pageSpots, pageHeight);
+	}
+
+	private static final int PLUS_H = 64;
+	private int[][] pageSpots;
+	private int pageHeight;
+
+	private void addRegionRow(net.minecraft.client.gui.widget.ClickableWidget widget, List<int[]> spots, int x, int y) {
+		addSelectableChild(widget);
+		region.addRow(widget);
+		spots.add(new int[] {x, y});
+	}
+
+	private int linkWidth(String label) {
+		return this.textRenderer.getWidth(MenuKit.uiBold(label + "  ›")) + 4;
+	}
+
+	/** "All auras  ›": switches tab. */
+	private DrawnCard link(String label, Page target) {
+		Text text = MenuKit.uiBold(label + "  ›");
+		return new DrawnCard(linkWidth(label), 12, label, (context, x, y, w, h, hover) ->
+				MenuKit.text(context, this.textRenderer, text, x, y + 2, VeloAnim.lerpArgb(MenuKit.accentText(), 0xFFFFFFFF, hover)), () -> {
+			page = target;
+			restartPageIn();
+			layoutContent();
+		});
+	}
+
+	/** A Browse card: icon tile, the category, "N items" and a chevron - opens that tab. */
+	private DrawnCard browseCard(String icon, String label, int count, Page target, int width, int height) {
+		return new DrawnCard(width, height, label, (context, x, y, w, h, hover) -> {
+			VeloDraw.fillRounded(context, x, y, w, h, 6, VeloAnim.lerpArgb(0xFF18191B, 0xFF212225, hover));
+			VeloDraw.strokeRounded(context, x, y, w, h, 6, VeloAnim.lerpArgb(0x10FFFFFF, 0x26FFFFFF, hover));
+			VeloDraw.fillRounded(context, x + 7, y + (h - 22) / 2, 22, 22, 5, 0xFF26272B);
+			MenuKit.icon(context, icon, x + 12, y + (h - 12) / 2, 12, 0xFFB3A8A9);
+			MenuKit.text(context, this.textRenderer, MenuKit.uiBold(label), x + 36, y + 8, MenuKit.TEXT);
+			MenuKit.text(context, this.textRenderer, MenuKit.small(count + " ITEMS"), x + 36, y + 20, 0xFF8E8384);
+			int cy = y + h / 2;
+			int chev = VeloAnim.lerpArgb(0xFF8E8384, 0xFFEDE6E6, hover);
+			for (int d = 0; d < 3; d++) {
+				context.fill(x + w - 13 + d, cy - 3 + d, x + w - 12 + d, cy - 2 + d, chev);
+				context.fill(x + w - 13 + d, cy + 3 - d, x + w - 12 + d, cy + 4 - d, chev);
+			}
+		}, () -> {
+			page = target;
+			restartPageIn();
+			layoutContent();
+		});
+	}
+
+	private DrawnCard bundleCard(StoreClient.Bundle bundle, int width, int height) {
+		return new DrawnCard(width, height, bundle.name(), (context, x, y, w, h, hover) -> {
+			// a flat card that stands off the panel; no rim, no shadow - hovering only lifts its tone
+			VeloDraw.fillRounded(context, x, y, w, h, 9, VeloAnim.lerpArgb(0xFF222228, 0xFF2C2C34, hover));
+			paintBundle(context, bundle, x, y, w, h);
+		}, () -> this.client.setScreen(new BundleScreen(this, bundle)));
+	}
+
+	private static final int BUNDLE_PAD = 8;
+	private static final int BUNDLE_HEAD = 25;
+
+	/** How tall a bundle card of this width is: its head and one row of square tiles. */
+	private static int bundleHeight(int width) {
+		return BUNDLE_PAD * 2 + BUNDLE_HEAD + Math.min(64, (width - BUNDLE_PAD * 2 - GAP_TILE * 2) / 3);
+	}
+
+	private static final int GAP_TILE = 5;
+
+	/** Name and count on the left, the price (or Owned) on the right, the items in one row underneath. */
+	private void paintBundle(DrawContext context, StoreClient.Bundle bundle, int x, int y, int w, int h) {
+		List<String> items = bundle.items();
+		int n = Math.max(1, Math.min(3, items.size()));
+		int tile = Math.max(16, h - BUNDLE_PAD * 2 - BUNDLE_HEAD);
+		int slot = (w - BUNDLE_PAD * 2 - GAP_TILE * 2) / 3;
+		for (int i = 0; i < n && i < items.size(); i++) {
+			StoreItems.drawArt(context, items.get(i), x + BUNDLE_PAD + i * (slot + GAP_TILE) + (slot - tile) / 2, y + BUNDLE_PAD + BUNDLE_HEAD, tile);
+		}
+		moreBadge(context, items.size() - n, x + w - BUNDLE_PAD, y + BUNDLE_PAD + BUNDLE_HEAD);
+
+		int right = x + w - BUNDLE_PAD;
+		int chipY = y + BUNDLE_PAD + 2;
+		int chipW;
+		if (StoreItems.ownedCount(bundle) == items.size()) {
+			Text label = MenuKit.uiBold("Owned");
+			chipW = this.textRenderer.getWidth(label) + 20;
+			VeloDraw.fillRounded(context, right - chipW, chipY, chipW, 14, 7, 0x2A3DDC97);
+			MenuKit.icon(context, "d_check", right - chipW + 5, chipY + 3, 7, MenuKit.GREEN);
+			MenuKit.text(context, this.textRenderer, label, right - chipW + 15, chipY + 3, MenuKit.GREEN);
+		} else {
+			Text price = MenuKit.uiBold(String.format(Locale.ROOT, "%,d",
+					bundle.price() >= 0 ? StoreItems.yourPrice(bundle) : StoreItems.separatePrice(bundle)));
+			chipW = this.textRenderer.getWidth(price) + 20;
+			VeloDraw.fillRounded(context, right - chipW, chipY, chipW, 14, 7, 0x26FFD56A);
+			StoreCard.coin(context, right - chipW + 7.5f, chipY + 7f, 3.4f);
+			MenuKit.text(context, this.textRenderer, price, right - chipW + 13, chipY + 3, 0xFFFFD56A);
+		}
+		int textW = w - BUNDLE_PAD * 2 - chipW - 6;
+		MenuKit.fitted(context, this.textRenderer, MenuKit.uiBold(bundle.name()), x + BUNDLE_PAD + 1, y + BUNDLE_PAD, textW, MenuKit.TEXT);
+		MenuKit.text(context, this.textRenderer, MenuKit.small(items.size() + " items"), x + BUNDLE_PAD + 1, y + BUNDLE_PAD + 12, MenuKit.TEXT_3);
+	}
+
+	/** "+2" on the last tile when a bundle has more items than tiles. */
+	private void moreBadge(DrawContext context, int more, int rightX, int topY) {
+		if (more <= 0) {
+			return;
+		}
+		Text t = MenuKit.small("+" + more);
+		int bw = this.textRenderer.getWidth(t) + 8;
+		VeloDraw.fillRounded(context, rightX - bw - 3, topY + 3, bw, 11, 5, 0xCC0E0E12);
+		MenuKit.text(context, this.textRenderer, t, rightX - bw + 1, topY + 5, MenuKit.TEXT);
+	}
+
+	/** The welcome gift: pick any one cosmetic for free - opens the capes (every item's button says "Claim free"). */
+	private DrawnCard giftBanner(int width, int height) {
+		return new DrawnCard(width, height, "Welcome gift", (context, x, y, w, h, hover) -> {
+			VeloDraw.fillRounded(context, x, y, w, h, 9, VeloAnim.lerpArgb(0xFF18181E, 0xFF202028, hover));
+			MenuKit.icon(context, "gift", x + 14, y + (h - 16) / 2, 16, MenuKit.GOLD);
+			String until = java.time.LocalDate.ofInstant(java.time.Instant.ofEpochMilli(StoreClient.welcomeGiftUntil()), java.time.ZoneId.systemDefault())
+					.format(java.time.format.DateTimeFormatter.ofPattern("d MMM", java.util.Locale.ENGLISH));
+			int tx = x + 40;
+			MenuKit.text(context, this.textRenderer, MenuKit.display("Welcome to Velo 1.0 - pick one cosmetic, free"), tx, y + h / 2 - 11, MenuKit.TEXT);
+			MenuKit.text(context, this.textRenderer, MenuKit.ui("Any cloak, wings, aura or kill effect in the Store. Open it and press Claim free. Until " + until + "."),
+					tx, y + h / 2 + 4, MenuKit.TEXT_2);
+		}, () -> {
+			page = Page.CAPES;
+			restartPageIn();
+			layoutContent();
+		});
+	}
+
+	/** The Velo+ pitch, as in the launcher: badge, one line of what you get, "Get Velo+". */
+	private DrawnCard plusBanner(int width, int height) {
+		return new DrawnCard(width, height, "Velo+", (context, x, y, w, h, hover) -> {
+			VeloDraw.fillRounded(context, x, y, w, h, 9, VeloAnim.lerpArgb(0xFF18181E, 0xFF202028, hover));
+			int logo = h - 28;
+			MenuKit.logo(context, x + 14, y + (h - logo) / 2, logo);
+			VeloDraw.fillRounded(context, x + 14 + logo - 9, y + (h + logo) / 2 - 11, 12, 12, 4, 0xFFFF2D3C);
+			MenuKit.text(context, this.textRenderer, MenuKit.uiBold("+"), x + 14 + logo - 6, y + (h + logo) / 2 - 9, 0xFFFFFFFF);
+			int tx = x + 14 + logo + 14;
+			Text button = MenuKit.uiBold(StoreClient.plus() ? "You're Velo+" : "Get Velo+");
+			int bw = this.textRenderer.getWidth(button) + 22;
+			int bx = x + w - 12 - bw;
+			int tw = bx - 10 - tx;
+			MenuKit.text(context, this.textRenderer, MenuKit.fit(this.textRenderer, MenuKit.display("World Invite, Cloud Sync, Clips Pro"), tw),
+					tx, y + h / 2 - 11, MenuKit.TEXT);
+			MenuKit.text(context, this.textRenderer, MenuKit.fit(this.textRenderer, MenuKit.ui("Monthly coins, the + badge and more. Cancel any time."), tw),
+					tx, y + h / 2 + 4, MenuKit.TEXT_2);
+			if (StoreClient.plus()) {
+				VeloDraw.fillRounded(context, bx, y + (h - 20) / 2, bw, 20, 6, 0x263DDC97);
+			} else {
+				MenuKit.whiteButton(context, bx, y + (h - 20) / 2, bw, 20, hover);
+			}
+			MenuKit.text(context, this.textRenderer, button, bx + 11, y + (h - 8) / 2, StoreClient.plus() ? MenuKit.GREEN : MenuKit.DARK_TEXT);
+		}, () -> {
+			page = Page.PLUS;
+			restartPageIn();
+			layoutContent();
+		});
+	}
+
+	/** Velo Coins: the first three packs (most bonus highlighted); opens the coin page. */
+	private DrawnCard coinsCard(int width, int height) {
+		return new DrawnCard(width, height, "Velo Coins", (context, x, y, w, h, hover) -> {
+			MenuKit.panel(context, x, y, w, h, 9);
+			if (hover > 0.01f) {
+				VeloDraw.strokeRounded(context, x, y, w, h, 9, VeloAnim.lerpArgb(MenuKit.HAIRLINE, 0xA0F7C04A, hover));
+			}
+			MenuKit.text(context, this.textRenderer, MenuKit.uiBold("Velo Coins"), x + 10, y + 8, MenuKit.TEXT);
+			Text free = MenuKit.ui("Free coins  ›");
+			MenuKit.text(context, this.textRenderer, free, x + w - 10 - this.textRenderer.getWidth(free), y + 8, MenuKit.accentText());
+			List<StoreClient.CoinPack> packs = StoreClient.packs();
+			if (packs.isEmpty()) {
+				MenuKit.text(context, this.textRenderer, MenuKit.ui("Sign in to buy coins."), x + 10, y + 30, MenuKit.TEXT_3);
+				return;
+			}
+			int n = Math.min(3, packs.size());
+			int best = 0;
+			for (int i = 0; i < n; i++) {
+				if (packs.get(i).bonus() > packs.get(best).bonus()) {
+					best = i;
+				}
+			}
+			int pw = (w - 20 - (n - 1) * 6) / n;
+			for (int i = 0; i < n; i++) {
+				StoreClient.CoinPack pack = packs.get(i);
+				int px = x + 10 + i * (pw + 6);
+				int py = y + 24;
+				VeloDraw.fillRounded(context, px, py, pw, h - 32, 6, i == best ? 0x1FF7C04A : 0x0DFFFFFF);
+				VeloDraw.strokeRounded(context, px, py, pw, h - 32, 6, i == best ? 0x80F7C04A : 0x17FFFFFF);
+				StoreCard.coin(context, px + 9f, py + 9.5f, 3.6f);
+				MenuKit.text(context, this.textRenderer, MenuKit.fit(this.textRenderer, MenuKit.uiBold(String.format(Locale.ROOT, "%,d", pack.total())), pw - 18),
+						px + 15, py + 6, 0xFFFFD56A);
+				MenuKit.text(context, this.textRenderer, MenuKit.fit(this.textRenderer,
+						MenuKit.ui(String.format(Locale.ROOT, "%.2f %s", pack.price(), StoreClient.currency())), pw - 10), px + 6, py + 18, MenuKit.TEXT_2);
+			}
+		}, () -> this.client.setScreen(new BuyCoinsScreen(this)));
+	}
+
+	/** Bundles tab: every bundle as one card, two to a row where there is room. */
+	private void layoutBundles(int cx, int y, int cw) {
+		headings.clear();
+		region = new VeloScrollRegion(cx, y, cw, contentBottom() - y);
+		int usable = region.viewportWidth();
+		List<StoreClient.Bundle> bundles = StoreItems.bundles();
+		int columns = usable >= 420 ? 2 : 1;
+		int w = (usable - (columns - 1) * GAP) / columns;
+		int h = bundleHeight(w);
+		List<int[]> spots = new java.util.ArrayList<>();
+		for (int i = 0; i < bundles.size(); i++) {
+			addRegionRow(bundleCard(bundles.get(i), w, h), spots, cx + i % columns * (w + GAP), i / columns * (h + GAP));
+		}
+		pageSpots = spots.toArray(new int[0][]);
+		pageHeight = bundles.isEmpty() ? 0 : (bundles.size() + columns - 1) / columns * (h + GAP);
+		region.layoutPositioned(pageSpots, pageHeight);
+	}
+
+	private void layoutGrid(int cx, int y, int cw, Runnable fill, int minTile) {
+		columns = Math.max(3, Math.min(6, (cw + GAP) / (minTile + GAP)));
+		tileWidth = (cw - 8 - (columns - 1) * GAP) / columns;
+		tileHeight = tileWidth * 5 / 4 + 10;
+		region = new VeloScrollRegion(cx, y, cw, contentBottom() - y);
+		fill.run();
+		region.layoutGrid(columns, tileWidth, tileHeight, GAP);
+	}
+
+	private static final int CAPE_BANNER_H = 64;
+	private static final int HELP_STEP_H = 46;
+
+	/** The banner and the cloaks - or, after a click on it, the free cloak explained in three steps. */
+	private void layoutCapes(int cx, int y, int cw) {
+		int w = cw - 8;
+		addDrawableChild(new DiscordBanner(cx, y, w, CAPE_BANNER_H, () -> {
+			discordHelp = true;
+			layoutContent();
+		}));
+		if (discordHelp) {
+			region = null;
+			int sy = y + CAPE_BANNER_H + GAP;
+			addDrawableChild(new VeloButton(cx + 30, sy + 20, w - 38, 20, Text.literal("Join Discord"), b -> VeloUi.openUrl(DISCORD_INVITE)));
+			Text copy = Text.literal(discordCode.isEmpty() ? "Copy code" : "Copied: " + discordCode);
+			addDrawableChild(new VeloButton(cx + 30, sy + HELP_STEP_H + GAP + 20, w - 38, 20, copy,
+					b -> StoreClient.discordCode(code -> {
+						String value = code.get("code").getAsString();
+						MinecraftClient.getInstance().keyboard.setClipboard(value);
+						discordCode = value;
+						discordError = "";
+						layoutContent();
+					}, error -> {
+						discordError = error;
+						layoutContent();
+					})));
+			addDrawableChild(new VeloButton(cx, sy + 3 * (HELP_STEP_H + GAP), w, 20, Text.literal("Back to cloaks"), b -> {
+				discordHelp = false;
+				layoutContent();
+			}));
+			return;
+		}
+		int gy = y + CAPE_BANNER_H + GAP;
+		columns = Math.max(3, Math.min(6, (cw + GAP) / (100 + GAP)));
+		tileWidth = (cw - 8 - (columns - 1) * GAP) / columns;
+		int icon = tileWidth * 6 / 5 - StoreCard.INFO_H + 20;
+		tileHeight = icon + StoreCard.INFO_H;
+		region = new VeloScrollRegion(cx, gy, cw, contentBottom() - gy);
+		for (var item : StoreCatalog.byCategory(StoreCategory.CAPES)) {
+			VeloStoreItemTile tile = new VeloStoreItemTile(0, 0, tileWidth, icon, item,
+					() -> pick(StorePick.cloak(item)));
+			mark(StorePick.cloak(item), tile);
+			addSelectableChild(tile);
+			region.addRow(tile);
+		}
+		region.layoutGrid(columns, tileWidth, tileHeight, GAP);
+	}
+
+	/** What Velo+ includes - shown on its page (and in the launcher's Store). */
+	private static final String[] PLUS_PERKS = {
+			"World Invite: play your world with friends from anywhere, no port forwarding - invite them or share a code",
+			"Cloud Sync: settings, HUD layouts, profiles, waypoints and keybinds on every PC, with restore points",
+			"Clips Pro: a 2-5 minute replay buffer at 1080p60 with sound, auto clips on kills and wins, share links (60 days) and sending to friends",
+			"Name Styles: animated gradients, rainbow, glitch and more on your name - in chat, tab list and above your head",
+			"Animated custom cloaks: import your own GIF cloak and every Velo player sees it move",
+			"Home background: your own picture or animated GIF on the launcher's Home screen instead of the island",
+			"%,d Velo Coins every month - spend them on wings, cloaks and auras",
+			"The Velo+ badge and the VIP role in the Velo Discord"};
+
+	private void layoutPlus(int cx, int y, int cw) {
+		boolean member = StoreClient.plus();
+		boolean trial = !member && StoreClient.plusTrialAvailable();
+		Text label = Text.literal(member ? "You're Velo+" : trial ? "Start " + StoreClient.plusTrialDays() + "-day free trial"
+				: String.format(Locale.ROOT, "Subscribe  ·  %.2f %s / month", StoreClient.plusPrice(), StoreClient.currency()));
+		int buttonW = Math.min(cw - 36, this.textRenderer.getWidth(label) + 34);
+		VeloButton plusButton = new VeloButton(cx + 18, contentBottom() - 18 - 22, buttonW, 22, label, b -> {
+			if (member) {
+				return;
+			}
+			if (trial) {
+				// Free once per account that never had Velo+ - no payment page.
+				StoreClient.plusTrial(this::layoutContent, error -> {
+					discordError = error;
+					layoutContent();
+				});
+				return;
+			}
+			StoreClient.plusCheckout(VeloUi::openUrl, error -> {
+				discordError = error;
+				layoutContent();
+			});
+		});
+		if (!member) {
+			plusButton.primary();
+		}
+		addDrawableChild(plusButton);
+		if (!member && StoreClient.plusYearlyPrice() > 0) {
+			Text yearLabel = Text.literal(String.format(Locale.ROOT, "Yearly  ·  %.2f %s", StoreClient.plusYearlyPrice(), StoreClient.currency()));
+			int yearW = Math.min(cw - 36 - buttonW - 6, this.textRenderer.getWidth(yearLabel) + 24);
+			if (yearW > 60) {
+				addDrawableChild(new VeloButton(cx + 18 + buttonW + 6, contentBottom() - 18 - 22, yearW, 22, yearLabel,
+						b -> StoreClient.plusCheckout(true, VeloUi::openUrl, error -> {
+							discordError = error;
+							layoutContent();
+						})));
+			}
+		}
+	}
+
+	// ---- Rendering ----
+
+	@Override
+	protected void renderContentLayer(DrawContext context, int mouseX, int mouseY, float delta) {
+		int cx = bodyX();
+		int cw = bodyW();
+		int y = contentY();
+		renderPick(context);
+		switch (shownPage() == null ? Page.WINGS : page) {
+			case BUNDLES -> {
+				if (StoreItems.bundles().isEmpty()) {
+					MenuKit.text(context, this.textRenderer, MenuKit.ui("No bundles right now."), cx, y + 4, MenuKit.TEXT_3);
+				}
+			}
+			case CAPES -> renderCapesBanner(context, cx, y, cw);
+			case PLUS -> renderPlus(context, cx, y, cw);
+			default -> {
+			}
+		}
+	}
+
+	@Override
+	protected void renderOverlayLayer(DrawContext context, int mouseX, int mouseY, float delta) {
+		if (region != null && (shownPage() == Page.FEATURED || shownPage() == Page.BUNDLES)) {
+			region.renderRows(context, mouseX, mouseY, delta);
+			region.renderScissorStart(context);
+			int top = region.pageTop();
+			for (Heading heading : headings) {
+				Text title = MenuKit.display(heading.title());
+				MenuKit.text(context, this.textRenderer, title, bodyX(), top + heading.y(), MenuKit.TEXT);
+				if (heading.note() != null) {
+					MenuKit.text(context, this.textRenderer, MenuKit.ui(heading.note()), bodyX() + this.textRenderer.getWidth(title) + 8, top + heading.y() + 1,
+							net.veloclient.velo.client.gui.title.TitleKit.floating ? MenuKit.TEXT : MenuKit.TEXT_3);
+				}
+			}
+			region.renderScissorEnd(context);
+			region.renderScrollbarPage(context);
+		} else if (region != null) {
+			region.renderRows(context, mouseX, mouseY, delta);
+			if (pickedCard != null) {
+				region.renderScissorStart(context);
+				VeloDraw.strokeRounded(context, pickedCard.getX(), pickedCard.getY(), pickedCard.getWidth(), pickedCard.getHeight(), 7,
+						0xFFF5F6F9);
+				VeloDraw.strokeRounded(context, pickedCard.getX() + 1, pickedCard.getY() + 1, pickedCard.getWidth() - 2, pickedCard.getHeight() - 2, 6,
+						0xFFF5F6F9);
+				region.renderScissorEnd(context);
+			}
+			region.renderScrollbarGrid(context, columns, tileHeight, GAP);
+		}
+	}
+
+	/** The three numbered steps behind the banner (its buttons are widgets). */
+	private void renderCapesBanner(DrawContext context, int cx, int y, int cw) {
+		if (!discordHelp) {
+			return;
+		}
+		int w = cw - 8;
+		int sy = y + CAPE_BANNER_H + GAP;
+		String[] titles = {"Join our Discord", "Copy your code", "Post it in the link channel"};
+		for (int i = 0; i < titles.length; i++) {
+			int top = sy + i * (HELP_STEP_H + GAP);
+			VeloDraw.fillRounded(context, cx, top, w, HELP_STEP_H, 8, 0xF018181E);
+			VeloDraw.fillRounded(context, cx + 8, top + 5, 14, 14, 7, 0xFF5865F2);
+			Text number = MenuKit.uiBold(Integer.toString(i + 1));
+			MenuKit.text(context, this.textRenderer, number, cx + 15 - this.textRenderer.getWidth(number) / 2, top + 8, 0xFFFFFFFF);
+			bannerLine(context, MenuKit.uiBold(titles[i]), cx + 22, top + 8, w - 22, MenuKit.TEXT);
+		}
+		int last = sy + 2 * (HELP_STEP_H + GAP);
+		if (!discordError.isEmpty()) {
+			bannerLine(context, MenuKit.ui(discordError), cx + 22, last + 27, w - 22, MenuKit.RED_TEXT);
+		} else {
+			bannerLine(context, MenuKit.ui("Just the code. The cloak is yours."), cx + 22, last + 27, w - 22, MenuKit.TEXT_2);
+		}
+	}
+
+	private void bannerLine(DrawContext context, Text text, int x, int y, int w, int color) {
+		MenuKit.text(context, this.textRenderer, MenuKit.fit(this.textRenderer, text, w - 16), x + 8, y, color);
+	}
+
+	private void renderPlus(DrawContext context, int cx, int y, int cw) {
+		int h = contentBottom() - y;
+		VeloDraw.fillRounded(context, cx, y, cw, h, 10, 0xFF18181E);
+		int tx = cx + 18;
+		int top = y + 18;
+		VeloBadge.draw(context, tx, top + 4, true);
+		MenuKit.text(context, this.textRenderer, MenuKit.displayLg("Velo+"), tx + VeloBadge.width(VeloBadge.PLUS) + 8, top, MenuKit.TEXT);
+		String status = StoreClient.plus()
+				? "Active until " + java.time.LocalDate.ofInstant(java.time.Instant.ofEpochMilli(StoreClient.plusUntil()), java.time.ZoneId.systemDefault())
+				: String.format(Locale.ROOT, "Everything below for %.2f %s a month", StoreClient.plusPrice(), StoreClient.currency());
+		MenuKit.text(context, this.textRenderer, MenuKit.ui(status), tx, top + 24, StoreClient.plus() ? MenuKit.GREEN : MenuKit.TEXT_2);
+		int line = top + 44;
+		int bottom = contentBottom() - 18 - 22 - 10;
+		for (String perkFormat : PLUS_PERKS) {
+			String perk = perkFormat.contains("%,d") ? String.format(Locale.ROOT, perkFormat, StoreClient.plusMonthlyCoins()) : perkFormat;
+			List<Text> wrapped = MenuKit.wrap(this.textRenderer, perk, MenuKit::ui, cw - 60);
+			if (line + wrapped.size() * 11 > bottom) {
+				break;
+			}
+			VeloDraw.fillRounded(context, tx, line - 1, 10, 10, 5, 0x33FF2D3C);
+			VeloDraw.fillCircle(context, tx + 5f, line + 4f, 2f, 0xFFFF4D5A);
+			for (Text w : wrapped) {
+				MenuKit.text(context, this.textRenderer, w, tx + 18, line, MenuKit.TEXT);
+				line += 11;
+			}
+			line += 5;
+		}
+		if (!discordError.isEmpty()) {
+			MenuKit.text(context, this.textRenderer, MenuKit.fit(this.textRenderer, MenuKit.ui(discordError), cw - 36), tx, bottom, MenuKit.RED_TEXT);
+		}
+	}
+
+	private int freeX;
+	private int freeW;
+
+	/** Daily reward + quests that can be claimed right now. */
+	private static int readyRewards() {
+		StoreClient.Rewards r = StoreClient.rewards();
+		if (r == null) {
+			return 0;
+		}
+		int n = r.loginClaimable() ? 1 : 0;
+		for (StoreClient.Quest q : r.quests()) {
+			if (q.claimable()) {
+				n++;
+			}
+		}
+		return n;
+	}
+
+	private static int lerpArgb(int a, int b, float t) {
+		return net.veloclient.velo.client.gui.widget.VeloAnim.lerpArgb(a, b, t);
+	}
+
+	private static String balanceText() {
+		int balance = CurrencyManager.balance();
+		return balance < 0 ? "-" : String.format(Locale.ROOT, "%,d", balance);
+	}
+
+	@Override
+	public boolean mouseScrolled(double mouseX, double mouseY, double horizontalAmount, double verticalAmount) {
+		if (region != null && region.scroll(mouseX, mouseY, verticalAmount)) {
+			if (shownPage() == Page.FEATURED || shownPage() == Page.BUNDLES) {
+				region.layoutPositioned(pageSpots, pageHeight);
+			} else {
+				region.layoutGrid(columns, tileWidth, tileHeight, GAP);
+			}
+			return true;
+		}
+		return super.mouseScrolled(mouseX, mouseY, horizontalAmount, verticalAmount);
+	}
+
+	@Override
+	public boolean mouseClicked(net.minecraft.client.gui.Click click, boolean doubled) {
+		return super.mouseClicked(click, doubled);
+	}
+}
