@@ -83,6 +83,10 @@ public final class SignInDialog {
 	}
 
 	public static void show(Stage owner, String clientId, Consumer<MinecraftSession> onSuccess, Consumer<String> onError) {
+		if (clientId == null || clientId.isBlank() || clientId.equals("00000000-0000-0000-0000-000000000000")) {
+			onError.accept("Microsoft sign-in needs an approved app id. Set QRX_MICROSOFT_CLIENT_ID or add the id to the launcher config file: microsoft-client-id.txt");
+			return;
+		}
 		View view = build(owner);
 
 		var executor = Executors.newVirtualThreadPerTaskExecutor();

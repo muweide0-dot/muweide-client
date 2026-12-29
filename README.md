@@ -148,15 +148,19 @@ Privacy Policy required for a project with an identifiable operator.
 ### Known gaps (not implemented, and why)
 
 - **Account sign-in is implemented** ([`launcher/auth/`](launcher/src/main/java/net/qrxclient/launcher/auth/) —
-  full device-code Microsoft → Xbox Live → XSTS → Minecraft Services chain)
-  but **won't work until the app's client id is on Mojang's allow-list.**
+  full device-code Microsoft → Xbox Live → XSTS → Minecraft Services chain).
+  The public Microsoft app id is read from the `QRX_MICROSOFT_CLIENT_ID` environment variable,
+  the `qrx.microsoftClientId` JVM property, or `microsoft-client-id.txt` in the launcher's config folder
+  (`%APPDATA%\QrxClient\config` on Windows, `~/.qrx-client/config` on Linux/macOS).
+  It must be a real Entra public-client app id and **must be approved by Mojang for Java Edition auth**.
+  Without it, the sign-in dialog now explains the setup instead of submitting the all-zero placeholder.
   As of 2025, Mojang manually reviews and approves every third-party app
   before it can reach the Java Edition auth APIs (an anti-phishing measure —
   see the "Java Edition Game Service API Review" notice linked from
   `https://aka.ms/AppRegInfo`). The Azure AD app registration itself is a
   separate, free, self-service step (see below); this allow-list approval is
   the one piece that requires Mojang's manual sign-off and there's no way
-  around it in code. Until it's approved, sign-in will fail with
+  around it in code. Until that app id is approved, sign-in will fail with
   `HTTP 403 ... "Invalid app registration"` from
   `api.minecraftservices.com/authentication/login_with_xbox` — everything
   before that step (device code, Microsoft login, Xbox Live, XSTS) already

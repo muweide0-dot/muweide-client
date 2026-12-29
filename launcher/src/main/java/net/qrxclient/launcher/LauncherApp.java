@@ -104,12 +104,36 @@ import java.util.function.Consumer;
 public final class LauncherApp extends Application {
 
 	/**
-	 * Public-client Azure AD application id (design spec section 4's account
-	 * sign-in). This value is not a secret - it identifies the app, not the
-	 * user - so it's fine to compile it in. Registering your own is free; see
-	 * README.md.
+	 * Public Microsoft app id used for account sign-in. It is read from the
+	 * owner's local config so the repository never ships a fake or unapproved id.
 	 */
-	private static final String MICROSOFT_CLIENT_ID = "00000000-0000-0000-0000-000000000000";
+	private static final String MICROSOFT_CLIENT_ID = configuredMicrosoftClientId();
+
+	/**
+	 * The public Azure app id is supplied by the launcher owner, never a user's password or token.
+	 * Environment/system properties are useful for packaged builds; the local file keeps setup simple
+	 * for people who run the launcher normally.
+	 */
+	private static String configuredMicrosoftClientId() {
+		String clientId = System.getProperty("qrx.microsoftClientId");
+		if (clientId == null || clientId.isBlank()) {
+			clientId = System.getenv("QRX_MICROSOFT_CLIENT_ID");
+		}
+		if (clientId == null || clientId.isBlank()) {
+			java.nio.file.Path file = QrxPaths.config().resolve("microsoft-client-id.txt");
+			try {
+				if (Files.isRegularFile(file)) {
+					clientId = Files.readString(file).strip();
+				}
+			} catch (IOException ignored) {
+				// The sign-in dialog explains how to configure the id.
+			}
+		}
+		if (clientId == null || !clientId.strip().matches("(?i)[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}")) {
+			return "00000000-0000-0000-0000-000000000000";
+		}
+		return clientId.strip();
+	}
 	private LauncherTheme theme;
 	private BorderPane root;
 	/** The scene's root: the window ({@link #root}) with room for cards over it, like the first-start import prompt. */
