@@ -58,6 +58,7 @@ public final class TopBar extends HBox {
 	private final Label pillCoins = new Label();
 	private final Label plusText = new Label();
 	private final Button account = new Button();
+	private final Button updateButton = new Button("Update");
 	private final StackPane avatar = new StackPane();
 	private final Label accountName = new Label();
 	private final Label accountState = new Label();
@@ -113,6 +114,11 @@ public final class TopBar extends HBox {
 		HBox.setHgrow(promoSlot, Priority.SOMETIMES);
 		promoSlot.setMaxWidth(760);
 		getChildren().add(promoSlot);
+		updateButton.getStyleClass().setAll("button", "topbar-update");
+		updateButton.setVisible(false);
+		updateButton.setManaged(false);
+		updateButton.setTooltip(new Tooltip("A QRX_ Client update is available"));
+		getChildren().add(updateButton);
 
 		Region spacer = new Region();
 		HBox.setHgrow(spacer, Priority.ALWAYS);
@@ -577,6 +583,20 @@ public final class TopBar extends HBox {
 
 	public void setNotificationDot(boolean show) {
 		bellDot.setVisible(show);
+	}
+
+	/** Shows a direct update action in the top bar when GitHub has a newer release. */
+	public void setUpdateAvailable(String version, Runnable action) {
+		boolean available = version != null && !version.isBlank() && action != null;
+		updateButton.setVisible(available);
+		updateButton.setManaged(available);
+		if (available) {
+			updateButton.setText("Update");
+			updateButton.setTooltip(new Tooltip("QRX_ Client " + version + " is available"));
+			updateButton.setOnAction(e -> action.run());
+		} else {
+			updateButton.setOnAction(null);
+		}
 	}
 
 	/** {@code balance < 0}: not signed in / wallet unknown - the strip shows dashes. */

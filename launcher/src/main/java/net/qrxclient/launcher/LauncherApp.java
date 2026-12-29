@@ -7032,6 +7032,15 @@ public final class LauncherApp extends Application {
 				javafx.application.Platform.runLater(() -> {
 					availableUpdate = release.anything() ? release : null;
 					requiredUpdate = policy.required() && availableUpdate != null ? policy : null;
+					if (topBar != null) {
+						String updateVersion = availableUpdate == null ? null : availableUpdate.version();
+						topBar.setUpdateAvailable(updateVersion, () -> {
+							var current = availableUpdate;
+							if (current != null) {
+								net.qrxclient.launcher.ui.UpdateDialog.show(stage, current);
+							}
+						});
+					}
 					refreshNotificationDot();
 					if (status == null && requiredUpdate != null) {
 						// A hotfix everyone needs: don't wait for the bell.

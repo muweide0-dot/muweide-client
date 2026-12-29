@@ -3767,6 +3767,17 @@
 	-fx-cursor: hand;
 }
 .topbar-friends:hover { -fx-text-fill: -qrx-text; }
+.topbar-update {
+	-fx-background-color: #e0262e;
+	-fx-background-radius: 999;
+	-fx-padding: 7 15 7 15;
+	-fx-font-family: "Geist SemiBold";
+	-fx-font-size: 12px;
+	-fx-text-fill: white;
+	-fx-cursor: hand;
+}
+.topbar-update:hover { -fx-background-color: #f13a42; }
+.topbar-update:pressed { -fx-background-color: #bf1d25; }
 
 .bell-dot { -fx-background-color: -qrx-accent; -fx-background-radius: 2; -fx-border-color: -qrx-background; -fx-border-width: 1.5; -fx-border-radius: 2; }
 
