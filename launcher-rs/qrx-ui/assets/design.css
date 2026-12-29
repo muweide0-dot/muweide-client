@@ -110,6 +110,9 @@
 .v-brand { -fx-font-family: "Gabarito ExtraBold"; -fx-font-size: 21px; -fx-text-fill: -v-text; }
 .v-bar { -fx-padding: 0 20 0 24; }
 .v-bar .v-bar-right { -fx-background-color: -v-glass; -fx-background-radius: 10; -fx-border-color: transparent; -fx-border-width: 0; }
+.button.v-topbar-update { -fx-background-color: -v-red; -fx-background-radius: 999; -fx-padding: 7 14 7 14; -fx-font-family: "Onest SemiBold"; -fx-font-size: 12px; -fx-text-fill: -v-on-red; -fx-cursor: hand; }
+.button.v-topbar-update:hover { -fx-background-color: -v-red-hover; }
+.button.v-topbar-update:pressed { -fx-background-color: -v-red-press; }
 .v-bar .v-bar-right .v-side-row { -fx-min-height: 34; -fx-pref-height: 34; -fx-max-height: 34; -fx-padding: 0 9 0 7; -fx-max-width: -1; }
 .v-slots { -fx-background-color: -v-solid; -fx-background-radius: 14; -fx-border-color: rgba(255,255,255,0.10); -fx-border-radius: 14; -fx-border-width: 1; -fx-padding: 5; }
 .v-slot { -fx-background-color: transparent; -fx-background-radius: 10; -fx-border-width: 0; -fx-border-color: transparent; -fx-effect: null; -fx-min-width: 54; -fx-min-height: 46; -fx-pref-height: 46; -fx-max-height: 46; -fx-padding: 0 16 0 16; -fx-graphic-text-gap: 9; -fx-font-family: "Onest SemiBold"; -fx-font-weight: normal; -fx-font-size: 15px; -fx-text-fill: #161718; -fx-cursor: hand; }

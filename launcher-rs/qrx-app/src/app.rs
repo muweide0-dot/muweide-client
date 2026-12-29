@@ -1037,6 +1037,8 @@ impl App {
             let s = self.state.borrow();
             s.available_update.is_some() || s.background_updating || s.ready_release.is_some()
         };
+        let update_available = self.state.borrow().available_update.is_some();
+        shell.top_bar.set_update_available(ui, update_available);
         let replies = crate::screens::report_questions::unread_replies() > 0;
         shell.top_bar.set_notification_dot(ui, update || social || replies || self.unread_news() > 0);
     }

@@ -26,6 +26,7 @@ pub struct TopBar {
     page_slot: NodeId,
     bell: NodeId,
     bell_dot: NodeId,
+    update: NodeId,
     /// The Advent calendar's present, in December.
     advent: NodeId,
     coins: NodeId,
@@ -130,6 +131,14 @@ impl TopBar {
         let bell = icon_button(ui, "bell", "Notifications");
         let open = host.open_notifications;
         ui.on_action(bell, move |ui, _| open(ui, bell));
+        let update = widgets::button(ui, "Update", &["v-topbar-update"]);
+        ui.set_shown(update, false);
+        widgets::tooltip(ui, update, "A QRX_ Client update is available");
+        ui.on_action(update, |ui, _| {
+            if let Some(release) = crate::app::app().available_update() {
+                crate::screens::update_dialog::show(ui, release, None);
+            }
+        });
         let bell_dot = widgets::region(ui, &["v-nav-dot"]);
         ui.set_mouse_transparent(bell_dot, true);
         ui.set_visible(bell_dot, false);
@@ -153,7 +162,7 @@ impl TopBar {
         ui.set_alignment(account, Pos::Center);
         ui.set_min_width(account, USE_PREF_SIZE);
         // everything on the right sits on one plate over a bright world
-        let right = ui.hbox(2.0, &[find, coins, account, advent, news, customize, bell_box, settings]);
+        let right = ui.hbox(2.0, &[find, coins, account, advent, news, customize, update, bell_box, settings]);
         ui.set_padding(right, (3.0, 4.0, 3.0, 4.0));
         ui.set_alignment(right, Pos::Center);
         ui.set_min_width(right, USE_PREF_SIZE);
@@ -173,6 +182,7 @@ impl TopBar {
             page_slot,
             bell,
             bell_dot,
+            update,
             advent,
             coins,
             has_promo: Cell::new(false),
@@ -217,6 +227,11 @@ impl TopBar {
 
     pub fn set_notification_dot(&self, ui: &mut Ui, show: bool) {
         ui.set_visible(self.bell_dot, show);
+    }
+
+    /// Shows a direct action in the top bar when GitHub has a newer release.
+    pub fn set_update_available(&self, ui: &mut Ui, show: bool) {
+        ui.set_shown(self.update, show);
     }
 
     /// Ctrl+K and the search button: shows the field and puts the cursor in it.
